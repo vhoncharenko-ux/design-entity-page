@@ -61,6 +61,13 @@ NAV = E[n0:n1]
 NAV = NAV.replace('if(ln.getAttribute("data-menu")==="edges"){if(window.egShow){var g=document.querySelector(\'[data-go="list"]\');if(g)g.click()}}',
                   'if(window.epMenu)window.epMenu(ln.getAttribute("data-menu"));')
 assert 'epMenu' in NAV, 'nav patch failed'
+# review 27.11: the Variants & modes window is open by default; × / A/B / Esc remember the choice (egS().ab)
+_a='set(!pd.classList.contains("pd-drw-on"))},true);'
+_b='if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on"))set(false)});'
+assert NAV.count(_a)==1 and NAV.count(_b)==1, 'ab patch anchors'
+NAV = NAV.replace(_a,'var on=!pd.classList.contains("pd-drw-on");egS().ab=on?1:0;egSave();set(on)},true);')
+NAV = NAV.replace(_b,'if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on")){egS().ab=0;egSave();set(false)}});\n  set(egS().ab!==0);')
+
 assert 'pd-dragx' in NAV, 'drag/close snippet missing'
 STICKY = 'document.addEventListener("scroll",function(ev){var tc=ev.target;if(!tc||tc.id!=="egTable")return;tc.classList.toggle("eg-scrolled",tc.scrollTop>0)},true);'
 

@@ -10091,8 +10091,9 @@ setTimeout(entWin,0);
 /* 26.11 A/B button: opens / closes the side menu with the prototype switches; Esc closes it */
 (function(){var pd=document.getElementById("pd");if(!pd)return;
   function set(on){pd.classList.toggle("pd-drw-on",on);var b=document.getElementById("pdAbBtn");if(b)b.setAttribute("aria-expanded",on?"true":"false");if(!on&&window.egClosePops)egClosePops()}
-  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdAbBtn");if(!b)return;ev.preventDefault();ev.stopPropagation();set(!pd.classList.contains("pd-drw-on"))},true);
-  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on"))set(false)});
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdAbBtn");if(!b)return;ev.preventDefault();ev.stopPropagation();var on=!pd.classList.contains("pd-drw-on");egS().ab=on?1:0;egSave();set(on)},true);
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on")){egS().ab=0;egSave();set(false)}});
+  set(egS().ab!==0);
 })();
 </script>
 <script id="pd-fx30-js">
