@@ -6,6 +6,8 @@
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
 var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
 function V(){var v=S.ver||"e",ok=S.screen==="page"?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
+/* review 27.11: the details page of C / E / F opens with the list next to it (same table, narrowed: no checkboxes, name · type · status) */
+function PGLIST(){return S.screen==="page"&&["c","e","f"].indexOf(V())>=0}
 function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
@@ -180,7 +182,7 @@ function bodyD(r){var list=TABS(),g=curGroup(list),first=g===list[0];
   return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)}
 function renderDrawerD(r){var dr=$("#egDrawer"),list=TABS();
   dr.innerHTML=HEAD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
-function renderPageD(r){var p=$("#epPage"),list=TABS();pageList();
+function renderPageD(r){var p=$("#epPage"),list=TABS();
   if(V()==="c"){var all=cFlat(),cur=all.indexOf(S.gtab)>=0?S.gtab:all[0];S.gtab=cur;
     p.innerHTML=headE(r,true)+'<div class="ep2-cnav epc-nav"><nav class="ep2-vnav">'+cNavC().map(function(g){return (g[0]?'<div class="ep2-vgrp">'+g[0]+'</div>':'')+g[1].map(function(n){return '<a data-gtab="'+n+'" class="'+(n===cur?'active':'')+'">'+n+'</a>'}).join("")}).join("")+'</nav><div class="ep2-cbody ep-body epd-body">'+memberD(cur,r)+'</div></div>';
     $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","c");return}
@@ -256,17 +258,6 @@ function overviewF(r){var t=E().tabs,secs=detailsSecs(r),cards="";
   /* what changes comes first; the fields follow */
   return cards+secs.join("")}
 
-/* review 27.11: on the details page, the other entities of the list stay at hand — a narrow list on the left, click to switch */
-function pageList(){var pc=$(".eg-pagecard"),old=$("#eplList");if(old)old.remove();pc.classList.add("epl-on");var e=E();
-  var sub=function(x){return x.p||x.t||x.email||x.et||x.rt||""};
-  var dot=function(x){if(S.ent==="device")return '<span class="epl-dot'+(x.st?' on':'')+'" title="'+(x.st?'Active':'Inactive')+'"></span>';if(S.ent==="edge")return '<span class="epl-dot'+(x.st!==0?' on':'')+'"></span>';return ''};
-  var a=document.createElement("aside");a.id="eplList";a.className="epl-list";
-  a.innerHTML='<div class="epl-head"><span class="epl-title">'+e.title+'</span><span class="epl-count">'+e.rows.length+'</span></div>'+
-    '<label class="eg-search eg-tsearch epl-search">'+mi("search")+'<input placeholder="Search" autocomplete="off"></label>'+
-    '<div class="epl-items">'+e.rows.map(function(x,i){return '<a class="epl-item'+(i===S.row?' active':'')+'" data-eplrow="'+i+'">'+dot(x)+'<span class="epl-txt"><span class="epl-n">'+x.n+'</span>'+(sub(x)?'<span class="epl-s">'+sub(x)+'</span>':'')+'</span></a>'}).join("")+'</div>';
-  pc.insertBefore(a,pc.firstChild);
-  $("input",a).addEventListener("input",function(ev){var v=ev.target.value.toLowerCase();$$(".epl-item",a).forEach(function(it){it.style.display=it.textContent.toLowerCase().indexOf(v)>=0?"":"none"})});
-  var act=$(".epl-item.active",a);if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest"})}
+/* the earlier aside list on the details page was replaced by the real list (PGLIST); this only cleans it up */
 function pageListOff(){var old=$("#eplList");if(old)old.remove();var pc=$(".eg-pagecard");if(pc)pc.classList.remove("epl-on")}
-document.addEventListener("click",function(ev){var it=ev.target.closest&&ev.target.closest("[data-eplrow]");if(!it)return;ev.stopPropagation();
-  S.row=+it.getAttribute("data-eplrow");S.dEdit=false;S.editSec=-1;S.sub="";save();show()},true);
+

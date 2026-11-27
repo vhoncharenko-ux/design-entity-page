@@ -173,13 +173,14 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="e"||V()==="f");root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
   pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
+  if(PGLIST()){var rs=$('mat-row[data-row="'+S.row+'"]');if(rs)rs.classList.add("selected")}
   document.title=E().title+" — Entity page prototype";
   renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
@@ -205,7 +206,7 @@ addEventListener("resize",function(){clearTimeout(window.__epR);window.__epR=set
 document.addEventListener("click",function(ev){var t=ev.target;
   if(t.closest(".pd,.pd-pop"))return;
   var row=t.closest("#egTable mat-row");
-  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");resetTabs();go("panel");return}
+  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");if(PGLIST()){S.dEdit=false;S.editSec=-1;save();show();return}resetTabs();go("panel");return}
   var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
   var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
   var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");

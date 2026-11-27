@@ -416,3 +416,24 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epe-bar{padding-left:24px!important;padding-right:24px!important}
 .epl-search{width:calc(100% - 24px)!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
 .epl-item{border-bottom:0!important;border-top:0!important;border-right:0!important}
+/* review 27.11: details page (C / E / F) — the list stays on the left, narrowed: no checkboxes, only Name · type · status; the page takes the rest */
+.tb-root.ep-pglist{--ep-lw:400px}
+.tb-root.ep-pglist .eg-screen[data-eg="list"]{display:block!important}
+.tb-root.ep-pglist .eg-screen[data-eg="list"] .eg-fill{right:auto!important;width:var(--ep-lw)!important;top:8px!important;left:8px!important;bottom:8px!important}
+.tb-root.ep-pglist .eg-screen[data-eg="page"] .eg-fill{left:calc(var(--ep-lw) + 16px)!important;top:8px!important;right:8px!important;bottom:8px!important}
+.tb-root.ep-pglist .ep-tbl .mat-column-select,.tb-root.ep-pglist .ep-tbl .mat-column-actions,.tb-root.ep-pglist .ep-tbl .ep-p3{display:none!important}
+.tb-root.ep-pglist .ep-tbl .ep-p2{display:table-cell!important}
+.tb-root.ep-pglist .ep-tbl mat-cell,.tb-root.ep-pglist .ep-tbl mat-header-cell{white-space:nowrap!important}
+.tb-root.ep-pglist .ep-pag .pps{display:none!important}
+.tb-root.ep-pglist .ep-tbl{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important}
+.tb-root.ep-pglist .ep-tbl :is(mat-cell,mat-header-cell){max-width:none!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.tb-root.ep-pglist .ep-tbl .mat-column-n{padding-left:16px!important;padding-right:12px!important;width:46%}
+.tb-root.ep-pglist .ep-tbl .ep-p2{padding-right:12px!important}
+.tb-root.ep-pglist .ep-tbl .mat-column-st{width:104px;padding-right:12px!important}
+.tb-root.ep-pglist .ep-tbl mat-cell:first-of-type,.tb-root.ep-pglist .ep-tbl mat-header-cell:first-of-type{padding-left:16px!important}
+.tb-root.ep-pglist #epTbRight .ep-ai-o,.tb-root.ep-pglist #epTbRight .ep-addbtn,.tb-root.ep-pglist #epTbLeft .ep-incl{display:none!important}
+.tb-root.ep-pglist .ep-tsearch{min-width:0!important;flex:1 1 auto;width:auto!important}
+.tb-root.ep-pglist #epTbLeft{flex:1;min-width:0}
+.tb-root.ep-pglist .eg-screen[data-eg="list"] mat-row{cursor:pointer}
+.tb-root.ep-pglist .eg-screen[data-eg="list"] .mat-mdc-table-toolbar .mat-toolbar-tools>.flex-1{display:none!important}
+.tb-root.ep-pglist #epTbLeft .ep-tsearch{flex:1 1 auto!important;width:100%!important;max-width:none!important}

@@ -8929,6 +8929,27 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epe-bar{padding-left:24px!important;padding-right:24px!important}
 .epl-search{width:calc(100% - 24px)!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
 .epl-item{border-bottom:0!important;border-top:0!important;border-right:0!important}
+/* review 27.11: details page (C / E / F) — the list stays on the left, narrowed: no checkboxes, only Name · type · status; the page takes the rest */
+.tb-root.ep-pglist{--ep-lw:400px}
+.tb-root.ep-pglist .eg-screen[data-eg="list"]{display:block!important}
+.tb-root.ep-pglist .eg-screen[data-eg="list"] .eg-fill{right:auto!important;width:var(--ep-lw)!important;top:8px!important;left:8px!important;bottom:8px!important}
+.tb-root.ep-pglist .eg-screen[data-eg="page"] .eg-fill{left:calc(var(--ep-lw) + 16px)!important;top:8px!important;right:8px!important;bottom:8px!important}
+.tb-root.ep-pglist .ep-tbl .mat-column-select,.tb-root.ep-pglist .ep-tbl .mat-column-actions,.tb-root.ep-pglist .ep-tbl .ep-p3{display:none!important}
+.tb-root.ep-pglist .ep-tbl .ep-p2{display:table-cell!important}
+.tb-root.ep-pglist .ep-tbl mat-cell,.tb-root.ep-pglist .ep-tbl mat-header-cell{white-space:nowrap!important}
+.tb-root.ep-pglist .ep-pag .pps{display:none!important}
+.tb-root.ep-pglist .ep-tbl{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important}
+.tb-root.ep-pglist .ep-tbl :is(mat-cell,mat-header-cell){max-width:none!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.tb-root.ep-pglist .ep-tbl .mat-column-n{padding-left:16px!important;padding-right:12px!important;width:46%}
+.tb-root.ep-pglist .ep-tbl .ep-p2{padding-right:12px!important}
+.tb-root.ep-pglist .ep-tbl .mat-column-st{width:104px;padding-right:12px!important}
+.tb-root.ep-pglist .ep-tbl mat-cell:first-of-type,.tb-root.ep-pglist .ep-tbl mat-header-cell:first-of-type{padding-left:16px!important}
+.tb-root.ep-pglist #epTbRight .ep-ai-o,.tb-root.ep-pglist #epTbRight .ep-addbtn,.tb-root.ep-pglist #epTbLeft .ep-incl{display:none!important}
+.tb-root.ep-pglist .ep-tsearch{min-width:0!important;flex:1 1 auto;width:auto!important}
+.tb-root.ep-pglist #epTbLeft{flex:1;min-width:0}
+.tb-root.ep-pglist .eg-screen[data-eg="list"] mat-row{cursor:pointer}
+.tb-root.ep-pglist .eg-screen[data-eg="list"] .mat-mdc-table-toolbar .mat-toolbar-tools>.flex-1{display:none!important}
+.tb-root.ep-pglist #epTbLeft .ep-tsearch{flex:1 1 auto!important;width:100%!important;max-width:none!important}
 </style>
 </head>
 <body>
@@ -9672,6 +9693,8 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
 var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
 function V(){var v=S.ver||"e",ok=S.screen==="page"?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
+/* review 27.11: the details page of C / E / F opens with the list next to it (same table, narrowed: no checkboxes, name · type · status) */
+function PGLIST(){return S.screen==="page"&&["c","e","f"].indexOf(V())>=0}
 function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
@@ -9846,7 +9869,7 @@ function bodyD(r){var list=TABS(),g=curGroup(list),first=g===list[0];
   return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)}
 function renderDrawerD(r){var dr=$("#egDrawer"),list=TABS();
   dr.innerHTML=HEAD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
-function renderPageD(r){var p=$("#epPage"),list=TABS();pageList();
+function renderPageD(r){var p=$("#epPage"),list=TABS();
   if(V()==="c"){var all=cFlat(),cur=all.indexOf(S.gtab)>=0?S.gtab:all[0];S.gtab=cur;
     p.innerHTML=headE(r,true)+'<div class="ep2-cnav epc-nav"><nav class="ep2-vnav">'+cNavC().map(function(g){return (g[0]?'<div class="ep2-vgrp">'+g[0]+'</div>':'')+g[1].map(function(n){return '<a data-gtab="'+n+'" class="'+(n===cur?'active':'')+'">'+n+'</a>'}).join("")}).join("")+'</nav><div class="ep2-cbody ep-body epd-body">'+memberD(cur,r)+'</div></div>';
     $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","c");return}
@@ -9922,20 +9945,9 @@ function overviewF(r){var t=E().tabs,secs=detailsSecs(r),cards="";
   /* what changes comes first; the fields follow */
   return cards+secs.join("")}
 
-/* review 27.11: on the details page, the other entities of the list stay at hand — a narrow list on the left, click to switch */
-function pageList(){var pc=$(".eg-pagecard"),old=$("#eplList");if(old)old.remove();pc.classList.add("epl-on");var e=E();
-  var sub=function(x){return x.p||x.t||x.email||x.et||x.rt||""};
-  var dot=function(x){if(S.ent==="device")return '<span class="epl-dot'+(x.st?' on':'')+'" title="'+(x.st?'Active':'Inactive')+'"></span>';if(S.ent==="edge")return '<span class="epl-dot'+(x.st!==0?' on':'')+'"></span>';return ''};
-  var a=document.createElement("aside");a.id="eplList";a.className="epl-list";
-  a.innerHTML='<div class="epl-head"><span class="epl-title">'+e.title+'</span><span class="epl-count">'+e.rows.length+'</span></div>'+
-    '<label class="eg-search eg-tsearch epl-search">'+mi("search")+'<input placeholder="Search" autocomplete="off"></label>'+
-    '<div class="epl-items">'+e.rows.map(function(x,i){return '<a class="epl-item'+(i===S.row?' active':'')+'" data-eplrow="'+i+'">'+dot(x)+'<span class="epl-txt"><span class="epl-n">'+x.n+'</span>'+(sub(x)?'<span class="epl-s">'+sub(x)+'</span>':'')+'</span></a>'}).join("")+'</div>';
-  pc.insertBefore(a,pc.firstChild);
-  $("input",a).addEventListener("input",function(ev){var v=ev.target.value.toLowerCase();$$(".epl-item",a).forEach(function(it){it.style.display=it.textContent.toLowerCase().indexOf(v)>=0?"":"none"})});
-  var act=$(".epl-item.active",a);if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest"})}
+/* the earlier aside list on the details page was replaced by the real list (PGLIST); this only cleans it up */
 function pageListOff(){var old=$("#eplList");if(old)old.remove();var pc=$(".eg-pagecard");if(pc)pc.classList.remove("epl-on")}
-document.addEventListener("click",function(ev){var it=ev.target.closest&&ev.target.closest("[data-eplrow]");if(!it)return;ev.stopPropagation();
-  S.row=+it.getAttribute("data-eplrow");S.dEdit=false;S.editSec=-1;S.sub="";save();show()},true);
+
 
 
 /* ================================================================
@@ -9948,13 +9960,14 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="e"||V()==="f");root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
   pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
+  if(PGLIST()){var rs=$('mat-row[data-row="'+S.row+'"]');if(rs)rs.classList.add("selected")}
   document.title=E().title+" — Entity page prototype";
   renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
@@ -9980,7 +9993,7 @@ addEventListener("resize",function(){clearTimeout(window.__epR);window.__epR=set
 document.addEventListener("click",function(ev){var t=ev.target;
   if(t.closest(".pd,.pd-pop"))return;
   var row=t.closest("#egTable mat-row");
-  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");resetTabs();go("panel");return}
+  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");if(PGLIST()){S.dEdit=false;S.editSec=-1;save();show();return}resetTabs();go("panel");return}
   var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
   var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
   var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");
