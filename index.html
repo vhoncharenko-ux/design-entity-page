@@ -9774,6 +9774,18 @@ show();
 
 </script>
 <script>
+/* 26.11 the side menu can be dragged by its title bar; the position is kept */
+(function(){var pd=document.getElementById("pd"),dr=pd&&pd.querySelector(".pd-left");if(!dr)return;
+  var h=document.createElement("div");h.className="pd-drag";h.title="Drag to move";h.innerHTML='<span class="grip">\u2237</span>Entity &amp; version<button class="pd-dragx" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>';
+  h.querySelector(".pd-dragx").addEventListener("click",function(ev){ev.preventDefault();var ab=document.getElementById("pdAbBtn");if(ab)ab.click()});dr.insertBefore(h,dr.firstChild);
+  function place(x,y){var w=dr.offsetWidth,hh=dr.offsetHeight;x=Math.max(8,Math.min(innerWidth-w-8,x));y=Math.max(8,Math.min(innerHeight-Math.min(hh,120)-8,y));dr.style.setProperty("left",x+"px","important");dr.style.setProperty("top",y+"px","important");return [x,y]}
+  var S0=egS();if(S0.drw&&S0.drw.length===2)place(S0.drw[0],S0.drw[1]);
+  var st=null;
+  h.addEventListener("pointerdown",function(ev){if(ev.target.closest&&ev.target.closest(".pd-dragx"))return;var r=dr.getBoundingClientRect();st={dx:ev.clientX-r.left,dy:ev.clientY-r.top};h.setPointerCapture(ev.pointerId);dr.classList.add("dragging");egClosePops();ev.preventDefault()});
+  h.addEventListener("pointermove",function(ev){if(!st)return;place(ev.clientX-st.dx,ev.clientY-st.dy)});
+  h.addEventListener("pointerup",function(ev){if(!st)return;var r=dr.getBoundingClientRect();egS().drw=[Math.round(r.left),Math.round(r.top)];egSave();st=null;dr.classList.remove("dragging")});
+  addEventListener("resize",function(){var d=egS().drw;if(d)place(d[0],d[1])});
+})();
 /* 26.11 platform navigation: the round button next to A/B shows / hides it; inside it the platform's own collapse (menu-open / menu-close)
    and the menu toggles (height = 40px x pages, as menu-toggle.component sets it) */
 (function(){var root=document.querySelector(".tb-root"),pd=document.getElementById("pd"),shell=document.querySelector(".shell.eg-home"),sn=document.querySelector("mat-sidenav.tb-site-sidenav");if(!sn)return;

@@ -54,12 +54,15 @@ def script_by_id(sid):
     raise KeyError(sid)
 CHECKBOXES = script_by_id('pd-fx30-js')
 
-n0 = E.find('/* 26.11 platform navigation: the round button next to A/B')
+n0 = E.find('/* 26.11 the side menu can be dragged by its title bar; the position is kept */')  # A/B window: drag by the title bar + close (x)
+assert n0 >= 0, 'drag snippet not found'
 n1 = E.find('})();', E.find('/* 26.11 A/B button', n0)) + len('})();')
 NAV = E[n0:n1]
 NAV = NAV.replace('if(ln.getAttribute("data-menu")==="edges"){if(window.egShow){var g=document.querySelector(\'[data-go="list"]\');if(g)g.click()}}',
                   'if(window.epMenu)window.epMenu(ln.getAttribute("data-menu"));')
 assert 'epMenu' in NAV, 'nav patch failed'
+assert 'pd-dragx' in NAV, 'drag/close snippet missing'
+NAV = NAV.replace('Variants &amp; modes', 'Entity &amp; version')
 STICKY = 'document.addEventListener("scroll",function(ev){var tc=ev.target;if(!tc||tc.id!=="egTable")return;tc.classList.toggle("eg-scrolled",tc.scrollTop>0)},true);'
 
 # ---------- markup from the edge shell ----------
