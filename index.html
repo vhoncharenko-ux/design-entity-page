@@ -8645,6 +8645,14 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .pd .pd-left .ep-vnote{width:100%;font:400 11.5px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--pd-mid,#8b8d94);padding:2px 2px 0}
 /* A/B window: a little translucent with a light blur behind */
 .pd .pd-left{background:rgba(28,29,32,.84)!important;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+/* A/B window: white text, one style for every block (list and switches), translucent like the window */
+.pd .pd-left,.pd .pd-left>.pd-drag,.pd .pd-left .ep-eitem,.pd .pd-left .pd-seg,.pd .pd-left .pd-seg .k,.pd .pd-left .pd-segs button:not(.on),.pd .pd-left .pd-drag .pd-dragx{color:#fff!important}
+.pd .pd-left>.ep-dgrp,.pd .pd-left .ep-ecap,.pd .pd-left .ep-vnote,.pd .pd-left .pd-drag .grip{color:rgba(255,255,255,.72)!important}
+.pd .pd-left .pd-seg .k{font-weight:500}
+.pd .pd-left>.pd-seg,.pd .pd-left>.ep-elist{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;box-shadow:none!important}
+.pd .pd-left .pd-segs button:not(.on):hover,.pd .pd-left .ep-eitem:hover{background:rgba(255,255,255,.1)!important}
+.pd .pd-left .ep-eitem.on{background:rgba(255,255,255,.16)!important}
+.pd .pd-left .pd-drag .pd-dragx:hover{background:rgba(255,255,255,.12)!important}
 </style>
 </head>
 <body>
