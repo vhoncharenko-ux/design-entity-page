@@ -1,6 +1,6 @@
 # Entity page — research and direction
 
-Goal (agreed): **one entity page template for all entities, easier to use**; it lives both as the side panel and as the full page; new patterns are allowed where they clearly help. Input: `audit.md` (19 inconsistencies). Output: versions A / B / C in `index.html` (dock → A/B → Version).
+Goal (agreed): **one entity page template for all entities, easier to use**; it lives both as the side panel and as the full page; new patterns are allowed where they clearly help. Input: `audit.md` (19 inconsistencies). Output: versions A / B / C / D in `index.html` (dock → A/B → Version).
 
 ## 1. How others do it
 
@@ -35,7 +35,7 @@ Research guidance on tabs (NN/g "Tabs, used right"): keep tabs few, **one row, n
 | **A · Summary + grouped tabs** ⭐ recommended | P1–P6 on today's structure: new header, summary strip, ≤ 5 grouped tabs, sections with inline edit. Panel and page share it. | Closest to the platform and to Cloudscape/Azure; one template fits all 11 entities; cheapest to build (same components). | Data, alarms, activity still one click away; summary needs a per-entity field list. |
 | **B · Two columns (page)** | As A, but on the page Details move to a **right column** (Stripe pattern), the left column has the tabs; first tab *Overview* (telemetry snapshot, active alarms, recent activity). Panel = A. | Details always visible while looking at data; good for Device, Asset, Edge, Customer. | Weak for config-only entities (profiles, role, converter) — the right column stays short and Overview has little to show; more layout work. |
 | **C · Side navigation (page)** | As A, but on the page all sections are listed in a **vertical nav** grouped by General / Data / Alarms / Connections / History — no merging needed. Panel = A. | Every section visible at once, scales to any number of sections (Customer, Edge, profiles). | Feels like settings rather than a monitoring view; nav takes ~220 px; panel and page differ more. |
-| **D · Episodes drawer** (added 27.11, from *Episodes prototype v3*, panel variant "proposal" + "⋮ menu") | Header: entity icon, name + status, type under it; all actions in ⋮. No summary strip. Details as **rows "label \| value"** in sections with icon titles; **Edit mode** for the whole Details tab → Cancel / Save (Save on after the first change), tabs stay. | Same look as Episodes (consistency across the platform); rows read well; one Save. | Key fields only on Details (gone on Data / Alarms); long edit forms for big entities (Customer: 14 rows); primary actions hidden in ⋮. |
+| **D · Rows** (added 27.11; the drawer from *Episodes prototype v3*, panel variant "proposal" + "⋮ menu") | Header: entity icon, name + status, type under it; all actions in ⋮. No summary strip. Details as **rows "label \| value"** in sections with icon titles; **Edit mode** for the whole Details tab → Cancel / Save (Save on after the first change), tabs stay. | Same look as Episodes (consistency across the platform); rows read well; one Save. | Key fields only on Details (gone on Data / Alarms); long edit forms for big entities (Customer: 14 rows); primary actions hidden in ⋮. |
 
 Why A first: it closes 16 of 19 audit items with existing Angular Material components, keeps one mental model across panel and page, and B / C can be added later as page layouts on top of the same blocks.
 
