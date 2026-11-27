@@ -8670,6 +8670,15 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 #egDrawer .ep2-head{padding-top:12px!important;padding-bottom:4px!important}
 .eg-pagecard .ep2-head{padding-top:12px!important;padding-bottom:4px!important}
 .ep2-head .ep2-acts{margin-top:-8px;padding-top:0}
+/* review 27.11: summary as rows — label on the left, value on the right */
+.ep2-sum{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))!important;gap:0 32px!important;padding:4px 24px 12px!important}
+.ep2-sum .ep2-kv{flex-direction:row!important;align-items:center;gap:12px!important;min-height:32px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ep2-sum .ep2-kv .k{flex:0 0 128px;font:400 13px/20px Roboto!important;color:rgba(0,0,0,.54)}
+.ep2-sum .ep2-kv .v{flex:1;min-width:0;font:400 14px/20px Roboto}
+.ep2-sum .ep2-kv .v .ep2-mono{min-width:0}
+/* panel: header, summary and tabs never shrink; only the body scrolls (long titles used to push the header up) */
+#egDrawer>.ep2-head,#egDrawer>.ep2-sum,#egDrawer>.ep2-tabbar,#epPage>.ep2-head,#epPage>.ep2-sum,#epPage>.ep2-tabbar{flex:none!important}
+#egDrawer>.ep2-body{flex:1 1 0!important;min-height:0!important;overflow:auto!important}
 </style>
 </head>
 <body>
