@@ -5,7 +5,7 @@ Goal: inventory what each entity page contains and find inconsistencies, as the 
 
 ## Structure
 - `audit.md` — the audit: entity × block matrix, inconsistencies, priorities.
-- `screenshots/` — screenshots from a live instance, named `<entity>-<tab>.png`.
+- `screenshots/` — screenshots from a live instance, named `<entity>-<surface>.jpg`.
 
 ## Scope
 Device, Asset, Entity View, Customer, User, Edge, Dashboard, Rule chain, Device profile, Asset profile, and other entities with a details page.
