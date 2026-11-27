@@ -8897,6 +8897,17 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epe-bar .mdc-button{height:28px!important;border-radius:8px!important;padding:0 12px!important;font-size:13px!important}
 .epe-bar .mdc-button .mat-mdc-button-persistent-ripple,.epe-bar .mdc-button .mat-focus-indicator{border-radius:8px!important}
 .epe-bar .epe-more{width:32px!important;height:32px!important;padding:4px!important}
+/* review 27.11: E / F — list toolbar buttons in the same style as the action bar (28px, 8px radius) */
+.tb-root.ep-ef #epTbRight .mdc-button,.tb-root.ep-ef #epTbLeft .mdc-button{height:28px!important;border-radius:8px!important;padding:0 12px!important;font-size:13px!important}
+.tb-root.ep-ef #epTbRight .mdc-button .mat-mdc-button-persistent-ripple,.tb-root.ep-ef #epTbRight .mdc-button .mat-focus-indicator{border-radius:8px!important}
+.tb-root.ep-ef #epTbRight .mdc-button .mat-icon{font-size:18px!important;width:18px!important;height:18px!important}
+/* review 27.11: C — white body, sections as rows separated by 6px grey dividers; page header gets more top padding */
+.eg-pagecard[data-ver="c"] .ep2-cbody.epd-body{background:#fff!important;padding:0!important;gap:0!important}
+.eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;max-width:none!important}
+.eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec+.epd-sec{border-top:6px solid #f5f5f5!important}
+.eg-pagecard.ep2-page .epd-head.epe-head{padding-top:20px!important}
+/* review 27.11: side navigation (C) uses the platform green */
+.ep2-vnav a.active{color:var(--tb-primary-500,#00695c)!important;background:rgba(0,105,92,.08)!important;border-left-color:var(--tb-primary-500,#00695c)!important}
 </style>
 </head>
 <body>
@@ -9641,7 +9652,7 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
 var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
 function V(){var v=S.ver||"e",ok=S.screen==="page"?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
-function ROWS(){var v=V();return v==="d"||v==="e"||v==="f"}
+function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
    Details (+ entity-specific config as sub-views) · Data · Alarms · Relations · Activity; a group with one member takes that member's name */
@@ -9816,6 +9827,9 @@ function bodyD(r){var list=TABS(),g=curGroup(list),first=g===list[0];
 function renderDrawerD(r){var dr=$("#egDrawer"),list=TABS();
   dr.innerHTML=HEAD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
 function renderPageD(r){var p=$("#epPage"),list=TABS();
+  if(V()==="c"){var all=cFlat(),cur=all.indexOf(S.gtab)>=0?S.gtab:all[0];S.gtab=cur;
+    p.innerHTML=headE(r,true)+'<div class="ep2-cnav epc-nav"><nav class="ep2-vnav">'+all.map(function(n){return '<a data-gtab="'+n+'" class="'+(n===cur?'active':'')+'">'+n+'</a>'}).join("")+'</nav><div class="ep2-cbody ep-body epd-body">'+memberD(cur,r)+'</div></div>';
+    $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","c");return}
   p.innerHTML=HEAD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
   $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",V())}
 document.addEventListener("click",function(ev){var t=ev.target;if(!ROWS())return;
@@ -9840,6 +9854,8 @@ function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
 function fTabs(){return grpTabs("Overview",FGRP,[])}
 function TABS(){var v=V();return v==="e"?eTabs():v==="f"?fTabs():gTabs()}
 function HEAD(r,page){return V()==="d"?headD(r,page):headE(r,page)}
+/* review 27.11: C · Side nav — header and actions as in E, no summary strip, one flat list of sections (no group captions), details as rows */
+function cFlat(){return [].concat.apply([],cNav().map(function(g){return g[1]}))}
 /* actions under the title: [buttons…], the first one filled when it is the entity's main task; the rest go to ⋮ */
 var BAR={device:["Check connectivity","Manage credentials","Manage owner and groups"],asset:["Manage owner and groups"],deviceProfile:["Make device profile default","Export device profile"],assetProfile:["Make asset profile default","Export asset profile"],
   customer:["Manage users","Manage devices","Manage assets"],user:["Login as Customer User","Disable User Account","Manage owner and groups"],role:[],integration:[],converter:["Export converter"],calcField:["Export"],
@@ -9892,7 +9908,7 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="e"||V()==="f");root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}

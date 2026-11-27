@@ -384,3 +384,14 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epe-bar .mdc-button{height:28px!important;border-radius:8px!important;padding:0 12px!important;font-size:13px!important}
 .epe-bar .mdc-button .mat-mdc-button-persistent-ripple,.epe-bar .mdc-button .mat-focus-indicator{border-radius:8px!important}
 .epe-bar .epe-more{width:32px!important;height:32px!important;padding:4px!important}
+/* review 27.11: E / F — list toolbar buttons in the same style as the action bar (28px, 8px radius) */
+.tb-root.ep-ef #epTbRight .mdc-button,.tb-root.ep-ef #epTbLeft .mdc-button{height:28px!important;border-radius:8px!important;padding:0 12px!important;font-size:13px!important}
+.tb-root.ep-ef #epTbRight .mdc-button .mat-mdc-button-persistent-ripple,.tb-root.ep-ef #epTbRight .mdc-button .mat-focus-indicator{border-radius:8px!important}
+.tb-root.ep-ef #epTbRight .mdc-button .mat-icon{font-size:18px!important;width:18px!important;height:18px!important}
+/* review 27.11: C — white body, sections as rows separated by 6px grey dividers; page header gets more top padding */
+.eg-pagecard[data-ver="c"] .ep2-cbody.epd-body{background:#fff!important;padding:0!important;gap:0!important}
+.eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;max-width:none!important}
+.eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec+.epd-sec{border-top:6px solid #f5f5f5!important}
+.eg-pagecard.ep2-page .epd-head.epe-head{padding-top:20px!important}
+/* review 27.11: side navigation (C) uses the platform green */
+.ep2-vnav a.active{color:var(--tb-primary-500,#00695c)!important;background:rgba(0,105,92,.08)!important;border-left-color:var(--tb-primary-500,#00695c)!important}
