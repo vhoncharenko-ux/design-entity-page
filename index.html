@@ -8842,6 +8842,12 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .tb-root.ep-new .eg-screen[data-eg="list"] .tb-entity-table-content>mat-toolbar.mat-mdc-table-toolbar{padding-left:12px!important}
 /* review 27.11: the Entity window stays above Variants & modes if they meet */
 .ep-entwin{z-index:2147483000!important}
+/* review 27.11: D — the Arguments table sits flush in its section: no inner frame, no extra row padding; columns line up with the section's 16px */
+.epd-sec .epd-row.epd-full:has(>.ep-args){padding:0!important}
+.epd-sec .ep-args{border:0!important;border-radius:0!important;padding:0 0 4px!important}
+.epd-sec .ep-args :is(th,td):first-child{padding-left:16px!important}
+.epd-sec .ep-args :is(th,td):last-child{padding-right:8px!important}
+.epd-sec .ep-args .ep-addarg{margin:8px 16px 8px!important}
 </style>
 </head>
 <body>
