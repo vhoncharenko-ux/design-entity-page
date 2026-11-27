@@ -14,13 +14,14 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",screen:"panel",row:0,tab:0,edit:"0",insp:"",fold:0,size:"full"};
+var DEF={ent:"device",ver:"a",screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;if(!S.ver)S.ver="a";
+function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1}
 window.egS=function(){return S};window.egSave=save;
 function E(){return ENT[S.ent]}
 function rec(){var e=E();return e.rows[S.row]||e.rows[0]}
@@ -39,7 +40,7 @@ function setMenu(){var e=E(),sn=$("mat-sidenav.tb-site-sidenav");if(!sn)return;
   var mt=tg.parentNode,ul=mt.querySelector(":scope>ul.tb-menu-toggle-list");if(mt.classList.contains("eg-open"))return;
   mt.classList.add("eg-open");tg.classList.add("tb-toggled");var ic=tg.querySelector(".tb-toggle-icon");if(ic)ic.classList.add("tb-toggled");
   if(ul){ul.classList.add("tb-toggled");if(!sn.classList.contains("tb-collapsed"))ul.style.height=(ul.children.length*40)+"px"}}
-window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;S.tab=0;S.edit="0";S.screen="list";save();show()}};
+window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;resetTabs();S.screen="list";save();show()}};
 function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="ep-csep">›</span>';
   var c=e.crumb.map(function(x,i){return i<e.crumb.length-1||S.screen==="page"?'<span class="ep-crumb" data-ep="back">'+x+'</span>':'<span>'+x+'</span>'}).join(sep);
   t.innerHTML=c+(S.screen==="page"?sep+'<span>'+r.n+'</span>':'')}
@@ -74,7 +75,7 @@ function renderList(){var e=E();
 /* ================================================================
    ENTITY DETAILS — one renderer for the side panel and the details page
    ================================================================ */
-var ED=function(){return S.edit==="1"};
+var EDF=false;function ED(){return EDF}
 function q(v){return String(v==null?"":v).replace(/"/g,"&quot;")}
 function hint(h){return h&&ED()?'<div class="ep-hint">'+h+'</div>':''}
 function fldF(l,v,h){if(ED())return '<div class="eg-ofield eg-ofin"><label'+(v?'':' class="ph"')+'>'+l+'</label><input class="v" value="'+q(v)+'" placeholder="'+(v?'':l.replace(/\*$/,""))+'"></div>'+hint(h);
@@ -102,6 +103,9 @@ function detailsBody(r,page){var e=E();
   var acts=ED()?'':e.acts.map(function(row){var h=row.map(function(a){return actBtn(a,page)}).join("");return h?'<div class="ep-acts">'+h+'</div>':''}).join("");
   return acts+'<div class="ep-form">'+e.fields(r).map(field).join("")+'</div>'}
 
+function telOf(r){return {energy:[["power","2.41 kW"],["voltage","229.8 V"],["current","10.5 A"],["energyToday","18.6 kWh"]],thermo:[["temperature","22.4"],["targetTemperature","22"],["humidity","41"]],
+    air:[["co2","612"],["temperature","23.1"],["humidity","38"],["tvoc","118"]],gw:[["connectedDevices","14"],["msgCount","3,482"],["cpuUsage","23 %"]],
+    truck:[["latitude","50.4501"],["longitude","30.5234"],["cargoTemperature","-18.2"],["doorOpen","false"]],room:[["temperature","22.8"],["occupancy","4"]],tank:[["depth","1.42"],["fillLevelPercent","63"]]}[r.kind]||[];}
 /* the other tabs: demo tables in the platform's entity-table look (kit: eg-td*) */
 function tabDemo(name,r){var e=E();
   var sel=function(lbl,val){return '<label class="eg-tdsel"><span class="l">'+lbl+'</span><span class="v">'+val+'</span>'+mi("arrow_drop_down")+'</label>'};
@@ -114,9 +118,7 @@ function tabDemo(name,r){var e=E();
       :'<div class="eg-tdempty">'+(empty||"No data")+'</div>')+
       '<div class="eg-tdfoot">'+(rows.length?'1 – '+rows.length+' of '+rows.length:'0 of 0')+'</div></div>'};
   var std=ibtn("refresh","Refresh"),act=r.st!==0,T=name.toLowerCase(),nm=r.n;
-  var TEL={energy:[["power","2.41 kW"],["voltage","229.8 V"],["current","10.5 A"],["energyToday","18.6 kWh"]],thermo:[["temperature","22.4"],["targetTemperature","22"],["humidity","41"]],
-    air:[["co2","612"],["temperature","23.1"],["humidity","38"],["tvoc","118"]],gw:[["connectedDevices","14"],["msgCount","3,482"],["cpuUsage","23 %"]],
-    truck:[["latitude","50.4501"],["longitude","30.5234"],["cargoTemperature","-18.2"],["doorOpen","false"]],room:[["temperature","22.8"],["occupancy","4"]],tank:[["depth","1.42"],["fillLevelPercent","63"]]}[r.kind]||[];
+  var TEL=telOf(r);
   if(T==="attributes")return frame("Attributes",sel("Attributes scope","Server attributes")+ibtn("add","Add attribute")+ibtn("search","Search")+std,["Last update time","Key","Value"],
     S.ent==="device"?[[tm(1),"active",String(act)],[tm(2),"lastActivityTime",act?"1795767720000":"1795501920000"],[tm(64),"lastConnectTime","1795498200000"],[tm(65),"lastDisconnectTime","1795501980000"]]:
     S.ent==="edge"?[[tm(1),"active","true"],[tm(3),"edgeVersion","4.4.0"],[tm(4320),"lastSyncTime","1795271020000"]]:
@@ -142,16 +144,18 @@ function tabDemo(name,r){var e=E();
 function tabsNav(cls){return '<div class="eg-tabsbar"><button class="eg-tabarrow" data-tarr="-1" tabindex="-1">'+mi("chevron_left")+'</button><nav class="'+cls+'">'+E().tabs.map(function(t,i){return '<a data-tab="'+i+'"'+(i===S.tab?' class="active"':'')+'>'+t+'</a>'}).join("")+'</nav><button class="eg-tabarrow" data-tarr="1" tabindex="-1">'+mi("chevron_right")+'</button></div>'}
 function editFabs(){return '<button class="ep-fab ep-fab-ok is-disabled" title="Apply changes" data-ep="apply">'+mi("done")+'</button><button class="ep-fab" title="Decline changes" data-ep="decline">'+mi("close")+'</button>'}
 function bodyHtml(r,page){return S.tab===0||ED()?detailsBody(r,page):'<div class="ep-tabbody">'+tabDemo(E().tabs[S.tab],r)+'</div>'}
-function renderDrawer(r){var dr=$("#egDrawer"),e=E();
+function renderDrawer(r){EDF=S.edit==="1";var dr=$("#egDrawer"),e=E();
   dr.innerHTML='<header class="tb-details-header"><div class="tb-details-titles"><span class="tb-details-title">'+r.n+'</span><span class="tb-details-sub">'+e.sub+'</span></div><span class="flex-1"></span>'+
     (ED()?editFabs():'<button class="tb-help-btn" title="Go to help page">'+mi("help")+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button><button class="ep-fab ep-fab-edit" title="Edit '+e.name.toLowerCase()+'" data-ep="edit">'+mi("edit")+'</button>')+'</header>'+
     (ED()?'':tabsNav("tb-details-tabs"))+'<div class="tb-details-body ep-body">'+bodyHtml(r,false)+'</div>';
   dr.classList.toggle("ep-editing",ED())}
-function renderPage(r){var p=$("#epPage"),e=E();
+function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
   p.innerHTML='<header class="tb-page-head"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Back" data-ep="back">'+mi("arrow_back")+'</button><div class="tb-page-titles"><div class="ep-ttl"><h2 class="tb-page-h2">'+r.n+'</h2>'+(ED()?'':'<button class="tb-help-btn ep-help-inline" title="Go to help page">'+mi("help")+'</button>')+'</div><span class="tb-page-sub">'+e.sub+'</span></div><span class="flex-1"></span>'+
     (ED()?editFabs():'<button class="ep-fab ep-fab-edit" title="Edit '+e.name.toLowerCase()+'" data-ep="edit">'+mi("edit")+'</button>')+'</header>'+
     (ED()?'':tabsNav("tb-page-tabs"))+'<div class="tb-page-body ep-body">'+bodyHtml(r,true)+'</div>';
   $(".eg-pagecard").classList.toggle("ep-editing",ED())}
+
+/* @@V2@@ */
 
 /* ================================================================
    ROUTING
@@ -162,11 +166,12 @@ function show(){
   $(".tb-main").setAttribute("data-screen",pg?"page":"list");
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
-  if(S.screen==="panel"){renderDrawer(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
+  var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
+  if(S.screen==="panel"){(NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
-  if(pg)renderPage(r);
+  if(pg)(NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();setTimeout(syncArrows,30)}
+  renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0)}
 function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
 window.epGoList=function(){S.edit="0";go("list")};
 
@@ -180,11 +185,11 @@ addEventListener("resize",function(){clearTimeout(window.__epR);window.__epR=set
 document.addEventListener("click",function(ev){var t=ev.target;
   if(t.closest(".pd,.pd-pop"))return;
   var row=t.closest("#egTable mat-row");
-  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");S.tab=0;S.edit="0";go("panel");return}
+  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");resetTabs();go("panel");return}
   var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
   var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
   var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");
-    if(a==="close"){$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
+    if(a==="close"){S.editSec=-1;$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
     if(a==="edit"){S.edit="1";save();show();return}
     if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
     if(a==="back"){go("list");return}}
@@ -198,7 +203,7 @@ document.addEventListener("click",function(ev){var t=ev.target;
    ================================================================ */
 var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
-  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">Entity</div>'+ENT_ORDER.map(function(g){return '<div class="pd-seg ep-wrap"><span class="k">'+g[0]+'</span><span class="pd-segs">'+g[1].map(function(k){return '<button data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")+'</span></div>'}).join("")+'<div class="ep-dgrp">View</div>')})();
+  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">Entity</div>'+ENT_ORDER.map(function(g){return '<div class="pd-seg ep-wrap"><span class="k">'+g[0]+'</span><span class="pd-segs">'+g[1].map(function(k){return '<button data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")+'</span></div>'}).join("")+'<div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button></span></div>')})();
 function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("open")})}
 window.egClosePops=closePops;
 function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
@@ -206,12 +211,13 @@ function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.
 function renderControls(){
   pd.classList.add("designer");pd.classList.toggle("folded",!!S.fold);
   $('[data-pd="spacing"]').classList.toggle("on",S.insp==="spacing");$('[data-pd="styles"]').classList.toggle("on",S.insp==="styles");
-  $$(".pd-segs [data-val]").forEach(function(x){var on=String(S[x.getAttribute("data-pd")])===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]),on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
-    if(a==="ent"){S.ent=v;S.row=0;S.tab=0;S.edit="0";if(S.screen==="list")S.screen="panel";save();show();return}
+    if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
-    if(a==="edit"){S.edit=v;if(v==="1"&&S.screen==="list")S.screen="panel";if(v==="1")S.tab=0;save();show();return}
+    if(a==="ver"){S.ver=v;resetTabs();save();show();return}
+    if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
   if(a==="task"){var tp=$("#pdTaskPop");if(tp.classList.contains("open"))closePops();else openPop(tp,b);return}

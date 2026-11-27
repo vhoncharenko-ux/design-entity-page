@@ -8556,6 +8556,84 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* the side panel starts under the router tabs (All / Groups), as on the platform; the edge kit lifts it by 48px */
 #egDrawer.tb-details-drawer{top:0!important}
 .ep-perm .eg-ofield{width:100%;display:block}
+/* ================================================================
+   NEW VERSIONS (A / B / C)
+   ================================================================ */
+/* header: identity + actions (P1) */
+.ep2-head{display:flex;align-items:flex-start;gap:8px;padding:16px 12px 8px 24px;background:#fff}
+.ep2-back{margin:4px 0 0 -16px}
+.ep2-titles{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ep2-title{margin:0;font:400 24px/32px Roboto;color:rgba(0,0,0,.87);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.ep2-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep2-chips .status{height:24px!important;line-height:24px!important;font-size:13px!important;padding:0 10px!important}
+.ep2-type{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:rgba(0,0,0,.06);font:500 12px/24px Roboto;color:rgba(0,0,0,.6)}
+.ep2-def{background:rgba(48,86,128,.1);color:var(--mat-sys-primary,#305680)}
+.ep2-acts{display:flex;align-items:center;gap:4px;flex:none;padding-top:2px}
+.ep2-acts .mdc-button{height:36px;margin-right:4px}
+.ep2-acts .mat-icon{color:rgba(0,0,0,.6)}
+.ep2-mbtn .mat-icon{margin:0 -6px 0 2px!important;color:inherit!important}
+/* summary: key-value strip, stays above the tabs (P2) */
+.ep2-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px 24px;padding:8px 24px 16px;background:#fff}
+.ep2-kv{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ep2-kv .k{font:400 12px/16px Roboto;color:rgba(0,0,0,.54)}
+.ep2-kv .v{font:400 14px/20px Roboto;color:rgba(0,0,0,.87);display:flex;align-items:center;gap:2px;min-height:20px;overflow-wrap:anywhere}
+.ep2-kv .v .status{height:24px!important;line-height:24px!important;font-size:13px!important}
+.ep2-none{color:rgba(0,0,0,.38)}
+.ep2-mono{font:400 13px/20px "Roboto Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep2-copy{width:28px!important;height:28px!important;padding:2px!important;flex:none}
+.ep2-copy .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.54)}
+/* tabs: one row, no scroll (P3) */
+.ep2-tabbar{border-bottom:1px solid rgba(0,0,0,.12);background:#fff;position:relative;z-index:2}
+.ep2-tabs{display:flex!important;padding:0 12px!important;border:0!important;box-shadow:none!important;overflow:hidden;height:48px}
+.ep2-tabs>a{flex:none}
+.ep2-moretab{display:inline-flex;align-items:center;gap:2px;padding:0 16px;font:500 14px Roboto;color:rgba(0,0,0,.6);cursor:pointer;flex:none}
+.ep2-moretab .mat-icon{font-size:20px;width:20px;height:20px}
+.ep2-subs{margin:0 0 12px}
+/* body + sections with inline edit (P4, P6) */
+.ep2-body{background:#f5f5f5!important;padding:16px!important;display:flex!important;flex-direction:column;gap:16px}
+.ep2-sec{padding:16px 20px!important;gap:0!important;box-shadow:none!important;border:1px solid rgba(0,0,0,.08)}
+.ep2-sec.editing{border-color:var(--mat-sys-primary,#305680);box-shadow:0 0 0 1px var(--mat-sys-primary,#305680)!important}
+.ep2-sech{display:flex;align-items:center;min-height:36px;margin-bottom:8px}
+.ep2-sech .tb-form-panel-title{margin:0!important}
+.ep2-edit .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;margin-right:6px}
+.ep2-kvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px 24px}
+.ep2-full{grid-column:1/-1}
+.ep2-secb.ep-form{margin-top:0}
+.ep2-secf{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.ep2-blk{display:flex;flex-direction:column;gap:8px}
+.ep2-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ep2-tile{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.ep2-tile .k{font:400 12px Roboto;color:rgba(0,0,0,.54)}
+.ep2-tile .v{font:500 22px/28px Roboto;color:rgba(0,0,0,.87)}
+/* panel: no FAB, the header carries the actions */
+#egDrawer .ep2-head{padding-top:20px}
+/* page: full width (P5) */
+.eg-pagecard.ep2-page{max-width:none!important;height:100%!important;max-height:none;display:flex;flex-direction:column;overflow:hidden}
+.eg-pagecard.ep2-page #epPage{display:flex;flex-direction:column;min-height:0;flex:1;width:100%}
+.eg-pagecard.ep2-page .ep2-body{flex:1;overflow:auto}
+.eg-pagecard.ep2-page[data-ver="a"] .ep2-body>.ep2-sec,.eg-pagecard.ep2-page[data-ver="a"] .ep2-body>.eg-tdframe{max-width:1200px}
+/* B: two columns — data on the left, details on the right (Stripe) */
+.ep2-cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;border-top:1px solid rgba(0,0,0,.12)}
+.ep2-main{display:flex;flex-direction:column;min-height:0;min-width:0}
+.ep2-mainb{flex:1;overflow:auto;background:#f5f5f5;padding:16px;display:flex;flex-direction:column;gap:16px}
+.ep2-side{border-left:1px solid rgba(0,0,0,.12);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px;background:#fafafa}
+.ep2-side .ep2-kvgrid{grid-template-columns:1fr}
+.ep2-side .ep2-sec{background:#fff}
+/* C: side navigation for every section */
+.ep2-cnav{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr);border-top:1px solid rgba(0,0,0,.12)}
+.ep2-vnav{border-right:1px solid rgba(0,0,0,.12);padding:8px 0;overflow:auto;background:#fff}
+.ep2-vgrp{font:500 11px/16px Roboto;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.45);padding:16px 24px 6px}
+.ep2-vnav a{display:block;padding:8px 24px;font:400 14px/20px Roboto;color:rgba(0,0,0,.76);cursor:pointer;border-left:3px solid transparent}
+.ep2-vnav a:hover{background:rgba(0,0,0,.04)}
+.ep2-vnav a.active{color:var(--mat-sys-primary,#305680);background:rgba(48,86,128,.08);border-left-color:var(--mat-sys-primary,#305680);font-weight:500}
+.ep2-cbody{overflow:auto;background:#f5f5f5;padding:16px;display:flex;flex-direction:column;gap:16px}
+/* menus: Delete is red and last (Primer) */
+.ep2-menu .ep2-danger,.ep2-menu .ep2-danger .mat-icon{color:#d12730!important}
+.ep2-menu .ep2-noic{display:inline-block;width:24px}
+.ep2-menu{min-width:220px!important}
+.ep2-head h2.ep2-title{font:400 24px/32px Roboto!important;letter-spacing:0!important}
+.ep2-subs{align-self:flex-start}
+.ep2-vnav a{border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none}
 </style>
 </head>
 <body>
@@ -8646,6 +8724,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
   <div class="pd-pop pd-task" id="pdTaskPop"><h6>Task</h6><div class="pd-task-body">
 <p><b>Контекст.</b><br>Entity page — сторінка окремої сутності (device, asset, customer, edge…). Зараз це одна й та сама панель деталей: бокова над списком або «Open details page» у картці фіксованої ширини.</p>
 <p><b>Цей екран.</b><br>Baseline: entity pages (Device, Asset, Customer, User, Edge, профілі, Role, Integration, Converter, Calculated field — перемикач в A/B) так, як вони виглядають на thingsboard.cloud (PE) станом на 27.11.2026. Від нього робимо варіанти уніфікованої entity page.</p>
+<p><b>Нова версія.</b><br>A/B → Version: A · Summary (рекомендовано), B · Columns, C · Side nav; Current — як зараз. Принципи і джерела — research.md.</p>
 <p><b>Що не так зараз.</b><br>Див. audit.md у репо: таби ховаються за стрілками, стіна однакових кнопок, Delete посеред ряду, edit mode ховає таби і дії, details page не використовує ширину.</p>
 </div></div>
 </div>
@@ -9117,19 +9196,38 @@ var ENT={
    {n:"Plant-Kyiv-02",t:"Factory",lbl:"Kyiv",key:"4c2a19e0-7b31-4f0e-a9d2-31c6e8b70f14",sec:"q8w3e5r7t9y1u2i4o6p8",c:"2026-11-02 09:41:12",cust:"My New Customer",gr:["Factories"]}]}
 };
 
+/* ================================================================
+   NEW VERSIONS (A / B / C): per-entity header actions and summary (research.md, P1–P2)
+   primary: buttons in the header; sum: key-value summary above the tabs ([label, value, kind])
+   ================================================================ */
+var EXT={
+ device:{primary:["Check connectivity"],sum:function(r){return [["Device profile",r.p,"link"],["Customer",r.cust],["Label",r.lbl],["Gateway",r.gw?"Yes":"No"]]}},
+ asset:{primary:[],sum:function(r){return [["Asset profile",r.p,"link"],["Customer",r.cust],["Label",r.lbl]]}},
+ deviceProfile:{primary:[],sum:function(r){return [["Profile type",r.pt],["Transport type",r.tt],["Default",r.def?"Yes":"No"]]}},
+ assetProfile:{primary:[],sum:function(r){return [["Default",r.def?"Yes":"No"],["Description",r.desc]]}},
+ customer:{primary:[],sum:function(r){return [["Email",r.email],["Location",[r.city,r.country].filter(Boolean).join(", ")],["Parent customer",r.parent,"link"]]}},
+ user:{primary:["Login as Customer User"],sum:function(r){return [["Name",[r.fn,r.ln].filter(Boolean).join(" ")],["Customer",r.cust,"link"],["Groups",(r.gr||[]).join(", ")]]}},
+ role:{primary:[],sum:function(r){return [["Role type",r.rt],["Operations",(r.ops||[]).length+""]]}},
+ integration:{primary:[],sum:function(r){return [["Type",r.t],["Status",r.st,"istatus"],["Uplink converter",r.up,"link"]]}},
+ converter:{primary:[],sum:function(r){return [["Type",r.t],["Integration type",r.it]]}},
+ calcField:{primary:[],sum:function(r){return [[r.et,r.e,"link"],["Type",r.t],["Output key",r.key]]}},
+ edge:{primary:["Sync Edge"],sum:function(r){return [["Edge type",r.t],["Customer",r.cust],["Label",r.lbl]]}}
+};
+
 Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-"+i})});
 
 /* ================================================================
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",screen:"panel",row:0,tab:0,edit:"0",insp:"",fold:0,size:"full"};
+var DEF={ent:"device",ver:"a",screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;if(!S.ver)S.ver="a";
+function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1}
 window.egS=function(){return S};window.egSave=save;
 function E(){return ENT[S.ent]}
 function rec(){var e=E();return e.rows[S.row]||e.rows[0]}
@@ -9148,7 +9246,7 @@ function setMenu(){var e=E(),sn=$("mat-sidenav.tb-site-sidenav");if(!sn)return;
   var mt=tg.parentNode,ul=mt.querySelector(":scope>ul.tb-menu-toggle-list");if(mt.classList.contains("eg-open"))return;
   mt.classList.add("eg-open");tg.classList.add("tb-toggled");var ic=tg.querySelector(".tb-toggle-icon");if(ic)ic.classList.add("tb-toggled");
   if(ul){ul.classList.add("tb-toggled");if(!sn.classList.contains("tb-collapsed"))ul.style.height=(ul.children.length*40)+"px"}}
-window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;S.tab=0;S.edit="0";S.screen="list";save();show()}};
+window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;resetTabs();S.screen="list";save();show()}};
 function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="ep-csep">›</span>';
   var c=e.crumb.map(function(x,i){return i<e.crumb.length-1||S.screen==="page"?'<span class="ep-crumb" data-ep="back">'+x+'</span>':'<span>'+x+'</span>'}).join(sep);
   t.innerHTML=c+(S.screen==="page"?sep+'<span>'+r.n+'</span>':'')}
@@ -9183,7 +9281,7 @@ function renderList(){var e=E();
 /* ================================================================
    ENTITY DETAILS — one renderer for the side panel and the details page
    ================================================================ */
-var ED=function(){return S.edit==="1"};
+var EDF=false;function ED(){return EDF}
 function q(v){return String(v==null?"":v).replace(/"/g,"&quot;")}
 function hint(h){return h&&ED()?'<div class="ep-hint">'+h+'</div>':''}
 function fldF(l,v,h){if(ED())return '<div class="eg-ofield eg-ofin"><label'+(v?'':' class="ph"')+'>'+l+'</label><input class="v" value="'+q(v)+'" placeholder="'+(v?'':l.replace(/\*$/,""))+'"></div>'+hint(h);
@@ -9211,6 +9309,9 @@ function detailsBody(r,page){var e=E();
   var acts=ED()?'':e.acts.map(function(row){var h=row.map(function(a){return actBtn(a,page)}).join("");return h?'<div class="ep-acts">'+h+'</div>':''}).join("");
   return acts+'<div class="ep-form">'+e.fields(r).map(field).join("")+'</div>'}
 
+function telOf(r){return {energy:[["power","2.41 kW"],["voltage","229.8 V"],["current","10.5 A"],["energyToday","18.6 kWh"]],thermo:[["temperature","22.4"],["targetTemperature","22"],["humidity","41"]],
+    air:[["co2","612"],["temperature","23.1"],["humidity","38"],["tvoc","118"]],gw:[["connectedDevices","14"],["msgCount","3,482"],["cpuUsage","23 %"]],
+    truck:[["latitude","50.4501"],["longitude","30.5234"],["cargoTemperature","-18.2"],["doorOpen","false"]],room:[["temperature","22.8"],["occupancy","4"]],tank:[["depth","1.42"],["fillLevelPercent","63"]]}[r.kind]||[];}
 /* the other tabs: demo tables in the platform's entity-table look (kit: eg-td*) */
 function tabDemo(name,r){var e=E();
   var sel=function(lbl,val){return '<label class="eg-tdsel"><span class="l">'+lbl+'</span><span class="v">'+val+'</span>'+mi("arrow_drop_down")+'</label>'};
@@ -9223,9 +9324,7 @@ function tabDemo(name,r){var e=E();
       :'<div class="eg-tdempty">'+(empty||"No data")+'</div>')+
       '<div class="eg-tdfoot">'+(rows.length?'1 – '+rows.length+' of '+rows.length:'0 of 0')+'</div></div>'};
   var std=ibtn("refresh","Refresh"),act=r.st!==0,T=name.toLowerCase(),nm=r.n;
-  var TEL={energy:[["power","2.41 kW"],["voltage","229.8 V"],["current","10.5 A"],["energyToday","18.6 kWh"]],thermo:[["temperature","22.4"],["targetTemperature","22"],["humidity","41"]],
-    air:[["co2","612"],["temperature","23.1"],["humidity","38"],["tvoc","118"]],gw:[["connectedDevices","14"],["msgCount","3,482"],["cpuUsage","23 %"]],
-    truck:[["latitude","50.4501"],["longitude","30.5234"],["cargoTemperature","-18.2"],["doorOpen","false"]],room:[["temperature","22.8"],["occupancy","4"]],tank:[["depth","1.42"],["fillLevelPercent","63"]]}[r.kind]||[];
+  var TEL=telOf(r);
   if(T==="attributes")return frame("Attributes",sel("Attributes scope","Server attributes")+ibtn("add","Add attribute")+ibtn("search","Search")+std,["Last update time","Key","Value"],
     S.ent==="device"?[[tm(1),"active",String(act)],[tm(2),"lastActivityTime",act?"1795767720000":"1795501920000"],[tm(64),"lastConnectTime","1795498200000"],[tm(65),"lastDisconnectTime","1795501980000"]]:
     S.ent==="edge"?[[tm(1),"active","true"],[tm(3),"edgeVersion","4.4.0"],[tm(4320),"lastSyncTime","1795271020000"]]:
@@ -9251,16 +9350,133 @@ function tabDemo(name,r){var e=E();
 function tabsNav(cls){return '<div class="eg-tabsbar"><button class="eg-tabarrow" data-tarr="-1" tabindex="-1">'+mi("chevron_left")+'</button><nav class="'+cls+'">'+E().tabs.map(function(t,i){return '<a data-tab="'+i+'"'+(i===S.tab?' class="active"':'')+'>'+t+'</a>'}).join("")+'</nav><button class="eg-tabarrow" data-tarr="1" tabindex="-1">'+mi("chevron_right")+'</button></div>'}
 function editFabs(){return '<button class="ep-fab ep-fab-ok is-disabled" title="Apply changes" data-ep="apply">'+mi("done")+'</button><button class="ep-fab" title="Decline changes" data-ep="decline">'+mi("close")+'</button>'}
 function bodyHtml(r,page){return S.tab===0||ED()?detailsBody(r,page):'<div class="ep-tabbody">'+tabDemo(E().tabs[S.tab],r)+'</div>'}
-function renderDrawer(r){var dr=$("#egDrawer"),e=E();
+function renderDrawer(r){EDF=S.edit==="1";var dr=$("#egDrawer"),e=E();
   dr.innerHTML='<header class="tb-details-header"><div class="tb-details-titles"><span class="tb-details-title">'+r.n+'</span><span class="tb-details-sub">'+e.sub+'</span></div><span class="flex-1"></span>'+
     (ED()?editFabs():'<button class="tb-help-btn" title="Go to help page">'+mi("help")+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button><button class="ep-fab ep-fab-edit" title="Edit '+e.name.toLowerCase()+'" data-ep="edit">'+mi("edit")+'</button>')+'</header>'+
     (ED()?'':tabsNav("tb-details-tabs"))+'<div class="tb-details-body ep-body">'+bodyHtml(r,false)+'</div>';
   dr.classList.toggle("ep-editing",ED())}
-function renderPage(r){var p=$("#epPage"),e=E();
+function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
   p.innerHTML='<header class="tb-page-head"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Back" data-ep="back">'+mi("arrow_back")+'</button><div class="tb-page-titles"><div class="ep-ttl"><h2 class="tb-page-h2">'+r.n+'</h2>'+(ED()?'':'<button class="tb-help-btn ep-help-inline" title="Go to help page">'+mi("help")+'</button>')+'</div><span class="tb-page-sub">'+e.sub+'</span></div><span class="flex-1"></span>'+
     (ED()?editFabs():'<button class="ep-fab ep-fab-edit" title="Edit '+e.name.toLowerCase()+'" data-ep="edit">'+mi("edit")+'</button>')+'</header>'+
     (ED()?'':tabsNav("tb-page-tabs"))+'<div class="tb-page-body ep-body">'+bodyHtml(r,true)+'</div>';
   $(".eg-pagecard").classList.toggle("ep-editing",ED())}
+
+/* ================================================================
+   NEW VERSIONS (research.md): A · summary + grouped tabs (panel and page) · B · two columns (page) · C · side navigation (page)
+   P1 header = identity + 1–2 actions + Manage ▾ + ⋮ (Delete last, red) · P2 summary with ID + copy · P3 ≤ 7 tabs, one row,
+   siblings merged with a segmented switch · P4 edit in place per section · P5 panel = quick look, page = full width · P6 same blocks
+   ================================================================ */
+function V(){return S.ver||"a"}
+function NEW(){return V()!=="cur"}
+var GRP=[["Data",["Attributes","Latest telemetry"]],["Calculated fields",["Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs"]],["Version control",["Version control"]]];
+var GROUPED={};GRP.forEach(function(g){g[1].forEach(function(n){GROUPED[n]=g[0]})});
+function gTabs(){var t=E().tabs,out=[["Details",["Details"]]];
+  t.forEach(function(n){if(n!=="Details"&&!GROUPED[n])out.push([n,[n]])});
+  GRP.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+var CNAV=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Connections",["Relations","Downlinks"]],["History",["Events","Audit logs","Version control"]]];
+function cNav(){var t=E().tabs,used={},out=[];CNAV.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
+  out.push(["General",t.filter(function(n){return !used[n]})]);
+  CNAV.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+function uuid(){var h=7,k=S.ent+"-"+S.row;for(var i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;var x=function(n,l){var o="";for(var j=0;j<l;j++){h=(Math.imul(h,1103515245)+12345)>>>0;o+="0123456789abcdef"[(h>>>16)%16]}return o};return x(0,8)+"-"+x(0,4)+"-11f1-"+x(0,4)+"-"+x(0,12)}
+/* copy: sentence case, Id → ID, a bare verb gets its object (audit #17, #18) */
+function sc(t){var e=E();t=t.charAt(0)+t.slice(1).toLowerCase();t=t.replace(/\bai\b/g,"AI").replace(/\bid\b/g,"ID").replace(/^login as/,"Log in as");if(/^(Export|Delete)$/.test(t))t+=" "+e.name.toLowerCase();return t}
+var MICON=[[/^Export/,"file_download"],[/^Make .* default/,"flag"],[/^Copy/,"content_copy"],[/^Generate dashboard/,"spark"],[/^Sync/,"sync"],[/^Managed application/,"apps"],[/^Install/,"info_outline"],[/^Disable/,"block"],[/^Login|^Log in/,"login"],[/^Delete/,"delete"]];
+function micon(t){for(var i=0;i<MICON.length;i++)if(MICON[i][0].test(t))return MICON[i][1];return ""}
+function plainAct(a){var t=a.replace(/^[#*]/,"");var m=/^([a-z_]+):(.*)$/.exec(t);return m?m[2]:t}
+function actModel(){var e=E(),x=EXT[S.ent]||{},all=[].concat.apply([],e.acts).map(plainAct),prim=x.primary||[];
+  var mng=all.filter(function(a){return /^Manage /.test(a)});
+  var rest=all.filter(function(a){return a!=="Open details page"&&prim.indexOf(a)<0&&!/^Delete/.test(a)&&!/^Copy .*(Id|key|secret)$/.test(a)&&(mng.length<2||!/^Manage /.test(a))});
+  return {prim:prim,mng:mng.length>=2?mng:[],more:rest,del:all.filter(function(a){return /^Delete/.test(a)})}}
+function menuHtml(items){return items.map(function(it){if(it==="-")return '<div class="tb-hmenu-sep"></div>';var ic=micon(it.t);return '<button class="'+(it.danger?'ep2-danger':'')+'" data-mi="1">'+(ic?icon(ic):'<span class="ep2-noic"></span>')+'<span>'+it.t+'</span></button>'}).join("")}
+function openMenu(anchor,items){closeMenu();var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu";m.innerHTML=menuHtml(items);document.body.appendChild(m);
+  var r=anchor.getBoundingClientRect();m.style.top=Math.min(innerHeight-m.offsetHeight-8,r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px"}
+function closeMenu(){$$(".ep2-menu").forEach(function(m){m.remove()})}
+function menuItems(kind){var am=actModel();
+  if(kind==="manage"){var own=am.mng.filter(function(a){return /owner and groups/.test(a)}),oth=am.mng.filter(function(a){return !/owner and groups/.test(a)});
+    return oth.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}).concat(own.length&&oth.length?["-"]:[]).concat(own.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}))}
+  if(kind==="more")return am.more.map(function(a){return {t:sc(a)}}).concat(am.del.length?["-"]:[]).concat(am.del.map(function(a){return {t:sc(a),danger:1}}));
+  if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});return []}
+function chipsFor(r){var e=E(),h='<span class="ep2-type">'+e.name+'</span>';
+  if(S.ent==="device")h+=tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");
+  if(S.ent==="integration")h+=tbStatus("off",r.st);
+  if(r.def)h+='<span class="ep2-type ep2-def">Default</span>';return h}
+function head2(r,page){var am=actModel();
+  return '<header class="ep2-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+E().title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
+    '<div class="ep2-titles"><h2 class="ep2-title" title="'+q(r.n)+'">'+r.n+'</h2><div class="ep2-chips">'+chipsFor(r)+'</div></div><span class="flex-1"></span>'+
+    '<div class="ep2-acts">'+am.prim.map(function(a){return '<button class="mdc-button mdc-button--outlined">'+(micon(a)?icon(micon(a)):'')+'<span class="mdc-button__label">'+sc(a)+'</span></button>'}).join("")+
+    (am.mng.length?'<button class="mdc-button mdc-button--outlined ep2-mbtn" data-menu="manage"><span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="more">'+mi("more_vert")+'</button>'+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help_outline")+'</button>'+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
+function kvVal(v,kind){if(kind==="state")return tbStatus(v?"ok":"off",v?"Active":"Inactive");if(kind==="istatus")return tbStatus("off",v);
+  if(v==null||v==="")return '<span class="ep2-none">—</span>';if(kind==="link")return '<a class="ep-link">'+v+'</a>';return String(v)}
+function summary2(r){var x=EXT[S.ent]||{},items=(x.sum?x.sum(r):[]).concat([["Created",r.c],["ID",'<span class="ep2-mono">'+uuid()+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy ID">'+mi("content_copy")+'</button>',"raw"]]);
+  return '<div class="ep2-sum">'+items.map(function(i){return '<div class="ep2-kv"><span class="k">'+i[0]+'</span><span class="v">'+(i[2]==="raw"?i[1]:kvVal(i[1],i[2]))+'</span></div>'}).join("")+'</div>'}
+/* details as titled sections; read = key-value, edit = the platform's outlined inputs, only in the section being edited */
+function sections(r,filter){var f=E().fields(r).map(function(x){x=x.slice();if(x[1]==="Title*")x[1]="Name*";if(x[1]==="Profile name")x[1]="Name";return x}),out=[],cur=null;
+  /* twin entities, same order: Name → profile → … (audit #16) */
+  var pi=-1;f.forEach(function(x,i){if(pi<0&&x[0]==="L"&&/profile/i.test(x[1]))pi=i});if(pi>1){var pf=f.splice(pi,1)[0];f.splice(1,0,pf)}
+  f.forEach(function(x){if(x[0]==="H"){cur={t:x[1],f:[]};out.push(cur);return}if(!cur){cur={t:"General",f:[]};out.push(cur)}cur.f.push(x)});
+  out.forEach(function(s,i){s.i=i});out=out.filter(function(s){return s.f.length});
+  return filter?out.filter(filter):out}
+var COMPLEX={X:1,ARGS:1,PERM:1,SEG:1};
+function isComplex(sec){return sec.f.some(function(x){return COMPLEX[x[0]]})}
+function kvField(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2];
+  if(COMPLEX[k])return '<div class="ep2-full">'+field(x)+'</div>';
+  if(k==="T")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">'+(v?"Yes":"No")+'</span></div>';
+  if(k==="P")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">••••••••</span></div>';
+  if(k==="K")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v"><span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button></span></div>';
+  return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">'+kvVal(v,k==="L"?"link":"")+'</span></div>'}
+function sectionHtml(s){var ed=S.editSec===s.i;EDF=ed;
+  var body=ed?s.f.map(field).join(""):'<div class="ep2-kvgrid">'+s.f.map(kvField).join("")+'</div>';EDF=false;
+  return '<div class="tb-form-panel ep2-sec'+(ed?' editing':'')+'"><div class="ep2-sech"><span class="tb-form-panel-title">'+s.t+'</span><span class="flex-1"></span>'+
+    (ed?'':'<button class="mdc-button ep2-edit" data-sec="'+s.i+'"'+(S.editSec>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
+    '<div class="ep2-secb'+(ed?' ep-form':'')+'">'+body+'</div>'+
+    (ed?'<div class="ep2-secf"><button class="mdc-button" data-sec-cancel="1"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated" data-sec-save="1"><span class="mdc-button__label">Save</span></button></div>':'')+'</div>'}
+function memberHtml(n,r){return n==="Details"?sections(r).map(sectionHtml).join(""):tabDemo(n,r)}
+function groupBody(g,r){if(g[1].length===1)return memberHtml(g[1][0],r);
+  var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
+  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberHtml(cur,r)}
+function tabs2(list,cls){var cur=list.map(function(g){return g[0]}).indexOf(S.gtab)>=0?S.gtab:list[0][0];S.gtab=cur;
+  return '<nav class="'+cls+' ep2-tabs">'+list.map(function(g){return '<a data-gtab="'+g[0]+'"'+(g[0]===cur?' class="active"':'')+'>'+g[0]+'</a>'}).join("")+'</nav>'}
+function curGroup(list){return list.filter(function(g){return g[0]===S.gtab})[0]||list[0]}
+/* Overview for B: what changes (telemetry, alarms) next to the details column */
+function overviewB(r){var t=telOf(r),tabs=E().tabs,h="";
+  if(t.length)h+='<div class="ep2-tiles">'+t.map(function(k){return '<div class="ep2-tile"><span class="k">'+k[0]+'</span><span class="v">'+k[1]+'</span></div>'}).join("")+'</div>';
+  h+=sections(r,isComplex).map(sectionHtml).join("");
+  if(tabs.indexOf("Alarms")>=0&&(t.length||S.ent==="edge"||S.ent==="customer"))h+='<div class="ep2-blk"><div class="tb-form-panel-title">Active alarms</div>'+tabDemo("Alarms",r)+'</div>';
+  return h}
+function bTabs(r){var g=gTabs().slice(1),ov=overviewB(r);return (ov?[["Overview",["__ov"]]]:[]).concat(g)}
+function bodyB(g,r){return g[1][0]==="__ov"?overviewB(r):groupBody(g,r)}
+function renderDrawer2(r){var dr=$("#egDrawer"),list=gTabs(),g;
+  var tabsH=tabs2(list,"tb-details-tabs");g=curGroup(list);
+  dr.innerHTML=head2(r,false)+summary2(r)+'<div class="ep2-tabbar">'+tabsH+'</div><div class="tb-details-body ep-body ep2-body">'+groupBody(g,r)+'</div>';
+  dr.classList.remove("ep-editing")}
+function renderPage2(r){var p=$("#epPage"),v=V(),h=head2(r,true)+summary2(r);
+  if(v==="a"){var list=gTabs(),th=tabs2(list,"tb-page-tabs");h+='<div class="ep2-tabbar">'+th+'</div><div class="tb-page-body ep-body ep2-body">'+groupBody(curGroup(list),r)+'</div>'}
+  if(v==="b"){var bl=bTabs(r),bt=tabs2(bl,"tb-page-tabs"),side=sections(r,function(s){return !isComplex(s)});
+    h+='<div class="ep2-cols"><div class="ep2-main"><div class="ep2-tabbar">'+bt+'</div><div class="ep2-mainb ep-body">'+bodyB(curGroup(bl),r)+'</div></div><aside class="ep2-side">'+side.map(sectionHtml).join("")+'</aside></div>'}
+  if(v==="c"){var nav=cNav(),all=[].concat.apply([],nav.map(function(g){return g[1]})),cur=all.indexOf(S.gtab)>=0?S.gtab:all[0];S.gtab=cur;
+    h+='<div class="ep2-cnav"><nav class="ep2-vnav">'+nav.map(function(g){return '<div class="ep2-vgrp">'+g[0]+'</div>'+g[1].map(function(n){return '<a data-gtab="'+n+'" class="'+(n===cur?'active':'')+'">'+n+'</a>'}).join("")}).join("")+'</nav><div class="ep2-cbody ep-body">'+memberHtml(cur,r)+'</div></div>'}
+  p.innerHTML=h;$(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",v)}
+/* one row of tabs, no scroll: what doesn't fit goes into More ▾ (Carbon / SAP overflow) */
+function fitTabs(){window.__epHid=[];$$(".ep2-tabs").forEach(function(nav){var links=$$("a[data-gtab]",nav),more=$(".ep2-moretab",nav);if(more)more.remove();links.forEach(function(a){a.style.display=""});
+  if(nav.scrollWidth<=nav.clientWidth+1)return;
+  var m=document.createElement("a");m.className="ep2-moretab";m.setAttribute("data-menu","tabs");m.innerHTML='More'+mi("arrow_drop_down");nav.appendChild(m);
+  var act=links.filter(function(a){return a.classList.contains("active")})[0];
+  for(var i=links.length-1;i>0&&nav.scrollWidth>nav.clientWidth+1;i--){if(links[i]===act)continue;links[i].style.display="none";window.__epHid.unshift(links[i].getAttribute("data-gtab"))}})}
+addEventListener("resize",function(){clearTimeout(window.__epF);window.__epF=setTimeout(fitTabs,100)});
+document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
+  var mi_=t.closest(".ep2-menu button[data-mi]");if(mi_){var lab=mi_.textContent.trim(),hid=(window.__epHid||[]).indexOf(lab)>=0;closeMenu();if(hid){S.gtab=lab;S.sub="";save();show()}return}
+  var mb=t.closest("[data-menu]");if(mb){ev.stopPropagation();if($(".ep2-menu")&&window.__epMenuFor===mb){closeMenu();window.__epMenuFor=null;return}window.__epMenuFor=mb;openMenu(mb,menuItems(mb.getAttribute("data-menu")));return}
+  if(!t.closest(".ep2-menu"))closeMenu();
+  var gt=t.closest("[data-gtab]");if(gt){ev.stopPropagation();S.gtab=gt.getAttribute("data-gtab");S.sub="";S.editSec=-1;save();show();return}
+  var sb=t.closest("[data-sub]");if(sb){ev.stopPropagation();S.sub=sb.getAttribute("data-sub");save();show();return}
+  var ed=t.closest("[data-sec]");if(ed&&!ed.disabled){ev.stopPropagation();S.editSec=+ed.getAttribute("data-sec");save();show();return}
+  if(t.closest("[data-sec-cancel],[data-sec-save]")){ev.stopPropagation();S.editSec=-1;save();show();return}
+  var pgb=t.closest('[data-ep="page"]');if(pgb){ev.stopPropagation();S.editSec=-1;go("page");return}},true);
+
 
 /* ================================================================
    ROUTING
@@ -9271,11 +9487,12 @@ function show(){
   $(".tb-main").setAttribute("data-screen",pg?"page":"list");
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
-  if(S.screen==="panel"){renderDrawer(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
+  var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
+  if(S.screen==="panel"){(NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
-  if(pg)renderPage(r);
+  if(pg)(NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();setTimeout(syncArrows,30)}
+  renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0)}
 function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
 window.epGoList=function(){S.edit="0";go("list")};
 
@@ -9289,11 +9506,11 @@ addEventListener("resize",function(){clearTimeout(window.__epR);window.__epR=set
 document.addEventListener("click",function(ev){var t=ev.target;
   if(t.closest(".pd,.pd-pop"))return;
   var row=t.closest("#egTable mat-row");
-  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");S.tab=0;S.edit="0";go("panel");return}
+  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");resetTabs();go("panel");return}
   var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
   var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
   var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");
-    if(a==="close"){$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
+    if(a==="close"){S.editSec=-1;$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
     if(a==="edit"){S.edit="1";save();show();return}
     if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
     if(a==="back"){go("list");return}}
@@ -9427,7 +9644,7 @@ document.addEventListener("mouseleave",hideInsp);
    ================================================================ */
 var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
-  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">Entity</div>'+ENT_ORDER.map(function(g){return '<div class="pd-seg ep-wrap"><span class="k">'+g[0]+'</span><span class="pd-segs">'+g[1].map(function(k){return '<button data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")+'</span></div>'}).join("")+'<div class="ep-dgrp">View</div>')})();
+  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">Entity</div>'+ENT_ORDER.map(function(g){return '<div class="pd-seg ep-wrap"><span class="k">'+g[0]+'</span><span class="pd-segs">'+g[1].map(function(k){return '<button data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")+'</span></div>'}).join("")+'<div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button></span></div>')})();
 function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("open")})}
 window.egClosePops=closePops;
 function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
@@ -9435,12 +9652,13 @@ function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.
 function renderControls(){
   pd.classList.add("designer");pd.classList.toggle("folded",!!S.fold);
   $('[data-pd="spacing"]').classList.toggle("on",S.insp==="spacing");$('[data-pd="styles"]').classList.toggle("on",S.insp==="styles");
-  $$(".pd-segs [data-val]").forEach(function(x){var on=String(S[x.getAttribute("data-pd")])===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]),on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
-    if(a==="ent"){S.ent=v;S.row=0;S.tab=0;S.edit="0";if(S.screen==="list")S.screen="panel";save();show();return}
+    if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
-    if(a==="edit"){S.edit=v;if(v==="1"&&S.screen==="list")S.screen="panel";if(v==="1")S.tab=0;save();show();return}
+    if(a==="ver"){S.ver=v;resetTabs();save();show();return}
+    if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
   if(a==="task"){var tp=$("#pdTaskPop");if(tp.classList.contains("open"))closePops();else openPop(tp,b);return}

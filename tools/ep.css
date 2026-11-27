@@ -99,3 +99,81 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* the side panel starts under the router tabs (All / Groups), as on the platform; the edge kit lifts it by 48px */
 #egDrawer.tb-details-drawer{top:0!important}
 .ep-perm .eg-ofield{width:100%;display:block}
+/* ================================================================
+   NEW VERSIONS (A / B / C)
+   ================================================================ */
+/* header: identity + actions (P1) */
+.ep2-head{display:flex;align-items:flex-start;gap:8px;padding:16px 12px 8px 24px;background:#fff}
+.ep2-back{margin:4px 0 0 -16px}
+.ep2-titles{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ep2-title{margin:0;font:400 24px/32px Roboto;color:rgba(0,0,0,.87);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.ep2-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep2-chips .status{height:24px!important;line-height:24px!important;font-size:13px!important;padding:0 10px!important}
+.ep2-type{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:rgba(0,0,0,.06);font:500 12px/24px Roboto;color:rgba(0,0,0,.6)}
+.ep2-def{background:rgba(48,86,128,.1);color:var(--mat-sys-primary,#305680)}
+.ep2-acts{display:flex;align-items:center;gap:4px;flex:none;padding-top:2px}
+.ep2-acts .mdc-button{height:36px;margin-right:4px}
+.ep2-acts .mat-icon{color:rgba(0,0,0,.6)}
+.ep2-mbtn .mat-icon{margin:0 -6px 0 2px!important;color:inherit!important}
+/* summary: key-value strip, stays above the tabs (P2) */
+.ep2-sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px 24px;padding:8px 24px 16px;background:#fff}
+.ep2-kv{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ep2-kv .k{font:400 12px/16px Roboto;color:rgba(0,0,0,.54)}
+.ep2-kv .v{font:400 14px/20px Roboto;color:rgba(0,0,0,.87);display:flex;align-items:center;gap:2px;min-height:20px;overflow-wrap:anywhere}
+.ep2-kv .v .status{height:24px!important;line-height:24px!important;font-size:13px!important}
+.ep2-none{color:rgba(0,0,0,.38)}
+.ep2-mono{font:400 13px/20px "Roboto Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep2-copy{width:28px!important;height:28px!important;padding:2px!important;flex:none}
+.ep2-copy .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.54)}
+/* tabs: one row, no scroll (P3) */
+.ep2-tabbar{border-bottom:1px solid rgba(0,0,0,.12);background:#fff;position:relative;z-index:2}
+.ep2-tabs{display:flex!important;padding:0 12px!important;border:0!important;box-shadow:none!important;overflow:hidden;height:48px}
+.ep2-tabs>a{flex:none}
+.ep2-moretab{display:inline-flex;align-items:center;gap:2px;padding:0 16px;font:500 14px Roboto;color:rgba(0,0,0,.6);cursor:pointer;flex:none}
+.ep2-moretab .mat-icon{font-size:20px;width:20px;height:20px}
+.ep2-subs{margin:0 0 12px}
+/* body + sections with inline edit (P4, P6) */
+.ep2-body{background:#f5f5f5!important;padding:16px!important;display:flex!important;flex-direction:column;gap:16px}
+.ep2-sec{padding:16px 20px!important;gap:0!important;box-shadow:none!important;border:1px solid rgba(0,0,0,.08)}
+.ep2-sec.editing{border-color:var(--mat-sys-primary,#305680);box-shadow:0 0 0 1px var(--mat-sys-primary,#305680)!important}
+.ep2-sech{display:flex;align-items:center;min-height:36px;margin-bottom:8px}
+.ep2-sech .tb-form-panel-title{margin:0!important}
+.ep2-edit .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;margin-right:6px}
+.ep2-kvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px 24px}
+.ep2-full{grid-column:1/-1}
+.ep2-secb.ep-form{margin-top:0}
+.ep2-secf{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.ep2-blk{display:flex;flex-direction:column;gap:8px}
+.ep2-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ep2-tile{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.ep2-tile .k{font:400 12px Roboto;color:rgba(0,0,0,.54)}
+.ep2-tile .v{font:500 22px/28px Roboto;color:rgba(0,0,0,.87)}
+/* panel: no FAB, the header carries the actions */
+#egDrawer .ep2-head{padding-top:20px}
+/* page: full width (P5) */
+.eg-pagecard.ep2-page{max-width:none!important;height:100%!important;max-height:none;display:flex;flex-direction:column;overflow:hidden}
+.eg-pagecard.ep2-page #epPage{display:flex;flex-direction:column;min-height:0;flex:1;width:100%}
+.eg-pagecard.ep2-page .ep2-body{flex:1;overflow:auto}
+.eg-pagecard.ep2-page[data-ver="a"] .ep2-body>.ep2-sec,.eg-pagecard.ep2-page[data-ver="a"] .ep2-body>.eg-tdframe{max-width:1200px}
+/* B: two columns — data on the left, details on the right (Stripe) */
+.ep2-cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;border-top:1px solid rgba(0,0,0,.12)}
+.ep2-main{display:flex;flex-direction:column;min-height:0;min-width:0}
+.ep2-mainb{flex:1;overflow:auto;background:#f5f5f5;padding:16px;display:flex;flex-direction:column;gap:16px}
+.ep2-side{border-left:1px solid rgba(0,0,0,.12);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px;background:#fafafa}
+.ep2-side .ep2-kvgrid{grid-template-columns:1fr}
+.ep2-side .ep2-sec{background:#fff}
+/* C: side navigation for every section */
+.ep2-cnav{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr);border-top:1px solid rgba(0,0,0,.12)}
+.ep2-vnav{border-right:1px solid rgba(0,0,0,.12);padding:8px 0;overflow:auto;background:#fff}
+.ep2-vgrp{font:500 11px/16px Roboto;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.45);padding:16px 24px 6px}
+.ep2-vnav a{display:block;padding:8px 24px;font:400 14px/20px Roboto;color:rgba(0,0,0,.76);cursor:pointer;border-left:3px solid transparent}
+.ep2-vnav a:hover{background:rgba(0,0,0,.04)}
+.ep2-vnav a.active{color:var(--mat-sys-primary,#305680);background:rgba(48,86,128,.08);border-left-color:var(--mat-sys-primary,#305680);font-weight:500}
+.ep2-cbody{overflow:auto;background:#f5f5f5;padding:16px;display:flex;flex-direction:column;gap:16px}
+/* menus: Delete is red and last (Primer) */
+.ep2-menu .ep2-danger,.ep2-menu .ep2-danger .mat-icon{color:#d12730!important}
+.ep2-menu .ep2-noic{display:inline-block;width:24px}
+.ep2-menu{min-width:220px!important}
+.ep2-head h2.ep2-title{font:400 24px/32px Roboto!important;letter-spacing:0!important}
+.ep2-subs{align-self:flex-start}
+.ep2-vnav a{border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none}

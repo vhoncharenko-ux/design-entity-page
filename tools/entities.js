@@ -121,3 +121,21 @@ var ENT={
   rows:[{n:"1212",t:"default",key:"90811191-0b6c-9150-c030-9a2abe26dc2d",sec:"hbn9dzdlzp6ekedzt3yx",c:"2026-11-16 10:17:31",gr:[]},
    {n:"Plant-Kyiv-02",t:"Factory",lbl:"Kyiv",key:"4c2a19e0-7b31-4f0e-a9d2-31c6e8b70f14",sec:"q8w3e5r7t9y1u2i4o6p8",c:"2026-11-02 09:41:12",cust:"My New Customer",gr:["Factories"]}]}
 };
+
+/* ================================================================
+   NEW VERSIONS (A / B / C): per-entity header actions and summary (research.md, P1–P2)
+   primary: buttons in the header; sum: key-value summary above the tabs ([label, value, kind])
+   ================================================================ */
+var EXT={
+ device:{primary:["Check connectivity"],sum:function(r){return [["Device profile",r.p,"link"],["Customer",r.cust],["Label",r.lbl],["Gateway",r.gw?"Yes":"No"]]}},
+ asset:{primary:[],sum:function(r){return [["Asset profile",r.p,"link"],["Customer",r.cust],["Label",r.lbl]]}},
+ deviceProfile:{primary:[],sum:function(r){return [["Profile type",r.pt],["Transport type",r.tt],["Default",r.def?"Yes":"No"]]}},
+ assetProfile:{primary:[],sum:function(r){return [["Default",r.def?"Yes":"No"],["Description",r.desc]]}},
+ customer:{primary:[],sum:function(r){return [["Email",r.email],["Location",[r.city,r.country].filter(Boolean).join(", ")],["Parent customer",r.parent,"link"]]}},
+ user:{primary:["Login as Customer User"],sum:function(r){return [["Name",[r.fn,r.ln].filter(Boolean).join(" ")],["Customer",r.cust,"link"],["Groups",(r.gr||[]).join(", ")]]}},
+ role:{primary:[],sum:function(r){return [["Role type",r.rt],["Operations",(r.ops||[]).length+""]]}},
+ integration:{primary:[],sum:function(r){return [["Type",r.t],["Status",r.st,"istatus"],["Uplink converter",r.up,"link"]]}},
+ converter:{primary:[],sum:function(r){return [["Type",r.t],["Integration type",r.it]]}},
+ calcField:{primary:[],sum:function(r){return [[r.et,r.e,"link"],["Type",r.t],["Output key",r.key]]}},
+ edge:{primary:["Sync Edge"],sum:function(r){return [["Edge type",r.t],["Customer",r.cust],["Label",r.lbl]]}}
+};

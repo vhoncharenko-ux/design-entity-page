@@ -1,0 +1,115 @@
+/* ================================================================
+   NEW VERSIONS (research.md): A · summary + grouped tabs (panel and page) · B · two columns (page) · C · side navigation (page)
+   P1 header = identity + 1–2 actions + Manage ▾ + ⋮ (Delete last, red) · P2 summary with ID + copy · P3 ≤ 7 tabs, one row,
+   siblings merged with a segmented switch · P4 edit in place per section · P5 panel = quick look, page = full width · P6 same blocks
+   ================================================================ */
+function V(){return S.ver||"a"}
+function NEW(){return V()!=="cur"}
+var GRP=[["Data",["Attributes","Latest telemetry"]],["Calculated fields",["Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs"]],["Version control",["Version control"]]];
+var GROUPED={};GRP.forEach(function(g){g[1].forEach(function(n){GROUPED[n]=g[0]})});
+function gTabs(){var t=E().tabs,out=[["Details",["Details"]]];
+  t.forEach(function(n){if(n!=="Details"&&!GROUPED[n])out.push([n,[n]])});
+  GRP.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+var CNAV=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Connections",["Relations","Downlinks"]],["History",["Events","Audit logs","Version control"]]];
+function cNav(){var t=E().tabs,used={},out=[];CNAV.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
+  out.push(["General",t.filter(function(n){return !used[n]})]);
+  CNAV.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+function uuid(){var h=7,k=S.ent+"-"+S.row;for(var i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;var x=function(n,l){var o="";for(var j=0;j<l;j++){h=(Math.imul(h,1103515245)+12345)>>>0;o+="0123456789abcdef"[(h>>>16)%16]}return o};return x(0,8)+"-"+x(0,4)+"-11f1-"+x(0,4)+"-"+x(0,12)}
+/* copy: sentence case, Id → ID, a bare verb gets its object (audit #17, #18) */
+function sc(t){var e=E();t=t.charAt(0)+t.slice(1).toLowerCase();t=t.replace(/\bai\b/g,"AI").replace(/\bid\b/g,"ID").replace(/^login as/,"Log in as");if(/^(Export|Delete)$/.test(t))t+=" "+e.name.toLowerCase();return t}
+var MICON=[[/^Export/,"file_download"],[/^Make .* default/,"flag"],[/^Copy/,"content_copy"],[/^Generate dashboard/,"spark"],[/^Sync/,"sync"],[/^Managed application/,"apps"],[/^Install/,"info_outline"],[/^Disable/,"block"],[/^Login|^Log in/,"login"],[/^Delete/,"delete"]];
+function micon(t){for(var i=0;i<MICON.length;i++)if(MICON[i][0].test(t))return MICON[i][1];return ""}
+function plainAct(a){var t=a.replace(/^[#*]/,"");var m=/^([a-z_]+):(.*)$/.exec(t);return m?m[2]:t}
+function actModel(){var e=E(),x=EXT[S.ent]||{},all=[].concat.apply([],e.acts).map(plainAct),prim=x.primary||[];
+  var mng=all.filter(function(a){return /^Manage /.test(a)});
+  var rest=all.filter(function(a){return a!=="Open details page"&&prim.indexOf(a)<0&&!/^Delete/.test(a)&&!/^Copy .*(Id|key|secret)$/.test(a)&&(mng.length<2||!/^Manage /.test(a))});
+  return {prim:prim,mng:mng.length>=2?mng:[],more:rest,del:all.filter(function(a){return /^Delete/.test(a)})}}
+function menuHtml(items){return items.map(function(it){if(it==="-")return '<div class="tb-hmenu-sep"></div>';var ic=micon(it.t);return '<button class="'+(it.danger?'ep2-danger':'')+'" data-mi="1">'+(ic?icon(ic):'<span class="ep2-noic"></span>')+'<span>'+it.t+'</span></button>'}).join("")}
+function openMenu(anchor,items){closeMenu();var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu";m.innerHTML=menuHtml(items);document.body.appendChild(m);
+  var r=anchor.getBoundingClientRect();m.style.top=Math.min(innerHeight-m.offsetHeight-8,r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px"}
+function closeMenu(){$$(".ep2-menu").forEach(function(m){m.remove()})}
+function menuItems(kind){var am=actModel();
+  if(kind==="manage"){var own=am.mng.filter(function(a){return /owner and groups/.test(a)}),oth=am.mng.filter(function(a){return !/owner and groups/.test(a)});
+    return oth.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}).concat(own.length&&oth.length?["-"]:[]).concat(own.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}))}
+  if(kind==="more")return am.more.map(function(a){return {t:sc(a)}}).concat(am.del.length?["-"]:[]).concat(am.del.map(function(a){return {t:sc(a),danger:1}}));
+  if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});return []}
+function chipsFor(r){var e=E(),h='<span class="ep2-type">'+e.name+'</span>';
+  if(S.ent==="device")h+=tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");
+  if(S.ent==="integration")h+=tbStatus("off",r.st);
+  if(r.def)h+='<span class="ep2-type ep2-def">Default</span>';return h}
+function head2(r,page){var am=actModel();
+  return '<header class="ep2-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+E().title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
+    '<div class="ep2-titles"><h2 class="ep2-title" title="'+q(r.n)+'">'+r.n+'</h2><div class="ep2-chips">'+chipsFor(r)+'</div></div><span class="flex-1"></span>'+
+    '<div class="ep2-acts">'+am.prim.map(function(a){return '<button class="mdc-button mdc-button--outlined">'+(micon(a)?icon(micon(a)):'')+'<span class="mdc-button__label">'+sc(a)+'</span></button>'}).join("")+
+    (am.mng.length?'<button class="mdc-button mdc-button--outlined ep2-mbtn" data-menu="manage"><span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="more">'+mi("more_vert")+'</button>'+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help_outline")+'</button>'+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
+function kvVal(v,kind){if(kind==="state")return tbStatus(v?"ok":"off",v?"Active":"Inactive");if(kind==="istatus")return tbStatus("off",v);
+  if(v==null||v==="")return '<span class="ep2-none">—</span>';if(kind==="link")return '<a class="ep-link">'+v+'</a>';return String(v)}
+function summary2(r){var x=EXT[S.ent]||{},items=(x.sum?x.sum(r):[]).concat([["Created",r.c],["ID",'<span class="ep2-mono">'+uuid()+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy ID">'+mi("content_copy")+'</button>',"raw"]]);
+  return '<div class="ep2-sum">'+items.map(function(i){return '<div class="ep2-kv"><span class="k">'+i[0]+'</span><span class="v">'+(i[2]==="raw"?i[1]:kvVal(i[1],i[2]))+'</span></div>'}).join("")+'</div>'}
+/* details as titled sections; read = key-value, edit = the platform's outlined inputs, only in the section being edited */
+function sections(r,filter){var f=E().fields(r).map(function(x){x=x.slice();if(x[1]==="Title*")x[1]="Name*";if(x[1]==="Profile name")x[1]="Name";return x}),out=[],cur=null;
+  /* twin entities, same order: Name → profile → … (audit #16) */
+  var pi=-1;f.forEach(function(x,i){if(pi<0&&x[0]==="L"&&/profile/i.test(x[1]))pi=i});if(pi>1){var pf=f.splice(pi,1)[0];f.splice(1,0,pf)}
+  f.forEach(function(x){if(x[0]==="H"){cur={t:x[1],f:[]};out.push(cur);return}if(!cur){cur={t:"General",f:[]};out.push(cur)}cur.f.push(x)});
+  out.forEach(function(s,i){s.i=i});out=out.filter(function(s){return s.f.length});
+  return filter?out.filter(filter):out}
+var COMPLEX={X:1,ARGS:1,PERM:1,SEG:1};
+function isComplex(sec){return sec.f.some(function(x){return COMPLEX[x[0]]})}
+function kvField(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2];
+  if(COMPLEX[k])return '<div class="ep2-full">'+field(x)+'</div>';
+  if(k==="T")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">'+(v?"Yes":"No")+'</span></div>';
+  if(k==="P")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">••••••••</span></div>';
+  if(k==="K")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v"><span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button></span></div>';
+  return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">'+kvVal(v,k==="L"?"link":"")+'</span></div>'}
+function sectionHtml(s){var ed=S.editSec===s.i;EDF=ed;
+  var body=ed?s.f.map(field).join(""):'<div class="ep2-kvgrid">'+s.f.map(kvField).join("")+'</div>';EDF=false;
+  return '<div class="tb-form-panel ep2-sec'+(ed?' editing':'')+'"><div class="ep2-sech"><span class="tb-form-panel-title">'+s.t+'</span><span class="flex-1"></span>'+
+    (ed?'':'<button class="mdc-button ep2-edit" data-sec="'+s.i+'"'+(S.editSec>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
+    '<div class="ep2-secb'+(ed?' ep-form':'')+'">'+body+'</div>'+
+    (ed?'<div class="ep2-secf"><button class="mdc-button" data-sec-cancel="1"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated" data-sec-save="1"><span class="mdc-button__label">Save</span></button></div>':'')+'</div>'}
+function memberHtml(n,r){return n==="Details"?sections(r).map(sectionHtml).join(""):tabDemo(n,r)}
+function groupBody(g,r){if(g[1].length===1)return memberHtml(g[1][0],r);
+  var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
+  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberHtml(cur,r)}
+function tabs2(list,cls){var cur=list.map(function(g){return g[0]}).indexOf(S.gtab)>=0?S.gtab:list[0][0];S.gtab=cur;
+  return '<nav class="'+cls+' ep2-tabs">'+list.map(function(g){return '<a data-gtab="'+g[0]+'"'+(g[0]===cur?' class="active"':'')+'>'+g[0]+'</a>'}).join("")+'</nav>'}
+function curGroup(list){return list.filter(function(g){return g[0]===S.gtab})[0]||list[0]}
+/* Overview for B: what changes (telemetry, alarms) next to the details column */
+function overviewB(r){var t=telOf(r),tabs=E().tabs,h="";
+  if(t.length)h+='<div class="ep2-tiles">'+t.map(function(k){return '<div class="ep2-tile"><span class="k">'+k[0]+'</span><span class="v">'+k[1]+'</span></div>'}).join("")+'</div>';
+  h+=sections(r,isComplex).map(sectionHtml).join("");
+  if(tabs.indexOf("Alarms")>=0&&(t.length||S.ent==="edge"||S.ent==="customer"))h+='<div class="ep2-blk"><div class="tb-form-panel-title">Active alarms</div>'+tabDemo("Alarms",r)+'</div>';
+  return h}
+function bTabs(r){var g=gTabs().slice(1),ov=overviewB(r);return (ov?[["Overview",["__ov"]]]:[]).concat(g)}
+function bodyB(g,r){return g[1][0]==="__ov"?overviewB(r):groupBody(g,r)}
+function renderDrawer2(r){var dr=$("#egDrawer"),list=gTabs(),g;
+  var tabsH=tabs2(list,"tb-details-tabs");g=curGroup(list);
+  dr.innerHTML=head2(r,false)+summary2(r)+'<div class="ep2-tabbar">'+tabsH+'</div><div class="tb-details-body ep-body ep2-body">'+groupBody(g,r)+'</div>';
+  dr.classList.remove("ep-editing")}
+function renderPage2(r){var p=$("#epPage"),v=V(),h=head2(r,true)+summary2(r);
+  if(v==="a"){var list=gTabs(),th=tabs2(list,"tb-page-tabs");h+='<div class="ep2-tabbar">'+th+'</div><div class="tb-page-body ep-body ep2-body">'+groupBody(curGroup(list),r)+'</div>'}
+  if(v==="b"){var bl=bTabs(r),bt=tabs2(bl,"tb-page-tabs"),side=sections(r,function(s){return !isComplex(s)});
+    h+='<div class="ep2-cols"><div class="ep2-main"><div class="ep2-tabbar">'+bt+'</div><div class="ep2-mainb ep-body">'+bodyB(curGroup(bl),r)+'</div></div><aside class="ep2-side">'+side.map(sectionHtml).join("")+'</aside></div>'}
+  if(v==="c"){var nav=cNav(),all=[].concat.apply([],nav.map(function(g){return g[1]})),cur=all.indexOf(S.gtab)>=0?S.gtab:all[0];S.gtab=cur;
+    h+='<div class="ep2-cnav"><nav class="ep2-vnav">'+nav.map(function(g){return '<div class="ep2-vgrp">'+g[0]+'</div>'+g[1].map(function(n){return '<a data-gtab="'+n+'" class="'+(n===cur?'active':'')+'">'+n+'</a>'}).join("")}).join("")+'</nav><div class="ep2-cbody ep-body">'+memberHtml(cur,r)+'</div></div>'}
+  p.innerHTML=h;$(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",v)}
+/* one row of tabs, no scroll: what doesn't fit goes into More ▾ (Carbon / SAP overflow) */
+function fitTabs(){window.__epHid=[];$$(".ep2-tabs").forEach(function(nav){var links=$$("a[data-gtab]",nav),more=$(".ep2-moretab",nav);if(more)more.remove();links.forEach(function(a){a.style.display=""});
+  if(nav.scrollWidth<=nav.clientWidth+1)return;
+  var m=document.createElement("a");m.className="ep2-moretab";m.setAttribute("data-menu","tabs");m.innerHTML='More'+mi("arrow_drop_down");nav.appendChild(m);
+  var act=links.filter(function(a){return a.classList.contains("active")})[0];
+  for(var i=links.length-1;i>0&&nav.scrollWidth>nav.clientWidth+1;i--){if(links[i]===act)continue;links[i].style.display="none";window.__epHid.unshift(links[i].getAttribute("data-gtab"))}})}
+addEventListener("resize",function(){clearTimeout(window.__epF);window.__epF=setTimeout(fitTabs,100)});
+document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
+  var mi_=t.closest(".ep2-menu button[data-mi]");if(mi_){var lab=mi_.textContent.trim(),hid=(window.__epHid||[]).indexOf(lab)>=0;closeMenu();if(hid){S.gtab=lab;S.sub="";save();show()}return}
+  var mb=t.closest("[data-menu]");if(mb){ev.stopPropagation();if($(".ep2-menu")&&window.__epMenuFor===mb){closeMenu();window.__epMenuFor=null;return}window.__epMenuFor=mb;openMenu(mb,menuItems(mb.getAttribute("data-menu")));return}
+  if(!t.closest(".ep2-menu"))closeMenu();
+  var gt=t.closest("[data-gtab]");if(gt){ev.stopPropagation();S.gtab=gt.getAttribute("data-gtab");S.sub="";S.editSec=-1;save();show();return}
+  var sb=t.closest("[data-sub]");if(sb){ev.stopPropagation();S.sub=sb.getAttribute("data-sub");save();show();return}
+  var ed=t.closest("[data-sec]");if(ed&&!ed.disabled){ev.stopPropagation();S.editSec=+ed.getAttribute("data-sec");save();show();return}
+  if(t.closest("[data-sec-cancel],[data-sec-save]")){ev.stopPropagation();S.editSec=-1;save();show();return}
+  var pgb=t.closest('[data-ep="page"]');if(pgb){ev.stopPropagation();S.editSec=-1;go("page");return}},true);

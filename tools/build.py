@@ -152,12 +152,14 @@ DOCK = '''<div class="pd" id="pd">
   <div class="pd-pop pd-task" id="pdTaskPop"><h6>Task</h6><div class="pd-task-body">
 <p><b>Контекст.</b><br>Entity page — сторінка окремої сутності (device, asset, customer, edge…). Зараз це одна й та сама панель деталей: бокова над списком або «Open details page» у картці фіксованої ширини.</p>
 <p><b>Цей екран.</b><br>Baseline: entity pages (Device, Asset, Customer, User, Edge, профілі, Role, Integration, Converter, Calculated field — перемикач в A/B) так, як вони виглядають на thingsboard.cloud (PE) станом на 27.11.2026. Від нього робимо варіанти уніфікованої entity page.</p>
+<p><b>Нова версія.</b><br>A/B → Version: A · Summary (рекомендовано), B · Columns, C · Side nav; Current — як зараз. Принципи і джерела — research.md.</p>
 <p><b>Що не так зараз.</b><br>Див. audit.md у репо: таби ховаються за стрілками, стіна однакових кнопок, Delete посеред ряду, edit mode ховає таби і дії, details page не використовує ширину.</p>
 </div></div>
 </div>'''
 
 APP = open(os.path.join(HERE, 'app.js'), encoding='utf8').read()
 APP = APP.replace('/* @@ENTITIES@@ */', open(os.path.join(HERE, 'entities.js'), encoding='utf8').read())
+APP = APP.replace('/* @@V2@@ */', open(os.path.join(HERE, 'app-v2.js'), encoding='utf8').read())
 APP = APP.replace('/* @@HELPERS@@ */', HELPERS).replace('/* @@INSPECTORS@@ */', INSPECTORS)
 EPCSS = open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()
 
