@@ -41,9 +41,11 @@ function setMenu(){var e=E(),sn=$("mat-sidenav.tb-site-sidenav");if(!sn)return;
   mt.classList.add("eg-open");tg.classList.add("tb-toggled");var ic=tg.querySelector(".tb-toggle-icon");if(ic)ic.classList.add("tb-toggled");
   if(ul){ul.classList.add("tb-toggled");if(!sn.classList.contains("tb-collapsed"))ul.style.height=(ul.children.length*40)+"px"}}
 window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;resetTabs();S.screen="list";save();show()}};
-function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="ep-csep">›</span>';
-  var c=e.crumb.map(function(x,i){return i<e.crumb.length-1||S.screen==="page"?'<span class="ep-crumb" data-ep="back">'+x+'</span>':'<span>'+x+'</span>'}).join(sep);
-  t.innerHTML=c+(S.screen==="page"?sep+'<span>'+r.n+'</span>':'')}
+/* review 27.11: breadcrumbs as in the edge kit / platform — .eg-bc, 16px, chevron_right icon; a single level stays the 24px page title */
+function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevron_right")+'</span>';
+  var parts=e.crumb.slice();if(S.screen==="page")parts.push(r.n);
+  if(parts.length<2){t.textContent=parts[0]||"";return}
+  t.innerHTML='<span class="eg-bc">'+parts.map(function(x,i){return i<parts.length-1?'<a data-ep="back">'+x+'</a>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
 function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");
   if(!e.rtabs||S.screen==="page"){nav.style.display="none";return}nav.style.display="";
   $(".mat-mdc-tab-links",nav).innerHTML=e.rtabs.map(function(t,i){return '<a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator'+(i===0?' mdc-tab--active mat-mdc-tab-label-active':' eg-tabnoclick')+'"><span class="mdc-tab__content"><span class="mdc-tab__text-label">'+(t[0]?mi(t[0]):'')+'<span>'+t[1]+'</span></span></span><span class="mdc-tab-indicator'+(i===0?' mdc-tab-indicator--active':'')+'"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>'}).join("")}

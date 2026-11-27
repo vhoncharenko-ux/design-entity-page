@@ -8806,6 +8806,19 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .tb-root.ep-split #egDrawer .eg-tdact{padding:0 8px 0 0!important;width:48px}
 .tb-root.ep-split #egDrawer .eg-tdfoot{padding:0 16px!important}
 .tb-root.ep-split #egDrawer .eg-tdempty{padding-left:16px;padding-right:16px}
+/* review 27.11: a grip with three dots in the middle of the splitter shows it can be dragged */
+.ep-splitter::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:12px;height:26px;margin:-13px 0 0 -6px;padding:3px 0;border-radius:6px;background:radial-gradient(circle,rgba(0,0,0,.5) 1.5px,transparent 2px) 0 0/10px 6px repeat-y content-box content-box,#fff;border:1px solid rgba(0,0,0,.12);box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:border-color .15s}
+.ep-splitter:hover::before,.tb-root.ep-resizing .ep-splitter::before{border-color:var(--mat-sys-primary,#305680)}
+/* review 27.11: details page — table tabs run edge to edge, without a frame; content keeps 16px inner padding */
+.eg-pagecard.ep2-page :is(.ep2-body,.ep2-mainb,.ep2-cbody):has(>.eg-tdframe){padding:0!important;gap:0!important;background:#fff!important}
+.eg-pagecard.ep2-page :is(.ep2-body,.ep2-mainb,.ep2-cbody)>.eg-tdframe{border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important;margin:0!important;width:100%}
+.eg-pagecard.ep2-page :is(.ep2-body,.ep2-mainb,.ep2-cbody)>.ep2-subs{margin:12px 16px 4px!important;align-self:flex-start}
+.eg-pagecard.ep2-page .eg-tdframe .eg-tdhead{padding:8px 8px 8px 16px!important}
+.eg-pagecard.ep2-page .eg-tdframe .eg-tdcb{padding:0 0 0 16px!important;width:40px}
+.eg-pagecard.ep2-page .eg-tdframe .eg-tdact{padding:0 8px 0 0!important;width:48px}
+.eg-pagecard.ep2-page .eg-tdframe .eg-tdfoot{padding:0 16px!important}
+/* review 27.11: breadcrumbs — edge kit sizes (16px, chevron icon) */
+#egTitle:has(.eg-bc){font:400 16px/24px Roboto,sans-serif!important;letter-spacing:.15px!important;height:auto!important}
 </style>
 </head>
 <body>
@@ -9422,9 +9435,11 @@ function setMenu(){var e=E(),sn=$("mat-sidenav.tb-site-sidenav");if(!sn)return;
   mt.classList.add("eg-open");tg.classList.add("tb-toggled");var ic=tg.querySelector(".tb-toggle-icon");if(ic)ic.classList.add("tb-toggled");
   if(ul){ul.classList.add("tb-toggled");if(!sn.classList.contains("tb-collapsed"))ul.style.height=(ul.children.length*40)+"px"}}
 window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;resetTabs();S.screen="list";save();show()}};
-function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="ep-csep">›</span>';
-  var c=e.crumb.map(function(x,i){return i<e.crumb.length-1||S.screen==="page"?'<span class="ep-crumb" data-ep="back">'+x+'</span>':'<span>'+x+'</span>'}).join(sep);
-  t.innerHTML=c+(S.screen==="page"?sep+'<span>'+r.n+'</span>':'')}
+/* review 27.11: breadcrumbs as in the edge kit / platform — .eg-bc, 16px, chevron_right icon; a single level stays the 24px page title */
+function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevron_right")+'</span>';
+  var parts=e.crumb.slice();if(S.screen==="page")parts.push(r.n);
+  if(parts.length<2){t.textContent=parts[0]||"";return}
+  t.innerHTML='<span class="eg-bc">'+parts.map(function(x,i){return i<parts.length-1?'<a data-ep="back">'+x+'</a>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
 function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");
   if(!e.rtabs||S.screen==="page"){nav.style.display="none";return}nav.style.display="";
   $(".mat-mdc-tab-links",nav).innerHTML=e.rtabs.map(function(t,i){return '<a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator'+(i===0?' mdc-tab--active mat-mdc-tab-label-active':' eg-tabnoclick')+'"><span class="mdc-tab__content"><span class="mdc-tab__text-label">'+(t[0]?mi(t[0]):'')+'<span>'+t[1]+'</span></span></span><span class="mdc-tab-indicator'+(i===0?' mdc-tab-indicator--active':'')+'"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>'}).join("")}
