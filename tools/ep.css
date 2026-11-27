@@ -177,3 +177,14 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep2-head h2.ep2-title{font:400 24px/32px Roboto!important;letter-spacing:0!important}
 .ep2-subs{align-self:flex-start}
 .ep2-vnav a{border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none}
+/* ===== dock: entities as a list, not switches ===== */
+.pd .pd-left>.ep-elist{display:flex;flex-direction:column;border:1px solid var(--pd-line,rgba(255,255,255,.1));border-radius:12px;padding:4px 0;overflow:hidden}
+.pd .pd-left .ep-ecap{font:500 11px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--pd-mid,#8b8d94);padding:10px 14px 4px}
+.pd .pd-left .ep-eitem{display:flex!important;align-items:center;justify-content:space-between;width:100%;height:32px;padding:0 14px 0 22px!important;border:0;background:none;color:inherit;font:400 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer;border-radius:0;box-shadow:none!important}
+.pd .pd-left .ep-eitem:hover{background:rgba(255,255,255,.06)}
+.pd .pd-left .ep-eitem svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.pd .pd-left .ep-eitem.on{background:rgba(255,255,255,.1);font-weight:600}
+.pd .pd-left .ep-eitem.on svg{visibility:visible}
+.pd .pd-left .ep-vnote{width:100%;font:400 11.5px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--pd-mid,#8b8d94);padding:2px 2px 0}
+/* A/B window: a little translucent with a light blur behind */
+.pd .pd-left{background:rgba(28,29,32,.84)!important;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}

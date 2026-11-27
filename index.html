@@ -8634,6 +8634,17 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep2-head h2.ep2-title{font:400 24px/32px Roboto!important;letter-spacing:0!important}
 .ep2-subs{align-self:flex-start}
 .ep2-vnav a{border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none}
+/* ===== dock: entities as a list, not switches ===== */
+.pd .pd-left>.ep-elist{display:flex;flex-direction:column;border:1px solid var(--pd-line,rgba(255,255,255,.1));border-radius:12px;padding:4px 0;overflow:hidden}
+.pd .pd-left .ep-ecap{font:500 11px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--pd-mid,#8b8d94);padding:10px 14px 4px}
+.pd .pd-left .ep-eitem{display:flex!important;align-items:center;justify-content:space-between;width:100%;height:32px;padding:0 14px 0 22px!important;border:0;background:none;color:inherit;font:400 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer;border-radius:0;box-shadow:none!important}
+.pd .pd-left .ep-eitem:hover{background:rgba(255,255,255,.06)}
+.pd .pd-left .ep-eitem svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.pd .pd-left .ep-eitem.on{background:rgba(255,255,255,.1);font-weight:600}
+.pd .pd-left .ep-eitem.on svg{visibility:visible}
+.pd .pd-left .ep-vnote{width:100%;font:400 11.5px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--pd-mid,#8b8d94);padding:2px 2px 0}
+/* A/B window: a little translucent with a light blur behind */
+.pd .pd-left{background:rgba(28,29,32,.84)!important;-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
 </style>
 </head>
 <body>
@@ -9644,7 +9655,7 @@ document.addEventListener("mouseleave",hideInsp);
    ================================================================ */
 var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
-  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">Entity</div>'+ENT_ORDER.map(function(g){return '<div class="pd-seg ep-wrap"><span class="k">'+g[0]+'</span><span class="pd-segs">'+g[1].map(function(k){return '<button data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")+'</span></div>'}).join("")+'<div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button></span></div>')})();
+  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">Entity</div><div class="ep-elist">'+ENT_ORDER.map(function(g){return '<div class="ep-ecap">'+g[0]+'</div>'+g[1].map(function(k){return '<button class="ep-eitem" data-pd="ent" data-val="'+k+'"><span>'+ENT[k].name+'</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'}).join("")}).join("")+'</div><div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
 function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("open")})}
 window.egClosePops=closePops;
 function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
@@ -9652,7 +9663,11 @@ function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.
 function renderControls(){
   pd.classList.add("designer");pd.classList.toggle("folded",!!S.fold);
   $('[data-pd="spacing"]').classList.toggle("on",S.insp==="spacing");$('[data-pd="styles"]').classList.toggle("on",S.insp==="styles");
-  $$(".pd-segs [data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]),on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  /* side panel: only the versions that differ there (B and C change the details page only) */
+  var panel=S.screen==="panel";
+  $$('[data-pd="ver"]').forEach(function(x){var v=x.getAttribute("data-val");x.style.display=panel&&(v==="b"||v==="c")?"none":""});
+  var vn=$(".ep-vnote");if(vn)vn.style.display=panel?"":"none";
+  $$(".pd-segs [data-val],.ep-eitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver"&&panel&&(cv==="b"||cv==="c"))cv="a";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
