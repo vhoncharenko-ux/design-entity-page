@@ -318,3 +318,6 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
   #epTbLeft>button .mdc-button__label{display:none}
   .ep-tbtns .ep-ai-o .mdc-button__label{display:none}
 }
+/* review 27.11: outlined buttons and switches that sit on the grey body get a white underlay (Edit mode, Cancel, sub-switch …) */
+.ep2-body .mdc-button--outlined,.ep2-mainb .mdc-button--outlined,.ep2-cbody .mdc-button--outlined,.epd-dhead .mdc-button--outlined{background:#fff!important}
+.ep2-body>.ep2-subs,.ep2-mainb>.ep2-subs,.ep2-cbody>.ep2-subs,.epd-body>.ep2-subs{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
