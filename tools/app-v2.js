@@ -144,7 +144,9 @@ function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:
   if(am.more.length){if(it.length)it.push("-");am.more.forEach(function(a){it.push({t:sc(a)})})}
   if(am.del.length){it.push("-");am.del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
 function segLabel(x){return x[2]&&x[2].indexOf("Uplink")>=0?"Type":x[2]&&x[2].indexOf("TBEL")>=0?"Language":"Mode"}
-function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=!!S.dEdit,val;
+/* review 27.11: D edits one section at a time (Edit in the section header); S.dEdit = index of that section or false */
+var DEDF=false;function dEd(){return typeof S.dEdit==="number"}
+function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   if(k==="ARGS"){EDF=ed;var h='<div class="epd-row epd-full">'+field(x)+'</div>';EDF=false;return h}
   if(k==="SEG"){l=segLabel(x);val=ed?'<div class="tb-toggle-header">'+v.map(function(o){return '<span class="tb-toggle'+(o===x[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>':x[3]}
   else if(k==="X"){val='<div class="epd-code">'+field(x)+'</div>'}
@@ -157,13 +159,16 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=!!S.dEdit
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+'</span><span class="epd-v">'+val+'</span></div>'}
-function detailsD(r){var secs=sections(r),ed=!!S.dEdit;
-  /* ID and Created belong to General here (no summary strip in D) */
-  if(secs.length&&!ed){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
-  return '<div class="epd-dhead"><span class="epd-dtitle">Details</span><span class="flex-1"></span>'+
-    (ed?'<button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button>'
-       :'<button class="mdc-button mdc-button--outlined" data-dmode="edit">'+mi("edit")+'<span class="mdc-button__label">Edit mode</span></button>')+'</div>'+
-    secs.map(function(s){return '<div class="epd-sec"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span></div>'+s.f.map(rowD).join("")+'</div>'}).join("")}
+function detailsD(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
+  /* ID and Created belong to General here (no summary strip in D); read-only, so hidden while General is being edited */
+  if(secs.length&&cur!==0){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
+  return '<div class="epd-dhead"><span class="epd-dtitle">Details</span></div>'+
+    secs.map(function(s,j){var ed=cur===j;DEDF=ed;
+      var h='<div class="epd-sec'+(ed?' editing':'')+'"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span><span class="flex-1"></span>'+
+        (ed?'':'<button class="mdc-button epd-edit" data-dmode="edit" data-j="'+j+'"'+(cur>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
+        s.f.map(rowD).join("")+
+        (ed?'<div class="epd-sfoot"><button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button></div>':'')+'</div>';
+      DEDF=false;return h}).join("")}
 function bodyD(r){var list=gTabs(),g=curGroup(list);if(g[0]!=="Details")return groupBody(g,r);
   if(g[1].length===1)return detailsD(r);var cur=g[1].indexOf(S.sub)>=0?S.sub:"Details";
   return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+(cur==="Details"?detailsD(r):tabDemo(cur,r))}
@@ -173,8 +178,8 @@ function renderPageD(r){var p=$("#epPage"),list=gTabs();
   p.innerHTML=headD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
   $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","d")}
 document.addEventListener("click",function(ev){var t=ev.target;if(V()!=="d")return;
-  var sw=t.closest(".epd-v .mdc-switch,.epd-v .tb-toggle");if(sw&&S.dEdit){if(sw.classList.contains("tb-toggle")){$$(".tb-toggle",sw.parentNode).forEach(function(x){x.classList.toggle("checked",x===sw)})}else{var on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on?"true":"false");sw.classList.toggle("mdc-switch--selected",on);sw.classList.toggle("mdc-switch--checked",on);sw.classList.toggle("mdc-switch--unselected",!on)}$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")});return}
-  var b=t.closest("[data-dmode]");if(b){ev.stopPropagation();var a=b.getAttribute("data-dmode");S.dEdit=a==="edit";save();show()}},true);
+  var sw=t.closest(".epd-v .mdc-switch,.epd-v .tb-toggle");if(sw&&dEd()&&sw.closest(".epd-sec.editing")){if(sw.classList.contains("tb-toggle")){$$(".tb-toggle",sw.parentNode).forEach(function(x){x.classList.toggle("checked",x===sw)})}else{var on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on?"true":"false");sw.classList.toggle("mdc-switch--selected",on);sw.classList.toggle("mdc-switch--checked",on);sw.classList.toggle("mdc-switch--unselected",!on)}$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")});return}
+  var b=t.closest("[data-dmode]");if(b){ev.stopPropagation();if(b.disabled)return;var a=b.getAttribute("data-dmode");S.dEdit=a==="edit"?+(b.getAttribute("data-j")||0):false;save();show()}},true);
 /* Save turns on after the first change, as in Episodes */
-document.addEventListener("input",function(ev){if(V()!=="d"||!S.dEdit)return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
-document.addEventListener("change",function(ev){if(V()!=="d"||!S.dEdit)return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("input",function(ev){if(V()!=="d"||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("change",function(ev){if(V()!=="d"||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);

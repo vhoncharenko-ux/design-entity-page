@@ -328,7 +328,19 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 :is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdfoot{padding:0 8px!important}
 /* review 27.11: split screen — the panel is white; sections are separated by 6px grey dividers instead of cards */
 .tb-root.ep-split #egDrawer .tb-details-body.ep2-body{background:#fff!important;padding:0!important;gap:0!important}
-.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec,.eg-tdframe){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
+.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
 .tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:6px solid #f5f5f5!important}
 .tb-root.ep-split #egDrawer .ep2-body>.epd-dhead{padding:12px 8px 0 16px!important}
 .tb-root.ep-split #egDrawer .ep2-body>.ep2-subs{margin:8px 8px 0!important;align-self:flex-start}
+/* review 27.11: D — Edit per section (header button) with Cancel / Save under the section being edited */
+.epd-sech{padding:8px 8px 8px 16px!important;min-height:48px;box-sizing:border-box}
+.epd-sech .epd-edit{height:32px}
+.epd-sech .epd-edit .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;margin-right:6px;color:inherit!important}
+.epd-sfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px 16px}
+.epd-sfoot .mdc-button--outlined{background:#fff!important}
+/* review 27.11: new versions — the list card sits 8px from the content edges (and from the split panel) */
+.tb-root.ep-new .eg-screen[data-eg="list"] .eg-fill{top:8px!important;left:8px!important;bottom:8px!important;right:8px!important}
+.tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .eg-fill{right:calc(var(--ep-dw,50%) + 8px)!important}
+/* review 27.11: split — tabs with a table keep the previous spacing (8px around, framed table) */
+.tb-root.ep-split #egDrawer .tb-details-body.ep2-body:has(>.eg-tdframe){padding:8px!important;gap:8px!important}
+.tb-root.ep-split #egDrawer .ep2-body:has(>.eg-tdframe)>.ep2-subs{margin:0!important}

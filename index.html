@@ -8785,10 +8785,22 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 :is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdfoot{padding:0 8px!important}
 /* review 27.11: split screen — the panel is white; sections are separated by 6px grey dividers instead of cards */
 .tb-root.ep-split #egDrawer .tb-details-body.ep2-body{background:#fff!important;padding:0!important;gap:0!important}
-.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec,.eg-tdframe){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
+.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
 .tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:6px solid #f5f5f5!important}
 .tb-root.ep-split #egDrawer .ep2-body>.epd-dhead{padding:12px 8px 0 16px!important}
 .tb-root.ep-split #egDrawer .ep2-body>.ep2-subs{margin:8px 8px 0!important;align-self:flex-start}
+/* review 27.11: D — Edit per section (header button) with Cancel / Save under the section being edited */
+.epd-sech{padding:8px 8px 8px 16px!important;min-height:48px;box-sizing:border-box}
+.epd-sech .epd-edit{height:32px}
+.epd-sech .epd-edit .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;margin-right:6px;color:inherit!important}
+.epd-sfoot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px 16px}
+.epd-sfoot .mdc-button--outlined{background:#fff!important}
+/* review 27.11: new versions — the list card sits 8px from the content edges (and from the split panel) */
+.tb-root.ep-new .eg-screen[data-eg="list"] .eg-fill{top:8px!important;left:8px!important;bottom:8px!important;right:8px!important}
+.tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .eg-fill{right:calc(var(--ep-dw,50%) + 8px)!important}
+/* review 27.11: split — tabs with a table keep the previous spacing (8px around, framed table) */
+.tb-root.ep-split #egDrawer .tb-details-body.ep2-body:has(>.eg-tdframe){padding:8px!important;gap:8px!important}
+.tb-root.ep-split #egDrawer .ep2-body:has(>.eg-tdframe)>.ep2-subs{margin:0!important}
 </style>
 </head>
 <body>
@@ -9669,7 +9681,9 @@ function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:
   if(am.more.length){if(it.length)it.push("-");am.more.forEach(function(a){it.push({t:sc(a)})})}
   if(am.del.length){it.push("-");am.del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
 function segLabel(x){return x[2]&&x[2].indexOf("Uplink")>=0?"Type":x[2]&&x[2].indexOf("TBEL")>=0?"Language":"Mode"}
-function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=!!S.dEdit,val;
+/* review 27.11: D edits one section at a time (Edit in the section header); S.dEdit = index of that section or false */
+var DEDF=false;function dEd(){return typeof S.dEdit==="number"}
+function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   if(k==="ARGS"){EDF=ed;var h='<div class="epd-row epd-full">'+field(x)+'</div>';EDF=false;return h}
   if(k==="SEG"){l=segLabel(x);val=ed?'<div class="tb-toggle-header">'+v.map(function(o){return '<span class="tb-toggle'+(o===x[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>':x[3]}
   else if(k==="X"){val='<div class="epd-code">'+field(x)+'</div>'}
@@ -9682,13 +9696,16 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=!!S.dEdit
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+'</span><span class="epd-v">'+val+'</span></div>'}
-function detailsD(r){var secs=sections(r),ed=!!S.dEdit;
-  /* ID and Created belong to General here (no summary strip in D) */
-  if(secs.length&&!ed){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
-  return '<div class="epd-dhead"><span class="epd-dtitle">Details</span><span class="flex-1"></span>'+
-    (ed?'<button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button>'
-       :'<button class="mdc-button mdc-button--outlined" data-dmode="edit">'+mi("edit")+'<span class="mdc-button__label">Edit mode</span></button>')+'</div>'+
-    secs.map(function(s){return '<div class="epd-sec"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span></div>'+s.f.map(rowD).join("")+'</div>'}).join("")}
+function detailsD(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
+  /* ID and Created belong to General here (no summary strip in D); read-only, so hidden while General is being edited */
+  if(secs.length&&cur!==0){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
+  return '<div class="epd-dhead"><span class="epd-dtitle">Details</span></div>'+
+    secs.map(function(s,j){var ed=cur===j;DEDF=ed;
+      var h='<div class="epd-sec'+(ed?' editing':'')+'"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span><span class="flex-1"></span>'+
+        (ed?'':'<button class="mdc-button epd-edit" data-dmode="edit" data-j="'+j+'"'+(cur>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
+        s.f.map(rowD).join("")+
+        (ed?'<div class="epd-sfoot"><button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button></div>':'')+'</div>';
+      DEDF=false;return h}).join("")}
 function bodyD(r){var list=gTabs(),g=curGroup(list);if(g[0]!=="Details")return groupBody(g,r);
   if(g[1].length===1)return detailsD(r);var cur=g[1].indexOf(S.sub)>=0?S.sub:"Details";
   return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+(cur==="Details"?detailsD(r):tabDemo(cur,r))}
@@ -9698,11 +9715,11 @@ function renderPageD(r){var p=$("#epPage"),list=gTabs();
   p.innerHTML=headD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
   $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","d")}
 document.addEventListener("click",function(ev){var t=ev.target;if(V()!=="d")return;
-  var sw=t.closest(".epd-v .mdc-switch,.epd-v .tb-toggle");if(sw&&S.dEdit){if(sw.classList.contains("tb-toggle")){$$(".tb-toggle",sw.parentNode).forEach(function(x){x.classList.toggle("checked",x===sw)})}else{var on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on?"true":"false");sw.classList.toggle("mdc-switch--selected",on);sw.classList.toggle("mdc-switch--checked",on);sw.classList.toggle("mdc-switch--unselected",!on)}$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")});return}
-  var b=t.closest("[data-dmode]");if(b){ev.stopPropagation();var a=b.getAttribute("data-dmode");S.dEdit=a==="edit";save();show()}},true);
+  var sw=t.closest(".epd-v .mdc-switch,.epd-v .tb-toggle");if(sw&&dEd()&&sw.closest(".epd-sec.editing")){if(sw.classList.contains("tb-toggle")){$$(".tb-toggle",sw.parentNode).forEach(function(x){x.classList.toggle("checked",x===sw)})}else{var on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on?"true":"false");sw.classList.toggle("mdc-switch--selected",on);sw.classList.toggle("mdc-switch--checked",on);sw.classList.toggle("mdc-switch--unselected",!on)}$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")});return}
+  var b=t.closest("[data-dmode]");if(b){ev.stopPropagation();if(b.disabled)return;var a=b.getAttribute("data-dmode");S.dEdit=a==="edit"?+(b.getAttribute("data-j")||0):false;save();show()}},true);
 /* Save turns on after the first change, as in Episodes */
-document.addEventListener("input",function(ev){if(V()!=="d"||!S.dEdit)return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
-document.addEventListener("change",function(ev){if(V()!=="d"||!S.dEdit)return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("input",function(ev){if(V()!=="d"||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("change",function(ev){if(V()!=="d"||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
 
 
 /* ================================================================
@@ -9715,7 +9732,7 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(V()==="d"?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
@@ -9912,13 +9929,13 @@ function renderControls(){
   $$('[data-pd="ver"]').forEach(function(x){var v=x.getAttribute("data-val");x.style.display=panel&&(v==="b"||v==="c")?"none":""});
   var vn=$(".ep-vnote");if(vn)vn.style.display=panel?"":"none";
   var el=$("#epEntLbl");if(el)el.textContent=E().name;var eb=$(".ep-entbtn");if(eb)eb.classList.toggle("on",!!S.entOpen);
-  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&V()==="d"?(S.dEdit?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver"&&panel&&(cv==="b"||cv==="c"))cv="a";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&V()==="d"?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver"&&panel&&(cv==="b"||cv==="c"))cv="a";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
     if(a==="ver"){S.ver=v;resetTabs();save();show();return}
-    if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(V()==="d"){S.gtab="Details";S.sub="";S.dEdit=v==="1"}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
+    if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(V()==="d"){S.gtab="Details";S.sub="";S.dEdit=v==="1"?0:false}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
   if(a==="entmenu"){S.entOpen=S.entOpen?0:1;save();entWin();renderControls();return}
