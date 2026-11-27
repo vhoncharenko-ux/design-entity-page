@@ -9704,8 +9704,8 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
 function detailsD(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
   /* ID and Created belong to General here (no summary strip in D); read-only, so hidden while General is being edited */
   if(secs.length&&cur!==0){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
-  return '<div class="epd-dhead"><span class="epd-dtitle">Details</span></div>'+
-    secs.map(function(s,j){var ed=cur===j;DEDF=ed;
+  /* review 27.11: no "Details" heading — it only repeated the active tab's name */
+  return secs.map(function(s,j){var ed=cur===j;DEDF=ed;
       var h='<div class="epd-sec'+(ed?' editing':'')+'"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span><span class="flex-1"></span>'+
         (ed?'':'<button class="mdc-button epd-edit" data-dmode="edit" data-j="'+j+'"'+(cur>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
         s.f.map(rowD).join("")+
