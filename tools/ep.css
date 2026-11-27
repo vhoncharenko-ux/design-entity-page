@@ -174,7 +174,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep2-menu .ep2-danger,.ep2-menu .ep2-danger .mat-icon{color:#d12730!important}
 .ep2-menu .ep2-noic{display:inline-block;width:24px}
 .ep2-menu{min-width:220px!important}
-.ep2-head h2.ep2-title{font:400 24px/32px Roboto!important;letter-spacing:0!important}
+.ep2-head h2.ep2-title{font:400 24px/32px Roboto!important;letter-spacing:0!important;margin:0!important}
 .ep2-subs{align-self:flex-start}
 .ep2-vnav a{border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none}
 /* ===== dock: entities as a list, not switches ===== */
@@ -200,3 +200,16 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 #egDrawer .tb-details-body.ep2-body,.eg-pagecard .tb-page-body.ep2-body{padding:8px!important;gap:8px!important}
 /* review 27.11: less space between the sub-switch (Alarms · Alarm rules …) and the table — only the 8px body gap */
 .ep2-body>.ep2-subs,.ep2-mainb>.ep2-subs{margin:0!important}
+/* review 27.11: table toolbar spacing as on the platform (tb-entities-table: 64px, padding 0 24px, icon buttons side by side, 12px before Add) */
+.eg-screen[data-eg="list"] .tb-entity-table-content>mat-toolbar.mat-mdc-table-toolbar{padding:0 24px!important;height:64px!important;min-height:64px!important}
+#epTbLeft{gap:16px!important}
+#epTbLeft .ep-ttitle{margin-right:4px}
+.ep-tbtns{gap:0!important}
+.ep-tbtns .ep-ai-o{margin-left:8px}
+.ep-tbtns .ep-addbtn{margin-left:12px}
+.ep-tsearch{height:40px;min-width:280px}
+.ep-tsearch input{border:0;outline:0;flex:1;font:400 14px Roboto;color:rgba(0,0,0,.87);background:none;min-width:0}
+/* review 27.11: less space above the panel header */
+#egDrawer .ep2-head{padding-top:12px!important;padding-bottom:4px!important}
+.eg-pagecard .ep2-head{padding-top:12px!important;padding-bottom:4px!important}
+.ep2-head .ep2-acts{margin-top:-8px;padding-top:0}

@@ -8631,7 +8631,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep2-menu .ep2-danger,.ep2-menu .ep2-danger .mat-icon{color:#d12730!important}
 .ep2-menu .ep2-noic{display:inline-block;width:24px}
 .ep2-menu{min-width:220px!important}
-.ep2-head h2.ep2-title{font:400 24px/32px Roboto!important;letter-spacing:0!important}
+.ep2-head h2.ep2-title{font:400 24px/32px Roboto!important;letter-spacing:0!important;margin:0!important}
 .ep2-subs{align-self:flex-start}
 .ep2-vnav a{border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none}
 /* ===== dock: entities as a list, not switches ===== */
@@ -8657,6 +8657,19 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 #egDrawer .tb-details-body.ep2-body,.eg-pagecard .tb-page-body.ep2-body{padding:8px!important;gap:8px!important}
 /* review 27.11: less space between the sub-switch (Alarms · Alarm rules …) and the table — only the 8px body gap */
 .ep2-body>.ep2-subs,.ep2-mainb>.ep2-subs{margin:0!important}
+/* review 27.11: table toolbar spacing as on the platform (tb-entities-table: 64px, padding 0 24px, icon buttons side by side, 12px before Add) */
+.eg-screen[data-eg="list"] .tb-entity-table-content>mat-toolbar.mat-mdc-table-toolbar{padding:0 24px!important;height:64px!important;min-height:64px!important}
+#epTbLeft{gap:16px!important}
+#epTbLeft .ep-ttitle{margin-right:4px}
+.ep-tbtns{gap:0!important}
+.ep-tbtns .ep-ai-o{margin-left:8px}
+.ep-tbtns .ep-addbtn{margin-left:12px}
+.ep-tsearch{height:40px;min-width:280px}
+.ep-tsearch input{border:0;outline:0;flex:1;font:400 14px Roboto;color:rgba(0,0,0,.87);background:none;min-width:0}
+/* review 27.11: less space above the panel header */
+#egDrawer .ep2-head{padding-top:12px!important;padding-bottom:4px!important}
+.eg-pagecard .ep2-head{padding-top:12px!important;padding-bottom:4px!important}
+.ep2-head .ep2-acts{margin-top:-8px;padding-top:0}
 </style>
 </head>
 <body>
@@ -9278,9 +9291,11 @@ function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");
   $(".mat-mdc-tab-links",nav).innerHTML=e.rtabs.map(function(t,i){return '<a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator'+(i===0?' mdc-tab--active mat-mdc-tab-label-active':' eg-tabnoclick')+'"><span class="mdc-tab__content"><span class="mdc-tab__text-label">'+(t[0]?mi(t[0]):'')+'<span>'+t[1]+'</span></span></span><span class="mdc-tab-indicator'+(i===0?' mdc-tab-indicator--active':'')+'"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>'}).join("")}
 var SW_ON='<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-incl"><div class="mdc-form-field mat-internal-form-field"><button class="mdc-switch mdc-switch--selected mdc-switch--checked" role="switch" type="button" aria-checked="true"><span class="mdc-switch__track"></span><span class="mdc-switch__handle-track"><span class="mdc-switch__handle"><span class="mdc-switch__shadow"><span class="mdc-elevation-overlay"></span></span><span class="mdc-switch__ripple"></span><span class="mdc-switch__icons"><svg class="mdc-switch__icon mdc-switch__icon--on" viewBox="0 0 24 24"><path d="M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z"></path></svg><svg class="mdc-switch__icon mdc-switch__icon--off" viewBox="0 0 24 24"><path d="M20 13H4v-2h16v2z"></path></svg></span></span></span></button><label class="mdc-label">Include customer entities</label></div></mat-slide-toggle>';
 function toolbar(){var e=E();
-  $("#epTbLeft").innerHTML='<span class="ep-ttitle">'+e.title+'</span>'+(e.filter?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>':'')+(e.incl?SW_ON:'');
-  $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+ibtn("search","Search")+(e.ai?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
-    '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
+  /* new versions: the search field takes the title's place (the breadcrumb already names the list); Current keeps the platform's title + search icon */
+  var srch=NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
+  $("#epTbLeft").innerHTML=srch+(e.filter?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>':'')+(e.incl?SW_ON:'');
+  $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
+    '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
 
 /* ================================================================
    LIST — tb-entities-table
