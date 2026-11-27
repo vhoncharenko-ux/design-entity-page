@@ -178,6 +178,7 @@ function show(){
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
+  pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
   renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}

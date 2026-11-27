@@ -180,9 +180,9 @@ function bodyD(r){var list=TABS(),g=curGroup(list),first=g===list[0];
   return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)}
 function renderDrawerD(r){var dr=$("#egDrawer"),list=TABS();
   dr.innerHTML=HEAD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
-function renderPageD(r){var p=$("#epPage"),list=TABS();
+function renderPageD(r){var p=$("#epPage"),list=TABS();pageList();
   if(V()==="c"){var all=cFlat(),cur=all.indexOf(S.gtab)>=0?S.gtab:all[0];S.gtab=cur;
-    p.innerHTML=headE(r,true)+'<div class="ep2-cnav epc-nav"><nav class="ep2-vnav">'+all.map(function(n){return '<a data-gtab="'+n+'" class="'+(n===cur?'active':'')+'">'+n+'</a>'}).join("")+'</nav><div class="ep2-cbody ep-body epd-body">'+memberD(cur,r)+'</div></div>';
+    p.innerHTML=headE(r,true)+'<div class="ep2-cnav epc-nav"><nav class="ep2-vnav">'+cNavC().map(function(g){return (g[0]?'<div class="ep2-vgrp">'+g[0]+'</div>':'')+g[1].map(function(n){return '<a data-gtab="'+n+'" class="'+(n===cur?'active':'')+'">'+n+'</a>'}).join("")}).join("")+'</nav><div class="ep2-cbody ep-body epd-body">'+memberD(cur,r)+'</div></div>';
     $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","c");return}
   p.innerHTML=HEAD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
   $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",V())}
@@ -209,7 +209,12 @@ function fTabs(){return grpTabs("Overview",FGRP,[])}
 function TABS(){var v=V();return v==="e"?eTabs():v==="f"?fTabs():gTabs()}
 function HEAD(r,page){return V()==="d"?headD(r,page):headE(r,page)}
 /* review 27.11: C · Side nav — header and actions as in E, no summary strip, one flat list of sections (no group captions), details as rows */
-function cFlat(){return [].concat.apply([],cNav().map(function(g){return g[1]}))}
+/* review 27.11: C nav — the main items stay flat; only related entities and technical info get a caption */
+var CGRP=[["Related entities",["Relations"]],["Technical",["Events","Audit logs","Version control","Downlinks"]]];
+function cNavC(){var t=E().tabs,used={};CGRP.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
+  var ORD=["Details","Attributes","Latest telemetry","Calculated fields","Alarms","Alarm rules"],main=t.filter(function(n){return !used[n]}).sort(function(x,y){var a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?(x==="Details"?0:0.5):a)-(b<0?0.5:b)||t.indexOf(x)-t.indexOf(y)});
+  var out=[["",main]];CGRP.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+function cFlat(){return [].concat.apply([],cNavC().map(function(g){return g[1]}))}
 /* actions under the title: [buttons…], the first one filled when it is the entity's main task; the rest go to ⋮ */
 var BAR={device:["Check connectivity","Manage credentials","Manage owner and groups"],asset:["Manage owner and groups"],deviceProfile:["Make device profile default","Export device profile"],assetProfile:["Make asset profile default","Export asset profile"],
   customer:["Manage users","Manage devices","Manage assets"],user:["Login as Customer User","Disable User Account","Manage owner and groups"],role:[],integration:[],converter:["Export converter"],calcField:["Export"],
@@ -236,7 +241,7 @@ function headE(r,page){var e=E(),bar=barActs();
 /* buttons that don't fit the panel width move into ⋮ (last first) */
 function fitBar(){window.__epBarHid=[];$$(".epe-bar").forEach(function(b){var btns=$$(".epe-btn",b);btns.forEach(function(x){x.style.display=""});
   /* the bar starts where the name starts (panel and page, with or without the back button) */
-  var t=b.previousElementSibling&&b.previousElementSibling.querySelector(".epd-titles");if(t){b.style.paddingLeft=Math.max(16,Math.round(t.getBoundingClientRect().left-b.getBoundingClientRect().left))+"px"}
+  /* review 27.11: no extra side padding — the bar starts at the header edge */b.style.paddingLeft="";
   for(var i=btns.length-1;i>=0&&b.scrollWidth>b.clientWidth+1;i--){btns[i].style.display="none";window.__epBarHid.unshift(btns[i].getAttribute("data-act"))}})}
 addEventListener("resize",function(){clearTimeout(window.__epFB);window.__epFB=setTimeout(fitBar,60)});
 /* F · Overview: what changes (latest telemetry, active alarms) first, then the field sections */
@@ -250,3 +255,18 @@ function overviewF(r){var t=E().tabs,secs=detailsSecs(r),cards="";
       (al.length?al.map(function(a){return '<div class="epd-row"><span class="epd-k">'+a[0]+'</span><span class="epd-v"><span class="eg-tdchip eg-td-'+a[1]+'">'+a[2]+'</span><span class="epf-time">12 h ago</span></span></div>'}).join(""):'<div class="epd-row epf-empty">No active alarms</div>')+'</div>'}
   /* what changes comes first; the fields follow */
   return cards+secs.join("")}
+
+/* review 27.11: on the details page, the other entities of the list stay at hand — a narrow list on the left, click to switch */
+function pageList(){var pc=$(".eg-pagecard"),old=$("#eplList");if(old)old.remove();pc.classList.add("epl-on");var e=E();
+  var sub=function(x){return x.p||x.t||x.email||x.et||x.rt||""};
+  var dot=function(x){if(S.ent==="device")return '<span class="epl-dot'+(x.st?' on':'')+'" title="'+(x.st?'Active':'Inactive')+'"></span>';if(S.ent==="edge")return '<span class="epl-dot'+(x.st!==0?' on':'')+'"></span>';return ''};
+  var a=document.createElement("aside");a.id="eplList";a.className="epl-list";
+  a.innerHTML='<div class="epl-head"><span class="epl-title">'+e.title+'</span><span class="epl-count">'+e.rows.length+'</span></div>'+
+    '<label class="eg-search eg-tsearch epl-search">'+mi("search")+'<input placeholder="Search" autocomplete="off"></label>'+
+    '<div class="epl-items">'+e.rows.map(function(x,i){return '<a class="epl-item'+(i===S.row?' active':'')+'" data-eplrow="'+i+'">'+dot(x)+'<span class="epl-txt"><span class="epl-n">'+x.n+'</span>'+(sub(x)?'<span class="epl-s">'+sub(x)+'</span>':'')+'</span></a>'}).join("")+'</div>';
+  pc.insertBefore(a,pc.firstChild);
+  $("input",a).addEventListener("input",function(ev){var v=ev.target.value.toLowerCase();$$(".epl-item",a).forEach(function(it){it.style.display=it.textContent.toLowerCase().indexOf(v)>=0?"":"none"})});
+  var act=$(".epl-item.active",a);if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest"})}
+function pageListOff(){var old=$("#eplList");if(old)old.remove();var pc=$(".eg-pagecard");if(pc)pc.classList.remove("epl-on")}
+document.addEventListener("click",function(ev){var it=ev.target.closest&&ev.target.closest("[data-eplrow]");if(!it)return;ev.stopPropagation();
+  S.row=+it.getAttribute("data-eplrow");S.dEdit=false;S.editSec=-1;S.sub="";save();show()},true);

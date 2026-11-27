@@ -67,6 +67,9 @@ _b='if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on"))set(false)});'
 assert NAV.count(_a)==1 and NAV.count(_b)==1, 'ab patch anchors'
 NAV = NAV.replace(_a,'var on=!pd.classList.contains("pd-drw-on");egS().ab=on?1:0;egSave();set(on)},true);')
 NAV = NAV.replace(_b,'if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on")){egS().ab=0;egSave();set(false)}});\n  set(egS().ab!==0);')
+# review 27.11: no dock button to hide the platform navigation — it is always shown
+assert NAV.count('show(egS().nav!==0);')==1, 'nav show anchor'
+NAV = NAV.replace('show(egS().nav!==0);','show(true);')
 
 assert 'pd-dragx' in NAV, 'drag/close snippet missing'
 STICKY = 'document.addEventListener("scroll",function(ev){var tc=ev.target;if(!tc||tc.id!=="egTable")return;tc.classList.toggle("eg-scrolled",tc.scrollTop>0)},true);'
@@ -155,7 +158,6 @@ DOCK = '''<div class="pd" id="pd">
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="styles" title="Styles"><svg viewBox="0 0 24 24"><path d="M5 20L12 4l7 16"/><path d="M8 14h8"/></svg>Styles</button>
       <button class="pd-btn pd-cmp" data-pd="task" id="pdTaskBtn" title="Task context"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Task</button>
       <button class="pd-btn pd-cmp" data-pd="reset" title="Back to the default state"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>Reset prototype</button>
-      <button class="pd-btn icon pd-navbtn" id="pdNavBtn" type="button" title="Platform navigation: show / hide"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M9.5 4.5v15M5.5 8.5h1.5M5.5 11.5h1.5"/></svg></button>
       <button class="pd-btn icon pd-abbtn" id="pdAbBtn" type="button" title="Screens and modes" aria-expanded="false"><span class="pd-ab">A/B</span></button>
       <button class="pd-btn icon pd-fold" data-pd="fold" title="Hide prototype controls"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 7.6C4.3 9.2 3 12 3 12s4 6 9 6c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 10a3 3 0 0 0 4.2 4.2"/></svg></button>
     </div>
