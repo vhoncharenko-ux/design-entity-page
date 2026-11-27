@@ -8798,9 +8798,14 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 27.11: new versions — the list card sits 8px from the content edges (and from the split panel) */
 .tb-root.ep-new .eg-screen[data-eg="list"] .eg-fill{top:8px!important;left:8px!important;bottom:8px!important;right:8px!important}
 .tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .eg-fill{right:calc(var(--ep-dw,50%) + 8px)!important}
-/* review 27.11: split — tabs with a table keep the previous spacing (8px around, framed table) */
-.tb-root.ep-split #egDrawer .tb-details-body.ep2-body:has(>.eg-tdframe){padding:8px!important;gap:8px!important}
-.tb-root.ep-split #egDrawer .ep2-body:has(>.eg-tdframe)>.ep2-subs{margin:0!important}
+/* review 27.11: split — tables sit on the white panel without a frame; their content gets inner padding so it never touches the panel edges */
+.tb-root.ep-split #egDrawer .ep2-body>.eg-tdframe{border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
+.tb-root.ep-split #egDrawer .ep2-body>.ep2-subs{margin:12px 16px 4px!important}
+.tb-root.ep-split #egDrawer .eg-tdhead{padding:8px 8px 8px 16px!important}
+.tb-root.ep-split #egDrawer .eg-tdcb{padding:0 0 0 16px!important;width:40px}
+.tb-root.ep-split #egDrawer .eg-tdact{padding:0 8px 0 0!important;width:48px}
+.tb-root.ep-split #egDrawer .eg-tdfoot{padding:0 16px!important}
+.tb-root.ep-split #egDrawer .eg-tdempty{padding-left:16px;padding-right:16px}
 </style>
 </head>
 <body>
