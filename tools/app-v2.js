@@ -36,7 +36,8 @@ function menuItems(kind){var am=actModel();
     return oth.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}).concat(own.length&&oth.length?["-"]:[]).concat(own.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}))}
   if(kind==="more")return am.more.map(function(a){return {t:sc(a)}}).concat(am.del.length?["-"]:[]).concat(am.del.map(function(a){return {t:sc(a),danger:1}}));
   if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});if(kind==="moreD")return menuD();return []}
-function chipsFor(r){var e=E(),h='<span class="ep2-type">'+e.name+'</span>';
+/* review 27.11: the entity type is a caption, not a pill; only statuses are pills */
+function chipsFor(r){var e=E(),h='<span class="ep2-cap">'+e.name+'</span>';
   if(S.ent==="device")h+=tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");
   if(S.ent==="integration")h+=tbStatus("off",r.st);
   if(r.def)h+='<span class="ep2-type ep2-def">Default</span>';return h}

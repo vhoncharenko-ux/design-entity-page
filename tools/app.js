@@ -14,13 +14,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",ver:"a",entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",ver:"d",dDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.dDef){S.ver="d";S.dDef=1} /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){return ENT[S.ent]}
@@ -64,13 +64,15 @@ function cellHtml(c,r){var v=r[c[0]];
   if(c[2]==="check")return mi(v?"check_box":"check_box_outline_blank","ep-gwic");
   if(c[2]==="chips")return (v||[]).map(function(g){return '<span class="eg-chip">'+g+'</span>'}).join(" ");
   return v==null?"":String(v)}
+/* column priority for narrow lists (split screen): p1 always, p2 down to ~640px, p3 only when the table is wide */
+function prio(c,i){if(c[0]==="n"||c[0]==="st")return "ep-p1";var f=E().cols.filter(function(x){return ["c","n","st"].indexOf(x[0])<0})[0];return f&&f[0]===c[0]?"ep-p2":"ep-p3"}
 function renderList(){var e=E();
   var head='<mat-header-row class="mat-mdc-header-row mdc-data-table__header-row mat-row-select"><mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-select">'+CB+'</mat-header-cell>'+
-    e.cols.map(function(c,i){return '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-'+c[0]+(i===0?' ep-created':'')+'"><div class="mat-sort-header-container'+(i===0?' sorted':'')+'"><div class="mat-sort-header-content">'+c[1]+'</div><div class="mat-sort-header-arrow">'+(i===0?mi("arrow_downward","ep-sortic"):'')+'</div></div></mat-header-cell>'}).join("")+
-    '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-actions" style="width:'+(e.racts.length*40+16)+'px!important"></mat-header-cell></mat-header-row>';
-  function cell(k,h){return '<mat-cell class="mat-mdc-cell mdc-data-table__cell mat-column-'+k+'">'+h+'</mat-cell>'}
-  var rows=e.rows.map(function(r,i){return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c){return cell(c[0],cellHtml(c,r))}).join("")+
-    cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'</div>')+'</mat-row>'}).join("");
+    e.cols.map(function(c,i){return '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-'+c[0]+(i===0?' ep-created':'')+' '+prio(c,i)+'"><div class="mat-sort-header-container'+(i===0?' sorted':'')+'"><div class="mat-sort-header-content">'+c[1]+'</div><div class="mat-sort-header-arrow">'+(i===0?mi("arrow_downward","ep-sortic"):'')+'</div></div></mat-header-cell>'}).join("")+
+    '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-actions ep-p3" style="width:'+(e.racts.length*40+16)+'px!important"></mat-header-cell></mat-header-row>';
+  function cell(k,h,p){return '<mat-cell class="mat-mdc-cell mdc-data-table__cell mat-column-'+k+(p?' '+p:'')+'">'+h+'</mat-cell>'}
+  var rows=e.rows.map(function(r,i){return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c,ci){return cell(c[0],cellHtml(c,r),prio(c,ci))}).join("")+
+    cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'</div>',"ep-p3")+'</mat-row>'}).join("");
   $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';
   $("#epRange").textContent="1 – "+e.rows.length+" of "+e.rows.length}
 
@@ -168,6 +170,8 @@ function show(){
   $(".tb-main").setAttribute("data-screen",pg?"page":"list");
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
+  /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(V()==="d"?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
@@ -176,6 +180,12 @@ function show(){
   renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0)}
 function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
 window.epGoList=function(){S.edit="0";go("list")};
+/* split divider: drag to resize the panel; double-click resets; the width is kept */
+(function(){var sp=$("#epSplitter");if(!sp)return;var st=null;
+  sp.addEventListener("pointerdown",function(ev){var wa=$(".tb-workarea").getBoundingClientRect();st={r:wa.right};sp.setPointerCapture(ev.pointerId);$(".tb-root").classList.add("ep-resizing");ev.preventDefault()});
+  sp.addEventListener("pointermove",function(ev){if(!st)return;var wa=$(".tb-workarea").getBoundingClientRect(),w=Math.round(Math.max(420,Math.min(wa.width-420,st.r-ev.clientX)));S.splitW=w;$(".tb-root").style.setProperty("--ep-dw",w+"px")});
+  sp.addEventListener("pointerup",function(){if(!st)return;st=null;$(".tb-root").classList.remove("ep-resizing");save();fitTabs()});
+  sp.addEventListener("dblclick",function(){S.splitW=0;save();$(".tb-root").style.setProperty("--ep-dw","50%");setTimeout(fitTabs,400)})})();
 
 /* tab strip arrows (mat-tab-header pagination): scroll by 3/4 of the visible width */
 function syncArrows(){$$(".eg-tabsbar").forEach(function(b){var n=b.querySelector("nav"),a=b.querySelectorAll(".eg-tabarrow");if(!n)return;
@@ -191,7 +201,7 @@ document.addEventListener("click",function(ev){var t=ev.target;
   var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
   var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
   var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");
-    if(a==="close"){S.editSec=-1;$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
+    if(a==="close"){S.editSec=-1;$(".tb-root").classList.remove("ep-split");$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
     if(a==="edit"){S.edit="1";save();show();return}
     if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
     if(a==="back"){go("list");return}}
@@ -205,7 +215,9 @@ document.addEventListener("click",function(ev){var t=ev.target;
    ================================================================ */
 var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
-  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit mode for the whole tab, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
+  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>');
+  /* review 27.11: Screen first, then Version, then Mode */
+  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit mode for the whole tab, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
 /* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
 /* review 27.11: open by default; drag by the title, close with ×, the dock button shows / hides it; position is kept */
 function entWin(){var w=$("#epEntPop");if(!w)return;w.classList.toggle("open",!!S.entOpen);

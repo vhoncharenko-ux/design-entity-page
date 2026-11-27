@@ -119,6 +119,7 @@ MAIN = '''<div class="tb-main tb-site-content" data-screen="list">
         </div>
       </div>
       <div class="tb-details-drawer" id="egDrawer"></div>
+      <div class="ep-splitter" id="epSplitter" title="Drag to resize"></div>
     </section>
     <section class="eg-screen" data-eg="page">
       <div class="eg-fill">

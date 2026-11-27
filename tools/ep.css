@@ -289,3 +289,32 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep-entwin .ep-entitem{display:block;width:100%;height:28px;padding:0 14px;border:0;background:none;color:#fff;font:400 13px/28px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer}
 .ep-entwin .ep-entitem:hover{background:rgba(255,255,255,.08)}
 .ep-entwin .ep-entitem.on{background:rgba(255,255,255,.14);font-weight:600}
+/* ===== split screen (new versions): list on the left, panel on the right, nothing covered ===== */
+.tb-root .eg-screen[data-eg="list"] .eg-fill{transition:right .35s cubic-bezier(.25,.8,.25,1)}
+.tb-root.ep-split .eg-screen[data-eg="list"] .eg-fill{right:calc(var(--ep-dw,50%) + 16px)!important}
+.tb-root.ep-split #egDrawer{width:var(--ep-dw,50%)!important;min-width:420px!important;max-width:none!important;box-shadow:none!important;border-left:1px solid rgba(0,0,0,.12)}
+.ep-splitter{display:none;position:absolute;top:0;bottom:0;right:var(--ep-dw,50%);width:9px;margin-right:-5px;z-index:11;cursor:col-resize}
+.ep-splitter::after{content:"";position:absolute;top:0;bottom:0;left:4px;width:1px;background:transparent;transition:background .15s,width .15s}
+.tb-root.ep-split .ep-splitter{display:block}
+.ep-splitter:hover::after,.tb-root.ep-resizing .ep-splitter::after{background:var(--mat-sys-primary,#305680);width:3px;left:3px}
+.tb-root.ep-resizing,.tb-root.ep-resizing *{user-select:none!important;cursor:col-resize!important}
+.tb-root.ep-resizing .eg-fill,.tb-root.ep-resizing #egDrawer{transition:none!important}
+.ep2-cap{font:400 13px/20px Roboto;color:rgba(0,0,0,.54)}
+/* review 27.11: tab heading vs section titles — platform text styles: "Details" = Title/xs (18/24/500), section titles = Label/large (16/24/500) */
+.epd-dtitle{font:500 18px/24px Roboto!important;letter-spacing:0}
+.epd-sech{font:500 16px/24px Roboto!important}
+/* list in a narrow space (split screen): columns by priority, no letter-by-letter wrapping */
+.eg-screen[data-eg="list"] .tb-entity-table-content{container-type:inline-size;container-name:eplist}
+.ep-tbl mat-cell,.ep-tbl mat-header-cell{word-break:normal!important;overflow-wrap:normal!important;overflow:hidden;text-overflow:ellipsis}
+@container eplist (max-width:1000px){
+  .ep-tbl .ep-p3{display:none!important}
+  .ep-tsearch{min-width:160px!important;width:auto!important;flex:1 1 160px}
+  #epTbLeft .ep-incl{display:none}
+  .ep-tbtns .ep-ai-o .mdc-button__label{display:none}
+  .ep-tbtns .ep-ai-o .ep-spark{margin-right:0!important}
+}
+@container eplist (max-width:640px){
+  .ep-tbl .ep-p2{display:none!important}
+  #epTbLeft>button .mdc-button__label{display:none}
+  .ep-tbtns .ep-ai-o .mdc-button__label{display:none}
+}
