@@ -8,7 +8,8 @@ The technical kit is taken from ../edge-management-ui/index.html at build time:
     v5 upgrade layer (prototype markup -> real Angular Material DOM), navigation show/hide,
     A/B side menu, table checkboxes, sticky table header shadow
   - dock (pd) styles and overlay elements
-The app layer (data, list, entity details, routing, dock controls) is tools/device-app.js + tools/ep.css.
+The app layer: tools/entities.js (what each entity page has on the platform), tools/app.js (list, entity details,
+routing, dock controls) and tools/ep.css.
 
 Usage: python3 tools/build.py   (from the repo root)
 """
@@ -57,8 +58,8 @@ n0 = E.find('/* 26.11 platform navigation: the round button next to A/B')
 n1 = E.find('})();', E.find('/* 26.11 A/B button', n0)) + len('})();')
 NAV = E[n0:n1]
 NAV = NAV.replace('if(ln.getAttribute("data-menu")==="edges"){if(window.egShow){var g=document.querySelector(\'[data-go="list"]\');if(g)g.click()}}',
-                  'if(ln.getAttribute("data-menu")==="devices"&&window.epGoList)window.epGoList();')
-assert 'epGoList' in NAV, 'nav patch failed'
+                  'if(window.epMenu)window.epMenu(ln.getAttribute("data-menu"));')
+assert 'epMenu' in NAV, 'nav patch failed'
 STICKY = 'document.addEventListener("scroll",function(ev){var tc=ev.target;if(!tc||tc.id!=="egTable")return;tc.classList.toggle("eg-scrolled",tc.scrollTop>0)},true);'
 
 # ---------- markup from the edge shell ----------
@@ -74,15 +75,8 @@ SIDENAV = SIDENAV.replace(' tb-active" data-menu="edges"', '" data-menu="edges"'
 SIDENAV = SIDENAV.replace('<ul id="docs-menu-Edgemanagement" class="tb-menu-toggle-list tb-toggled" style="height: 160px;">',
                           '<ul id="docs-menu-Edgemanagement" class="tb-menu-toggle-list" style="height: 0px;">')
 SIDENAV = re.sub(r'(data-menu="edge_management".*?tb-toggle-icon) tb-toggled', r'\1', SIDENAV, count=1, flags=re.S)
-SIDENAV = SIDENAV.replace('tb-button-toggle mat-mdc-button mat-unthemed" data-menu="entities"',
-                          'tb-button-toggle mat-mdc-button mat-unthemed tb-toggled tb-active" data-menu="entities"')
-m = re.search(r'<ul id="docs-menu-Devices&assets" class="tb-menu-toggle-list" style="height: 0px;">(.*?)</ul>', SIDENAV, flags=re.S)
-n_items = m.group(1).count('<li')
-SIDENAV = SIDENAV.replace('<ul id="docs-menu-Devices&assets" class="tb-menu-toggle-list" style="height: 0px;">',
-                          '<ul id="docs-menu-Devices&assets" class="tb-menu-toggle-list tb-toggled" style="height: %dpx;">' % (n_items * 40))
-SIDENAV = re.sub(r'(data-menu="entities".*?tb-toggle-icon)(")', r'\1 tb-toggled\2', SIDENAV, count=1, flags=re.S)
-SIDENAV = SIDENAV.replace('mat-mdc-button mat-unthemed" data-menu="devices"', 'mat-mdc-button mat-unthemed tb-active" data-menu="devices"')
-assert SIDENAV.count('tb-active') == 2, SIDENAV.count('tb-active')
+assert SIDENAV.count('tb-active') == 0, SIDENAV.count('tb-active')
+n_items = 0
 
 ov0 = B.find('<div class="pd-ov m" id="pdM">'); ov1 = B.find('<div class="pd-start"', ov0)
 OVERLAYS = B[ov0:ov1]
@@ -105,8 +99,6 @@ MAIN = '''<div class="tb-main tb-site-content" data-screen="list">
     <button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Notifications">%(nt)s</button>
   </div></mat-toolbar>
   <nav class="mat-mdc-tab-nav-bar mat-mdc-tab-header tb-router-tabs flex-1"><div class="mat-mdc-tab-link-container"><div class="mat-mdc-tab-list"><div class="mat-mdc-tab-links">
-    <a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator mdc-tab--active mat-mdc-tab-label-active"><span class="mdc-tab__content"><span class="mdc-tab__text-label">%(dv)s<span>All</span></span></span><span class="mdc-tab-indicator mdc-tab-indicator--active"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>
-    <a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator eg-tabnoclick" aria-disabled="true"><span class="mdc-tab__content"><span class="mdc-tab__text-label">%(ws)s<span>Groups</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>
   </div></div></div></nav>
   <div class="tb-workarea">
     <section class="eg-screen on" data-eg="list">
@@ -114,16 +106,9 @@ MAIN = '''<div class="tb-main tb-site-content" data-screen="list">
         <div class="tb-entity-table tb-tabpane">
           <div class="tb-entity-table-content tb-outlined-border flex flex-col">
             <mat-toolbar class="mat-toolbar mat-mdc-table-toolbar mat-toolbar-single-row"><div class="mat-toolbar-tools">
-              <div class="title-container flex flex-row items-center justify-start">
-                <span class="ep-ttitle">Devices</span>
-                <button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">%(fl)s<span class="mdc-button__label">Device filter</span></button>
-                %(sw)s
-              </div>
+              <div class="title-container flex flex-row items-center justify-start" id="epTbLeft"></div>
               <span class="flex-1"></span>
-              <div class="ep-tbtns">
-                <button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">%(sp)s<span class="mdc-button__label">Configure with AI</span></button>
-                <button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button">%(ad)s<span class="mdc-button__label">Add device</span></button>
-              </div>
+              <div class="ep-tbtns" id="epTbRight"></div>
             </div></mat-toolbar>
             <div class="table-container flex-1" id="egTable"></div>
             <mat-paginator class="ep-pag"><div class="pps">Items per page: <span class="ppsbox">10 %(dd)s</span></div><span id="epRange"></span>
@@ -166,20 +151,21 @@ DOCK = '''<div class="pd" id="pd">
   </div>
   <div class="pd-pop pd-task" id="pdTaskPop"><h6>Task</h6><div class="pd-task-body">
 <p><b>Контекст.</b><br>Entity page — сторінка окремої сутності (device, asset, customer, edge…). Зараз це одна й та сама панель деталей: бокова над списком або «Open details page» у картці фіксованої ширини.</p>
-<p><b>Цей екран.</b><br>Baseline: Devices так, як вони виглядають на thingsboard.cloud (PE) станом на 27.11.2026. Від нього робимо варіанти уніфікованої entity page.</p>
+<p><b>Цей екран.</b><br>Baseline: entity pages (Device, Asset, Customer, User, Edge, профілі, Role, Integration, Converter, Calculated field — перемикач в A/B) так, як вони виглядають на thingsboard.cloud (PE) станом на 27.11.2026. Від нього робимо варіанти уніфікованої entity page.</p>
 <p><b>Що не так зараз.</b><br>Див. audit.md у репо: таби ховаються за стрілками, стіна однакових кнопок, Delete посеред ряду, edit mode ховає таби і дії, details page не використовує ширину.</p>
 </div></div>
 </div>'''
 
-APP = open(os.path.join(HERE, 'device-app.js'), encoding='utf8').read()
+APP = open(os.path.join(HERE, 'app.js'), encoding='utf8').read()
+APP = APP.replace('/* @@ENTITIES@@ */', open(os.path.join(HERE, 'entities.js'), encoding='utf8').read())
 APP = APP.replace('/* @@HELPERS@@ */', HELPERS).replace('/* @@INSPECTORS@@ */', INSPECTORS)
 EPCSS = open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()
 
 html = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Entity page — Devices (baseline)</title>' + ''.join(head_links) + '\n' + '\n'.join(styles) +
+        '<title>Entity page prototype (baseline)</title>' + ''.join(head_links) + '\n' + '\n'.join(styles) +
         '\n<style id="ep-app">\n' + EPCSS + '</style>\n</head>\n<body>\n' + root_open + '\n' + shell_open + '\n' + SIDENAV + '\n' + MAIN +
         '\n</div>\n</div>\n' + DOCK + '\n' + OVERLAYS +
         '\n<script>\n' + APP + '\n</script>\n<script>\n' + V5 + '\n</script>\n<script>\n' + NAV + '\n</script>\n<script id="pd-fx30-js">' + CHECKBOXES +
         '</script>\n<script>\n' + STICKY + '\n</script>\n</body></html>\n')
 open(OUT, 'w', encoding='utf8').write(html)
-print('wrote', OUT, len(html), 'bytes; side menu items in Devices & assets:', n_items)
+print('wrote', OUT, len(html), 'chars')

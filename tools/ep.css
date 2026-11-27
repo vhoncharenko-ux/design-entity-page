@@ -1,12 +1,9 @@
 /* ===== Entity page prototype: app layer on top of the edge kit (platform CSS + eg-* kit) ===== */
 /* list: platform Devices table columns */
 .ep-tbl mat-header-cell.mat-column-select,.ep-tbl mat-cell.mat-column-select{width:56px!important}
-.ep-tbl mat-header-cell.mat-column-created{width:168px!important}
-.ep-tbl mat-header-cell.mat-column-name{width:22%!important}
-.ep-tbl mat-header-cell.mat-column-profile{width:18%!important}
-.ep-tbl mat-header-cell.mat-column-state{width:120px!important}
-.ep-tbl mat-header-cell.mat-column-gateway{width:96px!important}
-.ep-tbl mat-header-cell.mat-column-actions{width:136px!important}
+.ep-tbl mat-header-cell.ep-created{width:170px!important}
+.ep-tbl mat-header-cell.mat-column-st{width:120px!important}
+.ep-tbl mat-header-cell.mat-column-gw,.ep-tbl mat-header-cell.mat-column-def,.ep-tbl mat-header-cell.mat-column-rem{width:96px!important}
 .ep-tbl mat-cell{white-space:normal;word-break:break-word}
 .ep-tbl .ep-gwic{color:rgba(0,0,0,.54);font-size:24px;width:24px;height:24px}
 .ep-racts{display:flex;justify-content:flex-end;gap:0}
@@ -38,7 +35,6 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep-form{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .ep-form .eg-ofield{margin-top:0}
 .ep-hint{font:400 12px/16px Roboto;color:rgba(0,0,0,.54);margin:-20px 0 12px 16px}
-.ep-tbl mat-header-cell.mat-column-created{width:190px!important}
 .ep-switch{padding:8px 0}
 .ep-switch.dis .mdc-label{color:rgba(0,0,0,.38)}
 .ep-link,.ep-link:hover{color:var(--mat-sys-primary,#305680);text-decoration:none!important;border:0!important;cursor:pointer}
@@ -71,3 +67,35 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .eg-tabsbar nav{scroll-behavior:smooth}
 /* task popover text */
 .pd-task-body p{margin:0 0 10px}
+/* ===== multi-entity: details building blocks ===== */
+.ep-sect{font:500 16px/24px Roboto;color:rgba(0,0,0,.87);margin:12px 0 4px}
+.ep-form>.ep-sect:first-child{margin-top:0}
+.ep-krow{display:flex;align-items:center;gap:4px}
+.ep-krow>.eg-ofield{flex:1}
+.ep-kcopy .mat-icon{color:rgba(0,0,0,.54)}
+.ep-seg{align-self:flex-start;margin:4px 0 8px}
+.ep-code{border:1px solid rgba(0,0,0,.12);border-radius:4px;overflow:hidden}
+.ep-code-h{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#f5f5f5;border-bottom:1px solid rgba(0,0,0,.12);font:500 13px Roboto;color:rgba(0,0,0,.6)}
+.ep-code-h .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
+.ep-code pre{margin:0;padding:12px;font:400 13px/20px "Roboto Mono",monospace;color:#1a1a1a;white-space:pre-wrap;background:#fff}
+.ep-perm{border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:8px 16px 16px;margin-top:8px}
+.ep-perm-h{display:flex;justify-content:space-between;align-items:center;font:500 14px/40px Roboto;color:rgba(0,0,0,.87)}
+.ep-chips{display:flex;flex-wrap:wrap;gap:6px;white-space:normal!important}
+.ep-opchip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;background:rgba(0,0,0,.08);font:400 13px Roboto;color:rgba(0,0,0,.38)}
+.ep-args table{width:100%;border-collapse:collapse;font:400 14px Roboto;color:rgba(0,0,0,.87)}
+.ep-args{border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:0 0 12px}
+.ep-args th{font:500 12px Roboto;color:rgba(0,0,0,.54);text-align:left;padding:12px;border-bottom:1px solid rgba(0,0,0,.12)}
+.ep-args td{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ep-keychip{display:inline-flex;height:24px;align-items:center;padding:0 10px;border-radius:12px;background:rgba(0,0,0,.08);font-size:13px}
+.ep-argact{white-space:nowrap;text-align:right}.ep-argact .mat-icon{color:rgba(0,0,0,.38);margin-left:8px}
+.ep-addarg{margin:12px 0 0 12px}
+.ep-note{font:400 14px Roboto;color:rgba(0,0,0,.54);padding:4px 0 8px}
+/* ===== dock: Entity groups in the A/B side menu ===== */
+.pd .pd-left{width:420px!important}
+.pd .pd-left>.ep-dgrp{font:600 10.5px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pd-mid,#8b8d94);padding:6px 4px 0}
+.pd .pd-left>.pd-seg.ep-wrap{flex-wrap:wrap!important;height:auto!important;row-gap:6px;padding-top:8px!important;padding-bottom:8px!important}
+.pd .pd-left>.pd-seg.ep-wrap .k{width:100%}
+.pd .pd-left>.pd-seg.ep-wrap .pd-segs{margin-left:0!important;flex-wrap:wrap;row-gap:4px}
+/* the side panel starts under the router tabs (All / Groups), as on the platform; the edge kit lifts it by 48px */
+#egDrawer.tb-details-drawer{top:0!important}
+.ep-perm .eg-ofield{width:100%;display:block}

@@ -1,0 +1,223 @@
+/* ================================================================
+   ENTITY PAGE prototype — app layer (baseline = platform as of 27.11.2026)
+   One engine for every entity in tools/entities.js: list, side panel, details page, edit mode, tabs.
+   The kit (platform CSS, HELPERS, INSPECTORS, v5 upgrade, dock, navigation) comes from
+   edge-management-ui/index.html; tools/build.py splices it around this file.
+   ================================================================ */
+(function(){
+"use strict";
+/* @@HELPERS@@ */
+/* @@ENTITIES@@ */
+Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-"+i})});
+
+/* ================================================================
+   STATE
+   ================================================================ */
+var KEY="entity-page-proto-v2";
+var DEF={ent:"device",screen:"panel",row:0,tab:0,edit:"0",insp:"",fold:0,size:"full"};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var S=load();if(!ENT[S.ent])S.ent="device";
+/* every load opens on the entity: side panel of the first record, Details tab, view mode */
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";
+window.egS=function(){return S};window.egSave=save;
+function E(){return ENT[S.ent]}
+function rec(){var e=E();return e.rows[S.row]||e.rows[0]}
+
+var SPARK='<mat-icon class="mat-icon notranslate mat-icon-no-color ep-spark"><svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%" aria-hidden="true"><path d="M19,1L17.74,3.75L15,5L17.74,6.26L19,9L20.25,6.26L23,5L20.25,3.75M9,4L6.5,9.5L1,12L6.5,14.5L9,20L11.5,14.5L17,12L11.5,9.5M19,15L17.74,17.74L15,19L17.74,20.25L19,23L20.25,20.25L23,19L20.25,17.74"/></svg></mat-icon>';
+function icon(n){return n==="spark"?SPARK:mi(n)}
+var CB='<mat-checkbox class="mat-mdc-checkbox"><div class="mdc-checkbox"><div class="mdc-checkbox__background"></div></div></mat-checkbox>';
+
+/* ================================================================
+   SHELL: side menu, breadcrumbs, router tabs, table toolbar
+   ================================================================ */
+function setMenu(){var e=E(),sn=$("mat-sidenav.tb-site-sidenav");if(!sn)return;
+  $$("a.tb-active",sn).forEach(function(a){a.classList.remove("tb-active")});
+  var ln=$('tb-menu-link>a[data-menu="'+e.menu+'"]',sn);if(ln)ln.classList.add("tb-active");
+  var tg=$('tb-menu-toggle>a[data-menu="'+e.parent+'"]',sn);if(!tg)return;tg.classList.add("tb-active");
+  var mt=tg.parentNode,ul=mt.querySelector(":scope>ul.tb-menu-toggle-list");if(mt.classList.contains("eg-open"))return;
+  mt.classList.add("eg-open");tg.classList.add("tb-toggled");var ic=tg.querySelector(".tb-toggle-icon");if(ic)ic.classList.add("tb-toggled");
+  if(ul){ul.classList.add("tb-toggled");if(!sn.classList.contains("tb-collapsed"))ul.style.height=(ul.children.length*40)+"px"}}
+window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;S.tab=0;S.edit="0";S.screen="list";save();show()}};
+function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="ep-csep">›</span>';
+  var c=e.crumb.map(function(x,i){return i<e.crumb.length-1||S.screen==="page"?'<span class="ep-crumb" data-ep="back">'+x+'</span>':'<span>'+x+'</span>'}).join(sep);
+  t.innerHTML=c+(S.screen==="page"?sep+'<span>'+r.n+'</span>':'')}
+function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");
+  if(!e.rtabs||S.screen==="page"){nav.style.display="none";return}nav.style.display="";
+  $(".mat-mdc-tab-links",nav).innerHTML=e.rtabs.map(function(t,i){return '<a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator'+(i===0?' mdc-tab--active mat-mdc-tab-label-active':' eg-tabnoclick')+'"><span class="mdc-tab__content"><span class="mdc-tab__text-label">'+(t[0]?mi(t[0]):'')+'<span>'+t[1]+'</span></span></span><span class="mdc-tab-indicator'+(i===0?' mdc-tab-indicator--active':'')+'"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>'}).join("")}
+var SW_ON='<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-incl"><div class="mdc-form-field mat-internal-form-field"><button class="mdc-switch mdc-switch--selected mdc-switch--checked" role="switch" type="button" aria-checked="true"><span class="mdc-switch__track"></span><span class="mdc-switch__handle-track"><span class="mdc-switch__handle"><span class="mdc-switch__shadow"><span class="mdc-elevation-overlay"></span></span><span class="mdc-switch__ripple"></span><span class="mdc-switch__icons"><svg class="mdc-switch__icon mdc-switch__icon--on" viewBox="0 0 24 24"><path d="M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z"></path></svg><svg class="mdc-switch__icon mdc-switch__icon--off" viewBox="0 0 24 24"><path d="M20 13H4v-2h16v2z"></path></svg></span></span></span></button><label class="mdc-label">Include customer entities</label></div></mat-slide-toggle>';
+function toolbar(){var e=E();
+  $("#epTbLeft").innerHTML='<span class="ep-ttitle">'+e.title+'</span>'+(e.filter?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>':'')+(e.incl?SW_ON:'');
+  $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+ibtn("search","Search")+(e.ai?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
+    '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
+
+/* ================================================================
+   LIST — tb-entities-table
+   ================================================================ */
+function cellHtml(c,r){var v=r[c[0]];
+  if(c[2]==="state")return tbStatus(v?"ok":"off",v?"Active":"Inactive");
+  if(c[2]==="istatus")return tbStatus("off",v);
+  if(c[2]==="check")return mi(v?"check_box":"check_box_outline_blank","ep-gwic");
+  if(c[2]==="chips")return (v||[]).map(function(g){return '<span class="eg-chip">'+g+'</span>'}).join(" ");
+  return v==null?"":String(v)}
+function renderList(){var e=E();
+  var head='<mat-header-row class="mat-mdc-header-row mdc-data-table__header-row mat-row-select"><mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-select">'+CB+'</mat-header-cell>'+
+    e.cols.map(function(c,i){return '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-'+c[0]+(i===0?' ep-created':'')+'"><div class="mat-sort-header-container'+(i===0?' sorted':'')+'"><div class="mat-sort-header-content">'+c[1]+'</div><div class="mat-sort-header-arrow">'+(i===0?mi("arrow_downward","ep-sortic"):'')+'</div></div></mat-header-cell>'}).join("")+
+    '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-actions" style="width:'+(e.racts.length*40+16)+'px!important"></mat-header-cell></mat-header-row>';
+  function cell(k,h){return '<mat-cell class="mat-mdc-cell mdc-data-table__cell mat-column-'+k+'">'+h+'</mat-cell>'}
+  var rows=e.rows.map(function(r,i){return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c){return cell(c[0],cellHtml(c,r))}).join("")+
+    cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'</div>')+'</mat-row>'}).join("");
+  $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';
+  $("#epRange").textContent="1 – "+e.rows.length+" of "+e.rows.length}
+
+/* ================================================================
+   ENTITY DETAILS — one renderer for the side panel and the details page
+   ================================================================ */
+var ED=function(){return S.edit==="1"};
+function q(v){return String(v==null?"":v).replace(/"/g,"&quot;")}
+function hint(h){return h&&ED()?'<div class="ep-hint">'+h+'</div>':''}
+function fldF(l,v,h){if(ED())return '<div class="eg-ofield eg-ofin"><label'+(v?'':' class="ph"')+'>'+l+'</label><input class="v" value="'+q(v)+'" placeholder="'+(v?'':l.replace(/\*$/,""))+'"></div>'+hint(h);
+  return v?'<div class="eg-ofield"><label>'+l+'</label><div class="v">'+v+'</div></div>':'<div class="eg-ofield"><div class="v">'+l.replace(/\*$/,"")+'</div></div>'}
+function swHtml(l,on){var dis=!ED();
+  return '<div class="ep-switch'+(dis?' dis':'')+'"><mat-slide-toggle class="mat-mdc-slide-toggle mat-primary'+(dis?' mat-disabled':'')+'"><div class="mdc-form-field mat-internal-form-field"><button class="mdc-switch '+(on?'mdc-switch--selected mdc-switch--checked':'mdc-switch--unselected')+(dis?' mdc-switch--disabled':'')+'" role="switch" type="button" aria-checked="'+(on?'true':'false')+'"'+(dis?' disabled':'')+'><span class="mdc-switch__track"></span><span class="mdc-switch__handle-track"><span class="mdc-switch__handle"><span class="mdc-switch__shadow"><span class="mdc-elevation-overlay"></span></span><span class="mdc-switch__ripple"></span><span class="mdc-switch__icons"><svg class="mdc-switch__icon mdc-switch__icon--on" viewBox="0 0 24 24"><path d="M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z"></path></svg><svg class="mdc-switch__icon mdc-switch__icon--off" viewBox="0 0 24 24"><path d="M20 13H4v-2h16v2z"></path></svg></span></span></span></button><label class="mdc-label">'+l+'</label></div></mat-slide-toggle></div>'}
+function field(f){var k=f[0],l=f[1],v=f[2];
+  if(k==="F")return fldF(l,v,f[3]);
+  if(k==="L"){if(ED())return '<div class="eg-ofield eg-ofin ep-ac"><label>'+l+'</label><input class="v" value="'+q(v)+'"><span class="ep-acbtns">'+mi("close")+mi("edit")+'</span></div>';
+    return v?'<div class="eg-ofield"><label>'+l+'</label><div class="v"><a class="ep-link">'+v+'</a></div></div>':fldF(l,v)}
+  if(k==="P")return ED()?'<div class="eg-ofield eg-ofin"><label>'+l+'</label><input class="v" type="password" value="'+q(v)+'"></div>':'<div class="eg-ofield"><label>'+l+'</label><div class="v">'+v+'</div></div>';
+  if(k==="K")return '<div class="ep-krow">'+fldF(l,v)+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-kcopy" title="Copy">'+mi("content_paste")+'</button></div>';
+  if(k==="T")return swHtml(l,v);
+  if(k==="H")return '<div class="ep-sect">'+l+'</div>';
+  if(k==="SEG")return '<div class="tb-toggle-header ep-seg">'+v.map(function(o){return '<span class="tb-toggle'+(o===f[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>';
+  if(k==="X")return '<div class="ep-code"><div class="ep-code-h"><span>'+l+'</span><span class="flex-1"></span>'+mi("help_outline")+mi("fullscreen")+'</div><pre>'+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre></div>';
+  if(k==="PERM")return '<div class="ep-perm"><div class="ep-perm-h">'+l+mi("expand_less")+'</div><div class="eg-ofield"><label>Operations*</label><div class="v ep-chips">'+(v||[]).map(function(o){return '<span class="ep-opchip">'+o+'</span>'}).join("")+'</div></div></div>';
+  if(k==="ARGS")return '<div class="ep-args"><table><thead><tr><th>Name</th><th>Entity type</th><th>Target entity</th><th>Type</th><th>Key</th><th></th></tr></thead><tbody>'+(v||[]).map(function(a){return '<tr><td>'+a[0]+'</td><td>'+a[1]+'</td><td></td><td>'+a[2]+'</td><td><span class="ep-keychip">'+a[3]+'</span></td><td class="ep-argact">'+mi("visibility")+mi("delete")+'</td></tr>'}).join("")+'</tbody></table><button class="mdc-button mdc-button--outlined ep-addarg" disabled><span class="mdc-button__label">Add argument</span></button></div>';
+  return ""}
+function actBtn(a,page){var copy=a.charAt(0)==="#",ai=a.charAt(0)==="*";var t=a.replace(/^[#*]/,""),ic=null;var m=/^([a-z_]+):(.*)$/.exec(t);if(m){ic=m[1];t=m[2]}
+  if(page&&t==="Open details page")return "";
+  if(copy)return '<button class="mdc-button mdc-button--outlined eg-copybtn ep-copy">'+mi(ic||"content_copy")+'<span class="mdc-button__label">'+t+'</span></button>';
+  return '<button class="mdc-button mdc-button--outlined ep-abtn'+(/^Delete/.test(t)?' ep-del':'')+(ai?' ep-ai':'')+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+t+'</span></button>'}
+function detailsBody(r,page){var e=E();
+  var acts=ED()?'':e.acts.map(function(row){var h=row.map(function(a){return actBtn(a,page)}).join("");return h?'<div class="ep-acts">'+h+'</div>':''}).join("");
+  return acts+'<div class="ep-form">'+e.fields(r).map(field).join("")+'</div>'}
+
+/* the other tabs: demo tables in the platform's entity-table look (kit: eg-td*) */
+function tabDemo(name,r){var e=E();
+  var sel=function(lbl,val){return '<label class="eg-tdsel"><span class="l">'+lbl+'</span><span class="v">'+val+'</span>'+mi("arrow_drop_down")+'</label>'};
+  var chip=function(t,c){return '<span class="eg-tdchip eg-td-'+c+'">'+t+'</span>'};
+  var tm=function(m){var x=new Date(2026,10,27,10,32-m);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")+" "+String(x.getHours()).padStart(2,"0")+":"+String(x.getMinutes()).padStart(2,"0")+":"+String((m*17)%60).padStart(2,"0")};
+  var frame=function(title,tools,cols,rows,empty){
+    return '<div class="eg-tdframe"><div class="eg-tdhead"><label class="eg-search eg-tsearch eg-tdsearch">'+mi("search")+'<input placeholder="Search '+title.toLowerCase()+'"></label><span class="flex-1"></span>'+tools+'</div>'+
+      (rows.length?'<div class="eg-tdtbl"><table><thead><tr><th class="eg-tdcb"><span class="eg-tdbox"></span></th>'+cols.map(function(c){return '<th>'+c+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
+      rows.map(function(x){return '<tr><td class="eg-tdcb"><span class="eg-tdbox"></span></td>'+x.map(function(c){return '<td>'+c+'</td>'}).join("")+'<td class="eg-tdact">'+ibtn("more_vert","More")+'</td></tr>'}).join("")+'</tbody></table></div>'
+      :'<div class="eg-tdempty">'+(empty||"No data")+'</div>')+
+      '<div class="eg-tdfoot">'+(rows.length?'1 – '+rows.length+' of '+rows.length:'0 of 0')+'</div></div>'};
+  var std=ibtn("refresh","Refresh"),act=r.st!==0,T=name.toLowerCase(),nm=r.n;
+  var TEL={energy:[["power","2.41 kW"],["voltage","229.8 V"],["current","10.5 A"],["energyToday","18.6 kWh"]],thermo:[["temperature","22.4"],["targetTemperature","22"],["humidity","41"]],
+    air:[["co2","612"],["temperature","23.1"],["humidity","38"],["tvoc","118"]],gw:[["connectedDevices","14"],["msgCount","3,482"],["cpuUsage","23 %"]],
+    truck:[["latitude","50.4501"],["longitude","30.5234"],["cargoTemperature","-18.2"],["doorOpen","false"]],room:[["temperature","22.8"],["occupancy","4"]],tank:[["depth","1.42"],["fillLevelPercent","63"]]}[r.kind]||[];
+  if(T==="attributes")return frame("Attributes",sel("Attributes scope","Server attributes")+ibtn("add","Add attribute")+ibtn("search","Search")+std,["Last update time","Key","Value"],
+    S.ent==="device"?[[tm(1),"active",String(act)],[tm(2),"lastActivityTime",act?"1795767720000":"1795501920000"],[tm(64),"lastConnectTime","1795498200000"],[tm(65),"lastDisconnectTime","1795501980000"]]:
+    S.ent==="edge"?[[tm(1),"active","true"],[tm(3),"edgeVersion","4.4.0"],[tm(4320),"lastSyncTime","1795271020000"]]:
+    S.ent==="asset"?[[tm(9000),"tankHeight","2.4"],[tm(9000),"floor","2"]]:[],"No attributes");
+  if(T==="latest telemetry")return frame("Latest telemetry",ibtn("add","Add telemetry")+ibtn("search","Search")+std,["Last update time","Key","Value"],act?TEL.map(function(k,i){return [tm(1+i),k[0],k[1]]}):[],"No telemetry");
+  if(T==="calculated fields")return frame("Calculated fields",ibtn("add","Add calculated field")+ibtn("file_upload","Import")+ibtn("search","Search")+std,["Created time","Title","Type","Expression"],r.kind==="air"||r.n==="Smart Thermostats"?[[tm(9000),"Comfort index","Simple",'<span class="eg-tdmono">t - 0.55 * (1 - h / 100) …</span>']]:[],"No calculated fields");
+  if(T==="alarm rules")return frame("Alarm rules",ibtn("add","Add alarm rule")+ibtn("search","Search")+std,["Created time","Alarm type","Severity","Condition"],r.kind==="energy"||r.kind==="truck"?[[tm(12000),r.kind==="truck"?"Cargo temperature high":"Power overload",chip("Critical","critical"),r.kind==="truck"?"cargoTemperature > -15":"power > 5 kW"]]:[],"No alarm rules");
+  if(T==="alarms"){var AL=[];if(r.st===0)AL.push([tm(720),nm,"Device inactive",chip("Warning","warning"),"Active Unacknowledged","Unassigned"]);if(r.kind==="energy")AL.push([tm(2880),nm,"Power overload",chip("Critical","critical"),"Cleared Acknowledged","Tenant admin"]);
+    return frame("Alarms",sel("Status","Any")+ibtn("filter_list","Filter")+ibtn("search","Search")+std,["Created time","Originator","Type","Severity","Status","Assignee"],AL,"No alarms found")}
+  if(T==="events")return frame("Events",sel("Event type",S.ent==="calcField"||S.ent==="converter"||S.ent==="integration"?"Debug":"Lifecycle event")+ibtn("search","Search")+std,["Event time","Server","Event","Status","Error"],[
+    [tm(64),"tb-core-0","STARTED",chip("Success","ok"),""],[tm(1450),"tb-core-1","UPDATED",chip("Success","ok"),""],[tm(10080),"tb-core-0","STARTED",chip("Success","ok"),""]]);
+  if(T==="relations")return frame("Relations",sel("Direction","From")+ibtn("add","Add relation")+ibtn("search","Search")+std,["Type","To entity type","To entity name"],r.gw?[["Created","Device","Thermostat T-101"],["Created","Device","AM308 Room 101"]]:S.ent==="asset"?[["Contains","Device","AM308 Room 101"]]:[],"No relations");
+  if(T==="audit logs")return frame("Audit logs",ibtn("search","Search")+std,["Timestamp","Entity type","Entity name","User","Type","Status"],[
+    [tm(12),e.name,nm,"tenant@thingsboard.org","Updated",chip("Success","ok")],[tm(10080),e.name,nm,"tenant@thingsboard.org","Added",chip("Success","ok")]]);
+  if(T==="downlinks")return frame("Downlinks",std,["Created time","Type","Action","Entity ID","Status","Data"],[[tm(3),"DEVICE","ATTRIBUTES_UPDATED",'<span class="eg-tdmono">784f394c-42b6-…</span>',chip("Deployed","ok"),'<a class="eg-tdlink">View</a>']]);
+  if(T==="api keys")return frame("API keys",ibtn("add","Generate API key")+ibtn("search","Search")+std,["Created time","Description","Expiration time","Enabled"],[],"No API keys");
+  if(T==="transport configuration")return '<div class="ep-form">'+field(["F","Transport type*",r.tt==="MQTT"?"MQTT":"Default"])+(r.tt==="MQTT"?field(["F","Telemetry topic filter","v1/devices/me/telemetry"])+field(["F","Attributes publish topic filter","v1/devices/me/attributes"]):'<div class="ep-note">Supports basic MQTT, HTTP and CoAP transport</div>')+'</div>';
+  if(T==="device provisioning")return '<div class="ep-form">'+field(["F","Provision strategy","Disabled"])+'</div>';
+  if(T==="application profiles & bulk actions")return frame("Application profiles",std,["Name","Type"],[],"No application profiles");
+  if(T==="version control")return '<div class="eg-tdframe ep-vc"><div class="eg-tdempty"><b>Version control is not configured</b><span>Set up a Git repository in Settings → Repository to export this entity.</span></div></div>';
+  return '<div class="eg-tdframe ep-vc"><div class="eg-tdempty">'+name+'</div></div>'}
+
+function tabsNav(cls){return '<div class="eg-tabsbar"><button class="eg-tabarrow" data-tarr="-1" tabindex="-1">'+mi("chevron_left")+'</button><nav class="'+cls+'">'+E().tabs.map(function(t,i){return '<a data-tab="'+i+'"'+(i===S.tab?' class="active"':'')+'>'+t+'</a>'}).join("")+'</nav><button class="eg-tabarrow" data-tarr="1" tabindex="-1">'+mi("chevron_right")+'</button></div>'}
+function editFabs(){return '<button class="ep-fab ep-fab-ok is-disabled" title="Apply changes" data-ep="apply">'+mi("done")+'</button><button class="ep-fab" title="Decline changes" data-ep="decline">'+mi("close")+'</button>'}
+function bodyHtml(r,page){return S.tab===0||ED()?detailsBody(r,page):'<div class="ep-tabbody">'+tabDemo(E().tabs[S.tab],r)+'</div>'}
+function renderDrawer(r){var dr=$("#egDrawer"),e=E();
+  dr.innerHTML='<header class="tb-details-header"><div class="tb-details-titles"><span class="tb-details-title">'+r.n+'</span><span class="tb-details-sub">'+e.sub+'</span></div><span class="flex-1"></span>'+
+    (ED()?editFabs():'<button class="tb-help-btn" title="Go to help page">'+mi("help")+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button><button class="ep-fab ep-fab-edit" title="Edit '+e.name.toLowerCase()+'" data-ep="edit">'+mi("edit")+'</button>')+'</header>'+
+    (ED()?'':tabsNav("tb-details-tabs"))+'<div class="tb-details-body ep-body">'+bodyHtml(r,false)+'</div>';
+  dr.classList.toggle("ep-editing",ED())}
+function renderPage(r){var p=$("#epPage"),e=E();
+  p.innerHTML='<header class="tb-page-head"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Back" data-ep="back">'+mi("arrow_back")+'</button><div class="tb-page-titles"><div class="ep-ttl"><h2 class="tb-page-h2">'+r.n+'</h2>'+(ED()?'':'<button class="tb-help-btn ep-help-inline" title="Go to help page">'+mi("help")+'</button>')+'</div><span class="tb-page-sub">'+e.sub+'</span></div><span class="flex-1"></span>'+
+    (ED()?editFabs():'<button class="ep-fab ep-fab-edit" title="Edit '+e.name.toLowerCase()+'" data-ep="edit">'+mi("edit")+'</button>')+'</header>'+
+    (ED()?'':tabsNav("tb-page-tabs"))+'<div class="tb-page-body ep-body">'+bodyHtml(r,true)+'</div>';
+  $(".eg-pagecard").classList.toggle("ep-editing",ED())}
+
+/* ================================================================
+   ROUTING
+   ================================================================ */
+function show(){
+  var r=rec(),pg=S.screen==="page";
+  $$(".eg-screen").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-eg")===(pg?"page":"list"))});
+  $(".tb-main").setAttribute("data-screen",pg?"page":"list");
+  setMenu();crumbs(r);routerTabs();toolbar();renderList();
+  var dr=$("#egDrawer");
+  if(S.screen==="panel"){renderDrawer(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
+  else dr.classList.remove("open");
+  if(pg)renderPage(r);
+  document.title=E().title+" — Entity page prototype";
+  renderControls();setTimeout(syncArrows,30)}
+function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
+window.epGoList=function(){S.edit="0";go("list")};
+
+/* tab strip arrows (mat-tab-header pagination): scroll by 3/4 of the visible width */
+function syncArrows(){$$(".eg-tabsbar").forEach(function(b){var n=b.querySelector("nav"),a=b.querySelectorAll(".eg-tabarrow");if(!n)return;
+  var over=n.scrollWidth>n.clientWidth+1;a.forEach(function(x){x.style.display=over?"":"none"});
+  if(over){a[0].classList.toggle("off",n.scrollLeft<=0);a[1].classList.toggle("off",n.scrollLeft+n.clientWidth>=n.scrollWidth-1)}
+  var act=n.querySelector("a.active");if(act&&!b.__sc){b.__sc=1;var l=act.offsetLeft,rr=l+act.offsetWidth;if(rr>n.scrollLeft+n.clientWidth)n.scrollLeft=rr-n.clientWidth+24}})}
+addEventListener("resize",function(){clearTimeout(window.__epR);window.__epR=setTimeout(syncArrows,100)});
+
+document.addEventListener("click",function(ev){var t=ev.target;
+  if(t.closest(".pd,.pd-pop"))return;
+  var row=t.closest("#egTable mat-row");
+  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");S.tab=0;S.edit="0";go("panel");return}
+  var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
+  var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
+  var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");
+    if(a==="close"){$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
+    if(a==="edit"){S.edit="1";save();show();return}
+    if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
+    if(a==="back"){go("list");return}}
+  var op=t.closest(".ep-abtn");if(op&&/Open details page/.test(op.textContent)){go("page");return}
+},false);
+
+/* @@INSPECTORS@@ */
+
+/* ================================================================
+   PROTOTYPE CONTROLS (dock): Spacing, Styles, Task, Reset, navigation, A/B (Entity, Screen, Mode), fold
+   ================================================================ */
+var pd=$("#pd");
+(function(){var host=$("#pd .pd-left");if(!host)return;
+  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">Entity</div>'+ENT_ORDER.map(function(g){return '<div class="pd-seg ep-wrap"><span class="k">'+g[0]+'</span><span class="pd-segs">'+g[1].map(function(k){return '<button data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")+'</span></div>'}).join("")+'<div class="ep-dgrp">View</div>')})();
+function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("open")})}
+window.egClosePops=closePops;
+function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.right-pw))+"px";pop.style.top=Math.max(8,r.top-ph-10)+"px"}
+function renderControls(){
+  pd.classList.add("designer");pd.classList.toggle("folded",!!S.fold);
+  $('[data-pd="spacing"]').classList.toggle("on",S.insp==="spacing");$('[data-pd="styles"]').classList.toggle("on",S.insp==="styles");
+  $$(".pd-segs [data-val]").forEach(function(x){var on=String(S[x.getAttribute("data-pd")])===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
+  if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
+    if(a==="ent"){S.ent=v;S.row=0;S.tab=0;S.edit="0";if(S.screen==="list")S.screen="panel";save();show();return}
+    if(a==="screen"){S.edit="0";go(v);return}
+    if(a==="edit"){S.edit=v;if(v==="1"&&S.screen==="list")S.screen="panel";if(v==="1")S.tab=0;save();show();return}
+    S[a]=v;save();show();return}
+  if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
+  if(a==="task"){var tp=$("#pdTaskPop");if(tp.classList.contains("open"))closePops();else openPop(tp,b);return}
+  if(a==="reset"){var ent=S.ent;S=clone(DEF);S.ent=ent;save();hideInsp();closePops();show();return}
+  if(a==="fold"){S.fold=S.fold?0:1;save();closePops();hideInsp();renderControls();return}});
+document.addEventListener("click",function(ev){if(!ev.target.closest(".pd-pop,.pd"))closePops()});
+
+show();
+})();
