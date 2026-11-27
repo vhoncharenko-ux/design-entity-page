@@ -172,12 +172,17 @@ function show(){
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
   var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(V()==="d"?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
   if(pg)(V()==="d"?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
   renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0)}
+/* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
+function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
+function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
+  if(on&&!col){tg.click();S.navAuto=1;save()}else if(!on&&S.navAuto){if(col)tg.click();S.navAuto=0;save()}}
 function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
 window.epGoList=function(){S.edit="0";go("list")};
 /* split divider: drag to resize the panel; double-click resets; the width is kept */
@@ -201,7 +206,7 @@ document.addEventListener("click",function(ev){var t=ev.target;
   var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
   var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
   var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");
-    if(a==="close"){S.editSec=-1;$(".tb-root").classList.remove("ep-split");$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
+    if(a==="close"){S.editSec=-1;$(".tb-root").classList.remove("ep-split");navAuto(false);$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
     if(a==="edit"){S.edit="1";save();show();return}
     if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
     if(a==="back"){go("list");return}}

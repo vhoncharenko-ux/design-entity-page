@@ -8742,7 +8742,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep-entdrag .grip{font-size:14px;letter-spacing:0;opacity:.7}
 .ep-entx{margin-left:auto;width:26px;height:26px;border:0;border-radius:50%;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .ep-entx:hover{background:rgba(255,255,255,.12)}
-.ep-entwin .ep-ecap2{font:600 10px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px 14px 2px}
+.ep-entwin .ep-ecap2{font:600 10px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:8px 14px 2px}
 .ep-entwin .ep-entitem{display:block;width:100%;height:28px;padding:0 14px;border:0;background:none;color:#fff;font:400 13px/28px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer}
 .ep-entwin .ep-entitem:hover{background:rgba(255,255,255,.08)}
 .ep-entwin .ep-entitem.on{background:rgba(255,255,255,.14);font-weight:600}
@@ -8778,6 +8778,17 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 27.11: outlined buttons and switches that sit on the grey body get a white underlay (Edit mode, Cancel, sub-switch …) */
 .ep2-body .mdc-button--outlined,.ep2-mainb .mdc-button--outlined,.ep2-cbody .mdc-button--outlined,.epd-dhead .mdc-button--outlined{background:#fff!important}
 .ep2-body>.ep2-subs,.ep2-mainb>.ep2-subs,.ep2-cbody>.ep2-subs,.epd-body>.ep2-subs{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+/* review 27.11: tables in the new versions — 8px from the frame edges (head, checkbox column, row menu, footer) */
+:is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdhead{padding:8px!important}
+:is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdcb{padding:0 0 0 8px!important;width:32px}
+:is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdact{padding:0!important;width:40px}
+:is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdfoot{padding:0 8px!important}
+/* review 27.11: split screen — the panel is white; sections are separated by 6px grey dividers instead of cards */
+.tb-root.ep-split #egDrawer .tb-details-body.ep2-body{background:#fff!important;padding:0!important;gap:0!important}
+.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec,.eg-tdframe){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
+.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:6px solid #f5f5f5!important}
+.tb-root.ep-split #egDrawer .ep2-body>.epd-dhead{padding:12px 8px 0 16px!important}
+.tb-root.ep-split #egDrawer .ep2-body>.ep2-subs{margin:8px 8px 0!important;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -9705,12 +9716,17 @@ function show(){
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
   var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(V()==="d"?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
   if(pg)(V()==="d"?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
   renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0)}
+/* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
+function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
+function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
+  if(on&&!col){tg.click();S.navAuto=1;save()}else if(!on&&S.navAuto){if(col)tg.click();S.navAuto=0;save()}}
 function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
 window.epGoList=function(){S.edit="0";go("list")};
 /* split divider: drag to resize the panel; double-click resets; the width is kept */
@@ -9734,7 +9750,7 @@ document.addEventListener("click",function(ev){var t=ev.target;
   var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
   var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
   var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");
-    if(a==="close"){S.editSec=-1;$(".tb-root").classList.remove("ep-split");$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
+    if(a==="close"){S.editSec=-1;$(".tb-root").classList.remove("ep-split");navAuto(false);$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
     if(a==="edit"){S.edit="1";save();show();return}
     if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
     if(a==="back"){go("list");return}}

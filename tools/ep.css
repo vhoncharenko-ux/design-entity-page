@@ -285,7 +285,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep-entdrag .grip{font-size:14px;letter-spacing:0;opacity:.7}
 .ep-entx{margin-left:auto;width:26px;height:26px;border:0;border-radius:50%;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .ep-entx:hover{background:rgba(255,255,255,.12)}
-.ep-entwin .ep-ecap2{font:600 10px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px 14px 2px}
+.ep-entwin .ep-ecap2{font:600 10px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:8px 14px 2px}
 .ep-entwin .ep-entitem{display:block;width:100%;height:28px;padding:0 14px;border:0;background:none;color:#fff;font:400 13px/28px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer}
 .ep-entwin .ep-entitem:hover{background:rgba(255,255,255,.08)}
 .ep-entwin .ep-entitem.on{background:rgba(255,255,255,.14);font-weight:600}
@@ -321,3 +321,14 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 27.11: outlined buttons and switches that sit on the grey body get a white underlay (Edit mode, Cancel, sub-switch …) */
 .ep2-body .mdc-button--outlined,.ep2-mainb .mdc-button--outlined,.ep2-cbody .mdc-button--outlined,.epd-dhead .mdc-button--outlined{background:#fff!important}
 .ep2-body>.ep2-subs,.ep2-mainb>.ep2-subs,.ep2-cbody>.ep2-subs,.epd-body>.ep2-subs{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+/* review 27.11: tables in the new versions — 8px from the frame edges (head, checkbox column, row menu, footer) */
+:is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdhead{padding:8px!important}
+:is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdcb{padding:0 0 0 8px!important;width:32px}
+:is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdact{padding:0!important;width:40px}
+:is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body) .eg-tdfoot{padding:0 8px!important}
+/* review 27.11: split screen — the panel is white; sections are separated by 6px grey dividers instead of cards */
+.tb-root.ep-split #egDrawer .tb-details-body.ep2-body{background:#fff!important;padding:0!important;gap:0!important}
+.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec,.eg-tdframe){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
+.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:6px solid #f5f5f5!important}
+.tb-root.ep-split #egDrawer .ep2-body>.epd-dhead{padding:12px 8px 0 16px!important}
+.tb-root.ep-split #egDrawer .ep2-body>.ep2-subs{margin:8px 8px 0!important;align-self:flex-start}
