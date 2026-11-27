@@ -8843,6 +8843,8 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 #egTitle:has(.eg-bc){font:400 16px/24px Roboto,sans-serif!important;letter-spacing:.15px!important;height:auto!important}
 /* review 27.11: new versions — list toolbar left padding equals the search field's top offset (12px) */
 .tb-root.ep-new .eg-screen[data-eg="list"] .tb-entity-table-content>mat-toolbar.mat-mdc-table-toolbar{padding-left:12px!important}
+/* review 27.11: the Entity window stays above Variants & modes if they meet */
+.ep-entwin{z-index:2147483000!important}
 </style>
 </head>
 <body>
@@ -9471,7 +9473,7 @@ var SW_ON='<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-incl"><d
 function toolbar(){var e=E();
   /* new versions: the search field takes the title's place (the breadcrumb already names the list); Current keeps the platform's title + search icon */
   var srch=NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
-  $("#epTbLeft").innerHTML=srch+(e.filter?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>':'')+(e.incl?SW_ON:'');
+  $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
   $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
     '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
 
@@ -9951,14 +9953,19 @@ var pd=$("#pd");
 /* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
 /* review 27.11: open by default; drag by the title, close with ×, the dock button shows / hides it; position is kept */
 function entWin(){var w=$("#epEntPop");if(!w)return;w.classList.toggle("open",!!S.entOpen);
-  if(S.entOpen){if(S.entPos)entPlace(S.entPos[0],S.entPos[1]);else entPlace(16,innerHeight-w.offsetHeight-96)}}
+  if(S.entOpen){if(S.entPos)entPlace(S.entPos[0],S.entPos[1]);else entDefault()}}
+/* review 27.11: with Variants & modes open by default, the Entity window starts right under it (it used to sit behind it on short screens) */
+function entDefault(){var go=function(){var w=$("#epEntPop");if(!w||!S.entOpen||S.entPos)return;var v=$("#pd.pd-drw-on .pd-left"),y;
+    if(v){var r=v.getBoundingClientRect();y=Math.round(r.bottom+8)}else y=null;
+    if(y!==null){w.style.maxHeight=Math.max(200,innerHeight-y-88)+"px";entPlace(16,y)}else{w.style.maxHeight="";entPlace(16,innerHeight-w.offsetHeight-96)}};
+  if(document.readyState==="complete")setTimeout(go,0);else addEventListener("load",function(){setTimeout(go,0)},{once:true})}
 function entPlace(x,y){var w=$("#epEntPop");x=Math.max(8,Math.min(innerWidth-w.offsetWidth-8,x));y=Math.max(8,Math.min(innerHeight-w.offsetHeight-8,y));w.style.left=x+"px";w.style.top=y+"px";return [x,y]}
 (function(){var w=$("#epEntPop");if(!w)return;var h=$(".ep-entdrag",w),st=null;
   $(".ep-entx",w).addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();S.entOpen=0;save();entWin();renderControls()});
   h.addEventListener("pointerdown",function(ev){if(ev.target.closest(".ep-entx"))return;var r=w.getBoundingClientRect();st={dx:ev.clientX-r.left,dy:ev.clientY-r.top};h.setPointerCapture(ev.pointerId);w.classList.add("dragging");ev.preventDefault()});
   h.addEventListener("pointermove",function(ev){if(st)entPlace(ev.clientX-st.dx,ev.clientY-st.dy)});
   h.addEventListener("pointerup",function(){if(!st)return;var r=w.getBoundingClientRect();S.entPos=[Math.round(r.left),Math.round(r.top)];save();st=null;w.classList.remove("dragging")});
-  addEventListener("resize",function(){if(S.entOpen&&S.entPos)entPlace(S.entPos[0],S.entPos[1])})})();
+  addEventListener("resize",function(){if(S.entOpen){if(S.entPos)entPlace(S.entPos[0],S.entPos[1]);else entDefault()}})})();
 (function(){var pop=$("#epEntPop .ep-entlist");if(!pop)return;
   pop.innerHTML=ENT_ORDER.map(function(g){return '<div class="ep-ecap2">'+g[0]+'</div>'+g[1].map(function(k){return '<button class="ep-entitem" data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")}).join("")})();
 function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("open")})}
