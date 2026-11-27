@@ -196,3 +196,5 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .pd .pd-left .pd-segs button:not(.on):hover,.pd .pd-left .ep-eitem:hover{background:rgba(255,255,255,.1)!important}
 .pd .pd-left .ep-eitem.on{background:rgba(255,255,255,.16)!important}
 .pd .pd-left .pd-drag .pd-dragx:hover{background:rgba(255,255,255,.12)!important}
+/* review 27.11: 8px padding in the details body (side panel and page A) */
+#egDrawer .tb-details-body.ep2-body,.eg-pagecard .tb-page-body.ep2-body{padding:8px!important;gap:8px!important}
