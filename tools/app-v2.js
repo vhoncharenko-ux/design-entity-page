@@ -17,7 +17,7 @@ function cNav(){var t=E().tabs,used={},out=[];CNAV.forEach(function(g){g[1].forE
 function uuid(){var h=7,k=S.ent+"-"+S.row;for(var i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;var x=function(n,l){var o="";for(var j=0;j<l;j++){h=(Math.imul(h,1103515245)+12345)>>>0;o+="0123456789abcdef"[(h>>>16)%16]}return o};return x(0,8)+"-"+x(0,4)+"-11f1-"+x(0,4)+"-"+x(0,12)}
 /* copy: sentence case, Id → ID, a bare verb gets its object (audit #17, #18) */
 function sc(t){var e=E();t=t.charAt(0)+t.slice(1).toLowerCase();t=t.replace(/\bai\b/g,"AI").replace(/\bid\b/g,"ID").replace(/^login as/,"Log in as");if(/^(Export|Delete)$/.test(t))t+=" "+e.name.toLowerCase();return t}
-var MICON=[[/^Export/,"file_download"],[/^Make .* default/,"flag"],[/^Copy/,"content_copy"],[/^Generate dashboard/,"spark"],[/^Sync/,"sync"],[/^Managed application/,"apps"],[/^Install/,"info_outline"],[/^Disable/,"block"],[/^Login|^Log in/,"login"],[/^Delete/,"delete"]];
+var MICON=[[/^Check connectivity/,"network_check"],[/credentials$/i,"security"],[/owner and groups$/i,"group"],[/^(Users|User groups)$/,"account_circle"],[/^Customers$/,"supervisor_account"],[/^(Assets|Asset groups)$/,"domain"],[/^(Devices|Device groups)$/,"devices_other"],[/^(Entity views|Entity view groups)$/,"view_quilt"],[/^Edges$/,"router"],[/^Agents$/,"memory"],[/^(Dashboards|Dashboard groups)$/,"dashboard"],[/^Scheduler events$/,"schedule"],[/^Rule chains$/,"settings_ethernet"],[/^Integrations$/,"input"],[/^Manage /,"tune"],[/^Export/,"file_download"],[/^Make .* default/,"flag"],[/^Copy/,"content_copy"],[/^Generate dashboard/,"spark"],[/^Sync/,"sync"],[/^Managed application/,"apps"],[/^Install/,"info_outline"],[/^Disable/,"block"],[/^Login|^Log in/,"login"],[/^Delete/,"delete"]];
 function micon(t){for(var i=0;i<MICON.length;i++)if(MICON[i][0].test(t))return MICON[i][1];return ""}
 function plainAct(a){var t=a.replace(/^[#*]/,"");var m=/^([a-z_]+):(.*)$/.exec(t);return m?m[2]:t}
 function actModel(){var e=E(),x=EXT[S.ent]||{},all=[].concat.apply([],e.acts).map(plainAct),prim=x.primary||[];
@@ -32,7 +32,7 @@ function menuItems(kind){var am=actModel();
   if(kind==="manage"){var own=am.mng.filter(function(a){return /owner and groups/.test(a)}),oth=am.mng.filter(function(a){return !/owner and groups/.test(a)});
     return oth.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}).concat(own.length&&oth.length?["-"]:[]).concat(own.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}))}
   if(kind==="more")return am.more.map(function(a){return {t:sc(a)}}).concat(am.del.length?["-"]:[]).concat(am.del.map(function(a){return {t:sc(a),danger:1}}));
-  if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});return []}
+  if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});if(kind==="moreD")return menuD();return []}
 function chipsFor(r){var e=E(),h='<span class="ep2-type">'+e.name+'</span>';
   if(S.ent==="device")h+=tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");
   if(S.ent==="integration")h+=tbStatus("off",r.st);
@@ -113,3 +113,58 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
   var ed=t.closest("[data-sec]");if(ed&&!ed.disabled){ev.stopPropagation();S.editSec=+ed.getAttribute("data-sec");save();show();return}
   if(t.closest("[data-sec-cancel],[data-sec-save]")){ev.stopPropagation();S.editSec=-1;save();show();return}
   var pgb=t.closest('[data-ep="page"]');if(pgb){ev.stopPropagation();S.editSec=-1;go("page");return}},true);
+
+/* ================================================================
+   D · EPISODES DRAWER (from "Episodes prototype v3", panel variant "proposal" + "⋮ menu")
+   header: entity icon, name + status, type under it; ⋮ · help · close · no summary strip
+   Details: sections as rows "label | value"; Edit mode for the whole tab → Cancel / Save in the same place; tabs stay
+   ================================================================ */
+var EICON={device:"devices_other",asset:"domain",deviceProfile:"description",assetProfile:"description",customer:"supervisor_account",user:"account_circle",role:"security",integration:"input",converter:"transform",calcField:"functions",edge:"router"};
+var SICON=[[/^General/,"info"],[/Connection/,"lan"],[/Argument/,"tune"],[/Expression|decoding/i,"code"],[/Output/,"output"],[/Converter type/,"swap_horiz"],[/data converter/i,"input"],[/Permission/,"lock"],[/Identity/,"badge"]];
+function sicon(t){for(var i=0;i<SICON.length;i++)if(SICON[i][0].test(t))return SICON[i][1];return "tune"}
+function statusChip(r){if(S.ent==="device")return tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");if(S.ent==="integration")return tbStatus("off",r.st);if(r.def)return '<span class="ep2-type ep2-def">Default</span>';return ""}
+function headD(r,page){var e=E();
+  return '<header class="epd-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
+    '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
+    '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
+/* ⋮ in D holds everything: primary actions, Manage …, the rest, Delete last */
+function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:sc(a)})});
+  var mng=am.mng.length?am.mng:[];if(mng.length){if(it.length)it.push("-");mng.forEach(function(a){it.push({t:sc(a)})})}
+  if(am.more.length){if(it.length)it.push("-");am.more.forEach(function(a){it.push({t:sc(a)})})}
+  if(am.del.length){it.push("-");am.del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
+function segLabel(x){return x[2]&&x[2].indexOf("Uplink")>=0?"Type":x[2]&&x[2].indexOf("TBEL")>=0?"Language":"Mode"}
+function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=!!S.dEdit,val;
+  if(k==="ARGS"){EDF=ed;var h='<div class="epd-row epd-full">'+field(x)+'</div>';EDF=false;return h}
+  if(k==="SEG"){l=segLabel(x);val=ed?'<div class="tb-toggle-header">'+v.map(function(o){return '<span class="tb-toggle'+(o===x[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>':x[3]}
+  else if(k==="X"){val='<div class="epd-code">'+field(x)+'</div>'}
+  else if(k==="PERM"){l="Operations";val='<div class="ep-chips">'+(v||[]).map(function(o){return '<span class="ep-opchip epd-chip">'+o+'</span>'}).join("")+'</div>'}
+  else if(ed&&k==="T")val=swHtml("",v).replace(' dis"','"');
+  else if(ed&&(k==="F"||k==="L"))val='<input class="epd-in" value="'+q(v)+'" placeholder="'+l+'">';
+  else if(ed&&k==="P")val='<input class="epd-in" type="password" value="'+q(v)+'">';
+  else if(k==="T")val=v?"Yes":"No";
+  else if(k==="P")val="••••••••";
+  else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
+  else val=kvVal(v,k==="L"?"link":"");
+  return '<div class="epd-row'+(k==="X"?' epd-top':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+'</span><span class="epd-v">'+val+'</span></div>'}
+function detailsD(r){var secs=sections(r),ed=!!S.dEdit;
+  /* ID and Created belong to General here (no summary strip in D) */
+  if(secs.length&&!ed){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
+  return '<div class="epd-dhead"><span class="epd-dtitle">Details</span><span class="flex-1"></span>'+
+    (ed?'<button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button>'
+       :'<button class="mdc-button mdc-button--outlined" data-dmode="edit">'+mi("edit")+'<span class="mdc-button__label">Edit mode</span></button>')+'</div>'+
+    secs.map(function(s){return '<div class="epd-sec"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span></div>'+s.f.map(rowD).join("")+'</div>'}).join("")}
+function bodyD(r){var list=gTabs(),g=curGroup(list);return g[0]==="Details"?detailsD(r):groupBody(g,r)}
+function renderDrawerD(r){var dr=$("#egDrawer"),list=gTabs();
+  dr.innerHTML=headD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
+function renderPageD(r){var p=$("#epPage"),list=gTabs();
+  p.innerHTML=headD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
+  $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","d")}
+document.addEventListener("click",function(ev){var t=ev.target;if(V()!=="d")return;
+  var sw=t.closest(".epd-v .mdc-switch,.epd-v .tb-toggle");if(sw&&S.dEdit){if(sw.classList.contains("tb-toggle")){$$(".tb-toggle",sw.parentNode).forEach(function(x){x.classList.toggle("checked",x===sw)})}else{var on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on?"true":"false");sw.classList.toggle("mdc-switch--selected",on);sw.classList.toggle("mdc-switch--checked",on);sw.classList.toggle("mdc-switch--unselected",!on)}$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")});return}
+  var b=t.closest("[data-dmode]");if(b){ev.stopPropagation();var a=b.getAttribute("data-dmode");S.dEdit=a==="edit";save();show()}},true);
+/* Save turns on after the first change, as in Episodes */
+document.addEventListener("input",function(ev){if(V()!=="d"||!S.dEdit)return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("change",function(ev){if(V()!=="d"||!S.dEdit)return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);

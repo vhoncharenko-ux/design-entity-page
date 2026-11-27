@@ -222,3 +222,38 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* panel: header, summary and tabs never shrink; only the body scrolls (long titles used to push the header up) */
 #egDrawer>.ep2-head,#egDrawer>.ep2-sum,#egDrawer>.ep2-tabbar,#epPage>.ep2-head,#epPage>.ep2-sum,#epPage>.ep2-tabbar{flex:none!important}
 #egDrawer>.ep2-body{flex:1 1 0!important;min-height:0!important;overflow:auto!important}
+/* ================================================================
+   D · Episodes drawer
+   ================================================================ */
+.epd-head{display:flex;align-items:center;gap:12px;padding:12px 8px 12px 24px;background:#fff;flex:none!important}
+.epd-head .ep2-back{margin:0 -4px 0 -16px}
+.epd-av{width:40px;height:40px;border-radius:8px;background:rgba(0,0,0,.06);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.epd-av .mat-icon{color:rgba(0,0,0,.6)}
+.epd-titles{display:flex;flex-direction:column;min-width:0}
+.epd-tline{display:flex;align-items:center;gap:8px;min-width:0}
+.epd-head h2.epd-title{margin:0!important;font:500 20px/28px Roboto!important;color:rgba(0,0,0,.87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.epd-tline .status{height:22px!important;line-height:22px!important;font-size:12px!important;padding:0 8px!important;flex:none}
+.epd-sub{font:400 12px/16px Roboto;color:rgba(0,0,0,.54)}
+.epd-acts{display:flex;align-items:center;flex:none}
+.epd-acts .mat-icon{color:rgba(0,0,0,.6)}
+.epd-body{gap:12px!important}
+.epd-dhead{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 4px}
+.epd-dtitle{font:500 16px/24px Roboto;color:rgba(0,0,0,.87)}
+.epd-dhead .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;margin-right:6px}
+.epd-sec{background:#fff;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+.epd-sech{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.08);font:500 15px/24px Roboto;color:rgba(0,0,0,.87)}
+.epd-sech .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.6)}
+.epd-row{display:flex;align-items:center;gap:16px;min-height:48px;padding:6px 16px;border-bottom:1px solid rgba(0,0,0,.06)}
+.epd-row:last-child{border-bottom:0}
+.epd-row.epd-top{align-items:flex-start;padding-top:12px;padding-bottom:12px}
+.epd-k{flex:0 0 200px;font:400 14px/20px Roboto;color:rgba(0,0,0,.6)}
+.epd-k b{color:#d12730;font-weight:400;margin-left:2px}
+.epd-v{flex:1;min-width:0;font:400 14px/20px Roboto;color:rgba(0,0,0,.87);display:flex;align-items:center;gap:4px;overflow-wrap:anywhere}
+.epd-v .ep-switch{padding:0}
+.epd-code{flex:1;min-width:0}
+.epd-chip{color:rgba(0,0,0,.76)!important}
+.epd-full{display:block;padding:12px 16px}
+.epd-in{flex:1;height:40px;border:1px solid rgba(0,0,0,.38);border-radius:4px;padding:0 12px;font:400 14px Roboto;color:rgba(0,0,0,.87);outline:0;background:#fff;min-width:0}
+.epd-in:focus{border:2px solid var(--mat-sys-primary,#305680);padding:0 11px}
+.eg-pagecard.ep2-page[data-ver="d"] .epd-body>*{max-width:1100px}
+.ep2-menu .ep2-noic{width:24px;height:24px;margin-right:16px;flex:none}
