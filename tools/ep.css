@@ -369,3 +369,18 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epd-sec .ep-args :is(th,td):first-child{padding-left:16px!important}
 .epd-sec .ep-args :is(th,td):last-child{padding-right:8px!important}
 .epd-sec .ep-args .ep-addarg{margin:8px 16px 8px!important}
+/* review 27.11: E / F — action bar under the title (aligned with the name), overview cards */
+.epd-head.epe-head{padding-bottom:4px}
+.epe-bar{display:flex;align-items:center;gap:8px;padding:4px 16px 12px var(--epe-x,76px);background:#fff;flex:none;overflow:hidden;white-space:nowrap}
+.epe-bar .mdc-button{flex:none;height:32px!important}
+.epe-bar .mdc-button .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;margin-right:6px}
+.epe-bar .epe-more{flex:none;margin-left:-4px}
+.epe-bar .epe-more .mat-icon{color:rgba(0,0,0,.6)}
+.epf-time{margin-left:8px;font-size:12px;color:rgba(0,0,0,.38)}
+.epf-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#fdecea;color:#c62828;font:500 12px/20px Roboto;box-sizing:border-box}
+.epd-row.epf-empty{color:rgba(0,0,0,.38);font-size:14px}
+.epd-sech .epd-edit[data-gtab]{height:32px}
+/* review 27.11: action bar buttons — 28px high, 8px radius */
+.epe-bar .mdc-button{height:28px!important;border-radius:8px!important;padding:0 12px!important;font-size:13px!important}
+.epe-bar .mdc-button .mat-mdc-button-persistent-ripple,.epe-bar .mdc-button .mat-focus-indicator{border-radius:8px!important}
+.epe-bar .epe-more{width:32px!important;height:32px!important;padding:4px!important}

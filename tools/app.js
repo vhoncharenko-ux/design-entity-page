@@ -14,13 +14,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",ver:"d",dDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",ver:"e",dDef:1,eDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.dDef){S.ver="d";S.dDef=1} /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.eDef){S.ver="e";S.eDef=1;S.dDef=1} /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){return ENT[S.ent]}
@@ -176,11 +176,11 @@ function show(){
   var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
-  if(S.screen==="panel"){(V()==="d"?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
+  if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
-  if(pg)(V()==="d"?renderPageD:NEW()?renderPage2:renderPage)(r);
+  if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0)}
+  renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
 function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
 function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
@@ -224,7 +224,7 @@ var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
   host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>');
   /* review 27.11: Screen first, then Version, then Mode */
-  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit mode for the whole tab, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
+  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit per section, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button><button data-pd="ver" data-val="e" title="Actions under the title; tabs by task: Details · Data · Alarms · Rules · History">E · Tasks</button><button data-pd="ver" data-val="f" title="Actions under the title; Overview first (key fields, latest telemetry, active alarms)">F · Overview</button></span><span class="ep-vnote"></span></div>')})();
 /* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
 /* review 27.11: open by default; drag by the title, close with ×, the dock button shows / hides it; position is kept */
 function entWin(){var w=$("#epEntPop");if(!w)return;w.classList.toggle("open",!!S.entOpen);
@@ -252,16 +252,16 @@ function renderControls(){
   $('[data-pd="spacing"]').classList.toggle("on",S.insp==="spacing");$('[data-pd="styles"]').classList.toggle("on",S.insp==="styles");
   /* side panel: only the versions that differ there (B and C change the details page only) */
   var panel=S.screen==="panel";
-  $$('[data-pd="ver"]').forEach(function(x){var v=x.getAttribute("data-val");x.style.display=panel&&(v==="b"||v==="c")?"none":""});
-  var vn=$(".ep-vnote");if(vn)vn.style.display=panel?"":"none";
+  var okv=S.screen==="page"?PAGEV:PANELV;$$('[data-pd="ver"]').forEach(function(x){x.style.display=okv.indexOf(x.getAttribute("data-val"))>=0?"":"none"});
+  var vn=$(".ep-vnote");if(vn){vn.textContent=panel?"C changes only the details page.":"D is a side panel variant.";vn.style.display=""}
   var el=$("#epEntLbl");if(el)el.textContent=E().name;var eb=$(".ep-entbtn");if(eb)eb.classList.toggle("on",!!S.entOpen);
-  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&V()==="d"?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver"&&panel&&(cv==="b"||cv==="c"))cv="a";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
     if(a==="ver"){S.ver=v;resetTabs();save();show();return}
-    if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(V()==="d"){S.gtab="Details";S.sub="";S.dEdit=v==="1"?0:false}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
+    if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(ROWS()){S.gtab=TABS()[0][0];S.sub="";S.dEdit=v==="1"?0:false}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
   if(a==="entmenu"){S.entOpen=S.entOpen?0:1;save();entWin();renderControls();return}

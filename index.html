@@ -8375,9 +8375,15 @@ tb-user-menu .tb-avatar.tb-avatar{background:rgba(0,0,0,.08)!important;color:rgb
 /* table rows selected with their checkbox */
 mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba(0,105,92,.06)!important}
 /* Statistics variant (wireframe in the platform styles) */
-.eg-msframe.eg-msframe{padding:16px!important;gap:0!important}
-.eg-ms-sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
-.eg-ms-div{height:1px;background:rgba(0,0,0,.12);margin:20px 0}
+:is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe,.eg-msframe.eg-msframe{padding:16px!important;gap:0!important}
+.eg-ms-sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
+.eg-ms-div{height:1px;background:rgba(0,0,0,.12);margin:20px -16px} /* edge to edge of the frame */
+/* Statistics heading: outside the frame, as Activity */
+.eg-dirsec-h.eg-dirsec-h.eg-msh{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;padding:4px 16px 0!important;margin:0 0 12px!important}
+.eg-dirsec-h.eg-msh>.t{font:700 18px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)}
+.eg-dirsec-h.eg-msh>.note{display:none!important}
+.eg-dirsec-h.eg-msh>.eg-noteic{margin-left:8px}
+html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 .eg-ms-t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-ms-s{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.54);margin-bottom:12px}
 .eg-ms-left .eg-vpill{height:28px;padding:0 12px 0 8px;border-radius:14px;font:500 13px/16px Roboto,sans-serif}
@@ -8387,15 +8393,43 @@ mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba
 .eg-ms-trend{font:500 14px/20px Roboto,sans-serif;color:var(--eg-warn,#e65100);margin-top:8px}
 .eg-ms-trend.ok{color:var(--eg-ok,#198038)}
 .eg-ms-k{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin:20px 0 6px}
-.eg-ms-row{display:flex;justify-content:space-between;font:400 14px/28px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.eg-ms-row{display:flex;justify-content:flex-start;gap:12px;font:400 14px/28px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.eg-ms-row>span{flex:0 0 76px} /* numbers sit left, in one column right after the labels */
 .eg-ms-row b{font-weight:500;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums}
 .eg-ms-row b.warn{color:var(--tb-caution,#f57c00)}.eg-ms-row b.err{color:#d12730}.eg-ms-row b.zero{color:rgba(0,0,0,.38)}
 .eg-ms-right{min-width:0}
 .eg-mschart{position:relative;min-height:300px}
+.eg-mslegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0 56px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-mslegend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;user-select:none;border-radius:4px;padding:2px 4px;margin:-2px -4px}
+.eg-mslegend span:hover{background:rgba(0,0,0,.04)}
+.eg-mslegend span.off{opacity:.4}
+.eg-mslegend span.off i{filter:grayscale(1)}
+.eg-mslegend i{display:inline-block;flex:none}
+.eg-mslegend i.ln{width:16px;height:2px;border-radius:1px}
+.eg-mslegend i.ln.dot{height:0;border-top:2px dotted currentColor;opacity:.7}
+.eg-mslegend i.sq{width:12px;height:10px;border-radius:2px}
+.eg-mslegend i.br{width:4px;height:10px;background:#ffc107;border-radius:1px}
+.eg-mslegend i.dt{width:6px;height:6px;border-radius:50%;background:#d12730}
 .eg-mschart svg{display:block;width:100%}
 .eg-mschart text{font-family:Roboto,sans-serif}
 .eg-msframe.eg-msframe{container-type:inline-size}
-@container (max-width:760px){.eg-ms-sec{grid-template-columns:1fr;gap:16px}.eg-ms-left{max-width:360px}}
+/* Statistics variant: the numbers live in the per-direction summaries — no value cards above */
+:is(.eg-pagecol,#egDrawer):has(.eg-msframe) .eg-vcards{display:none!important}
+/* narrow frame: the summary turns into one compact row above the chart (title + status | pending now + trend | totals) */
+@container (max-width:680px){
+  .eg-ms-sec{grid-template-columns:1fr;gap:12px}
+  .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto auto auto auto;column-gap:20px;align-items:start}
+  .eg-ms-left>.eg-ms-t{grid-column:1;grid-row:1}
+  .eg-ms-left>.eg-ms-s{grid-column:1;grid-row:2;margin-bottom:8px}
+  .eg-ms-left>.eg-vpill{grid-column:1;grid-row:3;justify-self:start}
+  .eg-ms-left>.eg-ms-big{grid-column:2;grid-row:1/span 2;margin-top:0;font-size:32px;line-height:40px}
+  .eg-ms-left>.eg-ms-u{grid-column:2;grid-row:3}
+  .eg-ms-left>.eg-ms-trend{grid-column:2;grid-row:4;margin-top:4px}
+  .eg-ms-left>.eg-ms-tot{grid-column:3;grid-row:1/span 4}
+  .eg-ms-tot>.eg-ms-k{margin:0 0 2px}
+  .eg-ms-tot>.eg-ms-row{line-height:24px}
+}
+@container (max-width:460px){.eg-ms-left{display:block}.eg-ms-left>.eg-ms-big{font-size:32px;line-height:40px;margin-top:8px}.eg-ms-k{margin-top:12px!important}}
 /* time range row: 36px high, the toggle centred */
 .eg-pagecol .eg-twrow.eg-twrow{height:36px!important;min-height:36px;align-items:center!important;box-sizing:border-box}
 /* Managed by: edit button at the row end, same size as the copy buttons */
@@ -8848,6 +8882,21 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epd-sec .ep-args :is(th,td):first-child{padding-left:16px!important}
 .epd-sec .ep-args :is(th,td):last-child{padding-right:8px!important}
 .epd-sec .ep-args .ep-addarg{margin:8px 16px 8px!important}
+/* review 27.11: E / F — action bar under the title (aligned with the name), overview cards */
+.epd-head.epe-head{padding-bottom:4px}
+.epe-bar{display:flex;align-items:center;gap:8px;padding:4px 16px 12px var(--epe-x,76px);background:#fff;flex:none;overflow:hidden;white-space:nowrap}
+.epe-bar .mdc-button{flex:none;height:32px!important}
+.epe-bar .mdc-button .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;margin-right:6px}
+.epe-bar .epe-more{flex:none;margin-left:-4px}
+.epe-bar .epe-more .mat-icon{color:rgba(0,0,0,.6)}
+.epf-time{margin-left:8px;font-size:12px;color:rgba(0,0,0,.38)}
+.epf-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#fdecea;color:#c62828;font:500 12px/20px Roboto;box-sizing:border-box}
+.epd-row.epf-empty{color:rgba(0,0,0,.38);font-size:14px}
+.epd-sech .epd-edit[data-gtab]{height:32px}
+/* review 27.11: action bar buttons — 28px high, 8px radius */
+.epe-bar .mdc-button{height:28px!important;border-radius:8px!important;padding:0 12px!important;font-size:13px!important}
+.epe-bar .mdc-button .mat-mdc-button-persistent-ripple,.epe-bar .mdc-button .mat-focus-indicator{border-radius:8px!important}
+.epe-bar .epe-more{width:32px!important;height:32px!important;padding:4px!important}
 </style>
 </head>
 <body>
@@ -9226,7 +9275,7 @@ function comboChart(x){
   /* axis width = the longest label; x.AX keeps the charts of one card on the same axis */
   var axis=function(){L=Math.max(x.AX||0,8+Math.max.apply(null,steps.map(function(g){return glab(g).length}))*7);XC.lastL=L};
   var frame=function(){var y=function(v){return T+(1-v/top)*(H-T-MB)};
-    var grid=steps.map(function(g){var lv=top*g;return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(lv)+'" y2="'+y(lv)+'" stroke="'+GC+'"/><text x="'+(L-6)+'" y="'+(y(lv)+4)+'" text-anchor="end" '+ax+'>'+glab(g)+'</text>'}).join("");
+    var grid=steps.map(function(g){var lv=top*g;return (x.kind==="fail"&&g===1?'':'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(lv)+'" y2="'+y(lv)+'" stroke="'+GC+'"/>') /* 26.11: failures strip — no top grid line, the label stays */+'<text x="'+(L-6)+'" y="'+(y(lv)+4)+'" text-anchor="end" '+ax+'>'+glab(g)+'</text>'}).join("");
     var NT=span>=10080?(W>800?7:3):(W>800?6:3),tk="";
     if(!x.noX)for(var k=0;k<=NT;k++){var mins=end-span+span*k/NT,xx=L+k/NT*(W-L-R),lab;
       if(span>=10080){lab=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][Math.floor((mins+10080*2)/1440)%7]}else{var m=((Math.round(mins)%1440)+1440)%1440;lab=("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
@@ -9437,13 +9486,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",ver:"d",dDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",ver:"e",dDef:1,eDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.dDef){S.ver="d";S.dDef=1} /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.eDef){S.ver="e";S.eDef=1;S.dDef=1} /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){return ENT[S.ent]}
@@ -9589,7 +9638,10 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
    P1 header = identity + 1–2 actions + Manage ▾ + ⋮ (Delete last, red) · P2 summary with ID + copy · P3 ≤ 7 tabs, one row,
    siblings merged with a segmented switch · P4 edit in place per section · P5 panel = quick look, page = full width · P6 same blocks
    ================================================================ */
-function V(){return S.ver||"a"}
+/* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
+var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
+function V(){var v=S.ver||"e",ok=S.screen==="page"?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
+function ROWS(){var v=V();return v==="d"||v==="e"||v==="f"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
    Details (+ entity-specific config as sub-views) · Data · Alarms · Relations · Activity; a group with one member takes that member's name */
@@ -9621,7 +9673,7 @@ function menuItems(kind){var am=actModel();
   if(kind==="manage"){var own=am.mng.filter(function(a){return /owner and groups/.test(a)}),oth=am.mng.filter(function(a){return !/owner and groups/.test(a)});
     return oth.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}).concat(own.length&&oth.length?["-"]:[]).concat(own.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}))}
   if(kind==="more")return am.more.map(function(a){return {t:sc(a)}}).concat(am.del.length?["-"]:[]).concat(am.del.map(function(a){return {t:sc(a),danger:1}}));
-  if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});if(kind==="moreD")return menuD();return []}
+  if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});if(kind==="moreD")return menuD();if(kind==="moreE")return menuE();return []}
 /* review 27.11: the entity type is a caption, not a pill; only statuses are pills */
 function chipsFor(r){var e=E(),h='<span class="ep2-cap">'+e.name+'</span>';
   if(S.ent==="device")h+=tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");
@@ -9657,7 +9709,7 @@ function kvField(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2];
   return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">'+kvVal(v,k==="L"?"link":"")+'</span></div>'}
 /* review 27.11: read view doesn't repeat what the header and the summary already show (Name, profile, label …); edit shows every field */
 function normL(l){l=String(l).replace(/\*$/,"").trim().toLowerCase();return {"is gateway":"gateway","title":"name","profile name":"name","uplink data converter":"uplink converter"}[l]||l}
-function shownAbove(){if(V()==="d")return {};var x=EXT[S.ent]||{},set={name:1};(x.sum?x.sum(rec()):[]).forEach(function(i){set[normL(i[0])]=1});return set}
+function shownAbove(){if(ROWS())return {};var x=EXT[S.ent]||{},set={name:1};(x.sum?x.sum(rec()):[]).forEach(function(i){set[normL(i[0])]=1});return set}
 function sectionHtml(s){var ed=S.editSec===s.i;EDF=ed;var above=shownAbove();
   var rf=s.f.filter(function(x){return COMPLEX[x[0]]||!above[normL(x[1])]});
   var body=ed?s.f.map(field).join(""):(rf.length?'<div class="ep2-kvgrid">'+rf.map(kvField).join("")+'</div>':'<div class="ep2-above">Shown above — Edit to change.</div>');EDF=false;
@@ -9702,7 +9754,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
   var mi_=t.closest(".ep2-menu button[data-mi]");if(mi_){var lab=mi_.textContent.trim(),hid=(window.__epHid||[]).indexOf(lab)>=0;closeMenu();if(hid){S.gtab=lab;S.sub="";save();show()}return}
   var mb=t.closest("[data-menu]");if(mb){ev.stopPropagation();if($(".ep2-menu")&&window.__epMenuFor===mb){closeMenu();window.__epMenuFor=null;return}window.__epMenuFor=mb;openMenu(mb,menuItems(mb.getAttribute("data-menu")));return}
   if(!t.closest(".ep2-menu"))closeMenu();
-  var gt=t.closest("[data-gtab]");if(gt){ev.stopPropagation();S.gtab=gt.getAttribute("data-gtab");S.sub="";S.editSec=-1;save();show();return}
+  var gt=t.closest("[data-gtab]");if(gt){ev.stopPropagation();S.gtab=gt.getAttribute("data-gtab");S.sub=gt.getAttribute("data-gsub")||"";S.editSec=-1;save();show();return}
   var sb=t.closest("[data-sub]");if(sb){ev.stopPropagation();S.sub=sb.getAttribute("data-sub");save();show();return}
   var ed=t.closest("[data-sec]");if(ed&&!ed.disabled){ev.stopPropagation();S.editSec=+ed.getAttribute("data-sec");save();show();return}
   if(t.closest("[data-sec-cancel],[data-sec-save]")){ev.stopPropagation();S.editSec=-1;save();show();return}
@@ -9745,7 +9797,8 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+'</span><span class="epd-v">'+val+'</span></div>'}
-function detailsD(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
+function detailsD(r){return detailsSecs(r).join("")}
+function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
   /* ID and Created belong to General here (no summary strip in D); read-only, so hidden while General is being edited */
   if(secs.length&&cur!==0){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
   /* review 27.11: no "Details" heading — it only repeated the active tab's name */
@@ -9754,21 +9807,79 @@ function detailsD(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
         (ed?'':'<button class="mdc-button epd-edit" data-dmode="edit" data-j="'+j+'"'+(cur>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
         s.f.map(rowD).join("")+
         (ed?'<div class="epd-sfoot"><button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button></div>':'')+'</div>';
-      DEDF=false;return h}).join("")}
-function bodyD(r){var list=gTabs(),g=curGroup(list);if(g[0]!=="Details")return groupBody(g,r);
-  if(g[1].length===1)return detailsD(r);var cur=g[1].indexOf(S.sub)>=0?S.sub:"Details";
-  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+(cur==="Details"?detailsD(r):tabDemo(cur,r))}
-function renderDrawerD(r){var dr=$("#egDrawer"),list=gTabs();
-  dr.innerHTML=headD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
-function renderPageD(r){var p=$("#epPage"),list=gTabs();
-  p.innerHTML=headD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
-  $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","d")}
-document.addEventListener("click",function(ev){var t=ev.target;if(V()!=="d")return;
+      DEDF=false;return h})}
+function memberD(n,r){return n==="Details"?detailsD(r):n==="Overview"?overviewF(r):tabDemo(n,r)}
+function bodyD(r){var list=TABS(),g=curGroup(list),first=g===list[0];
+  if(g[1].length===1)return first?memberD(g[1][0],r):groupBody(g,r);
+  var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
+  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)}
+function renderDrawerD(r){var dr=$("#egDrawer"),list=TABS();
+  dr.innerHTML=HEAD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
+function renderPageD(r){var p=$("#epPage"),list=TABS();
+  p.innerHTML=HEAD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
+  $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",V())}
+document.addEventListener("click",function(ev){var t=ev.target;if(!ROWS())return;
   var sw=t.closest(".epd-v .mdc-switch,.epd-v .tb-toggle");if(sw&&dEd()&&sw.closest(".epd-sec.editing")){if(sw.classList.contains("tb-toggle")){$$(".tb-toggle",sw.parentNode).forEach(function(x){x.classList.toggle("checked",x===sw)})}else{var on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on?"true":"false");sw.classList.toggle("mdc-switch--selected",on);sw.classList.toggle("mdc-switch--checked",on);sw.classList.toggle("mdc-switch--unselected",!on)}$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")});return}
   var b=t.closest("[data-dmode]");if(b){ev.stopPropagation();if(b.disabled)return;var a=b.getAttribute("data-dmode");S.dEdit=a==="edit"?+(b.getAttribute("data-j")||0):false;save();show()}},true);
 /* Save turns on after the first change, as in Episodes */
-document.addEventListener("input",function(ev){if(V()!=="d"||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
-document.addEventListener("change",function(ev){if(V()!=="d"||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("input",function(ev){if(!ROWS()||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("change",function(ev){if(!ROWS()||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+
+/* ================================================================
+   E · TASKS and F · OVERVIEW (review 27.11): the main actions are buttons under the title (1 primary + up to 2, the rest in ⋮,
+   Delete last); type + status under the name, no summary block; tabs rethought, a tab always keeps its group's name
+   E: Details (+ entity config, Relations) · Data · Alarms · Rules · History — state / configuration / history apart
+   F: Overview (key fields + latest telemetry + active alarms) · Data · Alarms · Relations · Activity
+   ================================================================ */
+var EGRP=[["Data",["Attributes","Latest telemetry"]],["Alarms",["Alarms"]],["Rules",["Calculated fields","Alarm rules"]],["History",["Events","Audit logs","Version control","Downlinks"]]];
+var FGRP=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs","Version control","Downlinks"]]];
+function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
+  var f=[first];t.forEach(function(n){if(n!=="Details"&&!used[n]&&extraFirst.indexOf(n)<0)f.push(n)});extraFirst.forEach(function(n){if(t.indexOf(n)>=0)f.push(n)});
+  var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
+function fTabs(){return grpTabs("Overview",FGRP,[])}
+function TABS(){var v=V();return v==="e"?eTabs():v==="f"?fTabs():gTabs()}
+function HEAD(r,page){return V()==="d"?headD(r,page):headE(r,page)}
+/* actions under the title: [buttons…], the first one filled when it is the entity's main task; the rest go to ⋮ */
+var BAR={device:["Check connectivity","Manage credentials","Manage owner and groups"],asset:["Manage owner and groups"],deviceProfile:["Make device profile default","Export device profile"],assetProfile:["Make asset profile default","Export asset profile"],
+  customer:["Manage users","Manage devices","Manage assets"],user:["Login as Customer User","Disable User Account","Manage owner and groups"],role:[],integration:[],converter:["Export converter"],calcField:["Export"],
+  edge:["Sync Edge","Install & Connect Instructions","Manage rule chains"]};
+var BARFILL={device:1,customer:1,user:1,edge:1};
+var BARLBL={"Manage credentials":"Credentials","Manage owner and groups":"Owner and groups","Login as Customer User":"Log in as user","Disable User Account":"Disable account","Install & Connect Instructions":"Install instructions",
+  "Make device profile default":"Make default","Make asset profile default":"Make default","Export device profile":"Export","Export asset profile":"Export","Export converter":"Export","Export":"Export","Manage rule chains":"Rule chains","Sync Edge":"Sync edge"};
+function allActs(){return [].concat.apply([],E().acts).map(plainAct).filter(function(a){return a!=="Open details page"&&!/^Copy .*(Id|key|secret)$/i.test(a)})}
+function barActs(){var r=rec(),all=allActs();return (BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!(r.def&&/default$/.test(a))})}
+function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
+  hid.forEach(function(a){it.push({t:sc(a)})});
+  var rest=allActs().filter(function(a){return bar.indexOf(a)<0&&!/^Delete/.test(a)}),mng=rest.filter(function(a){return /^Manage /.test(a)}),oth=rest.filter(function(a){return !/^Manage /.test(a)});
+  if(oth.length){if(it.length)it.push("-");oth.forEach(function(a){it.push({t:sc(a)})})}
+  if(mng.length){if(it.length)it.push("-");mng.forEach(function(a){it.push({t:sc(a)})})}
+  var del=allActs().filter(function(a){return /^Delete/.test(a)});if(del.length){if(it.length)it.push("-");del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
+function headE(r,page){var e=E(),bar=barActs();
+  return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
+    '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
+    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
+    '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button></div>'}
+/* buttons that don't fit the panel width move into ⋮ (last first) */
+function fitBar(){window.__epBarHid=[];$$(".epe-bar").forEach(function(b){var btns=$$(".epe-btn",b);btns.forEach(function(x){x.style.display=""});
+  /* the bar starts where the name starts (panel and page, with or without the back button) */
+  var t=b.previousElementSibling&&b.previousElementSibling.querySelector(".epd-titles");if(t){b.style.paddingLeft=Math.max(16,Math.round(t.getBoundingClientRect().left-b.getBoundingClientRect().left))+"px"}
+  for(var i=btns.length-1;i>=0&&b.scrollWidth>b.clientWidth+1;i--){btns[i].style.display="none";window.__epBarHid.unshift(btns[i].getAttribute("data-act"))}})}
+addEventListener("resize",function(){clearTimeout(window.__epFB);window.__epFB=setTimeout(fitBar,60)});
+/* F · Overview: what changes (latest telemetry, active alarms) first, then the field sections */
+function activeAlarms(r){var a=[];if(S.ent==="device"&&r.st===0)a.push(["Device inactive","warning","Warning"]);if(S.ent==="edge"&&r.st===0)a.push(["Edge disconnected","major","Major"]);return a}
+function overviewF(r){var t=E().tabs,secs=detailsSecs(r),cards="";
+  if(t.indexOf("Latest telemetry")>=0){var tel=r.st!==0?telOf(r):[];
+    cards+='<div class="epd-sec epf-card"><div class="epd-sech">'+mi("timeline")+'<span>Latest telemetry</span><span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Data" data-gsub="Latest telemetry"><span class="mdc-button__label">View all</span></button></div>'+
+      (tel.length?tel.slice(0,4).map(function(k,i){return '<div class="epd-row"><span class="epd-k">'+k[0]+'</span><span class="epd-v">'+k[1]+'<span class="epf-time">'+(i+1)+' min ago</span></span></div>'}).join(""):'<div class="epd-row epf-empty">No telemetry yet</div>')+'</div>'}
+  if(t.indexOf("Alarms")>=0){var al=activeAlarms(r);
+    cards+='<div class="epd-sec epf-card"><div class="epd-sech">'+mi("notifications")+'<span>Active alarms</span>'+(al.length?'<span class="epf-count">'+al.length+'</span>':'')+'<span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Alarms"><span class="mdc-button__label">View all</span></button></div>'+
+      (al.length?al.map(function(a){return '<div class="epd-row"><span class="epd-k">'+a[0]+'</span><span class="epd-v"><span class="eg-tdchip eg-td-'+a[1]+'">'+a[2]+'</span><span class="epf-time">12 h ago</span></span></div>'}).join(""):'<div class="epd-row epf-empty">No active alarms</div>')+'</div>'}
+  /* what changes comes first; the fields follow */
+  return cards+secs.join("")}
 
 
 /* ================================================================
@@ -9784,11 +9895,11 @@ function show(){
   var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
-  if(S.screen==="panel"){(V()==="d"?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
+  if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
-  if(pg)(V()==="d"?renderPageD:NEW()?renderPage2:renderPage)(r);
+  if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0)}
+  renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
 function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
 function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
@@ -9952,7 +10063,7 @@ var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
   host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>');
   /* review 27.11: Screen first, then Version, then Mode */
-  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit mode for the whole tab, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
+  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit per section, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button><button data-pd="ver" data-val="e" title="Actions under the title; tabs by task: Details · Data · Alarms · Rules · History">E · Tasks</button><button data-pd="ver" data-val="f" title="Actions under the title; Overview first (key fields, latest telemetry, active alarms)">F · Overview</button></span><span class="ep-vnote"></span></div>')})();
 /* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
 /* review 27.11: open by default; drag by the title, close with ×, the dock button shows / hides it; position is kept */
 function entWin(){var w=$("#epEntPop");if(!w)return;w.classList.toggle("open",!!S.entOpen);
@@ -9980,16 +10091,16 @@ function renderControls(){
   $('[data-pd="spacing"]').classList.toggle("on",S.insp==="spacing");$('[data-pd="styles"]').classList.toggle("on",S.insp==="styles");
   /* side panel: only the versions that differ there (B and C change the details page only) */
   var panel=S.screen==="panel";
-  $$('[data-pd="ver"]').forEach(function(x){var v=x.getAttribute("data-val");x.style.display=panel&&(v==="b"||v==="c")?"none":""});
-  var vn=$(".ep-vnote");if(vn)vn.style.display=panel?"":"none";
+  var okv=S.screen==="page"?PAGEV:PANELV;$$('[data-pd="ver"]').forEach(function(x){x.style.display=okv.indexOf(x.getAttribute("data-val"))>=0?"":"none"});
+  var vn=$(".ep-vnote");if(vn){vn.textContent=panel?"C changes only the details page.":"D is a side panel variant.";vn.style.display=""}
   var el=$("#epEntLbl");if(el)el.textContent=E().name;var eb=$(".ep-entbtn");if(eb)eb.classList.toggle("on",!!S.entOpen);
-  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&V()==="d"?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver"&&panel&&(cv==="b"||cv==="c"))cv="a";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
     if(a==="ver"){S.ver=v;resetTabs();save();show();return}
-    if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(V()==="d"){S.gtab="Details";S.sub="";S.dEdit=v==="1"?0:false}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
+    if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(ROWS()){S.gtab=TABS()[0][0];S.sub="";S.dEdit=v==="1"?0:false}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
   if(a==="entmenu"){S.entOpen=S.entOpen?0:1;save();entWin();renderControls();return}

@@ -3,7 +3,10 @@
    P1 header = identity + 1–2 actions + Manage ▾ + ⋮ (Delete last, red) · P2 summary with ID + copy · P3 ≤ 7 tabs, one row,
    siblings merged with a segmented switch · P4 edit in place per section · P5 panel = quick look, page = full width · P6 same blocks
    ================================================================ */
-function V(){return S.ver||"a"}
+/* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
+var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
+function V(){var v=S.ver||"e",ok=S.screen==="page"?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
+function ROWS(){var v=V();return v==="d"||v==="e"||v==="f"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
    Details (+ entity-specific config as sub-views) · Data · Alarms · Relations · Activity; a group with one member takes that member's name */
@@ -35,7 +38,7 @@ function menuItems(kind){var am=actModel();
   if(kind==="manage"){var own=am.mng.filter(function(a){return /owner and groups/.test(a)}),oth=am.mng.filter(function(a){return !/owner and groups/.test(a)});
     return oth.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}).concat(own.length&&oth.length?["-"]:[]).concat(own.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}))}
   if(kind==="more")return am.more.map(function(a){return {t:sc(a)}}).concat(am.del.length?["-"]:[]).concat(am.del.map(function(a){return {t:sc(a),danger:1}}));
-  if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});if(kind==="moreD")return menuD();return []}
+  if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});if(kind==="moreD")return menuD();if(kind==="moreE")return menuE();return []}
 /* review 27.11: the entity type is a caption, not a pill; only statuses are pills */
 function chipsFor(r){var e=E(),h='<span class="ep2-cap">'+e.name+'</span>';
   if(S.ent==="device")h+=tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");
@@ -71,7 +74,7 @@ function kvField(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2];
   return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">'+kvVal(v,k==="L"?"link":"")+'</span></div>'}
 /* review 27.11: read view doesn't repeat what the header and the summary already show (Name, profile, label …); edit shows every field */
 function normL(l){l=String(l).replace(/\*$/,"").trim().toLowerCase();return {"is gateway":"gateway","title":"name","profile name":"name","uplink data converter":"uplink converter"}[l]||l}
-function shownAbove(){if(V()==="d")return {};var x=EXT[S.ent]||{},set={name:1};(x.sum?x.sum(rec()):[]).forEach(function(i){set[normL(i[0])]=1});return set}
+function shownAbove(){if(ROWS())return {};var x=EXT[S.ent]||{},set={name:1};(x.sum?x.sum(rec()):[]).forEach(function(i){set[normL(i[0])]=1});return set}
 function sectionHtml(s){var ed=S.editSec===s.i;EDF=ed;var above=shownAbove();
   var rf=s.f.filter(function(x){return COMPLEX[x[0]]||!above[normL(x[1])]});
   var body=ed?s.f.map(field).join(""):(rf.length?'<div class="ep2-kvgrid">'+rf.map(kvField).join("")+'</div>':'<div class="ep2-above">Shown above — Edit to change.</div>');EDF=false;
@@ -116,7 +119,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
   var mi_=t.closest(".ep2-menu button[data-mi]");if(mi_){var lab=mi_.textContent.trim(),hid=(window.__epHid||[]).indexOf(lab)>=0;closeMenu();if(hid){S.gtab=lab;S.sub="";save();show()}return}
   var mb=t.closest("[data-menu]");if(mb){ev.stopPropagation();if($(".ep2-menu")&&window.__epMenuFor===mb){closeMenu();window.__epMenuFor=null;return}window.__epMenuFor=mb;openMenu(mb,menuItems(mb.getAttribute("data-menu")));return}
   if(!t.closest(".ep2-menu"))closeMenu();
-  var gt=t.closest("[data-gtab]");if(gt){ev.stopPropagation();S.gtab=gt.getAttribute("data-gtab");S.sub="";S.editSec=-1;save();show();return}
+  var gt=t.closest("[data-gtab]");if(gt){ev.stopPropagation();S.gtab=gt.getAttribute("data-gtab");S.sub=gt.getAttribute("data-gsub")||"";S.editSec=-1;save();show();return}
   var sb=t.closest("[data-sub]");if(sb){ev.stopPropagation();S.sub=sb.getAttribute("data-sub");save();show();return}
   var ed=t.closest("[data-sec]");if(ed&&!ed.disabled){ev.stopPropagation();S.editSec=+ed.getAttribute("data-sec");save();show();return}
   if(t.closest("[data-sec-cancel],[data-sec-save]")){ev.stopPropagation();S.editSec=-1;save();show();return}
@@ -159,7 +162,8 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+'</span><span class="epd-v">'+val+'</span></div>'}
-function detailsD(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
+function detailsD(r){return detailsSecs(r).join("")}
+function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
   /* ID and Created belong to General here (no summary strip in D); read-only, so hidden while General is being edited */
   if(secs.length&&cur!==0){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
   /* review 27.11: no "Details" heading — it only repeated the active tab's name */
@@ -168,18 +172,76 @@ function detailsD(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
         (ed?'':'<button class="mdc-button epd-edit" data-dmode="edit" data-j="'+j+'"'+(cur>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
         s.f.map(rowD).join("")+
         (ed?'<div class="epd-sfoot"><button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button></div>':'')+'</div>';
-      DEDF=false;return h}).join("")}
-function bodyD(r){var list=gTabs(),g=curGroup(list);if(g[0]!=="Details")return groupBody(g,r);
-  if(g[1].length===1)return detailsD(r);var cur=g[1].indexOf(S.sub)>=0?S.sub:"Details";
-  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+(cur==="Details"?detailsD(r):tabDemo(cur,r))}
-function renderDrawerD(r){var dr=$("#egDrawer"),list=gTabs();
-  dr.innerHTML=headD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
-function renderPageD(r){var p=$("#epPage"),list=gTabs();
-  p.innerHTML=headD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
-  $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver","d")}
-document.addEventListener("click",function(ev){var t=ev.target;if(V()!=="d")return;
+      DEDF=false;return h})}
+function memberD(n,r){return n==="Details"?detailsD(r):n==="Overview"?overviewF(r):tabDemo(n,r)}
+function bodyD(r){var list=TABS(),g=curGroup(list),first=g===list[0];
+  if(g[1].length===1)return first?memberD(g[1][0],r):groupBody(g,r);
+  var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
+  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)}
+function renderDrawerD(r){var dr=$("#egDrawer"),list=TABS();
+  dr.innerHTML=HEAD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
+function renderPageD(r){var p=$("#epPage"),list=TABS();
+  p.innerHTML=HEAD(r,true)+'<div class="ep2-tabbar">'+tabs2(list,"tb-page-tabs")+'</div><div class="tb-page-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
+  $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",V())}
+document.addEventListener("click",function(ev){var t=ev.target;if(!ROWS())return;
   var sw=t.closest(".epd-v .mdc-switch,.epd-v .tb-toggle");if(sw&&dEd()&&sw.closest(".epd-sec.editing")){if(sw.classList.contains("tb-toggle")){$$(".tb-toggle",sw.parentNode).forEach(function(x){x.classList.toggle("checked",x===sw)})}else{var on=sw.getAttribute("aria-checked")!=="true";sw.setAttribute("aria-checked",on?"true":"false");sw.classList.toggle("mdc-switch--selected",on);sw.classList.toggle("mdc-switch--checked",on);sw.classList.toggle("mdc-switch--unselected",!on)}$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")});return}
   var b=t.closest("[data-dmode]");if(b){ev.stopPropagation();if(b.disabled)return;var a=b.getAttribute("data-dmode");S.dEdit=a==="edit"?+(b.getAttribute("data-j")||0):false;save();show()}},true);
 /* Save turns on after the first change, as in Episodes */
-document.addEventListener("input",function(ev){if(V()!=="d"||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
-document.addEventListener("change",function(ev){if(V()!=="d"||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("input",function(ev){if(!ROWS()||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+document.addEventListener("change",function(ev){if(!ROWS()||!dEd())return;$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})},true);
+
+/* ================================================================
+   E · TASKS and F · OVERVIEW (review 27.11): the main actions are buttons under the title (1 primary + up to 2, the rest in ⋮,
+   Delete last); type + status under the name, no summary block; tabs rethought, a tab always keeps its group's name
+   E: Details (+ entity config, Relations) · Data · Alarms · Rules · History — state / configuration / history apart
+   F: Overview (key fields + latest telemetry + active alarms) · Data · Alarms · Relations · Activity
+   ================================================================ */
+var EGRP=[["Data",["Attributes","Latest telemetry"]],["Alarms",["Alarms"]],["Rules",["Calculated fields","Alarm rules"]],["History",["Events","Audit logs","Version control","Downlinks"]]];
+var FGRP=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs","Version control","Downlinks"]]];
+function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
+  var f=[first];t.forEach(function(n){if(n!=="Details"&&!used[n]&&extraFirst.indexOf(n)<0)f.push(n)});extraFirst.forEach(function(n){if(t.indexOf(n)>=0)f.push(n)});
+  var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
+function fTabs(){return grpTabs("Overview",FGRP,[])}
+function TABS(){var v=V();return v==="e"?eTabs():v==="f"?fTabs():gTabs()}
+function HEAD(r,page){return V()==="d"?headD(r,page):headE(r,page)}
+/* actions under the title: [buttons…], the first one filled when it is the entity's main task; the rest go to ⋮ */
+var BAR={device:["Check connectivity","Manage credentials","Manage owner and groups"],asset:["Manage owner and groups"],deviceProfile:["Make device profile default","Export device profile"],assetProfile:["Make asset profile default","Export asset profile"],
+  customer:["Manage users","Manage devices","Manage assets"],user:["Login as Customer User","Disable User Account","Manage owner and groups"],role:[],integration:[],converter:["Export converter"],calcField:["Export"],
+  edge:["Sync Edge","Install & Connect Instructions","Manage rule chains"]};
+var BARFILL={device:1,customer:1,user:1,edge:1};
+var BARLBL={"Manage credentials":"Credentials","Manage owner and groups":"Owner and groups","Login as Customer User":"Log in as user","Disable User Account":"Disable account","Install & Connect Instructions":"Install instructions",
+  "Make device profile default":"Make default","Make asset profile default":"Make default","Export device profile":"Export","Export asset profile":"Export","Export converter":"Export","Export":"Export","Manage rule chains":"Rule chains","Sync Edge":"Sync edge"};
+function allActs(){return [].concat.apply([],E().acts).map(plainAct).filter(function(a){return a!=="Open details page"&&!/^Copy .*(Id|key|secret)$/i.test(a)})}
+function barActs(){var r=rec(),all=allActs();return (BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!(r.def&&/default$/.test(a))})}
+function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
+  hid.forEach(function(a){it.push({t:sc(a)})});
+  var rest=allActs().filter(function(a){return bar.indexOf(a)<0&&!/^Delete/.test(a)}),mng=rest.filter(function(a){return /^Manage /.test(a)}),oth=rest.filter(function(a){return !/^Manage /.test(a)});
+  if(oth.length){if(it.length)it.push("-");oth.forEach(function(a){it.push({t:sc(a)})})}
+  if(mng.length){if(it.length)it.push("-");mng.forEach(function(a){it.push({t:sc(a)})})}
+  var del=allActs().filter(function(a){return /^Delete/.test(a)});if(del.length){if(it.length)it.push("-");del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
+function headE(r,page){var e=E(),bar=barActs();
+  return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
+    '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
+    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
+    '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button></div>'}
+/* buttons that don't fit the panel width move into ⋮ (last first) */
+function fitBar(){window.__epBarHid=[];$$(".epe-bar").forEach(function(b){var btns=$$(".epe-btn",b);btns.forEach(function(x){x.style.display=""});
+  /* the bar starts where the name starts (panel and page, with or without the back button) */
+  var t=b.previousElementSibling&&b.previousElementSibling.querySelector(".epd-titles");if(t){b.style.paddingLeft=Math.max(16,Math.round(t.getBoundingClientRect().left-b.getBoundingClientRect().left))+"px"}
+  for(var i=btns.length-1;i>=0&&b.scrollWidth>b.clientWidth+1;i--){btns[i].style.display="none";window.__epBarHid.unshift(btns[i].getAttribute("data-act"))}})}
+addEventListener("resize",function(){clearTimeout(window.__epFB);window.__epFB=setTimeout(fitBar,60)});
+/* F · Overview: what changes (latest telemetry, active alarms) first, then the field sections */
+function activeAlarms(r){var a=[];if(S.ent==="device"&&r.st===0)a.push(["Device inactive","warning","Warning"]);if(S.ent==="edge"&&r.st===0)a.push(["Edge disconnected","major","Major"]);return a}
+function overviewF(r){var t=E().tabs,secs=detailsSecs(r),cards="";
+  if(t.indexOf("Latest telemetry")>=0){var tel=r.st!==0?telOf(r):[];
+    cards+='<div class="epd-sec epf-card"><div class="epd-sech">'+mi("timeline")+'<span>Latest telemetry</span><span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Data" data-gsub="Latest telemetry"><span class="mdc-button__label">View all</span></button></div>'+
+      (tel.length?tel.slice(0,4).map(function(k,i){return '<div class="epd-row"><span class="epd-k">'+k[0]+'</span><span class="epd-v">'+k[1]+'<span class="epf-time">'+(i+1)+' min ago</span></span></div>'}).join(""):'<div class="epd-row epf-empty">No telemetry yet</div>')+'</div>'}
+  if(t.indexOf("Alarms")>=0){var al=activeAlarms(r);
+    cards+='<div class="epd-sec epf-card"><div class="epd-sech">'+mi("notifications")+'<span>Active alarms</span>'+(al.length?'<span class="epf-count">'+al.length+'</span>':'')+'<span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Alarms"><span class="mdc-button__label">View all</span></button></div>'+
+      (al.length?al.map(function(a){return '<div class="epd-row"><span class="epd-k">'+a[0]+'</span><span class="epd-v"><span class="eg-tdchip eg-td-'+a[1]+'">'+a[2]+'</span><span class="epf-time">12 h ago</span></span></div>'}).join(""):'<div class="epd-row epf-empty">No active alarms</div>')+'</div>'}
+  /* what changes comes first; the fields follow */
+  return cards+secs.join("")}
