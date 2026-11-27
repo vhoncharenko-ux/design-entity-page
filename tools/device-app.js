@@ -26,11 +26,13 @@ var TABS=["Details","Attributes","Latest telemetry","Calculated fields","Alarm r
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v1";
-var DEF={screen:"list",dev:null,tab:0,edit:"0",insp:"",fold:0,size:"full"};
+var DEF={screen:"panel",dev:null,tab:0,edit:"0",insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();
+/* every load opens on the entity: side panel of the first device, Details tab, view mode */
+S.screen="panel";S.dev=DEVICES[0].id;S.tab=0;S.edit="0";
 window.egS=function(){return S};window.egSave=save;
 function dev(){return DEVICES.filter(function(d){return d.id===S.dev})[0]||DEVICES[0]}
 
