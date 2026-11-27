@@ -8714,6 +8714,25 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epd-in:focus{border:2px solid var(--mat-sys-primary,#305680);padding:0 11px}
 .eg-pagecard.ep2-page[data-ver="d"] .epd-body>*{max-width:1100px}
 .ep2-menu .ep2-noic{width:24px;height:24px;margin-right:16px;flex:none}
+/* review 27.11: summary rows without dividers; sections without the extra stroke */
+.ep2-sum .ep2-kv{border-bottom:0!important;min-height:28px}
+.ep2-sec,.epd-sec{border:0!important;box-shadow:none!important}
+.ep2-sec.editing{box-shadow:0 0 0 2px var(--mat-sys-primary,#305680)!important}
+/* review 27.11: compact tabs so ≤ 5 always fit */
+.ep2-tabs>a{padding:0 16px!important;min-width:0!important}
+/* review 27.11: more air above the panel/page header, less under the summary */
+#egDrawer .ep2-head,.eg-pagecard .ep2-head{padding-top:20px!important}
+.ep2-sum{padding-bottom:4px!important}
+.ep2-above{font:400 13px/20px Roboto;color:rgba(0,0,0,.54)}
+/* entity switcher: compact, in the dock bar */
+.pd .ep-entbtn{gap:6px}
+.pd .ep-entbtn #epEntLbl{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .ep-entbtn .ep-caret{width:12px;height:12px}
+.pd-pop.ep-entpop{width:200px;padding:6px 0;max-height:70vh;overflow:auto;background:rgba(28,29,32,.9)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ep-entpop .ep-ecap2{font:600 10px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px 14px 2px}
+.ep-entpop .ep-entitem{display:block;width:100%;height:28px;padding:0 14px;border:0;background:none;color:#fff;font:400 13px/28px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer}
+.ep-entpop .ep-entitem:hover{background:rgba(255,255,255,.08)}
+.ep-entpop .ep-entitem.on{background:rgba(255,255,255,.14);font-weight:600}
 </style>
 </head>
 <body>
@@ -8792,6 +8811,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
   </div>
   <div class="pd-bar">
     <div class="pd-row" id="pdMainRow">
+      <button class="pd-btn pd-cmp ep-entbtn" data-pd="entmenu" title="Entity page to show (the same as the platform's side menu)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span id="epEntLbl">Device</span><svg viewBox="0 0 24 24" class="ep-caret"><path d="M7 14l5-5 5 5"/></svg></button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="spacing" title="Spacing"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="8" y="8" width="8" height="8"/></svg>Spacing</button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="styles" title="Styles"><svg viewBox="0 0 24 24"><path d="M5 20L12 4l7 16"/><path d="M8 14h8"/></svg>Styles</button>
       <button class="pd-btn pd-cmp" data-pd="task" id="pdTaskBtn" title="Task context"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Task</button>
@@ -8801,6 +8821,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
       <button class="pd-btn icon pd-fold" data-pd="fold" title="Hide prototype controls"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 7.6C4.3 9.2 3 12 3 12s4 6 9 6c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 10a3 3 0 0 0 4.2 4.2"/></svg></button>
     </div>
   </div>
+  <div class="pd-pop ep-entpop" id="epEntPop"></div>
   <div class="pd-pop pd-task" id="pdTaskPop"><h6>Task</h6><div class="pd-task-body">
 <p><b>Контекст.</b><br>Entity page — сторінка окремої сутності (device, asset, customer, edge…). Зараз це одна й та сама панель деталей: бокова над списком або «Open details page» у картці фіксованої ширини.</p>
 <p><b>Цей екран.</b><br>Baseline: entity pages (Device, Asset, Customer, User, Edge, профілі, Role, Integration, Converter, Calculated field — перемикач в A/B) так, як вони виглядають на thingsboard.cloud (PE) станом на 27.11.2026. Від нього робимо варіанти уніфікованої entity page.</p>
@@ -9450,11 +9471,14 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
    ================================================================ */
 function V(){return S.ver||"a"}
 function NEW(){return V()!=="cur"}
-var GRP=[["Data",["Attributes","Latest telemetry"]],["Calculated fields",["Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs"]],["Version control",["Version control"]]];
+/* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
+   Details (+ entity-specific config as sub-views) · Data · Alarms · Relations · Activity; a group with one member takes that member's name */
+var GRP=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs","Downlinks","Version control"]]];
 var GROUPED={};GRP.forEach(function(g){g[1].forEach(function(n){GROUPED[n]=g[0]})});
-function gTabs(){var t=E().tabs,out=[["Details",["Details"]]];
-  t.forEach(function(n){if(n!=="Details"&&!GROUPED[n])out.push([n,[n]])});
-  GRP.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+function gTabs(){var t=E().tabs,det=["Details"];
+  t.forEach(function(n){if(n!=="Details"&&!GROUPED[n])det.push(n)});
+  var out=[["Details",det]];
+  GRP.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([m.length===1?m[0]:g[0],m])});return out}
 var CNAV=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Connections",["Relations","Downlinks"]],["History",["Events","Audit logs","Version control"]]];
 function cNav(){var t=E().tabs,used={},out=[];CNAV.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
   out.push(["General",t.filter(function(n){return !used[n]})]);
@@ -9510,8 +9534,12 @@ function kvField(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2];
   if(k==="P")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">••••••••</span></div>';
   if(k==="K")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v"><span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button></span></div>';
   return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">'+kvVal(v,k==="L"?"link":"")+'</span></div>'}
-function sectionHtml(s){var ed=S.editSec===s.i;EDF=ed;
-  var body=ed?s.f.map(field).join(""):'<div class="ep2-kvgrid">'+s.f.map(kvField).join("")+'</div>';EDF=false;
+/* review 27.11: read view doesn't repeat what the header and the summary already show (Name, profile, label …); edit shows every field */
+function normL(l){l=String(l).replace(/\*$/,"").trim().toLowerCase();return {"is gateway":"gateway","title":"name","profile name":"name","uplink data converter":"uplink converter"}[l]||l}
+function shownAbove(){if(V()==="d")return {};var x=EXT[S.ent]||{},set={name:1};(x.sum?x.sum(rec()):[]).forEach(function(i){set[normL(i[0])]=1});return set}
+function sectionHtml(s){var ed=S.editSec===s.i;EDF=ed;var above=shownAbove();
+  var rf=s.f.filter(function(x){return COMPLEX[x[0]]||!above[normL(x[1])]});
+  var body=ed?s.f.map(field).join(""):(rf.length?'<div class="ep2-kvgrid">'+rf.map(kvField).join("")+'</div>':'<div class="ep2-above">Shown above — Edit to change.</div>');EDF=false;
   return '<div class="tb-form-panel ep2-sec'+(ed?' editing':'')+'"><div class="ep2-sech"><span class="tb-form-panel-title">'+s.t+'</span><span class="flex-1"></span>'+
     (ed?'':'<button class="mdc-button ep2-edit" data-sec="'+s.i+'"'+(S.editSec>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
     '<div class="ep2-secb'+(ed?' ep-form':'')+'">'+body+'</div>'+
@@ -9529,7 +9557,7 @@ function overviewB(r){var t=telOf(r),tabs=E().tabs,h="";
   h+=sections(r,isComplex).map(sectionHtml).join("");
   if(tabs.indexOf("Alarms")>=0&&(t.length||S.ent==="edge"||S.ent==="customer"))h+='<div class="ep2-blk"><div class="tb-form-panel-title">Active alarms</div>'+tabDemo("Alarms",r)+'</div>';
   return h}
-function bTabs(r){var g=gTabs().slice(1),ov=overviewB(r);return (ov?[["Overview",["__ov"]]]:[]).concat(g)}
+function bTabs(r){var all=gTabs(),spec=all[0][1].slice(1).map(function(n){return [n,[n]]}),g=all.slice(1),ov=overviewB(r);return (ov?[["Overview",["__ov"]]]:[]).concat(spec,g)}
 function bodyB(g,r){return g[1][0]==="__ov"?overviewB(r):groupBody(g,r)}
 function renderDrawer2(r){var dr=$("#egDrawer"),list=gTabs(),g;
   var tabsH=tabs2(list,"tb-details-tabs");g=curGroup(list);
@@ -9601,7 +9629,9 @@ function detailsD(r){var secs=sections(r),ed=!!S.dEdit;
     (ed?'<button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button>'
        :'<button class="mdc-button mdc-button--outlined" data-dmode="edit">'+mi("edit")+'<span class="mdc-button__label">Edit mode</span></button>')+'</div>'+
     secs.map(function(s){return '<div class="epd-sec"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span></div>'+s.f.map(rowD).join("")+'</div>'}).join("")}
-function bodyD(r){var list=gTabs(),g=curGroup(list);return g[0]==="Details"?detailsD(r):groupBody(g,r)}
+function bodyD(r){var list=gTabs(),g=curGroup(list);if(g[0]!=="Details")return groupBody(g,r);
+  if(g[1].length===1)return detailsD(r);var cur=g[1].indexOf(S.sub)>=0?S.sub:"Details";
+  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+(cur==="Details"?detailsD(r):tabDemo(cur,r))}
 function renderDrawerD(r){var dr=$("#egDrawer"),list=gTabs();
   dr.innerHTML=headD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
 function renderPageD(r){var p=$("#epPage"),list=gTabs();
@@ -9781,7 +9811,10 @@ document.addEventListener("mouseleave",hideInsp);
    ================================================================ */
 var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
-  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">Entity</div><div class="ep-elist">'+ENT_ORDER.map(function(g){return '<div class="ep-ecap">'+g[0]+'</div>'+g[1].map(function(k){return '<button class="ep-eitem" data-pd="ent" data-val="'+k+'"><span>'+ENT[k].name+'</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'}).join("")}).join("")+'</div><div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Drawer from Episodes prototype v3: rows, Edit mode for the tab">D · Episodes</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
+  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Drawer from Episodes prototype v3: rows, Edit mode for the tab">D · Episodes</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
+/* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
+(function(){var pop=$("#epEntPop");if(!pop)return;
+  pop.innerHTML=ENT_ORDER.map(function(g){return '<div class="ep-ecap2">'+g[0]+'</div>'+g[1].map(function(k){return '<button class="ep-entitem" data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")}).join("")})();
 function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("open")})}
 window.egClosePops=closePops;
 function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
@@ -9793,15 +9826,17 @@ function renderControls(){
   var panel=S.screen==="panel";
   $$('[data-pd="ver"]').forEach(function(x){var v=x.getAttribute("data-val");x.style.display=panel&&(v==="b"||v==="c")?"none":""});
   var vn=$(".ep-vnote");if(vn)vn.style.display=panel?"":"none";
-  $$(".pd-segs [data-val],.ep-eitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&V()==="d"?(S.dEdit?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver"&&panel&&(cv==="b"||cv==="c"))cv="a";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  var el=$("#epEntLbl");if(el)el.textContent=E().name;
+  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&V()==="d"?(S.dEdit?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver"&&panel&&(cv==="b"||cv==="c"))cv="a";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
-    if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
+    if(a==="ent"){closePops();S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
     if(a==="ver"){S.ver=v;resetTabs();save();show();return}
     if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(V()==="d"){S.gtab="Details";S.sub="";S.dEdit=v==="1"}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
+  if(a==="entmenu"){var ep=$("#epEntPop");if(ep.classList.contains("open"))closePops();else openPop(ep,b);return}
   if(a==="task"){var tp=$("#pdTaskPop");if(tp.classList.contains("open"))closePops();else openPop(tp,b);return}
   if(a==="reset"){var ent=S.ent;S=clone(DEF);S.ent=ent;save();hideInsp();closePops();show();return}
   if(a==="fold"){S.fold=S.fold?0:1;save();closePops();hideInsp();renderControls();return}});
@@ -9917,7 +9952,7 @@ show();
 <script>
 /* 26.11 the side menu can be dragged by its title bar; the position is kept */
 (function(){var pd=document.getElementById("pd"),dr=pd&&pd.querySelector(".pd-left");if(!dr)return;
-  var h=document.createElement("div");h.className="pd-drag";h.title="Drag to move";h.innerHTML='<span class="grip">\u2237</span>Entity &amp; version<button class="pd-dragx" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>';
+  var h=document.createElement("div");h.className="pd-drag";h.title="Drag to move";h.innerHTML='<span class="grip">\u2237</span>Variants &amp; modes<button class="pd-dragx" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>';
   h.querySelector(".pd-dragx").addEventListener("click",function(ev){ev.preventDefault();var ab=document.getElementById("pdAbBtn");if(ab)ab.click()});dr.insertBefore(h,dr.firstChild);
   function place(x,y){var w=dr.offsetWidth,hh=dr.offsetHeight;x=Math.max(8,Math.min(innerWidth-w-8,x));y=Math.max(8,Math.min(innerHeight-Math.min(hh,120)-8,y));dr.style.setProperty("left",x+"px","important");dr.style.setProperty("top",y+"px","important");return [x,y]}
   var S0=egS();if(S0.drw&&S0.drw.length===2)place(S0.drw[0],S0.drw[1]);

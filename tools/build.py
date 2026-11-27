@@ -62,7 +62,6 @@ NAV = NAV.replace('if(ln.getAttribute("data-menu")==="edges"){if(window.egShow){
                   'if(window.epMenu)window.epMenu(ln.getAttribute("data-menu"));')
 assert 'epMenu' in NAV, 'nav patch failed'
 assert 'pd-dragx' in NAV, 'drag/close snippet missing'
-NAV = NAV.replace('Variants &amp; modes', 'Entity &amp; version')
 STICKY = 'document.addEventListener("scroll",function(ev){var tc=ev.target;if(!tc||tc.id!=="egTable")return;tc.classList.toggle("eg-scrolled",tc.scrollTop>0)},true);'
 
 # ---------- markup from the edge shell ----------
@@ -143,6 +142,7 @@ DOCK = '''<div class="pd" id="pd">
   </div>
   <div class="pd-bar">
     <div class="pd-row" id="pdMainRow">
+      <button class="pd-btn pd-cmp ep-entbtn" data-pd="entmenu" title="Entity page to show (the same as the platform's side menu)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span id="epEntLbl">Device</span><svg viewBox="0 0 24 24" class="ep-caret"><path d="M7 14l5-5 5 5"/></svg></button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="spacing" title="Spacing"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="8" y="8" width="8" height="8"/></svg>Spacing</button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="styles" title="Styles"><svg viewBox="0 0 24 24"><path d="M5 20L12 4l7 16"/><path d="M8 14h8"/></svg>Styles</button>
       <button class="pd-btn pd-cmp" data-pd="task" id="pdTaskBtn" title="Task context"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>Task</button>
@@ -152,6 +152,7 @@ DOCK = '''<div class="pd" id="pd">
       <button class="pd-btn icon pd-fold" data-pd="fold" title="Hide prototype controls"><svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.5M6.6 7.6C4.3 9.2 3 12 3 12s4 6 9 6c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 10a3 3 0 0 0 4.2 4.2"/></svg></button>
     </div>
   </div>
+  <div class="pd-pop ep-entpop" id="epEntPop"></div>
   <div class="pd-pop pd-task" id="pdTaskPop"><h6>Task</h6><div class="pd-task-body">
 <p><b>Контекст.</b><br>Entity page — сторінка окремої сутності (device, asset, customer, edge…). Зараз це одна й та сама панель деталей: бокова над списком або «Open details page» у картці фіксованої ширини.</p>
 <p><b>Цей екран.</b><br>Baseline: entity pages (Device, Asset, Customer, User, Edge, профілі, Role, Integration, Converter, Calculated field — перемикач в A/B) так, як вони виглядають на thingsboard.cloud (PE) станом на 27.11.2026. Від нього робимо варіанти уніфікованої entity page.</p>

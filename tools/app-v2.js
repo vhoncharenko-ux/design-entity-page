@@ -5,11 +5,14 @@
    ================================================================ */
 function V(){return S.ver||"a"}
 function NEW(){return V()!=="cur"}
-var GRP=[["Data",["Attributes","Latest telemetry"]],["Calculated fields",["Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs"]],["Version control",["Version control"]]];
+/* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
+   Details (+ entity-specific config as sub-views) · Data · Alarms · Relations · Activity; a group with one member takes that member's name */
+var GRP=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs","Downlinks","Version control"]]];
 var GROUPED={};GRP.forEach(function(g){g[1].forEach(function(n){GROUPED[n]=g[0]})});
-function gTabs(){var t=E().tabs,out=[["Details",["Details"]]];
-  t.forEach(function(n){if(n!=="Details"&&!GROUPED[n])out.push([n,[n]])});
-  GRP.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
+function gTabs(){var t=E().tabs,det=["Details"];
+  t.forEach(function(n){if(n!=="Details"&&!GROUPED[n])det.push(n)});
+  var out=[["Details",det]];
+  GRP.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([m.length===1?m[0]:g[0],m])});return out}
 var CNAV=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Connections",["Relations","Downlinks"]],["History",["Events","Audit logs","Version control"]]];
 function cNav(){var t=E().tabs,used={},out=[];CNAV.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
   out.push(["General",t.filter(function(n){return !used[n]})]);
@@ -65,8 +68,12 @@ function kvField(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2];
   if(k==="P")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">••••••••</span></div>';
   if(k==="K")return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v"><span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button></span></div>';
   return '<div class="ep2-kv"><span class="k">'+l+'</span><span class="v">'+kvVal(v,k==="L"?"link":"")+'</span></div>'}
-function sectionHtml(s){var ed=S.editSec===s.i;EDF=ed;
-  var body=ed?s.f.map(field).join(""):'<div class="ep2-kvgrid">'+s.f.map(kvField).join("")+'</div>';EDF=false;
+/* review 27.11: read view doesn't repeat what the header and the summary already show (Name, profile, label …); edit shows every field */
+function normL(l){l=String(l).replace(/\*$/,"").trim().toLowerCase();return {"is gateway":"gateway","title":"name","profile name":"name","uplink data converter":"uplink converter"}[l]||l}
+function shownAbove(){if(V()==="d")return {};var x=EXT[S.ent]||{},set={name:1};(x.sum?x.sum(rec()):[]).forEach(function(i){set[normL(i[0])]=1});return set}
+function sectionHtml(s){var ed=S.editSec===s.i;EDF=ed;var above=shownAbove();
+  var rf=s.f.filter(function(x){return COMPLEX[x[0]]||!above[normL(x[1])]});
+  var body=ed?s.f.map(field).join(""):(rf.length?'<div class="ep2-kvgrid">'+rf.map(kvField).join("")+'</div>':'<div class="ep2-above">Shown above — Edit to change.</div>');EDF=false;
   return '<div class="tb-form-panel ep2-sec'+(ed?' editing':'')+'"><div class="ep2-sech"><span class="tb-form-panel-title">'+s.t+'</span><span class="flex-1"></span>'+
     (ed?'':'<button class="mdc-button ep2-edit" data-sec="'+s.i+'"'+(S.editSec>=0?' disabled':'')+'>'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+
     '<div class="ep2-secb'+(ed?' ep-form':'')+'">'+body+'</div>'+
@@ -84,7 +91,7 @@ function overviewB(r){var t=telOf(r),tabs=E().tabs,h="";
   h+=sections(r,isComplex).map(sectionHtml).join("");
   if(tabs.indexOf("Alarms")>=0&&(t.length||S.ent==="edge"||S.ent==="customer"))h+='<div class="ep2-blk"><div class="tb-form-panel-title">Active alarms</div>'+tabDemo("Alarms",r)+'</div>';
   return h}
-function bTabs(r){var g=gTabs().slice(1),ov=overviewB(r);return (ov?[["Overview",["__ov"]]]:[]).concat(g)}
+function bTabs(r){var all=gTabs(),spec=all[0][1].slice(1).map(function(n){return [n,[n]]}),g=all.slice(1),ov=overviewB(r);return (ov?[["Overview",["__ov"]]]:[]).concat(spec,g)}
 function bodyB(g,r){return g[1][0]==="__ov"?overviewB(r):groupBody(g,r)}
 function renderDrawer2(r){var dr=$("#egDrawer"),list=gTabs(),g;
   var tabsH=tabs2(list,"tb-details-tabs");g=curGroup(list);
@@ -156,7 +163,9 @@ function detailsD(r){var secs=sections(r),ed=!!S.dEdit;
     (ed?'<button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button>'
        :'<button class="mdc-button mdc-button--outlined" data-dmode="edit">'+mi("edit")+'<span class="mdc-button__label">Edit mode</span></button>')+'</div>'+
     secs.map(function(s){return '<div class="epd-sec"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span></div>'+s.f.map(rowD).join("")+'</div>'}).join("")}
-function bodyD(r){var list=gTabs(),g=curGroup(list);return g[0]==="Details"?detailsD(r):groupBody(g,r)}
+function bodyD(r){var list=gTabs(),g=curGroup(list);if(g[0]!=="Details")return groupBody(g,r);
+  if(g[1].length===1)return detailsD(r);var cur=g[1].indexOf(S.sub)>=0?S.sub:"Details";
+  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+(cur==="Details"?detailsD(r):tabDemo(cur,r))}
 function renderDrawerD(r){var dr=$("#egDrawer"),list=gTabs();
   dr.innerHTML=headD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
 function renderPageD(r){var p=$("#epPage"),list=gTabs();

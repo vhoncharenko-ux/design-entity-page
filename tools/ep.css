@@ -257,3 +257,22 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epd-in:focus{border:2px solid var(--mat-sys-primary,#305680);padding:0 11px}
 .eg-pagecard.ep2-page[data-ver="d"] .epd-body>*{max-width:1100px}
 .ep2-menu .ep2-noic{width:24px;height:24px;margin-right:16px;flex:none}
+/* review 27.11: summary rows without dividers; sections without the extra stroke */
+.ep2-sum .ep2-kv{border-bottom:0!important;min-height:28px}
+.ep2-sec,.epd-sec{border:0!important;box-shadow:none!important}
+.ep2-sec.editing{box-shadow:0 0 0 2px var(--mat-sys-primary,#305680)!important}
+/* review 27.11: compact tabs so ≤ 5 always fit */
+.ep2-tabs>a{padding:0 16px!important;min-width:0!important}
+/* review 27.11: more air above the panel/page header, less under the summary */
+#egDrawer .ep2-head,.eg-pagecard .ep2-head{padding-top:20px!important}
+.ep2-sum{padding-bottom:4px!important}
+.ep2-above{font:400 13px/20px Roboto;color:rgba(0,0,0,.54)}
+/* entity switcher: compact, in the dock bar */
+.pd .ep-entbtn{gap:6px}
+.pd .ep-entbtn #epEntLbl{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .ep-entbtn .ep-caret{width:12px;height:12px}
+.pd-pop.ep-entpop{width:200px;padding:6px 0;max-height:70vh;overflow:auto;background:rgba(28,29,32,.9)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ep-entpop .ep-ecap2{font:600 10px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px 14px 2px}
+.ep-entpop .ep-entitem{display:block;width:100%;height:28px;padding:0 14px;border:0;background:none;color:#fff;font:400 13px/28px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer}
+.ep-entpop .ep-entitem:hover{background:rgba(255,255,255,.08)}
+.ep-entpop .ep-entitem.on{background:rgba(255,255,255,.14);font-weight:600}
