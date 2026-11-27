@@ -276,3 +276,16 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep-entpop .ep-entitem{display:block;width:100%;height:28px;padding:0 14px;border:0;background:none;color:#fff;font:400 13px/28px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer}
 .ep-entpop .ep-entitem:hover{background:rgba(255,255,255,.08)}
 .ep-entpop .ep-entitem.on{background:rgba(255,255,255,.14);font-weight:600}
+/* entity window: open by default, draggable, × to close (same look as the A/B window) */
+.ep-entwin{position:fixed;z-index:2147482400;width:220px;max-height:calc(100vh - 120px);overflow:auto;display:none;padding:40px 0 6px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(28,29,32,.84);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:0 12px 32px rgba(0,0,0,.4);color:#fff;pointer-events:auto}
+.ep-entwin.open{display:block}
+.ep-entdrag{position:absolute;top:0;left:0;right:0;height:36px;display:flex;align-items:center;gap:8px;padding:0 8px 0 14px;cursor:grab;user-select:none;touch-action:none;font:600 10.5px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.ep-entwin.dragging .ep-entdrag{cursor:grabbing}
+.ep-entdrag .grip{font-size:14px;letter-spacing:0;opacity:.7}
+.ep-entx{margin-left:auto;width:26px;height:26px;border:0;border-radius:50%;background:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ep-entx:hover{background:rgba(255,255,255,.12)}
+.ep-entwin .ep-ecap2{font:600 10px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px 14px 2px}
+.ep-entwin .ep-entitem{display:block;width:100%;height:28px;padding:0 14px;border:0;background:none;color:#fff;font:400 13px/28px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer}
+.ep-entwin .ep-entitem:hover{background:rgba(255,255,255,.08)}
+.ep-entwin .ep-entitem.on{background:rgba(255,255,255,.14);font-weight:600}

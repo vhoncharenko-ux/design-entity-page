@@ -14,7 +14,7 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",ver:"a",screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",ver:"a",entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -205,9 +205,19 @@ document.addEventListener("click",function(ev){var t=ev.target;
    ================================================================ */
 var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
-  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Drawer from Episodes prototype v3: rows, Edit mode for the tab">D · Episodes</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
+  host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>'+'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit mode for the whole tab, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button></span><span class="ep-vnote">B and C change only the details page — open it to compare.</span></div>')})();
 /* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
-(function(){var pop=$("#epEntPop");if(!pop)return;
+/* review 27.11: open by default; drag by the title, close with ×, the dock button shows / hides it; position is kept */
+function entWin(){var w=$("#epEntPop");if(!w)return;w.classList.toggle("open",!!S.entOpen);
+  if(S.entOpen){if(S.entPos)entPlace(S.entPos[0],S.entPos[1]);else entPlace(16,innerHeight-w.offsetHeight-96)}}
+function entPlace(x,y){var w=$("#epEntPop");x=Math.max(8,Math.min(innerWidth-w.offsetWidth-8,x));y=Math.max(8,Math.min(innerHeight-w.offsetHeight-8,y));w.style.left=x+"px";w.style.top=y+"px";return [x,y]}
+(function(){var w=$("#epEntPop");if(!w)return;var h=$(".ep-entdrag",w),st=null;
+  $(".ep-entx",w).addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();S.entOpen=0;save();entWin();renderControls()});
+  h.addEventListener("pointerdown",function(ev){if(ev.target.closest(".ep-entx"))return;var r=w.getBoundingClientRect();st={dx:ev.clientX-r.left,dy:ev.clientY-r.top};h.setPointerCapture(ev.pointerId);w.classList.add("dragging");ev.preventDefault()});
+  h.addEventListener("pointermove",function(ev){if(st)entPlace(ev.clientX-st.dx,ev.clientY-st.dy)});
+  h.addEventListener("pointerup",function(){if(!st)return;var r=w.getBoundingClientRect();S.entPos=[Math.round(r.left),Math.round(r.top)];save();st=null;w.classList.remove("dragging")});
+  addEventListener("resize",function(){if(S.entOpen&&S.entPos)entPlace(S.entPos[0],S.entPos[1])})})();
+(function(){var pop=$("#epEntPop .ep-entlist");if(!pop)return;
   pop.innerHTML=ENT_ORDER.map(function(g){return '<div class="ep-ecap2">'+g[0]+'</div>'+g[1].map(function(k){return '<button class="ep-entitem" data-pd="ent" data-val="'+k+'">'+ENT[k].name+'</button>'}).join("")}).join("")})();
 function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("open")})}
 window.egClosePops=closePops;
@@ -220,21 +230,22 @@ function renderControls(){
   var panel=S.screen==="panel";
   $$('[data-pd="ver"]').forEach(function(x){var v=x.getAttribute("data-val");x.style.display=panel&&(v==="b"||v==="c")?"none":""});
   var vn=$(".ep-vnote");if(vn)vn.style.display=panel?"":"none";
-  var el=$("#epEntLbl");if(el)el.textContent=E().name;
+  var el=$("#epEntLbl");if(el)el.textContent=E().name;var eb=$(".ep-entbtn");if(eb)eb.classList.toggle("on",!!S.entOpen);
   $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&V()==="d"?(S.dEdit?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver"&&panel&&(cv==="b"||cv==="c"))cv="a";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
-    if(a==="ent"){closePops();S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
+    if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
     if(a==="ver"){S.ver=v;resetTabs();save();show();return}
     if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(V()==="d"){S.gtab="Details";S.sub="";S.dEdit=v==="1"}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
-  if(a==="entmenu"){var ep=$("#epEntPop");if(ep.classList.contains("open"))closePops();else openPop(ep,b);return}
+  if(a==="entmenu"){S.entOpen=S.entOpen?0:1;save();entWin();renderControls();return}
   if(a==="task"){var tp=$("#pdTaskPop");if(tp.classList.contains("open"))closePops();else openPop(tp,b);return}
   if(a==="reset"){var ent=S.ent;S=clone(DEF);S.ent=ent;save();hideInsp();closePops();show();return}
   if(a==="fold"){S.fold=S.fold?0:1;save();closePops();hideInsp();renderControls();return}});
 document.addEventListener("click",function(ev){if(!ev.target.closest(".pd-pop,.pd"))closePops()});
 
 show();
+setTimeout(entWin,0);
 })();
