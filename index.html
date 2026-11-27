@@ -8374,6 +8374,28 @@ tb-user-menu .tb-avatar.tb-avatar{background:rgba(0,0,0,.08)!important;color:rgb
 .eg-xoff-lup svg [data-s="lup"],.eg-xoff-ldown svg [data-s="ldown"]{display:none}
 /* table rows selected with their checkbox */
 mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba(0,105,92,.06)!important}
+/* Statistics variant (wireframe in the platform styles) */
+.eg-msframe.eg-msframe{padding:16px!important;gap:0!important}
+.eg-ms-sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.eg-ms-div{height:1px;background:rgba(0,0,0,.12);margin:20px 0}
+.eg-ms-t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-ms-s{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.54);margin-bottom:12px}
+.eg-ms-left .eg-vpill{height:28px;padding:0 12px 0 8px;border-radius:14px;font:500 13px/16px Roboto,sans-serif}
+.eg-ms-big{font:400 40px/48px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-top:12px;font-variant-numeric:tabular-nums}
+.eg-ms-big.eg-vzero{color:rgba(0,0,0,.38)}
+.eg-ms-u{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-ms-trend{font:500 14px/20px Roboto,sans-serif;color:var(--eg-warn,#e65100);margin-top:8px}
+.eg-ms-trend.ok{color:var(--eg-ok,#198038)}
+.eg-ms-k{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin:20px 0 6px}
+.eg-ms-row{display:flex;justify-content:space-between;font:400 14px/28px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.eg-ms-row b{font-weight:500;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums}
+.eg-ms-row b.warn{color:var(--tb-caution,#f57c00)}.eg-ms-row b.err{color:#d12730}.eg-ms-row b.zero{color:rgba(0,0,0,.38)}
+.eg-ms-right{min-width:0}
+.eg-mschart{position:relative;min-height:300px}
+.eg-mschart svg{display:block;width:100%}
+.eg-mschart text{font-family:Roboto,sans-serif}
+.eg-msframe.eg-msframe{container-type:inline-size}
+@container (max-width:760px){.eg-ms-sec{grid-template-columns:1fr;gap:16px}.eg-ms-left{max-width:360px}}
 /* time range row: 36px high, the toggle centred */
 .eg-pagecol .eg-twrow.eg-twrow{height:36px!important;min-height:36px;align-items:center!important;box-sizing:border-box}
 /* Managed by: edit button at the row end, same size as the copy buttons */
@@ -8819,6 +8841,8 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .eg-pagecard.ep2-page .eg-tdframe .eg-tdfoot{padding:0 16px!important}
 /* review 27.11: breadcrumbs — edge kit sizes (16px, chevron icon) */
 #egTitle:has(.eg-bc){font:400 16px/24px Roboto,sans-serif!important;letter-spacing:.15px!important;height:auto!important}
+/* review 27.11: new versions — list toolbar left padding equals the search field's top offset (12px) */
+.tb-root.ep-new .eg-screen[data-eg="list"] .tb-entity-table-content>mat-toolbar.mat-mdc-table-toolbar{padding-left:12px!important}
 </style>
 </head>
 <body>

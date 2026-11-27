@@ -362,3 +362,5 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .eg-pagecard.ep2-page .eg-tdframe .eg-tdfoot{padding:0 16px!important}
 /* review 27.11: breadcrumbs — edge kit sizes (16px, chevron icon) */
 #egTitle:has(.eg-bc){font:400 16px/24px Roboto,sans-serif!important;letter-spacing:.15px!important;height:auto!important}
+/* review 27.11: new versions — list toolbar left padding equals the search field's top offset (12px) */
+.tb-root.ep-new .eg-screen[data-eg="list"] .tb-entity-table-content>mat-toolbar.mat-mdc-table-toolbar{padding-left:12px!important}
