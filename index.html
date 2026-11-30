@@ -6698,6 +6698,7 @@ body.pd-staged .tb-root{position:fixed;left:50%;top:50%;transform-origin:center 
 .eg-fopt{height:48px;display:flex;align-items:center;padding:0 16px;font:400 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
 .eg-fopt:hover{background:rgba(0,0,0,.04)}.eg-fopt.on{background:rgba(0,0,0,.08);color:#00695c}
 .eg-kfail.eg-kfail-l{margin-top:2px}
+.eg-klag{margin-top:10px} /* 30.11 "By direction": small lag chart under the traffic */
 .eg-dotlegend .eg-legdot{display:inline-flex;align-items:center;gap:6px}.eg-dotlegend .eg-legdot i{width:10px!important;height:10px!important;border-radius:50%!important;border:0!important}
 .eg-lgt{cursor:pointer;user-select:none}.eg-lgt.off{opacity:.38}.eg-lgt.off i{filter:grayscale(1)}
 .eg-off-pushed svg [data-s="pushed"],.eg-off-added svg [data-s="added"],.eg-off-lag svg [data-s="lag"],.eg-off-ftemp svg [data-s="ftemp"],.eg-off-fperm svg [data-s="fperm"]{display:none}
@@ -8377,6 +8378,10 @@ mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba
 /* Statistics variant (wireframe in the platform styles) */
 :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe,.eg-msframe.eg-msframe{padding:16px!important;gap:0!important}
 .eg-ms-sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
+/* wide: the left column runs the full height of the chart and the summary sits at its bottom */
+/* 29.11: three groups (title + status | pending | summary) with equal space between them */
+.eg-ms-sec>.eg-ms-left{align-self:stretch;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:20px}
+.eg-ms-head>.eg-vpill.eg-vpill{margin:8px 0 0 -8px} /* status icon on the text line */
 .eg-ms-div{height:1px;background:rgba(0,0,0,.12);margin:20px -16px} /* edge to edge of the frame */
 /* Statistics heading: outside the frame, as Activity */
 .eg-dirsec-h.eg-dirsec-h.eg-msh{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;padding:4px 16px 0!important;margin:0 0 12px!important}
@@ -8385,16 +8390,27 @@ mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba
 .eg-dirsec-h.eg-msh>.eg-noteic{margin-left:8px}
 html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 .eg-ms-t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
-.eg-ms-s{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.54);margin-bottom:12px}
+.eg-ms-s{font:400 14px/24px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap}
 .eg-ms-left .eg-vpill{height:28px;padding:0 12px 0 8px;border-radius:14px;font:500 13px/16px Roboto,sans-serif}
-.eg-ms-big{font:400 40px/48px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-top:12px;font-variant-numeric:tabular-nums}
+.eg-ms-big{font:400 40px/48px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-top:0;font-variant-numeric:tabular-nums}
 .eg-ms-big.eg-vzero{color:rgba(0,0,0,.38)}
 .eg-ms-u{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
-.eg-ms-trend{font:500 14px/20px Roboto,sans-serif;color:var(--eg-warn,#e65100);margin-top:8px}
-.eg-ms-trend.ok{color:var(--eg-ok,#198038)}
-.eg-ms-k{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin:20px 0 6px}
+.eg-ms-trend{font:400 14px/20px Roboto,sans-serif;color:var(--eg-warn,#e65100);margin-top:2px}
+.eg-ms-trend.ok{color:rgba(0,0,0,.54);font-weight:400} /* calm state: neutral, no green */
+.eg-ms-k{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:20px 0 6px}
 .eg-ms-row{display:flex;justify-content:flex-start;gap:12px;font:400 14px/28px Roboto,sans-serif;color:rgba(0,0,0,.76)}
 .eg-ms-row>span{flex:0 0 76px} /* numbers sit left, in one column right after the labels */
+/* period summary sits in its own tinted block, apart from the "now" state above */
+:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{background:transparent;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:10px 12px 8px;margin-top:0}
+html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{border-color:rgba(0,0,0,.18)}
+/* like the General card: grey row labels, regular values, dark group title */
+.eg-ms-tot .eg-ms-row>span{color:rgba(0,0,0,.54)}
+.eg-ms-tot .eg-ms-row b{font-weight:400}
+:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot>.eg-ms-k.eg-ms-k{font-weight:500;color:rgba(0,0,0,.87)}
+:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot>.eg-ms-k.eg-ms-k{margin:0 0 4px!important}
+.eg-ms-tot>.eg-ms-row{line-height:26px}
+/* the texts above the summary block line up with the text inside it */
+.eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}
 .eg-ms-row b{font-weight:500;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums}
 .eg-ms-row b.warn{color:var(--tb-caution,#f57c00)}.eg-ms-row b.err{color:#d12730}.eg-ms-row b.zero{color:rgba(0,0,0,.38)}
 .eg-ms-right{min-width:0}
@@ -8415,21 +8431,32 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 .eg-msframe.eg-msframe{container-type:inline-size}
 /* Statistics variant: the numbers live in the per-direction summaries — no value cards above */
 :is(.eg-pagecol,#egDrawer):has(.eg-msframe) .eg-vcards{display:none!important}
+/* 30.11 "By direction": the cards move into the Uplink / Downlink groups */
+:is(.eg-pagecol,#egDrawer):has(.eg-dirvc) .eg-vcards:not(.eg-dirvc){display:none!important}
+.eg-vcards.eg-dirvc{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:4px 0 12px}
+:is(#egDrawer,.eg-pagecard) .eg-dirvc.eg-dirvc .eg-vcard.eg-vcard.eg-vcard{box-shadow:none!important;border:0!important} /* 30.11: no outline inside the group */
+.eg-dirh-ic.eg-dirh-ic{font-size:20px;width:20px;height:20px;margin-right:8px;vertical-align:-4px;color:rgba(0,0,0,.54)}
+.eg-subt{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:4px 8px 6px}
+.eg-kfail.eg-kfail-t{margin-top:10px}
 /* narrow frame: the summary turns into one compact row above the chart (title + status | pending now + trend | totals) */
 @container (max-width:680px){
   .eg-ms-sec{grid-template-columns:1fr;gap:12px}
+  .eg-ms-left>:not(.eg-ms-tot){margin-left:0;margin-right:0}
   .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto auto auto auto;column-gap:20px;align-items:start}
-  .eg-ms-left>.eg-ms-t{grid-column:1;grid-row:1}
-  .eg-ms-left>.eg-ms-s{grid-column:1;grid-row:2;margin-bottom:8px}
-  .eg-ms-left>.eg-vpill{grid-column:1;grid-row:3;justify-self:start}
-  .eg-ms-left>.eg-ms-big{grid-column:2;grid-row:1/span 2;margin-top:0;font-size:32px;line-height:40px}
-  .eg-ms-left>.eg-ms-u{grid-column:2;grid-row:3}
-  .eg-ms-left>.eg-ms-trend{grid-column:2;grid-row:4;margin-top:4px}
+  .eg-ms-left>.eg-ms-head{grid-column:1;grid-row:1/span 4}
+  .eg-ms-left>.eg-ms-now{grid-column:2;grid-row:1/span 4}
+  .eg-ms-left .eg-ms-big{margin-top:0;font-size:32px;line-height:40px}
   .eg-ms-left>.eg-ms-tot{grid-column:3;grid-row:1/span 4}
+  :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:0}
+  .eg-ms-sec>.eg-ms-left{display:grid;align-items:start}
+  .eg-ms-sec>.eg-ms-left>.eg-ms-tot{align-self:start}
   .eg-ms-tot>.eg-ms-k{margin:0 0 2px}
   .eg-ms-tot>.eg-ms-row{line-height:24px}
 }
-@container (max-width:460px){.eg-ms-left{display:block}.eg-ms-left>.eg-ms-big{font-size:32px;line-height:40px;margin-top:8px}.eg-ms-k{margin-top:12px!important}}
+@container (max-width:460px){.eg-ms-left{display:block}
+.eg-ms-sec>.eg-ms-left{display:block}
+:is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:16px}
+.eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}.eg-ms-left .eg-ms-big{font-size:32px;line-height:40px;margin-top:16px}.eg-ms-k{margin-top:12px!important}}
 /* time range row: 36px high, the toggle centred */
 .eg-pagecol .eg-twrow.eg-twrow{height:36px!important;min-height:36px;align-items:center!important;box-sizing:border-box}
 /* Managed by: edit button at the row end, same size as the copy buttons */
@@ -8509,6 +8536,47 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 /* inline edit inputs: 48px high */
 .eg-frow-ed .mat-mdc-text-field-wrapper,.eg-frow-ed .mat-mdc-form-field-flex{height:48px!important}
 .eg-frow-ed .mat-mdc-form-field-infix{min-height:48px!important;padding-top:14px!important;padding-bottom:14px!important}
+</style>
+<style id="pd-fx50-css">
+/* 30.11 Rule chain page opened from an edge's rule chains (static mock of the platform rule chain editor) */
+.eg-subpage.eg-rcp{background:#fff;overflow:hidden;flex-direction:row!important}
+.eg-pagecard.eg-sidev .eg-subpage.eg-rcp{background:#fff!important;flex-direction:row!important}
+.eg-rcp .rcpal{flex:0 0 300px;width:300px;border-right:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;min-height:0;background:#fff;position:relative}
+.eg-rcp .rcsel{display:flex;align-items:center;gap:12px;height:64px;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.12);font:400 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+.eg-rcp .rcsel .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eg-rcp .rcsel mat-icon{color:rgba(0,0,0,.6)}
+.eg-rcp .rcsrch{display:flex;align-items:center;gap:12px;margin:0 8px;height:52px;border-bottom:1px solid rgba(0,0,0,.42);font:400 16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-rcp .rcsrch input{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0}
+.eg-rcp .rclist{flex:1;overflow:auto;min-height:0;padding-bottom:16px}
+.eg-rcp .rcgrp{display:flex;align-items:center;gap:12px;height:56px;padding:0 24px;background:rgba(0,0,0,.04);font:500 15px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;user-select:none}
+.eg-rcp .rcgrp .sp{flex:1}
+.eg-rcp .rcgrp.closed .chev{transform:rotate(180deg)}
+.eg-rcp .rcgrp.closed+.rcitems{display:none}
+.eg-rcp .rcitems{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0}
+.eg-rcp .rcitems .rcn{position:relative}
+.eg-rcp .rccol{position:absolute;right:-14px;top:50%;width:14px;height:56px;margin-top:-28px;border-radius:0 14px 14px 0;background:#fff;box-shadow:2px 0 4px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.6);z-index:2}
+.eg-rcp .rccol mat-icon{font-size:16px;width:16px;height:16px}
+.eg-rcp .rccv{flex:1;min-width:0;position:relative;overflow:auto;background-color:#fafafa;background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);background-size:16px 16px}
+.eg-rcp .rcin{position:relative;width:1240px;height:680px}
+.eg-rcp .rcin svg{position:absolute;inset:0;overflow:visible}
+/* nodes: colour by type, as in the platform */
+.eg-rcp .rcn{position:absolute;width:156px;height:40px;box-sizing:border-box;border:1px solid rgba(0,0,0,.24);border-radius:5px;display:flex;align-items:center;gap:6px;padding:0 10px 0 8px;font:400 11px/14px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:default}
+.eg-rcp .rcitems .rcn{width:156px;height:40px}
+.eg-rcp .rcn mat-icon{font-size:16px;width:16px;height:16px;flex:none}
+.eg-rcp .rcn .tx{min-width:0;display:flex;flex-direction:column}
+.eg-rcp .rcn .k,.eg-rcp .rcn .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eg-rcp .rcn .n{font-weight:500}
+.eg-rcp .rcn.flt{background:#f1e861}.eg-rcp .rcn.enr{background:#cdf14e}.eg-rcp .rcn.trn{background:#79cef1}.eg-rcp .rcn.act{background:#f1928f}.eg-rcp .rcn.inp{background:#a3eaa9}.eg-rcp .rcn.ext{background:#fbc766}.eg-rcp .rcn.flw{background:#d6c4f1}
+.eg-rcp .rcn i.p{position:absolute;top:50%;width:10px;height:10px;margin-top:-6px;border-radius:50%;background:#ddd;border:1px solid #777}
+.eg-rcp .rcn i.p.l{left:-7px}.eg-rcp .rcn i.p.r{right:-7px}
+.eg-rcp .rclab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #0d3c87;border-radius:10px;padding:0 6px;font:500 11px/16px Roboto,sans-serif;color:#0d3c87;white-space:nowrap}
+.eg-rcp .rcfab{position:absolute;display:flex;gap:12px;z-index:3}
+.eg-rcp .rcfab.tr{top:12px;right:16px}.eg-rcp .rcfab.br{bottom:16px;right:16px}
+.eg-rcp .rcfab button{width:44px;height:44px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.eg-rcp .rcfab.tr button{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);color:rgba(0,0,0,.76)}
+.eg-rcp .rcfab.br button{background:rgba(0,0,0,.12);color:rgba(0,0,0,.38);cursor:default}
+.eg-rcp .rcwrap{flex:1;min-width:0;position:relative;display:flex}
+.eg-rcrow{cursor:pointer}
 </style>
 <style id="ep-app">
 /* ===== Entity page prototype: app layer on top of the edge kit (platform CSS + eg-* kit) ===== */
@@ -8950,6 +9018,9 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .tb-root.ep-pglist .eg-screen[data-eg="list"] mat-row{cursor:pointer}
 .tb-root.ep-pglist .eg-screen[data-eg="list"] .mat-mdc-table-toolbar .mat-toolbar-tools>.flex-1{display:none!important}
 .tb-root.ep-pglist #epTbLeft .ep-tsearch{flex:1 1 auto!important;width:100%!important;max-width:none!important}
+/* review 30.11: same corner radius — cards, inputs and buttons in C / E / F use 8px */
+.tb-root.ep-ef .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-ef .eg-screen[data-eg="list"] .tb-entity-table-content{border-radius:8px!important;overflow:hidden}
+.tb-root.ep-ef .ep-tsearch,.tb-root.ep-ef .eg-tdsearch,.tb-root.ep-ef .eg-tdsel,.tb-root.ep-ef .epd-in{border-radius:8px!important}
 </style>
 </head>
 <body>
@@ -9323,11 +9394,11 @@ function comboChart(x){
   var tlab=function(fr){var dd=new Date(2026,10,16,0,0);dd.setMinutes(Math.round(end-span+span*fr));return dd.getFullYear()+"-"+("0"+(dd.getMonth()+1)).slice(-2)+"-"+("0"+dd.getDate()).slice(-2)+" "+("0"+dd.getHours()).slice(-2)+":"+("0"+dd.getMinutes()).slice(-2)};
   var r1=function(v){return v<100?Math.round(v*10)/10:Math.round(v)};
   var body="",HV=null,top=1,L=0;
-  var steps=x.kind==="fail"?[0,1]:[0,.25,.5,.75,1],glab=function(g){var lv=top*g;return fmt(lv>=10||lv===Math.round(lv)?Math.round(lv):Math.round(lv*10)/10)};
+  var SM=x.kind!=="fail"&&(x.H||260)<160,steps=x.kind==="fail"?[0,1]:SM?[0,.5,1] /* small charts: three labels, only the 0 line is drawn */:[0,.25,.5,.75,1],glab=function(g){var lv=top*g;return fmt(lv>=10||lv===Math.round(lv)?Math.round(lv):Math.round(lv*10)/10)};
   /* axis width = the longest label; x.AX keeps the charts of one card on the same axis */
   var axis=function(){L=Math.max(x.AX||0,8+Math.max.apply(null,steps.map(function(g){return glab(g).length}))*7);XC.lastL=L};
   var frame=function(){var y=function(v){return T+(1-v/top)*(H-T-MB)};
-    var grid=steps.map(function(g){var lv=top*g;return (x.kind==="fail"&&g===1?'':'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(lv)+'" y2="'+y(lv)+'" stroke="'+GC+'"/>') /* 26.11: failures strip — no top grid line, the label stays */+'<text x="'+(L-6)+'" y="'+(y(lv)+4)+'" text-anchor="end" '+ax+'>'+glab(g)+'</text>'}).join("");
+    var grid=steps.map(function(g){var lv=top*g;return ((x.kind==="fail"&&g===1)||(SM&&g>0)?'':'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(lv)+'" y2="'+y(lv)+'" stroke="'+GC+'"/>') /* 26.11: failures strip — no top grid line, the label stays */+'<text x="'+(L-6)+'" y="'+(y(lv)+4)+'" text-anchor="end" '+ax+'>'+glab(g)+'</text>'}).join("");
     var NT=span>=10080?(W>800?7:3):(W>800?6:3),tk="";
     if(!x.noX)for(var k=0;k<=NT;k++){var mins=end-span+span*k/NT,xx=L+k/NT*(W-L-R),lab;
       if(span>=10080){lab=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][Math.floor((mins+10080*2)/1440)%7]}else{var m=((Math.round(mins)%1440)+1440)%1440;lab=("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
@@ -9346,9 +9417,9 @@ function comboChart(x){
   else{
     var lag=x.kind==="lag",SR=[];
     var hU=xcHas(sU),hD=xcHas(sD);
-    if(sU&&(!lag||hU.lag||x.zero))SR.push([lag?"Uplink lag":"Uplink pushed",lag?XC.lup:XC.up,lag?sU.Lg:sU.P.map(function(v){return v/sU.rep}),"up"]);
+    if(sU&&(!lag||hU.lag||x.zero))SR.push([lag?"Uplink lag":"Uplink pushed",lag?XC.lup:XC.up,lag?sU.Lg:sU.P.map(function(v){return v/sU.rep}),lag&&x.lk?"lup":"up"]); /* x.lk: lag keys differ from pushed, so one legend can toggle both charts */
     if(sU&&!lag&&hU.add)SR.push(["Uplink added",XC.upa,sU.A.map(function(v){return v/sU.rep}),"upa"]);
-    if(sD&&(!lag||hD.lag||x.zero))SR.push([lag?"Downlink lag":"Downlink pushed",lag?XC.ldown:XC.down,lag?sD.Lg:sD.P.map(function(v){return v/sD.rep}),"down"]);
+    if(sD&&(!lag||hD.lag||x.zero))SR.push([lag?"Downlink lag":"Downlink pushed",lag?(x.lk?XC.lup:XC.ldown) /* 30.11 "By direction": one lag colour for both directions */:XC.down,lag?sD.Lg:sD.P.map(function(v){return v/sD.rep}),lag&&x.lk?"ldown":"down"]);
     if(sD&&!lag&&hD.add)SR.push(["Downlink added",XC.downa,sD.A.map(function(v){return v/sD.rep}),"downa"]);
     /* 26.11 variant "Lag in the chart": the queue size on the same axis as the traffic */
     if(!lag&&x.lag){if(sU)SR.push(["Uplink lag",XC.lup,sU.Lg,"lup"]);if(sD)SR.push(["Downlink lag",XC.ldown,sD.Lg,"ldown"])}
@@ -9363,7 +9434,7 @@ function comboChart(x){
     var Nc=Math.max.apply(null,SR.map(function(a){return a[2].length}));
     HV={edge:1,kind:"lines",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f2.y(0),N:Nc,t:[],s:SR.map(function(a){var n=a[2].length,vals=[],ys=[];for(var j=0;j<Nc;j++){var q=a[2][Math.round(j*(n-1)/Math.max(1,Nc-1))];vals.push(lag?Math.round(q):r1(q));ys.push(+f2.y(q).toFixed(1))}return [a[0],a[1],vals,ys,a[3]]})};
     for(i=0;i<Nc;i++)HV.t.push(tlab(Nc>1?i/(Nc-1):1));}
-  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,hide:x.hide||[]};
+  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,lk:x.lk?1:0,hide:x.hide||[]};
   return '<div class="eg-chartwrap loading" data-hv=\''+(HV?JSON.stringify(HV):'')+'\' data-xcfg=\''+JSON.stringify(cfgOut).replace(/'/g,"&#39;")+'\'><svg class="eg-chart" viewBox="0 0 '+W+' '+H+'">'+body+'</svg><span class="eg-spin"></span></div>';
 }
 window.egComboChart=comboChart;
@@ -9960,7 +10031,7 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}

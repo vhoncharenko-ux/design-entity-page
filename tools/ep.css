@@ -437,3 +437,6 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .tb-root.ep-pglist .eg-screen[data-eg="list"] mat-row{cursor:pointer}
 .tb-root.ep-pglist .eg-screen[data-eg="list"] .mat-mdc-table-toolbar .mat-toolbar-tools>.flex-1{display:none!important}
 .tb-root.ep-pglist #epTbLeft .ep-tsearch{flex:1 1 auto!important;width:100%!important;max-width:none!important}
+/* review 30.11: same corner radius — cards, inputs and buttons in C / E / F use 8px */
+.tb-root.ep-ef .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-ef .eg-screen[data-eg="list"] .tb-entity-table-content{border-radius:8px!important;overflow:hidden}
+.tb-root.ep-ef .ep-tsearch,.tb-root.ep-ef .eg-tdsearch,.tb-root.ep-ef .eg-tdsel,.tb-root.ep-ef .epd-in{border-radius:8px!important}
