@@ -445,7 +445,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 01.12: AI assistant — a column on the right of the content (the platform's AI chat), opened by the ✦ button in the entity header */
 .tb-root.ep-aion .tb-main{position:relative}
 .tb-root.ep-aion .tb-workarea,.tb-root.ep-aion nav.tb-router-tabs{margin-right:368px}
-.ep-ai{position:absolute;top:72px;right:8px;bottom:8px;width:360px;z-index:20;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;font-family:Roboto,sans-serif}
+.ep-ai{position:fixed;top:72px;right:8px;bottom:8px;width:360px;z-index:2147482000;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;font-family:Roboto,sans-serif}
 .ep-aihead{display:flex;align-items:center;gap:4px;padding:12px 8px 12px 20px}
 .ep-aititle{display:inline-flex;align-items:center;gap:4px;border:0;background:none;font:400 16px/24px Roboto;color:rgba(0,0,0,.87);cursor:pointer;padding:0}
 .ep-aititle .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
@@ -492,3 +492,12 @@ nav.ep-grpnav{position:absolute;top:8px;left:8px;bottom:8px;width:var(--ep-gw);b
 nav.ep-grpnav a.ep-gitem{color:rgba(0,0,0,.76)!important;border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none!important}
 nav.ep-grpnav a.ep-gitem.active{color:var(--tb-primary-500,#00695c)!important}
 .ep-aitop,#epAiTop{margin-right:4px}
+/* review 01.12: AI window floats and can be dragged by its header (default), or docks as a column */
+.ep-ai.ep-aifloat{top:auto;right:auto;bottom:auto;width:400px;height:min(640px,calc(100vh - 120px));border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);border-color:rgba(0,0,0,.08)}
+.ep-ai.ep-aifloat .ep-aihead{cursor:grab;border-bottom:1px solid rgba(0,0,0,.08);user-select:none}
+.ep-ai.ep-aifloat.dragging .ep-aihead{cursor:grabbing}
+.ep-aihead{padding:6px 6px 6px 6px!important;gap:2px!important}
+.ep-aisep{width:1px;height:20px;background:rgba(0,0,0,.12);margin:0 6px}
+.ep-aititle{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px!important}
+.ep-aihead .mdc-icon-button{width:36px!important;height:36px!important;padding:6px!important}
+.ep-aihead .mdc-icon-button .mat-icon{font-size:20px!important;width:20px!important;height:20px!important}

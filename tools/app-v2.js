@@ -272,28 +272,44 @@ var AISUG={device:["Suggest alarm rules","Device inactivity alarm"],asset:["Sugg
   customer:["Create a customer dashboard","Notify on new alarms"],user:["Explain this user's permissions","Notify this user on alarms"],role:["Explain these permissions","Create a read-only role"],integration:["Why is it pending?","Check the uplink converter"],
   converter:["Explain this decoder","Test with a sample payload"],calcField:["Explain this expression","Suggest an output key"],edge:["Why is it inactive?","Sync this edge"]};
 var AIBOT='<svg class="ep-aibot" viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 30a18 18 0 0 1 36 0"/><rect x="9" y="27" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="49" y="27" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="20" y="22" width="24" height="24" rx="2"/><path d="M26 22v-6M38 22v-6M26 46v8M38 46v8M14 40h6M44 40h6"/><circle cx="28" cy="33" r="2" fill="currentColor"/><circle cx="36" cy="33" r="2" fill="currentColor"/><path d="M28 39q4 3 8 0"/><path d="M50 38q0 8-12 8"/><circle cx="35" cy="46" r="3" fill="currentColor" stroke="none"/></svg>';
+/* review 01.12: floating, movable window by default (as in Grafana Assistant); can be docked as a column on the right */
+function aiFloat(){return (S.aiMode||"float")==="float"}
+function aiPlace(x,y){var el=$("#epAi");if(!el)return;x=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x));y=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,y));el.style.left=x+"px";el.style.top=y+"px";return [x,y]}
 function aiHtml(){var r=rec(),sug=AISUG[S.ent]||["What can you do?"],msgs=window.__epAiMsgs||[];
   var body=msgs.length?'<div class="ep-aimsgs">'+msgs.map(function(m){return '<div class="ep-aimsg '+m[0]+'">'+m[1]+'</div>'}).join("")+'</div>':
     '<div class="ep-aiempty">'+AIBOT+'<div class="ep-aih">Hello! I\'m your AI Assistant</div><div class="ep-aip">I can help you set up and manage your Devices, Dashboards, Calculated Fields, Alarm Rules, and Notifications — just describe what you need, and I\'ll handle the rest.</div></div>';
-  return '<div class="ep-aihead"><button class="ep-aititle" type="button">New chat'+mi("expand_more")+'</button><span class="flex-1"></span>'+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="New chat" data-ai="new">'+mi("edit_square")+'</button>'+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="ai">'+mi("close")+'</button></div>'+
+  var fl=aiFloat();
+  return '<div class="ep-aihead" title="'+(fl?'Drag to move':'')+'"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="New chat" data-ai="new">'+mi("add")+'</button><span class="ep-aisep"></span>'+
+    '<button class="ep-aititle" type="button">'+(msgs.length?q(String(msgs[0][1]).replace(/<[^>]+>/g,"")).slice(0,28)+(String(msgs[0][1]).length>28?'…':''):'New chat')+mi("expand_more")+'</button><span class="flex-1"></span>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(fl?'Dock to the side':'Float')+'" data-ai="mode">'+mi(fl?"view_sidebar":"picture_in_picture")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Minimize" data-ai="min">'+mi("remove")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ai="close">'+mi("close")+'</button></div>'+
     '<div class="ep-aibody">'+body+'</div>'+
     (msgs.length?'':'<div class="ep-aichips">'+sug.map(function(t){return '<button class="ep-aichip" data-ai="sug">'+t+'</button>'}).join("")+'</div>')+
     '<div class="ep-aiinput"><textarea rows="2" placeholder="Describe what you\'d like to set up..."></textarea><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aisend" title="Send" data-ai="send">'+mi("send")+'</button></div>'}
 /* review 01.12: the AI button lives in the platform header (top toolbar), next to Fullscreen / Notifications */
 function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn" id="epAiTop" title="AI assistant" data-ep="ai">'+SPARK+'</button>');t=$("#epAiTop")}
   t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW())}
-function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW();root.classList.toggle("ep-aion",on);aiTopBtn();
+function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl=aiFloat();root.classList.toggle("ep-aion",on&&!fl);aiTopBtn();
   if(!on){if(el)el.remove();return}
-  if(!el){el=document.createElement("aside");el.id="epAi";el.className="ep-ai";$(".tb-main").appendChild(el)}
-  if(el.__ent!==S.ent+"/"+S.row){window.__epAiMsgs=[];el.__ent=S.ent+"/"+S.row}
-  el.innerHTML=aiHtml();$$(".ep-aibtn").forEach(function(b){b.classList.toggle("on",on)})}
+  if(!el){el=document.createElement("aside");el.id="epAi";document.body.appendChild(el)}
+  el.className="ep-ai "+(fl?"ep-aifloat":"ep-aidock");if(!fl){el.style.left="";el.style.top=""}
+  if(window.__epAiKey!==S.ent+"/"+S.row){window.__epAiMsgs=[];window.__epAiKey=S.ent+"/"+S.row}
+  el.innerHTML=aiHtml();$$(".ep-aibtn").forEach(function(b){b.classList.toggle("on",on)});
+  if(fl){if(S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1]);else aiPlace(innerWidth-el.offsetWidth-24,innerHeight-el.offsetHeight-88)}}
+/* drag by the header (floating only) */
+(function(){var st=null;
+  document.addEventListener("pointerdown",function(ev){var h=ev.target.closest&&ev.target.closest("#epAi.ep-aifloat .ep-aihead");if(!h||ev.target.closest("button"))return;var el=$("#epAi"),r=el.getBoundingClientRect();st={dx:ev.clientX-r.left,dy:ev.clientY-r.top};el.classList.add("dragging");ev.preventDefault()});
+  document.addEventListener("pointermove",function(ev){if(st)aiPlace(ev.clientX-st.dx,ev.clientY-st.dy)});
+  document.addEventListener("pointerup",function(){if(!st)return;var el=$("#epAi"),r=el.getBoundingClientRect();S.aiPos=[Math.round(r.left),Math.round(r.top)];save();st=null;el.classList.remove("dragging")});
+  addEventListener("resize",function(){var el=$("#epAi");if(el&&aiFloat()&&S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1])})})();
 function aiSend(text){text=(text||"").trim();if(!text)return;var r=rec(),e=E();window.__epAiMsgs=(window.__epAiMsgs||[]).concat([["user",q(text)],["bot","Looking at <b>"+q(r.n)+"</b> ("+e.name.toLowerCase()+") … In the prototype the assistant doesn't answer — this shows where the conversation goes."]]);
   var el=$("#epAi");if(el){el.innerHTML=aiHtml();var m=$(".ep-aibody",el);m.scrollTop=m.scrollHeight}}
 document.addEventListener("click",function(ev){var o=ev.target.closest&&ev.target.closest(".ep-ai-o");if(o&&NEW()){ev.stopPropagation();S.ai=1;save();renderAI();return}});
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epAi [data-ai]");if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-ai");
   if(k==="new"){window.__epAiMsgs=[];$("#epAi").innerHTML=aiHtml();return}
+  if(k==="mode"){S.aiMode=aiFloat()?"dock":"float";save();var keep=window.__epAiMsgs;renderAI();window.__epAiMsgs=keep;$("#epAi").innerHTML=aiHtml();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50);return}
+  if(k==="min"||k==="close"){if(k==="close")window.__epAiMsgs=[];S.ai=0;save();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50);return}
   if(k==="sug"){aiSend(t.textContent);return}
   if(k==="send"){var ta=$("#epAi textarea");aiSend(ta&&ta.value);return}},true);
 document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftKey&&ev.target.closest&&ev.target.closest("#epAi textarea")){ev.preventDefault();aiSend(ev.target.value)}});
