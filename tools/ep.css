@@ -598,3 +598,10 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 #epTbLeft .ep-ttldd{display:inline-flex;align-items:center;border:0;background:none;padding:0 4px 0 8px;margin-left:-8px;border-radius:8px;cursor:pointer;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
 #epTbLeft .ep-ttldd:hover{background:rgba(0,0,0,.05)}
 #epTbLeft .ep-ttldd .mat-icon{color:rgba(0,0,0,.54);flex:none}
+/* review 01.12: list dividers as the rows on the details page (light 1px), and a slim scrollbar so rows don't lose a wide strip on the right */
+.tb-root.ep-new .ep-tbl mat-cell{border-bottom-color:rgba(0,0,0,.06)!important}
+.tb-root.ep-new .ep-tbl mat-header-cell{border-bottom-color:rgba(0,0,0,.08)!important}
+.tb-root.ep-new :is(#egTable,#egDrawer .ep2-body,.eg-pagecard .ep2-body,.eg-pagecard .ep2-cbody,nav.ep-grpnav,.eg-tdtbl){scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.22) transparent}
+.tb-root.ep-new :is(#egTable,#egDrawer .ep2-body,.eg-pagecard .ep2-body,.eg-pagecard .ep2-cbody,nav.ep-grpnav,.eg-tdtbl)::-webkit-scrollbar{width:6px;height:6px;background:transparent}
+.tb-root.ep-new :is(#egTable,#egDrawer .ep2-body,.eg-pagecard .ep2-body,.eg-pagecard .ep2-cbody,nav.ep-grpnav,.eg-tdtbl)::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22);border-radius:3px}
+.tb-root.ep-new :is(#egTable,#egDrawer .ep2-body,.eg-pagecard .ep2-body,.eg-pagecard .ep2-cbody,nav.ep-grpnav,.eg-tdtbl)::-webkit-scrollbar-track{background:transparent}
