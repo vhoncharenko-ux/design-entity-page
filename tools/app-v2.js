@@ -291,9 +291,12 @@ function aiHtml(){var r=rec(),sug=AISUG[S.ent]||["What can you do?"],msgs=window
 function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn" id="epAiTop" title="AI assistant" data-ep="ai">'+SPARK+'</button>');t=$("#epAiTop")}
   t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW())}
 function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl=aiFloat();root.classList.toggle("ep-aion",on&&!fl);aiTopBtn();
-  if(!on){if(el)el.remove();return}
-  if(!el){el=document.createElement("aside");el.id="epAi";document.body.appendChild(el)}
-  el.className="ep-ai "+(fl?"ep-aifloat":"ep-aidock")+(S.rad==="12"?" ep-r12-ai":"");if(!fl){el.style.left="";el.style.top=""}
+  document.documentElement.style.setProperty("--ep-aiw",(S.aiW||360)+"px");aiSplit(on&&!fl);
+  /* review 01.12: the assistant animates in and out (floating: fade + rise; docked: slides from the right while the content makes room) */
+  if(!on){if(el&&!el.classList.contains("ep-ai-leave")){el.classList.add("ep-ai-leave");setTimeout(function(){if(el.parentNode&&!S.ai)el.remove()},200)}return}
+  var fresh=!el||el.classList.contains("ep-ai-leave");if(el&&el.classList.contains("ep-ai-leave"))el.remove();
+  if(fresh){el=document.createElement("aside");el.id="epAi";document.body.appendChild(el)}
+  el.className="ep-ai "+(fl?"ep-aifloat":"ep-aidock")+(S.rad==="12"?" ep-r12-ai":"")+(fresh?" ep-ai-enter":"");if(fresh)setTimeout(function(){el.classList.remove("ep-ai-enter")},260);if(!fl){el.style.left="";el.style.top=""}
   if(window.__epAiKey!==S.ent+"/"+S.row){window.__epAiMsgs=[];window.__epAiKey=S.ent+"/"+S.row}
   el.innerHTML=aiHtml();$$(".ep-aibtn").forEach(function(b){b.classList.toggle("on",on)});
   if(fl){if(S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1]);else aiPlace(innerWidth-el.offsetWidth-24,innerHeight-el.offsetHeight-88)}}
@@ -313,3 +316,11 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
   if(k==="sug"){aiSend(t.textContent);return}
   if(k==="send"){var ta=$("#epAi textarea");aiSend(ta&&ta.value);return}},true);
 document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftKey&&ev.target.closest&&ev.target.closest("#epAi textarea")){ev.preventDefault();aiSend(ev.target.value)}});
+
+/* review 01.12: a splitter (three dots) between the docked assistant and the content changes the assistant's width */
+function aiSplit(on){var sp=$("#epAiSplit");if(!on){if(sp)sp.remove();return}
+  if(!sp){sp=document.createElement("div");sp.id="epAiSplit";sp.className="ep-aisplit";sp.title="Drag to resize · double-click to reset";document.body.appendChild(sp);
+    var st=null;sp.addEventListener("pointerdown",function(ev){st={x:ev.clientX,w:S.aiW||360};sp.setPointerCapture(ev.pointerId);document.querySelector(".tb-root").classList.add("ep-airesizing");ev.preventDefault()});
+    sp.addEventListener("pointermove",function(ev){if(!st)return;var w=Math.round(Math.max(300,Math.min(Math.min(720,innerWidth-700),st.w+(st.x-ev.clientX))));S.aiW=w;document.documentElement.style.setProperty("--ep-aiw",w+"px")});
+    sp.addEventListener("pointerup",function(){if(!st)return;st=null;save();document.querySelector(".tb-root").classList.remove("ep-airesizing");try{dispatchEvent(new Event("resize"))}catch(e){}});
+    sp.addEventListener("dblclick",function(){S.aiW=0;save();document.documentElement.style.setProperty("--ep-aiw","360px")})}}

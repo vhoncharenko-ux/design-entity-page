@@ -14,13 +14,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",preset:"1",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){applyStress();return ENT[S.ent]}
@@ -68,7 +68,7 @@ function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevro
   var dd=hasGroupCol()&&S.screen!=="page";
   t.innerHTML='<span class="eg-bc">'+parts.map(function(x,k){if(k<parts.length-1)return '<a data-ep="'+(k===0?'crumb0':'back')+'">'+x+'</a>';return dd&&k===parts.length-1?'<button class="cur ep-bcdd" type="button" data-bcdd="1">'+x+mi("arrow_drop_down")+'</button>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
-function hasGroups(){var e=E();return NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"})}
+function hasGroups(){var e=E();return !!(NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"}))} /* boolean: classList.toggle(x, undefined) would flip the class */
 /* review 01.12: group view — "col": a column next to the table; "title": no column, the toolbar title "All devices ▾" picks the group */
 function hasGroupCol(){return hasGroups()&&(S.gview||"col")==="col"}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
@@ -297,6 +297,14 @@ function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("
 window.egClosePops=closePops;
 function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
   pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.right-pw))+"px";pop.style.top=Math.max(8,r.top-ph-10)+"px"}
+/* review 01.12: two saved setups, switched by the 1 · 2 pill in the dock bar
+   1 — Side panel · E · Card · 8 px · Stress test · Title dropdown
+   2 — Side panel · D · Card · 8 px · Normal · Side column, LoRaWAN group, AM308 Room 101 on Alarms, AI docked */
+var PRESETS={"1":{screen:"panel",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",grp:"",row:0,gtab:"Details",sub:"",ai:0,gcol:0,ent:"device"},
+  "2":{screen:"panel",ver:"d",pstyle:"card",rad:"8",data:"normal",gview:"col",grp:"LoRaWAN",gtab:"Alarms",sub:"Alarms",ai:1,aiMode:"dock",gcol:0,ent:"device",rowName:"AM308 Room 101"}};
+function applyPreset(k){var p=PRESETS[k];if(!p)return;resetTabs();Object.keys(p).forEach(function(f){if(f!=="rowName")S[f]=p[f]});S.preset=k;S.dEdit=false;S.editSec=-1;S.pmax=0;
+  applyStress();if(p.rowName){var i=E().rows.map(function(r){return r.n}).indexOf(p.rowName);S.row=i<0?0:i}
+  save();show();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},60)}
 function renderControls(){
   pd.classList.add("designer");pd.classList.toggle("folded",!!S.fold);
   $('[data-pd="spacing"]').classList.toggle("on",S.insp==="spacing");$('[data-pd="styles"]').classList.toggle("on",S.insp==="styles");
@@ -310,6 +318,7 @@ pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
+    if(a==="preset"){applyPreset(v);return}
     if(a==="ver"){S.ver=v;resetTabs();save();show();return}
     if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(ROWS()){S.gtab=TABS()[0][0];S.sub="";S.dEdit=v==="1"?0:false}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}

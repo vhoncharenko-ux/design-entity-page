@@ -637,3 +637,50 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 /* review 01.12: inside a group (title view) a back arrow returns to the whole list */
 #epTbLeft .ep-grpback{margin:0 0 0 -4px!important;flex:none}
 #epTbLeft .ep-grpback+.ep-ttldd{padding-left:4px!important}
+/* review 01.12: 1 · 2 setup switch in the dock bar */
+.pd .ep-preset{display:inline-flex!important;align-items:center;gap:2px;height:36px;padding:3px;border-radius:18px;background:var(--pd-bg,#1f1f23);border:1px solid var(--pd-line,rgba(255,255,255,.12));box-shadow:0 4px 14px rgba(0,0,0,.25);box-sizing:border-box}
+.pd .ep-preset button{width:28px;height:28px;border-radius:14px;border:0;background:transparent;color:rgba(255,255,255,.75);font:600 13px/28px -apple-system,BlinkMacSystemFont,Roboto,sans-serif;cursor:pointer;padding:0}
+.pd .ep-preset button:hover{background:rgba(255,255,255,.1)}
+.pd .ep-preset button.on{background:#fff!important;color:#111!important}
+/* review 01.12: back arrow sits close to the group title */
+#epTbLeft:has(.ep-grpback){gap:0!important}
+#epTbLeft .ep-grpback{width:32px!important;height:32px!important;padding:4px!important;margin:0 2px 0 -6px!important}
+#epTbLeft .ep-grpback+.ep-ttldd{padding-left:6px!important}
+/* review 01.12: docked assistant width is adjustable (--ep-aiw); 4px gap like between the other cards */
+.tb-root.ep-aion .tb-workarea,.tb-root.ep-aion nav.tb-router-tabs{margin-right:calc(var(--ep-aiw,360px) + 4px)!important}
+.tb-root .tb-workarea,.tb-root nav.tb-router-tabs{transition:margin-right .24s cubic-bezier(.25,.8,.25,1)}
+.tb-root.ep-airesizing .tb-workarea,.tb-root.ep-airesizing nav.tb-router-tabs{transition:none}
+.ep-ai.ep-aidock{width:var(--ep-aiw,360px)!important}
+.ep-aisplit{position:fixed;top:72px;bottom:8px;right:calc(var(--ep-aiw,360px) + 8px);width:4px;z-index:2147482001;cursor:col-resize}
+.ep-aisplit::after{content:"";position:absolute;inset:8px 0;border-radius:2px;background:transparent;transition:background .15s}
+.ep-aisplit:hover::after,.tb-root.ep-airesizing~.ep-aisplit::after,.ep-aisplit:active::after{background:#00695c}
+.ep-aisplit::before{content:"";position:absolute;z-index:1;top:50%;left:0;width:4px;height:18px;margin-top:-9px;background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
+.ep-aisplit:hover::before,.ep-aisplit:active::before{background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
+/* enter / leave */
+@keyframes epAiFloatIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes epAiDockIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.ep-ai.ep-aifloat.ep-ai-enter{animation:epAiFloatIn .22s cubic-bezier(.25,.8,.25,1) both}
+.ep-ai.ep-aidock.ep-ai-enter{animation:epAiDockIn .24s cubic-bezier(.25,.8,.25,1) both}
+.ep-ai.ep-ai-leave{transition:opacity .18s ease,transform .18s ease;opacity:0!important;pointer-events:none}
+.ep-ai.ep-aifloat.ep-ai-leave{transform:translateY(12px) scale(.98)}
+.ep-ai.ep-aidock.ep-ai-leave{transform:translateX(24px)}
+@media (prefers-reduced-motion:reduce){.ep-ai.ep-ai-enter{animation:none}.ep-ai.ep-ai-leave{transition:none}}
+/* review 01.12: a single-level title uses the breadcrumb size (16px), like "Devices › All" */
+/* review 01.12: single-level page title 20px (a bit larger than the 16px breadcrumb); entity name in the panel / page header 18px */
+.tb-root.ep-new .tb-main-toolbar .tb-breadcrumb #egTitle:not(:has(.eg-bc)){font:400 20px/28px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)!important}
+.tb-root.ep-new .epd-head h2.epd-title{font:500 18px/26px Roboto!important}
+/* review 01.12: tables inside sections (Arguments …) use the list table type: header 14/500, rows 13/400, 56 / 52px rows, light dividers */
+.ep-args table{font:400 13px/20px Roboto!important}
+.ep-args th{font:500 14px/22px Roboto!important;color:rgba(0,0,0,.87)!important;height:56px;padding-top:0!important;padding-bottom:0!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+.ep-args td{font:400 13px/20px Roboto!important;color:rgba(0,0,0,.87)!important;height:52px;padding-top:0!important;padding-bottom:0!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
+.ep-args .ep-keychip{font-size:12px!important}
+/* the tab tables (Attributes, Events …) share the same type */
+.eg-tdtbl th{font:500 14px/22px Roboto!important;color:rgba(0,0,0,.87)!important}
+.eg-tdtbl td{font:400 13px/20px Roboto!important}
+.tb-root.ep-new .eg-tdtbl th{border-bottom-color:rgba(0,0,0,.08)!important}
+.tb-root.ep-new .eg-tdtbl td{border-bottom-color:rgba(0,0,0,.06)!important}
+/* review 01.12: lower platform header in the new versions (48px instead of 64px) */
+.tb-root.ep-new mat-toolbar.tb-main-toolbar,.tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{height:48px!important;min-height:48px!important}
+.tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{padding-top:0!important;padding-bottom:0!important}
+.tb-root.ep-new mat-toolbar.tb-main-toolbar .mdc-icon-button{width:40px!important;height:40px!important;padding:8px!important}
+body:has(.tb-root.ep-new) .ep-ai.ep-aidock,body:has(.tb-root.ep-new) .ep-aisplit{top:56px!important}

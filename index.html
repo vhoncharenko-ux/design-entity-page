@@ -9301,6 +9301,53 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 /* review 01.12: inside a group (title view) a back arrow returns to the whole list */
 #epTbLeft .ep-grpback{margin:0 0 0 -4px!important;flex:none}
 #epTbLeft .ep-grpback+.ep-ttldd{padding-left:4px!important}
+/* review 01.12: 1 · 2 setup switch in the dock bar */
+.pd .ep-preset{display:inline-flex!important;align-items:center;gap:2px;height:36px;padding:3px;border-radius:18px;background:var(--pd-bg,#1f1f23);border:1px solid var(--pd-line,rgba(255,255,255,.12));box-shadow:0 4px 14px rgba(0,0,0,.25);box-sizing:border-box}
+.pd .ep-preset button{width:28px;height:28px;border-radius:14px;border:0;background:transparent;color:rgba(255,255,255,.75);font:600 13px/28px -apple-system,BlinkMacSystemFont,Roboto,sans-serif;cursor:pointer;padding:0}
+.pd .ep-preset button:hover{background:rgba(255,255,255,.1)}
+.pd .ep-preset button.on{background:#fff!important;color:#111!important}
+/* review 01.12: back arrow sits close to the group title */
+#epTbLeft:has(.ep-grpback){gap:0!important}
+#epTbLeft .ep-grpback{width:32px!important;height:32px!important;padding:4px!important;margin:0 2px 0 -6px!important}
+#epTbLeft .ep-grpback+.ep-ttldd{padding-left:6px!important}
+/* review 01.12: docked assistant width is adjustable (--ep-aiw); 4px gap like between the other cards */
+.tb-root.ep-aion .tb-workarea,.tb-root.ep-aion nav.tb-router-tabs{margin-right:calc(var(--ep-aiw,360px) + 4px)!important}
+.tb-root .tb-workarea,.tb-root nav.tb-router-tabs{transition:margin-right .24s cubic-bezier(.25,.8,.25,1)}
+.tb-root.ep-airesizing .tb-workarea,.tb-root.ep-airesizing nav.tb-router-tabs{transition:none}
+.ep-ai.ep-aidock{width:var(--ep-aiw,360px)!important}
+.ep-aisplit{position:fixed;top:72px;bottom:8px;right:calc(var(--ep-aiw,360px) + 8px);width:4px;z-index:2147482001;cursor:col-resize}
+.ep-aisplit::after{content:"";position:absolute;inset:8px 0;border-radius:2px;background:transparent;transition:background .15s}
+.ep-aisplit:hover::after,.tb-root.ep-airesizing~.ep-aisplit::after,.ep-aisplit:active::after{background:#00695c}
+.ep-aisplit::before{content:"";position:absolute;z-index:1;top:50%;left:0;width:4px;height:18px;margin-top:-9px;background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
+.ep-aisplit:hover::before,.ep-aisplit:active::before{background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
+/* enter / leave */
+@keyframes epAiFloatIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes epAiDockIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.ep-ai.ep-aifloat.ep-ai-enter{animation:epAiFloatIn .22s cubic-bezier(.25,.8,.25,1) both}
+.ep-ai.ep-aidock.ep-ai-enter{animation:epAiDockIn .24s cubic-bezier(.25,.8,.25,1) both}
+.ep-ai.ep-ai-leave{transition:opacity .18s ease,transform .18s ease;opacity:0!important;pointer-events:none}
+.ep-ai.ep-aifloat.ep-ai-leave{transform:translateY(12px) scale(.98)}
+.ep-ai.ep-aidock.ep-ai-leave{transform:translateX(24px)}
+@media (prefers-reduced-motion:reduce){.ep-ai.ep-ai-enter{animation:none}.ep-ai.ep-ai-leave{transition:none}}
+/* review 01.12: a single-level title uses the breadcrumb size (16px), like "Devices › All" */
+/* review 01.12: single-level page title 20px (a bit larger than the 16px breadcrumb); entity name in the panel / page header 18px */
+.tb-root.ep-new .tb-main-toolbar .tb-breadcrumb #egTitle:not(:has(.eg-bc)){font:400 20px/28px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)!important}
+.tb-root.ep-new .epd-head h2.epd-title{font:500 18px/26px Roboto!important}
+/* review 01.12: tables inside sections (Arguments …) use the list table type: header 14/500, rows 13/400, 56 / 52px rows, light dividers */
+.ep-args table{font:400 13px/20px Roboto!important}
+.ep-args th{font:500 14px/22px Roboto!important;color:rgba(0,0,0,.87)!important;height:56px;padding-top:0!important;padding-bottom:0!important;border-bottom:1px solid rgba(0,0,0,.08)!important}
+.ep-args td{font:400 13px/20px Roboto!important;color:rgba(0,0,0,.87)!important;height:52px;padding-top:0!important;padding-bottom:0!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
+.ep-args .ep-keychip{font-size:12px!important}
+/* the tab tables (Attributes, Events …) share the same type */
+.eg-tdtbl th{font:500 14px/22px Roboto!important;color:rgba(0,0,0,.87)!important}
+.eg-tdtbl td{font:400 13px/20px Roboto!important}
+.tb-root.ep-new .eg-tdtbl th{border-bottom-color:rgba(0,0,0,.08)!important}
+.tb-root.ep-new .eg-tdtbl td{border-bottom-color:rgba(0,0,0,.06)!important}
+/* review 01.12: lower platform header in the new versions (48px instead of 64px) */
+.tb-root.ep-new mat-toolbar.tb-main-toolbar,.tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{height:48px!important;min-height:48px!important}
+.tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{padding-top:0!important;padding-bottom:0!important}
+.tb-root.ep-new mat-toolbar.tb-main-toolbar .mdc-icon-button{width:40px!important;height:40px!important;padding:8px!important}
+body:has(.tb-root.ep-new) .ep-ai.ep-aidock,body:has(.tb-root.ep-new) .ep-aisplit{top:56px!important}
 </style>
 </head>
 <body>
@@ -9380,6 +9427,7 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
   </div>
   <div class="pd-bar">
     <div class="pd-row" id="pdMainRow">
+      <span class="pd-segs ep-preset" title="Saved setups: 1 · 2"><button data-pd="preset" data-val="1">1</button><button data-pd="preset" data-val="2">2</button></span>
       <button class="pd-btn pd-cmp ep-entbtn" data-pd="entmenu" title="Entity: show / hide the list (the same as the platform's side menu)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span id="epEntLbl">Device</span><svg viewBox="0 0 24 24" class="ep-caret"><path d="M7 14l5-5 5 5"/></svg></button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="spacing" title="Spacing"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="8" y="8" width="8" height="8"/></svg>Spacing</button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="styles" title="Styles"><svg viewBox="0 0 24 24"><path d="M5 20L12 4l7 16"/><path d="M8 14h8"/></svg>Styles</button>
@@ -9896,13 +9944,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",preset:"1",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){applyStress();return ENT[S.ent]}
@@ -9950,7 +9998,7 @@ function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevro
   var dd=hasGroupCol()&&S.screen!=="page";
   t.innerHTML='<span class="eg-bc">'+parts.map(function(x,k){if(k<parts.length-1)return '<a data-ep="'+(k===0?'crumb0':'back')+'">'+x+'</a>';return dd&&k===parts.length-1?'<button class="cur ep-bcdd" type="button" data-bcdd="1">'+x+mi("arrow_drop_down")+'</button>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
-function hasGroups(){var e=E();return NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"})}
+function hasGroups(){var e=E();return !!(NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"}))} /* boolean: classList.toggle(x, undefined) would flip the class */
 /* review 01.12: group view — "col": a column next to the table; "title": no column, the toolbar title "All devices ▾" picks the group */
 function hasGroupCol(){return hasGroups()&&(S.gview||"col")==="col"}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
@@ -10373,9 +10421,12 @@ function aiHtml(){var r=rec(),sug=AISUG[S.ent]||["What can you do?"],msgs=window
 function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn" id="epAiTop" title="AI assistant" data-ep="ai">'+SPARK+'</button>');t=$("#epAiTop")}
   t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW())}
 function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl=aiFloat();root.classList.toggle("ep-aion",on&&!fl);aiTopBtn();
-  if(!on){if(el)el.remove();return}
-  if(!el){el=document.createElement("aside");el.id="epAi";document.body.appendChild(el)}
-  el.className="ep-ai "+(fl?"ep-aifloat":"ep-aidock")+(S.rad==="12"?" ep-r12-ai":"");if(!fl){el.style.left="";el.style.top=""}
+  document.documentElement.style.setProperty("--ep-aiw",(S.aiW||360)+"px");aiSplit(on&&!fl);
+  /* review 01.12: the assistant animates in and out (floating: fade + rise; docked: slides from the right while the content makes room) */
+  if(!on){if(el&&!el.classList.contains("ep-ai-leave")){el.classList.add("ep-ai-leave");setTimeout(function(){if(el.parentNode&&!S.ai)el.remove()},200)}return}
+  var fresh=!el||el.classList.contains("ep-ai-leave");if(el&&el.classList.contains("ep-ai-leave"))el.remove();
+  if(fresh){el=document.createElement("aside");el.id="epAi";document.body.appendChild(el)}
+  el.className="ep-ai "+(fl?"ep-aifloat":"ep-aidock")+(S.rad==="12"?" ep-r12-ai":"")+(fresh?" ep-ai-enter":"");if(fresh)setTimeout(function(){el.classList.remove("ep-ai-enter")},260);if(!fl){el.style.left="";el.style.top=""}
   if(window.__epAiKey!==S.ent+"/"+S.row){window.__epAiMsgs=[];window.__epAiKey=S.ent+"/"+S.row}
   el.innerHTML=aiHtml();$$(".ep-aibtn").forEach(function(b){b.classList.toggle("on",on)});
   if(fl){if(S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1]);else aiPlace(innerWidth-el.offsetWidth-24,innerHeight-el.offsetHeight-88)}}
@@ -10395,6 +10446,14 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
   if(k==="sug"){aiSend(t.textContent);return}
   if(k==="send"){var ta=$("#epAi textarea");aiSend(ta&&ta.value);return}},true);
 document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftKey&&ev.target.closest&&ev.target.closest("#epAi textarea")){ev.preventDefault();aiSend(ev.target.value)}});
+
+/* review 01.12: a splitter (three dots) between the docked assistant and the content changes the assistant's width */
+function aiSplit(on){var sp=$("#epAiSplit");if(!on){if(sp)sp.remove();return}
+  if(!sp){sp=document.createElement("div");sp.id="epAiSplit";sp.className="ep-aisplit";sp.title="Drag to resize · double-click to reset";document.body.appendChild(sp);
+    var st=null;sp.addEventListener("pointerdown",function(ev){st={x:ev.clientX,w:S.aiW||360};sp.setPointerCapture(ev.pointerId);document.querySelector(".tb-root").classList.add("ep-airesizing");ev.preventDefault()});
+    sp.addEventListener("pointermove",function(ev){if(!st)return;var w=Math.round(Math.max(300,Math.min(Math.min(720,innerWidth-700),st.w+(st.x-ev.clientX))));S.aiW=w;document.documentElement.style.setProperty("--ep-aiw",w+"px")});
+    sp.addEventListener("pointerup",function(){if(!st)return;st=null;save();document.querySelector(".tb-root").classList.remove("ep-airesizing");try{dispatchEvent(new Event("resize"))}catch(e){}});
+    sp.addEventListener("dblclick",function(){S.aiW=0;save();document.documentElement.style.setProperty("--ep-aiw","360px")})}}
 
 
 /* ================================================================
@@ -10614,6 +10673,14 @@ function closePops(){$$(".pd-pop.open").forEach(function(p){p.classList.remove("
 window.egClosePops=closePops;
 function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
   pop.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.right-pw))+"px";pop.style.top=Math.max(8,r.top-ph-10)+"px"}
+/* review 01.12: two saved setups, switched by the 1 · 2 pill in the dock bar
+   1 — Side panel · E · Card · 8 px · Stress test · Title dropdown
+   2 — Side panel · D · Card · 8 px · Normal · Side column, LoRaWAN group, AM308 Room 101 on Alarms, AI docked */
+var PRESETS={"1":{screen:"panel",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",grp:"",row:0,gtab:"Details",sub:"",ai:0,gcol:0,ent:"device"},
+  "2":{screen:"panel",ver:"d",pstyle:"card",rad:"8",data:"normal",gview:"col",grp:"LoRaWAN",gtab:"Alarms",sub:"Alarms",ai:1,aiMode:"dock",gcol:0,ent:"device",rowName:"AM308 Room 101"}};
+function applyPreset(k){var p=PRESETS[k];if(!p)return;resetTabs();Object.keys(p).forEach(function(f){if(f!=="rowName")S[f]=p[f]});S.preset=k;S.dEdit=false;S.editSec=-1;S.pmax=0;
+  applyStress();if(p.rowName){var i=E().rows.map(function(r){return r.n}).indexOf(p.rowName);S.row=i<0?0:i}
+  save();show();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},60)}
 function renderControls(){
   pd.classList.add("designer");pd.classList.toggle("folded",!!S.fold);
   $('[data-pd="spacing"]').classList.toggle("on",S.insp==="spacing");$('[data-pd="styles"]').classList.toggle("on",S.insp==="styles");
@@ -10627,6 +10694,7 @@ pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
+    if(a==="preset"){applyPreset(v);return}
     if(a==="ver"){S.ver=v;resetTabs();save();show();return}
     if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(ROWS()){S.gtab=TABS()[0][0];S.sub="";S.dEdit=v==="1"?0:false}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
