@@ -9082,9 +9082,6 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epl-item{border-bottom:0!important;border-top:0!important;border-right:0!important}
 /* review 27.11: details page (C / E / F) — the list stays on the left, narrowed: no checkboxes, only Name · type · status; the page takes the rest */
 .tb-root.ep-pglist{--ep-lw:400px}
-.tb-root.ep-pglist .eg-screen[data-eg="list"]{display:block!important}
-.tb-root.ep-pglist .eg-screen[data-eg="list"] .eg-fill{right:auto!important;width:var(--ep-lw)!important;top:8px!important;left:8px!important;bottom:8px!important}
-.tb-root.ep-pglist .eg-screen[data-eg="page"] .eg-fill{left:calc(var(--ep-lw) + 16px)!important;top:8px!important;right:8px!important;bottom:8px!important}
 .tb-root.ep-pglist .ep-tbl .mat-column-select,.tb-root.ep-pglist .ep-tbl .mat-column-actions,.tb-root.ep-pglist .ep-tbl .ep-p3{display:none!important}
 .tb-root.ep-pglist .ep-tbl .ep-p2{display:table-cell!important}
 .tb-root.ep-pglist .ep-tbl mat-cell,.tb-root.ep-pglist .ep-tbl mat-header-cell{white-space:nowrap!important}
@@ -9104,10 +9101,9 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 30.11: same corner radius — cards, inputs and buttons in C / E / F use 8px */
 .tb-root.ep-ef .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-ef .eg-screen[data-eg="list"] .tb-entity-table-content{border-radius:8px!important;overflow:hidden}
 .tb-root.ep-ef .ep-tsearch,.tb-root.ep-ef .eg-tdsearch,.tb-root.ep-ef .eg-tdsel,.tb-root.ep-ef .epd-in{border-radius:8px!important}
-/* review 01.12: the list next to the details page can be hidden (« in its toolbar) and shown again (» in the page header) */
-.tb-root.ep-lhidden .eg-screen[data-eg="page"] .eg-fill{left:8px!important;top:8px!important;right:8px!important;bottom:8px!important}
-.tb-root.ep-pglist #epTbRight .ep-lhide{order:9}
-.epd-head .ep-lshow+.ep2-back{margin-left:-8px}
+/* review 01.12: expanded side panel — the list keeps ~400px on the left (narrowed table), the panel takes the rest; no resizing */
+.tb-root.ep-pglist .ep-splitter{display:none!important}
+.tb-root.ep-pglist #egDrawer{min-width:0!important}
 </style>
 </head>
 <body>
@@ -9743,7 +9739,7 @@ function toolbar(){var e=E();
   /* new versions: the search field takes the title's place (the breadcrumb already names the list); Current keeps the platform's title + search icon */
   var srch=NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
-  $("#epTbRight").innerHTML=(PGLIST()?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-lhide" title="Hide list" data-ep="lhide">'+mi("keyboard_double_arrow_left")+'</button>':'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
+  $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
     '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
 
 /* ================================================================
@@ -9858,8 +9854,10 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
 var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
 function V(){var v=S.ver||"e",ok=S.screen==="page"?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
-/* review 27.11: the details page of C / E / F opens with the list next to it (same table, narrowed: no checkboxes, name · type · status) */
-function PGLIST(){return S.screen==="page"&&["c","e","f"].indexOf(V())>=0}
+/* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
+   The details page itself has no list. */
+function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f"].indexOf(V())>=0}
+function maxBtn(){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(S.pmax?'Collapse panel':'Expand panel')+'" data-ep="pmax">'+mi(S.pmax?"fullscreen_exit":"fullscreen")+'</button>'}
 function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
@@ -9904,7 +9902,7 @@ function head2(r,page){var am=actModel();
     '<div class="ep2-acts">'+am.prim.map(function(a){return '<button class="mdc-button mdc-button--outlined">'+(micon(a)?icon(micon(a)):'')+'<span class="mdc-button__label">'+sc(a)+'</span></button>'}).join("")+
     (am.mng.length?'<button class="mdc-button mdc-button--outlined ep2-mbtn" data-menu="manage"><span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="more">'+mi("more_vert")+'</button>'+
-    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help_outline")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 function kvVal(v,kind){if(kind==="state")return tbStatus(v?"ok":"off",v?"Active":"Inactive");if(kind==="istatus")return tbStatus("off",v);
@@ -9992,7 +9990,7 @@ function headD(r,page){var e=E();
   return '<header class="epd-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
-    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 /* ⋮ in D holds everything: primary actions, Manage …, the rest, Delete last */
@@ -10085,9 +10083,9 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   if(mng.length){if(it.length)it.push("-");mng.forEach(function(a){it.push({t:sc(a)})})}
   var del=allActs().filter(function(a){return /^Delete/.test(a)});if(del.length){if(it.length)it.push("-");del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
 function headE(r,page){var e=E(),bar=barActs();
-  return '<header class="epd-head epe-head">'+(page&&PGLIST()&&S.lhide?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back ep-lshow" title="Show '+e.title.toLowerCase()+' list" data-ep="lshow">'+mi("keyboard_double_arrow_right")+'</button>':'')+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
+  return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<div class="epd-acts">'+(page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
@@ -10125,14 +10123,13 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST()&&!S.lhide);root.classList.toggle("ep-lhidden",PGLIST()&&!!S.lhide);root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.style.setProperty("--ep-dw",PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
   else dr.classList.remove("open");
   pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
-  if(PGLIST()){var rs=$('mat-row[data-row="'+S.row+'"]');if(rs)rs.classList.add("selected")}
   document.title=E().title+" — Entity page prototype";
   renderControls();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
@@ -10158,14 +10155,14 @@ addEventListener("resize",function(){clearTimeout(window.__epR);window.__epR=set
 document.addEventListener("click",function(ev){var t=ev.target;
   if(t.closest(".pd,.pd-pop"))return;
   var row=t.closest("#egTable mat-row");
-  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");if(PGLIST()){S.dEdit=false;S.editSec=-1;save();show();return}resetTabs();go("panel");return}
+  if(row&&!t.closest(".mat-column-select,.mat-column-actions")){S.row=+row.getAttribute("data-row");resetTabs();go("panel");return}
   var tab=t.closest(".tb-details-tabs a,.tb-page-tabs a");if(tab){S.tab=+tab.getAttribute("data-tab");save();var sl=tab.closest(".eg-tabsbar").querySelector("nav").scrollLeft;show();var nb=$(S.screen==="page"?"#epPage .eg-tabsbar nav":"#egDrawer .eg-tabsbar nav");if(nb){nb.parentNode.__sc=1;nb.scrollLeft=sl;syncArrows()}return}
   var arr=t.closest(".eg-tabarrow");if(arr){var n=arr.parentNode.querySelector("nav");n.scrollBy({left:(+arr.getAttribute("data-tarr"))*n.clientWidth*.75,behavior:"smooth"});setTimeout(syncArrows,350);return}
   var b=t.closest("[data-ep]");if(b){var a=b.getAttribute("data-ep");
-    if(a==="close"){S.editSec=-1;$(".tb-root").classList.remove("ep-split");navAuto(false);$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
+    if(a==="close"){S.editSec=-1;S.pmax=0;$(".tb-root").classList.remove("ep-pglist");$(".tb-root").classList.remove("ep-split");navAuto(false);$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
     if(a==="edit"){S.edit="1";save();show();return}
     if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
-    if(a==="lhide"||a==="lshow"){S.lhide=a==="lhide"?1:0;save();show();return}
+    if(a==="pmax"){S.pmax=S.pmax?0:1;save();show();return}
     if(a==="back"){go("list");return}}
   var op=t.closest(".ep-abtn");if(op&&/Open details page/.test(op.textContent)){go("page");return}
 },false);

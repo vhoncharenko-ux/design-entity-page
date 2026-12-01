@@ -6,8 +6,10 @@
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
 var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
 function V(){var v=S.ver||"e",ok=S.screen==="page"?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
-/* review 27.11: the details page of C / E / F opens with the list next to it (same table, narrowed: no checkboxes, name · type · status) */
-function PGLIST(){return S.screen==="page"&&["c","e","f"].indexOf(V())>=0}
+/* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
+   The details page itself has no list. */
+function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f"].indexOf(V())>=0}
+function maxBtn(){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(S.pmax?'Collapse panel':'Expand panel')+'" data-ep="pmax">'+mi(S.pmax?"fullscreen_exit":"fullscreen")+'</button>'}
 function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
@@ -52,7 +54,7 @@ function head2(r,page){var am=actModel();
     '<div class="ep2-acts">'+am.prim.map(function(a){return '<button class="mdc-button mdc-button--outlined">'+(micon(a)?icon(micon(a)):'')+'<span class="mdc-button__label">'+sc(a)+'</span></button>'}).join("")+
     (am.mng.length?'<button class="mdc-button mdc-button--outlined ep2-mbtn" data-menu="manage"><span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="more">'+mi("more_vert")+'</button>'+
-    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help_outline")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 function kvVal(v,kind){if(kind==="state")return tbStatus(v?"ok":"off",v?"Active":"Inactive");if(kind==="istatus")return tbStatus("off",v);
@@ -140,7 +142,7 @@ function headD(r,page){var e=E();
   return '<header class="epd-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
-    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 /* ⋮ in D holds everything: primary actions, Manage …, the rest, Delete last */
@@ -233,9 +235,9 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   if(mng.length){if(it.length)it.push("-");mng.forEach(function(a){it.push({t:sc(a)})})}
   var del=allActs().filter(function(a){return /^Delete/.test(a)});if(del.length){if(it.length)it.push("-");del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
 function headE(r,page){var e=E(),bar=barActs();
-  return '<header class="epd-head epe-head">'+(page&&PGLIST()&&S.lhide?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back ep-lshow" title="Show '+e.title.toLowerCase()+' list" data-ep="lshow">'+mi("keyboard_double_arrow_right")+'</button>':'')+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
+  return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<div class="epd-acts">'+(page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+

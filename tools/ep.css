@@ -418,9 +418,6 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epl-item{border-bottom:0!important;border-top:0!important;border-right:0!important}
 /* review 27.11: details page (C / E / F) — the list stays on the left, narrowed: no checkboxes, only Name · type · status; the page takes the rest */
 .tb-root.ep-pglist{--ep-lw:400px}
-.tb-root.ep-pglist .eg-screen[data-eg="list"]{display:block!important}
-.tb-root.ep-pglist .eg-screen[data-eg="list"] .eg-fill{right:auto!important;width:var(--ep-lw)!important;top:8px!important;left:8px!important;bottom:8px!important}
-.tb-root.ep-pglist .eg-screen[data-eg="page"] .eg-fill{left:calc(var(--ep-lw) + 16px)!important;top:8px!important;right:8px!important;bottom:8px!important}
 .tb-root.ep-pglist .ep-tbl .mat-column-select,.tb-root.ep-pglist .ep-tbl .mat-column-actions,.tb-root.ep-pglist .ep-tbl .ep-p3{display:none!important}
 .tb-root.ep-pglist .ep-tbl .ep-p2{display:table-cell!important}
 .tb-root.ep-pglist .ep-tbl mat-cell,.tb-root.ep-pglist .ep-tbl mat-header-cell{white-space:nowrap!important}
@@ -440,7 +437,6 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 30.11: same corner radius — cards, inputs and buttons in C / E / F use 8px */
 .tb-root.ep-ef .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-ef .eg-screen[data-eg="list"] .tb-entity-table-content{border-radius:8px!important;overflow:hidden}
 .tb-root.ep-ef .ep-tsearch,.tb-root.ep-ef .eg-tdsearch,.tb-root.ep-ef .eg-tdsel,.tb-root.ep-ef .epd-in{border-radius:8px!important}
-/* review 01.12: the list next to the details page can be hidden (« in its toolbar) and shown again (» in the page header) */
-.tb-root.ep-lhidden .eg-screen[data-eg="page"] .eg-fill{left:8px!important;top:8px!important;right:8px!important;bottom:8px!important}
-.tb-root.ep-pglist #epTbRight .ep-lhide{order:9}
-.epd-head .ep-lshow+.ep2-back{margin-left:-8px}
+/* review 01.12: expanded side panel — the list keeps ~400px on the left (narrowed table), the panel takes the rest; no resizing */
+.tb-root.ep-pglist .ep-splitter{display:none!important}
+.tb-root.ep-pglist #egDrawer{min-width:0!important}
