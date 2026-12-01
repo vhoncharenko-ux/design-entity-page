@@ -470,7 +470,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep-aibtn .ep-spark{width:20px!important;height:20px!important;color:var(--tb-primary-500,#00695c)}
 .ep-aibtn.on{background:rgba(0,105,92,.1)!important}
 /* review 01.12: side panel as a card — same 8px radius and 8px gaps as the table card */
-.tb-root.ep-split.ep-pcard #egDrawer{top:8px!important;right:8px!important;bottom:8px!important;height:auto!important;width:calc(var(--ep-dw,50%) - 8px)!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:hidden;box-shadow:none!important}
+.tb-root.ep-pcard #egDrawer{top:8px!important;right:8px!important;bottom:8px!important;height:auto!important;width:calc(var(--ep-dw,50%) - 8px)!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:hidden;box-shadow:none!important}
 /* review 01.12: group navigation next to the table (replaces the All / Groups router tabs in the new versions) */
 .tb-root.ep-hasgrp{--ep-gw:220px}
 nav.ep-grpnav{position:absolute;top:8px;left:8px;bottom:8px;width:var(--ep-gw);background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:auto;padding:8px 0;box-sizing:border-box;z-index:2}
@@ -528,7 +528,7 @@ nav.ep-grpnav{transition:width .2s ease}
 /* review 01.12: 4px between the cards (groups · table · panel); outer edges stay 8px */
 .tb-root.ep-hasgrp .eg-screen[data-eg="list"] .eg-fill{left:calc(var(--ep-gw) + 12px)!important}
 .tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .eg-fill{right:calc(var(--ep-dw,50%) + 4px)!important}
-.tb-root.ep-split.ep-pcard #egDrawer{width:calc(var(--ep-dw,50%) - 8px)!important}
+.tb-root.ep-pcard #egDrawer{width:calc(var(--ep-dw,50%) - 8px)!important}
 .tb-root.ep-split:not(.ep-pcard) .eg-screen[data-eg="list"] .eg-fill{right:calc(var(--ep-dw,50%) + 8px)!important}
 .tb-root.ep-pglist.ep-hasgrp .eg-screen[data-eg="list"] .eg-fill{left:8px!important}
 /* review 01.12: list rows in the side columns look the same everywhere — 40px, 14px text, 16px padding, no icons (icons only in the collapsed rail) */
@@ -537,7 +537,7 @@ nav.ep-grpnav a.ep-gitem.active,.ep2-vnav a.active{font-weight:500!important}
 .tb-root:not(.ep-gcol) nav.ep-grpnav a.ep-gitem .mat-icon{display:none}
 .ep-gtitle{min-height:40px}
 /* review 01.12: extra style — 12px corners on the cards */
-.tb-root.ep-r12 .eg-screen .tb-entity-table-content,.tb-root.ep-r12 nav.ep-grpnav,.tb-root.ep-r12.ep-split.ep-pcard #egDrawer,.tb-root.ep-r12 .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-r12 ~ #epAi,.ep-r12-ai{border-radius:12px!important}
+.tb-root.ep-r12 .eg-screen .tb-entity-table-content,.tb-root.ep-r12 nav.ep-grpnav,.tb-root.ep-r12.ep-pcard #egDrawer,.tb-root.ep-r12 .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-r12 ~ #epAi,.ep-r12-ai{border-radius:12px!important}
 /* review 01.12: Add shrinks to + only where the table is narrowed (split / expanded panel); full lists keep the label */
 .tb-root.ep-new.ep-split #epTbRight .ep-addbtn{min-width:0!important;width:28px!important;height:28px!important;padding:0!important;justify-content:center}
 .tb-root.ep-new.ep-split #epTbRight .ep-addbtn .mdc-button__label{display:none!important}
@@ -563,3 +563,30 @@ nav.ep-grpnav{overflow-x:hidden!important}
 .tb-root.ep-gcol .ep-gtitle{justify-content:flex-start!important;padding:4px 0 4px 6px!important}
 /* review 01.12: the divider in the group column runs edge to edge */
 nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!important}
+/* list keeps its minimum width; the side panel may get narrower than 420px on small screens */
+.tb-root.ep-new.ep-split #egDrawer{min-width:320px!important}
+.tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .tb-entity-table-content{min-width:360px}
+/* review 01.12: group rows align left (no level-2 indent) */
+.tb-root:not(.ep-gcol) nav.ep-grpnav a.ep-gitem:not([data-grp=""]){padding-left:16px!important}
+/* review 01.12: header left padding equals its top padding (panel 16, page 20); the action bar follows the same left edge */
+#egDrawer .epd-head.epe-head{padding-top:12px!important;padding-left:16px!important}
+#egDrawer .epe-bar{padding-left:16px!important}
+.eg-pagecard.ep2-page .epd-head.epe-head{padding-top:16px!important;padding-left:24px!important}
+.eg-pagecard.ep2-page .epe-bar{padding-left:16px!important}
+.tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .tb-entity-table-content{min-width:420px}
+/* review 01.12: collapsed rail — a circle with the item count instead of the icon, the name under it */
+.ep-gcnt{display:none}
+.tb-root.ep-hasgrp.ep-gcol{--ep-gw:72px}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{flex-direction:column;justify-content:center!important;align-items:center;gap:4px!important;height:64px!important;padding:0 4px!important}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .mat-icon,.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .n{display:none!important}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .ep-gcnt{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;box-sizing:border-box;border-radius:14px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.76);font:500 12px/1 Roboto}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .t{display:block!important;max-width:100%;font:400 11px/14px Roboto!important;color:inherit;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem.active .ep-gcnt{background:var(--tb-primary-500,#00695c);color:#fff}
+.tb-root.ep-gcol .ep-gtitle{justify-content:center!important;padding:4px 0!important}
+/* review 01.12: the card look stays while the panel slides out (ep-split is removed at the start of closing) */
+.tb-root.ep-pcard #egDrawer{top:8px!important;right:8px!important;bottom:8px!important;height:auto!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:hidden;box-shadow:none!important}
+.tb-root.ep-r12.ep-pcard #egDrawer{border-radius:12px!important}
+.tb-root.ep-pcard #egDrawer{max-width:none!important;min-width:320px!important}
+/* review 01.12: smaller count circles in the rail */
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .ep-gcnt{min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-size:11px}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{height:56px!important;gap:3px!important}
