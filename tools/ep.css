@@ -442,3 +442,32 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .tb-root.ep-pglist #egDrawer{min-width:0!important}
 /* review 01.12: new versions — the details page card sits 8px from the content edges, like the list */
 .tb-root.ep-new .eg-screen[data-eg="page"] .eg-fill{top:8px!important;left:8px!important;right:8px!important;bottom:8px!important}
+/* review 01.12: AI assistant — a column on the right of the content (the platform's AI chat), opened by the ✦ button in the entity header */
+.tb-root.ep-aion .tb-main{position:relative}
+.tb-root.ep-aion .tb-workarea,.tb-root.ep-aion nav.tb-router-tabs{margin-right:368px}
+.ep-ai{position:absolute;top:72px;right:8px;bottom:8px;width:360px;z-index:20;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;font-family:Roboto,sans-serif}
+.ep-aihead{display:flex;align-items:center;gap:4px;padding:12px 8px 12px 20px}
+.ep-aititle{display:inline-flex;align-items:center;gap:4px;border:0;background:none;font:400 16px/24px Roboto;color:rgba(0,0,0,.87);cursor:pointer;padding:0}
+.ep-aititle .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
+.ep-aihead .mdc-icon-button .mat-icon{color:rgba(0,0,0,.76)}
+.ep-aibody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.ep-aiempty{margin:auto 0;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ep-aibot{color:var(--tb-primary-500,#00695c);margin-bottom:8px}
+.ep-aih{font:700 18px/24px Roboto;color:rgba(0,0,0,.87)}
+.ep-aip{font:400 14px/20px Roboto;color:rgba(0,0,0,.76)}
+.ep-aichips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 20px}
+.ep-aichip{height:32px;padding:0 14px;border:1px solid rgba(0,0,0,.16);border-radius:16px;background:#fff;font:500 13px/30px Roboto;color:rgba(0,0,0,.76);cursor:pointer}
+.ep-aichip:hover{background:rgba(0,0,0,.04)}
+.ep-aiinput{position:relative;margin:8px 20px 20px;border:1px solid rgba(0,0,0,.2);border-radius:12px;padding:10px 44px 10px 14px}
+.ep-aiinput:focus-within{border-color:var(--tb-primary-500,#00695c)}
+.ep-aiinput textarea{width:100%;border:0;outline:0;resize:none;font:400 14px/20px Roboto;color:rgba(0,0,0,.87);background:none}
+.ep-aisend{position:absolute!important;right:4px;bottom:4px}
+.ep-aisend .mat-icon{color:var(--tb-primary-500,#00695c)!important}
+.ep-aimsgs{display:flex;flex-direction:column;gap:10px;padding:8px 20px 16px;margin-top:auto}
+.ep-aimsg{max-width:85%;padding:8px 12px;border-radius:12px;font:400 14px/20px Roboto}
+.ep-aimsg.user{align-self:flex-end;background:rgba(0,105,92,.1);color:rgba(0,0,0,.87)}
+.ep-aimsg.bot{align-self:flex-start;background:#f5f5f5;color:rgba(0,0,0,.76)}
+.ep-aibtn .ep-spark{width:20px!important;height:20px!important;color:var(--tb-primary-500,#00695c)}
+.ep-aibtn.on{background:rgba(0,105,92,.1)!important}
+/* review 01.12: side panel as a card — same 8px radius and 8px gaps as the table card */
+.tb-root.ep-split.ep-pcard #egDrawer{top:8px!important;right:8px!important;bottom:8px!important;height:auto!important;width:calc(var(--ep-dw,50%) - 8px)!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:hidden;box-shadow:none!important}

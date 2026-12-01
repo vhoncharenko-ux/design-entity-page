@@ -143,7 +143,7 @@ function headD(r,page){var e=E();
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
     (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn'+(S.ai?' on':'')+'" title="AI assistant" data-ep="ai">'+SPARK+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 /* ⋮ in D holds everything: primary actions, Manage …, the rest, Delete last */
 function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:sc(a)})});
@@ -238,7 +238,7 @@ function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts">'+(page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn'+(S.ai?' on':'')+'" title="AI assistant" data-ep="ai">'+SPARK+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button></div>'}
@@ -263,3 +263,34 @@ function overviewF(r){var t=E().tabs,secs=detailsSecs(r),cards="";
 /* the earlier aside list on the details page was replaced by the real list (PGLIST); this only cleans it up */
 function pageListOff(){var old=$("#eplList");if(old)old.remove();var pc=$(".eg-pagecard");if(pc)pc.classList.remove("epl-on")}
 
+
+/* ================================================================
+   AI ASSISTANT (review 01.12): a small ✦ button in the entity header opens the assistant as a column on the right
+   (as in the platform: New chat ▾ · new chat · close; empty state, suggestions for this entity, input)
+   ================================================================ */
+var AISUG={device:["Suggest alarm rules","Device inactivity alarm"],asset:["Suggest calculated fields","Create a dashboard"],deviceProfile:["Suggest alarm rules","Explain transport configuration"],assetProfile:["Suggest alarm rules","Suggest calculated fields"],
+  customer:["Create a customer dashboard","Notify on new alarms"],user:["Explain this user's permissions","Notify this user on alarms"],role:["Explain these permissions","Create a read-only role"],integration:["Why is it pending?","Check the uplink converter"],
+  converter:["Explain this decoder","Test with a sample payload"],calcField:["Explain this expression","Suggest an output key"],edge:["Why is it inactive?","Sync this edge"]};
+var AIBOT='<svg class="ep-aibot" viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 30a18 18 0 0 1 36 0"/><rect x="9" y="27" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="49" y="27" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="20" y="22" width="24" height="24" rx="2"/><path d="M26 22v-6M38 22v-6M26 46v8M38 46v8M14 40h6M44 40h6"/><circle cx="28" cy="33" r="2" fill="currentColor"/><circle cx="36" cy="33" r="2" fill="currentColor"/><path d="M28 39q4 3 8 0"/><path d="M50 38q0 8-12 8"/><circle cx="35" cy="46" r="3" fill="currentColor" stroke="none"/></svg>';
+function aiHtml(){var r=rec(),sug=AISUG[S.ent]||["What can you do?"],msgs=window.__epAiMsgs||[];
+  var body=msgs.length?'<div class="ep-aimsgs">'+msgs.map(function(m){return '<div class="ep-aimsg '+m[0]+'">'+m[1]+'</div>'}).join("")+'</div>':
+    '<div class="ep-aiempty">'+AIBOT+'<div class="ep-aih">Hello! I\'m your AI Assistant</div><div class="ep-aip">I can help you set up and manage your Devices, Dashboards, Calculated Fields, Alarm Rules, and Notifications — just describe what you need, and I\'ll handle the rest.</div></div>';
+  return '<div class="ep-aihead"><button class="ep-aititle" type="button">New chat'+mi("expand_more")+'</button><span class="flex-1"></span>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="New chat" data-ai="new">'+mi("edit_square")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="ai">'+mi("close")+'</button></div>'+
+    '<div class="ep-aibody">'+body+'</div>'+
+    (msgs.length?'':'<div class="ep-aichips">'+sug.map(function(t){return '<button class="ep-aichip" data-ai="sug">'+t+'</button>'}).join("")+'</div>')+
+    '<div class="ep-aiinput"><textarea rows="2" placeholder="Describe what you\'d like to set up..."></textarea><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aisend" title="Send" data-ai="send">'+mi("send")+'</button></div>'}
+function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW();root.classList.toggle("ep-aion",on);
+  if(!on){if(el)el.remove();return}
+  if(!el){el=document.createElement("aside");el.id="epAi";el.className="ep-ai";$(".tb-main").appendChild(el)}
+  if(el.__ent!==S.ent+"/"+S.row){window.__epAiMsgs=[];el.__ent=S.ent+"/"+S.row}
+  el.innerHTML=aiHtml();$$(".ep-aibtn").forEach(function(b){b.classList.toggle("on",on)})}
+function aiSend(text){text=(text||"").trim();if(!text)return;var r=rec(),e=E();window.__epAiMsgs=(window.__epAiMsgs||[]).concat([["user",q(text)],["bot","Looking at <b>"+q(r.n)+"</b> ("+e.name.toLowerCase()+") … In the prototype the assistant doesn't answer — this shows where the conversation goes."]]);
+  var el=$("#epAi");if(el){el.innerHTML=aiHtml();var m=$(".ep-aibody",el);m.scrollTop=m.scrollHeight}}
+document.addEventListener("click",function(ev){var o=ev.target.closest&&ev.target.closest(".ep-ai-o");if(o&&NEW()){ev.stopPropagation();S.ai=1;save();renderAI();return}});
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epAi [data-ai]");if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-ai");
+  if(k==="new"){window.__epAiMsgs=[];$("#epAi").innerHTML=aiHtml();return}
+  if(k==="sug"){aiSend(t.textContent);return}
+  if(k==="send"){var ta=$("#epAi textarea");aiSend(ta&&ta.value);return}},true);
+document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftKey&&ev.target.closest&&ev.target.closest("#epAi textarea")){ev.preventDefault();aiSend(ev.target.value)}});
