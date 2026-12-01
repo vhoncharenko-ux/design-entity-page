@@ -561,3 +561,5 @@ nav.ep-grpnav{overflow-x:hidden!important}
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .mat-icon{display:inline-block!important;flex:none;font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem.active .mat-icon{color:var(--tb-primary-500,#00695c)}
 .tb-root.ep-gcol .ep-gtitle{justify-content:flex-start!important;padding:4px 0 4px 6px!important}
+/* review 01.12: the divider in the group column runs edge to edge */
+nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!important}
