@@ -594,3 +594,7 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{border-left:0!important;padding:8px 6px!important;height:auto!important;min-height:56px}
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem.active{box-shadow:inset 3px 0 0 var(--tb-primary-500,#00695c)}
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .t{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;line-height:13px!important;width:100%}
+/* review 01.12: group view "Title dropdown" — "All devices ▾" in the toolbar instead of the search field */
+#epTbLeft .ep-ttldd{display:inline-flex;align-items:center;border:0;background:none;padding:0 4px 0 8px;margin-left:-8px;border-radius:8px;cursor:pointer;white-space:nowrap;max-width:360px;overflow:hidden;text-overflow:ellipsis}
+#epTbLeft .ep-ttldd:hover{background:rgba(0,0,0,.05)}
+#epTbLeft .ep-ttldd .mat-icon{color:rgba(0,0,0,.54);flex:none}
