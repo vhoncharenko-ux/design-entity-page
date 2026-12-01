@@ -69,7 +69,7 @@ function toolbar(){var e=E();
   var srch=NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
   $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
-    (NEW()?'<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn ep-addic" title="'+e.add+'" aria-label="'+e.add+'">'+mi("add")+'</button>' /* review 01.12: just + in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>')}
+    '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn" title="'+e.add+'">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
 
 /* ================================================================
    LIST — tb-entities-table

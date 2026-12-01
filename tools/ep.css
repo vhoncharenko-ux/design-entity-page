@@ -538,10 +538,10 @@ nav.ep-grpnav a.ep-gitem.active,.ep2-vnav a.active{font-weight:500!important}
 .ep-gtitle{min-height:40px}
 /* review 01.12: extra style — 12px corners on the cards */
 .tb-root.ep-r12 .eg-screen .tb-entity-table-content,.tb-root.ep-r12 nav.ep-grpnav,.tb-root.ep-r12.ep-split.ep-pcard #egDrawer,.tb-root.ep-r12 .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-r12 ~ #epAi,.ep-r12-ai{border-radius:12px!important}
-/* review 01.12: Add as a compact + button in the new versions */
-#epTbRight .ep-addbtn.ep-addic{min-width:0!important;width:32px!important;height:32px!important;padding:0!important;justify-content:center}
-.tb-root.ep-ef #epTbRight .ep-addbtn.ep-addic{width:28px!important;height:28px!important;padding:0!important}
-#epTbRight .ep-addbtn.ep-addic .mat-icon{margin:0!important;font-size:20px!important;width:20px!important;height:20px!important}
+/* review 01.12: Add shrinks to + only where the table is narrowed (split / expanded panel); full lists keep the label */
+.tb-root.ep-new.ep-split #epTbRight .ep-addbtn{min-width:0!important;width:28px!important;height:28px!important;padding:0!important;justify-content:center}
+.tb-root.ep-new.ep-split #epTbRight .ep-addbtn .mdc-button__label{display:none!important}
+.tb-root.ep-new.ep-split #epTbRight .ep-addbtn .mat-icon{margin:0!important;font-size:20px!important;width:20px!important;height:20px!important}
 /* 12px corners win over the 8px rule of C / E / F */
 .tb-root.ep-r12.ep-new .eg-screen .tb-entity-table-content,.tb-root.ep-r12.ep-new .eg-screen[data-eg="page"] .eg-pagecard{border-radius:12px!important}
 /* review 01.12: enter animation when switching between the list and the details page */
@@ -556,3 +556,8 @@ nav.ep-grpnav a.ep-gitem{height:52px!important}
 /* review 01.12: no scrollbars when there is room — the group column never scrolls sideways; in the split the table fits its card */
 nav.ep-grpnav{overflow-x:hidden!important}
 .tb-root.ep-new.ep-split .ep-tbl{min-width:0!important;width:100%!important}
+/* review 01.12: collapsed rail — icons keep the left alignment (not centred) and are fully visible */
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{justify-content:flex-start!important;padding:0 0 0 12px!important;gap:0}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .mat-icon{display:inline-block!important;flex:none;font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem.active .mat-icon{color:var(--tb-primary-500,#00695c)}
+.tb-root.ep-gcol .ep-gtitle{justify-content:flex-start!important;padding:4px 0 4px 6px!important}
