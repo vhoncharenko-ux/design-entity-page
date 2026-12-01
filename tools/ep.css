@@ -684,3 +684,25 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 .tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{padding-top:0!important;padding-bottom:0!important}
 .tb-root.ep-new mat-toolbar.tb-main-toolbar .mdc-icon-button{width:40px!important;height:40px!important;padding:8px!important}
 body:has(.tb-root.ep-new) .ep-ai.ep-aidock,body:has(.tb-root.ep-new) .ep-aisplit{top:56px!important}
+/* review 01.12: details panel minimum width 480px */
+.tb-root.ep-new.ep-split #egDrawer,.tb-root.ep-pcard #egDrawer{min-width:480px!important}
+.tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .tb-entity-table-content{min-width:var(--ep-lmin,420px)!important}
+/* review 01.12: 1 · 2 switch sits at the left edge of the screen */
+.pd .ep-preset{position:fixed!important;left:72px;bottom:16px;z-index:2147482500}
+/* review 01.12: group title + back arrow a bit further from the card edge */
+#epTbLeft .ep-grpback{margin:0 2px 0 4px!important}
+/* review 01.12: option — buttons with the platform's corner radius (4px), same 28px height */
+.tb-root.ep-btnplat .epe-bar .mdc-button,.tb-root.ep-btnplat .epe-bar .mdc-button .mat-mdc-button-persistent-ripple,.tb-root.ep-btnplat .epe-bar .mdc-button .mat-focus-indicator,
+.tb-root.ep-btnplat #epTbRight .mdc-button,.tb-root.ep-btnplat #epTbLeft>.mdc-button,.tb-root.ep-btnplat .epd-sfoot .mdc-button,.tb-root.ep-btnplat .epd-sech .mdc-button{border-radius:4px!important}
+/* card panel: its minimum includes the 8px offset so the 4px gap to the list holds at the minimum width */
+.tb-root.ep-pcard #egDrawer{min-width:472px!important}
+/* review 01.12: prototype windows (Variants & modes, Entity) stay above the assistant */
+.ep-ai{z-index:2147481000!important}.ep-aisplit{z-index:2147481001!important}
+#pd,.pd{z-index:2147483400!important}
+#pd .pd-left{z-index:2147483401!important}
+.ep-entwin{z-index:2147483402!important}
+.tb-root.ep-new.ep-split.ep-pcard #egDrawer{min-width:472px!important}
+/* review 01.12: "Groups" title uses the tab label type (14px / 500 / 0.03125em) */
+nav.ep-grpnav .ep-gtitle .t{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.03125em!important;color:rgba(0,0,0,.87)!important}
+/* review 01.12: title-view search field — same height and corners as the search in setup 2 (40px, 4px) */
+.tb-root #epTbRight .ep-tsearch.ep-tsearch-r{height:40px!important;border-radius:4px!important}
