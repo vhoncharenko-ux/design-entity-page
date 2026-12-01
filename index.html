@@ -9135,6 +9135,27 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep-aibtn.on{background:rgba(0,105,92,.1)!important}
 /* review 01.12: side panel as a card — same 8px radius and 8px gaps as the table card */
 .tb-root.ep-split.ep-pcard #egDrawer{top:8px!important;right:8px!important;bottom:8px!important;height:auto!important;width:calc(var(--ep-dw,50%) - 8px)!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:hidden;box-shadow:none!important}
+/* review 01.12: group navigation next to the table (replaces the All / Groups router tabs in the new versions) */
+.tb-root.ep-hasgrp{--ep-gw:220px}
+nav.ep-grpnav{position:absolute;top:8px;left:8px;bottom:8px;width:var(--ep-gw);background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:auto;padding:8px 0;box-sizing:border-box;z-index:2}
+.tb-root.ep-hasgrp .eg-screen[data-eg="list"] .eg-fill{left:calc(var(--ep-gw) + 16px)!important}
+.ep-gtitle{font:500 14px/20px Roboto;color:rgba(0,0,0,.87);padding:8px 16px 8px}
+.ep-gcap{font:500 11px/16px Roboto;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.45);padding:16px 16px 6px}
+.ep-gitem{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;text-decoration:none!important;color:rgba(0,0,0,.76);border-left:3px solid transparent;font:400 14px/20px Roboto}
+.ep-gitem .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.54)}
+.ep-gitem .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-gitem .n{font-size:12px;color:rgba(0,0,0,.45)}
+.ep-gitem:hover{background:rgba(0,0,0,.04)}
+.ep-gitem.active{color:var(--tb-primary-500,#00695c);background:rgba(0,105,92,.08);border-left-color:var(--tb-primary-500,#00695c);font-weight:500}
+.ep-gitem.active .mat-icon{color:var(--tb-primary-500,#00695c)}
+.ep-gnone{padding:4px 16px;font:400 13px/18px Roboto;color:rgba(0,0,0,.38)}
+/* expanded side panel keeps the narrow list only */
+.tb-root.ep-pglist .ep-grpnav{display:none}
+.tb-root.ep-pglist.ep-hasgrp .eg-screen[data-eg="list"] .eg-fill{left:8px!important}
+/* group nav items: plain text, not links */
+nav.ep-grpnav a.ep-gitem{color:rgba(0,0,0,.76)!important;border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none!important}
+nav.ep-grpnav a.ep-gitem.active{color:var(--tb-primary-500,#00695c)!important}
+.ep-aitop,#epAiTop{margin-right:4px}
 </style>
 </head>
 <body>
@@ -9759,11 +9780,21 @@ function setMenu(){var e=E(),sn=$("mat-sidenav.tb-site-sidenav");if(!sn)return;
 window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;resetTabs();S.screen="list";save();show()}};
 /* review 27.11: breadcrumbs as in the edge kit / platform — .eg-bc, 16px, chevron_right icon; a single level stays the 24px page title */
 function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevron_right")+'</span>';
-  var parts=e.crumb.slice();if(S.screen==="page")parts.push(r.n);
+  var parts=e.crumb.slice();if(hasGroups()&&S.grp)parts[parts.length-1]=S.grp;if(S.screen==="page")parts.push(r.n);
   if(parts.length<2){t.textContent=parts[0]||"";return}
   t.innerHTML='<span class="eg-bc">'+parts.map(function(x,i){return i<parts.length-1?'<a data-ep="back">'+x+'</a>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
-function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");
-  if(!e.rtabs||S.screen==="page"){nav.style.display="none";return}nav.style.display="";
+/* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
+function hasGroups(){var e=E();return NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"})}
+function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
+function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=hasGroups();$(".tb-root").classList.toggle("ep-hasgrp",on);
+  if(!on){if(el)el.remove();S.grp="";return}
+  var gs=groupsOf();if(S.grp&&!gs.some(function(g){return g[0]===S.grp}))S.grp="";
+  if(!el){el=document.createElement("nav");el.id="epGrpNav";el.className="ep-grpnav";scr.insertBefore(el,scr.firstChild)}
+  var e=E(),it=function(g,n,ic){return '<a class="ep-gitem'+((S.grp||"")===g?' active':'')+'" data-grp="'+q(g)+'">'+mi(ic)+'<span class="t">'+(g||"All")+'</span><span class="n">'+n+'</span></a>'};
+  el.innerHTML='<div class="ep-gtitle">'+e.title+'</div>'+it("",e.rows.length,"list")+'<div class="ep-gcap">Groups</div>'+(gs.length?gs.map(function(g){return it(g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone">No groups yet</div>')}
+document.addEventListener("click",function(ev){var g=ev.target.closest&&ev.target.closest("[data-grp]");if(!g)return;ev.stopPropagation();S.grp=g.getAttribute("data-grp");save();show()},true);
+function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");grpNav();
+  if(!e.rtabs||S.screen==="page"||hasGroups()){nav.style.display="none";return}nav.style.display="";
   $(".mat-mdc-tab-links",nav).innerHTML=e.rtabs.map(function(t,i){return '<a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator'+(i===0?' mdc-tab--active mat-mdc-tab-label-active':' eg-tabnoclick')+'"><span class="mdc-tab__content"><span class="mdc-tab__text-label">'+(t[0]?mi(t[0]):'')+'<span>'+t[1]+'</span></span></span><span class="mdc-tab-indicator'+(i===0?' mdc-tab-indicator--active':'')+'"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>'}).join("")}
 var SW_ON='<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-incl"><div class="mdc-form-field mat-internal-form-field"><button class="mdc-switch mdc-switch--selected mdc-switch--checked" role="switch" type="button" aria-checked="true"><span class="mdc-switch__track"></span><span class="mdc-switch__handle-track"><span class="mdc-switch__handle"><span class="mdc-switch__shadow"><span class="mdc-elevation-overlay"></span></span><span class="mdc-switch__ripple"></span><span class="mdc-switch__icons"><svg class="mdc-switch__icon mdc-switch__icon--on" viewBox="0 0 24 24"><path d="M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z"></path></svg><svg class="mdc-switch__icon mdc-switch__icon--off" viewBox="0 0 24 24"><path d="M20 13H4v-2h16v2z"></path></svg></span></span></span></button><label class="mdc-label">Include customer entities</label></div></mat-slide-toggle>';
 function toolbar(){var e=E();
@@ -9789,10 +9820,10 @@ function renderList(){var e=E();
     e.cols.map(function(c,i){return '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-'+c[0]+(i===0?' ep-created':'')+' '+prio(c,i)+'"><div class="mat-sort-header-container'+(i===0?' sorted':'')+'"><div class="mat-sort-header-content">'+c[1]+'</div><div class="mat-sort-header-arrow">'+(i===0?mi("arrow_downward","ep-sortic"):'')+'</div></div></mat-header-cell>'}).join("")+
     '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-actions ep-p3" style="width:'+(e.racts.length*40+16)+'px!important"></mat-header-cell></mat-header-row>';
   function cell(k,h,p){return '<mat-cell class="mat-mdc-cell mdc-data-table__cell mat-column-'+k+(p?' '+p:'')+'">'+h+'</mat-cell>'}
-  var rows=e.rows.map(function(r,i){return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c,ci){return cell(c[0],cellHtml(c,r),prio(c,ci))}).join("")+
+  var rows=e.rows.map(function(r,i){if(hasGroups()&&S.grp&&(r.gr||[]).indexOf(S.grp)<0)return "";return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c,ci){return cell(c[0],cellHtml(c,r),prio(c,ci))}).join("")+
     cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'</div>',"ep-p3")+'</mat-row>'}).join("");
   $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';
-  $("#epRange").textContent="1 – "+e.rows.length+" of "+e.rows.length}
+  var nv=hasGroups()&&S.grp?e.rows.filter(function(r){return (r.gr||[]).indexOf(S.grp)>=0}).length:e.rows.length;$("#epRange").textContent=(nv?"1 – "+nv:"0")+" of "+nv}
 
 /* ================================================================
    ENTITY DETAILS — one renderer for the side panel and the details page
@@ -10022,7 +10053,7 @@ function headD(r,page){var e=E();
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
     (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn'+(S.ai?' on':'')+'" title="AI assistant" data-ep="ai">'+SPARK+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 /* ⋮ in D holds everything: primary actions, Manage …, the rest, Delete last */
 function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:sc(a)})});
@@ -10117,7 +10148,7 @@ function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts">'+(page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn'+(S.ai?' on':'')+'" title="AI assistant" data-ep="ai">'+SPARK+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button></div>'}
@@ -10160,7 +10191,10 @@ function aiHtml(){var r=rec(),sug=AISUG[S.ent]||["What can you do?"],msgs=window
     '<div class="ep-aibody">'+body+'</div>'+
     (msgs.length?'':'<div class="ep-aichips">'+sug.map(function(t){return '<button class="ep-aichip" data-ai="sug">'+t+'</button>'}).join("")+'</div>')+
     '<div class="ep-aiinput"><textarea rows="2" placeholder="Describe what you\'d like to set up..."></textarea><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aisend" title="Send" data-ai="send">'+mi("send")+'</button></div>'}
-function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW();root.classList.toggle("ep-aion",on);
+/* review 01.12: the AI button lives in the platform header (top toolbar), next to Fullscreen / Notifications */
+function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn" id="epAiTop" title="AI assistant" data-ep="ai">'+SPARK+'</button>');t=$("#epAiTop")}
+  t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW())}
+function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW();root.classList.toggle("ep-aion",on);aiTopBtn();
   if(!on){if(el)el.remove();return}
   if(!el){el=document.createElement("aside");el.id="epAi";el.className="ep-ai";$(".tb-main").appendChild(el)}
   if(el.__ent!==S.ent+"/"+S.row){window.__epAiMsgs=[];el.__ent=S.ent+"/"+S.row}

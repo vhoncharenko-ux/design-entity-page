@@ -143,7 +143,7 @@ function headD(r,page){var e=E();
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
     (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn'+(S.ai?' on':'')+'" title="AI assistant" data-ep="ai">'+SPARK+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 /* ⋮ in D holds everything: primary actions, Manage …, the rest, Delete last */
 function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:sc(a)})});
@@ -238,7 +238,7 @@ function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts">'+(page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn'+(S.ai?' on':'')+'" title="AI assistant" data-ep="ai">'+SPARK+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button></div>'}
@@ -281,7 +281,10 @@ function aiHtml(){var r=rec(),sug=AISUG[S.ent]||["What can you do?"],msgs=window
     '<div class="ep-aibody">'+body+'</div>'+
     (msgs.length?'':'<div class="ep-aichips">'+sug.map(function(t){return '<button class="ep-aichip" data-ai="sug">'+t+'</button>'}).join("")+'</div>')+
     '<div class="ep-aiinput"><textarea rows="2" placeholder="Describe what you\'d like to set up..."></textarea><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aisend" title="Send" data-ai="send">'+mi("send")+'</button></div>'}
-function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW();root.classList.toggle("ep-aion",on);
+/* review 01.12: the AI button lives in the platform header (top toolbar), next to Fullscreen / Notifications */
+function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn" id="epAiTop" title="AI assistant" data-ep="ai">'+SPARK+'</button>');t=$("#epAiTop")}
+  t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW())}
+function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW();root.classList.toggle("ep-aion",on);aiTopBtn();
   if(!on){if(el)el.remove();return}
   if(!el){el=document.createElement("aside");el.id="epAi";el.className="ep-ai";$(".tb-main").appendChild(el)}
   if(el.__ent!==S.ent+"/"+S.row){window.__epAiMsgs=[];el.__ent=S.ent+"/"+S.row}
