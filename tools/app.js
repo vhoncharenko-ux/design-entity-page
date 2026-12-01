@@ -49,12 +49,15 @@ function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevro
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
 function hasGroups(){var e=E();return NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"})}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
-function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=hasGroups();$(".tb-root").classList.toggle("ep-hasgrp",on);
+function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=hasGroups();$(".tb-root").classList.toggle("ep-hasgrp",on);$(".tb-root").classList.toggle("ep-gcol",on&&!!S.gcol);
   if(!on){if(el)el.remove();S.grp="";return}
   var gs=groupsOf();if(S.grp&&!gs.some(function(g){return g[0]===S.grp}))S.grp="";
   if(!el){el=document.createElement("nav");el.id="epGrpNav";el.className="ep-grpnav";scr.insertBefore(el,scr.firstChild)}
-  var e=E(),it=function(g,n,ic){return '<a class="ep-gitem'+((S.grp||"")===g?' active':'')+'" data-grp="'+q(g)+'">'+mi(ic)+'<span class="t">'+(g||"All")+'</span><span class="n">'+n+'</span></a>'};
-  el.innerHTML='<div class="ep-gtitle">'+e.title+'</div>'+it("",e.rows.length,"list")+'<div class="ep-gcap">Groups</div>'+(gs.length?gs.map(function(g){return it(g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone">No groups yet</div>')}
+  var e=E(),it=function(g,n,ic){return '<a class="ep-gitem'+((S.grp||"")===g?' active':'')+'" data-grp="'+q(g)+'" title="'+q((g||"All")+" · "+n)+'">'+mi(ic)+'<span class="t">'+(g||"All")+'</span><span class="n">'+n+'</span></a>'};
+  /* review 01.12: the group column can be collapsed to a rail (←| / |→), as Grafana's outline */
+  var tg='<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtoggle" data-gcol="1" title="'+(S.gcol?'Expand groups':'Collapse groups')+'">'+mi(S.gcol?"last_page":"first_page")+'</button>';
+  el.innerHTML='<div class="ep-gtitle"><span class="t">'+e.title+'</span>'+tg+'</div>'+it("",e.rows.length,"list")+'<div class="ep-gcap">Groups</div>'+(gs.length?gs.map(function(g){return it(g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone">No groups yet</div>')}
+document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest("[data-gcol]");if(!c)return;ev.stopPropagation();S.gcol=S.gcol?0:1;save();show();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50)},true);
 document.addEventListener("click",function(ev){var g=ev.target.closest&&ev.target.closest("[data-grp]");if(!g)return;ev.stopPropagation();S.grp=g.getAttribute("data-grp");save();show()},true);
 function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");grpNav();
   if(!e.rtabs||S.screen==="page"||hasGroups()){nav.style.display="none";return}nav.style.display="";
