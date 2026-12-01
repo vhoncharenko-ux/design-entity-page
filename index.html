@@ -9288,6 +9288,19 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 /* review 01.12: the splitter shows a three-dot grip again */
 .ep-splitter::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:12px;height:26px;margin:-13px 0 0 -6px;padding:3px 0;border-radius:6px;background:radial-gradient(circle,rgba(0,0,0,.5) 1.5px,transparent 2px) 0 0/10px 6px repeat-y content-box content-box,#fff;border:1px solid rgba(0,0,0,.12);box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:border-color .15s}
 .ep-splitter:hover::before,.tb-root.ep-resizing .ep-splitter::before{border-color:var(--tb-primary-500,#00695c)}
+/* review 01.12: splitter = the grey gap between the cards; three dots sit right on the gap; hover / drag fills the whole gap dark green */
+.tb-root.ep-new.ep-split .ep-splitter{width:4px!important;margin-right:0!important;right:var(--ep-dw,50%)!important}
+.tb-root.ep-new.ep-split:not(.ep-pcard) .ep-splitter{width:8px!important}
+.tb-root.ep-new.ep-split .ep-splitter::after{left:0!important;width:100%!important;top:8px;bottom:8px;border-radius:2px;background:transparent;transition:background .15s}
+.tb-root.ep-new.ep-split .ep-splitter:hover::after,.tb-root.ep-new.ep-resizing .ep-splitter::after{background:#00695c!important;width:100%!important;left:0!important}
+.tb-root.ep-new.ep-split .ep-splitter::before{width:4px!important;height:18px!important;margin:-9px 0 0 -2px!important;padding:0!important;border:0!important;box-shadow:none!important;background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y!important;border-radius:0!important}
+.tb-root.ep-new.ep-split .ep-splitter:hover::before,.tb-root.ep-new.ep-resizing .ep-splitter::before{background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y!important}
+/* review 01.12: the + button stays a square (28×28) whatever the font / ripple layers do */
+.tb-root.ep-new.ep-split #epTbRight .ep-addbtn{flex:0 0 28px!important;min-width:28px!important;max-width:28px!important;aspect-ratio:1/1;overflow:hidden}
+.tb-root.ep-new.ep-split #epTbRight .ep-addbtn .mat-mdc-button-touch-target{width:28px!important;height:28px!important}
+/* review 01.12: inside a group (title view) a back arrow returns to the whole list */
+#epTbLeft .ep-grpback{margin:0 0 0 -4px!important;flex:none}
+#epTbLeft .ep-grpback+.ep-ttldd{padding-left:4px!important}
 </style>
 </head>
 <body>
@@ -9958,7 +9971,7 @@ var SW_ON='<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-incl"><d
 function toolbar(){var e=E();
   /* new versions: the search field takes the title's place (the breadcrumb already names the list); Current keeps the platform's title + search icon */
   var ttl=NEW()&&hasGroups()&&S.gview==="title";
-  var srch=ttl?'<button class="ep-ttitle ep-ttldd" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>':NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
+  var srch=ttl?(S.grp?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-grpback" title="Back to all '+e.title.toLowerCase()+'" data-ep="grpback">'+mi("arrow_back")+'</button>':'')+'<button class="ep-ttitle ep-ttldd" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>':NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
   $("#epTbRight").innerHTML=(ttl?'<label class="eg-search eg-tsearch ep-tsearch ep-tsearch-r">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>' /* review 01.12: title-dropdown view — search stays expanded, before Refresh */:'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
     '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn" title="'+e.add+'">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
@@ -10443,6 +10456,7 @@ document.addEventListener("click",function(ev){var t=ev.target;
     if(a==="ai"){S.ai=S.ai?0:1;save();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50);return}
     if(a==="pmax"){S.pmax=S.pmax?0:1;save();show();return}
     /* review 01.12: the first breadcrumb level opens the whole list (All), not the last group */
+    if(a==="grpback"){S.grp="";save();show();return}
     if(a==="crumb0"){S.grp="";S.edit="0";go("list");return}
     if(a==="back"){go("list");return}}
   var op=t.closest(".ep-abtn");if(op&&/Open details page/.test(op.textContent)){go("page");return}
