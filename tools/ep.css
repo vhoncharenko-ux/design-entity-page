@@ -605,3 +605,22 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 .tb-root.ep-new :is(#egTable,#egDrawer .ep2-body,.eg-pagecard .ep2-body,.eg-pagecard .ep2-cbody,nav.ep-grpnav,.eg-tdtbl)::-webkit-scrollbar{width:6px;height:6px;background:transparent}
 .tb-root.ep-new :is(#egTable,#egDrawer .ep2-body,.eg-pagecard .ep2-body,.eg-pagecard .ep2-cbody,nav.ep-grpnav,.eg-tdtbl)::-webkit-scrollbar-thumb{background:rgba(0,0,0,.22);border-radius:3px}
 .tb-root.ep-new :is(#egTable,#egDrawer .ep2-body,.eg-pagecard .ep2-body,.eg-pagecard .ep2-cbody,nav.ep-grpnav,.eg-tdtbl)::-webkit-scrollbar-track{background:transparent}
+/* review 01.12: title dropdown — medium weight, more room on the left */
+#epTbLeft .ep-ttldd{font-weight:500!important;margin-left:0!important;padding:0 4px 0 12px!important}
+/* review 01.12: hover states for the group dropdown (trigger and items) */
+#epTbLeft .ep-ttldd:hover,#egTitle .eg-bc .ep-bcdd:hover{background:rgba(0,0,0,.06)!important}
+#epTbLeft .ep-ttldd:hover .mat-icon,#egTitle .eg-bc .ep-bcdd:hover .mat-icon{color:rgba(0,0,0,.87)!important}
+#epTbLeft .ep-ttldd[aria-expanded="true"],#egTitle .eg-bc .ep-bcdd[aria-expanded="true"]{background:rgba(0,0,0,.08)!important}
+.ep-grpmenu button{cursor:pointer;transition:background .12s}
+.ep-grpmenu button:hover{background:rgba(0,0,0,.05)!important}
+.ep-grpmenu button.on{background:rgba(0,105,92,.06)}
+.ep-grpmenu{position:fixed!important;z-index:2147483100!important;background:#fff;border-radius:8px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);padding:8px 0;min-width:220px;box-sizing:border-box}
+.ep-grpmenu button{width:100%;height:44px;border:0;background:none;padding:0 16px;font:400 14px/20px Roboto;color:rgba(0,0,0,.87);text-align:left}
+/* review 01.12: title-dropdown view — expanded search on the right, before Refresh */
+#epTbRight .ep-tsearch-r{width:240px!important;min-width:160px!important;flex:0 1 240px;margin-right:4px;height:36px}
+.tb-root.ep-split #epTbRight .ep-tsearch-r{width:180px!important}
+/* review 01.12: AI input uses the same 8px corners as the other inputs */
+.ep-aiinput{border-radius:8px!important}
+/* review 01.12: the splitter shows a three-dot grip again */
+.ep-splitter::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:12px;height:26px;margin:-13px 0 0 -6px;padding:3px 0;border-radius:6px;background:radial-gradient(circle,rgba(0,0,0,.5) 1.5px,transparent 2px) 0 0/10px 6px repeat-y content-box content-box,#fff;border:1px solid rgba(0,0,0,.12);box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:border-color .15s}
+.ep-splitter:hover::before,.tb-root.ep-resizing .ep-splitter::before{border-color:var(--tb-primary-500,#00695c)}

@@ -66,7 +66,7 @@ function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevro
   var parts=e.crumb.slice();if(hasGroups()&&S.grp)parts[parts.length-1]=S.grp;if(S.screen==="page")parts.push(r.n);
   if(parts.length<2){t.textContent=parts[0]||"";return}
   var dd=hasGroupCol()&&S.screen!=="page";
-  t.innerHTML='<span class="eg-bc">'+parts.map(function(x,k){if(k<parts.length-1)return '<a data-ep="back">'+x+'</a>';return dd&&k===parts.length-1?'<button class="cur ep-bcdd" type="button" data-bcdd="1">'+x+mi("arrow_drop_down")+'</button>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
+  t.innerHTML='<span class="eg-bc">'+parts.map(function(x,k){if(k<parts.length-1)return '<a data-ep="'+(k===0?'crumb0':'back')+'">'+x+'</a>';return dd&&k===parts.length-1?'<button class="cur ep-bcdd" type="button" data-bcdd="1">'+x+mi("arrow_drop_down")+'</button>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
 function hasGroups(){var e=E();return NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"})}
 /* review 01.12: group view — "col": a column next to the table; "title": no column, the toolbar title "All devices ▾" picks the group */
@@ -91,7 +91,7 @@ function toolbar(){var e=E();
   var ttl=NEW()&&hasGroups()&&S.gview==="title";
   var srch=ttl?'<button class="ep-ttitle ep-ttldd" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>':NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
-  $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+(NEW()&&!ttl?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
+  $("#epTbRight").innerHTML=(ttl?'<label class="eg-search eg-tsearch ep-tsearch ep-tsearch-r">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>' /* review 01.12: title-dropdown view — search stays expanded, before Refresh */:'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
     '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn" title="'+e.add+'">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
 
 /* ================================================================
@@ -258,6 +258,8 @@ document.addEventListener("click",function(ev){var t=ev.target;
     if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
     if(a==="ai"){S.ai=S.ai?0:1;save();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50);return}
     if(a==="pmax"){S.pmax=S.pmax?0:1;save();show();return}
+    /* review 01.12: the first breadcrumb level opens the whole list (All), not the last group */
+    if(a==="crumb0"){S.grp="";S.edit="0";go("list");return}
     if(a==="back"){go("list");return}}
   var op=t.closest(".ep-abtn");if(op&&/Open details page/.test(op.textContent)){go("page");return}
 },false);
@@ -321,9 +323,12 @@ show();
 setTimeout(entWin,0);
 /* review 01.12: the last breadcrumb picks the group from a dropdown (All + groups) */
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-bcdd]");if(!b)return;ev.stopPropagation();
-  if($(".ep2-menu.ep-grpmenu")){closeMenu();return}closeMenu();var e=E(),gs=groupsOf(),cur=S.grp||"";
+  if($(".ep2-menu.ep-grpmenu")){closeMenu();$$("[data-bcdd]").forEach(function(x){x.setAttribute("aria-expanded","false")});return}closeMenu();b.setAttribute("aria-expanded","true");var e=E(),gs=groupsOf(),cur=S.grp||"";
   var row=function(g,n){return '<button data-grp="'+q(g)+'"'+(g===cur?' class="on"':'')+'>'+mi(g===cur?"check":"")+'<span>'+(g||(S.gview==="title"?"All "+e.title.toLowerCase():"All"))+'</span><span class="ep-mn">'+n+'</span></button>'};
-  var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-grpmenu";m.innerHTML=row("",e.rows.length)+(gs.length?'<div class="tb-hmenu-sep"></div>'+gs.map(function(g){return row(g[0],g[1])}).join(""):"");
-  document.body.appendChild(m);var r=b.getBoundingClientRect();m.style.top=(r.bottom+4)+"px";m.style.left=Math.max(8,r.left-8)+"px"},true);
+  var m=document.createElement("div");m.className="tb-hmenu ep2-menu ep-grpmenu";m.innerHTML=row("",e.rows.length)+(gs.length?'<div class="tb-hmenu-sep"></div>'+gs.map(function(g){return row(g[0],g[1])}).join(""):"");
+  document.body.appendChild(m);
+  /* review 01.12: the menu opens right under the ▾ arrow, and scrolls when the list is long */
+  var ar=(b.querySelector(".mat-icon")||b).getBoundingClientRect(),top=ar.bottom+4;m.style.top=top+"px";m.style.maxHeight=Math.max(200,innerHeight-top-16)+"px";m.style.overflowY="auto";
+  var place=function(){m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,ar.left-8))+"px"};place();setTimeout(place,0) /* the menu upgrade (V5) keeps the right edge — place it again under the arrow */},true);
 })();
 
