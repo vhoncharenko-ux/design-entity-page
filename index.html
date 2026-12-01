@@ -8249,7 +8249,7 @@ html.eg-r8 :is(#egDrawer,.eg-pagecard.eg-pagecard.eg-pagecard) .eg-lnbar.eg-lnba
 .eg-lgq .eg-lgqx{border:0;background:none;padding:4px;cursor:pointer;display:inline-flex;border-radius:50%}
 .eg-lgq .eg-lgqx:hover{background:rgba(0,0,0,.06)}
 .eg-loginl.eg-lgqon [data-lgx="search"]{display:none!important}
-mat-row.eg-lgqhide{display:none!important}
+mat-row.eg-lgqhide,tr.eg-lgqhide{display:none!important}
 .live.eg-lgpaused{background:rgba(0,0,0,.08)!important;color:rgba(0,0,0,.76)!important}
 .live.eg-lgpaused i{background:rgba(0,0,0,.38)!important;animation:none!important}
 /* Logs "In the table": tabs in the logs frame header, tools of the active tab on the right */
@@ -8381,6 +8381,8 @@ mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba
 /* wide: the left column runs the full height of the chart and the summary sits at its bottom */
 /* 29.11: three groups (title + status | pending | summary) with equal space between them */
 .eg-ms-sec>.eg-ms-left{align-self:stretch;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:20px}
+/* 30.11: the pending number sits in the middle between the status row and the summary (equal space above and below) */
+.eg-ms-sec>.eg-ms-left>.eg-ms-now{margin-top:auto;margin-bottom:auto}
 .eg-ms-head>.eg-vpill.eg-vpill{margin:8px 0 0 -8px} /* status icon on the text line */
 .eg-ms-div{height:1px;background:rgba(0,0,0,.12);margin:20px -16px} /* edge to edge of the frame */
 /* Statistics heading: outside the frame, as Activity */
@@ -8401,8 +8403,7 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 .eg-ms-row{display:flex;justify-content:flex-start;gap:12px;font:400 14px/28px Roboto,sans-serif;color:rgba(0,0,0,.76)}
 .eg-ms-row>span{flex:0 0 76px} /* numbers sit left, in one column right after the labels */
 /* period summary sits in its own tinted block, apart from the "now" state above */
-:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{background:transparent;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:10px 12px 8px;margin-top:0}
-html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{border-color:rgba(0,0,0,.18)}
+:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{background:#fafafa;border:0;border-radius:8px;padding:10px 12px 8px;margin-top:0} /* 30.11: filled like the value cards, no outline */
 /* like the General card: grey row labels, regular values, dark group title */
 .eg-ms-tot .eg-ms-row>span{color:rgba(0,0,0,.54)}
 .eg-ms-tot .eg-ms-row b{font-weight:400}
@@ -8442,11 +8443,11 @@ html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{border-
 @container (max-width:680px){
   .eg-ms-sec{grid-template-columns:1fr;gap:12px}
   .eg-ms-left>:not(.eg-ms-tot){margin-left:0;margin-right:0}
-  .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto auto auto auto;column-gap:20px;align-items:start}
-  .eg-ms-left>.eg-ms-head{grid-column:1;grid-row:1/span 4}
-  .eg-ms-left>.eg-ms-now{grid-column:2;grid-row:1/span 4}
+  .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto;column-gap:20px;align-items:start}
+  .eg-ms-left>.eg-ms-now{grid-column:1;grid-row:1}
+  .eg-ms-sec.eg-ms-sec>.eg-ms-head{padding:0}
   .eg-ms-left .eg-ms-big{margin-top:0;font-size:32px;line-height:40px}
-  .eg-ms-left>.eg-ms-tot{grid-column:3;grid-row:1/span 4}
+  .eg-ms-left>.eg-ms-tot{grid-column:2;grid-row:1}
   :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:0}
   .eg-ms-sec>.eg-ms-left{display:grid;align-items:start}
   .eg-ms-sec>.eg-ms-left>.eg-ms-tot{align-self:start}
@@ -8454,6 +8455,7 @@ html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{border-
   .eg-ms-tot>.eg-ms-row{line-height:24px}
 }
 @container (max-width:460px){.eg-ms-left{display:block}
+.eg-ms-sec.eg-ms-sec>.eg-ms-head{padding:0 12px}
 .eg-ms-sec>.eg-ms-left{display:block}
 :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:16px}
 .eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}.eg-ms-left .eg-ms-big{font-size:32px;line-height:40px;margin-top:16px}.eg-ms-k{margin-top:12px!important}}
@@ -8537,6 +8539,17 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 .eg-frow-ed .mat-mdc-text-field-wrapper,.eg-frow-ed .mat-mdc-form-field-flex{height:48px!important}
 .eg-frow-ed .mat-mdc-form-field-infix{min-height:48px!important;padding-top:14px!important;padding-bottom:14px!important}
 </style>
+<style id="pd-fx54-css">
+/* 30.11 Logs "Viewer page": Application logs | Notifications tabs in the Activity heading, live status at its end; the frame opens with the tools row */
+.eg-acth.eg-lghd{display:flex!important;align-items:flex-end!important}
+.eg-acth.eg-lghd>:not(.eg-lgtabs):not(.flex-1):not(.eg-lglive){display:none!important}
+.eg-acth.eg-lghd>.flex-1{flex:1 1 auto}
+.eg-acth.eg-lghd>.eg-lgtabs{display:flex;margin-left:-16px}
+.eg-acth.eg-lghd>.eg-lglive{align-self:center}
+.eg-lghead .eg-gridlogs .eg-inhdr{display:none!important}
+.eg-lghead .eg-gridlogs .eg-lgbar{border-top:0!important}
+.eg-lghead:has(.eg-lgtabbed[data-cur="notes"]) .eg-acth .eg-lglive{visibility:hidden}
+</style>
 <style id="pd-fx50-css">
 /* 30.11 Rule chain page opened from an edge's rule chains (static mock of the platform rule chain editor) */
 .eg-subpage.eg-rcp{background:#fff;overflow:hidden;flex-direction:row!important}
@@ -8577,6 +8590,76 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 .eg-rcp .rcfab.br button{background:rgba(0,0,0,.12);color:rgba(0,0,0,.38);cursor:default}
 .eg-rcp .rcwrap{flex:1;min-width:0;position:relative;display:flex}
 .eg-rcrow{cursor:pointer}
+</style>
+<style id="pd-fx55-css">
+/* 30.11 time range: one "period" button with a menu (presets + custom range) instead of the 1h / 6h / 24h / 7d toggle */
+.tb-toggle-header.eg-twhid{display:none!important}
+.eg-twbtn.mdc-button{height:36px;padding:0 8px 0 12px;gap:6px;border-radius:var(--eg-btnr,4px);color:rgba(0,0,0,.87);white-space:nowrap}
+.eg-twbtn .mdc-button__label{font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px}
+.eg-twbtn .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.6)}
+.eg-twmenu{position:fixed;z-index:1000;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);padding:8px 0;min-width:220px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-twmenu .it{display:flex;align-items:center;gap:12px;height:40px;padding:0 16px;cursor:pointer}
+.eg-twmenu .it:hover{background:rgba(0,0,0,.04)}
+.eg-twmenu .it .mat-icon{font-size:20px;width:20px;height:20px;color:var(--tb-primary-color,#305680);visibility:hidden}
+.eg-twmenu .it.on .mat-icon{visibility:visible}
+.eg-twmenu .it .l{flex:1}
+.eg-twmenu .it .r{color:rgba(0,0,0,.54);font-size:12px;white-space:nowrap}
+.eg-twbtn .eg-twrng{color:rgba(0,0,0,.54);font-weight:400;margin-left:8px}
+.eg-twmenu .dv{height:1px;background:rgba(0,0,0,.12);margin:8px 0}
+.eg-twmenu .cr{padding:8px 16px 4px;display:flex;flex-direction:column;gap:10px}
+.eg-twmenu .cr label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:rgba(0,0,0,.6)}
+.eg-twmenu .cr input{height:36px;border:1px solid rgba(0,0,0,.24);border-radius:4px;padding:0 8px;font:400 14px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-twmenu .cr .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.eg-twmenu .cr .err{font-size:12px;color:#d12730;min-height:16px}
+
+/* 30.11: Live / Paused status as a regular pill (same size as the status pills) */
+.eg-lglive .live.live{height:28px;padding:0 12px 0 10px;border-radius:14px;font:500 13px/16px Roboto,sans-serif;gap:6px;display:inline-flex;align-items:center;box-sizing:border-box}
+.eg-lglive .live.live>i{width:8px;height:8px}
+.eg-twbtn.eg-twbtn{cursor:pointer;display:inline-flex;align-items:center;border:1px solid rgba(0,0,0,.24);background:#fff!important} /* white, also on the grey canvas */
+
+/* 30.11: value cards always above the charts (the side column was tried and dropped) */
+
+.eg-pagecol .eg-twrow.eg-twrow{height:auto!important;min-height:36px;justify-content:space-between!important;align-items:center!important;gap:16px;margin-bottom:16px!important}
+.eg-twttl{display:flex;flex-direction:column;min-width:0}
+.eg-twttl .t{font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87);letter-spacing:.15px} /* page-level title: bigger than the section titles */
+.eg-twttl .d{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+
+/* 30.11 Statistics: direction title and status as one row across the whole section */
+.eg-ms-sec>.eg-ms-head{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 12px}
+.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin:0 0 0 auto} /* status at the end of the row */
+.eg-ms-sec{row-gap:20px} /* = the gap inside the left column, so the number is centred */
+
+/* legend in the left column: wraps, sits close to the summary */
+.eg-ms-left>.eg-mslegend{margin-top:-8px!important;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start}
+@container (max-width:680px){.eg-ms-left>.eg-mslegend{grid-column:1/-1;grid-row:2;margin:12px 0 0!important}}
+@container (max-width:460px){.eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin-left:0}}
+
+.eg-ms-right>.eg-mslegend{margin:8px 0 0!important;flex-wrap:wrap;gap:6px 16px;justify-content:flex-start;padding-left:56px} /* starts where the plot starts (after the axis labels) */
+
+/* 30.11 Statistics: no extra left inset — titles, numbers and the summary start at the frame padding; a divider on top too */
+.eg-ms-sec.eg-ms-sec>.eg-ms-head{padding-left:0}
+.eg-ms-left.eg-ms-left>:not(.eg-ms-tot){margin-left:0}
+.eg-ms-div.eg-ms-divtop{display:none}
+html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-div.eg-ms-divtop{display:block;margin-top:-16px!important;margin-bottom:20px!important} /* style 2 has no frames: the divider marks the top */
+</style>
+<style id="pd-fx67-css">
+/* 30.11 Tabs "By task": Alarms stays, the edge's own data (Attributes, Latest telemetry, Events, Relations, Audit logs) is one "Entity data" tab with a side menu,
+   Downlinks moves into Activity next to Application logs and Notifications */
+.tb-page-tabs>a.eg-tabhid,.tb-details-tabs>a.eg-tabhid{display:none!important}
+#pdVis .pd-vg.pd-dis{opacity:.45;pointer-events:none}
+.eg-lgtabbed[data-cur="dl"] [data-lgp="logs"],.eg-lgtabbed[data-cur="dl"] [data-lgp="notes"],.eg-lgtabbed:not([data-cur="dl"]) [data-lgp="dl"],
+.eg-lgtabbed[data-cur="dl"] .eg-lgacts-logs,.eg-lgtabbed[data-cur="dl"] .eg-lgacts-notes,.eg-lgtabbed:not([data-cur="dl"]) .eg-lgacts-dl{display:none!important}
+.eg-lgtabbed[data-cur="dl"] .eg-lglive{display:none!important}
+.eg-lghead:has(.eg-lgtabbed[data-cur="dl"]) .eg-acth .eg-lglive{visibility:hidden}
+.eg-dlpane .eg-tdtbl{overflow:auto}
+.eg-dat .eg-entmain .eg-tdframe{border:0!important;box-shadow:none!important;border-radius:0!important}
+
+/* 30.11 style 2: one divider under Time range, over the whole charts group; side by side (wide) there is no divider above Downlink */
+html.eg-cvw .eg-screen.on .eg-metpair.eg-metpair{border-top:1px solid rgba(0,0,0,.18);padding-top:0}
+.eg-ms-div.eg-ms-divtop.eg-ms-divtop{display:none!important}
+@container egmet (min-width:1100px){html.eg-cvw .eg-screen.on .eg-metpair-in:not(.one)>.eg-metsec .tb-form-panel.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe{border-top:0!important}}
+
+.eg-dirleg{margin-top:12px}
 </style>
 <style id="ep-app">
 /* ===== Entity page prototype: app layer on top of the edge kit (platform CSS + eg-* kit) ===== */
@@ -9021,6 +9104,10 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 30.11: same corner radius — cards, inputs and buttons in C / E / F use 8px */
 .tb-root.ep-ef .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-ef .eg-screen[data-eg="list"] .tb-entity-table-content{border-radius:8px!important;overflow:hidden}
 .tb-root.ep-ef .ep-tsearch,.tb-root.ep-ef .eg-tdsearch,.tb-root.ep-ef .eg-tdsel,.tb-root.ep-ef .epd-in{border-radius:8px!important}
+/* review 01.12: the list next to the details page can be hidden (« in its toolbar) and shown again (» in the page header) */
+.tb-root.ep-lhidden .eg-screen[data-eg="page"] .eg-fill{left:8px!important;top:8px!important;right:8px!important;bottom:8px!important}
+.tb-root.ep-pglist #epTbRight .ep-lhide{order:9}
+.epd-head .ep-lshow+.ep2-back{margin-left:-8px}
 </style>
 </head>
 <body>
@@ -9410,10 +9497,17 @@ function comboChart(x){
     var B=Math.min(72,sD?sD.N:72),bin=function(arr){var o=[];for(var b=0;b<B;b++)o.push(0);if(arr)arr.forEach(function(v,j){o[Math.min(B-1,Math.floor(j/arr.length*B))]+=v});return o};
     var S4=[["Uplink temporary",XC.ft[0],bin(sU&&sU.T),"ft"],["Uplink permanent",XC.fp[0],bin(sU&&sU.Pm),"fp"],["Downlink temporary",XC.ft[1],bin(sD&&sD.T),"ft"],["Downlink permanent",XC.fp[1],bin(sD&&sD.Pm),"fp"]];
     var mx=0;for(i=0;i<B;i++){var sm=S4.reduce(function(t,a){return t+a[2][i]},0);if(sm>mx)mx=sm}
+    if(x.band){ /* 30.11 "By direction": one band on the time axis — yellow where temporary failures happen, red lines at permanent failures */
+      L=Math.max(x.AX||0,22);XC.lastL=L;steps=[];var fb=frame(),bt=T,bh=H-T-MB,bx=function(k){return L+k/B*(W-L-R)},seg="",ln="";
+      for(i=0;i<B;i++){if(S4[0][2][i]+S4[2][2][i]>0){var j=i;while(j<B&&S4[0][2][j]+S4[2][2][j]>0)j++;seg+='<rect data-s="ft" x="'+bx(i).toFixed(1)+'" y="'+bt+'" width="'+(bx(j)-bx(i)).toFixed(1)+'" height="'+bh+'" fill="'+XC.ft[0]+'"/>';i=j-1}}
+      for(i=0;i<B;i++)if(S4[1][2][i]+S4[3][2][i]>0)ln+='<rect data-s="fp" x="'+(bx(i+.5)-1).toFixed(1)+'" y="'+bt+'" width="2" height="'+bh+'" fill="'+XC.fp[0]+'"/>';
+      body=fb.svg+'<rect x="'+L+'" y="'+bt+'" width="'+(W-L-R)+'" height="'+bh+'" rx="3" fill="#d6ecd9"/>'+seg+ln;
+      HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:bt,yb:bt+bh,N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}
+    else{
     top=Math.max(4,nice(Math.ceil(mx/4))*4);axis();var f1=frame(),bw=Math.min((W-L-R)/B*.55,14),bars="";
     for(i=0;i<B;i++){var acc=0,cx=L+(i+.5)/B*(W-L-R);S4.forEach(function(a){if(a[2][i]){bars+='<rect data-s="'+a[3]+'" x="'+(cx-bw/2)+'" y="'+f1.y(acc+a[2][i])+'" width="'+bw+'" height="'+(f1.y(acc)-f1.y(acc+a[2][i]))+'" fill="'+a[1]+'"/>';acc+=a[2][i]}})}
     body=f1.svg+bars+(mx?'':'<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" '+ax+'>No failures in this period</text>');
-    HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f1.y(0),N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}
+    HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f1.y(0),N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}}
   else{
     var lag=x.kind==="lag",SR=[];
     var hU=xcHas(sU),hD=xcHas(sD);
@@ -9434,7 +9528,7 @@ function comboChart(x){
     var Nc=Math.max.apply(null,SR.map(function(a){return a[2].length}));
     HV={edge:1,kind:"lines",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f2.y(0),N:Nc,t:[],s:SR.map(function(a){var n=a[2].length,vals=[],ys=[];for(var j=0;j<Nc;j++){var q=a[2][Math.round(j*(n-1)/Math.max(1,Nc-1))];vals.push(lag?Math.round(q):r1(q));ys.push(+f2.y(q).toFixed(1))}return [a[0],a[1],vals,ys,a[3]]})};
     for(i=0;i<Nc;i++)HV.t.push(tlab(Nc>1?i/(Nc-1):1));}
-  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,lk:x.lk?1:0,hide:x.hide||[]};
+  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,lk:x.lk?1:0,band:x.band?1:0,hide:x.hide||[]};
   return '<div class="eg-chartwrap loading" data-hv=\''+(HV?JSON.stringify(HV):'')+'\' data-xcfg=\''+JSON.stringify(cfgOut).replace(/'/g,"&#39;")+'\'><svg class="eg-chart" viewBox="0 0 '+W+' '+H+'">'+body+'</svg><span class="eg-spin"></span></div>';
 }
 window.egComboChart=comboChart;
@@ -9649,7 +9743,7 @@ function toolbar(){var e=E();
   /* new versions: the search field takes the title's place (the breadcrumb already names the list); Current keeps the platform's title + search icon */
   var srch=NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
-  $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
+  $("#epTbRight").innerHTML=(PGLIST()?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-lhide" title="Hide list" data-ep="lhide">'+mi("keyboard_double_arrow_left")+'</button>':'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
     '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
 
 /* ================================================================
@@ -9991,7 +10085,7 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   if(mng.length){if(it.length)it.push("-");mng.forEach(function(a){it.push({t:sc(a)})})}
   var del=allActs().filter(function(a){return /^Delete/.test(a)});if(del.length){if(it.length)it.push("-");del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
 function headE(r,page){var e=E(),bar=barActs();
-  return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
+  return '<header class="epd-head epe-head">'+(page&&PGLIST()&&S.lhide?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back ep-lshow" title="Show '+e.title.toLowerCase()+' list" data-ep="lshow">'+mi("keyboard_double_arrow_right")+'</button>':'')+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
@@ -10031,7 +10125,7 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST()&&!S.lhide);root.classList.toggle("ep-lhidden",PGLIST()&&!!S.lhide);root.style.setProperty("--ep-dw",S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
@@ -10071,6 +10165,7 @@ document.addEventListener("click",function(ev){var t=ev.target;
     if(a==="close"){S.editSec=-1;$(".tb-root").classList.remove("ep-split");navAuto(false);$("#egDrawer").classList.remove("open");$$("mat-row.selected").forEach(function(x){x.classList.remove("selected")});S.screen="list";save();setTimeout(renderControls,0);return}
     if(a==="edit"){S.edit="1";save();show();return}
     if(a==="decline"||a==="apply"){S.edit="0";save();show();return}
+    if(a==="lhide"||a==="lshow"){S.lhide=a==="lhide"?1:0;save();show();return}
     if(a==="back"){go("list");return}}
   var op=t.closest(".ep-abtn");if(op&&/Open details page/.test(op.textContent)){go("page");return}
 },false);

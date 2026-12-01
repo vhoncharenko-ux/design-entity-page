@@ -440,3 +440,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 30.11: same corner radius — cards, inputs and buttons in C / E / F use 8px */
 .tb-root.ep-ef .eg-screen[data-eg="page"] .eg-pagecard,.tb-root.ep-ef .eg-screen[data-eg="list"] .tb-entity-table-content{border-radius:8px!important;overflow:hidden}
 .tb-root.ep-ef .ep-tsearch,.tb-root.ep-ef .eg-tdsearch,.tb-root.ep-ef .eg-tdsel,.tb-root.ep-ef .epd-in{border-radius:8px!important}
+/* review 01.12: the list next to the details page can be hidden (« in its toolbar) and shown again (» in the page header) */
+.tb-root.ep-lhidden .eg-screen[data-eg="page"] .eg-fill{left:8px!important;top:8px!important;right:8px!important;bottom:8px!important}
+.tb-root.ep-pglist #epTbRight .ep-lhide{order:9}
+.epd-head .ep-lshow+.ep2-back{margin-left:-8px}
