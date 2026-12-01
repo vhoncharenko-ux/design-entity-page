@@ -45,7 +45,8 @@ window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT
 function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevron_right")+'</span>';
   var parts=e.crumb.slice();if(hasGroups()&&S.grp)parts[parts.length-1]=S.grp;if(S.screen==="page")parts.push(r.n);
   if(parts.length<2){t.textContent=parts[0]||"";return}
-  t.innerHTML='<span class="eg-bc">'+parts.map(function(x,i){return i<parts.length-1?'<a data-ep="back">'+x+'</a>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
+  var dd=hasGroups()&&S.screen!=="page";
+  t.innerHTML='<span class="eg-bc">'+parts.map(function(x,k){if(k<parts.length-1)return '<a data-ep="back">'+x+'</a>';return dd&&k===parts.length-1?'<button class="cur ep-bcdd" type="button" data-bcdd="1">'+x+mi("arrow_drop_down")+'</button>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
 function hasGroups(){var e=E();return NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"})}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
@@ -56,9 +57,9 @@ function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=h
   var e=E(),it=function(g,n,ic){return '<a class="ep-gitem'+((S.grp||"")===g?' active':'')+'" data-grp="'+q(g)+'" title="'+q((g||"All")+" · "+n)+'">'+mi(ic)+'<span class="t">'+(g||"All")+'</span><span class="n">'+n+'</span></a>'};
   /* review 01.12: the group column can be collapsed to a rail (←| / |→), as Grafana's outline */
   var tg='<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtoggle" data-gcol="1" title="'+(S.gcol?'Expand groups':'Collapse groups')+'">'+mi(S.gcol?"last_page":"first_page")+'</button>';
-  el.innerHTML='<div class="ep-gtitle"><span class="t">'+e.title+'</span>'+tg+'</div>'+it("",e.rows.length,"list")+'<div class="ep-gcap">Groups</div>'+(gs.length?gs.map(function(g){return it(g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone">No groups yet</div>')}
+  el.innerHTML='<div class="ep-gtitle"><span class="t">Groups</span>'+tg+'</div>'+it("",e.rows.length,"list")+'<div class="ep-gsep"></div>'+(gs.length?gs.map(function(g){return it(g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone">No groups yet</div>')}
 document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest("[data-gcol]");if(!c)return;ev.stopPropagation();S.gcol=S.gcol?0:1;save();show();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50)},true);
-document.addEventListener("click",function(ev){var g=ev.target.closest&&ev.target.closest("[data-grp]");if(!g)return;ev.stopPropagation();S.grp=g.getAttribute("data-grp");save();show()},true);
+document.addEventListener("click",function(ev){var g=ev.target.closest&&ev.target.closest("[data-grp]");if(!g)return;ev.stopPropagation();closeMenu();S.grp=g.getAttribute("data-grp");save();show()},true);
 function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");grpNav();
   if(!e.rtabs||S.screen==="page"||hasGroups()){nav.style.display="none";return}nav.style.display="";
   $(".mat-mdc-tab-links",nav).innerHTML=e.rtabs.map(function(t,i){return '<a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator'+(i===0?' mdc-tab--active mat-mdc-tab-label-active':' eg-tabnoclick')+'"><span class="mdc-tab__content"><span class="mdc-tab__text-label">'+(t[0]?mi(t[0]):'')+'<span>'+t[1]+'</span></span></span><span class="mdc-tab-indicator'+(i===0?' mdc-tab-indicator--active':'')+'"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>'}).join("")}
@@ -68,7 +69,7 @@ function toolbar(){var e=E();
   var srch=NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
   $("#epTbRight").innerHTML=ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
-    '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
+    (NEW()?'<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn ep-addic" title="'+e.add+'" aria-label="'+e.add+'">'+mi("add")+'</button>' /* review 01.12: just + in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>')}
 
 /* ================================================================
    LIST — tb-entities-table
@@ -186,7 +187,7 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.classList.toggle("ep-pcard",NEW()&&S.screen==="panel"&&(S.pstyle||"card")==="card");root.style.setProperty("--ep-dw",PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.classList.toggle("ep-r12",NEW()&&S.rad==="12");root.classList.toggle("ep-pcard",NEW()&&S.screen==="panel"&&(S.pstyle||"card")==="card");root.style.setProperty("--ep-dw",PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
@@ -240,7 +241,7 @@ var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
   host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>');
   /* review 27.11: Screen first, then Version, then Mode */
-  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit per section, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button><button data-pd="ver" data-val="e" title="Actions under the title; tabs by task: Details · Data · Alarms · Rules · History">E · Tasks</button><button data-pd="ver" data-val="f" title="Actions under the title; Overview first (key fields, latest telemetry, active alarms)">F · Overview</button></span><span class="ep-vnote"></span></div><div class="pd-seg ep-wrap ep-pstyle" title="Side panel: attached to the edge or a card like the table"><span class="k">Panel</span><span class="pd-segs"><button data-pd="pstyle" data-val="card">Card</button><button data-pd="pstyle" data-val="edge">Attached</button></span></div>')})();
+  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit per section, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button><button data-pd="ver" data-val="e" title="Actions under the title; tabs by task: Details · Data · Alarms · Rules · History">E · Tasks</button><button data-pd="ver" data-val="f" title="Actions under the title; Overview first (key fields, latest telemetry, active alarms)">F · Overview</button></span><span class="ep-vnote"></span></div><div class="pd-seg ep-wrap ep-pstyle" title="Side panel: attached to the edge or a card like the table"><span class="k">Panel</span><span class="pd-segs"><button data-pd="pstyle" data-val="card">Card</button><button data-pd="pstyle" data-val="edge">Attached</button></span></div><div class="pd-seg ep-wrap ep-rstyle" title="Corner radius of the cards"><span class="k">Corners</span><span class="pd-segs"><button data-pd="rad" data-val="8">8 px</button><button data-pd="rad" data-val="12">12 px</button></span></div>')})();
 /* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
 /* review 27.11: open by default; drag by the title, close with ×, the dock button shows / hides it; position is kept */
 function entWin(){var w=$("#epEntPop");if(!w)return;w.classList.toggle("open",!!S.entOpen);
@@ -269,9 +270,9 @@ function renderControls(){
   /* side panel: only the versions that differ there (B and C change the details page only) */
   var panel=S.screen==="panel";
   var okv=S.screen==="page"?PAGEV:PANELV;$$('[data-pd="ver"]').forEach(function(x){x.style.display=okv.indexOf(x.getAttribute("data-val"))>=0?"":"none"});
-  var ps=$(".ep-pstyle");if(ps)ps.style.display=panel&&NEW()?"":"none";var vn=$(".ep-vnote");if(vn){vn.textContent=panel?"C changes only the details page.":"D is a side panel variant.";vn.style.display=""}
+  var ps=$(".ep-pstyle");if(ps)ps.style.display=panel&&NEW()?"":"none";var rs=$(".ep-rstyle");if(rs)rs.style.display=NEW()?"":"none";var vn=$(".ep-vnote");if(vn){vn.textContent=panel?"C changes only the details page.":"D is a side panel variant.";vn.style.display=""}
   var el=$("#epEntLbl");if(el)el.textContent=E().name;var eb=$(".ep-entbtn");if(eb)eb.classList.toggle("on",!!S.entOpen);
-  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
@@ -288,4 +289,11 @@ document.addEventListener("click",function(ev){if(!ev.target.closest(".pd-pop,.p
 
 show();
 setTimeout(entWin,0);
+/* review 01.12: the last breadcrumb picks the group from a dropdown (All + groups) */
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-bcdd]");if(!b)return;ev.stopPropagation();
+  if($(".ep2-menu.ep-grpmenu")){closeMenu();return}closeMenu();var e=E(),gs=groupsOf(),cur=S.grp||"";
+  var row=function(g,n){return '<button data-grp="'+q(g)+'"'+(g===cur?' class="on"':'')+'>'+mi(g===cur?"check":"")+'<span>'+(g||"All")+'</span><span class="ep-mn">'+n+'</span></button>'};
+  var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-grpmenu";m.innerHTML=row("",e.rows.length)+(gs.length?'<div class="tb-hmenu-sep"></div>'+gs.map(function(g){return row(g[0],g[1])}).join(""):"");
+  document.body.appendChild(m);var r=b.getBoundingClientRect();m.style.top=(r.bottom+4)+"px";m.style.left=Math.max(8,r.left-8)+"px"},true);
 })();
+

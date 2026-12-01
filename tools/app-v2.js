@@ -293,7 +293,7 @@ function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-t
 function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl=aiFloat();root.classList.toggle("ep-aion",on&&!fl);aiTopBtn();
   if(!on){if(el)el.remove();return}
   if(!el){el=document.createElement("aside");el.id="epAi";document.body.appendChild(el)}
-  el.className="ep-ai "+(fl?"ep-aifloat":"ep-aidock");if(!fl){el.style.left="";el.style.top=""}
+  el.className="ep-ai "+(fl?"ep-aifloat":"ep-aidock")+(S.rad==="12"?" ep-r12-ai":"");if(!fl){el.style.left="";el.style.top=""}
   if(window.__epAiKey!==S.ent+"/"+S.row){window.__epAiMsgs=[];window.__epAiKey=S.ent+"/"+S.row}
   el.innerHTML=aiHtml();$$(".ep-aibtn").forEach(function(b){b.classList.toggle("on",on)});
   if(fl){if(S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1]);else aiPlace(innerWidth-el.offsetWidth-24,innerHeight-el.offsetHeight-88)}}
