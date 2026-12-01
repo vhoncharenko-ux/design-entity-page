@@ -218,7 +218,21 @@ function fitLayout(){var root=$(".tb-root");if(!root||!NEW()){if(root){root.clas
   var auto=hasGroupCol()&&!S.gcol&&need(220,LISTMIN)>main;root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",hasGroupCol()&&(!!S.gcol||auto));
   var lmin=need(railOn()?72:220,LISTMIN)>main?360:LISTMIN;if(need(railOn()?72:220,lmin)>main)lmin=Math.max(240,Math.floor(lmin-(need(railOn()?72:220,lmin)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin}
 var LISTMIN_EFF=420;
-window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");else fitLayout()};
+/* review 01.12: when a table in the panel needs horizontal scrolling and the list still has room to give,
+   the splitter shows a green ‹ button instead of the dots — one click widens the panel just enough for the table */
+function schedFit(){clearTimeout(window.__epFit);window.__epFit=setTimeout(checkFit,480)}
+function fitTarget(){var dr=$("#egDrawer"),sp=$("#epSplitter");if(!dr||!sp||!NEW()||S.screen!=="panel"||PGLIST()||!dr.classList.contains("open"))return 0;
+  var t=[].filter.call(dr.querySelectorAll(".eg-tdtbl,.ep-args"),function(x){return x.offsetParent})[0];if(!t)return 0;
+  var over=t.scrollWidth-t.clientWidth;if(over<=1)return 0;
+  var wa=$(".tb-workarea").getBoundingClientRect().width,maxDw=Math.floor(wa-(listLeft()+LISTMIN_EFF+4)),cur=Math.round(dr.getBoundingClientRect().width)+($(".tb-root").classList.contains("ep-pcard")?8:0);
+  if(maxDw<=cur+8)return 0;return Math.min(maxDw,cur+over+4)}
+function checkFit(){var sp=$("#epSplitter");if(!sp)return;var tg=fitTarget(),b=$(".ep-fitbtn",sp);sp.classList.toggle("ep-canfit",!!tg);
+  if(tg&&!b){sp.insertAdjacentHTML("beforeend",'<button class="ep-fitbtn" type="button" title="Widen the panel to fit the table">'+mi("chevron_left")+'</button>')}
+  if(!tg&&b)b.remove()}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-fitbtn");if(!b)return;ev.stopPropagation();ev.preventDefault();var tg=fitTarget();if(!tg)return;S.splitW=tg;save();setDW(tg+"px");setTimeout(function(){fitTabs();checkFit()},480)},true);
+document.addEventListener("pointerdown",function(ev){if(ev.target.closest&&ev.target.closest(".ep-fitbtn"))ev.stopPropagation()},true);
+addEventListener("resize",schedFit);
+window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");else fitLayout();schedFit()};
 addEventListener("resize",function(){clearTimeout(window.__epRL);window.__epRL=setTimeout(epRelayout,60)});
 /* the widest the docked assistant may get without squeezing the list / panel below their minimums */
 window.epAiMax=function(){var main=$(".tb-main").getBoundingClientRect(),need=8+(hasGroupCol()?76:0)+360+(S.screen==="panel"&&NEW()?4+DRAWERMIN:0)+8+4;return Math.max(300,Math.min(720,Math.round(main.width-need)))};
@@ -239,7 +253,7 @@ function show(){
   pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();renderAI();screenAnim();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
+  renderControls();renderAI();screenAnim();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0);schedFit()}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
 function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
 function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
@@ -250,7 +264,7 @@ window.epGoList=function(){S.edit="0";go("list")};
 (function(){var sp=$("#epSplitter");if(!sp)return;var st=null;
   sp.addEventListener("pointerdown",function(ev){var wa=$(".tb-workarea").getBoundingClientRect();st={r:wa.right};sp.setPointerCapture(ev.pointerId);$(".tb-root").classList.add("ep-resizing");ev.preventDefault()});
   sp.addEventListener("pointermove",function(ev){if(!st)return;var wa=$(".tb-workarea").getBoundingClientRect(),w=Math.round(Math.max(DRAWERMIN,Math.min(wa.width-(listLeft()+LISTMIN_EFF+4),st.r-ev.clientX)));S.splitW=w;setDW(w+"px")});
-  sp.addEventListener("pointerup",function(){if(!st)return;st=null;$(".tb-root").classList.remove("ep-resizing");save();fitTabs()});
+  sp.addEventListener("pointerup",function(){if(!st)return;st=null;$(".tb-root").classList.remove("ep-resizing");save();fitTabs();schedFit()});
   sp.addEventListener("dblclick",function(){S.splitW=0;save();setDW("50%");setTimeout(fitTabs,400)})})();
 
 /* tab strip arrows (mat-tab-header pagination): scroll by 3/4 of the visible width */
@@ -314,12 +328,10 @@ function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.
 /* review 01.12: two saved setups, switched by the 1 · 2 pill in the dock bar
    1 — Side panel · E · Card · 8 px · Stress test · Title dropdown
    2 — Side panel · D · Card · 8 px · Normal · Side column, LoRaWAN group, AM308 Room 101 on Alarms, AI docked */
-var PRESETS={"1":{screen:"panel",ver:"e",pstyle:"card",rad:"8",gview:"title",grp:"",row:0,gtab:"Details",sub:"",ai:0,gcol:0,ent:"device"},
-  "2":{screen:"panel",ver:"d",pstyle:"card",rad:"8",gview:"col",grp:"LoRaWAN",gtab:"Alarms",sub:"Alarms",ai:1,aiMode:"dock",gcol:0,ent:"device",rowName:"AM308 Room 101"}};
-/* review 01.12: a setup changes only the view — the Data choice (Normal / Stress test) stays as it is */
-function applyPreset(k){var p=PRESETS[k];if(!p)return;resetTabs();Object.keys(p).forEach(function(f){if(f!=="rowName")S[f]=p[f]});S.preset=k;S.dEdit=false;S.editSec=-1;S.pmax=0;
-  applyStress();if(p.rowName){var i=E().rows.map(function(r){return r.n}).indexOf(p.rowName);S.row=i<0?0:i}
-  if(p.grp&&!E().rows.some(function(r){return (r.gr||[]).indexOf(p.grp)>=0}))S.grp="";
+var PRESETS={"1":{screen:"panel",ver:"e",pstyle:"card",rad:"8",gview:"title",ai:0},
+  "2":{screen:"panel",ver:"d",pstyle:"card",rad:"8",gview:"col",ai:1,aiMode:"dock",gcol:0}};
+/* review 01.12: a setup changes only the view — the same entity, row, group and tab stay open (and the Data choice stays) */
+function applyPreset(k){var p=PRESETS[k];if(!p)return;Object.keys(p).forEach(function(f){S[f]=p[f]});S.preset=k;S.dEdit=false;S.editSec=-1;S.pmax=0;
   save();show();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},60)}
 function renderControls(){
   pd.classList.add("designer");pd.classList.toggle("folded",!!S.fold);

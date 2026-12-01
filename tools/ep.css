@@ -706,3 +706,53 @@ body:has(.tb-root.ep-new) .ep-ai.ep-aidock,body:has(.tb-root.ep-new) .ep-aisplit
 nav.ep-grpnav .ep-gtitle .t{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.03125em!important;color:rgba(0,0,0,.87)!important}
 /* review 01.12: title-view search field — same height and corners as the search in setup 2 (40px, 4px) */
 .tb-root #epTbRight .ep-tsearch.ep-tsearch-r{height:40px!important;border-radius:4px!important}
+/* review 01.12: D panel header — left padding 12px, equal to the top */
+#egDrawer .epd-head:not(.epe-head){padding-left:12px!important}
+/* review 01.12: title view in a narrow list — nothing gets cut: the title truncates, the search shrinks and then folds to an icon */
+.eg-screen[data-eg="list"] .mat-mdc-table-toolbar .mat-toolbar-tools{min-width:0;overflow:hidden}
+#epTbLeft:has(.ep-ttldd){flex:0 1 auto;min-width:0;overflow:hidden}
+#epTbLeft .ep-ttldd{min-width:0;flex:0 1 auto}
+#epTbLeft .ep-ttldd{overflow:hidden;text-overflow:ellipsis}
+#epTbRight:has(.ep-tsearch-r){display:flex;align-items:center;justify-content:flex-end;flex:1 1 auto;min-width:0;gap:4px}
+#epTbRight:has(.ep-tsearch-r)>*{flex:none}
+.tb-root #epTbRight .ep-tsearch.ep-tsearch-r{flex:1 1 240px!important;width:auto!important;min-width:120px!important;max-width:240px!important}
+.mat-mdc-table-toolbar .mat-toolbar-tools:has(.ep-tsearch-r)>.flex-1{flex:0 0 8px!important}
+@container eplist (max-width:560px){
+  #epTbRight .ep-tsearch.ep-tsearch-r{flex:0 0 40px!important;min-width:40px!important;max-width:40px!important;padding:0!important;justify-content:center;border-color:transparent!important;cursor:pointer}
+  #epTbRight .ep-tsearch.ep-tsearch-r input{display:none}
+  #epTbRight .ep-tsearch.ep-tsearch-r:focus-within{flex:1 1 200px!important;max-width:240px!important;padding:0 12px!important;border-color:rgba(0,0,0,.38)!important;justify-content:flex-start}
+  #epTbRight .ep-tsearch.ep-tsearch-r:focus-within input{display:block}
+}
+/* action buttons: no state transitions on render; focus ring only for keyboard focus */
+.epe-bar .mdc-button,.epe-bar .mdc-icon-button{transition:none!important}
+.epe-bar .mdc-button:not(:focus-visible) .mat-focus-indicator::before,.epe-bar .mdc-icon-button:not(:focus-visible) .mat-focus-indicator::before{display:none!important}
+/* review 01.12: heavier motion — longer, softly decelerating transitions */
+:root{--ep-ease:cubic-bezier(.22,1,.36,1);--ep-dur:.42s}
+.tb-root .eg-screen[data-eg="list"] .eg-fill{transition:right var(--ep-dur) var(--ep-ease),left var(--ep-dur) var(--ep-ease)!important}
+.tb-root.ep-resizing .eg-fill,.tb-root.ep-resizing #egDrawer{transition:none!important}
+#egDrawer{transition-duration:var(--ep-dur)!important;transition-timing-function:var(--ep-ease)!important}
+.tb-root .tb-workarea,.tb-root nav.tb-router-tabs{transition:margin-right var(--ep-dur) var(--ep-ease)!important}
+.tb-root.ep-airesizing .tb-workarea{transition:none!important}
+nav.ep-grpnav{transition:width .36s var(--ep-ease)!important}
+.ep-in{animation:epIn .38s var(--ep-ease) both!important}
+.ep-ai.ep-aifloat.ep-ai-enter{animation:epAiFloatIn .36s var(--ep-ease) both!important}
+.ep-ai.ep-aidock.ep-ai-enter{animation:epAiDockIn .4s var(--ep-ease) both!important}
+.ep-ai.ep-ai-leave{transition:opacity .26s ease,transform .26s var(--ep-ease)!important}
+@media (prefers-reduced-motion:reduce){:root{--ep-dur:0s}}
+/* title view search folds to an icon in a narrow list (specific enough to win) */
+@container eplist (max-width:560px){
+  .tb-root #epTbRight .ep-tsearch.ep-tsearch-r{flex:0 0 40px!important;min-width:40px!important;max-width:40px!important;padding:0!important;justify-content:center;border-color:transparent!important}
+  .tb-root #epTbRight .ep-tsearch.ep-tsearch-r:focus-within{flex:1 1 200px!important;max-width:240px!important;padding:0 12px!important;border-color:rgba(0,0,0,.38)!important}
+}
+/* review 01.12: list cells align to the top with steady vertical padding (multi-line cells no longer float in the middle) */
+.tb-root.ep-new .ep-tbl mat-row mat-cell{vertical-align:top!important;padding-top:16px!important;padding-bottom:16px!important;height:auto!important}
+.tb-root.ep-new .ep-tbl mat-row{height:auto!important;min-height:52px}
+.tb-root.ep-new .ep-tbl mat-row mat-cell .status,.tb-root.ep-new .ep-tbl mat-row mat-cell .tb-chip,.tb-root.ep-new .ep-tbl mat-row mat-cell [class*="chip"]{margin-top:-6px;margin-bottom:-6px}
+.tb-root.ep-new .ep-tbl mat-row mat-cell.mat-column-select{padding-top:14px!important}
+.tb-root.ep-new .ep-tbl mat-row mat-cell.mat-column-actions{padding-top:6px!important;padding-bottom:6px!important}
+.tb-root.ep-new .ep-tbl mat-row mat-cell.mat-column-select{padding-top:6px!important;padding-bottom:6px!important}
+/* fit button on the splitter */
+.ep-splitter.ep-canfit::before{display:none!important}
+.ep-fitbtn{position:absolute;top:50%;left:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border:0;border-radius:12px;background:#00695c;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s var(--ep-ease,ease)}
+.ep-fitbtn:hover{transform:scale(1.12)}
+.ep-fitbtn .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:#fff!important}

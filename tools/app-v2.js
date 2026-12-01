@@ -183,7 +183,10 @@ function bodyD(r){var list=TABS(),g=curGroup(list),first=g===list[0];
   var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
   return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)}
 function renderDrawerD(r){var dr=$("#egDrawer"),list=TABS();
-  dr.innerHTML=HEAD(r,false)+'<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';dr.classList.remove("ep-editing")}
+  /* review 01.12: switching tabs keeps the header (and its buttons) as they are — no re-render, no flash of button states */
+  var hh=HEAD(r,false),rest='<div class="ep2-tabbar">'+tabs2(list,"tb-details-tabs")+'</div><div class="tb-details-body ep-body ep2-body epd-body">'+bodyD(r)+'</div>';
+  if(dr.__head===hh&&dr.firstElementChild){while(dr.children.length>(dr.querySelector(".epe-bar")?2:1))dr.removeChild(dr.lastElementChild);dr.insertAdjacentHTML("beforeend",rest)}else{dr.innerHTML=hh+rest;dr.__head=hh}
+  dr.classList.remove("ep-editing")}
 function renderPageD(r){var p=$("#epPage"),list=TABS();
   if(V()==="c"){var all=cFlat(),cur=all.indexOf(S.gtab)>=0?S.gtab:all[0];S.gtab=cur;
     p.innerHTML=headE(r,true)+'<div class="ep2-cnav epc-nav"><nav class="ep2-vnav">'+cNavC().map(function(g){return (g[0]?'<div class="ep2-vgrp">'+g[0]+'</div>':'')+g[1].map(function(n){return '<a data-gtab="'+n+'" class="'+(n===cur?'active':'')+'">'+n+'</a>'}).join("")}).join("")+'</nav><div class="ep2-cbody ep-body epd-body">'+memberD(cur,r)+'</div></div>';
