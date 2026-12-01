@@ -54,7 +54,7 @@ function head2(r,page){var am=actModel();
     '<div class="ep2-acts">'+am.prim.map(function(a){return '<button class="mdc-button mdc-button--outlined">'+(micon(a)?icon(micon(a)):'')+'<span class="mdc-button__label">'+sc(a)+'</span></button>'}).join("")+
     (am.mng.length?'<button class="mdc-button mdc-button--outlined ep2-mbtn" data-menu="manage"><span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="more">'+mi("more_vert")+'</button>'+
-    (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help_outline")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 function kvVal(v,kind){if(kind==="state")return tbStatus(v?"ok":"off",v?"Active":"Inactive");if(kind==="istatus")return tbStatus("off",v);
@@ -142,7 +142,7 @@ function headD(r,page){var e=E();
   return '<header class="epd-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
-    (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 /* ⋮ in D holds everything: primary actions, Manage …, the rest, Delete last */
@@ -237,7 +237,7 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
 function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+

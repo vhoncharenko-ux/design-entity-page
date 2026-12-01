@@ -180,6 +180,9 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
 /* ================================================================
    ROUTING
    ================================================================ */
+/* review 01.12: screen changes animate — the details page slides / fades in, and the list comes back the same way */
+var LASTSCR=null;function screenAnim(){var cur=S.screen==="page"?"page":"list";if(LASTSCR&&LASTSCR!==cur){var el=$(cur==="page"?'.eg-screen[data-eg="page"] .eg-pagecard':'.eg-screen[data-eg="list"] .tb-entity-table-content');var gn=cur==="list"?$("#epGrpNav"):null;
+    [el,gn].forEach(function(x){if(!x)return;x.classList.remove("ep-in");void x.offsetWidth;x.classList.add("ep-in")})}LASTSCR=cur}
 function show(){
   var r=rec(),pg=S.screen==="page";
   $$(".eg-screen").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-eg")===(pg?"page":"list"))});
@@ -195,7 +198,7 @@ function show(){
   pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();renderAI();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
+  renderControls();renderAI();screenAnim();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
 function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
 function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");

@@ -9208,6 +9208,18 @@ nav.ep-grpnav a.ep-gitem.active,.ep2-vnav a.active{font-weight:500!important}
 #epTbRight .ep-addbtn.ep-addic .mat-icon{margin:0!important;font-size:20px!important;width:20px!important;height:20px!important}
 /* 12px corners win over the 8px rule of C / E / F */
 .tb-root.ep-r12.ep-new .eg-screen .tb-entity-table-content,.tb-root.ep-r12.ep-new .eg-screen[data-eg="page"] .eg-pagecard{border-radius:12px!important}
+/* review 01.12: enter animation when switching between the list and the details page */
+@keyframes epIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ep-in{animation:epIn .24s cubic-bezier(.25,.8,.25,1) both}
+@media (prefers-reduced-motion:reduce){.ep-in{animation:none}}
+/* review 01.12: group rows — table row height (52px); All = level 1, groups = level 2 (indented), both with icons */
+nav.ep-grpnav a.ep-gitem{height:52px!important}
+.tb-root:not(.ep-gcol) nav.ep-grpnav a.ep-gitem .mat-icon{display:inline-block!important}
+.tb-root:not(.ep-gcol) nav.ep-grpnav a.ep-gitem:not([data-grp=""]){padding-left:36px!important}
+.ep-gtitle{min-height:52px}
+/* review 01.12: no scrollbars when there is room — the group column never scrolls sideways; in the split the table fits its card */
+nav.ep-grpnav{overflow-x:hidden!important}
+.tb-root.ep-new.ep-split .ep-tbl{min-width:0!important;width:100%!important}
 </style>
 </head>
 <body>
@@ -10020,7 +10032,7 @@ function head2(r,page){var am=actModel();
     '<div class="ep2-acts">'+am.prim.map(function(a){return '<button class="mdc-button mdc-button--outlined">'+(micon(a)?icon(micon(a)):'')+'<span class="mdc-button__label">'+sc(a)+'</span></button>'}).join("")+
     (am.mng.length?'<button class="mdc-button mdc-button--outlined ep2-mbtn" data-menu="manage"><span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="more">'+mi("more_vert")+'</button>'+
-    (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help_outline")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 function kvVal(v,kind){if(kind==="state")return tbStatus(v?"ok":"off",v?"Active":"Inactive");if(kind==="istatus")return tbStatus("off",v);
@@ -10108,7 +10120,7 @@ function headD(r,page){var e=E();
   return '<header class="epd-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
-    (page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'}
 /* ⋮ in D holds everything: primary actions, Manage …, the rest, Delete last */
@@ -10203,7 +10215,7 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
 function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':(V()==="cur"||V()==="a"?'':maxBtn())+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
@@ -10284,6 +10296,9 @@ document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftK
 /* ================================================================
    ROUTING
    ================================================================ */
+/* review 01.12: screen changes animate — the details page slides / fades in, and the list comes back the same way */
+var LASTSCR=null;function screenAnim(){var cur=S.screen==="page"?"page":"list";if(LASTSCR&&LASTSCR!==cur){var el=$(cur==="page"?'.eg-screen[data-eg="page"] .eg-pagecard':'.eg-screen[data-eg="list"] .tb-entity-table-content');var gn=cur==="list"?$("#epGrpNav"):null;
+    [el,gn].forEach(function(x){if(!x)return;x.classList.remove("ep-in");void x.offsetWidth;x.classList.add("ep-in")})}LASTSCR=cur}
 function show(){
   var r=rec(),pg=S.screen==="page";
   $$(".eg-screen").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-eg")===(pg?"page":"list"))});
@@ -10299,7 +10314,7 @@ function show(){
   pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();renderAI();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
+  renderControls();renderAI();screenAnim();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0)}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
 function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
 function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
