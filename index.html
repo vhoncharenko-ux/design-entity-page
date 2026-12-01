@@ -9254,6 +9254,10 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 /* review 01.12: smaller count circles in the rail */
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .ep-gcnt{min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-size:11px}
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{height:56px!important;gap:3px!important}
+/* review 01.12: rail items centred precisely — the active marker no longer pushes the content; names wrap to two lines */
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{border-left:0!important;padding:8px 6px!important;height:auto!important;min-height:56px}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem.active{box-shadow:inset 3px 0 0 var(--tb-primary-500,#00695c)}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .t{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;line-height:13px!important;width:100%}
 </style>
 </head>
 <body>
@@ -9864,12 +9868,13 @@ var STRESS_GR=["Office","LoRaWAN","Gateways","Factories","Warehouse A","Warehous
 var STRESS_ON=null;
 function applyStress(){var on=S.data==="stress";if(STRESS_ON===on)return;STRESS_ON=on;
   Object.keys(ENT).forEach(function(k){var e=ENT[k];if(!e.__base)e.__base=e.rows.slice();if(!on){e.rows=e.__base.slice();return}
-    var base=e.__base,out=base.slice(),n=base.length,target=Math.max(120,n);
+    var base=e.__base,out=base.map(function(b,i){var r={};for(var f in b)r[f]=Array.isArray(b[f])?b[f].slice():b[f];if(e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"}))r.gr=(r.gr||[]).concat([STRESS_GR[i%STRESS_GR.length]]).filter(function(g,k,a){return a.indexOf(g)===k});return r}),n=base.length,target=Math.max(300,n);
     for(var j=n;j<target;j++){var b=base[j%n],r={};for(var f in b)r[f]=Array.isArray(b[f])?b[f].slice():b[f];
       var num=String(j+1).padStart(3,"0");r.n=(j%9===4?b.n+"-with-a-very-long-descriptive-name-for-stress-testing-"+num:b.n+"-"+num);
       if("st" in b&&typeof b.st==="number")r.st=(j%3)?1:0;
       if(b.c){var d=new Date(2026,10,27-(j%60),(j*7)%24,(j*13)%60,(j*29)%60);r.c=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0")}
-      if("gr" in b)r.gr=[STRESS_GR[j%STRESS_GR.length]].concat(j%5===0?[STRESS_GR[(j+7)%STRESS_GR.length]]:[]);
+      /* review 01.12: groups get many members too (each row sits in 1–3 groups) */
+      r.gr=[STRESS_GR[j%STRESS_GR.length]].concat(j%2?[STRESS_GR[(j*3+5)%STRESS_GR.length]]:[]).concat(j%3===0?[STRESS_GR[(j*7+2)%STRESS_GR.length]]:[]).filter(function(g,k,a){return a.indexOf(g)===k});
       out.push(r)}
     e.rows=out});
   if(S.row>=ENT[S.ent].rows.length)S.row=0}

@@ -29,12 +29,13 @@ var STRESS_GR=["Office","LoRaWAN","Gateways","Factories","Warehouse A","Warehous
 var STRESS_ON=null;
 function applyStress(){var on=S.data==="stress";if(STRESS_ON===on)return;STRESS_ON=on;
   Object.keys(ENT).forEach(function(k){var e=ENT[k];if(!e.__base)e.__base=e.rows.slice();if(!on){e.rows=e.__base.slice();return}
-    var base=e.__base,out=base.slice(),n=base.length,target=Math.max(120,n);
+    var base=e.__base,out=base.map(function(b,i){var r={};for(var f in b)r[f]=Array.isArray(b[f])?b[f].slice():b[f];if(e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"}))r.gr=(r.gr||[]).concat([STRESS_GR[i%STRESS_GR.length]]).filter(function(g,k,a){return a.indexOf(g)===k});return r}),n=base.length,target=Math.max(300,n);
     for(var j=n;j<target;j++){var b=base[j%n],r={};for(var f in b)r[f]=Array.isArray(b[f])?b[f].slice():b[f];
       var num=String(j+1).padStart(3,"0");r.n=(j%9===4?b.n+"-with-a-very-long-descriptive-name-for-stress-testing-"+num:b.n+"-"+num);
       if("st" in b&&typeof b.st==="number")r.st=(j%3)?1:0;
       if(b.c){var d=new Date(2026,10,27-(j%60),(j*7)%24,(j*13)%60,(j*29)%60);r.c=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0")}
-      if("gr" in b)r.gr=[STRESS_GR[j%STRESS_GR.length]].concat(j%5===0?[STRESS_GR[(j+7)%STRESS_GR.length]]:[]);
+      /* review 01.12: groups get many members too (each row sits in 1–3 groups) */
+      r.gr=[STRESS_GR[j%STRESS_GR.length]].concat(j%2?[STRESS_GR[(j*3+5)%STRESS_GR.length]]:[]).concat(j%3===0?[STRESS_GR[(j*7+2)%STRESS_GR.length]]:[]).filter(function(g,k,a){return a.indexOf(g)===k});
       out.push(r)}
     e.rows=out});
   if(S.row>=ENT[S.ent].rows.length)S.row=0}

@@ -590,3 +590,7 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 /* review 01.12: smaller count circles in the rail */
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .ep-gcnt{min-width:22px;height:22px;padding:0 5px;border-radius:11px;font-size:11px}
 .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{height:56px!important;gap:3px!important}
+/* review 01.12: rail items centred precisely — the active marker no longer pushes the content; names wrap to two lines */
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{border-left:0!important;padding:8px 6px!important;height:auto!important;min-height:56px}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem.active{box-shadow:inset 3px 0 0 var(--tb-primary-500,#00695c)}
+.tb-root.ep-gcol nav.ep-grpnav a.ep-gitem .t{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;line-height:13px!important;width:100%}
