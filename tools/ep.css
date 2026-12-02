@@ -802,3 +802,7 @@ body.ep-flatbody .ep-aisplit{right:calc(var(--ep-aiw,360px) - 6px)!important}
 #epAi.ep-aifloat .ai-chat-head{cursor:grab;user-select:none}
 #epAi.ep-aifloat.dragging .ai-chat-head{cursor:grabbing}
 #epAi tb-ai-chat-messages .agent-body p{margin:0;font-size:var(--chat-line,14px);line-height:var(--chat-line-lh,20px);font-weight:400;color:var(--tb-ink,rgba(0,0,0,.87))}
+/* review 02.12: splitter dots — two instead of three */
+.tb-root.ep-new.ep-split .ep-splitter::before{height:12px!important;margin:-6px 0 0 -2px!important}
+.tb-root.ep-flat.ep-split .ep-splitter::before{height:16px!important;margin-top:-8px!important;margin-left:0!important}
+#epAi.eg-aip:not(.ep-aipfloat){border-radius:0!important}

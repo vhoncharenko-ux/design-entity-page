@@ -177,8 +177,8 @@ APP = APP.replace('/* @@ENTITIES@@ */', open(os.path.join(HERE, 'entities.js'), 
 APP = APP.replace('/* @@V2@@ */', open(os.path.join(HERE, 'app-v2.js'), encoding='utf8').read())
 APP = APP.replace('/* @@HELPERS@@ */', HELPERS).replace('/* @@INSPECTORS@@ */', INSPECTORS)
 EPCSS = open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()
-# ThingsBoard's own AI assistant panel styles (compiled from ui-ngx, scoped to #epAi)
-EPCSS = open(os.path.join(HERE, 'tbai.css'), encoding='utf8').read() + '\n' + EPCSS
+# AI assistant panel styles, shared with the Edge management prototype (the platform side panel ported from ui-ngx)
+EPCSS = open(os.path.join(HERE, 'aip.css'), encoding='utf8').read() + '\n' + EPCSS
 
 html = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>Entity page prototype (baseline)</title>' + ''.join(head_links) + '\n' + '\n'.join(styles) +

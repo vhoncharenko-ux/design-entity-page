@@ -213,7 +213,7 @@ function listLeft(){return 8+(hasGroupCol()?(railOn()?72:220)+4:0)}
 /* review 01.12: when the screen is too narrow for groups + list + panel (+ docked assistant), the group column folds to its rail
    and the list may go down to 360px — nothing overlaps */
 function fitLayout(){var root=$(".tb-root");if(!root||!NEW()){if(root){root.classList.remove("ep-gauto");root.style.removeProperty("--ep-lmin")}return}
-  var main=$(".tb-main").getBoundingClientRect().width-(root.classList.contains("ep-aion")?(S.aiW||360)+4:0),panel=S.screen==="panel"&&!PGLIST();
+  var main=innerWidth-$(".tb-main").getBoundingClientRect().left-(root.classList.contains("ep-aion")?(window.aiW?aiW():364):0),panel=S.screen==="panel"&&!PGLIST();
   var need=function(gw,lmin){return 8+(hasGroupCol()?gw+4:0)+lmin+(panel?4+DRAWERMIN:0)+8};
   var auto=hasGroupCol()&&!S.gcol&&need(220,LISTMIN)>main;root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",hasGroupCol()&&(!!S.gcol||auto));
   var lmin=need(railOn()?72:220,LISTMIN)>main?360:LISTMIN;if(need(railOn()?72:220,lmin)>main)lmin=Math.max(240,Math.floor(lmin-(need(railOn()?72:220,lmin)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin}
@@ -235,7 +235,7 @@ addEventListener("resize",schedFit);
 window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");else fitLayout();schedFit()};
 addEventListener("resize",function(){clearTimeout(window.__epRL);window.__epRL=setTimeout(epRelayout,60)});
 /* the widest the docked assistant may get without squeezing the list / panel below their minimums */
-window.epAiMax=function(){var main=$(".tb-main").getBoundingClientRect(),need=8+(hasGroupCol()?76:0)+360+(S.screen==="panel"&&NEW()?4+DRAWERMIN:0)+8+4;return Math.max(300,Math.min(720,Math.round(main.width-need)))};
+window.epAiMax=function(){var mr=$(".tb-main").getBoundingClientRect(),main={width:innerWidth-mr.left},need=8+(hasGroupCol()?76:0)+360+(S.screen==="panel"&&NEW()?4+DRAWERMIN:0)+8+4;return Math.max(300,Math.min(720,Math.round(main.width-need)))};
 function setDW(v){var root=$(".tb-root");if(!NEW()||PGLIST()){root.style.setProperty("--ep-dw",v);return}
   fitLayout();var left=listLeft();root.style.setProperty("--ep-dw","min(max("+v+", "+DRAWERMIN+"px), calc(100% - "+(left+LISTMIN_EFF+4)+"px))")}
 function show(){

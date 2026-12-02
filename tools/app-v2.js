@@ -305,92 +305,85 @@ var TBWL={device:{t:"Ask about your devices",l:"Find devices, check how they are
 function tbWelcome(){var list=S.screen==="list",w=(list?TBWL:TBW)[S.ent];
   if(!w)return {t:"Ask about this page",l:"What is on it, what to change, or something new.",s:null,x:[]};
   return {t:w.t.replace("{{name}}",list?"":rec().n),l:w.l,s:w.s,x:w.x}}
-function tbIc(n,c){return '<mat-icon class="mat-icon notranslate material-icons-round mat-icon-no-color'+(c?' '+c:'')+'" aria-hidden="true">'+n+'</mat-icon>'}
-/* tb-ai-spark: the platform's animated three-star mark (same geometry and timing as ai-spark.component.ts) */
-function tbSpark(){var W=.55,C=8000,LOW=2000,ST={big:[9.1,11.85,6.8],top:[17.8,5.95,3.6],low:[17.8,17.75,3.6]};
-  function f(p){return p[0].toFixed(2)+" "+p[1].toFixed(2)}
-  function sp(cx,cy,r,w,tip){w=w==null?W:w;tip=tip==null?.1:tip;var inn=r*w,t=[],c=[],i,a,b=[];
-    for(i=0;i<4;i++){var an=i*90*Math.PI/180;t.push([cx+r*Math.sin(an),cy-r*Math.cos(an)]);var an2=(i*90+45)*Math.PI/180,d=2*inn-r/Math.SQRT2;c.push([cx+d*Math.sin(an2),cy-d*Math.cos(an2)])}
-    function al(p0,q,p2,s){return [(1-s)*(1-s)*p0[0]+2*(1-s)*s*q[0]+s*s*p2[0],(1-s)*(1-s)*p0[1]+2*(1-s)*s*q[1]+s*s*p2[1]]}
-    a=[];for(i=0;i<4;i++){var n=(i+1)%4;a[i]=al(t[i],c[i],t[n],tip);b[n]=al(t[i],c[i],t[n],1-tip)}
-    var s="M"+f(a[0]);for(i=0;i<4;i++){var n2=(i+1)%4;s+="Q"+f(c[i])+" "+f(b[n2])+"Q"+f(t[n2])+" "+f(a[n2])}return s+"Z"}
-  function st(k,w,tip){var v=ST[k];return sp(v[0],v[1],v[2],w,tip)}
-  function part(fr,beg){return '<path d="'+fr[0]+'" fill="url(#'+id+')"><animate attributeName="d" dur="8000ms" repeatCount="indefinite" calcMode="spline" begin="'+beg+'ms" keyTimes="'+fr.map(function(_,i){return (i/(fr.length-1)).toFixed(3)}).join(";")+'" keySplines="'+fr.slice(1).map(function(){return "0.42 0 0.58 1"}).join(";")+'" values="'+fr.join(";")+'"/></path>'}
-  var id="tb-ai-spark-ink-"+(tbSpark.n=(tbSpark.n||0)+1),ph=-(Date.now()%C),pin=function(k){return [st(k),st(k,.51),st(k),st(k,.51),st(k)]};
-  return '<span class="ai-spark-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="22" y2="22"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs>'+
-    part([st("big"),st("big",.61,.14),st("big")],ph)+part(pin("top"),ph)+part(pin("low"),ph+LOW)+'</svg></span>'}
-function tbMark(px){var ph="-"+(Date.now()%16000)+"ms";return '<span class="tb-ai-mark'+(px>=44?' lg':'')+'" style="--m:'+px+'px;animation-delay:'+ph+'" aria-hidden="true">'+(px>=44?tbSpark():tbIc("auto_awesome"))+'</span>'}
-function tbPrompts(x){return x.length?'<div class="prompts" role="list">'+x.map(function(e){return '<button type="button" class="prompt" role="listitem" data-aia="ask" data-msg="'+q(e[1])+'">'+tbIc("chat_bubble_outline")+'<span>'+q(e[0])+'</span>'+tbIc("arrow_upward","go")+'</button>'}).join("")+'</div>':''}
-function aiHtml(){var w=tbWelcome(),msgs=window.__epAiMsgs||[],fl=aiFloat(),has=msgs.length;
-  var title=has?q(String(msgs[0][1]).replace(/<[^>]+>/g,"")):"";
-  var log=has?'<tb-ai-chat-messages class="ai-chat-log">'+msgs.map(function(m){return m[0]==="user"?
-      '<div class="user"><div class="turn"><div class="msg"><span class="words">'+m[1]+'</span></div></div><div class="msg-foot user-foot"><time>'+(m[2]||"")+'</time></div></div>':
-      '<div class="agent"><div class="agent-body"><p>'+m[1]+'</p></div></div>'}).join("")+'</tb-ai-chat-messages>':
-    '<div class="k-newchat">'+tbMark(44)+'<h3>'+q(w.t)+'</h3><p>'+q(w.l)+'</p>'+tbPrompts(w.x)+'</div>';
-  var sug=!has&&w.s?'<div class="composer-ghost" aria-hidden="true"><span>'+q(w.s)+'</span><kbd>Tab</kbd></div>':'';
-  return '<tb-ai-chat class="tb-ai-chat v-panel" data-ai><div class="art-cols narrow"><div class="ai-chat-col">'+
-    '<header class="ai-chat-head ep-aihead" title="'+(fl?'Drag to move':'')+'">'+tbMark(32)+
-      '<tb-ai-chat-title>'+(has?'<span class="ai-chat-name-wrap static"><button type="button" class="ai-chat-name compact">'+title+'</button></span>':'<span class="ai-chat-name compact">New chat</span>')+'</tb-ai-chat-title>'+
-      '<div class="ai-chat-actions">'+
-        '<button type="button" class="ai-ib more" title="Chats and this chat" data-aia="new">'+tbIc("more_vert")+'</button>'+
-        '<button type="button" class="ai-ib" title="'+(fl?'Dock to the side':'Float')+'" data-aia="mode">'+tbIc(fl?"view_sidebar":"picture_in_picture")+'</button>'+
-        '<button type="button" class="ai-ib" title="Minimize" data-aia="min">'+tbIc("remove")+'</button>'+
-        '<button type="button" class="ai-ib" title="Close" data-aia="close">'+tbIc("close")+'</button>'+
-      '</div></header>'+
-    '<div class="ai-chat-body'+(has?'':' empty')+'">'+log+
-      '<div class="ai-chat-composer"><tb-ai-prompt-input><div class="tb-ai-composer docked"><div class="composer-field">'+
-        '<div class="composer-row"><span class="composer-chevron" aria-hidden="true"></span>'+sug+
-          '<textarea rows="2" spellcheck="false" aria-label="Ask the AI Assistant" placeholder="'+(has?'Add something, or ask what happened…':(w.s?'':'Ask about your devices, dashboards and alarms, or connect something new…'))+'"></textarea>'+
-          '<span class="composer-send-slot"><button type="button" class="composer-send" disabled aria-label="Send" data-aia="send"><span class="return-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4" pathLength="1"/><polyline points="9 10 4 15 9 20" pathLength="1"/></svg></span></button></span></div>'+
-        '<div class="composer-foot"><button type="button" class="composer-tool composer-add" aria-label="Add files">'+tbIc("attach_file","tb-mat-18")+'</button>'+
-          '<label class="composer-auto"><input type="checkbox"><span class="track" aria-hidden="true"><span class="knob">'+tbIc("bolt")+'</span></span><span class="label">Auto-approve</span></label>'+
-          '<span class="composer-spacer"></span><button type="button" class="composer-tool" aria-label="Keyboard shortcuts">'+tbIc("keyboard","tb-mat-18")+'</button></div>'+
-      '</div></div></tb-ai-prompt-input></div>'+
-    '</div></div></div></tb-ai-chat>'}
+/* review 02.12: the panel markup is the one from the Edge management prototype (pd-fx116: the platform's side panel ported from ui-ngx —
+   ai-assistant-panel, ai-chat panel variant, ai-prompt-input docked, ai-mark, ai-spark), so both prototypes show the same assistant */
+function aipIc(n,c){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color'+(c?' '+c:'')+'">'+n+'</mat-icon>'}
+var AIP_STARS={big:[9.1,11.85,6.8],top:[17.8,5.95,3.6],low:[17.8,17.75,3.6]},aipN=0;
+function aipSp(cx,cy,r,w,tip){w=w==null?.55:w;tip=tip==null?.1:tip;var f=function(p){return p[0].toFixed(2)+" "+p[1].toFixed(2)},inner=r*w,T=[],C=[],i;
+  for(i=0;i<4;i++){var a=i*90*Math.PI/180;T.push([cx+r*Math.sin(a),cy-r*Math.cos(a)]);var b=(i*90+45)*Math.PI/180,d=2*inner-r/Math.SQRT2;C.push([cx+d*Math.sin(b),cy-d*Math.cos(b)])}
+  var al=function(p0,c,p2,t){return [(1-t)*(1-t)*p0[0]+2*(1-t)*t*c[0]+t*t*p2[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*c[1]+t*t*p2[1]]},A=[],B=[];
+  for(i=0;i<4;i++){var n=(i+1)%4;A[i]=al(T[i],C[i],T[n],tip);B[n]=al(T[i],C[i],T[n],1-tip)}
+  var s="M"+f(A[0]);for(i=0;i<4;i++){var n2=(i+1)%4;s+="Q"+f(C[i])+" "+f(B[n2])+"Q"+f(T[n2])+" "+f(A[n2])}return s+"Z"}
+function aipSt(k,w,t){var v=AIP_STARS[k];return aipSp(v[0],v[1],v[2],w,t)}
+function aipSpark(){var id="epAipInk"+(++aipN),ph=-(Date.now()%8000),pin=function(k){return [aipSt(k),aipSt(k,.51),aipSt(k),aipSt(k,.51),aipSt(k)]};
+  var parts=[[[aipSt("big"),aipSt("big",.61,.14),aipSt("big")],ph],[pin("top"),ph],[pin("low"),ph+2000]];
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="22" y2="22"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs>'+
+    parts.map(function(p){var fr=p[0];return '<path d="'+fr[0]+'" fill="url(#'+id+')"><animate attributeName="d" dur="8000ms" repeatCount="indefinite" calcMode="spline" begin="'+p[1]+'ms" keyTimes="'+fr.map(function(_,i){return (i/(fr.length-1)).toFixed(3)}).join(";")+'" keySplines="'+fr.slice(1).map(function(){return "0.42 0 0.58 1"}).join(";")+'" values="'+fr.join(";")+'"/></path>'}).join("")+'</svg>'}
+function aipGlyph(){var id="epAipG"+(++aipN);return '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="22" y2="22"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path fill="url(#'+id+')" d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>'}
+function aipMark(sz){return '<span class="tb-mk'+(sz>=44?' lg':'')+'" style="--m:'+sz+'px" aria-hidden="true">'+(sz>=44?aipSpark():aipGlyph())+'</span>'}
+function aiHtml(){var w=tbWelcome(),msgs=window.__epAiMsgs||[],fl=aiFloat(),el=$("#epAi"),full=!!(el&&el.classList.contains("full"));
+  var body=msgs.length?'<div class="eg-aip-log">'+msgs.map(function(m){return m[0]==="user"?'<div class="eg-aip-user"><div class="msg">'+m[1]+'</div></div>':'<div class="eg-aip-bot">'+aipMark(24)+'<div>'+m[1]+'</div></div>'}).join("")+'</div>':
+    '<div class="eg-aip-new">'+aipMark(44)+'<h3>'+q(w.t)+'</h3><p>'+q(w.l)+'</p>'+(w.x.length?'<div class="eg-aip-prompts" role="list">'+w.x.map(function(x){return '<button type="button" class="eg-aip-prompt" role="listitem" data-aia="ask" data-msg="'+q(x[1])+'">'+aipIc("chat_bubble_outline")+'<span>'+q(x[0])+'</span>'+aipIc("arrow_upward","go")+'</button>'}).join("")+'</div>':'')+'</div>';
+  var ghost=msgs.length?"Add something, or ask what happened…":(w.s||"Ask about your devices, dashboards and alarms, or connect something new…");
+  return (fl||full?'':'<div class="eg-aip-grip" title="Drag to resize · double-click to reset"></div>')+
+    '<header class="eg-aip-head" title="'+(fl?'Drag to move':'')+'">'+aipMark(32)+'<span class="eg-aip-name">'+(msgs.length?String(msgs[0][1]).replace(/<[^>]+>/g,"").slice(0,40):"New chat")+'</span><div class="eg-aip-acts">'+
+      '<button type="button" class="eg-aip-ib more" title="Chats and this chat" data-aia="menu">'+aipIc("more_vert")+'</button>'+
+      (fl?'':'<button type="button" class="eg-aip-ib" title="'+(full?'Exit full screen':'Open full screen')+'" data-aia="full">'+aipIc(full?"fullscreen_exit":"fullscreen")+'</button>')+
+      (full?'':'<button type="button" class="eg-aip-ib" title="Close" data-aia="close">'+aipIc("close")+'</button>')+'</div></header>'+
+    '<div class="eg-aip-body'+(msgs.length?'':' empty')+'">'+body+
+      '<div class="eg-aip-composer"><div class="eg-aip-cmp"><div class="eg-aip-row"><span class="eg-aip-chev" aria-hidden="true"></span>'+
+        '<div class="eg-aip-ghost" aria-hidden="true"><span>'+q(ghost)+'</span>'+(msgs.length||!w.s?'':'<kbd>Tab</kbd>')+'</div>'+
+        '<textarea rows="2" spellcheck="false" aria-label="Ask the assistant"></textarea>'+
+        '<button type="button" class="eg-aip-send" title="Send" data-aia="send"><svg viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><polyline points="9 10 4 15 9 20"/></svg></button></div>'+
+      '<div class="eg-aip-foot"><button type="button" class="eg-aip-tool" title="Add files">'+aipIc("attach_file")+'</button>'+
+        '<label class="eg-aip-auto'+(window.__epAiAuto?' on':'')+'" data-aia="auto" title="Approve every action without asking"><span class="track"><span class="knob">'+aipIc("bolt")+'</span></span><span class="label">Auto-approve</span></label>'+
+        '<span class="sp"></span><button type="button" class="eg-aip-tool" title="Keyboard shortcuts">'+aipIc("keyboard")+'</button></div></div></div></div>'}
 /* review 01.12: the AI button lives in the platform header (top toolbar), next to Fullscreen / Notifications */
 function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn" id="epAiTop" title="AI assistant" data-ep="ai">'+SPARK+'</button>');t=$("#epAiTop")}
   t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW())}
+window.aiW=function(){return aiW()};function aiW(){var m=$(".tb-main"),left=m?m.getBoundingClientRect().left:0,max=Math.max(320,innerWidth-left-560);return Math.max(320,Math.min(S.aiW||364,max))}
+/* docked = the platform's side panel: full height on the right, the whole page (top bar included) makes room; floating = a window you drag by its header */
 function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl=aiFloat();root.classList.toggle("ep-aion",on&&!fl);aiTopBtn();
-  if(S.aiW&&window.epAiMax&&S.aiW>epAiMax())S.aiW=epAiMax();document.documentElement.style.setProperty("--ep-aiw",(S.aiW||360)+"px");aiSplit(on&&!fl);if(window.epRelayout)epRelayout();
-  /* review 01.12: the assistant animates in and out (floating: fade + rise; docked: slides from the right while the content makes room) */
-  if(!on){if(el&&!el.classList.contains("ep-ai-leave")){el.classList.add("ep-ai-leave");setTimeout(function(){if(el.parentNode&&!S.ai)el.remove()},200)}return}
+  document.documentElement.style.setProperty("--ep-aiw",aiW()+"px");if(window.epRelayout)epRelayout();
+  if(!on){if(el&&!el.classList.contains("ep-ai-leave")){el.classList.add("ep-ai-leave");el.classList.remove("open");setTimeout(function(){if(el.parentNode&&!S.ai)el.remove()},420)}return}
   var fresh=!el||el.classList.contains("ep-ai-leave");if(el&&el.classList.contains("ep-ai-leave"))el.remove();
-  if(fresh){el=document.createElement("aside");el.id="epAi";document.body.appendChild(el)}
-  el.className="ep-ai "+(fl?"ep-aifloat":"ep-aidock")+(S.rad==="12"?" ep-r12-ai":"")+(fresh?" ep-ai-enter":"");if(fresh)setTimeout(function(){el.classList.remove("ep-ai-enter")},260);if(!fl){el.style.left="";el.style.top=""}
-  if(window.__epAiKey!==S.ent+"/"+S.row){window.__epAiMsgs=[];window.__epAiKey=S.ent+"/"+S.row}
+  if(fresh){el=document.createElement("aside");el.id="epAi";el.setAttribute("aria-label","AI Assistant");document.body.appendChild(el)}
+  var wasOpen=!fresh&&el.classList.contains("open");
+  el.className="eg-aip"+(fl?" ep-aipfloat":"")+(fl&&S.rad==="12"?" ep-r12-ai":"")+(wasOpen?" open":"");if(!fl){el.style.left="";el.style.top=""}
+  if(window.__epAiKey!==S.ent+"/"+S.row+"/"+S.screen){window.__epAiMsgs=[];window.__epAiKey=S.ent+"/"+S.row+"/"+S.screen}
   el.innerHTML=aiHtml();$$(".ep-aibtn").forEach(function(b){b.classList.toggle("on",on)});
-  if(fl){if(S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1]);else aiPlace(innerWidth-el.offsetWidth-24,innerHeight-el.offsetHeight-88)}}
+  if(fl){if(S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1]);else aiPlace(innerWidth-el.offsetWidth-24,innerHeight-el.offsetHeight-88)}
+  if(!wasOpen){void el.offsetWidth;el.classList.add("open")}}
 /* drag by the header (floating only) */
 (function(){var st=null;
-  document.addEventListener("pointerdown",function(ev){var h=ev.target.closest&&ev.target.closest("#epAi.ep-aifloat .ep-aihead");if(!h||ev.target.closest("button"))return;var el=$("#epAi"),r=el.getBoundingClientRect();st={dx:ev.clientX-r.left,dy:ev.clientY-r.top};el.classList.add("dragging");ev.preventDefault()});
+  document.addEventListener("pointerdown",function(ev){var h=ev.target.closest&&ev.target.closest("#epAi.ep-aipfloat .eg-aip-head");if(!h||ev.target.closest("button"))return;var el=$("#epAi"),r=el.getBoundingClientRect();st={dx:ev.clientX-r.left,dy:ev.clientY-r.top};el.classList.add("dragging");ev.preventDefault()});
   document.addEventListener("pointermove",function(ev){if(st)aiPlace(ev.clientX-st.dx,ev.clientY-st.dy)});
   document.addEventListener("pointerup",function(){if(!st)return;var el=$("#epAi"),r=el.getBoundingClientRect();S.aiPos=[Math.round(r.left),Math.round(r.top)];save();st=null;el.classList.remove("dragging")});
   addEventListener("resize",function(){var el=$("#epAi");if(el&&aiFloat()&&S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1])})})();
-function aiSend(text){text=(text||"").trim();if(!text)return;var r=rec(),e=E(),d=new Date(),hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);window.__epAiMsgs=(window.__epAiMsgs||[]).concat([["user",q(text),hm],["bot","Looking at <b>"+q(r.n)+"</b> ("+e.name.toLowerCase()+") … In the prototype the assistant doesn't answer — this shows where the conversation goes."]]);
-  var el=$("#epAi");if(el){el.innerHTML=aiHtml();var m=$(".ai-chat-body",el);m.scrollTop=m.scrollHeight}}
+function aiRe(){var el=$("#epAi");if(!el)return;el.innerHTML=aiHtml();var b=$(".eg-aip-body",el);if(b&&(window.__epAiMsgs||[]).length)b.scrollTop=b.scrollHeight}
+function aiSend(text){text=(text||"").trim();if(!text)return;var r=rec(),e=E();window.__epAiMsgs=(window.__epAiMsgs||[]).concat([["user",q(text)],["bot","Looking at <b>"+q(S.screen==="list"?e.name:r.n)+"</b> ("+e.name.toLowerCase()+") … In the prototype the assistant doesn't answer — this shows where the conversation goes."]]);aiRe()}
 document.addEventListener("click",function(ev){var o=ev.target.closest&&ev.target.closest(".ep-ai-o");if(o&&NEW()){ev.stopPropagation();S.ai=1;save();renderAI();return}});
-document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epAi [data-aia]");if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-aia");
-  if(k==="new"){window.__epAiMsgs=[];$("#epAi").innerHTML=aiHtml();return}
-  if(k==="mode"){S.aiMode=aiFloat()?"dock":"float";save();var keep=window.__epAiMsgs;renderAI();window.__epAiMsgs=keep;$("#epAi").innerHTML=aiHtml();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50);return}
-  if(k==="min"||k==="close"){if(k==="close")window.__epAiMsgs=[];S.ai=0;save();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50);return}
-  if(k==="sug"){aiSend(t.textContent);return}
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epAi [data-aia]"),menu=$("#epAi .eg-aip-menu");
+  if(menu&&!(ev.target.closest&&ev.target.closest(".eg-aip-menu"))&&!(t&&t.getAttribute("data-aia")==="menu"))menu.remove();
+  if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-aia"),el=$("#epAi");
+  if(k==="menu"){if(menu){menu.remove();return}$(".eg-aip-head",el).insertAdjacentHTML("beforeend",'<div class="eg-aip-menu"><button type="button" data-aia="new">'+aipIc("add")+'New chat</button><button type="button" data-aia="none">'+aipIc("history")+'All chats</button><button type="button" data-aia="mode">'+aipIc(aiFloat()?"view_sidebar":"picture_in_picture")+(aiFloat()?'Dock to the side':'Open as a window')+'</button></div>');return}
+  if(k==="none"){if(menu)menu.remove();return}
+  if(k==="new"){window.__epAiMsgs=[];aiRe();return}
+  if(k==="mode"){S.aiMode=aiFloat()?"dock":"float";save();var keep=window.__epAiMsgs;el.remove();renderAI();window.__epAiMsgs=keep;aiRe();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},420);return}
+  if(k==="full"){var on=!el.classList.contains("full"),m=$(".tb-main");if(on){el.style.left=(m?m.getBoundingClientRect().left:0)+"px";el.style.width="auto"}else{el.style.left="";el.style.width=""}el.classList.toggle("full",on);aiRe();return}
+  if(k==="close"){window.__epAiMsgs=[];el.classList.remove("full");el.style.left="";el.style.width="";S.ai=0;save();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},420);return}
   if(k==="ask"){aiSend(t.getAttribute("data-msg"));return}
-  if(k==="send"){var ta=$("#epAi textarea");aiSend(ta&&ta.value);return}},true);
-document.addEventListener("keydown",function(ev){var ta=ev.target.closest&&ev.target.closest("#epAi textarea");if(!ta)return;
-  if(ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();aiSend(ta.value);return}
-  var g=$("#epAi .composer-ghost span");if(ev.key==="Tab"&&g&&!ta.value){ev.preventDefault();ta.value=g.textContent;ta.dispatchEvent(new Event("input",{bubbles:true}))}});
-/* platform composer: ghost suggestion hides while typing, send lights up when there is text */
-document.addEventListener("input",function(ev){var ta=ev.target.closest&&ev.target.closest("#epAi textarea");if(!ta)return;var c=ta.closest(".tb-ai-composer"),has=!!ta.value.trim();
-  c.classList.toggle("has-text",!!ta.value);var g=$(".composer-ghost",c);if(g)g.style.display=ta.value?"none":"";var b=$(".composer-send",c);if(b)b.disabled=!has});
-/* the platform loads Material Icons Round for the assistant */
-(function(){if(document.querySelector('link[data-tbround]'))return;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/icon?family=Material+Icons+Round";l.setAttribute("data-tbround","");document.head.appendChild(l)})();
-
-/* review 01.12: a splitter (three dots) between the docked assistant and the content changes the assistant's width */
-function aiSplit(on){var sp=$("#epAiSplit");if(!on){if(sp)sp.remove();return}
-  if(!sp){sp=document.createElement("div");sp.id="epAiSplit";sp.className="ep-aisplit";sp.title="Drag to resize · double-click to reset";document.body.appendChild(sp);
-    var st=null;sp.addEventListener("pointerdown",function(ev){st={x:ev.clientX,w:S.aiW||360};sp.setPointerCapture(ev.pointerId);document.querySelector(".tb-root").classList.add("ep-airesizing");ev.preventDefault()});
-    sp.addEventListener("pointermove",function(ev){if(!st)return;var w=Math.round(Math.max(300,Math.min(window.epAiMax?epAiMax():720,st.w+(st.x-ev.clientX))));S.aiW=w;document.documentElement.style.setProperty("--ep-aiw",w+"px");if(window.epRelayout)epRelayout()});
-    sp.addEventListener("pointerup",function(){if(!st)return;st=null;save();document.querySelector(".tb-root").classList.remove("ep-airesizing");try{dispatchEvent(new Event("resize"))}catch(e){}});
-    sp.addEventListener("dblclick",function(){S.aiW=0;save();document.documentElement.style.setProperty("--ep-aiw","360px")})}}
-
-addEventListener("resize",function(){if(S.ai&&!aiFloat()&&S.aiW&&window.epAiMax&&S.aiW>epAiMax()){S.aiW=epAiMax();document.documentElement.style.setProperty("--ep-aiw",S.aiW+"px")}});
+  if(k==="send"){var ta=$("#epAi textarea");aiSend(ta&&ta.value);return}
+  if(k==="auto"){ev.preventDefault();window.__epAiAuto=!window.__epAiAuto;t.classList.toggle("on",!!window.__epAiAuto);return}},true);
+document.addEventListener("input",function(ev){var ta=ev.target.closest&&ev.target.closest("#epAi textarea");if(ta)ta.closest(".eg-aip-cmp").classList.toggle("has-text",!!ta.value.trim())});
+document.addEventListener("keydown",function(ev){var ta=ev.target.closest&&ev.target.closest("#epAi textarea");if(!ta)return;var w=tbWelcome();
+  if(ev.key==="Tab"&&!ta.value&&!(window.__epAiMsgs||[]).length&&w.s){ev.preventDefault();ta.value=w.s;ta.closest(".eg-aip-cmp").classList.add("has-text");return}
+  if(ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();aiSend(ta.value)}});
+/* resize by the grip on the panel's left edge; double-click resets to 364px */
+(function(){var st=null;
+  document.addEventListener("pointerdown",function(ev){var g=ev.target.closest&&ev.target.closest("#epAi .eg-aip-grip");if(!g)return;st={x:ev.clientX,w:aiW()};$("#epAi").classList.add("resizing");$(".tb-root").classList.add("ep-airesizing");ev.preventDefault()});
+  document.addEventListener("pointermove",function(ev){if(!st)return;var m=$(".tb-main"),left=m?m.getBoundingClientRect().left:0,max=Math.min(window.epAiMax?epAiMax():720,innerWidth-left-560);
+    S.aiW=Math.round(Math.max(320,Math.min(max,st.w+(st.x-ev.clientX))));document.documentElement.style.setProperty("--ep-aiw",S.aiW+"px");if(window.epRelayout)epRelayout()});
+  document.addEventListener("pointerup",function(){if(!st)return;st=null;save();$("#epAi").classList.remove("resizing");$(".tb-root").classList.remove("ep-airesizing");try{dispatchEvent(new Event("resize"))}catch(e){}});
+  document.addEventListener("dblclick",function(ev){if(ev.target.closest&&ev.target.closest("#epAi .eg-aip-grip")){S.aiW=0;save();document.documentElement.style.setProperty("--ep-aiw","364px");if(window.epRelayout)epRelayout()}})})();
+addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentElement.style.setProperty("--ep-aiw",aiW()+"px")}});
