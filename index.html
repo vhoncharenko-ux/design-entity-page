@@ -9450,7 +9450,6 @@ html body .tb-root.ep-new .ep-tbl mat-cell .ep-gwic{display:block!important;font
 .tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .tb-entity-table-content{min-width:0!important;max-width:100%!important}
 /* review 02.12: G · All — the action buttons wrap onto a second row instead of hiding in ⋮; the tab row keeps every tab and scrolls */
 .tb-root.ep-new .epe-bar:has(.epe-btn){flex-wrap:wrap;row-gap:8px}
-.tb-root.ep-vg .ep2-tabs{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}
 .tb-root .ep2-tabs::-webkit-scrollbar{display:none}
 .tb-root .ep2-tabs a[data-gtab]{flex:none}
 /* review 02.12: dragging a splitter or the AI edge follows the pointer at once — no eased catch-up while resizing */
@@ -9486,16 +9485,28 @@ html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2
 /* review 02.12: no Fullscreen button in the platform header (new versions) */
 .tb-root.ep-new .tb-main-toolbar .mat-toolbar-tools>button[title="Fullscreen"]{display:none!important}
 /* review 02.12: edit mode — the section header is tinted; inputs have the search field's radius; Cancel / Save / Edit like every new-style button (28px, 8px radius) */
-.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sec.editing>.epd-sech{background:rgba(0,105,92,.06)!important}
+/* edit mode header as in the Edge prototype: the green bar of the selection state, "Edit mode" with a pencil at the end, the Edit button hidden */
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sec.editing>.epd-sech{background:#00695c!important;color:#fff!important;transition:background .2s}
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sec.editing>.epd-sech>span{color:#fff!important}
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sec.editing>.epd-sech>.epd-edit{display:none!important}
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sec.editing>.epd-sech::after{content:"Edit mode";margin-left:auto;padding-left:18px;font:400 12px/16px Roboto,sans-serif;letter-spacing:.2px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") left center/14px no-repeat}
 .tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-v :is(input,textarea,select,.ep-sel){border-radius:4px!important}
 .tb-root.ep-new :is(#egDrawer,.eg-pagecard) :is(.epd-sfoot,.epd-sech) .mdc-button{height:28px!important;min-height:28px!important;border-radius:8px!important;padding:0 12px!important;font-size:13px!important}
 .tb-root.ep-new.ep-btnplat :is(#egDrawer,.eg-pagecard) :is(.epd-sfoot,.epd-sech) .mdc-button{border-radius:4px!important}
 /* review 02.12: status text 500 */
 .tb-root .status,.tb-root .ep-st,.tb-root .epd-st{font-weight:500!important}
-/* review 02.12: list rows — the grey fill is the pressed state; the open (selected) row keeps no fill */
-html body .tb-root.ep-new .ep-tbl mat-row.selected,html body .tb-root.ep-new .ep-tbl mat-row.selected mat-cell{background:transparent!important}
-html body .tb-root.ep-new .ep-tbl mat-row.selected:hover,html body .tb-root.ep-new .ep-tbl mat-row.selected:hover mat-cell{background:rgba(0,0,0,.04)!important}
-html body .tb-root.ep-new .ep-tbl mat-row:is(:active,.ep-press),html body .tb-root.ep-new .ep-tbl mat-row:is(:active,.ep-press) mat-cell{background:#e9e9e9!important}
+/* review 02.12: selection as on the platform — checked rows get no fill; while anything is checked the table toolbar
+   turns into the green selection bar ("N devices selected" + bulk actions). The grey fill stays for the row open in details. */
+html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected),html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected) mat-cell{background:transparent!important}
+html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected):hover,html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected):hover mat-cell{background:rgba(0,0,0,.04)!important}
+.eg-screen[data-eg="list"] .mat-mdc-table-toolbar{position:relative}
+.ep-selbar{position:absolute;inset:0;z-index:3;display:flex;align-items:center;gap:4px;padding:0 8px 0 24px;background:#00695c;color:#fff;font:500 16px/24px Roboto,sans-serif;animation:epCin var(--ep-dur-in,.28s) var(--ep-ease,ease) both}
+.ep-selbar .flex-1{flex:1}
+.ep-selbar .mdc-icon-button{color:#fff!important}
+.ep-selbar .mdc-icon-button .mat-icon{color:#fff!important}
+/* review 02.12: on the full details page the details don't stretch — 800px at most, centred (tables keep the full width) */
+html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.epf-card,.ep2-subs,.ep-form){max-width:800px!important;width:100%!important;align-self:center!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+html body .tb-root.ep-new.ep-bodyc.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe)>.ep2-subs{max-width:none!important;margin:12px 16px 0!important}
 </style>
 </head>
 <body>
@@ -10228,7 +10239,7 @@ function renderList(){var e=E();
   function cell(k,h,p){return '<mat-cell class="mat-mdc-cell mdc-data-table__cell mat-column-'+k+(p?' '+p:'')+'">'+h+'</mat-cell>'}
   var rows=e.rows.map(function(r,i){if(hasGroups()&&S.grp&&(r.gr||[]).indexOf(S.grp)<0)return "";return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c,ci){var h=cellHtml(c,r);/* review 02.12: plain text is clipped to two lines, the full value is in the tooltip */if(h&&String(h).indexOf("<")<0)h='<span class="ep-clip" title="'+String(h).replace(/"/g,"&quot;")+'">'+h+'</span>';return cell(c[0],h,prio(c,ci))}).join("")+
     cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-rmore" title="More actions" data-menu="rowacts">'+mi("more_vert")+'</button></div>',"ep-p3")+'</mat-row>'}).join("");
-  $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';fitCols(); /* review 02.12: columns are fitted in the same frame as the render, so a click never flashes the table down to one column */
+  $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';fitCols();setTimeout(selBar,0); /* review 02.12: columns are fitted in the same frame as the render, so a click never flashes the table down to one column */
   var nv=hasGroups()&&S.grp?e.rows.filter(function(r){return (r.gr||[]).indexOf(S.grp)>=0}).length:e.rows.length;$("#epRange").textContent=(nv?"1 – "+nv:"0")+" of "+nv}
 
 /* ================================================================
@@ -10432,7 +10443,6 @@ function renderPage2(r){var p=$("#epPage"),v=V(),h=head2(r,true)+summary2(r);
   p.innerHTML=h;$(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",v)}
 /* one row of tabs, no scroll: what doesn't fit goes into More ▾ (Carbon / SAP overflow) */
 function fitTabs(){window.__epHid=[];$$(".ep2-tabs").forEach(function(nav){var links=$$("a[data-gtab]",nav),more=$(".ep2-moretab",nav);if(more)more.remove();links.forEach(function(a){a.style.display=""});
-  if(V()==="g"){var act=$("a.active",nav);if(act&&act.scrollIntoView)nav.scrollLeft=Math.max(0,act.offsetLeft-nav.clientWidth/2+act.offsetWidth/2);return} /* G keeps every tab; the row scrolls */
   if(nav.scrollWidth<=nav.clientWidth+1)return;
   var m=document.createElement("a");m.className="ep2-moretab";m.setAttribute("data-menu","tabs");m.innerHTML='More'+mi("arrow_drop_down");nav.appendChild(m);
   var act=links.filter(function(a){return a.classList.contains("active")})[0];
@@ -10560,7 +10570,7 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
 function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" onclick="window.open(location.href.split(\'#\')[0]+\'#page\',\'_blank\')">'+mi("open_in_new")+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" onclick="window.open(location.href.split(\'#\')[0]+\'#page\',\'_blank\')">'+mi("tab")+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
@@ -11046,9 +11056,13 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
 (function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});
   function arm(){var b=$('.eg-screen[data-eg="list"] .tb-entity-table-content');if(b)ro.observe(b)}
   if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
-/* review 02.12: pressed list row — grey while the pointer is down (the open row itself has no fill) */
-window.addEventListener("pointerdown",function(ev){var r=ev.target.closest&&ev.target.closest("#egTable mat-row");if(!r||ev.target.closest(".mat-column-select,.mat-column-actions"))return;r.classList.add("ep-press");
-  var off=function(){r.classList.remove("ep-press");removeEventListener("pointerup",off,true);removeEventListener("pointercancel",off,true)};addEventListener("pointerup",function(){setTimeout(off,120)},true);addEventListener("pointercancel",off,true)},true);
+/* review 02.12: selection bar — while rows are checked the list toolbar becomes the platform's green "N selected" bar */
+function selBar(){var tb=$('.eg-screen[data-eg="list"] .mat-mdc-table-toolbar');if(!tb)return;var n=$$("#egTable mat-row.eg-rowchk").length,bar=$(".ep-selbar",tb),e=E();
+  if(!n){if(bar)bar.remove();return}
+  var lbl=n+" "+(n===1?e.name.toLowerCase():e.title.toLowerCase())+" selected";
+  if(!bar){tb.insertAdjacentHTML("beforeend",'<div class="ep-selbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=$(".ep-selbar",tb)}
+  $(".ep-selt",bar).textContent=lbl}
+document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#egTable mat-checkbox"))setTimeout(selBar,0)});
 })();
 
 

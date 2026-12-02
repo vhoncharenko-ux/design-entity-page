@@ -114,7 +114,7 @@ function renderList(){var e=E();
   function cell(k,h,p){return '<mat-cell class="mat-mdc-cell mdc-data-table__cell mat-column-'+k+(p?' '+p:'')+'">'+h+'</mat-cell>'}
   var rows=e.rows.map(function(r,i){if(hasGroups()&&S.grp&&(r.gr||[]).indexOf(S.grp)<0)return "";return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c,ci){var h=cellHtml(c,r);/* review 02.12: plain text is clipped to two lines, the full value is in the tooltip */if(h&&String(h).indexOf("<")<0)h='<span class="ep-clip" title="'+String(h).replace(/"/g,"&quot;")+'">'+h+'</span>';return cell(c[0],h,prio(c,ci))}).join("")+
     cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-rmore" title="More actions" data-menu="rowacts">'+mi("more_vert")+'</button></div>',"ep-p3")+'</mat-row>'}).join("");
-  $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';fitCols(); /* review 02.12: columns are fitted in the same frame as the render, so a click never flashes the table down to one column */
+  $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';fitCols();setTimeout(selBar,0); /* review 02.12: columns are fitted in the same frame as the render, so a click never flashes the table down to one column */
   var nv=hasGroups()&&S.grp?e.rows.filter(function(r){return (r.gr||[]).indexOf(S.grp)>=0}).length:e.rows.length;$("#epRange").textContent=(nv?"1 – "+nv:"0")+" of "+nv}
 
 /* ================================================================
@@ -400,9 +400,13 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
 (function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});
   function arm(){var b=$('.eg-screen[data-eg="list"] .tb-entity-table-content');if(b)ro.observe(b)}
   if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
-/* review 02.12: pressed list row — grey while the pointer is down (the open row itself has no fill) */
-window.addEventListener("pointerdown",function(ev){var r=ev.target.closest&&ev.target.closest("#egTable mat-row");if(!r||ev.target.closest(".mat-column-select,.mat-column-actions"))return;r.classList.add("ep-press");
-  var off=function(){r.classList.remove("ep-press");removeEventListener("pointerup",off,true);removeEventListener("pointercancel",off,true)};addEventListener("pointerup",function(){setTimeout(off,120)},true);addEventListener("pointercancel",off,true)},true);
+/* review 02.12: selection bar — while rows are checked the list toolbar becomes the platform's green "N selected" bar */
+function selBar(){var tb=$('.eg-screen[data-eg="list"] .mat-mdc-table-toolbar');if(!tb)return;var n=$$("#egTable mat-row.eg-rowchk").length,bar=$(".ep-selbar",tb),e=E();
+  if(!n){if(bar)bar.remove();return}
+  var lbl=n+" "+(n===1?e.name.toLowerCase():e.title.toLowerCase())+" selected";
+  if(!bar){tb.insertAdjacentHTML("beforeend",'<div class="ep-selbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=$(".ep-selbar",tb)}
+  $(".ep-selt",bar).textContent=lbl}
+document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#egTable mat-checkbox"))setTimeout(selBar,0)});
 })();
 
 
