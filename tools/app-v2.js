@@ -43,6 +43,7 @@ function menuItems(kind){var am=actModel();
   if(kind==="manage"){var own=am.mng.filter(function(a){return /owner and groups/.test(a)}),oth=am.mng.filter(function(a){return !/owner and groups/.test(a)});
     return oth.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}).concat(own.length&&oth.length?["-"]:[]).concat(own.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}))}
   if(kind==="more")return am.more.map(function(a){return {t:sc(a)}}).concat(am.del.length?["-"]:[]).concat(am.del.map(function(a){return {t:sc(a),danger:1}}));
+  if(kind==="rowacts"){var ra=E().racts,nd=ra.filter(function(a){return !/^Delete/.test(a[1])}),dl=ra.filter(function(a){return /^Delete/.test(a[1])});return nd.map(function(a){return {t:a[1]}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:a[1],danger:1}}))}
   if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});if(kind==="moreD")return menuD();if(kind==="moreE")return menuE();return []}
 /* review 27.11: the entity type is a caption, not a pill; only statuses are pills */
 function chipsFor(r){var e=E(),h='<span class="ep2-cap">'+e.name+'</span>';
@@ -243,7 +244,7 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
 function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" onclick="window.open(location.href.split(\'#\')[0]+\'#page\',\'_blank\')">'+mi("open_in_new")+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+

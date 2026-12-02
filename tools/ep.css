@@ -887,3 +887,33 @@ html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .epd-sec .epd-row:last-child{border-bottom:0!important}
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .epd-sec .ep-args{margin:0!important;border-left:0!important;border-right:0!important;border-radius:0!important}
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .tb-toggle-header{background:#fff}
+/* review 02.12: row actions fold into ⋮ when they don't fit; the ⋮ is hidden while every action fits */
+.tb-root .ep-tbl .ep-racts .ep-rmore{display:none!important}
+.tb-root.ep-new .ep-tbl.ep-actfold .ep-racts>button:not(.ep-rmore){display:none!important}
+.tb-root.ep-new .ep-tbl.ep-actfold .ep-racts>.ep-rmore{display:inline-flex!important}
+html body .tb-root.ep-new .ep-tbl.ep-actfold .mat-column-actions{width:56px!important;min-width:56px!important;max-width:56px!important}
+/* review 02.12: no icons in front of section titles in the details (General, Credentials …) */
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sech>mat-icon:first-child{display:none!important}
+/* review 02.12: Grey + cards only for Details / Overview — a tab that is a table stays white and edge to edge */
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe){background:#fff!important;padding:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>.eg-tdframe{border:0!important;border-radius:0!important;margin:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe)>.ep2-subs{margin:12px 16px 0!important}
+/* review 02.12: side navigation items (C · Side nav) look like buttons — inset from the sides, the buttons' radius, tinted when active (the tab row stays as tabs) */
+.tb-root.ep-new .ep2-vnav{padding:8px!important;box-sizing:border-box}
+.tb-root.ep-new .ep2-vnav a{border-left:0!important;border-radius:8px!important;margin:0 0 2px!important;padding:0 12px!important;height:36px!important;transition:background-color var(--ep-dur-fast,.15s) ease}
+.tb-root.ep-new.ep-btnplat .ep2-vnav a{border-radius:4px!important}
+.tb-root.ep-new .ep2-vnav a.active{background:rgba(0,105,92,.08)!important;color:#00695c!important}
+.tb-root.ep-new .ep2-vnav .ep2-vgrp{padding-left:12px!important}
+/* review 02.12: no Fullscreen button in the platform header (new versions) */
+.tb-root.ep-new .tb-main-toolbar .mat-toolbar-tools>button[title="Fullscreen"]{display:none!important}
+/* review 02.12: edit mode — the section header is tinted; inputs have the search field's radius; Cancel / Save / Edit like every new-style button (28px, 8px radius) */
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sec.editing>.epd-sech{background:rgba(0,105,92,.06)!important}
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-v :is(input,textarea,select,.ep-sel){border-radius:4px!important}
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) :is(.epd-sfoot,.epd-sech) .mdc-button{height:28px!important;min-height:28px!important;border-radius:8px!important;padding:0 12px!important;font-size:13px!important}
+.tb-root.ep-new.ep-btnplat :is(#egDrawer,.eg-pagecard) :is(.epd-sfoot,.epd-sech) .mdc-button{border-radius:4px!important}
+/* review 02.12: status text 500 */
+.tb-root .status,.tb-root .ep-st,.tb-root .epd-st{font-weight:500!important}
+/* review 02.12: list rows — the grey fill is the pressed state; the open (selected) row keeps no fill */
+html body .tb-root.ep-new .ep-tbl mat-row.selected,html body .tb-root.ep-new .ep-tbl mat-row.selected mat-cell{background:transparent!important}
+html body .tb-root.ep-new .ep-tbl mat-row.selected:hover,html body .tb-root.ep-new .ep-tbl mat-row.selected:hover mat-cell{background:rgba(0,0,0,.04)!important}
+html body .tb-root.ep-new .ep-tbl mat-row:is(:active,.ep-press),html body .tb-root.ep-new .ep-tbl mat-row:is(:active,.ep-press) mat-cell{background:#e9e9e9!important}

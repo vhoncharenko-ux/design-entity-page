@@ -14,13 +14,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v3"; /* review 02.12: new key — everyone starts from the current defaults, old saved settings are ignored */
-var DEF={ent:"device",preset:"1",ver:"g",pver:"g",gaDef:1,pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"flat",fDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",preset:"1",ver:"g",pver:"g",gaDef:1,body:"cards",bcDef:1,pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"flat",fDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} if(!S.bcDef){S.body="cards";S.bcDef=1} /* review 02.12: Grey + cards is the default content */ if(location.hash==="#page"){S.screen="page";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}} /* "Open in a new tab" opens the details page */ /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){applyStress();return ENT[S.ent]}
@@ -113,7 +113,7 @@ function renderList(){var e=E();
     '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-actions ep-p3" style="width:'+(e.racts.length*40+16)+'px!important"></mat-header-cell></mat-header-row>';
   function cell(k,h,p){return '<mat-cell class="mat-mdc-cell mdc-data-table__cell mat-column-'+k+(p?' '+p:'')+'">'+h+'</mat-cell>'}
   var rows=e.rows.map(function(r,i){if(hasGroups()&&S.grp&&(r.gr||[]).indexOf(S.grp)<0)return "";return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c,ci){var h=cellHtml(c,r);/* review 02.12: plain text is clipped to two lines, the full value is in the tooltip */if(h&&String(h).indexOf("<")<0)h='<span class="ep-clip" title="'+String(h).replace(/"/g,"&quot;")+'">'+h+'</span>';return cell(c[0],h,prio(c,ci))}).join("")+
-    cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'</div>',"ep-p3")+'</mat-row>'}).join("");
+    cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-rmore" title="More actions" data-menu="rowacts">'+mi("more_vert")+'</button></div>',"ep-p3")+'</mat-row>'}).join("");
   $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';fitCols(); /* review 02.12: columns are fitted in the same frame as the render, so a click never flashes the table down to one column */
   var nv=hasGroups()&&S.grp?e.rows.filter(function(r){return (r.gr||[]).indexOf(S.grp)>=0}).length:e.rows.length;$("#epRange").textContent=(nv?"1 – "+nv:"0")+" of "+nv}
 
@@ -357,7 +357,7 @@ function renderControls(){
   var okv=S.screen==="page"?PAGEV:PANELV;$$('[data-pd="ver"]').forEach(function(x){x.style.display=okv.indexOf(x.getAttribute("data-val"))>=0?"":"none"});
   var ps=$(".ep-pstyle");if(ps)ps.style.display=panel&&NEW()?"":"none";var rs=$(".ep-rstyle");if(rs)rs.style.display=NEW()?"":"none";var gv=$(".ep-gview");if(gv)gv.style.display=NEW()?"":"none";var bs=$(".ep-bstyle");if(bs)bs.style.display=NEW()?"":"none";var ls=$(".ep-lstyle");if(ls)ls.style.display=NEW()?"":"none";var bs2=$(".ep-bstyle2");if(bs2)bs2.style.display=NEW()?"":"none";if(ps&&S.layout==="flat")ps.style.display="none";var vn=$(".ep-vnote");if(vn){vn.textContent=panel?"C changes only the details page.":"D is a side panel variant.";vn.style.display=""}
   var el=$("#epEntLbl");if(el)el.textContent=E().name;var eb=$(".ep-entbtn");if(eb)eb.classList.toggle("on",!!S.entOpen);
-  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";if(k==="btn")cv=S.btn||"8";if(k==="layout")cv=S.layout||"flat";if(k==="body")cv=S.body||"plain";if(k==="data")cv=S.data||"normal";if(k==="gview")cv=S.gview||"col";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";if(k==="btn")cv=S.btn||"8";if(k==="layout")cv=S.layout||"flat";if(k==="body")cv=S.body||"cards";if(k==="data")cv=S.data||"normal";if(k==="gview")cv=S.gview||"col";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
@@ -392,11 +392,17 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   e.cols.forEach(function(c){if(c[0]==="n"||c[0]==="st")order.push(c[0])});
   e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
   order.push("actions"); /* review 02.12: Created time never shows in the new versions — Name stays the first column at any width */
-  var used=0,show={};order.forEach(function(k,i){var w=k==="actions"?e.racts.length*40+16:(MIN[k]||150);if(i<1||used+w<=W){show[k]=1;used+=w}else W=-1});
+  /* review 02.12: the row actions never drop out — when they don't fit they fold into one ⋮ at the end of the row */
+  order=order.filter(function(k){return k!=="actions"});var full=e.racts.length*40+16,used=0,show={actions:1},W2=W-56;
+  order.forEach(function(k,i){var w=MIN[k]||150;if(i<1||used+w<=W2){show[k]=1;used+=w}else W2=-1});
+  t.classList.toggle("ep-actfold",e.racts.length>1&&used+full>W);
   $$("#egTable mat-header-cell, #egTable mat-cell").forEach(function(x){var m=(x.className.match(/mat-column-([a-z0-9]+)/i)||[])[1];if(!m||m==="select")return;x.classList.toggle("ep-hide",!show[m])})}
 (function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});
   function arm(){var b=$('.eg-screen[data-eg="list"] .tb-entity-table-content');if(b)ro.observe(b)}
   if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
+/* review 02.12: pressed list row — grey while the pointer is down (the open row itself has no fill) */
+window.addEventListener("pointerdown",function(ev){var r=ev.target.closest&&ev.target.closest("#egTable mat-row");if(!r||ev.target.closest(".mat-column-select,.mat-column-actions"))return;r.classList.add("ep-press");
+  var off=function(){r.classList.remove("ep-press");removeEventListener("pointerup",off,true);removeEventListener("pointercancel",off,true)};addEventListener("pointerup",function(){setTimeout(off,120)},true);addEventListener("pointercancel",off,true)},true);
 })();
 
 
