@@ -793,3 +793,12 @@ body.ep-flatbody .ep-ai.ep-aidock{border-left:4px solid #e6e6e6!important;box-si
 .tb-root.ep-flat.ep-split .ep-splitter{right:calc(var(--ep-dw,50%) - 6px)!important;margin-right:0!important}
 body.ep-flatbody .ep-aisplit{right:calc(var(--ep-aiw,360px) - 6px)!important}
 .tb-root.ep-flat.ep-split .ep-splitter::before{background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y,#e6e6e6!important}
+/* ================================================================
+   review 02.12: the assistant uses the platform's own chat panel (tbai.css). The window keeps the prototype's float / dock / minimize.
+   ================================================================ */
+#epAi.ep-ai{border-color:rgba(0,0,0,.08)}
+#epAi > tb-ai-chat{flex:1;min-height:0;height:100%}
+#epAi tb-ai-chat .art-cols,#epAi tb-ai-chat .ai-chat-col{height:100%}
+#epAi.ep-aifloat .ai-chat-head{cursor:grab;user-select:none}
+#epAi.ep-aifloat.dragging .ai-chat-head{cursor:grabbing}
+#epAi tb-ai-chat-messages .agent-body p{margin:0;font-size:var(--chat-line,14px);line-height:var(--chat-line-lh,20px);font-weight:400;color:var(--tb-ink,rgba(0,0,0,.87))}

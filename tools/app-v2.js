@@ -278,18 +278,75 @@ var AIBOT='<svg class="ep-aibot" viewBox="0 0 64 64" width="72" height="72" fill
 /* review 01.12: floating, movable window by default (as in Grafana Assistant); can be docked as a column on the right */
 function aiFloat(){return (S.aiMode||"float")==="float"}
 function aiPlace(x,y){var el=$("#epAi");if(!el)return;x=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x));y=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,y));el.style.left=x+"px";el.style.top=y+"px";return [x,y]}
-function aiHtml(){var r=rec(),sug=AISUG[S.ent]||["What can you do?"],msgs=window.__epAiMsgs||[];
-  var body=msgs.length?'<div class="ep-aimsgs">'+msgs.map(function(m){return '<div class="ep-aimsg '+m[0]+'">'+m[1]+'</div>'}).join("")+'</div>':
-    '<div class="ep-aiempty">'+AIBOT+'<div class="ep-aih">Hello! I\'m your AI Assistant</div><div class="ep-aip">I can help you set up and manage your Devices, Dashboards, Calculated Fields, Alarm Rules, and Notifications — just describe what you need, and I\'ll handle the rest.</div></div>';
-  var fl=aiFloat();
-  return '<div class="ep-aihead" title="'+(fl?'Drag to move':'')+'"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="New chat" data-ai="new">'+mi("add")+'</button><span class="ep-aisep"></span>'+
-    '<button class="ep-aititle" type="button">'+(msgs.length?q(String(msgs[0][1]).replace(/<[^>]+>/g,"")).slice(0,28)+(String(msgs[0][1]).length>28?'…':''):'New chat')+mi("expand_more")+'</button><span class="flex-1"></span>'+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(fl?'Dock to the side':'Float')+'" data-ai="mode">'+mi(fl?"view_sidebar":"picture_in_picture")+'</button>'+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Minimize" data-ai="min">'+mi("remove")+'</button>'+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ai="close">'+mi("close")+'</button></div>'+
-    '<div class="ep-aibody">'+body+'</div>'+
-    (msgs.length?'':'<div class="ep-aichips">'+sug.map(function(t){return '<button class="ep-aichip" data-ai="sug">'+t+'</button>'}).join("")+'</div>')+
-    '<div class="ep-aiinput"><textarea rows="2" placeholder="Describe what you\'d like to set up..."></textarea><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aisend" title="Send" data-ai="send">'+mi("send")+'</button></div>'}
+/* review 02.12: the assistant is the platform's own chat panel (ThingsBoard ui-ngx: tb-ai-chat variant="panel", docked) —
+   same markup, classes and compiled styles; welcome copy and examples per entity type come from its en_US locale */
+var TBW={device:{t:"Ask about {{name}}",l:"Its telemetry, alarms and settings, or what to set up next.",s:"How is this device doing?",x:[["Show its latest telemetry","Show the latest telemetry of this device."],["Set up an alarm","Set up an alarm rule for this device."],["Build its dashboard","Build a dashboard for this device."]]},
+  asset:{t:"Ask about {{name}}",l:"Its telemetry, alarms and calculated fields, or a dashboard for it.",s:"How is this asset doing?",x:[["Show its latest telemetry","Show the latest telemetry of this asset."],["Add a calculated field","Add a calculated field to this asset."],["Build its dashboard","Build a dashboard for this asset."]]},
+  deviceProfile:{t:"Ask about {{name}}",l:"Alarm rules and calculated fields for its devices.",s:"Set up an alarm rule for this device profile.",x:[["List its devices","Which devices use this profile?"],["Set up an alarm","Set up an alarm rule for this device profile."],["Add a calculated field","Add a calculated field to this device profile."]]},
+  assetProfile:{t:"Ask about {{name}}",l:"Alarm rules and calculated fields for its assets.",s:"Set up an alarm rule for this asset profile.",x:[["List its assets","Which assets use this profile?"],["Set up an alarm","Set up an alarm rule for this asset profile."]]},
+  customer:{t:"Ask about {{name}}",l:"Its users, what it can see, its devices and dashboards.",s:"Add a user to this customer",x:[["Add a user","Add a read-only user to this customer."],["Share a dashboard","Share a dashboard with this customer, with the devices it shows."],["List its devices","Which devices does this customer own?"]]},
+  user:{t:"Ask about {{name}}",l:"What this user can see and do, and the notifications it gets.",s:"What can this user see and do?",x:[["Check their access","What can this user see and do?"],["Notify this user","Notify this user when a critical alarm is raised."]]},
+  role:{t:"Ask about {{name}}",l:"What it allows, and who has it.",s:"What does this role allow, and who has it?",x:[["Explain it","What does this role allow, and who has it?"]]},
+  integration:{t:"Ask about {{name}}",l:"Connect devices through it.",s:"Help me connect a device through this integration.",x:[["Connect a device","Help me connect a device through this integration."]]},
+  converter:{t:"Ask about {{name}}",l:"Connect devices through an integration that uses it.",s:"Help me connect a device using this converter.",x:[["Connect a device","Help me connect a device using this converter."]]},
+  calcField:{t:"Ask about {{name}}",l:"What it computes, or how to change it.",s:"Explain this calculated field",x:[["Explain this field","Explain what this calculated field computes and from which keys."]]},
+  edge:{t:"Ask about {{name}}",l:"Its connection, what is assigned to it, and how to install or upgrade it.",s:"Is this edge connected, and is anything waiting to reach it?",x:[["Connection","Is this edge connected, and are any downlinks failing?"],["What it receives","What is assigned to this edge, and is anything missing?"],["Install it","How do I install this edge with Docker?"]]}};
+var TBWL={device:{t:"Ask about your devices",l:"Find devices, check how they are doing, or connect a new one.",s:"Which of my devices are inactive?",x:[["Find inactive devices","Which of my devices are inactive?"]]},
+  asset:{t:"Ask about your assets",l:"Their telemetry and alarms, or a dashboard to watch them.",s:"Build a dashboard for my assets.",x:[["Find assets with alarms","Which of my assets have active alarms?"],["Build a hierarchy","Create an asset for each of my buildings and put their devices under them."]]},
+  deviceProfile:{t:"Ask about your device profiles",l:"Alarm rules and calculated fields for the devices of a profile.",s:"Suggest alarm rules for my device profiles.",x:[["Find profiles without alarms","Which of my device profiles have no alarm rules?"]]},
+  assetProfile:{t:"Ask about your asset profiles",l:"Alarm rules and calculated fields for the assets of a profile.",s:"Suggest alarm rules for my asset profiles.",x:[["Find profiles without alarms","Which of my asset profiles have no alarm rules?"],["Create a profile","Create an asset profile for buildings with its own default dashboard."]]},
+  customer:{t:"Ask about your customers",l:"Add customers and their users, share devices and dashboards with them, or see how their equipment is doing.",s:"Create customer bob@acme.com",x:[["Add a customer","Create a customer Acme with an administrator user bob@acme.com."],["Find customers with alarms","Which customers have devices with active alarms?"]]},
+  user:{t:"Ask about your users",l:"Add users, give them the right access, or see who gets notified.",s:"Add a user john@acme.com to customer Acme",x:[["Add a user","Add a tenant administrator user."],["Find who gets alarms","Which users receive alarm notifications?"]]},
+  role:{t:"Ask about your roles",l:"What each role allows, or a new role for what your users need.",s:"Which roles do I have, and what do they allow?",x:[["Create a role","Create a role that can see devices and dashboards but change nothing."],["Explain the roles","Which roles do I have, and what do they allow?"]]},
+  integration:{t:"Ask about your integrations",l:"Connect devices through an integration.",s:"Help me connect a device through an integration.",x:[["Connect a device","Help me connect a device through an integration."]]},
+  converter:{t:"Ask about your converters",l:"Connect devices through an integration and its converters.",s:"Help me connect a device through an integration.",x:[["Connect a device","Help me connect a device through an integration."]]},
+  calcField:{t:"Ask about calculated fields",l:"What they compute, or a new one worth setting up.",s:"Review my devices and suggest calculated fields worth setting up.",x:[]},
+  edge:{t:"Ask about your edges",l:"Check which edges are connected, add one, or set up what each edge receives.",s:"Which of my edges are offline?",x:[["Offline edges","Which of my edges are offline, and since when?"],["Add an edge","Add a new edge and tell me how to install it with Docker."]]}};
+function tbWelcome(){var list=S.screen==="list",w=(list?TBWL:TBW)[S.ent];
+  if(!w)return {t:"Ask about this page",l:"What is on it, what to change, or something new.",s:null,x:[]};
+  return {t:w.t.replace("{{name}}",list?"":rec().n),l:w.l,s:w.s,x:w.x}}
+function tbIc(n,c){return '<mat-icon class="mat-icon notranslate material-icons-round mat-icon-no-color'+(c?' '+c:'')+'" aria-hidden="true">'+n+'</mat-icon>'}
+/* tb-ai-spark: the platform's animated three-star mark (same geometry and timing as ai-spark.component.ts) */
+function tbSpark(){var W=.55,C=8000,LOW=2000,ST={big:[9.1,11.85,6.8],top:[17.8,5.95,3.6],low:[17.8,17.75,3.6]};
+  function f(p){return p[0].toFixed(2)+" "+p[1].toFixed(2)}
+  function sp(cx,cy,r,w,tip){w=w==null?W:w;tip=tip==null?.1:tip;var inn=r*w,t=[],c=[],i,a,b=[];
+    for(i=0;i<4;i++){var an=i*90*Math.PI/180;t.push([cx+r*Math.sin(an),cy-r*Math.cos(an)]);var an2=(i*90+45)*Math.PI/180,d=2*inn-r/Math.SQRT2;c.push([cx+d*Math.sin(an2),cy-d*Math.cos(an2)])}
+    function al(p0,q,p2,s){return [(1-s)*(1-s)*p0[0]+2*(1-s)*s*q[0]+s*s*p2[0],(1-s)*(1-s)*p0[1]+2*(1-s)*s*q[1]+s*s*p2[1]]}
+    a=[];for(i=0;i<4;i++){var n=(i+1)%4;a[i]=al(t[i],c[i],t[n],tip);b[n]=al(t[i],c[i],t[n],1-tip)}
+    var s="M"+f(a[0]);for(i=0;i<4;i++){var n2=(i+1)%4;s+="Q"+f(c[i])+" "+f(b[n2])+"Q"+f(t[n2])+" "+f(a[n2])}return s+"Z"}
+  function st(k,w,tip){var v=ST[k];return sp(v[0],v[1],v[2],w,tip)}
+  function part(fr,beg){return '<path d="'+fr[0]+'" fill="url(#'+id+')"><animate attributeName="d" dur="8000ms" repeatCount="indefinite" calcMode="spline" begin="'+beg+'ms" keyTimes="'+fr.map(function(_,i){return (i/(fr.length-1)).toFixed(3)}).join(";")+'" keySplines="'+fr.slice(1).map(function(){return "0.42 0 0.58 1"}).join(";")+'" values="'+fr.join(";")+'"/></path>'}
+  var id="tb-ai-spark-ink-"+(tbSpark.n=(tbSpark.n||0)+1),ph=-(Date.now()%C),pin=function(k){return [st(k),st(k,.51),st(k),st(k,.51),st(k)]};
+  return '<span class="ai-spark-svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="22" y2="22"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs>'+
+    part([st("big"),st("big",.61,.14),st("big")],ph)+part(pin("top"),ph)+part(pin("low"),ph+LOW)+'</svg></span>'}
+function tbMark(px){var ph="-"+(Date.now()%16000)+"ms";return '<span class="tb-ai-mark'+(px>=44?' lg':'')+'" style="--m:'+px+'px;animation-delay:'+ph+'" aria-hidden="true">'+(px>=44?tbSpark():tbIc("auto_awesome"))+'</span>'}
+function tbPrompts(x){return x.length?'<div class="prompts" role="list">'+x.map(function(e){return '<button type="button" class="prompt" role="listitem" data-aia="ask" data-msg="'+q(e[1])+'">'+tbIc("chat_bubble_outline")+'<span>'+q(e[0])+'</span>'+tbIc("arrow_upward","go")+'</button>'}).join("")+'</div>':''}
+function aiHtml(){var w=tbWelcome(),msgs=window.__epAiMsgs||[],fl=aiFloat(),has=msgs.length;
+  var title=has?q(String(msgs[0][1]).replace(/<[^>]+>/g,"")):"";
+  var log=has?'<tb-ai-chat-messages class="ai-chat-log">'+msgs.map(function(m){return m[0]==="user"?
+      '<div class="user"><div class="turn"><div class="msg"><span class="words">'+m[1]+'</span></div></div><div class="msg-foot user-foot"><time>'+(m[2]||"")+'</time></div></div>':
+      '<div class="agent"><div class="agent-body"><p>'+m[1]+'</p></div></div>'}).join("")+'</tb-ai-chat-messages>':
+    '<div class="k-newchat">'+tbMark(44)+'<h3>'+q(w.t)+'</h3><p>'+q(w.l)+'</p>'+tbPrompts(w.x)+'</div>';
+  var sug=!has&&w.s?'<div class="composer-ghost" aria-hidden="true"><span>'+q(w.s)+'</span><kbd>Tab</kbd></div>':'';
+  return '<tb-ai-chat class="tb-ai-chat v-panel" data-ai><div class="art-cols narrow"><div class="ai-chat-col">'+
+    '<header class="ai-chat-head ep-aihead" title="'+(fl?'Drag to move':'')+'">'+tbMark(32)+
+      '<tb-ai-chat-title>'+(has?'<span class="ai-chat-name-wrap static"><button type="button" class="ai-chat-name compact">'+title+'</button></span>':'<span class="ai-chat-name compact">New chat</span>')+'</tb-ai-chat-title>'+
+      '<div class="ai-chat-actions">'+
+        '<button type="button" class="ai-ib more" title="Chats and this chat" data-aia="new">'+tbIc("more_vert")+'</button>'+
+        '<button type="button" class="ai-ib" title="'+(fl?'Dock to the side':'Float')+'" data-aia="mode">'+tbIc(fl?"view_sidebar":"picture_in_picture")+'</button>'+
+        '<button type="button" class="ai-ib" title="Minimize" data-aia="min">'+tbIc("remove")+'</button>'+
+        '<button type="button" class="ai-ib" title="Close" data-aia="close">'+tbIc("close")+'</button>'+
+      '</div></header>'+
+    '<div class="ai-chat-body'+(has?'':' empty')+'">'+log+
+      '<div class="ai-chat-composer"><tb-ai-prompt-input><div class="tb-ai-composer docked"><div class="composer-field">'+
+        '<div class="composer-row"><span class="composer-chevron" aria-hidden="true"></span>'+sug+
+          '<textarea rows="2" spellcheck="false" aria-label="Ask the AI Assistant" placeholder="'+(has?'Add something, or ask what happened…':(w.s?'':'Ask about your devices, dashboards and alarms, or connect something new…'))+'"></textarea>'+
+          '<span class="composer-send-slot"><button type="button" class="composer-send" disabled aria-label="Send" data-aia="send"><span class="return-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4" pathLength="1"/><polyline points="9 10 4 15 9 20" pathLength="1"/></svg></span></button></span></div>'+
+        '<div class="composer-foot"><button type="button" class="composer-tool composer-add" aria-label="Add files">'+tbIc("attach_file","tb-mat-18")+'</button>'+
+          '<label class="composer-auto"><input type="checkbox"><span class="track" aria-hidden="true"><span class="knob">'+tbIc("bolt")+'</span></span><span class="label">Auto-approve</span></label>'+
+          '<span class="composer-spacer"></span><button type="button" class="composer-tool" aria-label="Keyboard shortcuts">'+tbIc("keyboard","tb-mat-18")+'</button></div>'+
+      '</div></div></tb-ai-prompt-input></div>'+
+    '</div></div></div></tb-ai-chat>'}
 /* review 01.12: the AI button lives in the platform header (top toolbar), next to Fullscreen / Notifications */
 function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn" id="epAiTop" title="AI assistant" data-ep="ai">'+SPARK+'</button>');t=$("#epAiTop")}
   t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW())}
@@ -309,16 +366,24 @@ function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl
   document.addEventListener("pointermove",function(ev){if(st)aiPlace(ev.clientX-st.dx,ev.clientY-st.dy)});
   document.addEventListener("pointerup",function(){if(!st)return;var el=$("#epAi"),r=el.getBoundingClientRect();S.aiPos=[Math.round(r.left),Math.round(r.top)];save();st=null;el.classList.remove("dragging")});
   addEventListener("resize",function(){var el=$("#epAi");if(el&&aiFloat()&&S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1])})})();
-function aiSend(text){text=(text||"").trim();if(!text)return;var r=rec(),e=E();window.__epAiMsgs=(window.__epAiMsgs||[]).concat([["user",q(text)],["bot","Looking at <b>"+q(r.n)+"</b> ("+e.name.toLowerCase()+") … In the prototype the assistant doesn't answer — this shows where the conversation goes."]]);
-  var el=$("#epAi");if(el){el.innerHTML=aiHtml();var m=$(".ep-aibody",el);m.scrollTop=m.scrollHeight}}
+function aiSend(text){text=(text||"").trim();if(!text)return;var r=rec(),e=E(),d=new Date(),hm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);window.__epAiMsgs=(window.__epAiMsgs||[]).concat([["user",q(text),hm],["bot","Looking at <b>"+q(r.n)+"</b> ("+e.name.toLowerCase()+") … In the prototype the assistant doesn't answer — this shows where the conversation goes."]]);
+  var el=$("#epAi");if(el){el.innerHTML=aiHtml();var m=$(".ai-chat-body",el);m.scrollTop=m.scrollHeight}}
 document.addEventListener("click",function(ev){var o=ev.target.closest&&ev.target.closest(".ep-ai-o");if(o&&NEW()){ev.stopPropagation();S.ai=1;save();renderAI();return}});
-document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epAi [data-ai]");if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-ai");
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epAi [data-aia]");if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-aia");
   if(k==="new"){window.__epAiMsgs=[];$("#epAi").innerHTML=aiHtml();return}
   if(k==="mode"){S.aiMode=aiFloat()?"dock":"float";save();var keep=window.__epAiMsgs;renderAI();window.__epAiMsgs=keep;$("#epAi").innerHTML=aiHtml();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50);return}
   if(k==="min"||k==="close"){if(k==="close")window.__epAiMsgs=[];S.ai=0;save();renderAI();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50);return}
   if(k==="sug"){aiSend(t.textContent);return}
+  if(k==="ask"){aiSend(t.getAttribute("data-msg"));return}
   if(k==="send"){var ta=$("#epAi textarea");aiSend(ta&&ta.value);return}},true);
-document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftKey&&ev.target.closest&&ev.target.closest("#epAi textarea")){ev.preventDefault();aiSend(ev.target.value)}});
+document.addEventListener("keydown",function(ev){var ta=ev.target.closest&&ev.target.closest("#epAi textarea");if(!ta)return;
+  if(ev.key==="Enter"&&!ev.shiftKey){ev.preventDefault();aiSend(ta.value);return}
+  var g=$("#epAi .composer-ghost span");if(ev.key==="Tab"&&g&&!ta.value){ev.preventDefault();ta.value=g.textContent;ta.dispatchEvent(new Event("input",{bubbles:true}))}});
+/* platform composer: ghost suggestion hides while typing, send lights up when there is text */
+document.addEventListener("input",function(ev){var ta=ev.target.closest&&ev.target.closest("#epAi textarea");if(!ta)return;var c=ta.closest(".tb-ai-composer"),has=!!ta.value.trim();
+  c.classList.toggle("has-text",!!ta.value);var g=$(".composer-ghost",c);if(g)g.style.display=ta.value?"none":"";var b=$(".composer-send",c);if(b)b.disabled=!has});
+/* the platform loads Material Icons Round for the assistant */
+(function(){if(document.querySelector('link[data-tbround]'))return;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/icon?family=Material+Icons+Round";l.setAttribute("data-tbround","");document.head.appendChild(l)})();
 
 /* review 01.12: a splitter (three dots) between the docked assistant and the content changes the assistant's width */
 function aiSplit(on){var sp=$("#epAiSplit");if(!on){if(sp)sp.remove();return}
