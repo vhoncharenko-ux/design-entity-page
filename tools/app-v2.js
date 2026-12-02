@@ -27,7 +27,7 @@ function cNav(){var t=E().tabs,used={},out=[];CNAV.forEach(function(g){g[1].forE
   CNAV.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
 function uuid(){var h=7,k=S.ent+"-"+S.row;for(var i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;var x=function(n,l){var o="";for(var j=0;j<l;j++){h=(Math.imul(h,1103515245)+12345)>>>0;o+="0123456789abcdef"[(h>>>16)%16]}return o};return x(0,8)+"-"+x(0,4)+"-11f1-"+x(0,4)+"-"+x(0,12)}
 /* copy: sentence case, Id → ID, a bare verb gets its object (audit #17, #18) */
-function sc(t){var e=E();t=t.charAt(0)+t.slice(1).toLowerCase();t=t.replace(/\bai\b/g,"AI").replace(/\bid\b/g,"ID").replace(/^login as/,"Log in as");if(/^(Export|Delete)$/.test(t))t+=" "+e.name.toLowerCase();return t}
+function sc(t){var e=E();t=t.charAt(0)+t.slice(1).toLowerCase();t=t.replace(/\bai\b/g,"AI").replace(/\bjavascript\b/g,"JavaScript").replace(/\biot hub\b/g,"IoT Hub").replace(/\bota\b/g,"OTA").replace(/\bid\b/g,"ID").replace(/^login as/,"Log in as");if(/^(Export|Delete)$/.test(t))t+=" "+e.name.toLowerCase();return t}
 var MICON=[[/^Check connectivity/,"network_check"],[/credentials$/i,"security"],[/owner and groups$/i,"group"],[/^(Users|User groups)$/,"account_circle"],[/^Customers$/,"supervisor_account"],[/^(Assets|Asset groups)$/,"domain"],[/^(Devices|Device groups)$/,"devices_other"],[/^(Entity views|Entity view groups)$/,"view_quilt"],[/^Edges$/,"router"],[/^Agents$/,"memory"],[/^(Dashboards|Dashboard groups)$/,"dashboard"],[/^Scheduler events$/,"schedule"],[/^Rule chains$/,"settings_ethernet"],[/^Integrations$/,"input"],[/^Manage /,"tune"],[/^Export/,"file_download"],[/^Make .* default/,"flag"],[/^Copy/,"content_copy"],[/^Generate dashboard/,"spark"],[/^Sync/,"sync"],[/^Managed application/,"apps"],[/^Install/,"info_outline"],[/^Disable/,"block"],[/^Login|^Log in/,"login"],[/^Delete/,"delete"]];
 function micon(t){for(var i=0;i<MICON.length;i++)if(MICON[i][0].test(t))return MICON[i][1];return ""}
 function plainAct(a){var t=a.replace(/^[#*]/,"");var m=/^([a-z_]+):(.*)$/.exec(t);return m?m[2]:t}
@@ -136,7 +136,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
    header: entity icon, name + status, type under it; ⋮ · help · close · no summary strip
    Details: sections as rows "label | value"; Edit mode for the whole tab → Cancel / Save in the same place; tabs stay
    ================================================================ */
-var EICON={device:"devices_other",asset:"domain",deviceProfile:"description",assetProfile:"description",customer:"supervisor_account",user:"account_circle",role:"security",integration:"input",converter:"transform",calcField:"functions",edge:"router"};
+var EICON={entityView:"view_quilt",ota:"system_update_alt",resource:"folder",jsResource:"javascript",agentProfile:"memory",device:"devices_other",asset:"domain",deviceProfile:"description",assetProfile:"description",customer:"supervisor_account",user:"account_circle",role:"security",integration:"input",converter:"transform",calcField:"functions",edge:"router"};
 var SICON=[[/^General/,"info"],[/Connection/,"lan"],[/Argument/,"tune"],[/Expression|decoding/i,"code"],[/Output/,"output"],[/Converter type/,"swap_horiz"],[/data converter/i,"input"],[/Permission/,"lock"],[/Identity/,"badge"]];
 function sicon(t){for(var i=0;i<SICON.length;i++)if(SICON[i][0].test(t))return SICON[i][1];return "tune"}
 function statusChip(r){if(S.ent==="device")return tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");if(S.ent==="integration")return tbStatus("off",r.st);if(r.def)return '<span class="ep2-type ep2-def">Default</span>';return ""}
@@ -227,12 +227,12 @@ function cFlat(){return [].concat.apply([],cNavC().map(function(g){return g[1]})
 /* actions under the title: [buttons…], the first one filled when it is the entity's main task; the rest go to ⋮ */
 var BAR={device:["Check connectivity","Manage credentials","Manage owner and groups"],asset:["Manage owner and groups"],deviceProfile:["Make device profile default","Export device profile"],assetProfile:["Make asset profile default","Export asset profile"],
   customer:["Manage users","Manage devices","Manage assets"],user:["Login as Customer User","Disable User Account","Manage owner and groups"],role:[],integration:[],converter:["Export converter"],calcField:["Export"],
-  edge:["Sync Edge","Install & Connect Instructions","Manage rule chains"]};
+  edge:["Sync Edge","Install & Connect Instructions","Manage rule chains"],entityView:["Manage owner and groups"],ota:["Download package"],resource:["Download resource"],jsResource:["Download JavaScript resource"],agentProfile:[]};
 var BARFILL={device:1,customer:1,user:1,edge:1};
 var BARLBL={"Manage credentials":"Credentials","Manage owner and groups":"Owner and groups","Login as Customer User":"Log in as user","Disable User Account":"Disable account","Install & Connect Instructions":"Install instructions",
   "Make device profile default":"Make default","Make asset profile default":"Make default","Export device profile":"Export","Export asset profile":"Export","Export converter":"Export","Export":"Export","Manage rule chains":"Rule chains","Sync Edge":"Sync edge"};
 function allActs(){return [].concat.apply([],E().acts).map(plainAct).filter(function(a){return a!=="Open details page"&&!/^Copy .*(Id|key|secret)$/i.test(a)})}
-function barActs(){var r=rec(),all=allActs();if(V()==="g"){var b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&/default$/.test(a))})}
+function barActs(){var r=rec(),all=allActs();if(V()==="g"){var b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&(/default$/.test(a)||/^Delete .*profile$/.test(a)))})}
   return (BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!(r.def&&/default$/.test(a))})}
 function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   hid.forEach(function(a){it.push({t:sc(a)})});

@@ -878,3 +878,12 @@ html body .tb-root.ep-new .ep-tbl mat-cell .ep-gwic{display:block!important;font
 html body .tb-root:is(.ep-resizing,.ep-airesizing) :is(.eg-fill,#egDrawer,nav.ep-grpnav,.ep-splitter,.tb-workarea,.tb-entity-table-content),
 html body .tb-root:is(.ep-resizing,.ep-airesizing) .eg-screen[data-eg="list"] .eg-fill,
 html body .tb-root.ep-airesizing .tb-main{transition:none!important}
+/* review 02.12: Content · Grey + cards — inside the panel / page the background is light grey and every section and table is a white card */
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody){background:#f3f4f5!important;padding:12px!important;box-sizing:border-box}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec){background:#fff!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:8px!important;margin:0 0 12px!important;width:auto!important;max-width:none!important;overflow:hidden;box-shadow:none!important}
+html body .tb-root.ep-new.ep-r12.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec){border-radius:12px!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec):last-child{margin-bottom:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>.ep2-subs{margin:0 0 12px!important;padding:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .epd-sec .epd-row:last-child{border-bottom:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .epd-sec .ep-args{margin:0!important;border-left:0!important;border-right:0!important;border-radius:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .tb-toggle-header{background:#fff}

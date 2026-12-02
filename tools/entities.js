@@ -4,7 +4,7 @@
    Records: real names from the tenant where they exist, the rest is demo data.
    Field kinds: F text · L link · T toggle · H section title · P password · K value with copy icon · X code
    ================================================================ */
-var ENT_ORDER=[["Devices & assets",["device","asset","deviceProfile","assetProfile"]],["Customers & users",["customer","user","role"]],["Integrations",["integration","converter"]],["Other",["calcField","edge"]]];
+var ENT_ORDER=[["Devices & assets",["device","asset","deviceProfile","assetProfile","entityView","ota"]],["Customers & users",["customer","user","role"]],["Integrations",["integration","converter"]],["Resources",["resource","jsResource"]],["Other",["calcField","edge","agentProfile"]]];
 var ENT={
  device:{name:"Device",menu:"devices",parent:"entities",title:"Devices",crumb:["Devices","All"],rtabs:[["devices_other","All"],["devices_other","Groups"]],
   filter:"Device filter",incl:1,ai:1,add:"Add device",
@@ -88,7 +88,7 @@ var ENT={
   cols:[["c","Created time"],["n","Name"],["t","Type"],["da","Daily activity"],["st","Status","istatus"],["rem","Remote","check"]],
   racts:[["delete","Delete integration"]],
   sub:"Integration details",tabs:["Details","Events","Relations","Audit logs","Version control","Attributes","Latest telemetry","Alarms"],
-  acts:[["Open details page","Delete integration"],["#Copy integration Id"]],
+  acts:[["Open details page","Delete integration"],["#Copy integration Id","#hub:Export to IoT Hub"]],
   fields:function(r){return [["F","Name*",r.n],["F","Integration type*",r.t],["T","Enable integration",1],["T","Allow create devices or assets",1],["L","Uplink data converter*",r.up],["F","Downlink data converter",""],["H","Connection"],["F","Host type","Region"],["F","Region","eu1"],["F","Port","8883"],["F","Credentials type","Basic"],["F","Username","integration-user"],["P","Password","********"],["T","Enable SSL",1],["F","Topic","v3/+/devices/+/up"],["F","QoS","0 - At most once"],["T","Execute remotely",0]]},
   rows:[{n:"The Things Stack Industries integration",t:"The Things Stack Cloud & Enterprise",da:"",st:"Pending",rem:0,up:"Things Stack Industries Uplink Converter for Milesight AM308",c:"2026-07-02 16:14:22"}]},
  converter:{name:"Data converter",menu:"converters",parent:"integrations_center",title:"Data converters",crumb:["Data converters"],
@@ -116,7 +116,7 @@ var ENT={
   cols:[["c","Created time"],["n","Name"],["t","Edge type"],["lbl","Label"],["cust","Customer name"],["gr","Groups","chips"]],
   racts:[["account_circle","Manage user groups"],["domain","Manage asset groups"],["devices_other","Manage device groups"],["view_quilt","Manage entity view groups"],["dashboard","Manage dashboard groups"],["schedule","Manage scheduler events"],["settings_ethernet","Manage rule chains"],["input","Manage integrations"],["delete","Delete edge"]],
   sub:"Edge details",tabs:["Details","Attributes","Latest telemetry","Alarms","Events","Downlinks","Relations","Audit logs"],
-  acts:[["Open details page","Manage user groups","Manage asset groups","Manage device groups","Manage entity view groups","Manage dashboard groups","Manage scheduler events","Manage rule chains","Manage integrations","Manage owner and groups","Delete edge"],["#Copy Edge Id","#Copy Edge key","#Copy Edge secret","#sync:Sync Edge"],["#apps:Managed application"],["#info_outline:Install & Connect Instructions"]],
+  acts:[["Open details page","Manage user groups","Manage asset groups","Manage device groups","Manage entity view groups","Manage dashboard groups","Manage scheduler events","Manage rule chains","Manage integrations","Manage owner and groups","Delete edge"],["#Copy Edge Id","#Copy Edge key","#Copy Edge secret","#sync:Sync Edge"],["#info_outline:Install & Connect Instructions"]],
   fields:function(r){return [["F","Name*",r.n],["F","Edge type*",r.t],["K","Edge key*",r.key],["K","Edge secret*",r.sec],["F","Label",r.lbl],["F","Description",""]]},
   rows:[{n:"1212",t:"default",key:"90811191-0b6c-9150-c030-9a2abe26dc2d",sec:"hbn9dzdlzp6ekedzt3yx",c:"2026-11-16 10:17:31",gr:[]},
    {n:"Plant-Kyiv-02",t:"Factory",lbl:"Kyiv",key:"4c2a19e0-7b31-4f0e-a9d2-31c6e8b70f14",sec:"q8w3e5r7t9y1u2i4o6p8",c:"2026-11-02 09:41:12",cust:"My New Customer",gr:["Factories"]}]}
@@ -139,3 +139,46 @@ var EXT={
  calcField:{primary:[],sum:function(r){return [[r.et,r.e,"link"],["Type",r.t],["Output key",r.key]]}},
  edge:{primary:["Sync Edge"],sum:function(r){return [["Edge type",r.t],["Customer",r.cust],["Label",r.lbl]]}}
 };
+
+/* review 02.12: entity types added from the platform side panels (tabs and actions as on thingsboard.cloud) */
+ENT.entityView={name:"Entity view",menu:"entity_views",parent:"entities",title:"Entity views",crumb:["Entity views"],
+  filter:"Entity view filter",add:"Add entity view",
+  cols:[["c","Created time"],["n","Name"],["t","Entity view type"],["cust","Customer name"]],
+  racts:[["delete","Delete entity view"]],
+  sub:"Entity view details",tabs:["Details","Attributes","Latest telemetry","Alarms","Relations","Audit logs","Version control"],
+  acts:[["Open details page","Manage owner and groups","Delete entity view"],["#Copy entity view Id"]],
+  fields:function(r){return [["F","Name*",r.n],["F","Entity view type*",r.t],["H","Target entity"],["F","Type*","Device"],["L","Device*",r.target],["H","Attributes propagation"],["F","Client attributes",""],["F","Shared attributes",""],["F","Server attributes",""],["H","Time series data"],["F","Time series",""],["F","Description",""]]},
+  rows:[{n:"23-ent",t:"1",target:"refrigerated-delivery-truck-001",c:"2026-11-23 12:04:51"},{n:"Cold room view",t:"cold-chain",target:"refrigerated-delivery-truck-002",c:"2026-11-12 09:30:10",cust:"My New Customer"}]};
+ENT.ota={name:"OTA update",menu:"otaUpdates",parent:"entities",title:"OTA updates",crumb:["OTA updates"],
+  filter:"",add:"Add package",
+  cols:[["c","Created time"],["n","Title"],["v","Version"],["vt","Version tag"],["t","Package type"]],
+  racts:[["file_download","Download package"],["delete","Delete package"]],
+  sub:"OTA update details",tabs:["Details","Version control"],
+  acts:[["Open details page","Download package","Delete package"],["#Copy package Id","#Copy checksum"]],
+  fields:function(r){return [["F","Title*",r.n],["F","Version*",r.v],["F","Version tag",r.vt],["L","Device profile*",r.p],["F","Package type*",r.t],["F","Checksum algorithm","SHA-256"],["K","Checksum",r.sum],["F","File name",r.file],["F","File size in bytes",r.size],["F","Content type",r.ct],["F","Description",""]]},
+  rows:[{n:"23-upt",v:"1",vt:"23-upt 1",p:"Raspberry Pi 4",t:"Firmware",sum:"79c4fb27664c5a0dc532c1fb02772ecc78b026ced9805abeb4e17d6a06d73887",file:"Vector.svg",size:"809",ct:"image/svg+xml",c:"2026-11-23 11:40:02"},
+   {n:"Thermostat FW",v:"2.4.1",vt:"Thermostat FW 2.4.1",p:"Smart Thermostats",t:"Firmware",sum:"0d1f3c55b7e2a9c4f6e8d0b2a4c6e8f0a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2",file:"thermo-2.4.1.bin",size:"524288",ct:"application/octet-stream",c:"2026-10-02 15:12:44"}]};
+ENT.resource={name:"Resource",menu:"resources_library",parent:"resources",title:"Resources library",crumb:["Resources","Resources library"],
+  filter:"",add:"Add resource",
+  cols:[["c","Created time"],["n","Title"],["t","Resource type"]],
+  racts:[["file_download","Download resource"],["delete","Delete resource"]],
+  sub:"Resource details",tabs:["Details"],
+  acts:[["Open details page","Download resource"],["#Copy resource Id"]],
+  fields:function(r){return [["F","Resource type*",r.t],["F","Title*",r.n],["F","File name",r.file]]},
+  rows:[{n:"Measurement Metadata id=509 v1.0",t:"LWM2M model",file:"509.xml",c:"2026-10-14 10:02:33"},{n:"Location id=6 v1.0",t:"LWM2M model",file:"6.xml",c:"2026-10-14 10:02:31"}]};
+ENT.jsResource={name:"JavaScript resource",menu:"javascript_library",parent:"resources",title:"JavaScript library",crumb:["Resources","JavaScript library"],
+  filter:"",add:"Add JavaScript resource",
+  cols:[["c","Created time"],["n","Title"],["t","Script type"]],
+  racts:[["file_download","Download JavaScript resource"],["delete","Delete JavaScript resource"]],
+  sub:"JavaScript resource details",tabs:["Details"],
+  acts:[["Open details page","Download JavaScript resource"],["#Copy resource Id"]],
+  fields:function(r){return [["F","Script type*",r.t],["F","Title*",r.n],["X","Module script*","export function getAnalytics(widgetCtx, isDefault, prompt) {\n    if (!isDefault && !prompt) {\n        throw new Error('You should indicate prompt/promptId or use default prompt');\n    }\n    const services = initializeServices(widgetCtx);\n    injectStyles(DIALOG_STYLES);\n}"]]},
+  rows:[{n:"ai-summary-module.js",t:"Module",c:"2026-11-20 17:22:08"},{n:"chart-helpers.js",t:"Module",c:"2026-11-03 12:10:41"}]};
+ENT.agentProfile={name:"Agent profile",menu:"agents",parent:"edge_management",title:"Agent profiles",crumb:["Agents","Agent profiles"],
+  filter:"",add:"Add agent profile",
+  cols:[["c","Created time"],["n","Profile name"],["t","Provisioning strategy"]],
+  racts:[["delete","Delete agent profile"]],
+  sub:"Agent profile details",tabs:["Details","Application profiles & bulk actions","Audit logs"],
+  acts:[["Open details page"],["#Copy Profile Id"]],
+  fields:function(r){return [["F","Profile name*",r.n],["F","Provisioning strategy",r.t],["F","Description",r.desc],["H","Docker run command"],["X","Docker run command","docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -e TB_SERVER_ADDR=eu.thingsboard.cloud:7070 \\\n  -e AUTO_PROVISION=true \\\n  thingsboard/tb-remote-agent:1.0.4"]]},
+  rows:[{n:"default",t:"One application per type",desc:"Default agent profile",c:"2026-11-05 08:14:20"},{n:"Factory gateways",t:"One application per type",desc:"",c:"2026-11-18 13:55:02"}]};

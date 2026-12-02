@@ -9457,6 +9457,15 @@ html body .tb-root.ep-new .ep-tbl mat-cell .ep-gwic{display:block!important;font
 html body .tb-root:is(.ep-resizing,.ep-airesizing) :is(.eg-fill,#egDrawer,nav.ep-grpnav,.ep-splitter,.tb-workarea,.tb-entity-table-content),
 html body .tb-root:is(.ep-resizing,.ep-airesizing) .eg-screen[data-eg="list"] .eg-fill,
 html body .tb-root.ep-airesizing .tb-main{transition:none!important}
+/* review 02.12: Content · Grey + cards — inside the panel / page the background is light grey and every section and table is a white card */
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody){background:#f3f4f5!important;padding:12px!important;box-sizing:border-box}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec){background:#fff!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:8px!important;margin:0 0 12px!important;width:auto!important;max-width:none!important;overflow:hidden;box-shadow:none!important}
+html body .tb-root.ep-new.ep-r12.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec){border-radius:12px!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec):last-child{margin-bottom:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>.ep2-subs{margin:0 0 12px!important;padding:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .epd-sec .epd-row:last-child{border-bottom:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .epd-sec .ep-args{margin:0!important;border-left:0!important;border-right:0!important;border-radius:0!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .tb-toggle-header{background:#fff}
 </style>
 </head>
 <body>
@@ -9904,7 +9913,7 @@ function legend(items){
    Records: real names from the tenant where they exist, the rest is demo data.
    Field kinds: F text · L link · T toggle · H section title · P password · K value with copy icon · X code
    ================================================================ */
-var ENT_ORDER=[["Devices & assets",["device","asset","deviceProfile","assetProfile"]],["Customers & users",["customer","user","role"]],["Integrations",["integration","converter"]],["Other",["calcField","edge"]]];
+var ENT_ORDER=[["Devices & assets",["device","asset","deviceProfile","assetProfile","entityView","ota"]],["Customers & users",["customer","user","role"]],["Integrations",["integration","converter"]],["Resources",["resource","jsResource"]],["Other",["calcField","edge","agentProfile"]]];
 var ENT={
  device:{name:"Device",menu:"devices",parent:"entities",title:"Devices",crumb:["Devices","All"],rtabs:[["devices_other","All"],["devices_other","Groups"]],
   filter:"Device filter",incl:1,ai:1,add:"Add device",
@@ -9988,7 +9997,7 @@ var ENT={
   cols:[["c","Created time"],["n","Name"],["t","Type"],["da","Daily activity"],["st","Status","istatus"],["rem","Remote","check"]],
   racts:[["delete","Delete integration"]],
   sub:"Integration details",tabs:["Details","Events","Relations","Audit logs","Version control","Attributes","Latest telemetry","Alarms"],
-  acts:[["Open details page","Delete integration"],["#Copy integration Id"]],
+  acts:[["Open details page","Delete integration"],["#Copy integration Id","#hub:Export to IoT Hub"]],
   fields:function(r){return [["F","Name*",r.n],["F","Integration type*",r.t],["T","Enable integration",1],["T","Allow create devices or assets",1],["L","Uplink data converter*",r.up],["F","Downlink data converter",""],["H","Connection"],["F","Host type","Region"],["F","Region","eu1"],["F","Port","8883"],["F","Credentials type","Basic"],["F","Username","integration-user"],["P","Password","********"],["T","Enable SSL",1],["F","Topic","v3/+/devices/+/up"],["F","QoS","0 - At most once"],["T","Execute remotely",0]]},
   rows:[{n:"The Things Stack Industries integration",t:"The Things Stack Cloud & Enterprise",da:"",st:"Pending",rem:0,up:"Things Stack Industries Uplink Converter for Milesight AM308",c:"2026-07-02 16:14:22"}]},
  converter:{name:"Data converter",menu:"converters",parent:"integrations_center",title:"Data converters",crumb:["Data converters"],
@@ -10016,7 +10025,7 @@ var ENT={
   cols:[["c","Created time"],["n","Name"],["t","Edge type"],["lbl","Label"],["cust","Customer name"],["gr","Groups","chips"]],
   racts:[["account_circle","Manage user groups"],["domain","Manage asset groups"],["devices_other","Manage device groups"],["view_quilt","Manage entity view groups"],["dashboard","Manage dashboard groups"],["schedule","Manage scheduler events"],["settings_ethernet","Manage rule chains"],["input","Manage integrations"],["delete","Delete edge"]],
   sub:"Edge details",tabs:["Details","Attributes","Latest telemetry","Alarms","Events","Downlinks","Relations","Audit logs"],
-  acts:[["Open details page","Manage user groups","Manage asset groups","Manage device groups","Manage entity view groups","Manage dashboard groups","Manage scheduler events","Manage rule chains","Manage integrations","Manage owner and groups","Delete edge"],["#Copy Edge Id","#Copy Edge key","#Copy Edge secret","#sync:Sync Edge"],["#apps:Managed application"],["#info_outline:Install & Connect Instructions"]],
+  acts:[["Open details page","Manage user groups","Manage asset groups","Manage device groups","Manage entity view groups","Manage dashboard groups","Manage scheduler events","Manage rule chains","Manage integrations","Manage owner and groups","Delete edge"],["#Copy Edge Id","#Copy Edge key","#Copy Edge secret","#sync:Sync Edge"],["#info_outline:Install & Connect Instructions"]],
   fields:function(r){return [["F","Name*",r.n],["F","Edge type*",r.t],["K","Edge key*",r.key],["K","Edge secret*",r.sec],["F","Label",r.lbl],["F","Description",""]]},
   rows:[{n:"1212",t:"default",key:"90811191-0b6c-9150-c030-9a2abe26dc2d",sec:"hbn9dzdlzp6ekedzt3yx",c:"2026-11-16 10:17:31",gr:[]},
    {n:"Plant-Kyiv-02",t:"Factory",lbl:"Kyiv",key:"4c2a19e0-7b31-4f0e-a9d2-31c6e8b70f14",sec:"q8w3e5r7t9y1u2i4o6p8",c:"2026-11-02 09:41:12",cust:"My New Customer",gr:["Factories"]}]}
@@ -10039,6 +10048,49 @@ var EXT={
  calcField:{primary:[],sum:function(r){return [[r.et,r.e,"link"],["Type",r.t],["Output key",r.key]]}},
  edge:{primary:["Sync Edge"],sum:function(r){return [["Edge type",r.t],["Customer",r.cust],["Label",r.lbl]]}}
 };
+
+/* review 02.12: entity types added from the platform side panels (tabs and actions as on thingsboard.cloud) */
+ENT.entityView={name:"Entity view",menu:"entity_views",parent:"entities",title:"Entity views",crumb:["Entity views"],
+  filter:"Entity view filter",add:"Add entity view",
+  cols:[["c","Created time"],["n","Name"],["t","Entity view type"],["cust","Customer name"]],
+  racts:[["delete","Delete entity view"]],
+  sub:"Entity view details",tabs:["Details","Attributes","Latest telemetry","Alarms","Relations","Audit logs","Version control"],
+  acts:[["Open details page","Manage owner and groups","Delete entity view"],["#Copy entity view Id"]],
+  fields:function(r){return [["F","Name*",r.n],["F","Entity view type*",r.t],["H","Target entity"],["F","Type*","Device"],["L","Device*",r.target],["H","Attributes propagation"],["F","Client attributes",""],["F","Shared attributes",""],["F","Server attributes",""],["H","Time series data"],["F","Time series",""],["F","Description",""]]},
+  rows:[{n:"23-ent",t:"1",target:"refrigerated-delivery-truck-001",c:"2026-11-23 12:04:51"},{n:"Cold room view",t:"cold-chain",target:"refrigerated-delivery-truck-002",c:"2026-11-12 09:30:10",cust:"My New Customer"}]};
+ENT.ota={name:"OTA update",menu:"otaUpdates",parent:"entities",title:"OTA updates",crumb:["OTA updates"],
+  filter:"",add:"Add package",
+  cols:[["c","Created time"],["n","Title"],["v","Version"],["vt","Version tag"],["t","Package type"]],
+  racts:[["file_download","Download package"],["delete","Delete package"]],
+  sub:"OTA update details",tabs:["Details","Version control"],
+  acts:[["Open details page","Download package","Delete package"],["#Copy package Id","#Copy checksum"]],
+  fields:function(r){return [["F","Title*",r.n],["F","Version*",r.v],["F","Version tag",r.vt],["L","Device profile*",r.p],["F","Package type*",r.t],["F","Checksum algorithm","SHA-256"],["K","Checksum",r.sum],["F","File name",r.file],["F","File size in bytes",r.size],["F","Content type",r.ct],["F","Description",""]]},
+  rows:[{n:"23-upt",v:"1",vt:"23-upt 1",p:"Raspberry Pi 4",t:"Firmware",sum:"79c4fb27664c5a0dc532c1fb02772ecc78b026ced9805abeb4e17d6a06d73887",file:"Vector.svg",size:"809",ct:"image/svg+xml",c:"2026-11-23 11:40:02"},
+   {n:"Thermostat FW",v:"2.4.1",vt:"Thermostat FW 2.4.1",p:"Smart Thermostats",t:"Firmware",sum:"0d1f3c55b7e2a9c4f6e8d0b2a4c6e8f0a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2",file:"thermo-2.4.1.bin",size:"524288",ct:"application/octet-stream",c:"2026-10-02 15:12:44"}]};
+ENT.resource={name:"Resource",menu:"resources_library",parent:"resources",title:"Resources library",crumb:["Resources","Resources library"],
+  filter:"",add:"Add resource",
+  cols:[["c","Created time"],["n","Title"],["t","Resource type"]],
+  racts:[["file_download","Download resource"],["delete","Delete resource"]],
+  sub:"Resource details",tabs:["Details"],
+  acts:[["Open details page","Download resource"],["#Copy resource Id"]],
+  fields:function(r){return [["F","Resource type*",r.t],["F","Title*",r.n],["F","File name",r.file]]},
+  rows:[{n:"Measurement Metadata id=509 v1.0",t:"LWM2M model",file:"509.xml",c:"2026-10-14 10:02:33"},{n:"Location id=6 v1.0",t:"LWM2M model",file:"6.xml",c:"2026-10-14 10:02:31"}]};
+ENT.jsResource={name:"JavaScript resource",menu:"javascript_library",parent:"resources",title:"JavaScript library",crumb:["Resources","JavaScript library"],
+  filter:"",add:"Add JavaScript resource",
+  cols:[["c","Created time"],["n","Title"],["t","Script type"]],
+  racts:[["file_download","Download JavaScript resource"],["delete","Delete JavaScript resource"]],
+  sub:"JavaScript resource details",tabs:["Details"],
+  acts:[["Open details page","Download JavaScript resource"],["#Copy resource Id"]],
+  fields:function(r){return [["F","Script type*",r.t],["F","Title*",r.n],["X","Module script*","export function getAnalytics(widgetCtx, isDefault, prompt) {\n    if (!isDefault && !prompt) {\n        throw new Error('You should indicate prompt/promptId or use default prompt');\n    }\n    const services = initializeServices(widgetCtx);\n    injectStyles(DIALOG_STYLES);\n}"]]},
+  rows:[{n:"ai-summary-module.js",t:"Module",c:"2026-11-20 17:22:08"},{n:"chart-helpers.js",t:"Module",c:"2026-11-03 12:10:41"}]};
+ENT.agentProfile={name:"Agent profile",menu:"agents",parent:"edge_management",title:"Agent profiles",crumb:["Agents","Agent profiles"],
+  filter:"",add:"Add agent profile",
+  cols:[["c","Created time"],["n","Profile name"],["t","Provisioning strategy"]],
+  racts:[["delete","Delete agent profile"]],
+  sub:"Agent profile details",tabs:["Details","Application profiles & bulk actions","Audit logs"],
+  acts:[["Open details page"],["#Copy Profile Id"]],
+  fields:function(r){return [["F","Profile name*",r.n],["F","Provisioning strategy",r.t],["F","Description",r.desc],["H","Docker run command"],["X","Docker run command","docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -e TB_SERVER_ADDR=eu.thingsboard.cloud:7070 \\\n  -e AUTO_PROVISION=true \\\n  thingsboard/tb-remote-agent:1.0.4"]]},
+  rows:[{n:"default",t:"One application per type",desc:"Default agent profile",c:"2026-11-05 08:14:20"},{n:"Factory gateways",t:"One application per type",desc:"",c:"2026-11-18 13:55:02"}]};
 
 Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-"+i})});
 
@@ -10123,9 +10175,9 @@ var SW_ON='<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-incl"><d
 function toolbar(){var e=E();
   /* new versions: the search field takes the title's place (the breadcrumb already names the list); Current keeps the platform's title + search icon */
   var ttl=NEW()&&hasGroups()&&GV()==="title";
-  var srch=ttl?(S.grp?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-grpback" title="Back to all '+e.title.toLowerCase()+'" data-ep="grpback">'+mi("arrow_back")+'</button>':'')+'<button class="ep-ttitle ep-ttldd" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>':NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
+  var srch=ttl?(S.grp?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-grpback" title="Back to all '+e.title.toLowerCase()+'" data-ep="grpback">'+mi("arrow_back")+'</button>':'')+'<button class="ep-ttitle ep-ttldd" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>':NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase().replace(/^ota /,'OTA ').replace(/javascript/,'JavaScript')+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
-  $("#epTbRight").innerHTML=(ttl?'<label class="eg-search eg-tsearch ep-tsearch ep-tsearch-r">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>' /* review 01.12: title-dropdown view — search stays expanded, before Refresh */:'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
+  $("#epTbRight").innerHTML=(ttl?'<label class="eg-search eg-tsearch ep-tsearch ep-tsearch-r">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase().replace(/^ota /,'OTA ').replace(/javascript/,'JavaScript')+'" autocomplete="off"></label>' /* review 01.12: title-dropdown view — search stays expanded, before Refresh */:'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
     '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn" title="'+e.add+'">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
 
 /* ================================================================
@@ -10261,7 +10313,7 @@ function cNav(){var t=E().tabs,used={},out=[];CNAV.forEach(function(g){g[1].forE
   CNAV.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
 function uuid(){var h=7,k=S.ent+"-"+S.row;for(var i=0;i<k.length;i++)h=(Math.imul(h,31)+k.charCodeAt(i))>>>0;var x=function(n,l){var o="";for(var j=0;j<l;j++){h=(Math.imul(h,1103515245)+12345)>>>0;o+="0123456789abcdef"[(h>>>16)%16]}return o};return x(0,8)+"-"+x(0,4)+"-11f1-"+x(0,4)+"-"+x(0,12)}
 /* copy: sentence case, Id → ID, a bare verb gets its object (audit #17, #18) */
-function sc(t){var e=E();t=t.charAt(0)+t.slice(1).toLowerCase();t=t.replace(/\bai\b/g,"AI").replace(/\bid\b/g,"ID").replace(/^login as/,"Log in as");if(/^(Export|Delete)$/.test(t))t+=" "+e.name.toLowerCase();return t}
+function sc(t){var e=E();t=t.charAt(0)+t.slice(1).toLowerCase();t=t.replace(/\bai\b/g,"AI").replace(/\bjavascript\b/g,"JavaScript").replace(/\biot hub\b/g,"IoT Hub").replace(/\bota\b/g,"OTA").replace(/\bid\b/g,"ID").replace(/^login as/,"Log in as");if(/^(Export|Delete)$/.test(t))t+=" "+e.name.toLowerCase();return t}
 var MICON=[[/^Check connectivity/,"network_check"],[/credentials$/i,"security"],[/owner and groups$/i,"group"],[/^(Users|User groups)$/,"account_circle"],[/^Customers$/,"supervisor_account"],[/^(Assets|Asset groups)$/,"domain"],[/^(Devices|Device groups)$/,"devices_other"],[/^(Entity views|Entity view groups)$/,"view_quilt"],[/^Edges$/,"router"],[/^Agents$/,"memory"],[/^(Dashboards|Dashboard groups)$/,"dashboard"],[/^Scheduler events$/,"schedule"],[/^Rule chains$/,"settings_ethernet"],[/^Integrations$/,"input"],[/^Manage /,"tune"],[/^Export/,"file_download"],[/^Make .* default/,"flag"],[/^Copy/,"content_copy"],[/^Generate dashboard/,"spark"],[/^Sync/,"sync"],[/^Managed application/,"apps"],[/^Install/,"info_outline"],[/^Disable/,"block"],[/^Login|^Log in/,"login"],[/^Delete/,"delete"]];
 function micon(t){for(var i=0;i<MICON.length;i++)if(MICON[i][0].test(t))return MICON[i][1];return ""}
 function plainAct(a){var t=a.replace(/^[#*]/,"");var m=/^([a-z_]+):(.*)$/.exec(t);return m?m[2]:t}
@@ -10370,7 +10422,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
    header: entity icon, name + status, type under it; ⋮ · help · close · no summary strip
    Details: sections as rows "label | value"; Edit mode for the whole tab → Cancel / Save in the same place; tabs stay
    ================================================================ */
-var EICON={device:"devices_other",asset:"domain",deviceProfile:"description",assetProfile:"description",customer:"supervisor_account",user:"account_circle",role:"security",integration:"input",converter:"transform",calcField:"functions",edge:"router"};
+var EICON={entityView:"view_quilt",ota:"system_update_alt",resource:"folder",jsResource:"javascript",agentProfile:"memory",device:"devices_other",asset:"domain",deviceProfile:"description",assetProfile:"description",customer:"supervisor_account",user:"account_circle",role:"security",integration:"input",converter:"transform",calcField:"functions",edge:"router"};
 var SICON=[[/^General/,"info"],[/Connection/,"lan"],[/Argument/,"tune"],[/Expression|decoding/i,"code"],[/Output/,"output"],[/Converter type/,"swap_horiz"],[/data converter/i,"input"],[/Permission/,"lock"],[/Identity/,"badge"]];
 function sicon(t){for(var i=0;i<SICON.length;i++)if(SICON[i][0].test(t))return SICON[i][1];return "tune"}
 function statusChip(r){if(S.ent==="device")return tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");if(S.ent==="integration")return tbStatus("off",r.st);if(r.def)return '<span class="ep2-type ep2-def">Default</span>';return ""}
@@ -10461,12 +10513,12 @@ function cFlat(){return [].concat.apply([],cNavC().map(function(g){return g[1]})
 /* actions under the title: [buttons…], the first one filled when it is the entity's main task; the rest go to ⋮ */
 var BAR={device:["Check connectivity","Manage credentials","Manage owner and groups"],asset:["Manage owner and groups"],deviceProfile:["Make device profile default","Export device profile"],assetProfile:["Make asset profile default","Export asset profile"],
   customer:["Manage users","Manage devices","Manage assets"],user:["Login as Customer User","Disable User Account","Manage owner and groups"],role:[],integration:[],converter:["Export converter"],calcField:["Export"],
-  edge:["Sync Edge","Install & Connect Instructions","Manage rule chains"]};
+  edge:["Sync Edge","Install & Connect Instructions","Manage rule chains"],entityView:["Manage owner and groups"],ota:["Download package"],resource:["Download resource"],jsResource:["Download JavaScript resource"],agentProfile:[]};
 var BARFILL={device:1,customer:1,user:1,edge:1};
 var BARLBL={"Manage credentials":"Credentials","Manage owner and groups":"Owner and groups","Login as Customer User":"Log in as user","Disable User Account":"Disable account","Install & Connect Instructions":"Install instructions",
   "Make device profile default":"Make default","Make asset profile default":"Make default","Export device profile":"Export","Export asset profile":"Export","Export converter":"Export","Export":"Export","Manage rule chains":"Rule chains","Sync Edge":"Sync edge"};
 function allActs(){return [].concat.apply([],E().acts).map(plainAct).filter(function(a){return a!=="Open details page"&&!/^Copy .*(Id|key|secret)$/i.test(a)})}
-function barActs(){var r=rec(),all=allActs();if(V()==="g"){var b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&/default$/.test(a))})}
+function barActs(){var r=rec(),all=allActs();if(V()==="g"){var b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&(/default$/.test(a)||/^Delete .*profile$/.test(a)))})}
   return (BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!(r.def&&/default$/.test(a))})}
 function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   hid.forEach(function(a){it.push({t:sc(a)})});
@@ -10704,7 +10756,7 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f"||V()==="g");root.classList.toggle("ep-vg",V()==="g");root.classList.toggle("ep-pglist",PGLIST());root.classList.toggle("ep-r12",NEW()&&S.rad==="12");root.classList.toggle("ep-btnplat",NEW()&&S.btn==="plat");root.classList.toggle("ep-flat",NEW()&&S.layout==="flat");document.body.classList.toggle("ep-flatbody",NEW()&&S.layout==="flat");root.classList.toggle("ep-pcard",NEW()&&S.screen==="panel"&&(S.pstyle||"card")==="card");setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f"||V()==="g");root.classList.toggle("ep-vg",V()==="g");root.classList.toggle("ep-bodyc",NEW()&&S.body==="cards");root.classList.toggle("ep-pglist",PGLIST());root.classList.toggle("ep-r12",NEW()&&S.rad==="12");root.classList.toggle("ep-btnplat",NEW()&&S.btn==="plat");root.classList.toggle("ep-flat",NEW()&&S.layout==="flat");document.body.classList.toggle("ep-flatbody",NEW()&&S.layout==="flat");root.classList.toggle("ep-pcard",NEW()&&S.screen==="panel"&&(S.pstyle||"card")==="card");setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
@@ -10881,7 +10933,7 @@ var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
   host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>');
   /* review 27.11: Screen first, then Version, then Mode */
-  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="g" title="New style; every tab and every action of today’s platform, nothing grouped or hidden">G · All</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit per section, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button><button data-pd="ver" data-val="e" title="Actions under the title; tabs by task: Details · Data · Alarms · Rules · History">E · Tasks</button><button data-pd="ver" data-val="f" title="Actions under the title; Overview first (key fields, latest telemetry, active alarms)">F · Overview</button></span><span class="ep-vnote"></span></div><div class="pd-seg ep-wrap ep-lstyle" title="Cards on a grey background, or one white surface with grey dividers"><span class="k">Layout</span><span class="pd-segs"><button data-pd="layout" data-val="cards">Cards</button><button data-pd="layout" data-val="flat">Flat</button></span></div><div class="pd-seg ep-wrap ep-pstyle" title="Side panel: attached to the edge or a card like the table"><span class="k">Panel</span><span class="pd-segs"><button data-pd="pstyle" data-val="card">Card</button><button data-pd="pstyle" data-val="edge">Attached</button></span></div><div class="pd-seg ep-wrap ep-rstyle" title="Corner radius of the cards"><span class="k">Corners</span><span class="pd-segs"><button data-pd="rad" data-val="8">8 px</button><button data-pd="rad" data-val="12">12 px</button></span></div><div class="pd-seg ep-wrap ep-bstyle" title="Button corners (height stays 28px)"><span class="k">Buttons</span><span class="pd-segs"><button data-pd="btn" data-val="8">8 px</button><button data-pd="btn" data-val="plat">Platform</button></span></div><div class="pd-seg ep-wrap ep-dstyle" title="Stress test: many more items everywhere"><span class="k">Data</span><span class="pd-segs"><button data-pd="data" data-val="normal">Normal</button><button data-pd="data" data-val="stress">Stress test</button></span></div><div class="pd-seg ep-wrap ep-gview" title="How the list picks a group"><span class="k">Groups</span><span class="pd-segs"><button data-pd="gview" data-val="col">Side column</button><button data-pd="gview" data-val="title">Title dropdown</button></span></div>')})();
+  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="g" title="New style; every tab and every action of today’s platform, nothing grouped or hidden">G · All</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit per section, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button><button data-pd="ver" data-val="e" title="Actions under the title; tabs by task: Details · Data · Alarms · Rules · History">E · Tasks</button><button data-pd="ver" data-val="f" title="Actions under the title; Overview first (key fields, latest telemetry, active alarms)">F · Overview</button></span><span class="ep-vnote"></span></div><div class="pd-seg ep-wrap ep-lstyle" title="Cards on a grey background, or one white surface with grey dividers"><span class="k">Layout</span><span class="pd-segs"><button data-pd="layout" data-val="cards">Cards</button><button data-pd="layout" data-val="flat">Flat</button></span></div><div class="pd-seg ep-wrap ep-bstyle2" title="Inside the panel / page: white, or a grey background with every section and table as a card"><span class="k">Content</span><span class="pd-segs"><button data-pd="body" data-val="plain">White</button><button data-pd="body" data-val="cards">Grey + cards</button></span></div><div class="pd-seg ep-wrap ep-pstyle" title="Side panel: attached to the edge or a card like the table"><span class="k">Panel</span><span class="pd-segs"><button data-pd="pstyle" data-val="card">Card</button><button data-pd="pstyle" data-val="edge">Attached</button></span></div><div class="pd-seg ep-wrap ep-rstyle" title="Corner radius of the cards"><span class="k">Corners</span><span class="pd-segs"><button data-pd="rad" data-val="8">8 px</button><button data-pd="rad" data-val="12">12 px</button></span></div><div class="pd-seg ep-wrap ep-bstyle" title="Button corners (height stays 28px)"><span class="k">Buttons</span><span class="pd-segs"><button data-pd="btn" data-val="8">8 px</button><button data-pd="btn" data-val="plat">Platform</button></span></div><div class="pd-seg ep-wrap ep-dstyle" title="Stress test: many more items everywhere"><span class="k">Data</span><span class="pd-segs"><button data-pd="data" data-val="normal">Normal</button><button data-pd="data" data-val="stress">Stress test</button></span></div><div class="pd-seg ep-wrap ep-gview" title="How the list picks a group"><span class="k">Groups</span><span class="pd-segs"><button data-pd="gview" data-val="col">Side column</button><button data-pd="gview" data-val="title">Title dropdown</button></span></div>')})();
 /* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
 /* review 27.11: open by default; drag by the title, close with ×, the dock button shows / hides it; position is kept */
 function entWin(){var w=$("#epEntPop");if(!w)return;w.classList.toggle("open",!!S.entOpen);
@@ -10918,9 +10970,9 @@ function renderControls(){
   /* side panel: only the versions that differ there (B and C change the details page only) */
   var panel=S.screen==="panel";
   var okv=S.screen==="page"?PAGEV:PANELV;$$('[data-pd="ver"]').forEach(function(x){x.style.display=okv.indexOf(x.getAttribute("data-val"))>=0?"":"none"});
-  var ps=$(".ep-pstyle");if(ps)ps.style.display=panel&&NEW()?"":"none";var rs=$(".ep-rstyle");if(rs)rs.style.display=NEW()?"":"none";var gv=$(".ep-gview");if(gv)gv.style.display=NEW()?"":"none";var bs=$(".ep-bstyle");if(bs)bs.style.display=NEW()?"":"none";var ls=$(".ep-lstyle");if(ls)ls.style.display=NEW()?"":"none";if(ps&&S.layout==="flat")ps.style.display="none";var vn=$(".ep-vnote");if(vn){vn.textContent=panel?"C changes only the details page.":"D is a side panel variant.";vn.style.display=""}
+  var ps=$(".ep-pstyle");if(ps)ps.style.display=panel&&NEW()?"":"none";var rs=$(".ep-rstyle");if(rs)rs.style.display=NEW()?"":"none";var gv=$(".ep-gview");if(gv)gv.style.display=NEW()?"":"none";var bs=$(".ep-bstyle");if(bs)bs.style.display=NEW()?"":"none";var ls=$(".ep-lstyle");if(ls)ls.style.display=NEW()?"":"none";var bs2=$(".ep-bstyle2");if(bs2)bs2.style.display=NEW()?"":"none";if(ps&&S.layout==="flat")ps.style.display="none";var vn=$(".ep-vnote");if(vn){vn.textContent=panel?"C changes only the details page.":"D is a side panel variant.";vn.style.display=""}
   var el=$("#epEntLbl");if(el)el.textContent=E().name;var eb=$(".ep-entbtn");if(eb)eb.classList.toggle("on",!!S.entOpen);
-  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";if(k==="btn")cv=S.btn||"8";if(k==="layout")cv=S.layout||"flat";if(k==="data")cv=S.data||"normal";if(k==="gview")cv=S.gview||"col";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";if(k==="btn")cv=S.btn||"8";if(k==="layout")cv=S.layout||"flat";if(k==="body")cv=S.body||"plain";if(k==="data")cv=S.data||"normal";if(k==="gview")cv=S.gview||"col";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
