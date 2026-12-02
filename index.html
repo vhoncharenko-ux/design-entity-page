@@ -10121,6 +10121,17 @@ body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat) .eg-aip-grip{left:-6px!important
 /* review 02.12: list columns fit by width (fitCols) — overrides the fixed priority breakpoints */
 .tb-root.ep-new .ep-tbl.ep-colfit :is(mat-header-cell,mat-cell):is(.ep-p1,.ep-p2,.ep-p3):not(.ep-hide){display:table-cell!important}
 .tb-root.ep-new .ep-tbl.ep-colfit :is(mat-header-cell,mat-cell).ep-hide{display:none!important}
+/* review 02.12: wide screens look like narrow ones — the "Include customer entities" switch stays hidden in the new versions at any width */
+.tb-root.ep-new #epTbLeft .ep-incl{display:none!important}
+/* review 02.12: every list cell stays on one line at any width (chips and other rich cells too), the rows keep one height */
+.tb-root.ep-new .ep-tbl mat-cell:not(.mat-column-actions):not(.mat-column-select){white-space:nowrap!important;text-overflow:ellipsis}
+.tb-root.ep-new .ep-tbl mat-cell .eg-chip{white-space:nowrap}
+/* row actions at 40px so wide rows (actions visible) keep the same height as narrow ones */
+.tb-root.ep-new .ep-tbl mat-cell.mat-column-actions .mdc-icon-button{width:40px!important;height:40px!important;padding:8px!important}
+.tb-root.ep-new .ep-tbl mat-cell.mat-column-actions .mat-mdc-button-touch-target{width:40px!important;height:40px!important}
+html body .tb-root.ep-new .ep-tbl mat-cell.mat-column-actions .ep-racts .mdc-icon-button.mat-mdc-icon-button{width:40px!important;height:40px!important;min-height:40px!important;padding:8px!important;--mdc-icon-button-state-layer-size:40px;--mat-icon-button-state-layer-size:40px}
+html body .tb-root.ep-new .ep-tbl mat-cell.mat-column-actions .ep-racts{height:40px}
+html body .tb-root.ep-new .ep-tbl mat-cell .ep-gwic{display:block!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
 </style>
 </head>
 <body>
@@ -11623,7 +11634,7 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   var e=E(),W=box.clientWidth-56,MIN={n:200,st:120,c:170,lbl:120,gw:90,gr:180},order=[];
   e.cols.forEach(function(c){if(c[0]==="n"||c[0]==="st")order.push(c[0])});
   e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
-  if(e.cols.some(function(c){return c[0]==="c"}))order.push("c");order.push("actions");
+  order.push("actions"); /* review 02.12: Created time never shows in the new versions — Name stays the first column at any width */
   var used=0,show={};order.forEach(function(k,i){var w=k==="actions"?e.racts.length*40+16:(MIN[k]||150);if(i<1||used+w<=W){show[k]=1;used+=w}else W=-1});
   $$("#egTable mat-header-cell, #egTable mat-cell").forEach(function(x){var m=(x.className.match(/mat-column-([a-z0-9]+)/i)||[])[1];if(!m||m==="select")return;x.classList.toggle("ep-hide",!show[m])})}
 (function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});

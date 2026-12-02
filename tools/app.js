@@ -391,7 +391,7 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   var e=E(),W=box.clientWidth-56,MIN={n:200,st:120,c:170,lbl:120,gw:90,gr:180},order=[];
   e.cols.forEach(function(c){if(c[0]==="n"||c[0]==="st")order.push(c[0])});
   e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
-  if(e.cols.some(function(c){return c[0]==="c"}))order.push("c");order.push("actions");
+  order.push("actions"); /* review 02.12: Created time never shows in the new versions — Name stays the first column at any width */
   var used=0,show={};order.forEach(function(k,i){var w=k==="actions"?e.racts.length*40+16:(MIN[k]||150);if(i<1||used+w<=W){show[k]=1;used+=w}else W=-1});
   $$("#egTable mat-header-cell, #egTable mat-cell").forEach(function(x){var m=(x.className.match(/mat-column-([a-z0-9]+)/i)||[])[1];if(!m||m==="select")return;x.classList.toggle("ep-hide",!show[m])})}
 (function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});
