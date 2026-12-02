@@ -9550,8 +9550,8 @@ html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected),html body .tb-root .
   background:linear-gradient(#ececec,#ececec) 0 0/30% 14px repeat-y,linear-gradient(#ececec,#ececec) 45% 0/45% 14px repeat-y;background-size:30% 14px,45% 14px;background-repeat:no-repeat;
   -webkit-mask:repeating-linear-gradient(to bottom,#000 0 14px,transparent 14px 48px);mask:repeating-linear-gradient(to bottom,#000 0 14px,transparent 14px 48px);animation:epSkel 1s ease-in-out infinite}
 /* review 02.12: every button and every input in the new versions has a 4px radius */
-html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen,.tb-main-toolbar) .mdc-button,html body .tb-root.ep-new .mdc-button,
-html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple){border-radius:4px!important}
+html body .tb-root.ep-new.ep-new.ep-new.ep-new :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen,.tb-main-toolbar) .mdc-button.mdc-button,html body .tb-root.ep-new.ep-new.ep-new .mdc-button.mdc-button,
+html body .tb-root.ep-new.ep-new.ep-new.ep-new :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) .mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple){border-radius:4px!important}
 html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) :is(.eg-search,.ep-tsearch,.eg-ofield,.epd-in,input.v,textarea,select,.ep-sel,.eg-tdsel,.eg-tsearch,.eg-tdsearch),
 html body .tb-root.ep-new :is(.eg-search,.ep-tsearch,.eg-tdsearch,.eg-tdsel){border-radius:4px!important}
 html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-notched-outline__leading{border-radius:4px 0 0 4px!important}
@@ -9569,6 +9569,10 @@ html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdhead :is(.eg-search,.eg-tdsearch,.eg-tdsel,.mdc-text-field,.mat-mdc-form-field-flex){background:#fff!important}
 /* review 02.12: row action buttons centred on the first text line of the row */
 html body .tb-root.ep-new .ep-tbl mat-row mat-cell.mat-column-actions .ep-racts{position:relative;top:-4px}
+
+/* 02.12: field hint = description under the row title (label column) */
+html body .tb-root .epd-row.epd-hrow{align-items:flex-start}
+html body .tb-root .epd-row .epd-k .epd-hint{display:block;margin-top:2px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:normal}
 </style>
 </head>
 <body>
@@ -10562,8 +10566,8 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   else if(k==="P")val="••••••••";
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
-  if(k==="F"&&x[3])val+='<span class="epd-hint">'+x[3]+'</span>';
-  return '<div class="epd-row'+(k==="X"?' epd-top':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+'</span><span class="epd-v">'+val+'</span></div>'}
+  var hint=(k==="F"&&x[3])?'<span class="epd-hint">'+x[3]+'</span>':'';
+  return '<div class="epd-row'+(k==="X"?' epd-top':'')+(hint?' epd-hrow':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+hint+'</span><span class="epd-v">'+val+'</span></div>'}
 function detailsD(r){return detailsSecs(r).join("")}
 function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
   /* ID and Created belong to General here (no summary strip in D); read-only, so hidden while General is being edited */
