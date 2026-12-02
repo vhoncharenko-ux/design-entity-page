@@ -13,7 +13,7 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
 /* ================================================================
    STATE
    ================================================================ */
-var KEY="entity-page-proto-v2";
+var KEY="entity-page-proto-v3"; /* review 02.12: new key — everyone starts from the current defaults, old saved settings are ignored */
 var DEF={ent:"device",preset:"1",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"flat",fDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
