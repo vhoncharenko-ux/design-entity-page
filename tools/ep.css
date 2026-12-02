@@ -844,3 +844,5 @@ html body .tb-root.ep-new.ep-split.ep-pfull.ep-flat #egDrawer{width:100%!importa
 /* no room to push the page: the docked assistant lies over it */
 #epAi.eg-aip.ep-aipover.open{box-shadow:-1px 0 0 rgba(16,24,40,.08),-16px 0 40px rgba(16,24,40,.16)}
 #epAi.ep-aipover .eg-aip-grip{display:none}
+/* review 02.12: the platform header is as tall as the assistant's header (56px), so the two line up when the panel is docked */
+.tb-root.ep-new mat-toolbar.tb-main-toolbar,.tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{height:56px!important;min-height:56px!important}

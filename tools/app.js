@@ -14,13 +14,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v2";
-var DEF={ent:"device",preset:"1",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",preset:"1",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"flat",fDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){applyStress();return ENT[S.ent]}
@@ -357,7 +357,7 @@ function renderControls(){
   var okv=S.screen==="page"?PAGEV:PANELV;$$('[data-pd="ver"]').forEach(function(x){x.style.display=okv.indexOf(x.getAttribute("data-val"))>=0?"":"none"});
   var ps=$(".ep-pstyle");if(ps)ps.style.display=panel&&NEW()?"":"none";var rs=$(".ep-rstyle");if(rs)rs.style.display=NEW()?"":"none";var gv=$(".ep-gview");if(gv)gv.style.display=NEW()?"":"none";var bs=$(".ep-bstyle");if(bs)bs.style.display=NEW()?"":"none";var ls=$(".ep-lstyle");if(ls)ls.style.display=NEW()?"":"none";if(ps&&S.layout==="flat")ps.style.display="none";var vn=$(".ep-vnote");if(vn){vn.textContent=panel?"C changes only the details page.":"D is a side panel variant.";vn.style.display=""}
   var el=$("#epEntLbl");if(el)el.textContent=E().name;var eb=$(".ep-entbtn");if(eb)eb.classList.toggle("on",!!S.entOpen);
-  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";if(k==="btn")cv=S.btn||"8";if(k==="layout")cv=S.layout||"cards";if(k==="data")cv=S.data||"normal";if(k==="gview")cv=S.gview||"col";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
+  $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";if(k==="btn")cv=S.btn||"8";if(k==="layout")cv=S.layout||"flat";if(k==="data")cv=S.data||"normal";if(k==="gview")cv=S.gview||"col";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
