@@ -869,3 +869,12 @@ html body .tb-root.ep-new .ep-tbl mat-cell.mat-column-actions .ep-racts{height:4
 html body .tb-root.ep-new .ep-tbl mat-cell .ep-gwic{display:block!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
 /* review 02.12: the list card never gets wider than the space next to the panel (Attached panel + dragged splitter overflowed by 4px) */
 .tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .tb-entity-table-content{min-width:0!important;max-width:100%!important}
+/* review 02.12: G · All — the action buttons wrap onto a second row instead of hiding in ⋮; the tab row keeps every tab and scrolls */
+.tb-root.ep-new .epe-bar:has(.epe-btn){flex-wrap:wrap;row-gap:8px}
+.tb-root.ep-vg .ep2-tabs{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}
+.tb-root .ep2-tabs::-webkit-scrollbar{display:none}
+.tb-root .ep2-tabs a[data-gtab]{flex:none}
+/* review 02.12: dragging a splitter or the AI edge follows the pointer at once — no eased catch-up while resizing */
+html body .tb-root:is(.ep-resizing,.ep-airesizing) :is(.eg-fill,#egDrawer,nav.ep-grpnav,.ep-splitter,.tb-workarea,.tb-entity-table-content),
+html body .tb-root:is(.ep-resizing,.ep-airesizing) .eg-screen[data-eg="list"] .eg-fill,
+html body .tb-root.ep-airesizing .tb-main{transition:none!important}

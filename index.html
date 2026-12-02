@@ -9448,6 +9448,15 @@ html body .tb-root.ep-new .ep-tbl mat-cell.mat-column-actions .ep-racts{height:4
 html body .tb-root.ep-new .ep-tbl mat-cell .ep-gwic{display:block!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
 /* review 02.12: the list card never gets wider than the space next to the panel (Attached panel + dragged splitter overflowed by 4px) */
 .tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .tb-entity-table-content{min-width:0!important;max-width:100%!important}
+/* review 02.12: G · All — the action buttons wrap onto a second row instead of hiding in ⋮; the tab row keeps every tab and scrolls */
+.tb-root.ep-new .epe-bar:has(.epe-btn){flex-wrap:wrap;row-gap:8px}
+.tb-root.ep-vg .ep2-tabs{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none}
+.tb-root .ep2-tabs::-webkit-scrollbar{display:none}
+.tb-root .ep2-tabs a[data-gtab]{flex:none}
+/* review 02.12: dragging a splitter or the AI edge follows the pointer at once — no eased catch-up while resizing */
+html body .tb-root:is(.ep-resizing,.ep-airesizing) :is(.eg-fill,#egDrawer,nav.ep-grpnav,.ep-splitter,.tb-workarea,.tb-entity-table-content),
+html body .tb-root:is(.ep-resizing,.ep-airesizing) .eg-screen[data-eg="list"] .eg-fill,
+html body .tb-root.ep-airesizing .tb-main{transition:none!important}
 </style>
 </head>
 <body>
@@ -10037,13 +10046,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v3"; /* review 02.12: new key — everyone starts from the current defaults, old saved settings are ignored */
-var DEF={ent:"device",preset:"1",ver:"e",pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"flat",fDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",preset:"1",ver:"g",pver:"g",gaDef:1,pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"flat",fDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){applyStress();return ENT[S.ent]}
@@ -10229,14 +10238,14 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
    siblings merged with a segmented switch · P4 edit in place per section · P5 panel = quick look, page = full width · P6 same blocks
    ================================================================ */
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
-var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
+var PANELV=["cur","g","d","e","f"],PAGEV=["cur","g","c","e","f"]; /* review 02.12: G · All — today's tabs and actions in the new style (default) */
 /* review 02.12: the details page has its own version, side navigation (C) by default; the side panel keeps S.ver */
-function V(){var pg=S.screen==="page",v=pg?(S.pver||"c"):(S.ver||"e"),ok=pg?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
+function V(){var pg=S.screen==="page",v=pg?(S.pver||"g"):(S.ver||"g"),ok=pg?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"g"}
 /* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
    The details page itself has no list. */
-function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f"].indexOf(V())>=0}
+function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f","g"].indexOf(V())>=0}
 function maxBtn(){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(S.pmax?'Collapse panel':'Expand panel')+'" data-ep="pmax">'+mi(S.pmax?"fullscreen_exit":"fullscreen")+'</button>'}
-function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"}
+function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"||v==="g"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
    Details (+ entity-specific config as sub-views) · Data · Alarms · Relations · Activity; a group with one member takes that member's name */
@@ -10340,6 +10349,7 @@ function renderPage2(r){var p=$("#epPage"),v=V(),h=head2(r,true)+summary2(r);
   p.innerHTML=h;$(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",v)}
 /* one row of tabs, no scroll: what doesn't fit goes into More ▾ (Carbon / SAP overflow) */
 function fitTabs(){window.__epHid=[];$$(".ep2-tabs").forEach(function(nav){var links=$$("a[data-gtab]",nav),more=$(".ep2-moretab",nav);if(more)more.remove();links.forEach(function(a){a.style.display=""});
+  if(V()==="g"){var act=$("a.active",nav);if(act&&act.scrollIntoView)nav.scrollLeft=Math.max(0,act.offsetLeft-nav.clientWidth/2+act.offsetWidth/2);return} /* G keeps every tab; the row scrolls */
   if(nav.scrollWidth<=nav.clientWidth+1)return;
   var m=document.createElement("a");m.className="ep2-moretab";m.setAttribute("data-menu","tabs");m.innerHTML='More'+mi("arrow_drop_down");nav.appendChild(m);
   var act=links.filter(function(a){return a.classList.contains("active")})[0];
@@ -10439,7 +10449,7 @@ function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(functi
   var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
 function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
 function fTabs(){return grpTabs("Overview",FGRP,[])}
-function TABS(){var v=V();return v==="e"?eTabs():v==="f"?fTabs():gTabs()}
+function TABS(){var v=V();return v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
 function HEAD(r,page){return V()==="d"?headD(r,page):headE(r,page)}
 /* review 27.11: C · Side nav — header and actions as in E, no summary strip, one flat list of sections (no group captions), details as rows */
 /* review 27.11: C nav — the main items stay flat; only related entities and technical info get a caption */
@@ -10456,7 +10466,8 @@ var BARFILL={device:1,customer:1,user:1,edge:1};
 var BARLBL={"Manage credentials":"Credentials","Manage owner and groups":"Owner and groups","Login as Customer User":"Log in as user","Disable User Account":"Disable account","Install & Connect Instructions":"Install instructions",
   "Make device profile default":"Make default","Make asset profile default":"Make default","Export device profile":"Export","Export asset profile":"Export","Export converter":"Export","Export":"Export","Manage rule chains":"Rule chains","Sync Edge":"Sync edge"};
 function allActs(){return [].concat.apply([],E().acts).map(plainAct).filter(function(a){return a!=="Open details page"&&!/^Copy .*(Id|key|secret)$/i.test(a)})}
-function barActs(){var r=rec(),all=allActs();return (BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!(r.def&&/default$/.test(a))})}
+function barActs(){var r=rec(),all=allActs();if(V()==="g"){var b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&/default$/.test(a))})}
+  return (BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!(r.def&&/default$/.test(a))})}
 function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   hid.forEach(function(a){it.push({t:sc(a)})});
   var rest=allActs().filter(function(a){return bar.indexOf(a)<0&&!/^Delete/.test(a)}),mng=rest.filter(function(a){return /^Manage /.test(a)}),oth=rest.filter(function(a){return !/^Manage /.test(a)});
@@ -10470,9 +10481,9 @@ function headE(r,page){var e=E(),bar=barActs();
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button></div>'}
+    (V()==="g"?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button>')+'</div>'}
 /* buttons that don't fit the panel width move into ⋮ (last first) */
-function fitBar(){window.__epBarHid=[];$$(".epe-bar").forEach(function(b){var btns=$$(".epe-btn",b);btns.forEach(function(x){x.style.display=""});
+function fitBar(){window.__epBarHid=[];if(V()==="g"){$$(".epe-bar .epe-btn").forEach(function(x){x.style.display=""});return}$$(".epe-bar").forEach(function(b){var btns=$$(".epe-btn",b);btns.forEach(function(x){x.style.display=""});
   /* the bar starts where the name starts (panel and page, with or without the back button) */
   /* review 27.11: no extra side padding — the bar starts at the header edge */b.style.paddingLeft="";
   for(var i=btns.length-1;i>=0&&b.scrollWidth>b.clientWidth+1;i--){btns[i].style.display="none";window.__epBarHid.unshift(btns[i].getAttribute("data-act"))}})}
@@ -10693,7 +10704,7 @@ function show(){
   setMenu();crumbs(r);routerTabs();toolbar();renderList();
   var dr=$("#egDrawer");
   /* split screen (new versions): the list gives up its right part to the panel instead of being covered (Jira); Current keeps today's overlay */
-  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f");root.classList.toggle("ep-pglist",PGLIST());root.classList.toggle("ep-r12",NEW()&&S.rad==="12");root.classList.toggle("ep-btnplat",NEW()&&S.btn==="plat");root.classList.toggle("ep-flat",NEW()&&S.layout==="flat");document.body.classList.toggle("ep-flatbody",NEW()&&S.layout==="flat");root.classList.toggle("ep-pcard",NEW()&&S.screen==="panel"&&(S.pstyle||"card")==="card");setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");
+  var root=$(".tb-root");root.classList.toggle("ep-split",NEW()&&S.screen==="panel");root.classList.toggle("ep-new",NEW());root.classList.toggle("ep-ef",V()==="c"||V()==="e"||V()==="f"||V()==="g");root.classList.toggle("ep-vg",V()==="g");root.classList.toggle("ep-pglist",PGLIST());root.classList.toggle("ep-r12",NEW()&&S.rad==="12");root.classList.toggle("ep-btnplat",NEW()&&S.btn==="plat");root.classList.toggle("ep-flat",NEW()&&S.layout==="flat");document.body.classList.toggle("ep-flatbody",NEW()&&S.layout==="flat");root.classList.toggle("ep-pcard",NEW()&&S.screen==="panel"&&(S.pstyle||"card")==="card");setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");
   navAutoLater();
   var pc=$(".eg-pagecard");pc.classList.toggle("ep2-page",NEW());if(!NEW())pc.removeAttribute("data-ver");
   if(S.screen==="panel"){(ROWS()?renderDrawerD:NEW()?renderDrawer2:renderDrawer)(r);requestAnimationFrame(function(){dr.classList.add("open")});var rw=$('mat-row[data-row="'+S.row+'"]');if(rw)rw.classList.add("selected")}
@@ -10870,7 +10881,7 @@ var pd=$("#pd");
 (function(){var host=$("#pd .pd-left");if(!host)return;
   host.insertAdjacentHTML("afterbegin",'<div class="ep-dgrp">View</div>');
   /* review 27.11: Screen first, then Version, then Mode */
-  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit per section, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button><button data-pd="ver" data-val="e" title="Actions under the title; tabs by task: Details · Data · Alarms · Rules · History">E · Tasks</button><button data-pd="ver" data-val="f" title="Actions under the title; Overview first (key fields, latest telemetry, active alarms)">F · Overview</button></span><span class="ep-vnote"></span></div><div class="pd-seg ep-wrap ep-lstyle" title="Cards on a grey background, or one white surface with grey dividers"><span class="k">Layout</span><span class="pd-segs"><button data-pd="layout" data-val="cards">Cards</button><button data-pd="layout" data-val="flat">Flat</button></span></div><div class="pd-seg ep-wrap ep-pstyle" title="Side panel: attached to the edge or a card like the table"><span class="k">Panel</span><span class="pd-segs"><button data-pd="pstyle" data-val="card">Card</button><button data-pd="pstyle" data-val="edge">Attached</button></span></div><div class="pd-seg ep-wrap ep-rstyle" title="Corner radius of the cards"><span class="k">Corners</span><span class="pd-segs"><button data-pd="rad" data-val="8">8 px</button><button data-pd="rad" data-val="12">12 px</button></span></div><div class="pd-seg ep-wrap ep-bstyle" title="Button corners (height stays 28px)"><span class="k">Buttons</span><span class="pd-segs"><button data-pd="btn" data-val="8">8 px</button><button data-pd="btn" data-val="plat">Platform</button></span></div><div class="pd-seg ep-wrap ep-dstyle" title="Stress test: many more items everywhere"><span class="k">Data</span><span class="pd-segs"><button data-pd="data" data-val="normal">Normal</button><button data-pd="data" data-val="stress">Stress test</button></span></div><div class="pd-seg ep-wrap ep-gview" title="How the list picks a group"><span class="k">Groups</span><span class="pd-segs"><button data-pd="gview" data-val="col">Side column</button><button data-pd="gview" data-val="title">Title dropdown</button></span></div>')})();
+  var scr=$('[data-pd="screen"]',host);scr=scr&&scr.closest(".pd-seg");(scr||host).insertAdjacentHTML(scr?"afterend":"beforeend",'<div class="pd-seg ep-wrap" title="Current platform or a new version (research.md)"><span class="k">Version</span><span class="pd-segs"><button data-pd="ver" data-val="cur" title="As on thingsboard.cloud today">Current</button><button data-pd="ver" data-val="g" title="New style; every tab and every action of today’s platform, nothing grouped or hidden">G · All</button><button data-pd="ver" data-val="a" title="Summary + grouped tabs, panel and page">A · Summary</button><button data-pd="ver" data-val="b" title="Page: details in a right column">B · Columns</button><button data-pd="ver" data-val="c" title="Page: side navigation">C · Side nav</button><button data-pd="ver" data-val="d" title="Details as label | value rows, Edit per section, all actions in ⋮ (from Episodes prototype v3)">D · Rows</button><button data-pd="ver" data-val="e" title="Actions under the title; tabs by task: Details · Data · Alarms · Rules · History">E · Tasks</button><button data-pd="ver" data-val="f" title="Actions under the title; Overview first (key fields, latest telemetry, active alarms)">F · Overview</button></span><span class="ep-vnote"></span></div><div class="pd-seg ep-wrap ep-lstyle" title="Cards on a grey background, or one white surface with grey dividers"><span class="k">Layout</span><span class="pd-segs"><button data-pd="layout" data-val="cards">Cards</button><button data-pd="layout" data-val="flat">Flat</button></span></div><div class="pd-seg ep-wrap ep-pstyle" title="Side panel: attached to the edge or a card like the table"><span class="k">Panel</span><span class="pd-segs"><button data-pd="pstyle" data-val="card">Card</button><button data-pd="pstyle" data-val="edge">Attached</button></span></div><div class="pd-seg ep-wrap ep-rstyle" title="Corner radius of the cards"><span class="k">Corners</span><span class="pd-segs"><button data-pd="rad" data-val="8">8 px</button><button data-pd="rad" data-val="12">12 px</button></span></div><div class="pd-seg ep-wrap ep-bstyle" title="Button corners (height stays 28px)"><span class="k">Buttons</span><span class="pd-segs"><button data-pd="btn" data-val="8">8 px</button><button data-pd="btn" data-val="plat">Platform</button></span></div><div class="pd-seg ep-wrap ep-dstyle" title="Stress test: many more items everywhere"><span class="k">Data</span><span class="pd-segs"><button data-pd="data" data-val="normal">Normal</button><button data-pd="data" data-val="stress">Stress test</button></span></div><div class="pd-seg ep-wrap ep-gview" title="How the list picks a group"><span class="k">Groups</span><span class="pd-segs"><button data-pd="gview" data-val="col">Side column</button><button data-pd="gview" data-val="title">Title dropdown</button></span></div>')})();
 /* review 27.11: entities are not variants — a compact switcher in the dock bar, apart from A/B */
 /* review 27.11: open by default; drag by the title, close with ×, the dock button shows / hides it; position is kept */
 function entWin(){var w=$("#epEntPop");if(!w)return;w.classList.toggle("open",!!S.entOpen);
@@ -10896,7 +10907,7 @@ function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.
 /* review 01.12: two saved setups, switched by the 1 · 2 pill in the dock bar
    1 — Side panel · E · Card · 8 px · Stress test · Title dropdown
    2 — Side panel · D · Card · 8 px · Normal · Side column, LoRaWAN group, AM308 Room 101 on Alarms, AI docked */
-var PRESETS={"1":{screen:"panel",ver:"e",pstyle:"card",rad:"8",gview:"title",ai:0},
+var PRESETS={"1":{screen:"panel",ver:"g",pstyle:"card",rad:"8",gview:"title",ai:0},
   "2":{screen:"panel",ver:"d",pstyle:"card",rad:"8",gview:"col",ai:1,aiMode:"dock",gcol:0}};
 /* review 01.12: a setup changes only the view — the same entity, row, group and tab stay open (and the Data choice stays) */
 function applyPreset(k){var p=PRESETS[k];if(!p)return;Object.keys(p).forEach(function(f){S[f]=p[f]});S.preset=k;S.dEdit=false;S.editSec=-1;S.pmax=0;

@@ -4,14 +4,14 @@
    siblings merged with a segmented switch · P4 edit in place per section · P5 panel = quick look, page = full width · P6 same blocks
    ================================================================ */
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
-var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
+var PANELV=["cur","g","d","e","f"],PAGEV=["cur","g","c","e","f"]; /* review 02.12: G · All — today's tabs and actions in the new style (default) */
 /* review 02.12: the details page has its own version, side navigation (C) by default; the side panel keeps S.ver */
-function V(){var pg=S.screen==="page",v=pg?(S.pver||"c"):(S.ver||"e"),ok=pg?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
+function V(){var pg=S.screen==="page",v=pg?(S.pver||"g"):(S.ver||"g"),ok=pg?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"g"}
 /* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
    The details page itself has no list. */
-function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f"].indexOf(V())>=0}
+function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f","g"].indexOf(V())>=0}
 function maxBtn(){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(S.pmax?'Collapse panel':'Expand panel')+'" data-ep="pmax">'+mi(S.pmax?"fullscreen_exit":"fullscreen")+'</button>'}
-function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"}
+function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"||v==="g"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
    Details (+ entity-specific config as sub-views) · Data · Alarms · Relations · Activity; a group with one member takes that member's name */
@@ -115,6 +115,7 @@ function renderPage2(r){var p=$("#epPage"),v=V(),h=head2(r,true)+summary2(r);
   p.innerHTML=h;$(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",v)}
 /* one row of tabs, no scroll: what doesn't fit goes into More ▾ (Carbon / SAP overflow) */
 function fitTabs(){window.__epHid=[];$$(".ep2-tabs").forEach(function(nav){var links=$$("a[data-gtab]",nav),more=$(".ep2-moretab",nav);if(more)more.remove();links.forEach(function(a){a.style.display=""});
+  if(V()==="g"){var act=$("a.active",nav);if(act&&act.scrollIntoView)nav.scrollLeft=Math.max(0,act.offsetLeft-nav.clientWidth/2+act.offsetWidth/2);return} /* G keeps every tab; the row scrolls */
   if(nav.scrollWidth<=nav.clientWidth+1)return;
   var m=document.createElement("a");m.className="ep2-moretab";m.setAttribute("data-menu","tabs");m.innerHTML='More'+mi("arrow_drop_down");nav.appendChild(m);
   var act=links.filter(function(a){return a.classList.contains("active")})[0];
@@ -214,7 +215,7 @@ function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(functi
   var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
 function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
 function fTabs(){return grpTabs("Overview",FGRP,[])}
-function TABS(){var v=V();return v==="e"?eTabs():v==="f"?fTabs():gTabs()}
+function TABS(){var v=V();return v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
 function HEAD(r,page){return V()==="d"?headD(r,page):headE(r,page)}
 /* review 27.11: C · Side nav — header and actions as in E, no summary strip, one flat list of sections (no group captions), details as rows */
 /* review 27.11: C nav — the main items stay flat; only related entities and technical info get a caption */
@@ -231,7 +232,8 @@ var BARFILL={device:1,customer:1,user:1,edge:1};
 var BARLBL={"Manage credentials":"Credentials","Manage owner and groups":"Owner and groups","Login as Customer User":"Log in as user","Disable User Account":"Disable account","Install & Connect Instructions":"Install instructions",
   "Make device profile default":"Make default","Make asset profile default":"Make default","Export device profile":"Export","Export asset profile":"Export","Export converter":"Export","Export":"Export","Manage rule chains":"Rule chains","Sync Edge":"Sync edge"};
 function allActs(){return [].concat.apply([],E().acts).map(plainAct).filter(function(a){return a!=="Open details page"&&!/^Copy .*(Id|key|secret)$/i.test(a)})}
-function barActs(){var r=rec(),all=allActs();return (BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!(r.def&&/default$/.test(a))})}
+function barActs(){var r=rec(),all=allActs();if(V()==="g"){var b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&/default$/.test(a))})}
+  return (BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!(r.def&&/default$/.test(a))})}
 function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   hid.forEach(function(a){it.push({t:sc(a)})});
   var rest=allActs().filter(function(a){return bar.indexOf(a)<0&&!/^Delete/.test(a)}),mng=rest.filter(function(a){return /^Manage /.test(a)}),oth=rest.filter(function(a){return !/^Manage /.test(a)});
@@ -245,9 +247,9 @@ function headE(r,page){var e=E(),bar=barActs();
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button></div>'}
+    (V()==="g"?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreE">'+mi("more_vert")+'</button>')+'</div>'}
 /* buttons that don't fit the panel width move into ⋮ (last first) */
-function fitBar(){window.__epBarHid=[];$$(".epe-bar").forEach(function(b){var btns=$$(".epe-btn",b);btns.forEach(function(x){x.style.display=""});
+function fitBar(){window.__epBarHid=[];if(V()==="g"){$$(".epe-bar .epe-btn").forEach(function(x){x.style.display=""});return}$$(".epe-bar").forEach(function(b){var btns=$$(".epe-btn",b);btns.forEach(function(x){x.style.display=""});
   /* the bar starts where the name starts (panel and page, with or without the back button) */
   /* review 27.11: no extra side padding — the bar starts at the header edge */b.style.paddingLeft="";
   for(var i=btns.length-1;i>=0&&b.scrollWidth>b.clientWidth+1;i--){btns[i].style.display="none";window.__epBarHid.unshift(btns[i].getAttribute("data-act"))}})}
