@@ -274,9 +274,9 @@ function show(){
   document.title=E().title+" — Entity page prototype";
   renderControls();renderAI();screenAnim();clearTimeout(window.__epRL2);window.__epRL2=setTimeout(function(){if(window.epRelayout)epRelayout()},460);setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0);schedFit()}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
-function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split")||innerWidth<1280)},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
-function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
-  if(on&&!col){tg.click();S.navAuto=1;save()}else if(!on&&S.navAuto){if(col)tg.click();S.navAuto=0;save()}}
+/* review 02.12: the side menu starts collapsed (mini) and is never opened or closed automatically after that */
+function navAutoLater(){if(window.__epNavInit)return;window.__epNavInit=1;var f=function(){setTimeout(function(){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(sn&&tg&&!sn.classList.contains("tb-collapsed"))tg.click();S.navAuto=0;save()},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
+function navAuto(on){}
 function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
 window.epGoList=function(){S.edit="0";go("list")};
 /* split divider: drag to resize the panel; double-click resets; the width is kept */
