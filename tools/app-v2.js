@@ -5,7 +5,8 @@
    ================================================================ */
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
 var PANELV=["cur","d","e","f"],PAGEV=["cur","c","e","f"];
-function V(){var v=S.ver||"e",ok=S.screen==="page"?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
+/* review 02.12: the details page has its own version, side navigation (C) by default; the side panel keeps S.ver */
+function V(){var pg=S.screen==="page",v=pg?(S.pver||"c"):(S.ver||"e"),ok=pg?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"e"}
 /* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
    The details page itself has no list. */
 function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f"].indexOf(V())>=0}

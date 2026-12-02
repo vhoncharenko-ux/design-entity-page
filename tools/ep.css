@@ -846,3 +846,13 @@ html body .tb-root.ep-new.ep-split.ep-pfull.ep-flat #egDrawer{width:100%!importa
 #epAi.ep-aipover .eg-aip-grip{display:none}
 /* review 02.12: the platform header is as tall as the assistant's header (56px), so the two line up when the panel is docked */
 .tb-root.ep-new mat-toolbar.tb-main-toolbar,.tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{height:56px!important;min-height:56px!important}
+/* review 02.12: list cells show one line of text; longer values end with … and keep the full text in the tooltip */
+.tb-root.ep-new .ep-tbl .ep-clip{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* review 02.12: platform header — tighter side padding (16px before the breadcrumbs, 8px after the icons, as in the panel headers) */
+.tb-root.ep-new mat-toolbar.tb-main-toolbar{padding-left:0!important;padding-right:0!important}
+.tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{padding-left:16px!important;padding-right:8px!important}
+/* review 02.12: flat — the AI panel's divider is its 4px left border, so the grip and its hover bar sit exactly on that band */
+body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat) .eg-aip-grip{left:-6px!important}
+/* review 02.12: list columns fit by width (fitCols) — overrides the fixed priority breakpoints */
+.tb-root.ep-new .ep-tbl.ep-colfit :is(mat-header-cell,mat-cell):is(.ep-p1,.ep-p2,.ep-p3):not(.ep-hide){display:table-cell!important}
+.tb-root.ep-new .ep-tbl.ep-colfit :is(mat-header-cell,mat-cell).ep-hide{display:none!important}

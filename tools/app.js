@@ -112,9 +112,9 @@ function renderList(){var e=E();
     e.cols.map(function(c,i){return '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-'+c[0]+(i===0?' ep-created':'')+' '+prio(c,i)+'"><div class="mat-sort-header-container'+(i===0?' sorted':'')+'"><div class="mat-sort-header-content">'+c[1]+'</div><div class="mat-sort-header-arrow">'+(i===0?mi("arrow_downward","ep-sortic"):'')+'</div></div></mat-header-cell>'}).join("")+
     '<mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell mat-column-actions ep-p3" style="width:'+(e.racts.length*40+16)+'px!important"></mat-header-cell></mat-header-row>';
   function cell(k,h,p){return '<mat-cell class="mat-mdc-cell mdc-data-table__cell mat-column-'+k+(p?' '+p:'')+'">'+h+'</mat-cell>'}
-  var rows=e.rows.map(function(r,i){if(hasGroups()&&S.grp&&(r.gr||[]).indexOf(S.grp)<0)return "";return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c,ci){return cell(c[0],cellHtml(c,r),prio(c,ci))}).join("")+
+  var rows=e.rows.map(function(r,i){if(hasGroups()&&S.grp&&(r.gr||[]).indexOf(S.grp)<0)return "";return '<mat-row class="mat-mdc-row mdc-data-table__row" data-row="'+i+'">'+cell("select",CB)+e.cols.map(function(c,ci){var h=cellHtml(c,r);/* review 02.12: plain text is clipped to two lines, the full value is in the tooltip */if(h&&String(h).indexOf("<")<0)h='<span class="ep-clip" title="'+String(h).replace(/"/g,"&quot;")+'">'+h+'</span>';return cell(c[0],h,prio(c,ci))}).join("")+
     cell("actions",'<div class="ep-racts">'+e.racts.map(function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+a[1]+'">'+icon(a[0])+'</button>'}).join("")+'</div>',"ep-p3")+'</mat-row>'}).join("");
-  $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';
+  $("#egTable").innerHTML='<div class="eg-tbl fixed ep-tbl">'+head+rows+'</div>';setTimeout(fitCols,0);
   var nv=hasGroups()&&S.grp?e.rows.filter(function(r){return (r.gr||[]).indexOf(S.grp)>=0}).length:e.rows.length;$("#epRange").textContent=(nv?"1 – "+nv:"0")+" of "+nv}
 
 /* ================================================================
@@ -363,7 +363,7 @@ pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b
     if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
     if(a==="screen"){S.edit="0";go(v);return}
     if(a==="preset"){applyPreset(v);return}
-    if(a==="ver"){S.ver=v;resetTabs();save();show();return}
+    if(a==="ver"){if(S.screen==="page")S.pver=v;else S.ver=v;resetTabs();save();show();return}
     if(a==="edit"){if(v==="1"&&S.screen==="list")S.screen="panel";if(ROWS()){S.gtab=TABS()[0][0];S.sub="";S.dEdit=v==="1"?0:false}else if(NEW()){S.gtab="Details";S.sub="";S.editSec=v==="1"?(sections(rec())[0]||{i:0}).i:-1}else{S.edit=v;if(v==="1")S.tab=0}save();show();return}
     S[a]=v;save();show();return}
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
@@ -384,6 +384,20 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   /* review 01.12: the menu opens right under the ▾ arrow, and scrolls when the list is long */
   var ar=(b.querySelector(".mat-icon")||b).getBoundingClientRect(),top=ar.bottom+4;m.style.top=top+"px";m.style.maxHeight=Math.max(200,innerHeight-top-16)+"px";m.style.overflowY="auto";
   var place=function(){m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,ar.left-8))+"px"};place();setTimeout(place,0) /* the menu upgrade (V5) keeps the right edge — place it again under the arrow */},true);
+/* review 02.12: list columns by available width, not by fixed breakpoints — Name and State always, then the other columns
+   in their order, Created time and the row actions last; a column shows only when its minimum width still fits */
+function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"] .tb-entity-table-content');if(!t||!box)return;
+  var on=NEW()&&!PGLIST();t.classList.toggle("ep-colfit",on);if(!on){$$("#egTable .ep-hide").forEach(function(x){x.classList.remove("ep-hide")});return}
+  var e=E(),W=box.clientWidth-56,MIN={n:200,st:120,c:170,lbl:120,gw:90,gr:180},order=[];
+  e.cols.forEach(function(c){if(c[0]==="n"||c[0]==="st")order.push(c[0])});
+  e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
+  if(e.cols.some(function(c){return c[0]==="c"}))order.push("c");order.push("actions");
+  var used=0,show={};order.forEach(function(k,i){var w=k==="actions"?e.racts.length*40+16:(MIN[k]||150);if(i<1||used+w<=W){show[k]=1;used+=w}else W=-1});
+  $$("#egTable mat-header-cell, #egTable mat-cell").forEach(function(x){var m=(x.className.match(/mat-column-([a-z0-9]+)/i)||[])[1];if(!m||m==="select")return;x.classList.toggle("ep-hide",!show[m])})}
+(function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});
+  function arm(){var b=$('.eg-screen[data-eg="list"] .tb-entity-table-content');if(b)ro.observe(b)}
+  if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
 })();
+
 
 
