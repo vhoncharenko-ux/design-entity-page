@@ -135,6 +135,9 @@ function field(f){var k=f[0],l=f[1],v=f[2];
   if(k==="K")return '<div class="ep-krow">'+fldF(l,v)+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-kcopy" title="Copy">'+mi("content_paste")+'</button></div>';
   if(k==="T")return swHtml(l,v);
   if(k==="H")return '<div class="ep-sect">'+l+'</div>';
+  if(k==="I")return infoBox(l,v);
+  if(k==="CMD")return cmdBox(v);
+  if(k==="IMG")return '<div class="ep-imgf"><label>'+l+'</label><div class="ep-img">No image</div></div>';
   if(k==="SEG")return '<div class="tb-toggle-header ep-seg">'+v.map(function(o){return '<span class="tb-toggle'+(o===f[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>';
   if(k==="X")return '<div class="ep-code"><div class="ep-code-h"><span>'+l+'</span><span class="flex-1"></span>'+mi("help_outline")+mi("fullscreen")+'</div><pre>'+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre></div>';
   if(k==="PERM")return '<div class="ep-perm"><div class="ep-perm-h">'+l+mi("expand_less")+'</div><div class="eg-ofield"><label>Operations*</label><div class="v ep-chips">'+(v||[]).map(function(o){return '<span class="ep-opchip">'+o+'</span>'}).join("")+'</div></div></div>';
@@ -407,6 +410,10 @@ function selBar(){var tb=$('.eg-screen[data-eg="list"] .mat-mdc-table-toolbar');
   if(!bar){tb.insertAdjacentHTML("beforeend",'<div class="ep-selbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=$(".ep-selbar",tb)}
   $(".ep-selt",bar).textContent=lbl}
 document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#egTable mat-checkbox"))setTimeout(selBar,0)});
+/* review 02.12: information items of the platform panels — info notes, dark command blocks, image placeholders */
+function infoBox(t,v){return '<div class="ep-info">'+mi("info_outline")+'<div>'+(t?'<b>'+t+'</b><br>':'')+v+'</div></div>'}
+function cmdBox(v){return '<div class="ep-cmd"><button class="mdc-button ep-cmdcopy" title="Copy">'+mi("content_copy")+'<span>Copy</span></button><pre>'+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre></div>'}
+window.infoBox=infoBox;window.cmdBox=cmdBox;
 })();
 
 

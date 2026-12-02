@@ -142,7 +142,7 @@ function sicon(t){for(var i=0;i<SICON.length;i++)if(SICON[i][0].test(t))return S
 function statusChip(r){if(S.ent==="device")return tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");if(S.ent==="integration")return tbStatus("off",r.st);if(r.def)return '<span class="ep2-type ep2-def">Default</span>';return ""}
 function headD(r,page){var e=E();
   return '<header class="epd-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
-    '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
+    '<span class="epd-av" data-ent="'+S.ent+'">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
@@ -152,10 +152,13 @@ function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:
   var mng=am.mng.length?am.mng:[];if(mng.length){if(it.length)it.push("-");mng.forEach(function(a){it.push({t:sc(a)})})}
   if(am.more.length){if(it.length)it.push("-");am.more.forEach(function(a){it.push({t:sc(a)})})}
   if(am.del.length){it.push("-");am.del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
-function segLabel(x){return x[2]&&x[2].indexOf("Uplink")>=0?"Type":x[2]&&x[2].indexOf("TBEL")>=0?"Language":"Mode"}
+function segLabel(x){if(x[2]&&x[2].indexOf("Process right away")>=0)return "Strategy";return x[2]&&x[2].indexOf("Uplink")>=0?"Type":x[2]&&x[2].indexOf("TBEL")>=0?"Language":"Mode"}
 /* review 27.11: D edits one section at a time (Edit in the section header); S.dEdit = index of that section or false */
 var DEDF=false;function dEd(){return typeof S.dEdit==="number"}
 function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
+  if(k==="I")return '<div class="epd-row epd-full epd-note">'+infoBox(x[1],v)+'</div>';
+  if(k==="CMD")return '<div class="epd-row epd-full epd-note">'+cmdBox(v)+'</div>';
+  if(k==="IMG")return '<div class="epd-row"><span class="epd-k">'+l+'</span><span class="epd-v"><div class="ep-img">No image</div></span></div>';
   if(k==="ARGS"){EDF=ed;var h='<div class="epd-row epd-full">'+field(x)+'</div>';EDF=false;return h}
   if(k==="SEG"){l=segLabel(x);val=ed?'<div class="tb-toggle-header">'+v.map(function(o){return '<span class="tb-toggle'+(o===x[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>':x[3]}
   else if(k==="X"){val='<div class="epd-code">'+field(x)+'</div>'}
@@ -167,6 +170,7 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   else if(k==="P")val="••••••••";
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
+  if(k==="F"&&x[3])val+='<span class="epd-hint">'+x[3]+'</span>';
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+'</span><span class="epd-v">'+val+'</span></div>'}
 function detailsD(r){return detailsSecs(r).join("")}
 function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
@@ -242,8 +246,8 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   var del=allActs().filter(function(a){return /^Delete/.test(a)});if(del.length){if(it.length)it.push("-");del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
 function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
-    '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" onclick="window.open(location.href.split(\'#\')[0]+\'#page\',\'_blank\')">'+mi("tab")+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<span class="epd-av" data-ent="'+S.ent+'">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
+    '<div class="epd-acts">'+(page?'':'<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" target="_blank" rel="noopener" href="'+q(location.href.split('#')[0])+'#page">'+mi("tab")+'</a><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
@@ -402,7 +406,8 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
     var root=scr==="panel"?$("#egDrawer"):scr==="page"?$('.eg-screen[data-eg="page"] .eg-pagecard'):null,first=!last.view;
     if(!first&&k.list!==last.list){play($('.eg-screen[data-eg="list"] .ep-tbl')||$('.eg-screen[data-eg="list"] mat-table'))}
     if(!first&&root&&k.view===last.view){
-      if(k.row!==last.row){[].forEach.call(root.children,function(c){if(c.offsetParent)play(c)})}
+      if(k.row!==last.row){if(scr==="panel"){var bd=bodies(root)[0];if(bd){bd.classList.add("ep-skel");clearTimeout(window.__epSk);window.__epSk=setTimeout(function(){bd.classList.remove("ep-skel");play(bd)},260)}
+        [].forEach.call(root.children,function(c){if(c.offsetParent&&c!==bd)play(c)})}else{[].forEach.call(root.children,function(c){if(c.offsetParent)play(c)})}}
       else if(k.tab!==last.tab){bodies(root).forEach(play)}
       else if(k.sub!==last.sub){bodies(root).forEach(function(b){[].forEach.call(b.children,function(c){if(!c.classList.contains("ep2-subs")&&!c.classList.contains("tb-toggle-header"))play(c)})})}}
     last=k}

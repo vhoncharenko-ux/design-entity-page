@@ -783,11 +783,11 @@ body.ep-flatbody .ep-aisplit{top:48px!important;bottom:0!important;right:calc(va
 body.ep-flatbody .ep-aisplit::after{inset:0 2px!important;border-radius:0}
 body.ep-flatbody .ep-aisplit::before{left:2px!important}
 /* flat: vertical dividers between columns are a wider 4px band; splitters sit exactly on it */
-.tb-root.ep-flat{--ep-vdiv:4px solid #e6e6e6}
+.tb-root.ep-flat{--ep-vdiv:6px solid #e6e6e6}
 .tb-root.ep-flat nav.ep-grpnav{border-right:var(--ep-vdiv)!important;box-sizing:border-box}
 .tb-root.ep-flat #egDrawer,.tb-root.ep-flat.ep-pcard #egDrawer{border-left:var(--ep-vdiv)!important;box-sizing:border-box}
 body.ep-flatbody .ep-ai.ep-aidock{border-left:4px solid #e6e6e6!important;box-sizing:border-box}
-.tb-root.ep-flat.ep-split .ep-splitter{right:calc(var(--ep-dw,50%) - 6px)!important;margin-right:0!important}
+.tb-root.ep-flat.ep-split .ep-splitter{right:calc(var(--ep-dw,50%) - 7px)!important;margin-right:0!important}
 body.ep-flatbody .ep-aisplit{right:calc(var(--ep-aiw,360px) - 6px)!important}
 .tb-root.ep-flat.ep-split .ep-splitter::before{background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y,#e6e6e6!important}
 /* ================================================================
@@ -852,7 +852,7 @@ html body .tb-root.ep-new.ep-split.ep-pfull.ep-flat #egDrawer{width:100%!importa
 .tb-root.ep-new mat-toolbar.tb-main-toolbar{padding-left:0!important;padding-right:0!important}
 .tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{padding-left:16px!important;padding-right:8px!important}
 /* review 02.12: flat — the AI panel's divider is its 4px left border, so the grip and its hover bar sit exactly on that band */
-body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat) .eg-aip-grip{left:-6px!important}
+body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat) .eg-aip-grip{left:-7px!important}
 /* review 02.12: list columns fit by width (fitCols) — overrides the fixed priority breakpoints */
 .tb-root.ep-new .ep-tbl.ep-colfit :is(mat-header-cell,mat-cell):is(.ep-p1,.ep-p2,.ep-p3):not(.ep-hide){display:table-cell!important}
 .tb-root.ep-new .ep-tbl.ep-colfit :is(mat-header-cell,mat-cell).ep-hide{display:none!important}
@@ -928,3 +928,53 @@ html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected):hover,html body .tb-
 /* review 02.12: on the full details page the details don't stretch — 800px at most, centred (tables keep the full width) */
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.epf-card,.ep2-subs,.ep-form){max-width:800px!important;width:100%!important;align-self:center!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 html body .tb-root.ep-new.ep-bodyc.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe)>.ep2-subs{max-width:none!important;margin:12px 16px 0!important}
+
+/* review 02.12: dividers between the columns (Flat) are 6px */
+body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat).open{border-left:6px solid #e6e6e6!important}
+/* review 02.12: cards never shrink inside the scrolling body (content was clipped) */
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>*{flex-shrink:0!important}
+/* review 02.12: the row open in details is tinted green (the colour checked rows had); checked rows have no fill; no grey */
+html body .tb-root .ep-tbl mat-row.selected,html body .tb-root .ep-tbl mat-row.selected mat-cell{background:rgba(0,105,92,.06)!important}
+html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected),html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected) mat-cell{background:transparent!important}
+/* review 02.12: information items — notes, command blocks, hints, image placeholders */
+.ep-info{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;background:#f4f6f6;border-radius:8px;font:400 13px/20px Roboto,sans-serif;letter-spacing:.2px;color:rgba(0,0,0,.76)}
+.ep-info>.mat-icon{flex:none;font-size:20px!important;width:20px!important;height:20px!important;color:#00695c!important}
+.ep-info b{font-weight:500;color:rgba(0,0,0,.87)}
+.ep-info ol{margin:6px 0 0;padding-left:20px}
+.epd-row.epd-note{display:block!important;padding:12px 16px!important}
+.ep-cmd{position:relative;background:#1e1f21;border-radius:8px;overflow:auto}
+.ep-cmd pre{margin:0;padding:14px 16px;color:#e8e8e8;font:400 12px/20px "Roboto Mono",monospace;white-space:pre}
+.ep-cmd .ep-cmdcopy{position:absolute;top:8px;right:8px;height:28px!important;padding:0 10px!important;border-radius:6px!important;background:rgba(255,255,255,.08)!important;color:#fff!important;display:inline-flex;align-items:center;gap:6px;font:500 12px Roboto!important}
+.ep-cmd .ep-cmdcopy .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;color:#fff!important}
+.epd-hint{display:block;margin-top:4px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-img{width:96px;height:96px;border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font:400 12px Roboto,sans-serif;color:rgba(0,0,0,.38)}
+.ep-imgf{margin:8px 0 16px}.ep-imgf>label{display:block;font:400 14px Roboto;color:rgba(0,0,0,.6);margin-bottom:8px}
+/* review 02.12: the entity avatar has a colour per entity type */
+.epd-av[data-ent]{background:var(--av-bg,rgba(0,0,0,.06))!important}.epd-av[data-ent] .mat-icon{color:var(--av-fg,rgba(0,0,0,.6))!important}
+.epd-av[data-ent="device"]{--av-bg:#e0f2f1;--av-fg:#00695c}
+.epd-av[data-ent="asset"]{--av-bg:#e3f2fd;--av-fg:#1565c0}
+.epd-av[data-ent="deviceProfile"],.epd-av[data-ent="assetProfile"]{--av-bg:#ede7f6;--av-fg:#5e35b1}
+.epd-av[data-ent="entityView"]{--av-bg:#fce4ec;--av-fg:#ad1457}
+.epd-av[data-ent="ota"]{--av-bg:#f1f8e9;--av-fg:#558b2f}
+.epd-av[data-ent="customer"]{--av-bg:#fff3e0;--av-fg:#e65100}
+.epd-av[data-ent="user"]{--av-bg:#e8eaf6;--av-fg:#3949ab}
+.epd-av[data-ent="role"]{--av-bg:#ffebee;--av-fg:#c62828}
+.epd-av[data-ent="integration"],.epd-av[data-ent="converter"]{--av-bg:#e0f7fa;--av-fg:#00838f}
+.epd-av[data-ent="resource"],.epd-av[data-ent="jsResource"]{--av-bg:#fffde7;--av-fg:#9e7c00}
+.epd-av[data-ent="calcField"]{--av-bg:#e8f5e9;--av-fg:#2e7d32}
+.epd-av[data-ent="edge"],.epd-av[data-ent="agentProfile"]{--av-bg:#efebe9;--av-fg:#5d4037}
+/* review 02.12: switching rows in the side panel shows a short skeleton of the body */
+@keyframes epSkel{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+.ep-body.ep-skel{position:relative}
+.ep-body.ep-skel>*{visibility:hidden!important}
+.ep-body.ep-skel::before{content:"";position:absolute;left:28px;right:28px;top:28px;height:290px;z-index:2;pointer-events:none;
+  background:linear-gradient(#ececec,#ececec) 0 0/30% 14px repeat-y,linear-gradient(#ececec,#ececec) 45% 0/45% 14px repeat-y;background-size:30% 14px,45% 14px;background-repeat:no-repeat;
+  -webkit-mask:repeating-linear-gradient(to bottom,#000 0 14px,transparent 14px 48px);mask:repeating-linear-gradient(to bottom,#000 0 14px,transparent 14px 48px);animation:epSkel 1s ease-in-out infinite}
+/* review 02.12: every button and every input in the new versions has a 4px radius */
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen,.tb-main-toolbar) .mdc-button,html body .tb-root.ep-new .mdc-button,
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple){border-radius:4px!important}
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) :is(.eg-search,.ep-tsearch,.eg-ofield,.epd-in,input.v,textarea,select,.ep-sel,.eg-tdsel,.eg-tsearch,.eg-tdsearch),
+html body .tb-root.ep-new :is(.eg-search,.ep-tsearch,.eg-tdsearch,.eg-tdsel){border-radius:4px!important}
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-notched-outline__leading{border-radius:4px 0 0 4px!important}
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-notched-outline__trailing{border-radius:0 4px 4px 0!important}
+.ep-newtab{text-decoration:none;display:inline-flex!important;align-items:center;justify-content:center}

@@ -9362,11 +9362,11 @@ body.ep-flatbody .ep-aisplit{top:48px!important;bottom:0!important;right:calc(va
 body.ep-flatbody .ep-aisplit::after{inset:0 2px!important;border-radius:0}
 body.ep-flatbody .ep-aisplit::before{left:2px!important}
 /* flat: vertical dividers between columns are a wider 4px band; splitters sit exactly on it */
-.tb-root.ep-flat{--ep-vdiv:4px solid #e6e6e6}
+.tb-root.ep-flat{--ep-vdiv:6px solid #e6e6e6}
 .tb-root.ep-flat nav.ep-grpnav{border-right:var(--ep-vdiv)!important;box-sizing:border-box}
 .tb-root.ep-flat #egDrawer,.tb-root.ep-flat.ep-pcard #egDrawer{border-left:var(--ep-vdiv)!important;box-sizing:border-box}
 body.ep-flatbody .ep-ai.ep-aidock{border-left:4px solid #e6e6e6!important;box-sizing:border-box}
-.tb-root.ep-flat.ep-split .ep-splitter{right:calc(var(--ep-dw,50%) - 6px)!important;margin-right:0!important}
+.tb-root.ep-flat.ep-split .ep-splitter{right:calc(var(--ep-dw,50%) - 7px)!important;margin-right:0!important}
 body.ep-flatbody .ep-aisplit{right:calc(var(--ep-aiw,360px) - 6px)!important}
 .tb-root.ep-flat.ep-split .ep-splitter::before{background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y,#e6e6e6!important}
 /* ================================================================
@@ -9431,7 +9431,7 @@ html body .tb-root.ep-new.ep-split.ep-pfull.ep-flat #egDrawer{width:100%!importa
 .tb-root.ep-new mat-toolbar.tb-main-toolbar{padding-left:0!important;padding-right:0!important}
 .tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{padding-left:16px!important;padding-right:8px!important}
 /* review 02.12: flat — the AI panel's divider is its 4px left border, so the grip and its hover bar sit exactly on that band */
-body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat) .eg-aip-grip{left:-6px!important}
+body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat) .eg-aip-grip{left:-7px!important}
 /* review 02.12: list columns fit by width (fitCols) — overrides the fixed priority breakpoints */
 .tb-root.ep-new .ep-tbl.ep-colfit :is(mat-header-cell,mat-cell):is(.ep-p1,.ep-p2,.ep-p3):not(.ep-hide){display:table-cell!important}
 .tb-root.ep-new .ep-tbl.ep-colfit :is(mat-header-cell,mat-cell).ep-hide{display:none!important}
@@ -9507,6 +9507,56 @@ html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected):hover,html body .tb-
 /* review 02.12: on the full details page the details don't stretch — 800px at most, centred (tables keep the full width) */
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.epf-card,.ep2-subs,.ep-form){max-width:800px!important;width:100%!important;align-self:center!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 html body .tb-root.ep-new.ep-bodyc.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe)>.ep2-subs{max-width:none!important;margin:12px 16px 0!important}
+
+/* review 02.12: dividers between the columns (Flat) are 6px */
+body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat).open{border-left:6px solid #e6e6e6!important}
+/* review 02.12: cards never shrink inside the scrolling body (content was clipped) */
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>*{flex-shrink:0!important}
+/* review 02.12: the row open in details is tinted green (the colour checked rows had); checked rows have no fill; no grey */
+html body .tb-root .ep-tbl mat-row.selected,html body .tb-root .ep-tbl mat-row.selected mat-cell{background:rgba(0,105,92,.06)!important}
+html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected),html body .tb-root .ep-tbl mat-row.eg-rowchk:not(.selected) mat-cell{background:transparent!important}
+/* review 02.12: information items — notes, command blocks, hints, image placeholders */
+.ep-info{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;background:#f4f6f6;border-radius:8px;font:400 13px/20px Roboto,sans-serif;letter-spacing:.2px;color:rgba(0,0,0,.76)}
+.ep-info>.mat-icon{flex:none;font-size:20px!important;width:20px!important;height:20px!important;color:#00695c!important}
+.ep-info b{font-weight:500;color:rgba(0,0,0,.87)}
+.ep-info ol{margin:6px 0 0;padding-left:20px}
+.epd-row.epd-note{display:block!important;padding:12px 16px!important}
+.ep-cmd{position:relative;background:#1e1f21;border-radius:8px;overflow:auto}
+.ep-cmd pre{margin:0;padding:14px 16px;color:#e8e8e8;font:400 12px/20px "Roboto Mono",monospace;white-space:pre}
+.ep-cmd .ep-cmdcopy{position:absolute;top:8px;right:8px;height:28px!important;padding:0 10px!important;border-radius:6px!important;background:rgba(255,255,255,.08)!important;color:#fff!important;display:inline-flex;align-items:center;gap:6px;font:500 12px Roboto!important}
+.ep-cmd .ep-cmdcopy .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;color:#fff!important}
+.epd-hint{display:block;margin-top:4px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-img{width:96px;height:96px;border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font:400 12px Roboto,sans-serif;color:rgba(0,0,0,.38)}
+.ep-imgf{margin:8px 0 16px}.ep-imgf>label{display:block;font:400 14px Roboto;color:rgba(0,0,0,.6);margin-bottom:8px}
+/* review 02.12: the entity avatar has a colour per entity type */
+.epd-av[data-ent]{background:var(--av-bg,rgba(0,0,0,.06))!important}.epd-av[data-ent] .mat-icon{color:var(--av-fg,rgba(0,0,0,.6))!important}
+.epd-av[data-ent="device"]{--av-bg:#e0f2f1;--av-fg:#00695c}
+.epd-av[data-ent="asset"]{--av-bg:#e3f2fd;--av-fg:#1565c0}
+.epd-av[data-ent="deviceProfile"],.epd-av[data-ent="assetProfile"]{--av-bg:#ede7f6;--av-fg:#5e35b1}
+.epd-av[data-ent="entityView"]{--av-bg:#fce4ec;--av-fg:#ad1457}
+.epd-av[data-ent="ota"]{--av-bg:#f1f8e9;--av-fg:#558b2f}
+.epd-av[data-ent="customer"]{--av-bg:#fff3e0;--av-fg:#e65100}
+.epd-av[data-ent="user"]{--av-bg:#e8eaf6;--av-fg:#3949ab}
+.epd-av[data-ent="role"]{--av-bg:#ffebee;--av-fg:#c62828}
+.epd-av[data-ent="integration"],.epd-av[data-ent="converter"]{--av-bg:#e0f7fa;--av-fg:#00838f}
+.epd-av[data-ent="resource"],.epd-av[data-ent="jsResource"]{--av-bg:#fffde7;--av-fg:#9e7c00}
+.epd-av[data-ent="calcField"]{--av-bg:#e8f5e9;--av-fg:#2e7d32}
+.epd-av[data-ent="edge"],.epd-av[data-ent="agentProfile"]{--av-bg:#efebe9;--av-fg:#5d4037}
+/* review 02.12: switching rows in the side panel shows a short skeleton of the body */
+@keyframes epSkel{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+.ep-body.ep-skel{position:relative}
+.ep-body.ep-skel>*{visibility:hidden!important}
+.ep-body.ep-skel::before{content:"";position:absolute;left:28px;right:28px;top:28px;height:290px;z-index:2;pointer-events:none;
+  background:linear-gradient(#ececec,#ececec) 0 0/30% 14px repeat-y,linear-gradient(#ececec,#ececec) 45% 0/45% 14px repeat-y;background-size:30% 14px,45% 14px;background-repeat:no-repeat;
+  -webkit-mask:repeating-linear-gradient(to bottom,#000 0 14px,transparent 14px 48px);mask:repeating-linear-gradient(to bottom,#000 0 14px,transparent 14px 48px);animation:epSkel 1s ease-in-out infinite}
+/* review 02.12: every button and every input in the new versions has a 4px radius */
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen,.tb-main-toolbar) .mdc-button,html body .tb-root.ep-new .mdc-button,
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple){border-radius:4px!important}
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) :is(.eg-search,.ep-tsearch,.eg-ofield,.epd-in,input.v,textarea,select,.ep-sel,.eg-tdsel,.eg-tsearch,.eg-tdsearch),
+html body .tb-root.ep-new :is(.eg-search,.ep-tsearch,.eg-tdsearch,.eg-tdsel){border-radius:4px!important}
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-notched-outline__leading{border-radius:4px 0 0 4px!important}
+html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-notched-outline__trailing{border-radius:0 4px 4px 0!important}
+.ep-newtab{text-decoration:none;display:inline-flex!important;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -9989,7 +10039,7 @@ var ENT={
   racts:[["file_download","Export device profile"],["flag","Make device profile default"],["delete","Delete device profile"]],
   sub:"Device profile details",tabs:["Details","Transport configuration","Calculated fields","Alarm rules","Device provisioning","Audit logs","Version control"],
   acts:[["Open details page","Export device profile","Make device profile default","Delete device profile"],["#Copy device profile Id"]],
-  fields:function(r){return [["F","Name*",r.n],["F","Default rule chain",""],["F","Mobile dashboard",""],["F","Queue",""],["F","Default edge rule chain",""],["F","Assigned firmware",""],["F","Assigned software",""],["F","Description",r.desc]]},
+  fields:function(r){return [["F","Name*",r.n],["F","Default rule chain",""],["F","Mobile dashboard","","Used by mobile application as a device details dashboard"],["F","Queue",""],["F","Default edge rule chain","","Used on edge as rule chain to process incoming data for devices of this device profile"],["F","Assigned firmware",""],["F","Assigned software",""],["IMG","Device profile image"],["F","Description",r.desc]]},
   rows:[{n:"Smart Home Energy Hub",pt:"Default",tt:"Default",c:"2026-07-29 13:04:40",def:0},
    {n:"Refrigerated Delivery Truck",pt:"Default",tt:"Default",c:"2026-07-27 18:43:37",def:0},
    {n:"AM308",pt:"Default",tt:"MQTT",desc:"Device profile for AM308 with MQTT transport",c:"2026-07-02 16:05:42",def:0},
@@ -10002,7 +10052,7 @@ var ENT={
   racts:[["file_download","Export asset profile"],["flag","Make asset profile default"],["delete","Delete asset profile"]],
   sub:"Asset profile details",tabs:["Details","Calculated fields","Alarm rules","Audit logs","Version control"],
   acts:[["Open details page","Export asset profile","Make asset profile default","Delete asset profile"],["#Copy asset profile Id"]],
-  fields:function(r){return [["F","Name*",r.n],["F","Default rule chain",""],["F","Mobile dashboard",""],["F","Queue",""],["F","Default edge rule chain",""],["F","Description",r.desc]]},
+  fields:function(r){return [["F","Name*",r.n],["F","Default rule chain",""],["F","Mobile dashboard","","Used by mobile application as a asset details dashboard"],["F","Queue",""],["F","Default edge rule chain","","Used on edge as rule chain to process incoming data for assets of this asset profile"],["IMG","Asset profile image"],["F","Description",r.desc]]},
   rows:[{n:"Office Rooms",c:"2026-06-30 13:45:53",def:0},{n:"default",desc:"Default asset profile",c:"2026-06-29 13:34:34",def:1}]},
  customer:{name:"Customer",menu:"customers",parent:"customers_and_users",title:"Customers",crumb:["Customers","All"],rtabs:[["","All"],["","Groups"],["sort","Hierarchy"]],
   incl:1,add:"Add customer",
@@ -10010,7 +10060,7 @@ var ENT={
   racts:[["account_circle","Manage users"],["supervisor_account","Manage customers"],["domain","Manage assets"],["devices_other","Manage devices"],["view_quilt","Manage entity views"],["router","Manage edges"],["dashboard","Manage dashboards"],["delete","Delete customer"]],
   sub:"Customer details",tabs:["Details","Attributes","Latest telemetry","Alarm rules","Alarms","Relations","Audit logs","Version control"],
   acts:[["Open details page","Manage users","Manage customers","Manage assets","Manage devices","Manage entity views","Manage edges","Manage agents","Manage dashboards","Manage owner and groups","Delete customer"],["#Copy customer Id"]],
-  fields:function(r){return [["F","Title*",r.n],["F","Country",r.country],["F","City",r.city],["F","State / Province",""],["F","Zip / Postal Code",""],["F","Address",""],["F","Address 2",""],["F","Phone",""],["F","Email",r.email],["T","Allow white labeling",1],["F","Home dashboard",""],["T","Hide home dashboard toolbar",1],["F","Description",""],["F","Custom menu",""]]},
+  fields:function(r){return [["F","Title*",r.n],["F","Country",r.country],["F","City",r.city],["F","State / Province",""],["F","Zip / Postal Code",""],["F","Address",""],["F","Address 2",""],["F","Phone","","Phone Number in E.164 format, ex. +15062345678"],["F","Email",r.email],["T","Allow white labeling",1],["F","Home dashboard",""],["T","Hide home dashboard toolbar",1],["F","Description",""],["F","Custom menu",""]]},
   rows:[{n:"My New Customer",country:"Afghanistan",city:"Alabama",c:"2026-06-29 14:24:33",gr:[]},
    {n:"Acme Facilities",email:"ops@acme.example",country:"Ukraine",city:"Kyiv",c:"2026-06-28 10:02:51",gr:["Enterprise"]},
    {n:"Acme Facilities — West",email:"west@acme.example",country:"Ukraine",city:"Lviv",parent:"Acme Facilities",c:"2026-06-28 10:05:12",gr:[]}]},
@@ -10020,7 +10070,7 @@ var ENT={
   racts:[["delete","Delete user"]],
   sub:"User details",tabs:["Details","Attributes","Latest telemetry","Alarms","Relations","Audit logs","API keys"],
   acts:[["Open details page","Disable User Account","Login as Customer User","Manage owner and groups","Delete user"],["#Copy user Id"]],
-  fields:function(r){return [["F","Email*",r.n],["F","First name",r.fn],["F","Last name",r.ln],["F","Phone",""],["F","Language","Auto"],["F","Unit system","Metric"],["F","Default dashboard",""],["T","Always fullscreen",0],["F","Home dashboard",""],["T","Hide home dashboard toolbar",1],["F","Description",""],["F","Custom menu",""]].concat(r.cust?[["F","Customer name",r.cust]]:[]).concat([["F","Groups",(r.gr||[]).join(", ")]])},
+  fields:function(r){return [["F","Email*",r.n],["F","First name",r.fn],["F","Last name",r.ln],["F","Phone","","Phone Number in E.164 format, ex. +12015550123"],["F","Language","Auto"],["F","Unit system","Metric"],["F","Default dashboard",""],["T","Always fullscreen",0],["F","Home dashboard",""],["T","Hide home dashboard toolbar",1],["F","Description",""],["F","Custom menu",""]].concat(r.cust?[["F","Customer name",r.cust]]:[]).concat([["F","Groups",(r.gr||[]).join(", ")]])},
   rows:[{n:"mail@mail.mail",fn:"User",cust:"My New Customer",gr:["Customer Users"],c:"2026-06-29 14:38:03"},
    {n:"tenant@thingsboard.org",fn:"Tenant",ln:"Admin",gr:["Tenant Administrators"],c:"2026-06-29 13:34:34"}]},
  role:{name:"Role",menu:"roles",parent:"customers_and_users",title:"Roles",crumb:["Roles"],
@@ -10047,7 +10097,7 @@ var ENT={
   racts:[["file_download","Export converter"],["delete","Delete converter"]],
   sub:"Data converter details",tabs:["Details","Attributes","Latest telemetry","Alarms","Events","Relations","Audit logs","Version control"],
   acts:[["Open details page","Export converter","Delete converter"],["#Copy converter Id"]],
-  fields:function(r){return [["H","Converter type"],["SEG","",["Uplink","Downlink"],r.t],["F","Integration type*",r.it],["H","Uplink data converter"],["F","Name*",r.n],["H","Main decoding configuration"],["SEG","",["TBEL","JS"],"TBEL"],["X","Decoder","var data = decodeToJson(payload);\nvar deviceName = data.end_device_ids.device_id;\nvar telemetry = data.uplink_message.decoded_payload;\nreturn { deviceName: deviceName, telemetry: telemetry };"],["F","Update only keys list",""],["F","Description",r.desc]]},
+  fields:function(r){return [["H","Converter type"],["SEG","",["Uplink","Downlink"],r.t],["F","Integration type*",r.it],["H","Uplink data converter"],["F","Name*",r.n],["H","Main decoding configuration"],["SEG","",["TBEL","JS"],"TBEL"],["X","Decoder","var data = decodeToJson(payload);\nvar deviceName = data.end_device_ids.device_id;\nvar telemetry = data.uplink_message.decoded_payload;\nreturn { deviceName: deviceName, telemetry: telemetry };"],["H","Advanced decoding parameters"],["F","Update only keys list","manufacturer","The values associated with the provided keys will be saved to the database only if they are different from the corresponding values in the previous converted message. This functionality applies to both attributes and telemetry in the converter output."],["F","Description",r.desc]]},
   rows:[{n:"Things Stack Industries Uplink Converter for Milesight AM308",t:"Uplink",it:"The Things Stack Cloud & Enterprise",c:"2026-07-02 16:14:05"},
    {n:"Things Stack Community Uplink Converter for Milesight AM308",t:"Uplink",it:"The Things Stack Sandbox",c:"2026-07-02 16:12:00"},
    {n:"ChirpStack Uplink Converter for Milesight AM308",t:"Uplink",it:"ChirpStack",c:"2026-07-02 16:08:21"}]},
@@ -10057,7 +10107,7 @@ var ENT={
   racts:[["autorenew","Reprocess"],["content_copy","Copy"],["file_download","Export"],["delete","Delete"]],
   sub:"Calculated field details",tabs:["Details","Events"],
   acts:[["Open details page","Export","Delete"]],
-  fields:function(r){return [["H","General"],["F","Title*",r.n],["F","Entity type*",r.et],["L",r.et+"*",r.e],["F","Type",r.t],["H","Arguments"],["ARGS","",r.args],["H","Expression"],["X","Expression",r.expr],["H","Output"],["F","Output type","Time series"],["F","Time series key",r.key],["F","Decimals by default","0"],["T","Use latest timestamp",0]]},
+  fields:function(r){return [["H","General"],["F","Title*",r.n],["F","Entity type*",r.et],["L",r.et+"*",r.e],["F","Type",r.t],["H","Arguments"],["ARGS","",r.args],["H","Expression"],["X","Expression",r.expr],["H","Output"],["F","Output type","Time series"],["F","Time series key",r.key],["F","Decimals by default","0"],["T","Use latest timestamp",0],["SEG","",["Process right away","Process via Rule Chain"],"Process right away"]]},
   rows:[{n:"Tank Fill Percentage from Depth Sensor",et:"Asset",e:"Room 101",t:"Simple",c:"2026-07-02 14:58:11",args:[["depth","Current entity","Latest telemetry","depth"],["tankHeight","Current entity","Attribute","tankHeight"]],expr:"(tankHeight - depth) / tankHeight * 100",key:"fillLevelPercent"},
    {n:"Comfort index",et:"Device profile",e:"Smart Thermostats",t:"Simple",c:"2026-06-30 16:12:36",args:[["t","Current entity","Latest telemetry","temperature"],["h","Current entity","Latest telemetry","humidity"]],expr:"t - 0.55 * (1 - h / 100) * (t - 14.5)",key:"comfortIndex"},
    {n:"New Calculated field",et:"Device profile",e:"default",t:"Simple",c:"2026-06-29 18:36:14",args:[["temperature","Current entity","Latest telemetry","temperature"]],expr:"(temperature - 32) / 1.8",key:"temperatureC"}]},
@@ -10097,7 +10147,7 @@ ENT.entityView={name:"Entity view",menu:"entity_views",parent:"entities",title:"
   racts:[["delete","Delete entity view"]],
   sub:"Entity view details",tabs:["Details","Attributes","Latest telemetry","Alarms","Relations","Audit logs","Version control"],
   acts:[["Open details page","Manage owner and groups","Delete entity view"],["#Copy entity view Id"]],
-  fields:function(r){return [["F","Name*",r.n],["F","Entity view type*",r.t],["H","Target entity"],["F","Type*","Device"],["L","Device*",r.target],["H","Attributes propagation"],["F","Client attributes",""],["F","Shared attributes",""],["F","Server attributes",""],["H","Time series data"],["F","Time series",""],["F","Description",""]]},
+  fields:function(r){return [["F","Name*",r.n],["F","Entity view type*",r.t],["H","Target entity"],["F","Type*","Device"],["L","Device*",r.target],["H","Attributes propagation"],["I","","Entity View will automatically copy specified attributes from Target Entity each time you save or update this entity view. For performance reasons target entity attributes are not propagated to entity view on each attribute change. You can enable automatic propagation by configuring \"copy to view\" rule node in your rule chain and linking \"Post attributes\" and \"Attributes Updated\" messages to the new rule node."],["F","Client attributes",""],["F","Shared attributes",""],["F","Server attributes",""],["H","Time series data"],["I","","Configure time series data keys of the target entity that will be accessible to the entity view. This time series data is read-only."],["F","Time series",""],["F","Description",""]]},
   rows:[{n:"23-ent",t:"1",target:"refrigerated-delivery-truck-001",c:"2026-11-23 12:04:51"},{n:"Cold room view",t:"cold-chain",target:"refrigerated-delivery-truck-002",c:"2026-11-12 09:30:10",cust:"My New Customer"}]};
 ENT.ota={name:"OTA update",menu:"otaUpdates",parent:"entities",title:"OTA updates",crumb:["OTA updates"],
   filter:"",add:"Add package",
@@ -10130,7 +10180,7 @@ ENT.agentProfile={name:"Agent profile",menu:"agents",parent:"edge_management",ti
   racts:[["delete","Delete agent profile"]],
   sub:"Agent profile details",tabs:["Details","Application profiles & bulk actions","Audit logs"],
   acts:[["Open details page"],["#Copy Profile Id"]],
-  fields:function(r){return [["F","Profile name*",r.n],["F","Provisioning strategy",r.t],["F","Description",r.desc],["H","Docker run command"],["X","Docker run command","docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -e TB_SERVER_ADDR=eu.thingsboard.cloud:7070 \\\n  -e AUTO_PROVISION=true \\\n  thingsboard/tb-remote-agent:1.0.4"]]},
+  fields:function(r){return [["F","Profile name*",r.n],["F","Provisioning strategy",r.t],["I","Strategy: One application per type","When a new agent provisions with this profile, the server automatically creates applications based on the assigned application profiles. Edge/Gateway applications are installed only if the agent doesn't already have an application of that type (at most one per type per agent); Generic applications match by profile (one app per profile per agent). If an application type requires a related entity (e.g. Edge or Gateway), the server will attempt to create and assign it."],["F","Description",r.desc],["H","Docker run command"],["CMD","Docker run command","docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -e TB_SERVER_ADDR=eu.thingsboard.cloud:7070 \\\n  -e AUTO_PROVISION=true \\\n  thingsboard/tb-remote-agent:1.0.4"],["I","","Run this command on each machine where you want to deploy an agent. Each agent will:<ol><li>Auto-register with the server using the provisioning credentials</li><li>Receive a unique routing key and secret for persistent connection</li><li>Auto-install the applications defined in the assigned application profiles</li></ol>"]]},
   rows:[{n:"default",t:"One application per type",desc:"Default agent profile",c:"2026-11-05 08:14:20"},{n:"Factory gateways",t:"One application per type",desc:"",c:"2026-11-18 13:55:02"}]};
 
 Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-"+i})});
@@ -10260,6 +10310,9 @@ function field(f){var k=f[0],l=f[1],v=f[2];
   if(k==="K")return '<div class="ep-krow">'+fldF(l,v)+'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-kcopy" title="Copy">'+mi("content_paste")+'</button></div>';
   if(k==="T")return swHtml(l,v);
   if(k==="H")return '<div class="ep-sect">'+l+'</div>';
+  if(k==="I")return infoBox(l,v);
+  if(k==="CMD")return cmdBox(v);
+  if(k==="IMG")return '<div class="ep-imgf"><label>'+l+'</label><div class="ep-img">No image</div></div>';
   if(k==="SEG")return '<div class="tb-toggle-header ep-seg">'+v.map(function(o){return '<span class="tb-toggle'+(o===f[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>';
   if(k==="X")return '<div class="ep-code"><div class="ep-code-h"><span>'+l+'</span><span class="flex-1"></span>'+mi("help_outline")+mi("fullscreen")+'</div><pre>'+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre></div>';
   if(k==="PERM")return '<div class="ep-perm"><div class="ep-perm-h">'+l+mi("expand_less")+'</div><div class="eg-ofield"><label>Operations*</label><div class="v ep-chips">'+(v||[]).map(function(o){return '<span class="ep-opchip">'+o+'</span>'}).join("")+'</div></div></div>';
@@ -10469,7 +10522,7 @@ function sicon(t){for(var i=0;i<SICON.length;i++)if(SICON[i][0].test(t))return S
 function statusChip(r){if(S.ent==="device")return tbStatus(r.st?"ok":"off",r.st?"Active":"Inactive");if(S.ent==="integration")return tbStatus("off",r.st);if(r.def)return '<span class="ep2-type ep2-def">Default</span>';return ""}
 function headD(r,page){var e=E();
   return '<header class="epd-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
-    '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
+    '<span class="epd-av" data-ent="'+S.ent+'">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
     '<div class="epd-acts"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="More actions" data-menu="moreD">'+mi("more_vert")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
@@ -10479,10 +10532,13 @@ function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:
   var mng=am.mng.length?am.mng:[];if(mng.length){if(it.length)it.push("-");mng.forEach(function(a){it.push({t:sc(a)})})}
   if(am.more.length){if(it.length)it.push("-");am.more.forEach(function(a){it.push({t:sc(a)})})}
   if(am.del.length){it.push("-");am.del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
-function segLabel(x){return x[2]&&x[2].indexOf("Uplink")>=0?"Type":x[2]&&x[2].indexOf("TBEL")>=0?"Language":"Mode"}
+function segLabel(x){if(x[2]&&x[2].indexOf("Process right away")>=0)return "Strategy";return x[2]&&x[2].indexOf("Uplink")>=0?"Type":x[2]&&x[2].indexOf("TBEL")>=0?"Language":"Mode"}
 /* review 27.11: D edits one section at a time (Edit in the section header); S.dEdit = index of that section or false */
 var DEDF=false;function dEd(){return typeof S.dEdit==="number"}
 function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
+  if(k==="I")return '<div class="epd-row epd-full epd-note">'+infoBox(x[1],v)+'</div>';
+  if(k==="CMD")return '<div class="epd-row epd-full epd-note">'+cmdBox(v)+'</div>';
+  if(k==="IMG")return '<div class="epd-row"><span class="epd-k">'+l+'</span><span class="epd-v"><div class="ep-img">No image</div></span></div>';
   if(k==="ARGS"){EDF=ed;var h='<div class="epd-row epd-full">'+field(x)+'</div>';EDF=false;return h}
   if(k==="SEG"){l=segLabel(x);val=ed?'<div class="tb-toggle-header">'+v.map(function(o){return '<span class="tb-toggle'+(o===x[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>':x[3]}
   else if(k==="X"){val='<div class="epd-code">'+field(x)+'</div>'}
@@ -10494,6 +10550,7 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   else if(k==="P")val="••••••••";
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
+  if(k==="F"&&x[3])val+='<span class="epd-hint">'+x[3]+'</span>';
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+'</span><span class="epd-v">'+val+'</span></div>'}
 function detailsD(r){return detailsSecs(r).join("")}
 function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
@@ -10569,8 +10626,8 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
   var del=allActs().filter(function(a){return /^Delete/.test(a)});if(del.length){if(it.length)it.push("-");del.forEach(function(a){it.push({t:sc(a),danger:1})})}return it}
 function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
-    '<span class="epd-av">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" onclick="window.open(location.href.split(\'#\')[0]+\'#page\',\'_blank\')">'+mi("tab")+'</button><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<span class="epd-av" data-ent="'+S.ent+'">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
+    '<div class="epd-acts">'+(page?'':'<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" target="_blank" rel="noopener" href="'+q(location.href.split('#')[0])+'#page">'+mi("tab")+'</a><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
@@ -10729,7 +10786,8 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
     var root=scr==="panel"?$("#egDrawer"):scr==="page"?$('.eg-screen[data-eg="page"] .eg-pagecard'):null,first=!last.view;
     if(!first&&k.list!==last.list){play($('.eg-screen[data-eg="list"] .ep-tbl')||$('.eg-screen[data-eg="list"] mat-table'))}
     if(!first&&root&&k.view===last.view){
-      if(k.row!==last.row){[].forEach.call(root.children,function(c){if(c.offsetParent)play(c)})}
+      if(k.row!==last.row){if(scr==="panel"){var bd=bodies(root)[0];if(bd){bd.classList.add("ep-skel");clearTimeout(window.__epSk);window.__epSk=setTimeout(function(){bd.classList.remove("ep-skel");play(bd)},260)}
+        [].forEach.call(root.children,function(c){if(c.offsetParent&&c!==bd)play(c)})}else{[].forEach.call(root.children,function(c){if(c.offsetParent)play(c)})}}
       else if(k.tab!==last.tab){bodies(root).forEach(play)}
       else if(k.sub!==last.sub){bodies(root).forEach(function(b){[].forEach.call(b.children,function(c){if(!c.classList.contains("ep2-subs")&&!c.classList.contains("tb-toggle-header"))play(c)})})}}
     last=k}
@@ -11063,6 +11121,10 @@ function selBar(){var tb=$('.eg-screen[data-eg="list"] .mat-mdc-table-toolbar');
   if(!bar){tb.insertAdjacentHTML("beforeend",'<div class="ep-selbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=$(".ep-selbar",tb)}
   $(".ep-selt",bar).textContent=lbl}
 document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#egTable mat-checkbox"))setTimeout(selBar,0)});
+/* review 02.12: information items of the platform panels — info notes, dark command blocks, image placeholders */
+function infoBox(t,v){return '<div class="ep-info">'+mi("info_outline")+'<div>'+(t?'<b>'+t+'</b><br>':'')+v+'</div></div>'}
+function cmdBox(v){return '<div class="ep-cmd"><button class="mdc-button ep-cmdcopy" title="Copy">'+mi("content_copy")+'<span>Copy</span></button><pre>'+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre></div>'}
+window.infoBox=infoBox;window.cmdBox=cmdBox;
 })();
 
 
