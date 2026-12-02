@@ -9234,15 +9234,9 @@ html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-col
 /* the docked panel pushes the whole page (top bar included), so the old work-area margins are off */
 html body .tb-root.ep-aion.ep-aion.ep-aion .tb-workarea,html body .tb-root.ep-aion.ep-aion.ep-aion nav.tb-router-tabs{margin-right:0!important}
 .tb-root.ep-aion .tb-main{margin-right:var(--ep-aiw,364px)!important}
-/* resize grip: two dots on the panel edge, the edge turns dark green on hover (as the other splitters) */
-#epAi .eg-aip-grip{left:-4px;width:8px}
-#epAi .eg-aip-grip::after{top:0!important;bottom:0;left:2px;width:4px;height:auto!important;margin-top:0!important;border-radius:0;background:#00695c!important;opacity:0}
-#epAi .eg-aip-grip::before{content:"";position:absolute;z-index:1;top:50%;left:2px;width:4px;height:12px;margin-top:-6px;background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
-#epAi .eg-aip-grip:hover::after,#epAi.resizing .eg-aip-grip::after{opacity:1}
-#epAi .eg-aip-grip:hover::before,#epAi.resizing .eg-aip-grip::before{background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
+/* resize grip: as in the Edge prototype (the platform grip) — invisible until hover, then a short grey bar on the edge */
 /* flat layout: a grey divider instead of the shadow */
 body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat).open{box-shadow:none;border-left:4px solid #e6e6e6;box-sizing:border-box}
-body.ep-flatbody #epAi .eg-aip-grip{left:-4px}
 /* floating window: same chat, dragged by its header */
 #epAi.eg-aip.ep-aipfloat{top:auto;right:auto;bottom:auto;width:400px;height:min(640px,calc(100vh - 120px));border:1px solid rgba(0,0,0,.08);border-radius:8px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.22);opacity:0;transform:translateY(12px) scale(.98);transition:opacity .36s var(--ep-ease,ease),transform .36s var(--ep-ease,ease)}
 #epAi.eg-aip.ep-aipfloat.open{opacity:1;transform:none;box-shadow:0 12px 32px rgba(0,0,0,.22)}
@@ -9251,6 +9245,23 @@ body.ep-flatbody #epAi .eg-aip-grip{left:-4px}
 #epAi.ep-aipfloat.dragging{transition:none}
 #epAi.ep-aipfloat.dragging .eg-aip-head{cursor:grabbing}
 #epAi.eg-aip.ep-ai-leave{pointer-events:none}
+/* AI button in the top bar: the platform's AI mark, icon only — taken from the Edge prototype (pd-fx114) */
+.eg-aibtn.eg-aimarkbtn{position:relative;isolation:isolate;flex:none;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;cursor:pointer;transition:background-color .16s ease,transform .16s cubic-bezier(.2,.8,.2,1)}
+.eg-aibtn.eg-aimarkbtn>*:not(.eg-aimark){display:none!important}
+.eg-aibtn.eg-aimarkbtn:active{transform:scale(.96)}
+.eg-aimark{--ai-hue:180;--m:36px;position:relative;isolation:isolate;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--m);height:var(--m);border-radius:38%;
+  background:radial-gradient(80% 80% at 16% 10%,oklch(0.995 0.008 calc(var(--ai-hue) + 5) / 0.7),transparent 62%),radial-gradient(55% 55% at 0% 100%,color-mix(in oklab,oklch(0.87 0.06 calc(var(--ai-hue) - 20)) 45%,transparent),transparent 70%),linear-gradient(135deg in oklab,oklch(0.91 0.055 calc(var(--ai-hue) - 8)) 0%,oklch(0.935 0.045 calc(var(--ai-hue) + 25)) 38%,oklch(0.915 0.04 295) 70%,oklch(0.94 0.028 70) 100%);
+  background-size:240% 240%;box-shadow:inset -1px -1px 1px 0 oklch(1 0 0 / 0.75),inset 0 0 0 1px oklch(0.62 0.08 var(--ai-hue) / 0.14);animation:egAiIconFlow 8s ease-in-out infinite alternate;animation-play-state:paused;transition:box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.eg-aimark::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fff;opacity:.62;transition:opacity .25s ease}
+.eg-aimark>svg{width:calc(var(--m) * .66);height:calc(var(--m) * .66);display:block}
+.eg-aimark stop:nth-child(1){stop-color:oklch(0.46 0.065 175)}.eg-aimark stop:nth-child(2){stop-color:oklch(0.27 0.025 205)}.eg-aimark stop:nth-child(3){stop-color:oklch(0.19 0.015 295)}
+.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark,.eg-aibtn.eg-aimarkbtn.eg-aibtn-on>.eg-aimark{animation-play-state:running}
+.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark::before,.eg-aibtn.eg-aimarkbtn.eg-aibtn-on>.eg-aimark::before{opacity:0}
+.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark{transform:scale(1.05);box-shadow:inset -1px -1px 1px 0 oklch(1 0 0 / 0.75),inset 0 0 0 1px oklch(0.62 0.08 180 / 0.14),0 3px 12px color-mix(in oklab,oklch(0.86 0.08 175) 60%,transparent)}
+.eg-aibtn.eg-aimarkbtn.eg-aibtn-on{background:rgba(0,0,0,.08)!important;box-shadow:none!important}
+@keyframes egAiIconFlow{0%{background-position:0% 0%}50%{background-position:100% 60%}100%{background-position:40% 100%}}
+@media (prefers-reduced-motion:reduce){.eg-aimark{animation:none}.eg-aibtn.eg-aimarkbtn,.eg-aimark{transition:none}}
+#epAiTop.eg-aimarkbtn{align-self:center;margin-right:4px}
 
 /* ===== Entity page prototype: app layer on top of the edge kit (platform CSS + eg-* kit) ===== */
 /* list: platform Devices table columns */
@@ -11181,8 +11192,8 @@ function aiHtml(){var w=tbWelcome(),msgs=window.__epAiMsgs||[],fl=aiFloat(),el=$
         '<label class="eg-aip-auto'+(window.__epAiAuto?' on':'')+'" data-aia="auto" title="Approve every action without asking"><span class="track"><span class="knob">'+aipIc("bolt")+'</span></span><span class="label">Auto-approve</span></label>'+
         '<span class="sp"></span><button type="button" class="eg-aip-tool" title="Keyboard shortcuts">'+aipIc("keyboard")+'</button></div></div></div></div>'}
 /* review 01.12: the AI button lives in the platform header (top toolbar), next to Fullscreen / Notifications */
-function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-aibtn" id="epAiTop" title="AI assistant" data-ep="ai">'+SPARK+'</button>');t=$("#epAiTop")}
-  t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW())}
+function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button type="button" class="ep-aibtn eg-aibtn eg-aimarkbtn" id="epAiTop" title="AI assistant" aria-label="AI assistant" data-ep="ai"><span class="eg-aimark" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="epAiTopInk" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="22" y2="22"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path fill="url(#epAiTopInk)" d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg></span></button>');t=$("#epAiTop")}
+  t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW());t.classList.toggle("eg-aibtn-on",!!S.ai&&NEW())}
 window.aiW=function(){return aiW()};function aiW(){var m=$(".tb-main"),left=m?m.getBoundingClientRect().left:0,max=Math.max(320,innerWidth-left-560);return Math.max(320,Math.min(S.aiW||364,max))}
 /* docked = the platform's side panel: full height on the right, the whole page (top bar included) makes room; floating = a window you drag by its header */
 function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl=aiFloat();root.classList.toggle("ep-aion",on&&!fl);aiTopBtn();
