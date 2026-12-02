@@ -9573,6 +9573,24 @@ html body .tb-root.ep-new .ep-tbl mat-row mat-cell.mat-column-actions .ep-racts{
 /* 02.12: field hint = description under the row title (label column) */
 html body .tb-root .epd-row.epd-hrow{align-items:flex-start}
 html body .tb-root .epd-row .epd-k .epd-hint{display:block;margin-top:2px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:normal}
+/* 02.12 edge: Manage entities tab — entity-type side menu (as in the Edge management prototype) + the table */
+html body .tb-root .ep-asg{display:flex;align-items:stretch;min-height:100%;flex:1}
+html body .tb-root .ep-asg>.ep-entnav{flex:none;width:208px;align-self:stretch;background:#fff;border:0!important;border-right:1px solid rgba(0,0,0,.12)!important;border-radius:0!important}
+html body .tb-root .ep-asg>.ep-asgmain{flex:1;min-width:0;display:flex;flex-direction:column}
+html body .tb-root .ep-entnav .tb-side-menu{padding:8px 0!important;margin:0}
+html body .tb-root .ep-entnav a.mdc-button{display:flex!important;width:100%;justify-content:flex-start;gap:16px;height:40px;padding:0 16px!important;border-radius:0!important;color:rgba(0,0,0,.76);font:400 14px/20px Roboto,sans-serif;letter-spacing:.25px;text-decoration:none;box-sizing:border-box;position:relative}
+html body .tb-root .ep-entnav a.mdc-button:hover{background:rgba(0,0,0,.04)}
+html body .tb-root .ep-entnav a.mdc-button .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;margin:0!important;color:rgba(0,0,0,.54)}
+html body .tb-root .ep-entnav a.mdc-button .mdc-button__label{flex:1;display:flex;min-width:0}
+html body .tb-root .ep-entnav .eg-mn{margin-left:auto;padding-left:8px;color:rgba(0,0,0,.54);font-size:13px}
+html body .tb-root .ep-entnav a.tb-active{background:rgba(0,105,92,.12);color:#00695c;font-weight:500}
+html body .tb-root .ep-entnav a.tb-active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#00695c}
+html body .tb-root .ep-entnav a.tb-active .mat-icon,html body .tb-root .ep-entnav a.tb-active .eg-mn{color:#00695c}
+#egDrawer .ep-asg>.ep-entnav{width:184px}
+html body .tb-root.ep-new.ep-new :is(#egDrawer,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.ep-asg){background:#fff!important;padding:0!important;display:flex;flex-direction:column}
+html body .tb-root.ep-new.ep-new :is(#egDrawer,#epX,.eg-pagecard) .ep-asgmain>.eg-tdframe{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;width:100%!important;max-width:none!important;display:flex;flex-direction:column;min-height:0}
+html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .ep-asgmain{padding:16px}
+html body .tb-root.ep-new.ep-new #egDrawer .ep-asgmain>.eg-tdframe>.eg-tdhead{padding:8px 8px 8px 16px!important}
 </style>
 </head>
 <body>
@@ -10373,6 +10391,11 @@ function tabDemo(name,r){var e=E();
   if(T==="audit logs")return frame("Audit logs",ibtn("search","Search")+std,["Timestamp","Entity type","Entity name","User","Type","Status"],[
     [tm(12),e.name,nm,"tenant@thingsboard.org","Updated",chip("Success","ok")],[tm(10080),e.name,nm,"tenant@thingsboard.org","Added",chip("Success","ok")]]);
   if(T==="downlinks")return frame("Downlinks",std,["Created time","Type","Action","Entity ID","Status","Data"],[[tm(3),"DEVICE","ATTRIBUTES_UPDATED",'<span class="eg-tdmono">784f394c-42b6-…</span>',chip("Deployed","ok"),'<a class="eg-tdlink">View</a>']]);
+  if(T==="manage entities"){var A=EDGE_ASG,cur=A.filter(function(a){return a[1]===S.asg})[0]||A[0],rc=cur[1]==="Rule chains",sing=cur[1].replace(/ies$/,"y").replace(/s$/,""),nm2=nm.replace(/[^0-9A-Za-z]+/g,"-");
+    var RCN=["Edge Root Rule Chain","Edge Telemetry Processing","Edge Alarms","Edge RPC Handling","Edge Attributes Sync"],rows=[];
+    for(var i=0;i<cur[2];i++)rows.push([tm(i*2880+30),rc?RCN[i%RCN.length]+(i===0?" (Root)":""):sing+" "+nm2+"-"+(i+1),rc?(i===0?"Yes":"No"):cur[4][i%cur[4].length]]);
+    var nav='<nav class="eg-entnav ep-entnav" aria-label="Entity types"><tb-side-menu><ul class="tb-side-menu flex flex-col items-stretch justify-start">'+A.map(function(a){return '<li><tb-menu-link><a class="mdc-button mat-mdc-button-base mat-mdc-button mat-unthemed'+(a===cur?' tb-active':'')+'" data-asg="'+a[1]+'" href="javascript:void(0)">'+mi(a[0])+'<span class="mdc-button__label"><span>'+a[1]+'</span><span class="eg-mn">'+a[2]+'</span></span></a></tb-menu-link></li>'}).join("")+'</ul></tb-side-menu></nav>';
+    return '<div class="ep-asg">'+nav+'<div class="ep-asgmain">'+frame(cur[1],ibtn("add","Assign "+cur[1].toLowerCase())+std,["Created time","Name",rc?"Root":cur[3]],rows,"No "+cur[1].toLowerCase()+" assigned to this edge")+'</div></div>'}
   if(T==="api keys")return frame("API keys",ibtn("add","Generate API key")+ibtn("search","Search")+std,["Created time","Description","Expiration time","Enabled"],[],"No API keys");
   if(T==="transport configuration")return '<div class="ep-form">'+field(["F","Transport type*",r.tt==="MQTT"?"MQTT":"Default"])+(r.tt==="MQTT"?field(["F","Telemetry topic filter","v1/devices/me/telemetry"])+field(["F","Attributes publish topic filter","v1/devices/me/attributes"]):'<div class="ep-note">Supports basic MQTT, HTTP and CoAP transport</div>')+'</div>';
   if(T==="device provisioning")return '<div class="ep-form">'+field(["F","Provision strategy","Disabled"])+'</div>';
@@ -10403,6 +10426,14 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
 var PANELV=["cur","g","d","e","f"],PAGEV=["cur","g","c","e","f"]; /* review 02.12: G · All — today's tabs and actions in the new style (default) */
 /* review 02.12: the details page has its own version, side navigation (C) by default; the side panel keeps S.ver */
 function V(){var pg=S.screen==="page",v=pg?(S.pver||"g"):(S.ver||"g"),ok=pg?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"g"}
+
+/* 02.12 (review): edge — the "Manage … groups / rule chains / integrations / scheduler events" actions move into a "Manage entities" tab
+   (side navigation by entity type + assigned-entities table), as in the Edge management prototype; the current platform version keeps them as actions */
+var EDGE_MNG=/^Manage (user groups|asset groups|device groups|entity view groups|dashboard groups|scheduler events|rule chains|integrations)$/;
+var EDGE_ASG=[["devices_other","Devices",12,"Device profile",["default","thermostat","pump","meter"]],["domain","Assets",6,"Asset profile",["default","building","line"]],["view_quilt","Entity views",2,"Type",["default"]],["dashboard","Dashboards",4,"Public",["No","Yes"]],["settings_ethernet","Rule chains",5,"Root",["No"]],["input","Integrations",2,"Type",["MQTT","HTTP","OPC-UA","Modbus"]],["schedule","Scheduler events",3,"Type",["Report","Update attributes","Send RPC"]],["account_circle","User groups",2,"Owner",["Tenant"]]];
+var E0=E;E=function(){var e=E0();if(S.ent!=="edge"||V()==="cur")return e;
+  var t=e.tabs.slice();if(t.indexOf("Manage entities")<0)t.splice(1,0,"Manage entities");
+  return Object.assign({},e,{tabs:t,acts:e.acts.map(function(row){return row.filter(function(a){return !EDGE_MNG.test(a)})})})};
 /* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
    The details page itself has no list. */
 function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f","g"].indexOf(V())>=0}
@@ -10522,6 +10553,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
   var mb=t.closest("[data-menu]");if(mb){ev.stopPropagation();if($(".ep2-menu")&&window.__epMenuFor===mb){closeMenu();window.__epMenuFor=null;return}window.__epMenuFor=mb;openMenu(mb,menuItems(mb.getAttribute("data-menu")));return}
   if(!t.closest(".ep2-menu"))closeMenu();
   var gt=t.closest("[data-gtab]");if(gt){ev.stopPropagation();S.gtab=gt.getAttribute("data-gtab");S.sub=gt.getAttribute("data-gsub")||"";S.editSec=-1;save();show();return}
+  var as=t.closest(".ep-entnav [data-asg]");if(as){ev.preventDefault();ev.stopPropagation();S.asg=as.getAttribute("data-asg");save();show();return}
   var sb=t.closest("[data-sub]");if(sb){ev.stopPropagation();S.sub=sb.getAttribute("data-sub");save();show();return}
   var ed=t.closest("[data-sec]");if(ed&&!ed.disabled){ev.stopPropagation();S.editSec=+ed.getAttribute("data-sec");save();show();return}
   if(t.closest("[data-sec-cancel],[data-sec-save]")){ev.stopPropagation();S.editSec=-1;save();show();return}

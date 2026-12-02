@@ -7,6 +7,14 @@
 var PANELV=["cur","g","d","e","f"],PAGEV=["cur","g","c","e","f"]; /* review 02.12: G · All — today's tabs and actions in the new style (default) */
 /* review 02.12: the details page has its own version, side navigation (C) by default; the side panel keeps S.ver */
 function V(){var pg=S.screen==="page",v=pg?(S.pver||"g"):(S.ver||"g"),ok=pg?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"g"}
+
+/* 02.12 (review): edge — the "Manage … groups / rule chains / integrations / scheduler events" actions move into a "Manage entities" tab
+   (side navigation by entity type + assigned-entities table), as in the Edge management prototype; the current platform version keeps them as actions */
+var EDGE_MNG=/^Manage (user groups|asset groups|device groups|entity view groups|dashboard groups|scheduler events|rule chains|integrations)$/;
+var EDGE_ASG=[["devices_other","Devices",12,"Device profile",["default","thermostat","pump","meter"]],["domain","Assets",6,"Asset profile",["default","building","line"]],["view_quilt","Entity views",2,"Type",["default"]],["dashboard","Dashboards",4,"Public",["No","Yes"]],["settings_ethernet","Rule chains",5,"Root",["No"]],["input","Integrations",2,"Type",["MQTT","HTTP","OPC-UA","Modbus"]],["schedule","Scheduler events",3,"Type",["Report","Update attributes","Send RPC"]],["account_circle","User groups",2,"Owner",["Tenant"]]];
+var E0=E;E=function(){var e=E0();if(S.ent!=="edge"||V()==="cur")return e;
+  var t=e.tabs.slice();if(t.indexOf("Manage entities")<0)t.splice(1,0,"Manage entities");
+  return Object.assign({},e,{tabs:t,acts:e.acts.map(function(row){return row.filter(function(a){return !EDGE_MNG.test(a)})})})};
 /* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
    The details page itself has no list. */
 function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f","g"].indexOf(V())>=0}
@@ -126,6 +134,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!NEW())return;
   var mb=t.closest("[data-menu]");if(mb){ev.stopPropagation();if($(".ep2-menu")&&window.__epMenuFor===mb){closeMenu();window.__epMenuFor=null;return}window.__epMenuFor=mb;openMenu(mb,menuItems(mb.getAttribute("data-menu")));return}
   if(!t.closest(".ep2-menu"))closeMenu();
   var gt=t.closest("[data-gtab]");if(gt){ev.stopPropagation();S.gtab=gt.getAttribute("data-gtab");S.sub=gt.getAttribute("data-gsub")||"";S.editSec=-1;save();show();return}
+  var as=t.closest(".ep-entnav [data-asg]");if(as){ev.preventDefault();ev.stopPropagation();S.asg=as.getAttribute("data-asg");save();show();return}
   var sb=t.closest("[data-sub]");if(sb){ev.stopPropagation();S.sub=sb.getAttribute("data-sub");save();show();return}
   var ed=t.closest("[data-sec]");if(ed&&!ed.disabled){ev.stopPropagation();S.editSec=+ed.getAttribute("data-sec");save();show();return}
   if(t.closest("[data-sec-cancel],[data-sec-save]")){ev.stopPropagation();S.editSec=-1;save();show();return}
