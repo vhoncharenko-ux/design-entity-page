@@ -775,16 +775,13 @@ nav.ep-grpnav{transition:width .36s var(--ep-ease)!important}
 .tb-root.ep-flat .ep-tbl mat-header-row,.tb-root.ep-flat .ep-tbl mat-header-cell{background:#fafafa!important}
 .tb-root.ep-flat .ep-tbl mat-header-cell{border-bottom:1px solid rgba(0,0,0,.12)!important}
 .tb-root.ep-flat .eg-screen[data-eg="list"] .mat-mdc-table-toolbar{border-bottom:1px solid rgba(0,0,0,.08)}
-.tb-root.ep-flat #egDrawer .eg-tdframe,.tb-root.ep-flat .eg-pagecard .eg-tdframe{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:8px 16px 16px!important}
 .tb-root.ep-flat #egDrawer .eg-tdtbl th,.tb-root.ep-flat .eg-pagecard .eg-tdtbl th{background:#fafafa}
-.tb-root.ep-flat .epd-sec .ep-args{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:0 16px 12px!important;overflow:hidden}
 /* docked assistant: flush to the right, divider on its left */
 body.ep-flatbody .ep-ai.ep-aidock{top:48px!important;right:0!important;bottom:0!important;border:0!important;border-left:1px solid rgba(0,0,0,.12)!important;border-radius:0!important}
 .tb-root.ep-flat.ep-aion .tb-workarea,.tb-root.ep-flat.ep-aion nav.tb-router-tabs{margin-right:var(--ep-aiw,360px)!important}
 body.ep-flatbody .ep-aisplit{top:48px!important;bottom:0!important;right:calc(var(--ep-aiw,360px) - 4px)!important;width:8px!important}
 body.ep-flatbody .ep-aisplit::after{inset:0 2px!important;border-radius:0}
 body.ep-flatbody .ep-aisplit::before{left:2px!important}
-.tb-root.ep-flat.ep-new :is(#egDrawer,.eg-pagecard) :is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body)>.eg-tdframe{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:8px 16px 16px!important;width:auto!important;overflow:hidden;background:#fff!important}
 /* flat: vertical dividers between columns are a wider 4px band; splitters sit exactly on it */
 .tb-root.ep-flat{--ep-vdiv:4px solid #e6e6e6}
 .tb-root.ep-flat nav.ep-grpnav{border-right:var(--ep-vdiv)!important;box-sizing:border-box}
@@ -796,13 +793,54 @@ body.ep-flatbody .ep-aisplit{right:calc(var(--ep-aiw,360px) - 6px)!important}
 /* ================================================================
    review 02.12: the assistant uses the platform's own chat panel (tbai.css). The window keeps the prototype's float / dock / minimize.
    ================================================================ */
-#epAi.ep-ai{border-color:rgba(0,0,0,.08)}
-#epAi > tb-ai-chat{flex:1;min-height:0;height:100%}
-#epAi tb-ai-chat .art-cols,#epAi tb-ai-chat .ai-chat-col{height:100%}
-#epAi.ep-aifloat .ai-chat-head{cursor:grab;user-select:none}
-#epAi.ep-aifloat.dragging .ai-chat-head{cursor:grabbing}
-#epAi tb-ai-chat-messages .agent-body p{margin:0;font-size:var(--chat-line,14px);line-height:var(--chat-line-lh,20px);font-weight:400;color:var(--tb-ink,rgba(0,0,0,.87))}
 /* review 02.12: splitter dots — two instead of three */
 .tb-root.ep-new.ep-split .ep-splitter::before{height:12px!important;margin:-6px 0 0 -2px!important}
 .tb-root.ep-flat.ep-split .ep-splitter::before{height:16px!important;margin-top:-8px!important;margin-left:0!important}
 #epAi.eg-aip:not(.ep-aipfloat){border-radius:0!important}
+/* review 02.12: every width splitter behaves like the AI panel edge (platform grip, as in the Edge prototype):
+   nothing shown at rest; on hover / while dragging a short grey bar sits in the middle of the divider */
+.tb-root.ep-new.ep-split.ep-split .ep-splitter{cursor:ew-resize}
+.tb-root.ep-new.ep-split.ep-split .ep-splitter::before{display:none!important}
+.tb-root.ep-new.ep-split.ep-split .ep-splitter::after{top:50%!important;bottom:auto!important;left:50%!important;width:4px!important;height:36px!important;margin:-18px 0 0 -2px!important;border-radius:2px!important;background:rgba(0,0,0,.38)!important;opacity:0;transition:opacity .12s ease!important}
+.tb-root.ep-new.ep-split.ep-split .ep-splitter:hover::after,.tb-root.ep-new.ep-split.ep-resizing .ep-splitter::after{opacity:1}
+
+/* ================================================================
+   audit 02.12 — motion, tables, responsiveness (one system instead of per-screen values)
+   ================================================================ */
+/* --- motion tokens: layout moves (panels, columns, side menu, assistant) share one duration and easing; content swaps share another; hover is fast --- */
+:root{--ep-ease:cubic-bezier(.22,1,.36,1);--ep-dur:.42s;--ep-dur-in:.28s;--ep-dur-fast:.15s}
+@media (prefers-reduced-motion:reduce){:root{--ep-dur:0s;--ep-dur-in:0s;--ep-dur-fast:0s}}
+/* the platform side menu and the page it pushes used 400ms / another curve — same tokens now */
+.tb-root mat-sidenav.tb-site-sidenav,.tb-root .tb-site-sidenav tb-logo,.tb-root .tb-site-sidenav .tb-goto-menu-bar,.tb-root .tb-site-sidenav .tb-user-info,.tb-root .tb-site-sidenav .tb-user-menu,.tb-root .tb-site-sidenav .mdc-button__label{transition-duration:var(--ep-dur)!important;transition-timing-function:var(--ep-ease)!important}
+html body .tb-root .tb-main{transition:margin-left var(--ep-dur) var(--ep-ease),margin-right var(--ep-dur) var(--ep-ease)!important}
+html body .tb-root.ep-airesizing .tb-main{transition:none!important}
+#epAi.eg-aip:not(.ep-aipfloat){transition:transform var(--ep-dur) var(--ep-ease),box-shadow var(--ep-dur) ease}
+#epAi.eg-aip.resizing{transition:none}
+#epAi.eg-aip.ep-aipfloat{transition:opacity var(--ep-dur-in) ease,transform var(--ep-dur-in) var(--ep-ease)}
+nav.ep-grpnav{transition:width var(--ep-dur) var(--ep-ease)!important}
+.ep-in{animation:epIn var(--ep-dur) var(--ep-ease) both!important}
+@keyframes epIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* content enter: tabs, sub-tabs, rows, entity types, groups */
+@keyframes epCin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ep-cin{animation:epCin var(--ep-dur-in) var(--ep-ease) both}
+/* rows of every table answer hover the same way */
+.tb-root mat-row,.tb-root .eg-tdtbl tr,.tb-root .epd-row,.tb-root .ep-args tr{transition:background-color var(--ep-dur-fast) ease!important}
+/* --- tables: every table spans its container edge to edge in the new versions (no frame, no side margins), cards and flat alike --- */
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-mainb,.ep2-cbody)>.eg-tdframe,.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sec .ep-args{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;box-sizing:border-box}
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .eg-tdtbl>table{width:100%!important}
+/* --- responsiveness --- */
+/* list toolbar: the search folds to an icon when the list is narrow, so Filter / Refresh / Add never get cut */
+@container eplist (max-width:520px){
+  .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r){flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;padding:0!important;justify-content:center;border-color:transparent!important;cursor:pointer}
+  .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r) input{display:none}
+  .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r):focus-within{flex:1 1 180px!important;width:auto!important;max-width:240px!important;padding:0 12px!important;border-color:rgba(0,0,0,.38)!important;justify-content:flex-start}
+  .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r):focus-within input{display:block}
+}
+/* no room for list + panel: the panel covers the list (close returns to the list) */
+.tb-root.ep-new.ep-split.ep-pfull .eg-screen[data-eg="list"] .eg-fill,.tb-root.ep-new.ep-split.ep-pfull nav.ep-grpnav{visibility:hidden}
+html body .tb-root.ep-new.ep-split.ep-pfull #egDrawer{width:calc(100% - 16px)!important;min-width:0!important}
+html body .tb-root.ep-new.ep-split.ep-pfull.ep-flat #egDrawer{width:100%!important;border-left:0!important}
+.tb-root.ep-pfull .ep-splitter{display:none!important}
+/* no room to push the page: the docked assistant lies over it */
+#epAi.eg-aip.ep-aipover.open{box-shadow:-1px 0 0 rgba(16,24,40,.08),-16px 0 40px rgba(16,24,40,.16)}
+#epAi.ep-aipover .eg-aip-grip{display:none}

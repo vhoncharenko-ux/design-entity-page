@@ -10040,16 +10040,13 @@ nav.ep-grpnav{transition:width .36s var(--ep-ease)!important}
 .tb-root.ep-flat .ep-tbl mat-header-row,.tb-root.ep-flat .ep-tbl mat-header-cell{background:#fafafa!important}
 .tb-root.ep-flat .ep-tbl mat-header-cell{border-bottom:1px solid rgba(0,0,0,.12)!important}
 .tb-root.ep-flat .eg-screen[data-eg="list"] .mat-mdc-table-toolbar{border-bottom:1px solid rgba(0,0,0,.08)}
-.tb-root.ep-flat #egDrawer .eg-tdframe,.tb-root.ep-flat .eg-pagecard .eg-tdframe{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:8px 16px 16px!important}
 .tb-root.ep-flat #egDrawer .eg-tdtbl th,.tb-root.ep-flat .eg-pagecard .eg-tdtbl th{background:#fafafa}
-.tb-root.ep-flat .epd-sec .ep-args{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:0 16px 12px!important;overflow:hidden}
 /* docked assistant: flush to the right, divider on its left */
 body.ep-flatbody .ep-ai.ep-aidock{top:48px!important;right:0!important;bottom:0!important;border:0!important;border-left:1px solid rgba(0,0,0,.12)!important;border-radius:0!important}
 .tb-root.ep-flat.ep-aion .tb-workarea,.tb-root.ep-flat.ep-aion nav.tb-router-tabs{margin-right:var(--ep-aiw,360px)!important}
 body.ep-flatbody .ep-aisplit{top:48px!important;bottom:0!important;right:calc(var(--ep-aiw,360px) - 4px)!important;width:8px!important}
 body.ep-flatbody .ep-aisplit::after{inset:0 2px!important;border-radius:0}
 body.ep-flatbody .ep-aisplit::before{left:2px!important}
-.tb-root.ep-flat.ep-new :is(#egDrawer,.eg-pagecard) :is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body)>.eg-tdframe{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:8px 16px 16px!important;width:auto!important;overflow:hidden;background:#fff!important}
 /* flat: vertical dividers between columns are a wider 4px band; splitters sit exactly on it */
 .tb-root.ep-flat{--ep-vdiv:4px solid #e6e6e6}
 .tb-root.ep-flat nav.ep-grpnav{border-right:var(--ep-vdiv)!important;box-sizing:border-box}
@@ -10061,16 +10058,57 @@ body.ep-flatbody .ep-aisplit{right:calc(var(--ep-aiw,360px) - 6px)!important}
 /* ================================================================
    review 02.12: the assistant uses the platform's own chat panel (tbai.css). The window keeps the prototype's float / dock / minimize.
    ================================================================ */
-#epAi.ep-ai{border-color:rgba(0,0,0,.08)}
-#epAi > tb-ai-chat{flex:1;min-height:0;height:100%}
-#epAi tb-ai-chat .art-cols,#epAi tb-ai-chat .ai-chat-col{height:100%}
-#epAi.ep-aifloat .ai-chat-head{cursor:grab;user-select:none}
-#epAi.ep-aifloat.dragging .ai-chat-head{cursor:grabbing}
-#epAi tb-ai-chat-messages .agent-body p{margin:0;font-size:var(--chat-line,14px);line-height:var(--chat-line-lh,20px);font-weight:400;color:var(--tb-ink,rgba(0,0,0,.87))}
 /* review 02.12: splitter dots — two instead of three */
 .tb-root.ep-new.ep-split .ep-splitter::before{height:12px!important;margin:-6px 0 0 -2px!important}
 .tb-root.ep-flat.ep-split .ep-splitter::before{height:16px!important;margin-top:-8px!important;margin-left:0!important}
 #epAi.eg-aip:not(.ep-aipfloat){border-radius:0!important}
+/* review 02.12: every width splitter behaves like the AI panel edge (platform grip, as in the Edge prototype):
+   nothing shown at rest; on hover / while dragging a short grey bar sits in the middle of the divider */
+.tb-root.ep-new.ep-split.ep-split .ep-splitter{cursor:ew-resize}
+.tb-root.ep-new.ep-split.ep-split .ep-splitter::before{display:none!important}
+.tb-root.ep-new.ep-split.ep-split .ep-splitter::after{top:50%!important;bottom:auto!important;left:50%!important;width:4px!important;height:36px!important;margin:-18px 0 0 -2px!important;border-radius:2px!important;background:rgba(0,0,0,.38)!important;opacity:0;transition:opacity .12s ease!important}
+.tb-root.ep-new.ep-split.ep-split .ep-splitter:hover::after,.tb-root.ep-new.ep-split.ep-resizing .ep-splitter::after{opacity:1}
+
+/* ================================================================
+   audit 02.12 — motion, tables, responsiveness (one system instead of per-screen values)
+   ================================================================ */
+/* --- motion tokens: layout moves (panels, columns, side menu, assistant) share one duration and easing; content swaps share another; hover is fast --- */
+:root{--ep-ease:cubic-bezier(.22,1,.36,1);--ep-dur:.42s;--ep-dur-in:.28s;--ep-dur-fast:.15s}
+@media (prefers-reduced-motion:reduce){:root{--ep-dur:0s;--ep-dur-in:0s;--ep-dur-fast:0s}}
+/* the platform side menu and the page it pushes used 400ms / another curve — same tokens now */
+.tb-root mat-sidenav.tb-site-sidenav,.tb-root .tb-site-sidenav tb-logo,.tb-root .tb-site-sidenav .tb-goto-menu-bar,.tb-root .tb-site-sidenav .tb-user-info,.tb-root .tb-site-sidenav .tb-user-menu,.tb-root .tb-site-sidenav .mdc-button__label{transition-duration:var(--ep-dur)!important;transition-timing-function:var(--ep-ease)!important}
+html body .tb-root .tb-main{transition:margin-left var(--ep-dur) var(--ep-ease),margin-right var(--ep-dur) var(--ep-ease)!important}
+html body .tb-root.ep-airesizing .tb-main{transition:none!important}
+#epAi.eg-aip:not(.ep-aipfloat){transition:transform var(--ep-dur) var(--ep-ease),box-shadow var(--ep-dur) ease}
+#epAi.eg-aip.resizing{transition:none}
+#epAi.eg-aip.ep-aipfloat{transition:opacity var(--ep-dur-in) ease,transform var(--ep-dur-in) var(--ep-ease)}
+nav.ep-grpnav{transition:width var(--ep-dur) var(--ep-ease)!important}
+.ep-in{animation:epIn var(--ep-dur) var(--ep-ease) both!important}
+@keyframes epIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* content enter: tabs, sub-tabs, rows, entity types, groups */
+@keyframes epCin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ep-cin{animation:epCin var(--ep-dur-in) var(--ep-ease) both}
+/* rows of every table answer hover the same way */
+.tb-root mat-row,.tb-root .eg-tdtbl tr,.tb-root .epd-row,.tb-root .ep-args tr{transition:background-color var(--ep-dur-fast) ease!important}
+/* --- tables: every table spans its container edge to edge in the new versions (no frame, no side margins), cards and flat alike --- */
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-mainb,.ep2-cbody)>.eg-tdframe,.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .epd-sec .ep-args{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;border-left:0!important;border-right:0!important;border-radius:0!important;box-sizing:border-box}
+.tb-root.ep-new :is(#egDrawer,.eg-pagecard) .eg-tdtbl>table{width:100%!important}
+/* --- responsiveness --- */
+/* list toolbar: the search folds to an icon when the list is narrow, so Filter / Refresh / Add never get cut */
+@container eplist (max-width:520px){
+  .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r){flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;padding:0!important;justify-content:center;border-color:transparent!important;cursor:pointer}
+  .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r) input{display:none}
+  .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r):focus-within{flex:1 1 180px!important;width:auto!important;max-width:240px!important;padding:0 12px!important;border-color:rgba(0,0,0,.38)!important;justify-content:flex-start}
+  .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r):focus-within input{display:block}
+}
+/* no room for list + panel: the panel covers the list (close returns to the list) */
+.tb-root.ep-new.ep-split.ep-pfull .eg-screen[data-eg="list"] .eg-fill,.tb-root.ep-new.ep-split.ep-pfull nav.ep-grpnav{visibility:hidden}
+html body .tb-root.ep-new.ep-split.ep-pfull #egDrawer{width:calc(100% - 16px)!important;min-width:0!important}
+html body .tb-root.ep-new.ep-split.ep-pfull.ep-flat #egDrawer{width:100%!important;border-left:0!important}
+.tb-root.ep-pfull .ep-splitter{display:none!important}
+/* no room to push the page: the docked assistant lies over it */
+#epAi.eg-aip.ep-aipover.open{box-shadow:-1px 0 0 rgba(16,24,40,.08),-16px 0 40px rgba(16,24,40,.16)}
+#epAi.ep-aipover .eg-aip-grip{display:none}
 </style>
 </head>
 <body>
@@ -10723,7 +10761,9 @@ function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevro
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
 function hasGroups(){var e=E();return !!(NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"}))} /* boolean: classList.toggle(x, undefined) would flip the class */
 /* review 01.12: group view — "col": a column next to the table; "title": no column, the toolbar title "All devices ▾" picks the group */
-function hasGroupCol(){return hasGroups()&&(S.gview||"col")==="col"}
+/* audit 02.12: GAUTO — the group column has no room at all (even as a rail), so the groups move into the title dropdown by themselves */
+var GAUTO=false;function GV(){return GAUTO?"title":(S.gview||"col")}
+function hasGroupCol(){return hasGroups()&&GV()==="col"}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
 function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=hasGroupCol();$(".tb-root").classList.toggle("ep-hasgrp",on);$(".tb-root").classList.toggle("ep-gcol",on&&!!S.gcol);
   if(!on){if(el)el.remove();if(!hasGroups())S.grp="";return}
@@ -10741,7 +10781,7 @@ function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");grpNav();
 var SW_ON='<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-incl"><div class="mdc-form-field mat-internal-form-field"><button class="mdc-switch mdc-switch--selected mdc-switch--checked" role="switch" type="button" aria-checked="true"><span class="mdc-switch__track"></span><span class="mdc-switch__handle-track"><span class="mdc-switch__handle"><span class="mdc-switch__shadow"><span class="mdc-elevation-overlay"></span></span><span class="mdc-switch__ripple"></span><span class="mdc-switch__icons"><svg class="mdc-switch__icon mdc-switch__icon--on" viewBox="0 0 24 24"><path d="M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z"></path></svg><svg class="mdc-switch__icon mdc-switch__icon--off" viewBox="0 0 24 24"><path d="M20 13H4v-2h16v2z"></path></svg></span></span></span></button><label class="mdc-label">Include customer entities</label></div></mat-slide-toggle>';
 function toolbar(){var e=E();
   /* new versions: the search field takes the title's place (the breadcrumb already names the list); Current keeps the platform's title + search icon */
-  var ttl=NEW()&&hasGroups()&&S.gview==="title";
+  var ttl=NEW()&&hasGroups()&&GV()==="title";
   var srch=ttl?(S.grp?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-grpback" title="Back to all '+e.title.toLowerCase()+'" data-ep="grpback">'+mi("arrow_back")+'</button>':'')+'<button class="ep-ttitle ep-ttldd" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>':NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
   $("#epTbRight").innerHTML=(ttl?'<label class="eg-search eg-tsearch ep-tsearch ep-tsearch-r">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>' /* review 01.12: title-dropdown view — search stays expanded, before Refresh */:'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
@@ -11194,10 +11234,10 @@ function aiHtml(){var w=tbWelcome(),msgs=window.__epAiMsgs||[],fl=aiFloat(),el=$
 /* review 01.12: the AI button lives in the platform header (top toolbar), next to Fullscreen / Notifications */
 function aiTopBtn(){var t=$("#epAiTop");if(!t){var fs=$('.tb-main-toolbar .mat-toolbar-tools button[title="Fullscreen"]');if(!fs)return;fs.insertAdjacentHTML("beforebegin",'<button type="button" class="ep-aibtn eg-aibtn eg-aimarkbtn" id="epAiTop" title="AI assistant" aria-label="AI assistant" data-ep="ai"><span class="eg-aimark" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="epAiTopInk" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="22" y2="22"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path fill="url(#epAiTopInk)" d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg></span></button>');t=$("#epAiTop")}
   t.style.display=NEW()?"":"none";t.classList.toggle("on",!!S.ai&&NEW());t.classList.toggle("eg-aibtn-on",!!S.ai&&NEW())}
-window.aiW=function(){return aiW()};function aiW(){var m=$(".tb-main"),left=m?m.getBoundingClientRect().left:0,max=Math.max(320,innerWidth-left-560);return Math.max(320,Math.min(S.aiW||364,max))}
+window.aiW=function(){return aiW()};window.aiFloat=function(){return aiFloat()};function aiW(){var m=$(".tb-main"),left=m?m.getBoundingClientRect().left:0,max=Math.max(320,innerWidth-left-(window.epMinContent?epMinContent():560));return Math.max(320,Math.min(S.aiW||364,max))}
 /* docked = the platform's side panel: full height on the right, the whole page (top bar included) makes room; floating = a window you drag by its header */
-function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl=aiFloat();root.classList.toggle("ep-aion",on&&!fl);aiTopBtn();
-  document.documentElement.style.setProperty("--ep-aiw",aiW()+"px");if(window.epRelayout)epRelayout();
+function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl=aiFloat();if(!on||fl)root.classList.remove("ep-aion","ep-aiover");aiTopBtn();
+  if(window.epRelayout)epRelayout();document.documentElement.style.setProperty("--ep-aiw",aiW()+"px");
   if(!on){if(el&&!el.classList.contains("ep-ai-leave")){el.classList.add("ep-ai-leave");el.classList.remove("open");setTimeout(function(){if(el.parentNode&&!S.ai)el.remove()},420)}return}
   var fresh=!el||el.classList.contains("ep-ai-leave");if(el&&el.classList.contains("ep-ai-leave"))el.remove();
   if(fresh){el=document.createElement("aside");el.id="epAi";el.setAttribute("aria-label","AI Assistant");document.body.appendChild(el)}
@@ -11206,6 +11246,7 @@ function renderAI(){var root=$(".tb-root"),el=$("#epAi");var on=!!S.ai&&NEW(),fl
   if(window.__epAiKey!==S.ent+"/"+S.row+"/"+S.screen){window.__epAiMsgs=[];window.__epAiKey=S.ent+"/"+S.row+"/"+S.screen}
   el.innerHTML=aiHtml();$$(".ep-aibtn").forEach(function(b){b.classList.toggle("on",on)});
   if(fl){if(S.aiPos)aiPlace(S.aiPos[0],S.aiPos[1]);else aiPlace(innerWidth-el.offsetWidth-24,innerHeight-el.offsetHeight-88)}
+  el.classList.toggle("ep-aipover",!fl&&root.classList.contains("ep-aiover"));
   if(!wasOpen){void el.offsetWidth;el.classList.add("open")}}
 /* drag by the header (floating only) */
 (function(){var st=null;
@@ -11235,11 +11276,29 @@ document.addEventListener("keydown",function(ev){var ta=ev.target.closest&&ev.ta
 /* resize by the grip on the panel's left edge; double-click resets to 364px */
 (function(){var st=null;
   document.addEventListener("pointerdown",function(ev){var g=ev.target.closest&&ev.target.closest("#epAi .eg-aip-grip");if(!g)return;st={x:ev.clientX,w:aiW()};$("#epAi").classList.add("resizing");$(".tb-root").classList.add("ep-airesizing");ev.preventDefault()});
-  document.addEventListener("pointermove",function(ev){if(!st)return;var m=$(".tb-main"),left=m?m.getBoundingClientRect().left:0,max=Math.min(window.epAiMax?epAiMax():720,innerWidth-left-560);
-    S.aiW=Math.round(Math.max(320,Math.min(max,st.w+(st.x-ev.clientX))));document.documentElement.style.setProperty("--ep-aiw",S.aiW+"px");if(window.epRelayout)epRelayout()});
+  document.addEventListener("pointermove",function(ev){if(!st)return;var max=window.epAiMax?epAiMax():720;
+    S.aiW=Math.round(Math.max(320,Math.min(Math.max(320,max),st.w+(st.x-ev.clientX))));document.documentElement.style.setProperty("--ep-aiw",S.aiW+"px");if(window.epRelayout)epRelayout()});
   document.addEventListener("pointerup",function(){if(!st)return;st=null;save();$("#epAi").classList.remove("resizing");$(".tb-root").classList.remove("ep-airesizing");try{dispatchEvent(new Event("resize"))}catch(e){}});
   document.addEventListener("dblclick",function(ev){if(ev.target.closest&&ev.target.closest("#epAi .eg-aip-grip")){S.aiW=0;save();document.documentElement.style.setProperty("--ep-aiw","364px");if(window.epRelayout)epRelayout()}})})();
 addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentElement.style.setProperty("--ep-aiw",aiW()+"px")}});
+
+/* audit 02.12: one content transition everywhere. Whatever replaces the content under the tabs — another tab, a sub-tab, another row,
+   another entity type, a group in the list — enters the same way (fade + 6px rise, --ep-dur-in). Side panel, details page, every version. */
+(function(){var last={};
+  function play(el){if(!el)return;el.classList.remove("ep-cin");void el.offsetWidth;el.classList.add("ep-cin")}
+  document.addEventListener("animationend",function(ev){if(ev.animationName==="epCin"&&ev.target.classList)ev.target.classList.remove("ep-cin")},true);
+  function bodies(root){return [].filter.call(root.querySelectorAll(".ep-body,.tb-details-body,.tb-page-body,.ep2-cbody"),function(b){return b.offsetParent&&!(b.parentElement.closest(".ep-body,.tb-details-body,.tb-page-body,.ep2-cbody"))})}
+  function run(){var scr=S.screen,k={view:scr+"|"+S.ver,row:S.ent+"|"+S.row,tab:S.tab+"|"+S.gtab,sub:String(S.sub||""),list:S.ent+"|"+(S.grp||"")+"|"+S.data};
+    var root=scr==="panel"?$("#egDrawer"):scr==="page"?$('.eg-screen[data-eg="page"] .eg-pagecard'):null,first=!last.view;
+    if(!first&&k.list!==last.list){play($('.eg-screen[data-eg="list"] .ep-tbl')||$('.eg-screen[data-eg="list"] mat-table'))}
+    if(!first&&root&&k.view===last.view){
+      if(k.row!==last.row){[].forEach.call(root.children,function(c){if(c.offsetParent)play(c)})}
+      else if(k.tab!==last.tab){bodies(root).forEach(play)}
+      else if(k.sub!==last.sub){bodies(root).forEach(function(b){[].forEach.call(b.children,function(c){if(!c.classList.contains("ep2-subs")&&!c.classList.contains("tb-toggle-header"))play(c)})})}}
+    last=k}
+  var T=0,mo=new MutationObserver(function(){if(T)return;T=1;Promise.resolve().then(function(){T=0;try{run()}catch(e){}})});
+  function arm(){var d=$("#egDrawer"),pc=$('.eg-screen[data-eg="page"] .eg-pagecard'),l=$('.eg-screen[data-eg="list"]');[d,pc,l].forEach(function(x){if(x)mo.observe(x,{childList:true,subtree:true})});run()}
+  if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
 
 
 /* ================================================================
@@ -11254,11 +11313,25 @@ function railOn(){return hasGroupCol()&&(!!S.gcol||$(".tb-root").classList.conta
 function listLeft(){return 8+(hasGroupCol()?(railOn()?72:220)+4:0)}
 /* review 01.12: when the screen is too narrow for groups + list + panel (+ docked assistant), the group column folds to its rail
    and the list may go down to 360px — nothing overlaps */
-function fitLayout(){var root=$(".tb-root");if(!root||!NEW()){if(root){root.classList.remove("ep-gauto");root.style.removeProperty("--ep-lmin")}return}
-  var main=innerWidth-$(".tb-main").getBoundingClientRect().left-(root.classList.contains("ep-aion")?(window.aiW?aiW():364):0),panel=S.screen==="panel"&&!PGLIST();
-  var need=function(gw,lmin){return 8+(hasGroupCol()?gw+4:0)+lmin+(panel?4+DRAWERMIN:0)+8};
-  var auto=hasGroupCol()&&!S.gcol&&need(220,LISTMIN)>main;root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",hasGroupCol()&&(!!S.gcol||auto));
-  var lmin=need(railOn()?72:220,LISTMIN)>main?360:LISTMIN;if(need(railOn()?72:220,lmin)>main)lmin=Math.max(240,Math.floor(lmin-(need(railOn()?72:220,lmin)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin}
+/* audit 02.12: one place decides what gives way when the space gets tight, in this order:
+   1 the docked assistant narrows (down to 320) · 2 groups fold to the rail · 3 the list narrows to 360 ·
+   4 groups move into the title dropdown · 5 the assistant stops pushing the page and lies over it · 6 the panel covers the list */
+function minContent(){var panel=S.screen==="panel"&&NEW()&&!PGLIST();return panel?8+360+4+DRAWERMIN+8:S.screen==="page"?560:8+360+8}
+window.epMinContent=minContent;
+function availW(){return innerWidth-$(".tb-main").getBoundingClientRect().left}
+function fitLayout(){var root=$(".tb-root");if(!root)return;
+  if(!NEW()){root.classList.remove("ep-gauto","ep-pfull","ep-aiover");root.style.removeProperty("--ep-lmin");if(GAUTO){GAUTO=false}return}
+  var panel=S.screen==="panel"&&!PGLIST(),avail=availW(),docked=!!S.ai&&window.aiFloat&&!aiFloat();
+  var over=docked&&avail-320<minContent();root.classList.toggle("ep-aiover",over);root.classList.toggle("ep-aion",docked&&!over);
+  var aiEl=$("#epAi");if(aiEl)aiEl.classList.toggle("ep-aipover",over);
+  var main=avail-(docked&&!over?(window.aiW?aiW():364):0);
+  var grp=hasGroups()&&(S.gview||"col")==="col";
+  var need=function(gw,lmin){return 8+(gw?gw+4:0)+lmin+(panel?4+DRAWERMIN:0)+8};
+  var gauto=grp&&need(72,360)>main,flip=gauto!==GAUTO;GAUTO=gauto;
+  var col=grp&&!gauto,auto=col&&!S.gcol&&need(220,LISTMIN)>main;root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",col&&(!!S.gcol||auto));
+  var gw=col?(railOn()?72:220):0,lmin=need(gw,LISTMIN)>main?360:LISTMIN;if(need(gw,lmin)>main)lmin=Math.max(240,Math.floor(lmin-(need(gw,lmin)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin;
+  root.classList.toggle("ep-pfull",panel&&need(0,360)>main);
+  if(flip&&!fitLayout.busy){fitLayout.busy=1;setTimeout(function(){try{show()}finally{fitLayout.busy=0}},0)}}
 var LISTMIN_EFF=420;
 /* review 01.12: when a table in the panel needs horizontal scrolling and the list still has room to give,
    the splitter shows a green ‹ button instead of the dots — one click widens the panel just enough for the table */
@@ -11275,9 +11348,9 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 document.addEventListener("pointerdown",function(ev){if(ev.target.closest&&ev.target.closest(".ep-fitbtn"))ev.stopPropagation()},true);
 addEventListener("resize",schedFit);
 window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");else fitLayout();schedFit()};
-addEventListener("resize",function(){clearTimeout(window.__epRL);window.__epRL=setTimeout(epRelayout,60)});
+addEventListener("resize",function(){clearTimeout(window.__epRL);window.__epRL=setTimeout(function(){epRelayout();navAutoLater()},60)});
 /* the widest the docked assistant may get without squeezing the list / panel below their minimums */
-window.epAiMax=function(){var mr=$(".tb-main").getBoundingClientRect(),main={width:innerWidth-mr.left},need=8+(hasGroupCol()?76:0)+360+(S.screen==="panel"&&NEW()?4+DRAWERMIN:0)+8+4;return Math.max(300,Math.min(720,Math.round(main.width-need)))};
+window.epAiMax=function(){return Math.max(320,Math.min(720,Math.round(availW()-minContent())))};
 function setDW(v){var root=$(".tb-root");if(!NEW()||PGLIST()){root.style.setProperty("--ep-dw",v);return}
   fitLayout();var left=listLeft();root.style.setProperty("--ep-dw","min(max("+v+", "+DRAWERMIN+"px), calc(100% - "+(left+LISTMIN_EFF+4)+"px))")}
 function show(){
@@ -11295,9 +11368,9 @@ function show(){
   pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();renderAI();screenAnim();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0);schedFit()}
+  renderControls();renderAI();screenAnim();clearTimeout(window.__epRL2);window.__epRL2=setTimeout(function(){if(window.epRelayout)epRelayout()},460);setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0);schedFit()}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
-function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
+function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split")||innerWidth<1280)},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
 function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
   if(on&&!col){tg.click();S.navAuto=1;save()}else if(!on&&S.navAuto){if(col)tg.click();S.navAuto=0;save()}}
 function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
@@ -11524,7 +11597,7 @@ setTimeout(entWin,0);
 /* review 01.12: the last breadcrumb picks the group from a dropdown (All + groups) */
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-bcdd]");if(!b)return;ev.stopPropagation();
   if($(".ep2-menu.ep-grpmenu")){closeMenu();$$("[data-bcdd]").forEach(function(x){x.setAttribute("aria-expanded","false")});return}closeMenu();b.setAttribute("aria-expanded","true");var e=E(),gs=groupsOf(),cur=S.grp||"";
-  var row=function(g,n){return '<button data-grp="'+q(g)+'"'+(g===cur?' class="on"':'')+'>'+mi(g===cur?"check":"")+'<span>'+(g||(S.gview==="title"?"All "+e.title.toLowerCase():"All"))+'</span><span class="ep-mn">'+n+'</span></button>'};
+  var row=function(g,n){return '<button data-grp="'+q(g)+'"'+(g===cur?' class="on"':'')+'>'+mi(g===cur?"check":"")+'<span>'+(g||(GV()==="title"?"All "+e.title.toLowerCase():"All"))+'</span><span class="ep-mn">'+n+'</span></button>'};
   var m=document.createElement("div");m.className="tb-hmenu ep2-menu ep-grpmenu";m.innerHTML=row("",e.rows.length)+(gs.length?'<div class="tb-hmenu-sep"></div>'+gs.map(function(g){return row(g[0],g[1])}).join(""):"");
   document.body.appendChild(m);
   /* review 01.12: the menu opens right under the ▾ arrow, and scrolls when the list is long */

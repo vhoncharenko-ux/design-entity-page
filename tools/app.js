@@ -70,7 +70,9 @@ function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevro
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
 function hasGroups(){var e=E();return !!(NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"}))} /* boolean: classList.toggle(x, undefined) would flip the class */
 /* review 01.12: group view — "col": a column next to the table; "title": no column, the toolbar title "All devices ▾" picks the group */
-function hasGroupCol(){return hasGroups()&&(S.gview||"col")==="col"}
+/* audit 02.12: GAUTO — the group column has no room at all (even as a rail), so the groups move into the title dropdown by themselves */
+var GAUTO=false;function GV(){return GAUTO?"title":(S.gview||"col")}
+function hasGroupCol(){return hasGroups()&&GV()==="col"}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
 function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=hasGroupCol();$(".tb-root").classList.toggle("ep-hasgrp",on);$(".tb-root").classList.toggle("ep-gcol",on&&!!S.gcol);
   if(!on){if(el)el.remove();if(!hasGroups())S.grp="";return}
@@ -88,7 +90,7 @@ function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");grpNav();
 var SW_ON='<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-incl"><div class="mdc-form-field mat-internal-form-field"><button class="mdc-switch mdc-switch--selected mdc-switch--checked" role="switch" type="button" aria-checked="true"><span class="mdc-switch__track"></span><span class="mdc-switch__handle-track"><span class="mdc-switch__handle"><span class="mdc-switch__shadow"><span class="mdc-elevation-overlay"></span></span><span class="mdc-switch__ripple"></span><span class="mdc-switch__icons"><svg class="mdc-switch__icon mdc-switch__icon--on" viewBox="0 0 24 24"><path d="M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z"></path></svg><svg class="mdc-switch__icon mdc-switch__icon--off" viewBox="0 0 24 24"><path d="M20 13H4v-2h16v2z"></path></svg></span></span></span></button><label class="mdc-label">Include customer entities</label></div></mat-slide-toggle>';
 function toolbar(){var e=E();
   /* new versions: the search field takes the title's place (the breadcrumb already names the list); Current keeps the platform's title + search icon */
-  var ttl=NEW()&&hasGroups()&&S.gview==="title";
+  var ttl=NEW()&&hasGroups()&&GV()==="title";
   var srch=ttl?(S.grp?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-grpback" title="Back to all '+e.title.toLowerCase()+'" data-ep="grpback">'+mi("arrow_back")+'</button>':'')+'<button class="ep-ttitle ep-ttldd" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>':NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
   $("#epTbRight").innerHTML=(ttl?'<label class="eg-search eg-tsearch ep-tsearch ep-tsearch-r">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase()+'" autocomplete="off"></label>' /* review 01.12: title-dropdown view — search stays expanded, before Refresh */:'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
@@ -212,11 +214,25 @@ function railOn(){return hasGroupCol()&&(!!S.gcol||$(".tb-root").classList.conta
 function listLeft(){return 8+(hasGroupCol()?(railOn()?72:220)+4:0)}
 /* review 01.12: when the screen is too narrow for groups + list + panel (+ docked assistant), the group column folds to its rail
    and the list may go down to 360px — nothing overlaps */
-function fitLayout(){var root=$(".tb-root");if(!root||!NEW()){if(root){root.classList.remove("ep-gauto");root.style.removeProperty("--ep-lmin")}return}
-  var main=innerWidth-$(".tb-main").getBoundingClientRect().left-(root.classList.contains("ep-aion")?(window.aiW?aiW():364):0),panel=S.screen==="panel"&&!PGLIST();
-  var need=function(gw,lmin){return 8+(hasGroupCol()?gw+4:0)+lmin+(panel?4+DRAWERMIN:0)+8};
-  var auto=hasGroupCol()&&!S.gcol&&need(220,LISTMIN)>main;root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",hasGroupCol()&&(!!S.gcol||auto));
-  var lmin=need(railOn()?72:220,LISTMIN)>main?360:LISTMIN;if(need(railOn()?72:220,lmin)>main)lmin=Math.max(240,Math.floor(lmin-(need(railOn()?72:220,lmin)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin}
+/* audit 02.12: one place decides what gives way when the space gets tight, in this order:
+   1 the docked assistant narrows (down to 320) · 2 groups fold to the rail · 3 the list narrows to 360 ·
+   4 groups move into the title dropdown · 5 the assistant stops pushing the page and lies over it · 6 the panel covers the list */
+function minContent(){var panel=S.screen==="panel"&&NEW()&&!PGLIST();return panel?8+360+4+DRAWERMIN+8:S.screen==="page"?560:8+360+8}
+window.epMinContent=minContent;
+function availW(){return innerWidth-$(".tb-main").getBoundingClientRect().left}
+function fitLayout(){var root=$(".tb-root");if(!root)return;
+  if(!NEW()){root.classList.remove("ep-gauto","ep-pfull","ep-aiover");root.style.removeProperty("--ep-lmin");if(GAUTO){GAUTO=false}return}
+  var panel=S.screen==="panel"&&!PGLIST(),avail=availW(),docked=!!S.ai&&window.aiFloat&&!aiFloat();
+  var over=docked&&avail-320<minContent();root.classList.toggle("ep-aiover",over);root.classList.toggle("ep-aion",docked&&!over);
+  var aiEl=$("#epAi");if(aiEl)aiEl.classList.toggle("ep-aipover",over);
+  var main=avail-(docked&&!over?(window.aiW?aiW():364):0);
+  var grp=hasGroups()&&(S.gview||"col")==="col";
+  var need=function(gw,lmin){return 8+(gw?gw+4:0)+lmin+(panel?4+DRAWERMIN:0)+8};
+  var gauto=grp&&need(72,360)>main,flip=gauto!==GAUTO;GAUTO=gauto;
+  var col=grp&&!gauto,auto=col&&!S.gcol&&need(220,LISTMIN)>main;root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",col&&(!!S.gcol||auto));
+  var gw=col?(railOn()?72:220):0,lmin=need(gw,LISTMIN)>main?360:LISTMIN;if(need(gw,lmin)>main)lmin=Math.max(240,Math.floor(lmin-(need(gw,lmin)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin;
+  root.classList.toggle("ep-pfull",panel&&need(0,360)>main);
+  if(flip&&!fitLayout.busy){fitLayout.busy=1;setTimeout(function(){try{show()}finally{fitLayout.busy=0}},0)}}
 var LISTMIN_EFF=420;
 /* review 01.12: when a table in the panel needs horizontal scrolling and the list still has room to give,
    the splitter shows a green ‹ button instead of the dots — one click widens the panel just enough for the table */
@@ -233,9 +249,9 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 document.addEventListener("pointerdown",function(ev){if(ev.target.closest&&ev.target.closest(".ep-fitbtn"))ev.stopPropagation()},true);
 addEventListener("resize",schedFit);
 window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"50%");else fitLayout();schedFit()};
-addEventListener("resize",function(){clearTimeout(window.__epRL);window.__epRL=setTimeout(epRelayout,60)});
+addEventListener("resize",function(){clearTimeout(window.__epRL);window.__epRL=setTimeout(function(){epRelayout();navAutoLater()},60)});
 /* the widest the docked assistant may get without squeezing the list / panel below their minimums */
-window.epAiMax=function(){var mr=$(".tb-main").getBoundingClientRect(),main={width:innerWidth-mr.left},need=8+(hasGroupCol()?76:0)+360+(S.screen==="panel"&&NEW()?4+DRAWERMIN:0)+8+4;return Math.max(300,Math.min(720,Math.round(main.width-need)))};
+window.epAiMax=function(){return Math.max(320,Math.min(720,Math.round(availW()-minContent())))};
 function setDW(v){var root=$(".tb-root");if(!NEW()||PGLIST()){root.style.setProperty("--ep-dw",v);return}
   fitLayout();var left=listLeft();root.style.setProperty("--ep-dw","min(max("+v+", "+DRAWERMIN+"px), calc(100% - "+(left+LISTMIN_EFF+4)+"px))")}
 function show(){
@@ -253,9 +269,9 @@ function show(){
   pageListOff();
   if(pg)(ROWS()?renderPageD:NEW()?renderPage2:renderPage)(r);
   document.title=E().title+" — Entity page prototype";
-  renderControls();renderAI();screenAnim();setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0);schedFit()}
+  renderControls();renderAI();screenAnim();clearTimeout(window.__epRL2);window.__epRL2=setTimeout(function(){if(window.epRelayout)epRelayout()},460);setTimeout(syncArrows,30);setTimeout(fitTabs,0);setTimeout(fitBar,0);schedFit()}
 /* review 27.11: opening the split screen collapses the side menu to its mini mode; closing it brings the menu back (only if we collapsed it) */
-function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split"))},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
+function navAutoLater(){var f=function(){setTimeout(function(){navAuto($(".tb-root").classList.contains("ep-split")||innerWidth<1280)},0)};if(document.readyState==="complete")f();else addEventListener("load",f,{once:true})}
 function navAuto(on){var sn=$("mat-sidenav.tb-site-sidenav"),tg=$("#egNavToggle");if(!sn||!tg)return;var col=sn.classList.contains("tb-collapsed");
   if(on&&!col){tg.click();S.navAuto=1;save()}else if(!on&&S.navAuto){if(col)tg.click();S.navAuto=0;save()}}
 function go(sc){S.screen=sc;if(sc!=="panel"&&sc!=="page")S.edit="0";save();show()}
@@ -362,7 +378,7 @@ setTimeout(entWin,0);
 /* review 01.12: the last breadcrumb picks the group from a dropdown (All + groups) */
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-bcdd]");if(!b)return;ev.stopPropagation();
   if($(".ep2-menu.ep-grpmenu")){closeMenu();$$("[data-bcdd]").forEach(function(x){x.setAttribute("aria-expanded","false")});return}closeMenu();b.setAttribute("aria-expanded","true");var e=E(),gs=groupsOf(),cur=S.grp||"";
-  var row=function(g,n){return '<button data-grp="'+q(g)+'"'+(g===cur?' class="on"':'')+'>'+mi(g===cur?"check":"")+'<span>'+(g||(S.gview==="title"?"All "+e.title.toLowerCase():"All"))+'</span><span class="ep-mn">'+n+'</span></button>'};
+  var row=function(g,n){return '<button data-grp="'+q(g)+'"'+(g===cur?' class="on"':'')+'>'+mi(g===cur?"check":"")+'<span>'+(g||(GV()==="title"?"All "+e.title.toLowerCase():"All"))+'</span><span class="ep-mn">'+n+'</span></button>'};
   var m=document.createElement("div");m.className="tb-hmenu ep2-menu ep-grpmenu";m.innerHTML=row("",e.rows.length)+(gs.length?'<div class="tb-hmenu-sep"></div>'+gs.map(function(g){return row(g[0],g[1])}).join(""):"");
   document.body.appendChild(m);
   /* review 01.12: the menu opens right under the ▾ arrow, and scrolls when the list is long */
