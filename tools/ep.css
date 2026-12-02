@@ -867,3 +867,5 @@ body.ep-flatbody #epAi.eg-aip:not(.ep-aipfloat) .eg-aip-grip{left:-6px!important
 html body .tb-root.ep-new .ep-tbl mat-cell.mat-column-actions .ep-racts .mdc-icon-button.mat-mdc-icon-button{width:40px!important;height:40px!important;min-height:40px!important;padding:8px!important;--mdc-icon-button-state-layer-size:40px;--mat-icon-button-state-layer-size:40px}
 html body .tb-root.ep-new .ep-tbl mat-cell.mat-column-actions .ep-racts{height:40px}
 html body .tb-root.ep-new .ep-tbl mat-cell .ep-gwic{display:block!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+/* review 02.12: the list card never gets wider than the space next to the panel (Attached panel + dragged splitter overflowed by 4px) */
+.tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .tb-entity-table-content{min-width:0!important;max-width:100%!important}
