@@ -756,3 +756,40 @@ nav.ep-grpnav{transition:width .36s var(--ep-ease)!important}
 .ep-fitbtn{position:absolute;top:50%;left:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border:0;border-radius:12px;background:#00695c;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:3;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s var(--ep-ease,ease)}
 .ep-fitbtn:hover{transform:scale(1.12)}
 .ep-fitbtn .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:#fff!important}
+/* ================================================================
+   review 02.12: Layout "Flat" — one white surface, no grey gaps; grey 1px dividers between the columns (groups · table · panel · assistant)
+   ================================================================ */
+.tb-root.ep-flat .tb-workarea,.tb-root.ep-flat .eg-screen{background:#fff!important}
+.tb-root.ep-flat .eg-screen[data-eg="list"] .eg-fill,.tb-root.ep-flat .eg-screen[data-eg="page"] .eg-fill{top:0!important;bottom:0!important;left:0!important;right:0!important}
+.tb-root.ep-flat.ep-hasgrp .eg-screen[data-eg="list"] .eg-fill{left:var(--ep-gw)!important}
+.tb-root.ep-flat.ep-split .eg-screen[data-eg="list"] .eg-fill{right:var(--ep-dw,50%)!important}
+.tb-root.ep-flat .eg-screen .tb-entity-table-content,.tb-root.ep-flat .eg-screen[data-eg="page"] .eg-pagecard{border:0!important;border-radius:0!important;box-shadow:none!important}
+.tb-root.ep-flat nav.ep-grpnav{top:0!important;left:0!important;bottom:0!important;border:0!important;border-right:1px solid rgba(0,0,0,.12)!important;border-radius:0!important}
+.tb-root.ep-flat #egDrawer,.tb-root.ep-flat.ep-pcard #egDrawer{top:0!important;right:0!important;bottom:0!important;width:var(--ep-dw,50%)!important;min-width:480px!important;border:0!important;border-left:1px solid rgba(0,0,0,.12)!important;border-radius:0!important;box-shadow:none!important}
+.tb-root.ep-flat .tb-main-toolbar{border-bottom:1px solid rgba(0,0,0,.12)}
+/* splitter sits on the divider: an 8px hit area, the line turns green on hover */
+.tb-root.ep-flat.ep-split .ep-splitter{width:8px!important;margin-right:-4px!important;right:var(--ep-dw,50%)!important}
+.tb-root.ep-flat.ep-split .ep-splitter::after{left:2px!important;width:4px!important;top:0!important;bottom:0!important;border-radius:0}
+.tb-root.ep-flat.ep-split .ep-splitter::before{left:2px!important;margin-left:0!important;background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y,#fff!important;height:22px!important;margin-top:-11px!important;padding:2px 0!important;background-origin:content-box!important;background-clip:content-box,border-box!important}
+/* tables stand apart: their header row and frame keep a clear edge on the white surface */
+.tb-root.ep-flat .ep-tbl mat-header-row,.tb-root.ep-flat .ep-tbl mat-header-cell{background:#fafafa!important}
+.tb-root.ep-flat .ep-tbl mat-header-cell{border-bottom:1px solid rgba(0,0,0,.12)!important}
+.tb-root.ep-flat .eg-screen[data-eg="list"] .mat-mdc-table-toolbar{border-bottom:1px solid rgba(0,0,0,.08)}
+.tb-root.ep-flat #egDrawer .eg-tdframe,.tb-root.ep-flat .eg-pagecard .eg-tdframe{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:8px 16px 16px!important}
+.tb-root.ep-flat #egDrawer .eg-tdtbl th,.tb-root.ep-flat .eg-pagecard .eg-tdtbl th{background:#fafafa}
+.tb-root.ep-flat .epd-sec .ep-args{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:0 16px 12px!important;overflow:hidden}
+/* docked assistant: flush to the right, divider on its left */
+body.ep-flatbody .ep-ai.ep-aidock{top:48px!important;right:0!important;bottom:0!important;border:0!important;border-left:1px solid rgba(0,0,0,.12)!important;border-radius:0!important}
+.tb-root.ep-flat.ep-aion .tb-workarea,.tb-root.ep-flat.ep-aion nav.tb-router-tabs{margin-right:var(--ep-aiw,360px)!important}
+body.ep-flatbody .ep-aisplit{top:48px!important;bottom:0!important;right:calc(var(--ep-aiw,360px) - 4px)!important;width:8px!important}
+body.ep-flatbody .ep-aisplit::after{inset:0 2px!important;border-radius:0}
+body.ep-flatbody .ep-aisplit::before{left:2px!important}
+.tb-root.ep-flat.ep-new :is(#egDrawer,.eg-pagecard) :is(.ep2-body,.ep2-mainb,.ep2-cbody,.epd-body)>.eg-tdframe{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;margin:8px 16px 16px!important;width:auto!important;overflow:hidden;background:#fff!important}
+/* flat: vertical dividers between columns are a wider 4px band; splitters sit exactly on it */
+.tb-root.ep-flat{--ep-vdiv:4px solid #e6e6e6}
+.tb-root.ep-flat nav.ep-grpnav{border-right:var(--ep-vdiv)!important;box-sizing:border-box}
+.tb-root.ep-flat #egDrawer,.tb-root.ep-flat.ep-pcard #egDrawer{border-left:var(--ep-vdiv)!important;box-sizing:border-box}
+body.ep-flatbody .ep-ai.ep-aidock{border-left:4px solid #e6e6e6!important;box-sizing:border-box}
+.tb-root.ep-flat.ep-split .ep-splitter{right:calc(var(--ep-dw,50%) - 6px)!important;margin-right:0!important}
+body.ep-flatbody .ep-aisplit{right:calc(var(--ep-aiw,360px) - 6px)!important}
+.tb-root.ep-flat.ep-split .ep-splitter::before{background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y,#e6e6e6!important}
