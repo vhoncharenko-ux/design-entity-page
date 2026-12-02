@@ -6698,7 +6698,6 @@ body.pd-staged .tb-root{position:fixed;left:50%;top:50%;transform-origin:center 
 .eg-fopt{height:48px;display:flex;align-items:center;padding:0 16px;font:400 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
 .eg-fopt:hover{background:rgba(0,0,0,.04)}.eg-fopt.on{background:rgba(0,0,0,.08);color:#00695c}
 .eg-kfail.eg-kfail-l{margin-top:2px}
-.eg-klag{margin-top:10px} /* 30.11 "By direction": small lag chart under the traffic */
 .eg-dotlegend .eg-legdot{display:inline-flex;align-items:center;gap:6px}.eg-dotlegend .eg-legdot i{width:10px!important;height:10px!important;border-radius:50%!important;border:0!important}
 .eg-lgt{cursor:pointer;user-select:none}.eg-lgt.off{opacity:.38}.eg-lgt.off i{filter:grayscale(1)}
 .eg-off-pushed svg [data-s="pushed"],.eg-off-added svg [data-s="added"],.eg-off-lag svg [data-s="lag"],.eg-off-ftemp svg [data-s="ftemp"],.eg-off-fperm svg [data-s="fperm"]{display:none}
@@ -8136,7 +8135,7 @@ html.eg-cvw .eg-screen.on .eg-vcard.eg-vcard,html.eg-cvw #egDrawer .eg-vcard.eg-
 #egHdr2 .tb-page-h2{font-size:24px!important;line-height:32px!important;font-weight:500!important;color:rgba(0,0,0,.87)!important;height:auto!important;margin:0!important}
 #egHdr2 .eg-bc a{color:rgba(0,0,0,.6)}
 #egHdr2 .eg-bc .cur{color:rgba(0,0,0,.87)}
-.tb-root.eg-hdr2 .tb-main-toolbar>.mat-toolbar-tools>.tb-breadcrumb{display:none!important} /* 1.12: the AI button stays on the edge page */
+.tb-root.eg-hdr2 .tb-main-toolbar .eg-aibtn,.tb-root.eg-hdr2 .tb-main-toolbar>.mat-toolbar-tools>.tb-breadcrumb{display:none!important}
 #egHdr2{display:none;align-items:center;gap:12px;min-width:0;margin-left:-8px}
 .tb-root.eg-hdr2 #egHdr2{display:flex}
 #egHdr2 .eg-h2col{display:flex;flex-direction:column;min-width:0}
@@ -8249,7 +8248,7 @@ html.eg-r8 :is(#egDrawer,.eg-pagecard.eg-pagecard.eg-pagecard) .eg-lnbar.eg-lnba
 .eg-lgq .eg-lgqx{border:0;background:none;padding:4px;cursor:pointer;display:inline-flex;border-radius:50%}
 .eg-lgq .eg-lgqx:hover{background:rgba(0,0,0,.06)}
 .eg-loginl.eg-lgqon [data-lgx="search"]{display:none!important}
-mat-row.eg-lgqhide,tr.eg-lgqhide{display:none!important}
+mat-row.eg-lgqhide{display:none!important}
 .live.eg-lgpaused{background:rgba(0,0,0,.08)!important;color:rgba(0,0,0,.76)!important}
 .live.eg-lgpaused i{background:rgba(0,0,0,.38)!important;animation:none!important}
 /* Logs "In the table": tabs in the logs frame header, tools of the active tab on the right */
@@ -8375,90 +8374,6 @@ tb-user-menu .tb-avatar.tb-avatar{background:rgba(0,0,0,.08)!important;color:rgb
 .eg-xoff-lup svg [data-s="lup"],.eg-xoff-ldown svg [data-s="ldown"]{display:none}
 /* table rows selected with their checkbox */
 mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba(0,105,92,.06)!important}
-/* Statistics variant (wireframe in the platform styles) */
-:is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe,.eg-msframe.eg-msframe{padding:16px!important;gap:0!important}
-.eg-ms-sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
-/* wide: the left column runs the full height of the chart and the summary sits at its bottom */
-/* 29.11: three groups (title + status | pending | summary) with equal space between them */
-.eg-ms-sec>.eg-ms-left{align-self:stretch;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:20px}
-/* 30.11: the pending number sits in the middle between the status row and the summary (equal space above and below) */
-.eg-ms-sec>.eg-ms-left>.eg-ms-now{margin-top:auto;margin-bottom:auto}
-.eg-ms-head>.eg-vpill.eg-vpill{margin:8px 0 0 -8px} /* status icon on the text line */
-.eg-ms-div{height:1px;background:rgba(0,0,0,.12);margin:20px -16px} /* edge to edge of the frame */
-/* Statistics heading: outside the frame, as Activity */
-.eg-dirsec-h.eg-dirsec-h.eg-msh{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;padding:4px 16px 0!important;margin:0 0 12px!important}
-.eg-dirsec-h.eg-msh>.t{font:700 18px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)}
-.eg-dirsec-h.eg-msh>.note{display:none!important}
-.eg-dirsec-h.eg-msh>.eg-noteic{margin-left:8px}
-html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
-.eg-ms-t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
-.eg-ms-s{font:400 14px/24px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap}
-.eg-ms-left .eg-vpill{height:28px;padding:0 12px 0 8px;border-radius:14px;font:500 13px/16px Roboto,sans-serif}
-.eg-ms-big{font:400 40px/48px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-top:0;font-variant-numeric:tabular-nums}
-.eg-ms-big.eg-vzero{color:rgba(0,0,0,.38)}
-.eg-ms-u{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
-.eg-ms-trend{font:400 14px/20px Roboto,sans-serif;color:var(--eg-warn,#e65100);margin-top:2px}
-.eg-ms-trend.ok{color:rgba(0,0,0,.54);font-weight:400} /* calm state: neutral, no green */
-.eg-ms-k{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:20px 0 6px}
-.eg-ms-row{display:flex;justify-content:flex-start;gap:12px;font:400 14px/28px Roboto,sans-serif;color:rgba(0,0,0,.76)}
-.eg-ms-row>span{flex:0 0 76px} /* numbers sit left, in one column right after the labels */
-/* period summary sits in its own tinted block, apart from the "now" state above */
-:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{background:#fafafa;border:0;border-radius:8px;padding:10px 12px 8px;margin-top:0} /* 30.11: filled like the value cards, no outline */
-/* like the General card: grey row labels, regular values, dark group title */
-.eg-ms-tot .eg-ms-row>span{color:rgba(0,0,0,.54)}
-.eg-ms-tot .eg-ms-row b{font-weight:400}
-:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot>.eg-ms-k.eg-ms-k{font-weight:500;color:rgba(0,0,0,.87)}
-:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot>.eg-ms-k.eg-ms-k{margin:0 0 4px!important}
-.eg-ms-tot>.eg-ms-row{line-height:26px}
-/* the texts above the summary block line up with the text inside it */
-.eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}
-.eg-ms-row b{font-weight:500;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums}
-.eg-ms-row b.warn{color:var(--tb-caution,#f57c00)}.eg-ms-row b.err{color:#d12730}.eg-ms-row b.zero{color:rgba(0,0,0,.38)}
-.eg-ms-right{min-width:0}
-.eg-mschart{position:relative;min-height:300px}
-.eg-mslegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0 56px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
-.eg-mslegend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;user-select:none;border-radius:4px;padding:2px 4px;margin:-2px -4px}
-.eg-mslegend span:hover{background:rgba(0,0,0,.04)}
-.eg-mslegend span.off{opacity:.4}
-.eg-mslegend span.off i{filter:grayscale(1)}
-.eg-mslegend i{display:inline-block;flex:none}
-.eg-mslegend i.ln{width:16px;height:2px;border-radius:1px}
-.eg-mslegend i.ln.dot{height:0;border-top:2px dotted currentColor;opacity:.7}
-.eg-mslegend i.sq{width:12px;height:10px;border-radius:2px}
-.eg-mslegend i.br{width:4px;height:10px;background:#ffc107;border-radius:1px}
-.eg-mslegend i.dt{width:6px;height:6px;border-radius:50%;background:#d12730}
-.eg-mschart svg{display:block;width:100%}
-.eg-mschart text{font-family:Roboto,sans-serif}
-.eg-msframe.eg-msframe{container-type:inline-size}
-/* Statistics variant: the numbers live in the per-direction summaries — no value cards above */
-:is(.eg-pagecol,#egDrawer):has(.eg-msframe) .eg-vcards{display:none!important}
-/* 30.11 "By direction": the cards move into the Uplink / Downlink groups */
-:is(.eg-pagecol,#egDrawer):has(.eg-dirvc) .eg-vcards:not(.eg-dirvc){display:none!important}
-.eg-vcards.eg-dirvc{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:4px 0 12px}
-:is(#egDrawer,.eg-pagecard) .eg-dirvc.eg-dirvc .eg-vcard.eg-vcard.eg-vcard{box-shadow:none!important;border:0!important} /* 30.11: no outline inside the group */
-.eg-dirh-ic.eg-dirh-ic{font-size:20px;width:20px;height:20px;margin-right:8px;vertical-align:-4px;color:rgba(0,0,0,.54)}
-.eg-subt{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:4px 8px 6px}
-.eg-kfail.eg-kfail-t{margin-top:10px}
-/* narrow frame: the summary turns into one compact row above the chart (title + status | pending now + trend | totals) */
-@container (max-width:680px){
-  .eg-ms-sec{grid-template-columns:1fr;gap:12px}
-  .eg-ms-left>:not(.eg-ms-tot){margin-left:0;margin-right:0}
-  .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto;column-gap:20px;align-items:start}
-  .eg-ms-left>.eg-ms-now{grid-column:1;grid-row:1}
-  .eg-ms-sec.eg-ms-sec>.eg-ms-head{padding:0}
-  .eg-ms-left .eg-ms-big{margin-top:0;font-size:32px;line-height:40px}
-  .eg-ms-left>.eg-ms-tot{grid-column:2;grid-row:1}
-  :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:0}
-  .eg-ms-sec>.eg-ms-left{display:grid;align-items:start}
-  .eg-ms-sec>.eg-ms-left>.eg-ms-tot{align-self:start}
-  .eg-ms-tot>.eg-ms-k{margin:0 0 2px}
-  .eg-ms-tot>.eg-ms-row{line-height:24px}
-}
-@container (max-width:460px){.eg-ms-left{display:block}
-.eg-ms-sec.eg-ms-sec>.eg-ms-head{padding:0 12px}
-.eg-ms-sec>.eg-ms-left{display:block}
-:is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:16px}
-.eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}.eg-ms-left .eg-ms-big{font-size:32px;line-height:40px;margin-top:16px}.eg-ms-k{margin-top:12px!important}}
 /* time range row: 36px high, the toggle centred */
 .eg-pagecol .eg-twrow.eg-twrow{height:36px!important;min-height:36px;align-items:center!important;box-sizing:border-box}
 /* Managed by: edit button at the row end, same size as the copy buttons */
@@ -8538,607 +8453,6 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 /* inline edit inputs: 48px high */
 .eg-frow-ed .mat-mdc-text-field-wrapper,.eg-frow-ed .mat-mdc-form-field-flex{height:48px!important}
 .eg-frow-ed .mat-mdc-form-field-infix{min-height:48px!important;padding-top:14px!important;padding-bottom:14px!important}
-</style>
-<style id="pd-fx54-css">
-/* 30.11 Logs "Viewer page": Application logs | Notifications tabs in the Activity heading, live status at its end; the frame opens with the tools row */
-.eg-acth.eg-lghd{display:flex!important;align-items:flex-end!important}
-.eg-acth.eg-lghd>:not(.eg-lgtabs):not(.flex-1):not(.eg-lglive){display:none!important}
-.eg-acth.eg-lghd>.flex-1{flex:1 1 auto}
-.eg-acth.eg-lghd>.eg-lgtabs{display:flex;margin-left:-16px}
-.eg-acth.eg-lghd>.eg-lglive{align-self:center}
-.eg-lghead .eg-gridlogs .eg-inhdr{display:none!important}
-.eg-lghead .eg-gridlogs .eg-lgbar{border-top:0!important}
-.eg-lghead:has(.eg-lgtabbed[data-cur="notes"]) .eg-acth .eg-lglive{visibility:hidden}
-</style>
-<style id="pd-fx50-css">
-/* 30.11 Rule chain page opened from an edge's rule chains (static mock of the platform rule chain editor) */
-.eg-subpage.eg-rcp{background:#fff;overflow:hidden;flex-direction:row!important}
-.eg-pagecard.eg-sidev .eg-subpage.eg-rcp{background:#fff!important;flex-direction:row!important}
-.eg-rcp .rcpal{flex:0 0 300px;width:300px;border-right:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;min-height:0;background:#fff;position:relative}
-.eg-rcp .rcsel{display:flex;align-items:center;gap:12px;height:64px;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.12);font:400 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
-.eg-rcp .rcsel .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.eg-rcp .rcsel mat-icon{color:rgba(0,0,0,.6)}
-.eg-rcp .rcsrch{display:flex;align-items:center;gap:12px;margin:0 8px;height:52px;border-bottom:1px solid rgba(0,0,0,.42);font:400 16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
-.eg-rcp .rcsrch input{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0}
-.eg-rcp .rclist{flex:1;overflow:auto;min-height:0;padding-bottom:16px}
-.eg-rcp .rcgrp{display:flex;align-items:center;gap:12px;height:56px;padding:0 24px;background:rgba(0,0,0,.04);font:500 15px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;user-select:none}
-.eg-rcp .rcgrp .sp{flex:1}
-.eg-rcp .rcgrp.closed .chev{transform:rotate(180deg)}
-.eg-rcp .rcgrp.closed+.rcitems{display:none}
-.eg-rcp .rcitems{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0}
-.eg-rcp .rcitems .rcn{position:relative}
-.eg-rcp .rccol{position:absolute;right:-14px;top:50%;width:14px;height:56px;margin-top:-28px;border-radius:0 14px 14px 0;background:#fff;box-shadow:2px 0 4px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.6);z-index:2}
-.eg-rcp .rccol mat-icon{font-size:16px;width:16px;height:16px}
-.eg-rcp .rccv{flex:1;min-width:0;position:relative;overflow:auto;background-color:#fafafa;background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);background-size:16px 16px}
-.eg-rcp .rcin{position:relative;width:1240px;height:680px}
-.eg-rcp .rcin svg{position:absolute;inset:0;overflow:visible}
-/* nodes: colour by type, as in the platform */
-.eg-rcp .rcn{position:absolute;width:156px;height:40px;box-sizing:border-box;border:1px solid rgba(0,0,0,.24);border-radius:5px;display:flex;align-items:center;gap:6px;padding:0 10px 0 8px;font:400 11px/14px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:default}
-.eg-rcp .rcitems .rcn{width:156px;height:40px}
-.eg-rcp .rcn mat-icon{font-size:16px;width:16px;height:16px;flex:none}
-.eg-rcp .rcn .tx{min-width:0;display:flex;flex-direction:column}
-.eg-rcp .rcn .k,.eg-rcp .rcn .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.eg-rcp .rcn .n{font-weight:500}
-.eg-rcp .rcn.flt{background:#f1e861}.eg-rcp .rcn.enr{background:#cdf14e}.eg-rcp .rcn.trn{background:#79cef1}.eg-rcp .rcn.act{background:#f1928f}.eg-rcp .rcn.inp{background:#a3eaa9}.eg-rcp .rcn.ext{background:#fbc766}.eg-rcp .rcn.flw{background:#d6c4f1}
-.eg-rcp .rcn i.p{position:absolute;top:50%;width:10px;height:10px;margin-top:-6px;border-radius:50%;background:#ddd;border:1px solid #777}
-.eg-rcp .rcn i.p.l{left:-7px}.eg-rcp .rcn i.p.r{right:-7px}
-.eg-rcp .rclab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #0d3c87;border-radius:10px;padding:0 6px;font:500 11px/16px Roboto,sans-serif;color:#0d3c87;white-space:nowrap}
-.eg-rcp .rcfab{position:absolute;display:flex;gap:12px;z-index:3}
-.eg-rcp .rcfab.tr{top:12px;right:16px}.eg-rcp .rcfab.br{bottom:16px;right:16px}
-.eg-rcp .rcfab button{width:44px;height:44px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.eg-rcp .rcfab.tr button{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);color:rgba(0,0,0,.76)}
-.eg-rcp .rcfab.br button{background:rgba(0,0,0,.12);color:rgba(0,0,0,.38);cursor:default}
-.eg-rcp .rcwrap{flex:1;min-width:0;position:relative;display:flex}
-.eg-rcrow{cursor:pointer}
-</style>
-<style id="pd-fx55-css">
-/* 30.11 time range: one "period" button with a menu (presets + custom range) instead of the 1h / 6h / 24h / 7d toggle */
-.tb-toggle-header.eg-twhid{display:none!important}
-.eg-twbtn.mdc-button{height:36px;padding:0 8px 0 12px;gap:6px;border-radius:var(--eg-btnr,4px);color:rgba(0,0,0,.87);white-space:nowrap}
-.eg-twbtn .mdc-button__label{font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px}
-.eg-twbtn .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.6)}
-.eg-twmenu{position:fixed;z-index:1000;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);padding:8px 0;min-width:220px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
-.eg-twmenu .it{display:flex;align-items:center;gap:12px;height:40px;padding:0 16px;cursor:pointer}
-.eg-twmenu .it:hover{background:rgba(0,0,0,.04)}
-.eg-twmenu .it .mat-icon{font-size:20px;width:20px;height:20px;color:var(--tb-primary-color,#305680);visibility:hidden}
-.eg-twmenu .it.on .mat-icon{visibility:visible}
-.eg-twmenu .it .l{flex:1}
-.eg-twmenu .it .r{color:rgba(0,0,0,.54);font-size:12px;white-space:nowrap}
-.eg-twbtn .eg-twrng{color:rgba(0,0,0,.54);font-weight:400;margin-left:8px}
-.eg-twmenu .dv{height:1px;background:rgba(0,0,0,.12);margin:8px 0}
-.eg-twmenu .cr{padding:8px 16px 4px;display:flex;flex-direction:column;gap:10px}
-.eg-twmenu .cr label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:rgba(0,0,0,.6)}
-.eg-twmenu .cr input{height:36px;border:1px solid rgba(0,0,0,.24);border-radius:4px;padding:0 8px;font:400 14px Roboto,sans-serif;color:rgba(0,0,0,.87)}
-.eg-twmenu .cr .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
-.eg-twmenu .cr .err{font-size:12px;color:#d12730;min-height:16px}
-
-/* 30.11: Live / Paused status as a regular pill (same size as the status pills) */
-.eg-lglive .live.live{height:28px;padding:0 12px 0 10px;border-radius:14px;font:500 13px/16px Roboto,sans-serif;gap:6px;display:inline-flex;align-items:center;box-sizing:border-box}
-.eg-lglive .live.live>i{width:8px;height:8px}
-.eg-twbtn.eg-twbtn{cursor:pointer;display:inline-flex;align-items:center;border:1px solid rgba(0,0,0,.24);background:#fff!important} /* white, also on the grey canvas */
-
-/* 30.11: value cards always above the charts (the side column was tried and dropped) */
-
-.eg-pagecol .eg-twrow.eg-twrow{height:auto!important;min-height:36px;justify-content:space-between!important;align-items:center!important;gap:16px;margin-bottom:16px!important}
-.eg-twttl{display:flex;flex-direction:column;min-width:0}
-.eg-twttl .t{font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87);letter-spacing:.15px} /* page-level title: bigger than the section titles */
-.eg-twttl .d{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
-
-/* 30.11 Statistics: direction title and status as one row across the whole section */
-.eg-ms-sec>.eg-ms-head{grid-column:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 12px}
-.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin:8px 0 0 0;padding-left:12px} /* 1.12: no negative offset — the pill starts at the edge, its icon lines up with the summary text (12px) */
-.eg-ms-sec.eg-ms-sec>.eg-ms-head{flex-direction:column;align-items:flex-start;gap:0}
-.eg-ms-sec{row-gap:20px} /* = the gap inside the left column, so the number is centred */
-
-/* legend in the left column: wraps, sits close to the summary */
-.eg-ms-left>.eg-mslegend{margin-top:-8px!important;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start}
-@container (max-width:680px){.eg-ms-left>.eg-mslegend{grid-column:1/-1;grid-row:2;margin:12px 0 0!important}}
-@container (max-width:460px){.eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin-left:0}}
-
-.eg-ms-right>.eg-mslegend{margin:8px 0 0!important;flex-wrap:wrap;gap:6px 16px;justify-content:flex-start;padding-left:56px} /* starts where the plot starts (after the axis labels) */
-
-/* 30.11 Statistics: no extra left inset — titles, numbers and the summary start at the frame padding; a divider on top too */
-.eg-ms-sec.eg-ms-sec>.eg-ms-head{padding-left:0}
-.eg-ms-left.eg-ms-left>:not(.eg-ms-tot){margin-left:0}
-.eg-ms-div.eg-ms-divtop{display:none}
-html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-div.eg-ms-divtop{display:block;margin-top:-16px!important;margin-bottom:20px!important} /* style 2 has no frames: the divider marks the top */
-</style>
-<style id="pd-fx67-css">
-/* 30.11 Tabs "By task": Alarms stays, the edge's own data (Attributes, Latest telemetry, Events, Relations, Audit logs) is one "Entity data" tab with a side menu,
-   Downlinks moves into Activity next to Application logs and Notifications */
-.tb-page-tabs>a.eg-tabhid,.tb-details-tabs>a.eg-tabhid{display:none!important}
-#pdVis .pd-vg.pd-dis{opacity:.45;pointer-events:none}
-.eg-lgtabbed[data-cur="dl"] [data-lgp="logs"],.eg-lgtabbed[data-cur="dl"] [data-lgp="notes"],.eg-lgtabbed:not([data-cur="dl"]) [data-lgp="dl"],
-.eg-lgtabbed[data-cur="dl"] .eg-lgacts-logs,.eg-lgtabbed[data-cur="dl"] .eg-lgacts-notes,.eg-lgtabbed:not([data-cur="dl"]) .eg-lgacts-dl{display:none!important}
-.eg-lgtabbed[data-cur="dl"] .eg-lglive{display:none!important}
-.eg-lghead:has(.eg-lgtabbed[data-cur="dl"]) .eg-acth .eg-lglive{visibility:hidden}
-.eg-dlpane .eg-tdtbl{overflow:auto}
-.eg-dat .eg-entmain .eg-tdframe{border:0!important;box-shadow:none!important;border-radius:0!important}
-
-/* 30.11 style 2: one divider under Time range, over the whole charts group; side by side (wide) there is no divider above Downlink */
-html.eg-cvw .eg-screen.on .eg-metpair.eg-metpair{border-top:1px solid rgba(0,0,0,.18);padding-top:0}
-.eg-ms-div.eg-ms-divtop.eg-ms-divtop{display:none!important}
-@container egmet (min-width:1100px){html.eg-cvw .eg-screen.on .eg-metpair-in:not(.one)>.eg-metsec .tb-form-panel.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe{border-top:0!important}}
-
-.eg-dirleg{margin-top:12px}
-
-/* 1.12 General in edit mode: an "Edit mode" tag next to the title */
-.eg-edmode{display:inline-flex;align-items:center;height:24px;padding:0 10px;margin-left:8px;border-radius:12px;background:rgba(245,124,0,.14);color:#e65100;font:400 12px/16px Roboto,sans-serif;letter-spacing:.2px}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard-t>.eg-edmode.eg-edmode{font:400 13px/16px Roboto,sans-serif!important;color:#e65100!important}
-/* 1.12: while editing, the card header is the green bar of the selection state; Cancel / Save on the right */
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t.eg-fcard-t{background:#00695c!important;color:#fff!important;transition:background .2s}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>span,:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t .mat-icon{color:#fff!important}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>.eg-edmode.eg-edmode{background:rgba(255,255,255,.18)!important;color:#fff!important}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard>.eg-genacts.eg-genacts.eg-genacts{justify-content:flex-end!important;padding:12px 16px 8px!important;margin:0!important}
-/* the Edit mode tag sits at the end of the header with a pencil; the header's own edit button hides while editing */
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>.eg-edmode.eg-edmode{margin-left:auto!important;gap:4px;padding:0 10px 0 8px}
-.eg-edmode .mat-icon{font-size:14px!important;width:14px!important;height:14px!important;color:#fff!important}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>.eg-genedit{display:none!important}
-.eg-sidecol .eg-fcard:first-child.eg-editing>.eg-fcard-t{border-radius:8px 8px 0 0}
-/* breadcrumbs: the last crumb is hidden when it repeats the page title */
-.eg-bc.eg-bcdup>.cur,.eg-bc.eg-bcdup>.sep:has(+.cur){display:none!important}
-
-/* 1.12 Statistics (wide): the chart runs from the top of the section to its bottom, beside the title */
-.eg-ms-sec>.eg-ms-left{grid-column:1;grid-row:2}
-.eg-ms-sec>.eg-ms-right{grid-column:2;grid-row:1/span 2}
-.eg-ms-sec.eg-ms-sec{grid-template-rows:auto 1fr} /* the title row keeps its own height; the extra goes to the row below */
-@container (max-width:680px){.eg-ms-sec>.eg-ms-head,.eg-ms-sec>.eg-ms-left,.eg-ms-sec>.eg-ms-right{grid-column:1;grid-row:auto}.eg-ms-sec.eg-ms-sec{grid-template-rows:none}}
-
-/* 1.12: the pending group lines up with the text inside the summary block */
-.eg-ms-left.eg-ms-left>.eg-ms-now{padding-left:12px}
-@container (max-width:680px){.eg-ms-left.eg-ms-left>.eg-ms-now{padding-left:0}}
-@container (max-width:460px){.eg-ms-left.eg-ms-left>.eg-ms-now{padding-left:12px}}
-
-/* 1.12 "By direction": downlink added in the same colour as uplink (one pushed colour) */
-.eg-dirsec .eg-chart polyline[data-s="downa"].eg-onec,.eg-chart.eg-one polyline[data-s="downa"]{stroke:#00695c}
-
-.eg-ms-t>.eg-ms-s{margin-left:6px} /* 1.12: more air between the direction and its description */
-
-html:not(.eg-cvw) .eg-ms-div.eg-ms-div{background:rgba(0,0,0,.06)} /* 1.12 style 1: as light as the divider in the General card */
-
-.eg-lgtabbed.eg-nologs[data-cur="logs"] .eg-lgbar,.eg-lgtabbed.eg-nologs .eg-lglive{display:none!important}
-.eg-lghead:has(.eg-lgtabbed.eg-nologs) .eg-acth .eg-lglive{display:none!important}
-
-/* 1.12: with tabs in the Activity frame the bell next to the heading is not needed; style 2 has no divider above Activity (dividers only between the charts) */
-.eg-lgtabbed-g>.eg-acth .eg-actnote{display:none!important}
-html.eg-cvw .eg-screen.on .eg-dirsec-h.eg-acth.eg-acth.eg-acth{border-top:0!important}
-
-/* 1.12: Activity title as large as Time range (20 / 500); the Time range row gets side padding */
-:is(#egDrawer,.eg-pagecard,.eg-screen) .eg-dirsec-h.eg-acth>.t.t{font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px;color:rgba(0,0,0,.87)}
-.eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:16px!important;padding-right:16px!important}
-html.eg-cvw .eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:12px!important;padding-right:12px!important}
-
-/* 1.12 selection bar (platform: mat-toolbar color="primary" with "N selected" and bulk actions) */
-.eg-selbar{display:none;align-items:center;height:64px;padding:0 12px 0 24px;background:#00695c;color:#fff;border-radius:8px 8px 0 0;flex:none}
-.eg-selbar .t{font:400 20px/28px Roboto,sans-serif;letter-spacing:.15px}
-.eg-selbar .flex-1{flex:1}
-.eg-selbar .mat-icon{color:#fff}
-.eg-hassel>.eg-selbar{display:flex}
-.eg-hassel>.mat-mdc-table-toolbar{display:none!important}
-</style>
-<style id="pd-fx92-css">
-/* 1.12: the selection bar works in every table — entity tabs and Manage entities too */
-.eg-hassel>.eg-asghead,.eg-hassel>.eg-tdhead{display:none!important}
-.eg-tdframe>.eg-selbar{border-radius:8px 8px 0 0}
-.eg-entmain>.eg-selbar,.eg-asgp>.eg-selbar{border-radius:8px 8px 0 0}
-.eg-tdcb{cursor:pointer}
-.eg-tdbox.on{background:#00695c;border-color:#00695c;position:relative}
-.eg-tdbox.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.eg-tdbox.mix{background:#00695c;border-color:#00695c;position:relative}
-.eg-tdbox.mix::after{content:"";position:absolute;left:2px;top:6px;width:10px;height:2px;background:#fff}
-.eg-tdtbl tr.eg-rowchk td{background:rgba(0,105,92,.06)}
-
-/* 1.12: the General header has one fixed height in both states (normal / edit) — title and the end item centred, nothing shrinks */
-:is(#egDrawer,.eg-pagecard,.shell) .eg-sidecol .eg-fcard:first-child>.eg-fcard-t.eg-fcard-t.eg-fcard-t{height:48px!important;min-height:48px!important;padding:0 12px 0 16px!important;display:flex!important;align-items:center!important;box-sizing:border-box}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-sidecol .eg-fcard:first-child>.eg-fcard-t>.eg-genedit.eg-genedit{margin:0 0 0 auto!important}
-
-/* 1.12: checkboxes in the platform's accent colour (orange), with the orange halo on hover / focus */
-:root{--eg-accent:var(--tb-accent-500,#ee6a3a)}
-.mdc-checkbox.mdc-checkbox{--mat-checkbox-selected-icon-color:var(--eg-accent);--mat-checkbox-selected-hover-icon-color:var(--eg-accent);--mat-checkbox-selected-focus-icon-color:var(--eg-accent);--mat-checkbox-selected-pressed-icon-color:var(--eg-accent);
-  --mat-checkbox-selected-hover-state-layer-color:var(--eg-accent);--mat-checkbox-selected-focus-state-layer-color:var(--eg-accent);--mat-checkbox-selected-pressed-state-layer-color:var(--eg-accent)}
-.eg-tdbox.on,.eg-tdbox.mix{background:var(--eg-accent)!important;border-color:var(--eg-accent)!important}
-
-/* 1.12: rows keep their 40px height in edit mode — the inline inputs are 32px tall and fit the row */
-/* 1.12: General rows are 48px in both states; the inline inputs keep the platform's 40px */
-:is(#egDrawer,.eg-pagecard,.shell) .eg-sidecol .eg-fcard:first-child>.eg-frow.eg-frow{min-height:48px!important;box-sizing:border-box}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-frow.eg-frow.eg-frow-ed{min-height:48px!important;height:48px!important;padding-top:4px!important;padding-bottom:4px!important;box-sizing:border-box}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield :is(.mat-mdc-text-field-wrapper,.mat-mdc-form-field-flex).mdc-text-field,:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield .mat-mdc-form-field-flex.mat-mdc-form-field-flex{height:40px!important}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield .mat-mdc-form-field-infix.mat-mdc-form-field-infix{min-height:40px!important;padding-top:10px!important;padding-bottom:10px!important}
-
-/* 1.12: demo-table checkboxes animate like the platform's (fill, tick drawn in, ripple, hover halo) */
-.eg-tdbox{transition:background-color 90ms cubic-bezier(0,0,.2,1),border-color 90ms cubic-bezier(0,0,.2,1),box-shadow .15s;border-radius:2px}
-.eg-tdcb:hover .eg-tdbox{box-shadow:0 0 0 11px rgba(0,0,0,.04)}
-.eg-tdcb:hover .eg-tdbox.on,.eg-tdcb:hover .eg-tdbox.mix{box-shadow:0 0 0 11px color-mix(in srgb,var(--eg-accent) 8%,transparent)}
-.eg-tdbox.on::after{animation:egTick .18s cubic-bezier(.4,0,.6,1) both}
-.eg-tdbox.mix::after{animation:egMix .15s ease-out both}
-@keyframes egTick{from{opacity:0;transform:rotate(45deg) scale(.3)}to{opacity:1;transform:rotate(45deg) scale(1)}}
-@keyframes egMix{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.eg-tdcb{position:relative}
-.eg-tdrip{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--eg-accent);opacity:.18;pointer-events:none;animation:egRip .45s ease-out forwards}
-@keyframes egRip{from{transform:scale(.3);opacity:.24}to{transform:scale(1);opacity:0}}
-
-/* 1.12: every table frame gets the outline of the Manage entities table (style 1: .12 / 8px, style 2: .18 / 12px) */
-html:not(.eg-cvw) body .eg-tdframe.eg-tdframe,html:not(.eg-cvw) body .tb-entity-table-content.tb-entity-table-content:has(>.table-container){border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;box-shadow:none!important}
-html.eg-cvw body .eg-tdframe.eg-tdframe.eg-tdframe,html.eg-cvw body .tb-entity-table-content.tb-entity-table-content.tb-entity-table-content:has(>.table-container){border:1px solid rgba(0,0,0,.18)!important;border-radius:12px!important;box-shadow:none!important}
-
-.eg-sidecol .eg-frow.eg-idrow{display:none!important}
-html.eg-cvw body :is(#egDrawer,.eg-pagecard.eg-pagecard.eg-pagecard) .eg-tdframe.eg-tdframe.eg-tdframe{border-radius:12px!important}
-</style>
-<style id="pd-fx99-css">
-/* 2.12 Buttons switch: Regular = 4px corners like the platform buttons; Small = 32px high */
-html.eg-btnreg body .eg-genacts .eg-ga.eg-ga.eg-ga,html.eg-btnsm body .eg-genacts .eg-ga.eg-ga.eg-ga{border-radius:4px!important}
-html.eg-btnsm body .eg-genacts .eg-ga.eg-ga.eg-ga{height:32px!important;padding:0 10px!important;gap:4px}
-html.eg-btnsm body .eg-genacts .eg-ga.eg-ga.eg-ga.icon{width:32px!important;padding:0!important}
-html.eg-btnsm body .eg-genacts .eg-ga .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important}
-/* 2.12 Edit mode tag: text with an icon, no pill */
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-fcard.eg-fcard>.eg-fcard-t.eg-fcard-t>.eg-edmode.eg-edmode.eg-edmode{background:transparent!important;padding:0!important;height:auto!important;border-radius:0!important}
-/* 2.12 Statistics: inactive edge with no data in the period */
-.eg-vpill.off{background:rgba(0,0,0,.06);color:rgba(0,0,0,.6)}
-.eg-ms-nodata .eg-ms-right{display:flex}
-.eg-ms-empty{flex:1;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;box-sizing:border-box;border:1px dashed rgba(0,0,0,.16);border-radius:8px;text-align:center}
-.eg-ms-empt{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
-.eg-ms-emps{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.38)}
-/* 2.12 the variant switches wrap upwards instead of covering the right-hand controls */
-.pd .pd-vis.pd-vis{flex-wrap:wrap-reverse;align-items:flex-end}
-</style>
-<style id="pd-fx99b-css">
-/* 2.12 style 2, Edges list: white page; the outline only around the table, the toolbar sits above it on white */
-html.eg-cvw body .tb-workarea:has(.eg-screen.on .tb-entity-table-content>.table-container){background:#fff!important}
-html.eg-cvw body .tb-entity-table-content.tb-entity-table-content.tb-entity-table-content.tb-entity-table-content:has(>.table-container){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
-html.eg-cvw body .tb-entity-table-content:has(>.table-container)>.mat-toolbar.mat-toolbar{background:transparent!important;padding-left:8px!important;padding-right:8px!important}
-html.eg-cvw body .tb-entity-table-content:has(>.table-container)>.table-container.table-container{border:1px solid rgba(0,0,0,.18)!important;border-radius:12px!important;overflow:auto;background:#fff}
-</style>
-<style id="pd-fx100-css">
-/* 2.12 value cards: title with its status (or retried / failed) under it on the left; the number on the right, centred on the card's full height */
-:is(#egDrawer,.eg-pagecard,.shell) .eg-vcard.eg-vcard.eg-vcard{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:16px;align-items:start;position:relative}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-vcard.eg-vcard>.eg-vt{grid-column:1;grid-row:1}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-vcard.eg-vcard>.eg-vrow.eg-vrow{display:contents!important}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-vcard.eg-vcard>.eg-vrow>.eg-vv.eg-vv{grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;margin:0!important;white-space:nowrap}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-vcard.eg-vcard>.eg-vrow>.eg-vside.eg-vside{grid-column:1;grid-row:2;align-self:start;justify-self:start;display:flex;flex-direction:column;align-items:flex-start!important;text-align:left!important;margin:8px 0 0!important;gap:2px}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-vcard.eg-vcard>.eg-vrow>.eg-vside:empty{display:none}
-/* 2.12 style 2, Edges list: less space above the toolbar, more between the toolbar and the table */
-html.eg-cvw body .tb-entity-table-content:has(>.table-container)>.mat-toolbar.mat-toolbar{margin-top:-12px!important;margin-bottom:16px!important}
-</style>
-<style id="pd-fx106-css">
-/* 2.12 style 1: the Time range row on its own white card; the Activity title inside the white logs frame */
-html:not(.eg-cvw) body .eg-screen.on .eg-twrow.eg-twrow,html:not(.eg-cvw) body #egDrawer .eg-twrow.eg-twrow{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:var(--eg-rad,12px);padding:16px!important;box-sizing:border-box;height:auto!important}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth.eg-acth{background:#fff;border:1px solid rgba(0,0,0,.06);border-bottom:0;border-radius:var(--eg-rad,12px) var(--eg-rad,12px) 0 0;padding:16px 16px 8px!important;margin-bottom:0!important}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth+.eg-lnbar+.eg-gridcell.eg-gridlogs,
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth+.eg-lnbar+.eg-gridcell.eg-gridlogs>.tb-form-panel.tb-form-panel,
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth+.eg-gridcell.eg-gridlogs,
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth+.eg-gridcell.eg-gridlogs>.tb-form-panel.tb-form-panel{border-top-left-radius:0!important;border-top-right-radius:0!important;border-top:0!important}
-html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-acth~.eg-gridcell.eg-gridlogs.eg-gridlogs:is(*,.x.y.z),html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-acth~.eg-gridcell.eg-gridlogs.eg-gridlogs>.tb-form-panel.tb-form-panel.tb-form-panel:is(*,.x.y.z){border-radius:0 0 var(--eg-rad,12px) var(--eg-rad,12px)!important;border-top:0!important}
-</style>
-<style id="pd-fx107-css">
-/* 2.12 style 1: 8px between the cards (Time range, charts, Activity) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{margin-bottom:8px!important}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2.eg-vc2>.eg-acth.eg-acth.eg-acth{margin-top:8px!important}
-/* 2.12 Activity tabs (style 1 only): the first tab label lines up with the "Activity" title */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-lgtabs .mdc-tab.mat-mdc-tab-link.mat-mdc-tab-link{padding:0 24px!important}
-</style>
-<style id="pd-fx108-css">
-/* 2.12 style 1: 24px inner side padding in every card of the edge Overview (Time range, charts, value cards, Activity) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{padding:16px 20px!important} /* 2.12: in line with the direction titles (12px + 8px) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vcpage .tb-form-panel.eg-chframe.eg-chframe.eg-chframe:not(.eg-msframe){padding-left:8px!important;padding-right:8px!important} /* its blocks carry 16px of their own */
-html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe{padding-left:24px!important;padding-right:24px!important}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vcpage .eg-vcards .eg-vcard.eg-vcard.eg-vcard.eg-vcard:not(.eg-dirvc *){padding-left:24px!important;padding-right:24px!important}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2.eg-vc2>.eg-acth.eg-acth.eg-acth{padding-left:24px!important;padding-right:24px!important}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-header-cell.mat-mdc-header-cell:first-of-type,html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-cell.mat-mdc-cell:first-of-type{padding-left:24px!important}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .eg-lgbar.eg-lgbar{padding:16px 16px!important} /* 2.12: tighter sides, more air above and below */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-header-cell.mat-mdc-header-cell:last-of-type,html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-cell.mat-mdc-cell:last-of-type{padding-right:24px!important}
-</style>
-<style id="pd-fx109-css">
-/* 2.12 style 1: Time range joined to the chart card right under it (one card, a divider between) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow.eg-twjoined{margin-bottom:0!important;border-radius:var(--eg-rad,12px) var(--eg-rad,12px) 0 0!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
-html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .tb-form-panel.eg-chframe.eg-chframe.eg-twjoin:is(*,.x.y.z.w){border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
-</style>
-<style id="pd-fx111-css">
-/* 2.12 AI assistant, ported from the Entity page prototype (review 01.12): a floating window you can drag by its header (default),
-   or docked as a column on the right that the content makes room for; the splitter changes its width */
-.tb-root.eg-aion .tb-workarea{margin-right:calc(var(--eg-aiw,360px) + 8px)!important;transition:margin-right .3s cubic-bezier(.25,.8,.25,1)}
-.tb-root.eg-airesizing .tb-workarea{transition:none!important}
-.tb-workarea{transition:margin-right .3s cubic-bezier(.25,.8,.25,1)}
-.eg-ai{position:fixed;top:72px;right:8px;bottom:8px;width:var(--eg-aiw,360px);z-index:2147481000;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;font-family:Roboto,sans-serif;box-sizing:border-box}
-.eg-ai.eg-aifloat{top:auto;right:auto;bottom:auto;width:400px;height:min(640px,calc(100vh - 120px));border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);border-color:rgba(0,0,0,.08)}
-.eg-aihead{display:flex;align-items:center;gap:2px;padding:6px}
-.eg-ai.eg-aifloat .eg-aihead{cursor:grab;border-bottom:1px solid rgba(0,0,0,.08);user-select:none}
-.eg-ai.eg-aifloat.dragging .eg-aihead{cursor:grabbing}
-.eg-aisep{width:1px;height:20px;background:rgba(0,0,0,.12);margin:0 6px}
-.eg-aititle{display:inline-flex;align-items:center;gap:4px;border:0;background:none;font:400 14px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;padding:0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.eg-aititle .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
-.eg-aihead .mdc-icon-button{width:36px!important;height:36px!important;padding:6px!important}
-.eg-aihead .mdc-icon-button .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.76)}
-.eg-aibody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
-.eg-aiempty{margin:auto 0;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.eg-aibot{color:var(--tb-primary-500,#00695c);margin-bottom:8px}
-.eg-aih{font:700 18px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
-.eg-aip{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
-.eg-aichips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 20px}
-.eg-aichip{height:32px;padding:0 14px;border:1px solid rgba(0,0,0,.16);border-radius:16px;background:#fff;font:500 13px/30px Roboto,sans-serif;color:rgba(0,0,0,.76);cursor:pointer}
-.eg-aichip:hover{background:rgba(0,0,0,.04)}
-.eg-aiinput{position:relative;margin:8px 20px 20px;border:1px solid rgba(0,0,0,.2);border-radius:8px;padding:10px 44px 10px 14px}
-.eg-aiinput:focus-within{border-color:var(--tb-primary-500,#00695c)}
-.eg-aiinput textarea{width:100%;border:0;outline:0;resize:none;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);background:none;box-sizing:border-box}
-.eg-aisend{position:absolute!important;right:4px;bottom:4px}
-.eg-aisend .mat-icon{color:var(--tb-primary-500,#00695c)!important}
-.eg-aimsgs{display:flex;flex-direction:column;gap:10px;padding:8px 20px 16px;margin-top:auto}
-.eg-aimsg{max-width:85%;padding:8px 12px;border-radius:12px;font:400 14px/20px Roboto,sans-serif}
-.eg-aimsg.user{align-self:flex-end;background:rgba(0,105,92,.1);color:rgba(0,0,0,.87)}
-.eg-aimsg.bot{align-self:flex-start;background:#f5f5f5;color:rgba(0,0,0,.76)}
-.eg-aibtn.eg-aibtn-on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
-.eg-aisplit{position:fixed;top:72px;bottom:8px;right:calc(var(--eg-aiw,360px) + 8px);width:8px;z-index:2147481001;cursor:col-resize}
-.eg-aisplit::after{content:"";position:absolute;inset:8px 2px;border-radius:2px;background:transparent;transition:background .15s}
-.eg-aisplit:hover::after,.tb-root.eg-airesizing~.eg-aisplit::after,.eg-aisplit:active::after{background:#00695c}
-.eg-aisplit::before{content:"";position:absolute;z-index:1;top:50%;left:2px;width:4px;height:18px;margin-top:-9px;background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
-.eg-aisplit:hover::before,.eg-aisplit:active::before{background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
-@keyframes egAiFloatIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes egAiDockIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-.eg-ai.eg-aifloat.eg-ai-enter{animation:egAiFloatIn .36s cubic-bezier(.2,.8,.2,1) both}
-.eg-ai.eg-aidock.eg-ai-enter{animation:egAiDockIn .4s cubic-bezier(.2,.8,.2,1) both}
-.eg-ai.eg-ai-leave{transition:opacity .26s ease,transform .26s cubic-bezier(.2,.8,.2,1);opacity:0!important;pointer-events:none}
-.eg-ai.eg-aifloat.eg-ai-leave{transform:translateY(12px) scale(.98)}
-.eg-ai.eg-aidock.eg-ai-leave{transform:translateX(24px)}
-html.eg-cvw .eg-ai.eg-aidock{border-radius:12px}
-@media (prefers-reduced-motion:reduce){.eg-ai.eg-ai-enter{animation:none}.eg-ai.eg-ai-leave{transition:none}}
-</style>
-<style id="pd-fx112-css">
-/* 2.12: the period row is titled "Traffic"; no time span under it (the period button already says it) */
-.eg-twttl>.d{display:none!important}
-</style>
-<style id="pd-fx113-css">
-/* 2.12 docked AI: a plain frame against the right edge — no gaps, no corners, one line on the left */
-.eg-ai.eg-aidock.eg-aidock{top:64px;right:0;bottom:0;border:0;border-left:1px solid rgba(0,0,0,.12);border-radius:0!important}
-html.eg-cvw .eg-ai.eg-aidock.eg-aidock{border-radius:0!important}
-.tb-root.eg-aion .tb-workarea.tb-workarea{margin-right:var(--eg-aiw,360px)!important}
-.eg-aisplit.eg-aisplit{top:64px;bottom:0;right:calc(var(--eg-aiw,360px) - 4px)}
-.eg-aisplit.eg-aisplit::after{inset:0 2px}
-</style>
-<style id="pd-fx114-css">
-/* 2.12 style 1: the edge page sits 8px from the content edges (was 16px) */
-html:not(.eg-cvw) body .eg-screen[data-eg="page"]>.eg-fill.eg-fill{left:8px!important;right:8px!important;bottom:8px!important}
-html:not(.eg-cvw) body .eg-screen[data-eg="page"] .tb-page-body.tb-page-body{padding-top:8px!important;padding-bottom:8px!important}
-/* 2.12 a divider above the edge tabs; the docked AI starts on the same line */
-.eg-ai.eg-aidock.eg-aidock.eg-aidock{top:70px;border-top:0;border-left:0}
-/* the line between the content and the docked AI: 2px by default, 4px green while dragging / on hover */
-.eg-aisplit.eg-aisplit.eg-aisplit{top:70px;width:8px;right:calc(var(--eg-aiw,360px) - 4px)}
-.eg-aisplit.eg-aisplit.eg-aisplit::after{inset:0 3px;background:rgba(0,0,0,.12);border-radius:0}
-.eg-aisplit.eg-aisplit.eg-aisplit:hover::after,.tb-root.eg-airesizing~.eg-aisplit.eg-aisplit::after,.eg-aisplit.eg-aisplit:active::after{inset:0 2px;background:#00695c;border-radius:2px}
-/* 2.12 AI button = the platform's new AI mark (ThingsBoard main, ai-theme.scss: .tb-ai-mark-button / .tb-ai-mark), icon only */
-.eg-aibtn.eg-aimarkbtn{position:relative;isolation:isolate;flex:none;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;cursor:pointer;transition:background-color .16s ease,transform .16s cubic-bezier(.2,.8,.2,1)}
-.eg-aibtn.eg-aimarkbtn>*:not(.eg-aimark){display:none!important}
-.eg-aibtn.eg-aimarkbtn:active{transform:scale(.96)}
-.eg-aimark{--ai-hue:180;--m:36px;position:relative;isolation:isolate;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--m);height:var(--m);border-radius:38%;
-  background:radial-gradient(80% 80% at 16% 10%,oklch(0.995 0.008 calc(var(--ai-hue) + 5) / 0.7),transparent 62%),radial-gradient(55% 55% at 0% 100%,color-mix(in oklab,oklch(0.87 0.06 calc(var(--ai-hue) - 20)) 45%,transparent),transparent 70%),linear-gradient(135deg in oklab,oklch(0.91 0.055 calc(var(--ai-hue) - 8)) 0%,oklch(0.935 0.045 calc(var(--ai-hue) + 25)) 38%,oklch(0.915 0.04 295) 70%,oklch(0.94 0.028 70) 100%);
-  background-size:240% 240%;box-shadow:inset -1px -1px 1px 0 oklch(1 0 0 / 0.75),inset 0 0 0 1px oklch(0.62 0.08 var(--ai-hue) / 0.14);animation:egAiIconFlow 8s ease-in-out infinite alternate;animation-play-state:paused;transition:box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
-.eg-aimark::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fff;opacity:.62;transition:opacity .25s ease}
-.eg-aimark>svg{width:calc(var(--m) * .66);height:calc(var(--m) * .66);display:block}
-.eg-aimark stop:nth-child(1){stop-color:oklch(0.46 0.065 175)}.eg-aimark stop:nth-child(2){stop-color:oklch(0.27 0.025 205)}.eg-aimark stop:nth-child(3){stop-color:oklch(0.19 0.015 295)}
-.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark,.eg-aibtn.eg-aimarkbtn.eg-aibtn-on>.eg-aimark{animation-play-state:running}
-.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark::before,.eg-aibtn.eg-aimarkbtn.eg-aibtn-on>.eg-aimark::before{opacity:0}
-.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark{transform:scale(1.05);box-shadow:inset -1px -1px 1px 0 oklch(1 0 0 / 0.75),inset 0 0 0 1px oklch(0.62 0.08 180 / 0.14),0 3px 12px color-mix(in oklab,oklch(0.86 0.08 175) 60%,transparent)}
-.eg-aibtn.eg-aimarkbtn.eg-aibtn-on{background:rgba(0,0,0,.08)!important;box-shadow:none!important}
-@keyframes egAiIconFlow{0%{background-position:0% 0%}50%{background-position:100% 60%}100%{background-position:40% 100%}}
-@media (prefers-reduced-motion:reduce){.eg-aimark{animation:none}.eg-aibtn.eg-aimarkbtn,.eg-aimark{transition:none}}
-</style>
-<style id="pd-fx115-css">
-html.eg-r8{--eg-rad:8px}
-</style>
-<style id="pd-fx116-css">
-/* 2.12 AI panel — the platform's side panel, ported from ThingsBoard main (ui-ngx: ai-assistant-panel, ai-chat (panel variant), ai-prompt-input (docked), ai-mark, ai-spark; tokens from theme/ai-theme.scss) */
-.eg-aip{--tb-ink:rgba(0,0,0,.87);--tb-ink-76:rgba(0,0,0,.76);--tb-ink-60:rgba(0,0,0,.6);--tb-ink-54:rgba(0,0,0,.54);--tb-ink-38:rgba(0,0,0,.38);--tb-line:rgba(0,0,0,.12);--tb-line-soft:rgba(0,0,0,.05);--tb-text-secondary:rgba(0,0,0,.6);--k-faint:rgba(0,0,0,.56);
-  --ai-teal-300:#4db6ac;--ai-teal-500:#00695c;--ai-teal-600:#00897b;--ai-deep:#033633;--ai-deep-hover:#23504e;--ai-on-action:#fff;--ai-focus:#00897b;--ai-person:#e9f0ee;--ai-selected:#00695c;--ai-hue:180;
-  position:fixed;top:0;right:0;bottom:0;z-index:2147481000;width:var(--tb-ai-panel-w,364px);display:flex;flex-direction:column;background:#fff;font-family:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;letter-spacing:.25px;color:var(--tb-ink);
-  transform:translateX(100%);transition:transform 400ms cubic-bezier(.25,.8,.25,1),box-shadow 400ms ease,width .25s ease,left .25s ease}
-.eg-aip.open{transform:translateX(0);box-shadow:-1px 0 0 rgba(16,24,40,.06),-12px 0 32px rgba(16,24,40,.06)}
-.eg-aip.resizing{transition:none}
-.tb-root .tb-main{transition:margin-right 400ms cubic-bezier(.25,.8,.25,1)}
-.tb-root.eg-aipon .tb-main{margin-right:var(--tb-ai-panel-w,364px)!important}
-.tb-root.eg-aipon.eg-aipresizing .tb-main{transition:none}
-.tb-root.eg-aipon .eg-aibtn{display:none!important}
-.eg-aip-grip{position:absolute;top:0;bottom:0;left:-4px;z-index:6;width:8px;cursor:ew-resize;touch-action:none}
-.eg-aip-grip::after{content:"";position:absolute;top:50%;left:2px;width:4px;height:36px;margin-top:-18px;border-radius:2px;background:var(--tb-ink-38);opacity:0;transition:opacity .12s ease}
-.eg-aip-grip:hover::after,.eg-aip.resizing .eg-aip-grip::after{opacity:1}
-.eg-aip.full .eg-aip-grip{display:none}
-/* header */
-.eg-aip-head{position:relative;flex:none;display:flex;align-items:center;gap:10px;height:56px;box-sizing:border-box;padding:0 8px 0 12px;border-bottom:1px solid rgba(0,0,0,.08)}
-.eg-aip-name{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 15px/20px Roboto,sans-serif;letter-spacing:normal;color:var(--tb-ink)}
-.eg-aip-acts{flex:none;margin-left:auto;display:flex;align-items:center;gap:2px}
-.eg-aip-ib{position:relative;flex:none;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:none;color:var(--tb-ink-54);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .15s ease,color .15s ease}
-.eg-aip-ib:hover{background:rgba(0,0,0,.06);color:var(--tb-ink)}
-.eg-aip-ib .mat-icon{font-size:19px!important;width:19px!important;height:19px!important;line-height:19px!important}
-.eg-aip-ib.more .mat-icon{font-size:20px!important;width:20px!important;height:20px!important}
-/* the AI mark (tb-ai-mark) */
-.eg-aip .tb-mk{--m:28px;--sp:.66;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--m);height:var(--m);border-radius:38%;
-  background:radial-gradient(80% 80% at 16% 10%,oklch(0.995 0.008 185 / 0.7),transparent 62%),radial-gradient(55% 55% at 0% 100%,color-mix(in oklab,oklch(0.87 0.06 160) 45%,transparent),transparent 70%),linear-gradient(135deg in oklab,oklch(0.91 0.055 172) 0%,oklch(0.935 0.045 205) 38%,oklch(0.915 0.04 295) 70%,oklch(0.94 0.028 70) 100%);
-  background-size:240% 240%;box-shadow:inset -1px -1px 1px 0 oklch(1 0 0 / 0.75),inset 0 0 0 1px oklch(0.62 0.08 180 / 0.14);animation:egAiIconFlow 8s ease-in-out infinite alternate}
-.eg-aip .tb-mk>svg{width:calc(var(--m) * var(--sp));height:calc(var(--m) * var(--sp));display:block;overflow:visible}
-.eg-aip .tb-mk.lg{--sp:.74;box-shadow:inset -1px -1px 1px 0 oklch(1 0 0 / 0.75),inset 0 0 0 1px oklch(0.62 0.08 180 / 0.14),0 1px 2px rgb(16 24 40 / .06),0 8px 24px color-mix(in oklab,oklch(0.86 0.08 175) 26%,transparent)}
-.eg-aip .tb-mk stop:nth-child(1){stop-color:oklch(0.46 0.065 175)}.eg-aip .tb-mk stop:nth-child(2){stop-color:oklch(0.27 0.025 205)}.eg-aip .tb-mk stop:nth-child(3){stop-color:oklch(0.19 0.015 295)}
-/* body */
-.eg-aip-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto;padding:12px 12px 0}
-.eg-aip-body.empty{padding-top:0;padding-bottom:0}
-.eg-aip-new{flex:1 0 auto;align-self:stretch;margin:auto 0;padding:24px 6px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.eg-aip-new h3{margin:14px 0 4px;font:500 24px/32px Roboto,sans-serif;letter-spacing:0;color:var(--tb-ink)}
-.eg-aip-new p{margin:0 0 20px;max-width:300px;font-size:14px;line-height:20px;color:var(--tb-ink-54)}
-.eg-aip-prompts{align-self:stretch;display:flex;flex-direction:column;border-top:1px solid var(--tb-line)}
-.eg-aip-prompt{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 8px;border:0;border-bottom:1px solid var(--tb-line);background:none;font:400 14px/20px Roboto,sans-serif;letter-spacing:.25px;color:var(--tb-ink);text-align:left;cursor:pointer;transition:background .12s ease}
-.eg-aip-prompt>.mat-icon{flex:none;font-size:18px!important;width:18px!important;height:18px!important;color:var(--tb-ink-54)}
-.eg-aip-prompt>span{flex:1;min-width:0}
-.eg-aip-prompt .go{font-size:16px!important;width:16px!important;height:16px!important;color:var(--tb-ink)!important;opacity:0;transform:translateY(2px);transition:opacity .12s ease,transform .12s ease}
-.eg-aip-prompt:hover{background:rgba(0,0,0,.035)}
-.eg-aip-prompt:hover .go{opacity:.7;transform:none}
-.eg-aip-log{flex:1 0 auto;width:100%;margin:4px 0 24px;display:flex;flex-direction:column;gap:20px}
-.eg-aip-user{display:flex;justify-content:flex-end}
-.eg-aip-user .msg{max-width:85%;padding:12px 16px;border-radius:16px 16px 4px 16px;background:var(--ai-person);font-size:16px;line-height:24px;overflow-wrap:anywhere}
-.eg-aip-bot{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:20px;color:var(--tb-ink)}
-.eg-aip-bot .tb-mk{--m:24px;margin-top:-2px}
-/* composer (tb-ai-prompt-input, docked) */
-.eg-aip-composer{position:sticky;bottom:0;z-index:1;flex:none;align-self:stretch;margin:0 -12px;background:#fff}
-.eg-aip-cmp{border-top:1px solid var(--tb-line);background:#fff;font-size:14px;line-height:20px;transition:border-top-color .18s ease}
-.eg-aip-cmp:focus-within{border-top-color:var(--ai-focus)}
-.eg-aip-row{position:relative;display:flex;align-items:flex-start;gap:6px;padding:6px 0 6px 12px}
-.eg-aip-chev{display:flex;flex:none;align-items:center;height:20px;margin:4px 0 0 -2px;color:var(--ai-teal-500);transition:color .18s ease}
-.eg-aip-chev::before{content:"";width:17px;height:17px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat}
-.eg-aip-cmp:focus-within .eg-aip-chev{color:var(--ai-focus)}
-.eg-aip-ghost{position:absolute;left:35px;right:44px;top:10px;pointer-events:none;color:var(--k-faint);font-size:14px;line-height:20px}
-.eg-aip-ghost kbd{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid var(--tb-line);border-bottom-width:2px;border-radius:4px;font:500 11px/16px Roboto,sans-serif;color:var(--tb-ink-54);background:#f6f8f8;vertical-align:1px}
-.eg-aip-cmp.has-text .eg-aip-ghost{display:none}
-.eg-aip-cmp textarea{flex:1;min-width:0;min-height:44px;max-height:160px;margin:4px 0 0;padding:0 44px 0 0;border:0;outline:0;resize:none;background:transparent;font:400 14px/20px Roboto,sans-serif;letter-spacing:inherit;color:var(--tb-ink);caret-color:var(--ai-deep)}
-.eg-aip-send{position:absolute;right:8px;bottom:8px;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:rgba(0,0,0,.06);color:var(--tb-ink-38);cursor:default;transition:background-color .2s ease,color .2s ease,transform .16s cubic-bezier(.2,0,0,1)}
-.eg-aip-cmp.has-text .eg-aip-send{background:var(--ai-deep);color:#fff;cursor:pointer}
-.eg-aip-cmp.has-text .eg-aip-send:hover{background:var(--ai-deep-hover)}
-.eg-aip-cmp.has-text .eg-aip-send:active{transform:scale(.92)}
-.eg-aip-send svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.eg-aip-foot{display:flex;flex-wrap:nowrap;align-items:center;gap:6px 8px;padding:2px 8px 6px 12px;font-size:12px;line-height:18px;color:var(--tb-text-secondary)}
-.eg-aip-foot .sp{flex:1}
-.eg-aip-tool{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:none;color:var(--tb-ink-54);cursor:pointer;transition:background-color .12s ease,color .12s ease}
-.eg-aip-tool:hover{background:var(--tb-line-soft);color:var(--tb-ink)}
-.eg-aip-tool .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important}
-.eg-aip-foot>.eg-aip-tool:first-child{margin-left:-7px}
-.eg-aip-auto{position:relative;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px 0 8px;border-radius:8px;font-size:12.5px;line-height:18px;color:var(--tb-text-secondary);cursor:pointer;user-select:none;transition:background-color .12s ease,color .12s ease}
-.eg-aip-auto:hover{background:rgba(0,0,0,.05);color:var(--tb-ink)}
-.eg-aip-auto .track{position:relative;flex:none;width:34px;height:14px;border-radius:7px;background:rgba(0,0,0,.26);transition:background-color .32s cubic-bezier(.4,0,.2,1)}
-.eg-aip-auto .knob{position:absolute;top:-3px;left:0;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#fafafa;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .32s cubic-bezier(.4,0,.2,1),background-color .32s cubic-bezier(.4,0,.2,1)}
-.eg-aip-auto .knob .mat-icon{font-size:13px!important;width:13px!important;height:13px!important;line-height:13px!important;color:var(--tb-ink-54)}
-.eg-aip-auto .label{white-space:nowrap;color:var(--tb-ink-76)}
-.eg-aip-auto.on .track{background:color-mix(in srgb,var(--ai-selected) 35%,transparent)}
-.eg-aip-auto.on .knob{transform:translateX(14px);background:var(--ai-selected)}
-.eg-aip-auto.on .knob .mat-icon{color:#fff}
-.eg-aip-menu{position:absolute;top:48px;right:44px;z-index:7;min-width:200px;padding:6px 0;background:#fff;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04)}
-.eg-aip-menu button{display:flex;align-items:center;gap:12px;width:100%;height:36px;padding:0 16px;border:0;background:none;font:400 14px/20px Roboto,sans-serif;color:var(--tb-ink);text-align:left;cursor:pointer}
-.eg-aip-menu button:hover{background:rgba(0,0,0,.04)}
-.eg-aip-menu .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:var(--tb-ink-54)}
-@media (prefers-reduced-motion:reduce){.eg-aip,.tb-root .tb-main{transition:none}.eg-aip .tb-mk{animation:none}}
-</style>
-<style id="pd-fx117-css">
-/* 2.12 tabs that don't fit go into a "More" dropdown at the end of the tab row */
-.tb-page-tabs>a.eg-tmh,.tb-details-tabs>a.eg-tmh{display:none!important}
-a.eg-moretab .mdc-tab__text-label{display:inline-flex;align-items:center;gap:2px}
-a.eg-moretab.mdc-tab--active .mdc-tab__text-label{color:#00695c!important}
-a.eg-moretab.mdc-tab--active .mdc-tab-indicator__content--underline{border-color:#00695c!important;border-top-color:#00695c!important;opacity:1!important}
-a.eg-moretab.mdc-tab--active{box-shadow:inset 0 -2px 0 #00695c}
-a.eg-moretab .mdc-tab-indicator{display:none!important}
-a.eg-moretab .eg-mtic{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;margin-right:-6px}
-.eg-moremenu{position:fixed;z-index:2147483000;min-width:180px;padding:8px 0;background:#fff;border-radius:4px;box-shadow:0 2px 4px -1px rgba(0,0,0,.2),0 4px 5px rgba(0,0,0,.14),0 1px 10px rgba(0,0,0,.12)}
-.eg-moremenu button{display:block;width:100%;height:40px;padding:0 16px;border:0;background:none;font:400 14px/20px Roboto,sans-serif;letter-spacing:.25px;color:rgba(0,0,0,.87);text-align:left;cursor:pointer;white-space:nowrap}
-.eg-moremenu button:hover{background:rgba(0,0,0,.04)}
-.eg-moremenu button.on{color:#00695c;font-weight:500;background:rgba(0,105,92,.06)}
-/* 2.12 the edge page scrolls without a visible scrollbar */
-.eg-screen .tb-page-body{scrollbar-width:none}
-.eg-screen .tb-page-body::-webkit-scrollbar{display:none;width:0;height:0}
-</style>
-<style id="pd-fx118-css">
-/* 2.12 style 1: the action buttons sit on the white card, joined to the General card under them (a divider between) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-sidewrap>.eg-genacts.eg-genacts{position:relative;background:#fff;border:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.06);border-radius:var(--eg-rad,12px) var(--eg-rad,12px) 0 0;padding:16px 64px 16px 16px!important;margin:0!important;box-sizing:border-box}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-sidewrap>.eg-genacts.eg-genacts>.eg-ga[data-ga="more"]{top:16px!important;right:16px!important}
-html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-sidewrap>.eg-genacts+aside.eg-sidecol .eg-fcard.eg-editing>.eg-fcard-t.eg-fcard-t{border-radius:0!important} /* 2.12: inside the joined card the green edit header has no corners */
-html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-sidewrap>.eg-genacts+aside.eg-sidecol.eg-sidecol.eg-sidecol{border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important}
-</style>
-<style id="pd-fx119-css">
-/* 2.12 style 1: the edge page 12px from the content edges; 8px between the charts column and the General column */
-html:not(.eg-cvw) body .tb-root .eg-screen[data-eg="page"]>.eg-fill.eg-fill.eg-fill.eg-fill{left:12px!important;right:12px!important;bottom:12px!important}
-html:not(.eg-cvw) body .eg-screen[data-eg="page"] .tb-page-body.tb-page-body.tb-page-body{padding-top:12px!important;padding-bottom:12px!important}
-html:not(.eg-cvw) body .eg-screen[data-eg="page"] .eg-sidelay.eg-sidelay{column-gap:8px!important}
-</style>
-<style id="pd-fx121-css">
-/* 2.12 style 1: the page title block sits 8px from the top (top bar 64px instead of 70) */
-html:not(.eg-cvw) body mat-toolbar.tb-main-toolbar.tb-main-toolbar,html:not(.eg-cvw) body .tb-root mat-toolbar.tb-main-toolbar.tb-main-toolbar .mat-toolbar-tools.mat-toolbar-tools.mat-toolbar-tools{height:64px!important;min-height:64px!important;max-height:64px!important;margin:0!important;top:0!important}
-html:not(.eg-cvw) body .tb-root mat-toolbar.tb-main-toolbar .mat-toolbar-tools>div:first-child{align-self:flex-start!important;margin-top:8px!important}
-</style>
-<style id="pd-fx122-css">
-/* 2.12 stacked Statistics: direction title and status on one row, the status at the end */
-@container (max-width:680px){.eg-ms-sec>.eg-ms-left.eg-ms-left.eg-ms-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} /* 2.12: the summary takes half the frame */
-  .eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;justify-content:space-between;gap:12px!important}
-  .eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill.eg-vpill{margin:0 0 0 auto!important;flex:none}}
-</style>
-<style id="pd-fx123-css">
-/* 2.12 list variant "Lag": the column shows a lag chart + count, a dash when nothing waits */
-.eg-lagcell{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.eg-lagcell .eg-lagv{font-weight:500;color:#e65100;font-variant-numeric:tabular-nums}
-.eg-lagnone{color:rgba(0,0,0,.38)}
-/* 2.12 style 1: the Statistics frame has 12px inside on both sides */
-html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe{padding-left:12px!important;padding-right:12px!important}
-/* 2.12 style 1, Edges list: the same background as the edge page and the table card 12px from the edges */
-html:not(.eg-cvw) body .tb-workarea:has(>.eg-screen.on[data-eg="list"]){background:rgb(247,247,248)!important}
-html:not(.eg-cvw) body .eg-screen[data-eg="list"]>.eg-fill.eg-fill.eg-fill{left:12px!important;right:12px!important;top:12px!important;bottom:12px!important}
-#egTable .eg-tbl:has(.eg-lagcell,.eg-lagnone) mat-header-cell.mat-column-net,#egTable .eg-tbl:has(.eg-lagcell,.eg-lagnone) mat-cell.mat-column-net{width:120px!important;min-width:120px!important;max-width:120px!important;flex:0 0 120px!important}
-</style>
-<style id="pd-fx126-css">
-/* 2.12 style 1: the title row and the numbers block (not the chart) sit 8px further in, in both layouts */
-html:not(.eg-cvw) .eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head,html:not(.eg-cvw) .eg-ms-sec.eg-ms-sec>.eg-ms-left.eg-ms-left{margin-left:8px!important;margin-right:8px!important}
-</style>
-<style id="pd-fx128-css">
-/* 2.12 the charts column is never narrower than 420px; when there is no room, the General column moves under it */
-.eg-screen[data-eg="page"] .eg-sidelay.eg-sidelay:has(>.eg-sidemain):has(>.eg-sidewrap){flex-wrap:wrap!important;row-gap:8px}
-.eg-screen[data-eg="page"] .eg-sidelay>.eg-sidemain.eg-sidemain{min-width:420px!important;flex:999 1 420px!important}
-.eg-screen[data-eg="page"] .eg-sidelay>.eg-sidewrap.eg-sidewrap{flex:1 1 32%!important}
-</style>
-<style id="pd-fx129-css">
-/* 2.12 style 1: the page title is 20px */
-html:not(.eg-cvw) body #egHdr2 h2.tb-page-h2,html:not(.eg-cvw) body #egHdr2 h2,html:not(.eg-cvw) body h1#egTitle#egTitle{font-size:20px!important;line-height:28px!important}
-/* 2.12 style 1: no divider under the top bar */
-html:not(.eg-cvw) body mat-toolbar.tb-main-toolbar.tb-main-toolbar.tb-main-toolbar{border-bottom:0!important}
-</style>
-<style id="pd-fx130-css">
-/* 2.12 style 1: dark (non-primary) action buttons get a grey outline instead of a black one */
-html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri){border-color:rgba(0,0,0,.16)!important}
-html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-color:rgba(0,0,0,.24)!important}
-</style>
-<style id="pd-fx131-css">
-/* 2.12 the variant switches live in the A/B window ("Variants & modes"); the bottom bar keeps only the 1 / 2 style switch */
-#pdVis>.pd-vg:not(:has([data-vis])){display:none!important}
-.pd-left>.pd-seg.eg-abrow.eg-abwide{flex-wrap:wrap;row-gap:6px;height:auto!important;min-height:0!important;padding-top:10px!important;padding-bottom:6px!important}
-.pd-left>.pd-seg.eg-abrow.eg-abwide .pd-segs>button{padding-left:7px!important;padding-right:7px!important}
-.pd-left>.pd-seg.eg-abrow.eg-abwide .pd-segs{gap:0!important;margin-left:-6px!important;width:calc(100% + 6px)!important}
-.pd-left>.pd-seg.eg-abrow.eg-abwide>.k{width:100%}
-.pd-left>.pd-seg.eg-abrow.eg-abwide .pd-segs{width:100%;justify-content:space-between;margin-left:0}
-/* 2.12 list sparklines: the same line weight as the Lag chart */
-#egTable svg.eg-spark polyline{stroke-width:1.5px}
-</style>
-<style id="pd-fx132-css">
-/* 2.12 wide screens: a single block in the uplink/downlink pair (Statistics, one frame for both) spans the whole row */
-.eg-metpair-in>:only-child{grid-column:1/-1}
-</style>
-<style id="pd-fx133-css">
-/* 2.12 wide screens: Statistics shows Uplink and Downlink side by side in one row, a vertical divider between */
-@container egmet (min-width:1100px){
-  :is(#egDrawer,.eg-pagecard) .tb-form-panel.eg-chframe.eg-msframe.eg-msframe{display:grid!important;grid-template-columns:minmax(0,1fr) 49px minmax(0,1fr);column-gap:16px;align-items:stretch}
-  :is(#egDrawer,.eg-pagecard) .eg-msframe>.eg-ms-div.eg-ms-div:not(.eg-ms-divtop){width:1px;height:auto;margin:-16px 0!important;justify-self:center;align-self:stretch} /* 24px on both sides of the divider */
-}
-</style>
-<style id="pd-fx134-css">
-/* 2.12 empty Statistics (an inactive edge that never reported in the period): the message fills the section, no outline */
-.eg-ms-nodata .eg-ms-right{align-self:stretch}
-.eg-ms-empty.eg-ms-empty{border:0!important;height:100%;min-height:200px;background:rgba(0,0,0,.045);border-radius:0}
-</style>
-<style id="pd-fx136-css">
-/* 2.12 wide screens (Uplink and Downlink side by side): each direction uses the compact layout — the numbers in one row, the chart full width under them */
-@container egmet (min-width:1100px){
-.eg-ms-sec{grid-template-columns:1fr;gap:12px}
-  .eg-ms-left>:not(.eg-ms-tot){margin-left:0;margin-right:0}
-  .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto;column-gap:20px;align-items:start}
-  .eg-ms-left>.eg-ms-now{grid-column:1;grid-row:1}
-  .eg-ms-sec.eg-ms-sec>.eg-ms-head{padding:0}
-  .eg-ms-left .eg-ms-big{margin-top:0;font-size:32px;line-height:40px}
-  .eg-ms-left>.eg-ms-tot{grid-column:2;grid-row:1}
-  :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:0}
-  .eg-ms-sec>.eg-ms-left{display:grid;align-items:start}
-  .eg-ms-sec>.eg-ms-left>.eg-ms-tot{align-self:start}
-  .eg-ms-tot>.eg-ms-k{margin:0 0 2px}
-  .eg-ms-tot>.eg-ms-row{line-height:24px}
-.eg-ms-left>.eg-mslegend{grid-column:1/-1;grid-row:2;margin:12px 0 0!important}
-.eg-ms-sec>.eg-ms-head,.eg-ms-sec>.eg-ms-left,.eg-ms-sec>.eg-ms-right{grid-column:1;grid-row:auto}.eg-ms-sec.eg-ms-sec{grid-template-rows:none}
-.eg-ms-left.eg-ms-left>.eg-ms-now{padding-left:0}
-.eg-ms-sec>.eg-ms-left.eg-ms-left.eg-ms-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} /* 2.12: the summary takes half the frame */
-  .eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;justify-content:space-between;gap:12px!important}
-  .eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill.eg-vpill{margin:0 0 0 auto!important;flex:none}
-}
-</style>
-<style id="pd-fx139-css">
-/* 2.12 Statistics tooltip: groups (Traffic / Lag / Failures), a dashed swatch for Added */
-.eg-tip i.dash{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)!important;opacity:1}
-.eg-tip .eg-tipg{display:block!important;margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);font:500 11px/16px Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-.eg-tip .tt+.eg-tipg{margin-top:4px;padding-top:0;border-top:0}
 </style>
 <style id="ep-app">
 /* AI assistant panel — taken from the Edge management prototype (pd-fx116: the platform side panel ported from ThingsBoard ui-ngx).
@@ -10508,11 +9822,11 @@ function comboChart(x){
   var tlab=function(fr){var dd=new Date(2026,10,16,0,0);dd.setMinutes(Math.round(end-span+span*fr));return dd.getFullYear()+"-"+("0"+(dd.getMonth()+1)).slice(-2)+"-"+("0"+dd.getDate()).slice(-2)+" "+("0"+dd.getHours()).slice(-2)+":"+("0"+dd.getMinutes()).slice(-2)};
   var r1=function(v){return v<100?Math.round(v*10)/10:Math.round(v)};
   var body="",HV=null,top=1,L=0;
-  var SM=x.kind!=="fail"&&(x.H||260)<160,steps=x.kind==="fail"?[0,1]:SM?((x.H||260)<110?[0,1]:[0,.5,1]) /* 2.12: very small charts — just 0 and the max */ /* small charts: three labels, only the 0 line is drawn */:[0,.25,.5,.75,1],glab=function(g){var lv=top*g;return fmt(lv>=10||lv===Math.round(lv)?Math.round(lv):Math.round(lv*10)/10)};
+  var steps=x.kind==="fail"?[0,1]:[0,.25,.5,.75,1],glab=function(g){var lv=top*g;return fmt(lv>=10||lv===Math.round(lv)?Math.round(lv):Math.round(lv*10)/10)};
   /* axis width = the longest label; x.AX keeps the charts of one card on the same axis */
   var axis=function(){L=Math.max(x.AX||0,8+Math.max.apply(null,steps.map(function(g){return glab(g).length}))*7);XC.lastL=L};
   var frame=function(){var y=function(v){return T+(1-v/top)*(H-T-MB)};
-    var grid=steps.map(function(g){var lv=top*g;return ((x.kind==="fail"&&g===1)||(SM&&g>0)?'':'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(lv)+'" y2="'+y(lv)+'" stroke="'+GC+'"/>') /* 26.11: failures strip — no top grid line, the label stays */+'<text x="'+(L-6)+'" y="'+(y(lv)+4)+'" text-anchor="end" '+ax+'>'+glab(g)+'</text>'}).join("");
+    var grid=steps.map(function(g){var lv=top*g;return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(lv)+'" y2="'+y(lv)+'" stroke="'+GC+'"/><text x="'+(L-6)+'" y="'+(y(lv)+4)+'" text-anchor="end" '+ax+'>'+glab(g)+'</text>'}).join("");
     var NT=span>=10080?(W>800?7:3):(W>800?6:3),tk="";
     if(!x.noX)for(var k=0;k<=NT;k++){var mins=end-span+span*k/NT,xx=L+k/NT*(W-L-R),lab;
       if(span>=10080){lab=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][Math.floor((mins+10080*2)/1440)%7]}else{var m=((Math.round(mins)%1440)+1440)%1440;lab=("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
@@ -10524,24 +9838,17 @@ function comboChart(x){
     var B=Math.min(72,sD?sD.N:72),bin=function(arr){var o=[];for(var b=0;b<B;b++)o.push(0);if(arr)arr.forEach(function(v,j){o[Math.min(B-1,Math.floor(j/arr.length*B))]+=v});return o};
     var S4=[["Uplink temporary",XC.ft[0],bin(sU&&sU.T),"ft"],["Uplink permanent",XC.fp[0],bin(sU&&sU.Pm),"fp"],["Downlink temporary",XC.ft[1],bin(sD&&sD.T),"ft"],["Downlink permanent",XC.fp[1],bin(sD&&sD.Pm),"fp"]];
     var mx=0;for(i=0;i<B;i++){var sm=S4.reduce(function(t,a){return t+a[2][i]},0);if(sm>mx)mx=sm}
-    if(x.band){ /* 30.11 "By direction": one band on the time axis — yellow where temporary failures happen, red lines at permanent failures */
-      L=Math.max(x.AX||0,22);XC.lastL=L;steps=[];var fb=frame(),bt=T,bh=H-T-MB,bx=function(k){return L+k/B*(W-L-R)},seg="",ln="";
-      for(i=0;i<B;i++){if(S4[0][2][i]+S4[2][2][i]>0){var j=i;while(j<B&&S4[0][2][j]+S4[2][2][j]>0)j++;seg+='<rect data-s="ft" x="'+bx(i).toFixed(1)+'" y="'+bt+'" width="'+(bx(j)-bx(i)).toFixed(1)+'" height="'+bh+'" fill="'+XC.ft[0]+'"/>';i=j-1}}
-      for(i=0;i<B;i++)if(S4[1][2][i]+S4[3][2][i]>0)ln+='<rect data-s="fp" x="'+(bx(i+.5)-1).toFixed(1)+'" y="'+bt+'" width="2" height="'+bh+'" fill="'+XC.fp[0]+'"/>';
-      body=fb.svg+'<rect x="'+L+'" y="'+bt+'" width="'+(W-L-R)+'" height="'+bh+'" rx="3" fill="#d6ecd9"/>'+seg+ln;
-      HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:bt,yb:bt+bh,N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}
-    else{
     top=Math.max(4,nice(Math.ceil(mx/4))*4);axis();var f1=frame(),bw=Math.min((W-L-R)/B*.55,14),bars="";
     for(i=0;i<B;i++){var acc=0,cx=L+(i+.5)/B*(W-L-R);S4.forEach(function(a){if(a[2][i]){bars+='<rect data-s="'+a[3]+'" x="'+(cx-bw/2)+'" y="'+f1.y(acc+a[2][i])+'" width="'+bw+'" height="'+(f1.y(acc)-f1.y(acc+a[2][i]))+'" fill="'+a[1]+'"/>';acc+=a[2][i]}})}
     body=f1.svg+bars+(mx?'':'<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" '+ax+'>No failures in this period</text>');
-    HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f1.y(0),N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}}
+    HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f1.y(0),N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}
   else{
     var lag=x.kind==="lag",SR=[];
     var hU=xcHas(sU),hD=xcHas(sD);
-    if(sU&&(!lag||hU.lag||x.zero))SR.push([lag?"Uplink lag":"Uplink pushed",lag?XC.lup:XC.up,lag?sU.Lg:sU.P.map(function(v){return v/sU.rep}),lag&&x.lk?"lup":"up"]); /* x.lk: lag keys differ from pushed, so one legend can toggle both charts */
+    if(sU&&(!lag||hU.lag||x.zero))SR.push([lag?"Uplink lag":"Uplink pushed",lag?XC.lup:XC.up,lag?sU.Lg:sU.P.map(function(v){return v/sU.rep}),"up"]);
     if(sU&&!lag&&hU.add)SR.push(["Uplink added",XC.upa,sU.A.map(function(v){return v/sU.rep}),"upa"]);
-    if(sD&&(!lag||hD.lag||x.zero))SR.push([lag?"Downlink lag":"Downlink pushed",lag?(x.lk?XC.lup:XC.ldown) /* 30.11 "By direction": one lag colour for both directions */:(x.one?XC.up:XC.down) /* 1.12: one pushed colour */,lag?sD.Lg:sD.P.map(function(v){return v/sD.rep}),lag&&x.lk?"ldown":"down"]);
-    if(sD&&!lag&&hD.add)SR.push(["Downlink added",x.one?XC.upa:XC.downa,sD.A.map(function(v){return v/sD.rep}),"downa"]);
+    if(sD&&(!lag||hD.lag||x.zero))SR.push([lag?"Downlink lag":"Downlink pushed",lag?XC.ldown:XC.down,lag?sD.Lg:sD.P.map(function(v){return v/sD.rep}),"down"]);
+    if(sD&&!lag&&hD.add)SR.push(["Downlink added",XC.downa,sD.A.map(function(v){return v/sD.rep}),"downa"]);
     /* 26.11 variant "Lag in the chart": the queue size on the same axis as the traffic */
     if(!lag&&x.lag){if(sU)SR.push(["Uplink lag",XC.lup,sU.Lg,"lup"]);if(sD)SR.push(["Downlink lag",XC.ldown,sD.Lg,"ldown"])}
     if(!SR.length)return "";
@@ -10555,8 +9862,8 @@ function comboChart(x){
     var Nc=Math.max.apply(null,SR.map(function(a){return a[2].length}));
     HV={edge:1,kind:"lines",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f2.y(0),N:Nc,t:[],s:SR.map(function(a){var n=a[2].length,vals=[],ys=[];for(var j=0;j<Nc;j++){var q=a[2][Math.round(j*(n-1)/Math.max(1,Nc-1))];vals.push(lag?Math.round(q):r1(q));ys.push(+f2.y(q).toFixed(1))}return [a[0],a[1],vals,ys,a[3]]})};
     for(i=0;i<Nc;i++)HV.t.push(tlab(Nc>1?i/(Nc-1):1));}
-  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,lk:x.lk?1:0,band:x.band?1:0,one:x.one?1:0,hide:x.hide||[]};
-  return '<div class="eg-chartwrap loading" data-hv=\''+(HV?JSON.stringify(HV):'')+'\' data-xcfg=\''+JSON.stringify(cfgOut).replace(/'/g,"&#39;")+'\'><svg class="eg-chart'+(x.one?' eg-one':'')+'" viewBox="0 0 '+W+' '+H+'">'+body+'</svg><span class="eg-spin"></span></div>';
+  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,hide:x.hide||[]};
+  return '<div class="eg-chartwrap loading" data-hv=\''+(HV?JSON.stringify(HV):'')+'\' data-xcfg=\''+JSON.stringify(cfgOut).replace(/'/g,"&#39;")+'\'><svg class="eg-chart" viewBox="0 0 '+W+' '+H+'">'+body+'</svg><span class="eg-spin"></span></div>';
 }
 window.egComboChart=comboChart;
 /* connection state chart (as the platform's State chart widget): coloured bands per state, dot legend on top */
@@ -11803,21 +11110,7 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   window.addEventListener("click",function(ev){var cb=ev.target.closest&&ev.target.closest(".mdc-checkbox");if(!cb)return;var hdr=cb.closest("mat-header-row"),row=cb.closest("mat-row");if(!hdr&&!row)return;
     var i=cb.querySelector("input"),on=i?i.checked:cb.classList.contains("checked"),p=parts(hdr||row);
     if(hdr){if(i&&i.indeterminate===false&&!on&&cb.classList.contains("eg-indet"))on=false;p.rows.forEach(function(r){set(box(r),on)})}else set(cb,on);
-    sync(p);selbar(p)});
-  /* 1.12: with rows selected the table toolbar (search, filters) turns into the platform's selection bar: "N edges selected" + bulk actions */
-  function selbar(p){var el=p.hc||p.rows[0];if(!el||!el.closest)return;var hold=el.closest(".eg-entmain,.eg-asgp"),tc=hold?null:el.closest(".tb-entity-table-content");
-    if(!tc){if(hold&&window.egSelBarFor){var hd=hold.querySelector(":scope>.eg-asghead"),inp=hold.querySelector(".eg-asghead input"),tt=hold.querySelector(".eg-asghead .t");
-      var noun=((inp&&inp.placeholder.replace(/^Search\s+/,""))||(tt&&tt.textContent.split(": ").pop())||"items").toLowerCase();
-      window.egSelBarFor(hold,hd,p.rows.filter(function(r){var i=box(r).querySelector("input");return i&&i.checked}).length,noun,[["link_off","Unassign from edge"]])}return}var tb=tc.querySelector(":scope>.mat-mdc-table-toolbar");if(!tb)return;
-    var n=p.rows.filter(function(r){var i=box(r).querySelector("input");return i&&i.checked}).length,sb=tc.querySelector(":scope>.eg-selbar");
-    if(!sb){sb=document.createElement("div");sb.className="eg-selbar";tb.parentNode.insertBefore(sb,tb)}
-    var ib=function(ic,t){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-selact="'+t+'" title="'+t+'"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+ic+'</mat-icon></button>'};
-    sb.innerHTML='<span class="t">'+n+' edge'+(n===1?'':'s')+' selected</span><span class="flex-1"></span>'+ib("assignment_ind","Assign to customer")+ib("delete","Delete edges");
-    tc.classList.toggle("eg-hassel",n>0)}
-  window.egSelBarReset=function(){[].forEach.call(document.querySelectorAll(".tb-entity-table-content.eg-hassel"),function(t){t.classList.remove("eg-hassel")})};
-  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-selbar [data-selact]");if(!b)return;ev.preventDefault();ev.stopPropagation();(window.egToast||function(){})(b.getAttribute("data-selact")+": not wired in the prototype")},true);
-  /* a re-render of the table drops the selection: drop the bar too */
-  new MutationObserver(function(){[].forEach.call(document.querySelectorAll(".tb-entity-table-content.eg-hassel"),function(t){if(!t.querySelector("mat-row.eg-rowchk"))t.classList.remove("eg-hassel")})}).observe(document.body,{childList:true,subtree:true});
+    sync(p)});
 })();
 </script>
 <script>

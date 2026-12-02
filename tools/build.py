@@ -17,7 +17,10 @@ import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-EDGE = os.path.join(ROOT, '..', 'edge-management-ui', 'index.html')
+# review 02.12: the kit is pinned — a snapshot of the Edge prototype (27.11) lives in tools/kit/edge-kit.html.
+# Building from the live ../edge-management-ui pulled that prototype's own later review CSS into this one
+# (e.g. its 12px page insets), so GitHub Pages looked different from the preview.
+EDGE = os.path.join(HERE, 'kit', 'edge-kit.html')
 OUT = os.path.join(ROOT, 'index.html')
 
 E = open(EDGE, encoding='utf8').read()
