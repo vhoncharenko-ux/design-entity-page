@@ -980,11 +980,13 @@ html body .tb-root.ep-new :is(#egDrawer,#epX,.eg-pagecard,.eg-screen) .mdc-notch
 .ep-newtab{text-decoration:none;display:inline-flex!important;align-items:center;justify-content:center}
 /* review 02.12: full details page — a table tab sits on the grey background like the cards of the Edge prototype:
    the search / filter row stays on the grey, only the table itself is a white framed card */
-html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe){background:#f3f4f5!important;padding:16px!important}
+html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe){background:#fff!important;padding:16px!important} /* review 02.12: white behind table tabs on the full page */
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>.eg-tdframe{background:transparent!important;border:0!important;border-radius:0!important;margin:0!important;display:flex;flex-direction:column;min-height:0}
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdhead{background:transparent!important;padding:0 0 12px!important}
-html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdtbl{background:#fff!important;border:1px solid rgba(0,0,0,.06)!important;border-radius:8px!important;overflow:auto}
+html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdtbl{background:#fff!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:auto}
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdtbl th{background:#fff!important}
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdfoot{background:transparent!important;padding:8px 0 0!important}
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe)>.ep2-subs{margin:0 0 12px!important}
 html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdhead :is(.eg-search,.eg-tdsearch,.eg-tdsel,.mdc-text-field,.mat-mdc-form-field-flex){background:#fff!important}
+/* review 02.12: row action buttons centred on the first text line of the row */
+html body .tb-root.ep-new .ep-tbl mat-row mat-cell.mat-column-actions .ep-racts{position:relative;top:-4px}
