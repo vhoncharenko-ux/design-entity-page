@@ -76,7 +76,8 @@ function sections(r,filter){var f=E().fields(r).map(function(x){x=x.slice();if(x
   /* twin entities, same order: Name → profile → … (audit #16) */
   var pi=-1;f.forEach(function(x,i){if(pi<0&&x[0]==="L"&&/profile/i.test(x[1]))pi=i});if(pi>1){var pf=f.splice(pi,1)[0];f.splice(1,0,pf)}
   f.forEach(function(x){if(x[0]==="H"){cur={t:x[1],f:[]};out.push(cur);return}if(!cur){cur={t:"General",f:[]};out.push(cur)}cur.f.push(x)});
-  out.forEach(function(s,i){s.i=i});out=out.filter(function(s){return s.f.length});
+  out.forEach(function(s,i){s.i=i;if(s.t==="General")s.t="Details"}); /* 03.12 review: "General" is called "Details" */
+  out=out.filter(function(s){return s.f.length});
   return filter?out.filter(filter):out}
 var COMPLEX={X:1,ARGS:1,PERM:1,SEG:1};
 function isComplex(sec){return sec.f.some(function(x){return COMPLEX[x[0]]})}
@@ -507,10 +508,13 @@ function headH(r,page){if(page)return "";var e=E();
 /* full page: status next to the name in the top bar, main action + ⋮ on its right */
 function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var on=V()==="h"&&S.screen==="page",st=$("#epTopH"),ac=$("#epTopA");
   $(".tb-root").classList.toggle("ep-vhpage",on);
-  if(!on){if(st)st.remove();if(ac)ac.remove();return}
+  if(!on){if(st)st.remove();if(ac)ac.remove();var b0=$("#epTopBack");if(b0)b0.remove();return}
   var r=rec(),bc=tools.querySelector(".tb-breadcrumb"),ai=$("#epAiTop");
   if(!st){st=document.createElement("div");st.id="epTopH";if(bc)bc.after(st);else tools.prepend(st)}
   if(!ac){ac=document.createElement("div");ac.id="epTopA";tools.insertBefore(ac,ai||null)}
+  /* 03.12 review: back button before the title, as on the Edge page */
+  var bk=$("#epTopBack");if(!bk){bk=document.createElement("button");bk.id="epTopBack";bk.className="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base";bk.setAttribute("data-ep","back");tools.insertBefore(bk,bc||tools.firstChild)}
+  bk.title="Back to "+E().title.toLowerCase();bk.innerHTML=mi("arrow_back");
   st.innerHTML=statusChip(r);ac.innerHTML=hActs()}
 var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();var rt=$(".tb-root");rt.classList.toggle("ep-vh",V()==="h");["1","2","3"].forEach(function(k){rt.classList.toggle("ep-pre"+k,String(S.preset)===k)})}catch(e){}return x};
 

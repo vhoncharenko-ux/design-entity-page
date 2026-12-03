@@ -9840,6 +9840,27 @@ html body .tb-root.ep-new.ep-split.ep-pcard:not(.ep-flat):is(.ep-pre1,.ep-pre3) 
 html body .tb-root.ep-new.ep-split.ep-pcard:not(.ep-flat):is(.ep-pre1,.ep-pre3) .ep-splitter{width:6px!important}
 /* 03.12 review: H side card — no dividers between rows, only between groups */
 html body .tb-root .eph-side .epd-row,html body .tb-root .eph-side .epd-sech{border-bottom:0!important;box-shadow:none!important}
+
+/* 03.12 review: variant 3 page — 4px more air above the header */
+html body .tb-root.ep-vhpage .tb-main-toolbar{height:60px!important;min-height:60px!important}
+html body .tb-root.ep-vhpage .tb-main-toolbar>.mat-toolbar-tools{height:60px!important;padding-top:4px!important;box-sizing:border-box}
+
+#epTopBack{width:40px!important;height:40px!important;padding:8px!important;margin:0 4px 0 -8px;display:inline-flex!important;align-items:center;justify-content:center;flex:none}
+#epTopBack .mat-icon{color:rgba(0,0,0,.76)}
+/* 03.12 review: overview — tighter spacing between elements (12 → 8px) */
+.eph-ov,.eph-stats,.eph-grid{gap:8px!important}
+.eph-pg{gap:8px!important}
+html body .tb-root.ep-vh #epPage :is(.ep-body,.ep2-cbody):has(>.eph-pg){padding:12px!important}
+.eph-stat{padding:10px 16px!important}
+/* 03.12 review: variant 3 page — table tabs: the table sits in a white frame on the grey */
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage :is(.ep-body,.ep2-cbody):has(>.eg-tdframe){background:#f4f5f7!important;padding:12px!important}
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage :is(.ep-body,.ep2-cbody)>.eg-tdframe{background:transparent!important;border:0!important;border-radius:0!important;margin:0!important;display:flex;flex-direction:column;min-height:0}
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .eg-tdframe>.eg-tdhead{background:transparent!important;padding:0 0 8px!important}
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .eg-tdframe>.eg-tdtbl{background:#fff!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:auto}
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .eg-tdframe>.eg-tdtbl th{background:#fff!important}
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .eg-tdframe>.eg-tdfoot{background:transparent!important;padding:8px 0 0!important}
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .eg-tdframe>.eg-tdhead :is(.eg-search,.eg-tdsearch,.eg-tdsel){background:#fff!important}
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .ep-asg{background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -10750,7 +10771,8 @@ function sections(r,filter){var f=E().fields(r).map(function(x){x=x.slice();if(x
   /* twin entities, same order: Name → profile → … (audit #16) */
   var pi=-1;f.forEach(function(x,i){if(pi<0&&x[0]==="L"&&/profile/i.test(x[1]))pi=i});if(pi>1){var pf=f.splice(pi,1)[0];f.splice(1,0,pf)}
   f.forEach(function(x){if(x[0]==="H"){cur={t:x[1],f:[]};out.push(cur);return}if(!cur){cur={t:"General",f:[]};out.push(cur)}cur.f.push(x)});
-  out.forEach(function(s,i){s.i=i});out=out.filter(function(s){return s.f.length});
+  out.forEach(function(s,i){s.i=i;if(s.t==="General")s.t="Details"}); /* 03.12 review: "General" is called "Details" */
+  out=out.filter(function(s){return s.f.length});
   return filter?out.filter(filter):out}
 var COMPLEX={X:1,ARGS:1,PERM:1,SEG:1};
 function isComplex(sec){return sec.f.some(function(x){return COMPLEX[x[0]]})}
@@ -11181,10 +11203,13 @@ function headH(r,page){if(page)return "";var e=E();
 /* full page: status next to the name in the top bar, main action + ⋮ on its right */
 function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var on=V()==="h"&&S.screen==="page",st=$("#epTopH"),ac=$("#epTopA");
   $(".tb-root").classList.toggle("ep-vhpage",on);
-  if(!on){if(st)st.remove();if(ac)ac.remove();return}
+  if(!on){if(st)st.remove();if(ac)ac.remove();var b0=$("#epTopBack");if(b0)b0.remove();return}
   var r=rec(),bc=tools.querySelector(".tb-breadcrumb"),ai=$("#epAiTop");
   if(!st){st=document.createElement("div");st.id="epTopH";if(bc)bc.after(st);else tools.prepend(st)}
   if(!ac){ac=document.createElement("div");ac.id="epTopA";tools.insertBefore(ac,ai||null)}
+  /* 03.12 review: back button before the title, as on the Edge page */
+  var bk=$("#epTopBack");if(!bk){bk=document.createElement("button");bk.id="epTopBack";bk.className="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base";bk.setAttribute("data-ep","back");tools.insertBefore(bk,bc||tools.firstChild)}
+  bk.title="Back to "+E().title.toLowerCase();bk.innerHTML=mi("arrow_back");
   st.innerHTML=statusChip(r);ac.innerHTML=hActs()}
 var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();var rt=$(".tb-root");rt.classList.toggle("ep-vh",V()==="h");["1","2","3"].forEach(function(k){rt.classList.toggle("ep-pre"+k,String(S.preset)===k)})}catch(e){}return x};
 
