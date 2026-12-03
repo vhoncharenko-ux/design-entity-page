@@ -10936,6 +10936,7 @@ document.addEventListener("click",function(ev){var t=ev.target;
     try{navigator.clipboard&&navigator.clipboard.writeText([].map.call(src.querySelectorAll(".epx-ln .c"),function(c){return c.textContent.replace(/\u200b/g,"")}).join("\n"))}catch(e){}
     var ic=cp.querySelector(".mat-icon");if(ic){ic.textContent="check";cp.title="Copied";cp.classList.add("done");setTimeout(function(){ic.textContent="content_copy";cp.title="Copy";cp.classList.remove("done")},1500)}}},true);
 function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
+  if(HIDEEMPTY&&!ed&&((/^(F|L|K|P)$/.test(k)&&(v===""||v==null))||k==="IMG"))return ""; /* 03.12 review: variant 3 overview hides empty rows (edit shows every field) */
   if(k==="I")return '<div class="epd-row epd-full epd-note">'+infoBox(x[1],v)+'</div>';
   if(k==="CMD")return '<div class="epd-row epd-full epd-note">'+cmdBox(v)+'</div>';
   if(k==="IMG")return '<div class="epd-row"><span class="epd-k">'+l+'</span><span class="epd-v"><div class="ep-img">No image</div></span></div>';
@@ -11272,6 +11273,7 @@ function hBars(seed,label,err){var b="";for(var i=0;i<24;i++){var v=20+((seed*31
   return '<div class="eph-flow"><div class="eph-bars">'+b+'</div><div class="eph-axis"><span>24 h ago</span><span>12 h</span><span>now</span></div><div class="eph-leg"><span><b></b>'+label+'</span>'+(err?'<span><b class="e"></b>Errors</span>':'')+'</div></div>'}
 function hAct(a){return hRows(a.map(function(x,k){return [x,"",hAgo(k+1)]}))}
 function hSevPills(al){var c={};al.forEach(function(a){c[a[1]]=(c[a[1]]||0)+1});return '<span class="eph-pills">'+[["critical","Critical"],["major","Major"],["minor","Minor"],["warning","Warning"]].filter(function(x){return c[x[0]]}).map(function(x){return '<span class="eg-tdchip eg-td-'+x[0]+'">'+c[x[0]]+' '+x[1]+'</span>'}).join("")+'</span>'}
+var HIDEEMPTY=false;function hDetails(r){HIDEEMPTY=true;try{return detailsD(r)}finally{HIDEEMPTY=false}}
 function hChip(t,k){return '<span class="eph-chip'+(k?' '+k:'')+'">'+t+'</span>'}
 function hSt(on){return on?tbStatus("ok","Active"):tbStatus("off","Inactive")}
 
@@ -11309,10 +11311,10 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
     cards=[hCard("Agents",hRows([["agent-kyiv-01",hSt(1)],["agent-lviv-02",hSt(1)],["agent-test",hSt(0)]]),""),hCard("Recent activity",hAct(["Application deployed","Agent connected"]),"Audit logs")]}
   else{cards=[hCard("Recent activity",hAct(["Updated","Created"]),"Audit logs")]}
   /* 03.12 review: side panel — the overview as rows with dividers, like Details (no tiles or cards) */
-  if(S.screen!=="page")return (st.length?hCard("Summary",hRows(st.map(function(x){return [x[0],'<span class="eph-rv'+(x[3]?' '+x[3]:'')+'">'+x[1]+'</span>',x[2]||""]})),"",'eph-row'):'')+cards.join("").replace(/epd-sec eph-card/g,'epd-sec eph-row')+detailsD(r);
+  if(S.screen!=="page")return hDetails(r)+(st.length?hCard("Summary",hRows(st.map(function(x){return [x[0],'<span class="eph-rv'+(x[3]?' '+x[3]:'')+'">'+x[1]+'</span>',x[2]||""]})),"",'eph-row'):'')+cards.join("").replace(/epd-sec eph-card/g,'epd-sec eph-row');
   var ov='<div class="eph-ov">'+(st.length?hStats(st):'')+'<div class="eph-grid">'+cards.join("")+'</div></div>';
   /* 03.12 review: on the full page all the entity info sits in a side card next to the overview, as rows (as in the Edge overview); no separate Details tab */
-  if(S.screen==="page")return '<div class="eph-pg"><div class="eph-main">'+ov+'</div><aside class="eph-side">'+detailsD(r)+'</aside></div>';
+  if(S.screen==="page")return '<div class="eph-pg"><div class="eph-main">'+ov+'</div><aside class="eph-side">'+hDetails(r)+'</aside></div>';
   return ov}
 
 
