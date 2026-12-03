@@ -256,7 +256,7 @@ function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(functi
   var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
 function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
 function fTabs(){return grpTabs("Overview",FGRP,[])}
-function TABS(){var v=V();return v==="h"?[["Overview",["Overview"]]].concat(E().tabs.map(function(n){return [n,[n]]})):v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
+function TABS(){var v=V();return v==="h"?[["Overview",["Overview"]]].concat(E().tabs.filter(function(n){return !(S.screen==="page"&&n==="Details")}).map(function(n){return [n,[n]]})):v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
 function HEAD(r,page){return V()==="h"?headH(r,page):V()==="d"?headD(r,page):headE(r,page)}
 /* review 27.11: C · Side nav — header and actions as in E, no summary strip, one flat list of sections (no group captions), details as rows */
 /* review 27.11: C nav — the main items stay flat; only related entities and technical info get a caption */
@@ -465,7 +465,8 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
     if(!on){if(bar)bar.remove();return}
     S.ptabs[S.pti]=snap();
     if(!bar){bar=document.createElement("div");bar.id="epPTabs";m.insertBefore(bar,m.firstChild)}
-    bar.innerHTML=S.ptabs.map(function(o,i){var t=title(o);return '<div class="ep-ptab'+(i===S.pti?' on':'')+'" data-pti="'+i+'" title="'+q(t)+'">'+mi(o.screen!=="page"?"list":(ICO[o.ent]||"article"))+'<span class="t">'+t+'</span><button class="ep-ptx" data-ptx="'+i+'" title="Close tab">'+mi("close")+'</button></div>'}).join("")}
+    bar.innerHTML=S.ptabs.map(function(o,i){var t=title(o);return '<div class="ep-ptab'+(i===S.pti?' on':'')+'" data-pti="'+i+'" title="'+q(t)+'">'+mi(o.screen!=="page"?"list":(ICO[o.ent]||"article"))+'<span class="t">'+t+'</span><button class="ep-ptx" data-ptx="'+i+'" title="Close tab">'+mi("close")+'</button></div>'}).join("")+
+      '<span class="ep-ptsp"></span><button class="ep-ptmore" data-ptmore title="Tab options">'+mi("more_vert")+'</button>'}
   var sh=show;show=function(){var r=sh.apply(this,arguments);try{render()}catch(e){}return r};
   function sw(i){S.ptabs[S.pti]=snap();S.pti=i;load(S.ptabs[i]);save();show()}
   document.addEventListener("click",function(ev){var t=ev.target;
@@ -474,6 +475,12 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
     var x=t.closest&&t.closest("[data-ptx]");if(x){ev.preventDefault();ev.stopPropagation();var i=+x.getAttribute("data-ptx");S.ptabs[S.pti]=snap();S.ptabs.splice(i,1);
       if(i<S.pti||S.pti>=S.ptabs.length)S.pti=Math.max(0,S.pti-(i<S.pti?1:0));if(S.pti>=S.ptabs.length)S.pti=S.ptabs.length-1;load(S.ptabs[S.pti]);save();show();return}
     var ad=t.closest&&t.closest("[data-ptadd]");if(ad){ev.preventDefault();ev.stopPropagation();ensure();S.ptabs[S.pti]=snap();var o2={ent:S.ent,row:0,screen:"list",gtab:"Details",sub:"",tab:0};S.ptabs.push(o2);S.pti=S.ptabs.length-1;load(o2);save();show();return}
+    var pm=t.closest&&t.closest("[data-ptmore]");if(pm){ev.preventDefault();ev.stopPropagation();var old=$(".ep-ptmenu");if(old){old.remove();return}
+      var r=pm.getBoundingClientRect(),m=document.createElement("div");m.className="ep-ptmenu";m.innerHTML='<button data-ptall="others">Close other tabs</button><button data-ptall="all">Close all tabs</button>';
+      m.style.top=(r.bottom+4)+"px";m.style.right=(innerWidth-r.right)+"px";document.body.appendChild(m);return}
+    var pa=t.closest&&t.closest("[data-ptall]");if(pa){ev.preventDefault();ev.stopPropagation();var md=pa.getAttribute("data-ptall");$(".ep-ptmenu").remove();
+      if(md==="others"){S.ptabs=[snap()];S.pti=0}else{S.ptabs=[];S.pti=0;S.screen="list";S.edit="0"}save();show();return}
+    if(!(t.closest&&t.closest(".ep-ptmenu"))){var om=$(".ep-ptmenu");if(om)om.remove()}
     var tb=t.closest&&t.closest("[data-pti]");if(tb){ev.preventDefault();ev.stopPropagation();var j=+tb.getAttribute("data-pti");if(j!==S.pti)sw(j)}},true);
   try{render()}catch(e){}
 })();
@@ -499,6 +506,7 @@ function headH(r,page){if(page)return "";var e=E();
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button></div></header>'}
 /* full page: status next to the name in the top bar, main action + ⋮ on its right */
 function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var on=V()==="h"&&S.screen==="page",st=$("#epTopH"),ac=$("#epTopA");
+  $(".tb-root").classList.toggle("ep-vhpage",on);
   if(!on){if(st)st.remove();if(ac)ac.remove();return}
   var r=rec(),bc=tools.querySelector(".tb-breadcrumb"),ai=$("#epAiTop");
   if(!st){st=document.createElement("div");st.id="epTopH";if(bc)bc.after(st);else tools.prepend(st)}
@@ -550,4 +558,7 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
   else if(k==="agentProfile"){st=[["Type",r.t||"—"],["Agents","3","2 online"],["Applications","2"]];
     cards=[hCard("Agents",hRows([["agent-kyiv-01",hSt(1)],["agent-lviv-02",hSt(1)],["agent-test",hSt(0)]]),""),hCard("Recent activity",hAct(["Application deployed","Agent connected"]),"Audit logs")]}
   else{cards=[hCard("Recent activity",hAct(["Updated","Created"]),"Audit logs")]}
-  return '<div class="eph-ov">'+(st.length?hStats(st):'')+'<div class="eph-grid">'+cards.join("")+'</div></div>'}
+  var ov='<div class="eph-ov">'+(st.length?hStats(st):'')+'<div class="eph-grid">'+cards.join("")+'</div></div>';
+  /* 03.12 review: on the full page all the entity info sits in a side card next to the overview, as rows (as in the Edge overview); no separate Details tab */
+  if(S.screen==="page")return '<div class="eph-pg"><div class="eph-main">'+ov+'</div><aside class="eph-side">'+detailsD(r)+'</aside></div>';
+  return ov}

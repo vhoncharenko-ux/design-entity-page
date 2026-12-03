@@ -1224,3 +1224,31 @@ html body .tb-root .epx-ln .n{padding-right:8px;text-align:right;color:#8c959f;u
 html body .tb-root .epx-ln .c{padding:0 16px 0 12px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-width:0}
 /* 03.12 review: light shadow under the side panel tab bar */
 html body .tb-root #egDrawer>.ep2-tabbar{position:relative;z-index:2;box-shadow:0 2px 4px -1px rgba(0,0,0,.08)}
+
+/* 03.12 review: H full page — overview + side card with every field as rows */
+html body .tb-root.ep-vh #epPage :is(.ep-body,.ep2-cbody):has(>.eph-pg){background:#f4f5f7!important;padding:16px!important;display:block!important}
+.eph-pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);gap:16px;align-items:start}
+.eph-pg .eph-ov{max-width:none!important;margin:0!important;padding:0!important}
+.eph-pg .eph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .tb-root .eph-side{position:sticky;top:0;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+html body .tb-root .eph-side>.epd-sec{margin:0!important;border:0!important;border-radius:0!important;max-width:none!important;width:auto!important;box-shadow:none!important;background:#fff!important}
+html body .tb-root .eph-side>.epd-sec+.epd-sec{border-top:1px solid rgba(0,0,0,.08)!important}
+html body .tb-root .eph-side>.epd-sec+.epd-sec::before{display:none!important}
+html body .tb-root .eph-side .epd-row{grid-template-columns:140px minmax(0,1fr)}
+html body .tb-root .eph-side .epd-k{flex:0 0 140px!important;width:140px!important;max-width:140px!important}
+@media (max-width:1180px){.eph-pg{grid-template-columns:1fr}.eph-side{position:static}}
+
+/* 03.12 review: page tabs — ⋮ at the end with Close other / Close all */
+#epPTabs .ep-ptsp{flex:1 1 auto}
+#epPTabs .ep-ptmore{all:unset;flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:4px;cursor:pointer;color:rgba(0,0,0,.6);margin:0 0 0 4px}
+#epPTabs .ep-ptmore:hover{background:rgba(0,0,0,.08)}
+#epPTabs .ep-ptmore .mat-icon{font-size:20px!important;width:20px!important;height:20px!important}
+.ep-ptmenu{position:fixed;z-index:2147483000;display:flex;flex-direction:column;min-width:180px;padding:8px 0;background:#fff;border-radius:4px;box-shadow:0 2px 4px -1px rgba(0,0,0,.2),0 4px 5px rgba(0,0,0,.14),0 1px 10px rgba(0,0,0,.12)}
+.ep-ptmenu button{all:unset;padding:0 16px;height:40px;display:flex;align-items:center;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+.ep-ptmenu button:hover{background:rgba(0,0,0,.04)}
+/* 03.12 review: variant 3 full page — tabs stuck to the header (one white block), content below on grey */
+html body .tb-root.ep-vhpage .tb-main-toolbar{border-bottom:0!important;box-shadow:none!important}
+html body .tb-root.ep-vhpage .eg-pagecard{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body .tb-root.ep-vhpage #epPage>.ep2-tabbar{background:#fff;border-bottom:1px solid rgba(0,0,0,.12)!important}
+html body .tb-root.ep-vhpage .eg-screen.on>.eg-fill{inset:0!important}
+html body .tb-root.ep-vhpage .eg-screen.on>.eg-fill>.tb-entity-table>.eg-pagecard{border-radius:0!important}
