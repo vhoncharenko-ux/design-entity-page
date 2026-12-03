@@ -1120,7 +1120,7 @@ html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.
 /* 03.12 review: full page — more vertical space between detail groups (24px) */
 html body .tb-root.ep-new.ep-new.ep-bodyc :is(#epPage,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.epf-card,.ep2-sec){margin-bottom:16px!important}
 html body .tb-root.ep-new.ep-new.ep-bodyc :is(#epPage,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.epf-card,.ep2-sec):last-child{margin-bottom:0!important}
-html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body{gap:24px!important}
+html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body{gap:6px!important}
 /* 03.12 review: Cards layout — tab tables on the full page edge to edge, no frame */
 html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe){padding:0!important}
 html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdtbl{border:0!important;border-radius:0!important}
@@ -1167,4 +1167,4 @@ html body .tb-root .tb-main-toolbar #egTitle.ep-t2 button.ep-tt2{display:inline-
 /* 03.12 review: Cards layout, full page — a full-width divider between detail groups */
 html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body{overflow-x:clip}
 html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body>.epd-sec+.epd-sec{position:relative;overflow:visible}
-html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body>.epd-sec+.epd-sec::before{content:"";position:absolute;top:-12px;left:-100vw;right:-100vw;height:1px;background:rgba(0,0,0,.12);pointer-events:none}
+html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body>.epd-sec+.epd-sec::before{content:"";position:absolute;top:-6px;left:-100vw;right:-100vw;height:6px;background:#f5f5f5;pointer-events:none} /* 03.12 review: grey 6px band, as between groups in the side panel */
