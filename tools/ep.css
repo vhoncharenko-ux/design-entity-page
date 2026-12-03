@@ -1307,3 +1307,6 @@ html body .tb-root.ep-vhpage.ep-new.ep-new #epPage :is(.ep-body,.ep2-cbody):has(
 
 /* 03.12 review: variant 3 side card shadow as in the Edge prototype (eg-sidecol card) */
 html body .tb-root .eph-side{box-shadow:0 8px 12px 0 rgba(11,17,51,.08)!important}
+/* 03.12 review: one shadow for every table header — the list header row and the tab-table header match the panel tab bar */
+html body .tb-root #egTable :is(mat-header-row,.mat-mdc-header-row){position:relative;z-index:2;box-shadow:0 2px 4px -1px rgba(0,0,0,.08)!important}
+html body .tb-root .eg-tdtbl thead th{position:sticky;top:0;z-index:2;box-shadow:0 2px 4px -1px rgba(0,0,0,.08)!important;background:#fff!important}
