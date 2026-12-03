@@ -539,7 +539,10 @@ function hAct(a){return hRows(a.map(function(x,k){return [x,"",hAgo(k+1)]}))}
 function hSevPills(al){var c={};al.forEach(function(a){c[a[1]]=(c[a[1]]||0)+1});return '<span class="eph-pills">'+[["critical","Critical"],["major","Major"],["minor","Minor"],["warning","Warning"]].filter(function(x){return c[x[0]]}).map(function(x){return '<span class="eg-tdchip eg-td-'+x[0]+'">'+c[x[0]]+' '+x[1]+'</span>'}).join("")+'</span>'}
 /* 03.12 review: the destructive action lives in a ⋮ next to the panel controls (full page: after the buttons) */
 function hDelMore(){var d=hAll().filter(function(a){return /^Delete/.test(a)});return d.length?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-delmore" title="More" data-menu="delH">'+mi("more_vert")+'</button>':''}
-var HIDEEMPTY=false;function hDetails(r){HIDEEMPTY=true;try{return detailsD(r)}finally{HIDEEMPTY=false}}
+var HIDEEMPTY=false;function hDetails(r){HIDEEMPTY=true;try{return detailsD(r)+(S.ent==="edge"?hEdgeConn(r):"")}finally{HIDEEMPTY=false}}
+function hEdgeConn(r){var on=((S.row||0)%2)===1;
+  return '<div class="epd-sec eph-conn"><div class="epd-sech"><span>Connection</span></div>'+
+    [["Status",on?tbStatus("ok","Active"):tbStatus("off","Inactive")],["Last connected",on?"Today, 09:47":"Nov 10, 08:12"],["Last disconnected",on?"Today, 09:46 <span class=\"eph-dim\">– offline 1 min</span>":"Today, 12:32 <span class=\"eph-dim\">– 2 h ago</span>"],["Sync",'Idle <span class="eph-dim">– last full sync 3 d ago</span>'],["Stats reporting","Uplink every 1 min, downlink every 10 min"]].map(function(x){return '<div class="epd-row"><span class="epd-k">'+x[0]+'</span><span class="epd-v">'+x[1]+'</span></div>'}).join("")+'</div>'}
 function hChip(t,k){return '<span class="eph-chip'+(k?' '+k:'')+'">'+t+'</span>'}
 function hSt(on){return on?tbStatus("ok","Active"):tbStatus("off","Inactive")}
 
@@ -566,8 +569,10 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
     cards=[hCard("Used by",hRows([[r.it||"Integration",tbStatus("warn","Pending")]]),""),hCard("Recent debug events",hRows([["Error","Cannot read property 'device_id'",hAgo(3)]]),"Events")]}
   else if(k==="calcField"){st=[["Last calculated",hAgo(1)],["Output key",r.key||"result"],["Errors · 24 h","0","","ok"],["Arguments",String((r.args||[]).length)]];
     cards=[hCard("Latest output",hRows([[r.key||"result","63.2 %",hAgo(1)]]),"",""),hCard("Arguments",hRows((r.args||[]).map(function(a){return [a[0],a[2]+' · '+a[3]]}),"No arguments"),""),hCard("Recent debug events",hRows([["Out",(r.key||"result")+": 63.2",hAgo(1)],["In","depth: 1.42",hAgo(1)]]),"Events")]}
-  else if(k==="edge"){var tot=(window.EDGE_ASG||EDGE_ASG).reduce(function(n,a){return n+a[2]},0);st=[["Status",i%2?"Active":"Inactive",i%2?"Connected":"Disconnected 2 h ago",i%2?"ok":"off"],["Last sync",hAgo(2)],["Pending downlinks",String(i%4)],["Assigned entities",String(tot)]];
-    cards=[hCard("Traffic",hEdgeTraffic(r,i),"",'eph-wide eph-trf'),hCard("Recent activity",hAct(["Synced","Rule chain assigned","Connected"]),"Audit logs")]}
+  else if(k==="edge"){var on=(i%2)===1;
+    /* 03.12 review (from the Edge management prototype): no tiles — connection facts live in the Details card; Traffic, then Activity */
+    st=[];
+    cards=[hCard("Traffic",hEdgeTraffic(r,i),"",'eph-wide eph-trf'),hCard("Activity",hEdgeActivity(r,i,on),"",'eph-wide eph-act')]}
   else if(k==="entityView"){st=[["Target entity",r.target||"—"],["Time window","Unlimited"],["Telemetry keys","3"],["Attribute keys","2"]];
     cards=[hCard("Latest telemetry",hRows([["cargoTemperature","-18.2",hAgo(1)],["doorOpen","false",hAgo(2)]]),"Latest telemetry"),hCard("Recent activity",hAct(["Keys updated","Created"]),"Audit logs")]}
   else if(k==="ota"){st=[["Version",r.v||"1"],["Type",r.t||"Firmware"],["Device profile",r.p||"—"],["Size",(r.size||"0")+" B"]];
@@ -620,11 +625,15 @@ function hEdgeTraffic(r,i){var on=(i%2)===1,seed=i*7+3,N=96;
     s+='<text x="'+(L+CW+8)+'" y="'+(T3+H3)+'" class="lb rt">retries</text>';
     [0,16,32,48,64,80].forEach(function(k){s+='<text x="'+x(k)+'" y="'+(HH-4)+'" class="ax" text-anchor="'+(k?'middle':'start')+'">'+clock(k)+'</text>'});s+='<text x="'+x(N-1)+'" y="'+(HH-4)+'" class="ax" text-anchor="end">now</text>';
     return '<svg class="eph-trsvg" viewBox="0 0 '+W+' '+HH+'" preserveAspectRatio="xMidYMid meet">'+s+'</svg>'}
+  function secEmpty(up){return '<div class="eph-trs eph-trempty"><div class="eph-trl"><div class="eph-trh"><span class="t">'+(up?"Uplink":"Downlink")+'</span><span class="s">'+(up?"Edge → cloud":"Cloud → edge")+'</span></div><span class="eph-vpill off">'+mi("cloud_off")+'Inactive</span>'+
+      '<div class="eph-trnow"><div class="big zero">—</div><div class="u">pending now</div></div><div class="eph-trtot"><div class="k">Last 24 hours</div><div class="row"><span>Delivered</span><b class="zero">0</b></div><div class="row"><span>Retries</span><b class="zero">0</b></div><div class="row"><span>Failed</span><b class="zero">0</b></div></div></div>'+
+      '<div class="eph-trr"><div class="eph-msempty"><b>No messages in the last 24 hours</b><span>The edge is inactive. Last data received today at 12:32.</span></div></div></div>'}
   function sec(d){var pill=!on?'<span class="eph-vpill off">'+mi("cloud_off")+'Inactive</span>':d.pend?'<span class="eph-vpill warn">'+mi("warning")+'Delayed</span>':'<span class="eph-vpill ok">'+mi("check_circle")+'All delivered</span>';
     return '<div class="eph-trs"><div class="eph-trl"><div class="eph-trh"><span class="t">'+(d.up?"Uplink":"Downlink")+'</span><span class="s">'+(d.up?"Edge → cloud":"Cloud → edge")+'</span></div>'+pill+
       '<div class="eph-trnow"><div class="big'+(d.pend?'':' zero')+'">'+fmt(d.pend)+'</div><div class="u">pending now</div>'+(d.pend?'<div class="tr">+'+fmt(Math.round(d.pend/(N-d.onset)*4))+'/h since '+clock(d.onset)+'</div>':'')+'</div>'+
       '<div class="eph-trtot"><div class="k">Last 24 hours</div><div class="row"><span>Delivered</span><b>'+fmt(d.del)+'</b></div><div class="row"><span>Retries</span><b class="'+(d.ret?'warn':'zero')+'">'+fmt(d.ret)+'</b></div><div class="row"><span>Failed</span><b class="zero">0</b></div></div></div>'+
       '<div class="eph-trr">'+chart(d)+'</div></div>'}
+  if(!on)return '<div class="eph-trf-in">'+secEmpty(true)+'<div class="eph-trdiv"></div>'+secEmpty(false)+'</div>'; /* 03.12 review: inactive edge — empty state, as in the Edge prototype */
   return '<div class="eph-trf-in">'+sec(dir(true))+'<div class="eph-trdiv"></div>'+sec(dir(false))+'</div>'}
 
 /* 03.12 review: preset names — the active one is spelled out next to 1 · 2 · 3; the Flat/Cards and entity switches follow it */
@@ -685,3 +694,13 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-reveal]");if(!b)return;ev.stopPropagation();var w=b.closest(".epk"),v=w&&w.querySelector(".epk-v");if(!v)return;
   var on=b.classList.toggle("on");v.textContent=on?v.getAttribute("data-secret"):"••••••••••••••••";b.title=on?"Hide":"Show";var ic=b.querySelector(".mat-icon");if(ic)ic.textContent=on?"visibility_off":"visibility"},true);
+
+/* 03.12 review: Edge Activity (Application logs | Notifications, Live), as in the Edge management prototype */
+var EDGELOGS=[["14:32:05.118","I","CloudStatsService","Reported cloud stats: added=127, pushed=104, tmpFailed=1, lag=1240"],["14:31:58.402","W","GrpcCloudEventUplinkSender","Uplink batch not acknowledged within 10s, retrying (attempt 2/10)"],["14:31:47.950","I","BaseGrpcClientManager","Uplink response received: 100 msgs acknowledged"],["14:31:05.007","I","CloudStatsService","Reported cloud stats: added=131, pushed=109, tmpFailed=2, lag=1197"],["14:30:42.981","I","BaseGrpcClientManager","Reconnected to cloud tb.example.com:7070"],["14:30:41.662","E","BaseGrpcClientManager","Stream error: UNAVAILABLE: io exception (connection reset by peer)"],["14:30:05.121","I","CloudStatsService","Reported cloud stats: added=126, pushed=118, tmpFailed=0, lag=1140"],["14:29:12.554","I","DownlinkMessageService","Processed downlink: 28 msgs (ATTRIBUTES_UPDATED, RPC_CALL)"]];
+var EDGENOTES=[["Today, 12:32","Edge disconnected","Edge was disconnected from the cloud"],["Today, 09:47","Edge connected","Edge is connected to the cloud"],["Yesterday, 18:20","Edge communication failure","Uplink batch not acknowledged within 10s"],["Nov 30, 08:12","Edge connected","Edge is connected to the cloud"]];
+function hEdgeActivity(r,i,on){var tab=S.eact||"logs",LV={I:["Info","off"],W:["Warn","warn"],E:["Error","err"]};
+  var head='<div class="eph-acth"><nav class="eph-acttabs"><a data-eact="logs" class="'+(tab==="logs"?'on':'')+'">Application logs</a><a data-eact="notes" class="'+(tab==="notes"?'on':'')+'">Notifications <b>'+EDGENOTES.length+'</b></a></nav><span class="flex-1"></span>'+(on?'<span class="eph-live"><i></i>Live</span>':'<span class="eph-live off"><i></i>Offline</span>')+'</div>';
+  var body=tab==="logs"?(on?'<table class="eph-logt"><thead><tr><th>Time</th><th>Level</th><th>Source</th><th>Message</th></tr></thead><tbody>'+EDGELOGS.map(function(l){var v=LV[l[1]];return '<tr><td class="t">'+l[0]+'</td><td><span class="eph-lv '+v[1]+'">'+v[0]+'</span></td><td class="src">'+l[2]+'</td><td class="msg">'+l[3]+'</td></tr>'}).join("")+'</tbody></table>':'<div class="eph-actempty"><b>No logs</b><span>The edge is inactive. Logs stream only while it is connected.</span></div>')
+    :'<table class="eph-logt"><thead><tr><th>Created time</th><th>Subject</th><th>Message</th></tr></thead><tbody>'+EDGENOTES.map(function(n){return '<tr><td class="t">'+n[0]+'</td><td>'+n[1]+'</td><td class="msg">'+n[2]+'</td></tr>'}).join("")+'</tbody></table>';
+  return head+'<div class="eph-actb">'+body+'</div>'}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("[data-eact]");if(!a)return;ev.stopPropagation();S.eact=a.getAttribute("data-eact");save();var c=a.closest(".eph-act");if(c){var on=((S.row||0)%2)===1;var tmp=document.createElement("div");tmp.innerHTML=hEdgeActivity(rec(),S.row||0,on);var h=c.querySelector(".eph-acth"),b=c.querySelector(".eph-actb");h.replaceWith(tmp.firstChild);b.replaceWith(tmp.firstChild)}},true);
