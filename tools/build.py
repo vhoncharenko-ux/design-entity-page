@@ -69,7 +69,7 @@ _a='set(!pd.classList.contains("pd-drw-on"))},true);'
 _b='if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on"))set(false)});'
 assert NAV.count(_a)==1 and NAV.count(_b)==1, 'ab patch anchors'
 NAV = NAV.replace(_a,'var on=!pd.classList.contains("pd-drw-on");egS().ab=on?1:0;egSave();set(on)},true);')
-NAV = NAV.replace(_b,'if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on")){egS().ab=0;egSave();set(false)}});\n  set(egS().ab!==0);')
+NAV = NAV.replace(_b,'if(ev.key==="Escape"&&pd.classList.contains("pd-drw-on")){egS().ab=0;egSave();set(false)}});\n  set(egS().ab===1); /* 03.12 review: Variants & modes closed by default; only the Entity window is open */')
 # review 27.11: no dock button to hide the platform navigation — it is always shown
 assert NAV.count('show(egS().nav!==0);')==1, 'nav show anchor'
 NAV = NAV.replace('show(egS().nav!==0);','show(true);')

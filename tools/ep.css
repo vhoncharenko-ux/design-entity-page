@@ -1333,3 +1333,5 @@ html body .tb-root .ep2-tabs>.ep2-moretab{margin-left:auto!important}
 html body .tb-root.ep-vh #egDrawer .eph-head{padding-bottom:4px!important}
 html body .tb-root.ep-vh #egDrawer .eph-bar{display:flex;align-items:center;gap:8px;padding:0 16px 8px!important}
 html body .tb-root.ep-vh #egDrawer .eph-bar .epe-more{width:28px!important;height:28px!important;padding:4px!important;display:inline-flex!important;align-items:center;justify-content:center}
+/* 03.12 review: one pill size in the variant 3 overview — statuses and severities are both 24px, 12/500 */
+html body .tb-root :is(.eph-ov,.eph-row,.eph-side) :is(.status,.eg-tdchip){height:24px!important;line-height:24px!important;padding:0 10px!important;border-radius:12px!important;font-size:12px!important;font-weight:500!important;letter-spacing:.25px!important;display:inline-flex!important;align-items:center;width:auto!important}
