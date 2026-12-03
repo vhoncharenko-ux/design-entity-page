@@ -283,7 +283,7 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
 function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av" data-ent="'+S.ent+'">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':'<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" target="_blank" rel="noopener" href="'+q(location.href.split('#')[0])+'#page">'+mi("tab")+'</a><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<div class="epd-acts">'+(page?'':'<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" href="javascript:void(0)" data-ptab-open>'+mi("tab")+'</a><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
@@ -450,3 +450,30 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
   var T=0,mo=new MutationObserver(function(){if(T)return;T=1;Promise.resolve().then(function(){T=0;try{run()}catch(e){}})});
   function arm(){var d=$("#egDrawer"),pc=$('.eg-screen[data-eg="page"] .eg-pagecard'),l=$('.eg-screen[data-eg="list"]');[d,pc,l].forEach(function(x){if(x)mo.observe(x,{childList:true,subtree:true})});run()}
   if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
+
+/* 03.12 review: multi-page view — "Open in a new tab" adds a browser-like page tab above the header; tabs switch between pages, + adds a page, × closes */
+(function(){
+  var ICO={device:"devices_other",asset:"domain",edge:"router",customer:"supervisor_account",user:"account_circle",entityView:"view_quilt",deviceProfile:"memory",assetProfile:"domain",integration:"input",converter:"transform",calcField:"functions",role:"security",ota:"system_update",resource:"folder",jsResource:"javascript",agentProfile:"smart_toy"};
+  var KEYS=["ent","row","screen","gtab","sub","tab"];
+  function snap(){var o={};KEYS.forEach(function(k){o[k]=S[k]});return o}
+  function load(o){KEYS.forEach(function(k){if(o[k]!==undefined)S[k]=o[k]});S.edit="0";S.editSec=-1;S.dEdit=false}
+  function title(o){var e=ENT[o.ent];if(!e)return "Page";if(o.screen!=="page")return e.title;var r=e.rows[o.row]||e.rows[0];return r?r.n:e.name}
+  function ensure(){if(!S.ptabs||!S.ptabs.length){S.ptabs=[snap()];S.pti=0}}
+  function render(){var m=document.querySelector(".tb-main");if(!m)return;var bar=document.getElementById("epPTabs"),on=S.ptabs&&S.ptabs.length>1;
+    document.querySelector(".tb-root").classList.toggle("ep-ptabs",!!on);
+    if(!on){if(bar)bar.remove();return}
+    S.ptabs[S.pti]=snap();
+    if(!bar){bar=document.createElement("div");bar.id="epPTabs";m.insertBefore(bar,m.firstChild)}
+    bar.innerHTML=S.ptabs.map(function(o,i){var t=title(o);return '<div class="ep-ptab'+(i===S.pti?' on':'')+'" data-pti="'+i+'" title="'+q(t)+'">'+mi(o.screen!=="page"?"list":(ICO[o.ent]||"article"))+'<span class="t">'+t+'</span><button class="ep-ptx" data-ptx="'+i+'" title="Close tab">'+mi("close")+'</button></div>'}).join("")+
+      '<button class="ep-ptadd" data-ptadd title="New tab">'+mi("add")+'</button>'}
+  var sh=show;show=function(){var r=sh.apply(this,arguments);try{render()}catch(e){}return r};
+  function sw(i){S.ptabs[S.pti]=snap();S.pti=i;load(S.ptabs[i]);save();show()}
+  document.addEventListener("click",function(ev){var t=ev.target;
+    var op=t.closest&&t.closest("[data-ptab-open]");if(op){ev.preventDefault();ev.stopPropagation();ensure();S.ptabs[S.pti]=snap();
+      var o=snap();o.screen="page";S.ptabs.push(o);S.pti=S.ptabs.length-1;load(o);save();show();return}
+    var x=t.closest&&t.closest("[data-ptx]");if(x){ev.preventDefault();ev.stopPropagation();var i=+x.getAttribute("data-ptx");S.ptabs[S.pti]=snap();S.ptabs.splice(i,1);
+      if(i<S.pti||S.pti>=S.ptabs.length)S.pti=Math.max(0,S.pti-(i<S.pti?1:0));if(S.pti>=S.ptabs.length)S.pti=S.ptabs.length-1;load(S.ptabs[S.pti]);save();show();return}
+    var ad=t.closest&&t.closest("[data-ptadd]");if(ad){ev.preventDefault();ev.stopPropagation();ensure();S.ptabs[S.pti]=snap();var o2={ent:S.ent,row:0,screen:"list",gtab:"Details",sub:"",tab:0};S.ptabs.push(o2);S.pti=S.ptabs.length-1;load(o2);save();show();return}
+    var tb=t.closest&&t.closest("[data-pti]");if(tb){ev.preventDefault();ev.stopPropagation();var j=+tb.getAttribute("data-pti");if(j!==S.pti)sw(j)}},true);
+  try{render()}catch(e){}
+})();

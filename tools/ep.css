@@ -1078,3 +1078,38 @@ html body .tb-root .epd-sec.editing .epd-dbg .mat-icon{color:#00695c}
 
 /* 03.12 review: Cancel/Save footer — bottom padding equals the top */
 html body .tb-root .epd-sfoot{padding-bottom:12px!important}
+
+/* 03.12 review: tab tables — white header; row selection with checkboxes; list vs details selection exclude each other */
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl th{background:#fff!important}
+html body .tb-root .eg-tdtbl .eg-tdcb{cursor:pointer}
+html body .tb-root .eg-tdbox{position:relative;transition:background .12s,border-color .12s}
+html body .tb-root .eg-tdbox.on,html body .tb-root .eg-tdbox.ind{background:#00695c;border-color:#00695c}
+html body .tb-root .eg-tdbox.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body .tb-root .eg-tdbox.ind::after{content:"";position:absolute;left:2px;right:2px;top:6px;height:2px;background:#fff}
+html body .tb-root .eg-tdhead{position:relative}
+html body .tb-root .ep-tdselbar{font-size:14px;padding:0 8px 0 16px}
+html body .tb-root.ep-lsel .eg-tdtbl .eg-tdcb{cursor:default;pointer-events:none}
+html body .tb-root.ep-lsel .eg-tdtbl .eg-tdbox{opacity:.38}
+html body .tb-root.ep-dsel #egTable :is(mat-checkbox,.mat-column-select,.mdc-checkbox){pointer-events:none;cursor:default}
+html body .tb-root.ep-dsel #egTable :is(mat-checkbox,.mdc-checkbox,.mat-mdc-checkbox){opacity:.38}
+
+/* 03.12 review: selection bar — no rise-in animation, square corners */
+html body .tb-root .ep-selbar{animation:none!important;border-radius:0!important}
+/* 03.12 review: multi-page view — browser-like page tabs above the header */
+#epPTabs{flex:none;display:flex;align-items:flex-end;gap:2px;height:40px;padding:6px 8px 0;background:#eef0f1;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#epPTabs::-webkit-scrollbar{display:none}
+#epPTabs .ep-ptab{position:relative;flex:0 1 220px;min-width:96px;height:34px;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;border-radius:8px 8px 0 0;cursor:pointer;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.7);box-sizing:border-box;user-select:none}
+#epPTabs .ep-ptab:hover:not(.on){background:rgba(0,0,0,.05)}
+#epPTabs .ep-ptab.on{background:#fff;color:rgba(0,0,0,.87);font-weight:500}
+#epPTabs .ep-ptab:not(.on):not(:hover)+.ep-ptab:not(.on):not(:hover)::before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:1px;background:rgba(0,0,0,.16)}
+#epPTabs .ep-ptab>.mat-icon{flex:none;font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.54)}
+#epPTabs .ep-ptab.on>.mat-icon{color:#00695c}
+#epPTabs .ep-ptab .t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#epPTabs .ep-ptx,#epPTabs .ep-ptadd{all:unset;flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;cursor:pointer;color:rgba(0,0,0,.54)}
+#epPTabs .ep-ptx:hover,#epPTabs .ep-ptadd:hover{background:rgba(0,0,0,.08)}
+#epPTabs .ep-ptx .mat-icon{font-size:16px!important;width:16px!important;height:16px!important}
+#epPTabs .ep-ptadd{width:28px;height:28px;margin:0 0 3px 4px}
+#epPTabs .ep-ptadd .mat-icon{font-size:20px!important;width:20px!important;height:20px!important}
+
+/* 03.12 review: side menu items square (the global 4px button radius skipped them) */
+html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button,html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple),html body .tb-root tb-side-menu a.mdc-button.mdc-button{border-radius:0!important}

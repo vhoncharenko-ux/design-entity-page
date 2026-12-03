@@ -415,6 +415,23 @@ function selBar(){var tb=$('.eg-screen[data-eg="list"] .mat-mdc-table-toolbar');
   if(!bar){tb.insertAdjacentHTML("beforeend",'<div class="ep-selbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=$(".ep-selbar",tb)}
   $(".ep-selt",bar).textContent=lbl}
 document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#egTable mat-checkbox"))setTimeout(selBar,0)});
+/* 03.12 review: row selection in the tab tables (details side); list selection and details selection exclude each other */
+function tdSel(fr){var n=fr.querySelectorAll("tbody tr.ep-tdchk").length,all=fr.querySelectorAll("tbody tr").length,hd=fr.querySelector(".eg-tdhead"),bar=hd&&hd.querySelector(".ep-tdselbar");
+  var hb=fr.querySelector("thead .eg-tdbox");if(hb){hb.classList.toggle("on",n>0&&n===all);hb.classList.toggle("ind",n>0&&n<all)}
+  if(!hd)return;if(!n){if(bar)bar.remove();return}
+  if(!bar){hd.insertAdjacentHTML("beforeend",'<div class="ep-selbar ep-tdselbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=hd.querySelector(".ep-tdselbar")}
+  bar.querySelector(".ep-selt").textContent=n+" selected"}
+function selSync(){var root=$(".tb-root");if(!root)return;
+  root.classList.toggle("ep-lsel",$$("#egTable mat-row.eg-rowchk").length>0);
+  root.classList.toggle("ep-dsel",$$(":is(#egDrawer,#epPage) .eg-tdtbl tbody tr.ep-tdchk").length>0)}
+document.addEventListener("click",function(ev){var t=ev.target,root=$(".tb-root");
+  if(root&&root.classList.contains("ep-dsel")&&t.closest&&t.closest("#egTable mat-checkbox,#egTable .mat-column-select")){ev.preventDefault();ev.stopPropagation();return}
+  var cb=t.closest&&t.closest(".eg-tdtbl .eg-tdcb");
+  if(cb){ev.stopPropagation();if(root&&root.classList.contains("ep-lsel"))return;var fr=cb.closest(".eg-tdframe"),rows=fr.querySelectorAll("tbody tr");
+    if(cb.closest("thead")){var on=fr.querySelectorAll("tbody tr.ep-tdchk").length<rows.length;[].forEach.call(rows,function(r){r.classList.toggle("ep-tdchk",on);var b=r.querySelector(".eg-tdbox");if(b)b.classList.toggle("on",on)})}
+    else{var tr=cb.closest("tr"),on2=!tr.classList.contains("ep-tdchk");tr.classList.toggle("ep-tdchk",on2);var bx=tr.querySelector(".eg-tdbox");if(bx)bx.classList.toggle("on",on2)}
+    tdSel(fr);selSync();return}
+  setTimeout(selSync,0)},true);
 /* review 02.12: information items of the platform panels — info notes, dark command blocks, image placeholders */
 function infoBox(t,v){return '<div class="ep-info">'+mi("info_outline")+'<div>'+(t?'<b>'+t+'</b><br>':'')+v+'</div></div>'}
 function cmdBox(v){return '<div class="ep-cmd"><button class="mdc-button ep-cmdcopy" title="Copy">'+mi("content_copy")+'<span>Copy</span></button><pre>'+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre></div>'}

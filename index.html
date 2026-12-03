@@ -9657,6 +9657,41 @@ html body .tb-root .epd-sec.editing .epd-dbg .mat-icon{color:#00695c}
 
 /* 03.12 review: Cancel/Save footer — bottom padding equals the top */
 html body .tb-root .epd-sfoot{padding-bottom:12px!important}
+
+/* 03.12 review: tab tables — white header; row selection with checkboxes; list vs details selection exclude each other */
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl th{background:#fff!important}
+html body .tb-root .eg-tdtbl .eg-tdcb{cursor:pointer}
+html body .tb-root .eg-tdbox{position:relative;transition:background .12s,border-color .12s}
+html body .tb-root .eg-tdbox.on,html body .tb-root .eg-tdbox.ind{background:#00695c;border-color:#00695c}
+html body .tb-root .eg-tdbox.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body .tb-root .eg-tdbox.ind::after{content:"";position:absolute;left:2px;right:2px;top:6px;height:2px;background:#fff}
+html body .tb-root .eg-tdhead{position:relative}
+html body .tb-root .ep-tdselbar{font-size:14px;padding:0 8px 0 16px}
+html body .tb-root.ep-lsel .eg-tdtbl .eg-tdcb{cursor:default;pointer-events:none}
+html body .tb-root.ep-lsel .eg-tdtbl .eg-tdbox{opacity:.38}
+html body .tb-root.ep-dsel #egTable :is(mat-checkbox,.mat-column-select,.mdc-checkbox){pointer-events:none;cursor:default}
+html body .tb-root.ep-dsel #egTable :is(mat-checkbox,.mdc-checkbox,.mat-mdc-checkbox){opacity:.38}
+
+/* 03.12 review: selection bar — no rise-in animation, square corners */
+html body .tb-root .ep-selbar{animation:none!important;border-radius:0!important}
+/* 03.12 review: multi-page view — browser-like page tabs above the header */
+#epPTabs{flex:none;display:flex;align-items:flex-end;gap:2px;height:40px;padding:6px 8px 0;background:#eef0f1;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#epPTabs::-webkit-scrollbar{display:none}
+#epPTabs .ep-ptab{position:relative;flex:0 1 220px;min-width:96px;height:34px;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;border-radius:8px 8px 0 0;cursor:pointer;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.7);box-sizing:border-box;user-select:none}
+#epPTabs .ep-ptab:hover:not(.on){background:rgba(0,0,0,.05)}
+#epPTabs .ep-ptab.on{background:#fff;color:rgba(0,0,0,.87);font-weight:500}
+#epPTabs .ep-ptab:not(.on):not(:hover)+.ep-ptab:not(.on):not(:hover)::before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:1px;background:rgba(0,0,0,.16)}
+#epPTabs .ep-ptab>.mat-icon{flex:none;font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.54)}
+#epPTabs .ep-ptab.on>.mat-icon{color:#00695c}
+#epPTabs .ep-ptab .t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#epPTabs .ep-ptx,#epPTabs .ep-ptadd{all:unset;flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;cursor:pointer;color:rgba(0,0,0,.54)}
+#epPTabs .ep-ptx:hover,#epPTabs .ep-ptadd:hover{background:rgba(0,0,0,.08)}
+#epPTabs .ep-ptx .mat-icon{font-size:16px!important;width:16px!important;height:16px!important}
+#epPTabs .ep-ptadd{width:28px;height:28px;margin:0 0 3px 4px}
+#epPTabs .ep-ptadd .mat-icon{font-size:20px!important;width:20px!important;height:20px!important}
+
+/* 03.12 review: side menu items square (the global 4px button radius skipped them) */
+html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button,html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple),html body .tb-root tb-side-menu a.mdc-button.mdc-button{border-radius:0!important}
 </style>
 </head>
 <body>
@@ -10768,7 +10803,7 @@ function menuE(){var bar=barActs(),hid=window.__epBarHid||[],it=[];
 function headE(r,page){var e=E(),bar=barActs();
   return '<header class="epd-head epe-head">'+(page?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep2-back" title="Back to '+e.title.toLowerCase()+'" data-ep="back">'+mi("arrow_back")+'</button>':'')+
     '<span class="epd-av" data-ent="'+S.ent+'">'+mi(EICON[S.ent]||"category")+'</span><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+(page?'':'<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" target="_blank" rel="noopener" href="'+q(location.href.split('#')[0])+'#page">'+mi("tab")+'</a><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
+    '<div class="epd-acts">'+(page?'':'<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" href="javascript:void(0)" data-ptab-open>'+mi("tab")+'</a><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>')+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Go to help page">'+mi("help")+'</button>'+
     (page?'':'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button>')+'</div></header>'+
     '<div class="epe-bar'+(page?' epe-page':'')+'">'+bar.map(function(a,i){var ic=micon(a);return '<button class="mdc-button '+(i===0&&BARFILL[S.ent]?'mdc-button--unelevated':'mdc-button--outlined')+' epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'">'+(ic?icon(ic):'')+'<span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+
@@ -10935,6 +10970,33 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
   var T=0,mo=new MutationObserver(function(){if(T)return;T=1;Promise.resolve().then(function(){T=0;try{run()}catch(e){}})});
   function arm(){var d=$("#egDrawer"),pc=$('.eg-screen[data-eg="page"] .eg-pagecard'),l=$('.eg-screen[data-eg="list"]');[d,pc,l].forEach(function(x){if(x)mo.observe(x,{childList:true,subtree:true})});run()}
   if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
+
+/* 03.12 review: multi-page view — "Open in a new tab" adds a browser-like page tab above the header; tabs switch between pages, + adds a page, × closes */
+(function(){
+  var ICO={device:"devices_other",asset:"domain",edge:"router",customer:"supervisor_account",user:"account_circle",entityView:"view_quilt",deviceProfile:"memory",assetProfile:"domain",integration:"input",converter:"transform",calcField:"functions",role:"security",ota:"system_update",resource:"folder",jsResource:"javascript",agentProfile:"smart_toy"};
+  var KEYS=["ent","row","screen","gtab","sub","tab"];
+  function snap(){var o={};KEYS.forEach(function(k){o[k]=S[k]});return o}
+  function load(o){KEYS.forEach(function(k){if(o[k]!==undefined)S[k]=o[k]});S.edit="0";S.editSec=-1;S.dEdit=false}
+  function title(o){var e=ENT[o.ent];if(!e)return "Page";if(o.screen!=="page")return e.title;var r=e.rows[o.row]||e.rows[0];return r?r.n:e.name}
+  function ensure(){if(!S.ptabs||!S.ptabs.length){S.ptabs=[snap()];S.pti=0}}
+  function render(){var m=document.querySelector(".tb-main");if(!m)return;var bar=document.getElementById("epPTabs"),on=S.ptabs&&S.ptabs.length>1;
+    document.querySelector(".tb-root").classList.toggle("ep-ptabs",!!on);
+    if(!on){if(bar)bar.remove();return}
+    S.ptabs[S.pti]=snap();
+    if(!bar){bar=document.createElement("div");bar.id="epPTabs";m.insertBefore(bar,m.firstChild)}
+    bar.innerHTML=S.ptabs.map(function(o,i){var t=title(o);return '<div class="ep-ptab'+(i===S.pti?' on':'')+'" data-pti="'+i+'" title="'+q(t)+'">'+mi(o.screen!=="page"?"list":(ICO[o.ent]||"article"))+'<span class="t">'+t+'</span><button class="ep-ptx" data-ptx="'+i+'" title="Close tab">'+mi("close")+'</button></div>'}).join("")+
+      '<button class="ep-ptadd" data-ptadd title="New tab">'+mi("add")+'</button>'}
+  var sh=show;show=function(){var r=sh.apply(this,arguments);try{render()}catch(e){}return r};
+  function sw(i){S.ptabs[S.pti]=snap();S.pti=i;load(S.ptabs[i]);save();show()}
+  document.addEventListener("click",function(ev){var t=ev.target;
+    var op=t.closest&&t.closest("[data-ptab-open]");if(op){ev.preventDefault();ev.stopPropagation();ensure();S.ptabs[S.pti]=snap();
+      var o=snap();o.screen="page";S.ptabs.push(o);S.pti=S.ptabs.length-1;load(o);save();show();return}
+    var x=t.closest&&t.closest("[data-ptx]");if(x){ev.preventDefault();ev.stopPropagation();var i=+x.getAttribute("data-ptx");S.ptabs[S.pti]=snap();S.ptabs.splice(i,1);
+      if(i<S.pti||S.pti>=S.ptabs.length)S.pti=Math.max(0,S.pti-(i<S.pti?1:0));if(S.pti>=S.ptabs.length)S.pti=S.ptabs.length-1;load(S.ptabs[S.pti]);save();show();return}
+    var ad=t.closest&&t.closest("[data-ptadd]");if(ad){ev.preventDefault();ev.stopPropagation();ensure();S.ptabs[S.pti]=snap();var o2={ent:S.ent,row:0,screen:"list",gtab:"Details",sub:"",tab:0};S.ptabs.push(o2);S.pti=S.ptabs.length-1;load(o2);save();show();return}
+    var tb=t.closest&&t.closest("[data-pti]");if(tb){ev.preventDefault();ev.stopPropagation();var j=+tb.getAttribute("data-pti");if(j!==S.pti)sw(j)}},true);
+  try{render()}catch(e){}
+})();
 
 
 /* ================================================================
@@ -11262,6 +11324,23 @@ function selBar(){var tb=$('.eg-screen[data-eg="list"] .mat-mdc-table-toolbar');
   if(!bar){tb.insertAdjacentHTML("beforeend",'<div class="ep-selbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=$(".ep-selbar",tb)}
   $(".ep-selt",bar).textContent=lbl}
 document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#egTable mat-checkbox"))setTimeout(selBar,0)});
+/* 03.12 review: row selection in the tab tables (details side); list selection and details selection exclude each other */
+function tdSel(fr){var n=fr.querySelectorAll("tbody tr.ep-tdchk").length,all=fr.querySelectorAll("tbody tr").length,hd=fr.querySelector(".eg-tdhead"),bar=hd&&hd.querySelector(".ep-tdselbar");
+  var hb=fr.querySelector("thead .eg-tdbox");if(hb){hb.classList.toggle("on",n>0&&n===all);hb.classList.toggle("ind",n>0&&n<all)}
+  if(!hd)return;if(!n){if(bar)bar.remove();return}
+  if(!bar){hd.insertAdjacentHTML("beforeend",'<div class="ep-selbar ep-tdselbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=hd.querySelector(".ep-tdselbar")}
+  bar.querySelector(".ep-selt").textContent=n+" selected"}
+function selSync(){var root=$(".tb-root");if(!root)return;
+  root.classList.toggle("ep-lsel",$$("#egTable mat-row.eg-rowchk").length>0);
+  root.classList.toggle("ep-dsel",$$(":is(#egDrawer,#epPage) .eg-tdtbl tbody tr.ep-tdchk").length>0)}
+document.addEventListener("click",function(ev){var t=ev.target,root=$(".tb-root");
+  if(root&&root.classList.contains("ep-dsel")&&t.closest&&t.closest("#egTable mat-checkbox,#egTable .mat-column-select")){ev.preventDefault();ev.stopPropagation();return}
+  var cb=t.closest&&t.closest(".eg-tdtbl .eg-tdcb");
+  if(cb){ev.stopPropagation();if(root&&root.classList.contains("ep-lsel"))return;var fr=cb.closest(".eg-tdframe"),rows=fr.querySelectorAll("tbody tr");
+    if(cb.closest("thead")){var on=fr.querySelectorAll("tbody tr.ep-tdchk").length<rows.length;[].forEach.call(rows,function(r){r.classList.toggle("ep-tdchk",on);var b=r.querySelector(".eg-tdbox");if(b)b.classList.toggle("on",on)})}
+    else{var tr=cb.closest("tr"),on2=!tr.classList.contains("ep-tdchk");tr.classList.toggle("ep-tdchk",on2);var bx=tr.querySelector(".eg-tdbox");if(bx)bx.classList.toggle("on",on2)}
+    tdSel(fr);selSync();return}
+  setTimeout(selSync,0)},true);
 /* review 02.12: information items of the platform panels — info notes, dark command blocks, image placeholders */
 function infoBox(t,v){return '<div class="ep-info">'+mi("info_outline")+'<div>'+(t?'<b>'+t+'</b><br>':'')+v+'</div></div>'}
 function cmdBox(v){return '<div class="ep-cmd"><button class="mdc-button ep-cmdcopy" title="Copy">'+mi("content_copy")+'<span>Copy</span></button><pre>'+String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre></div>'}
