@@ -1067,3 +1067,11 @@ html body .tb-root .epx-gut{align-self:stretch}
 /* 03.12 review: cards 8px apart (was 12) */
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec,.ep2-subs){margin-bottom:8px!important}
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec):last-child{margin-bottom:0!important}
+
+/* 03.12 debug configuration (platform: debug strategy button, "Failures" / "All messages") */
+html body .tb-root .epd-dbg{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 10px;border-radius:16px;border:1px solid rgba(0,0,0,.12);background:rgba(0,0,0,.04);font:500 14px/20px Roboto,sans-serif;letter-spacing:.25px;color:rgba(0,0,0,.76);cursor:pointer}
+html body .tb-root .epd-dbg .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.54)}
+html body .tb-root .epd-dbg:not(.ro):hover{background:rgba(0,0,0,.08)}
+html body .tb-root .epd-dbg.ro{cursor:default;color:rgba(0,0,0,.6)}
+html body .tb-root .epx-ed ~ * .epd-dbg,html body .tb-root .epd-sec.editing .epd-dbg{border-color:#00695c;color:#00695c;background:rgba(0,105,92,.06)}
+html body .tb-root .epd-sec.editing .epd-dbg .mat-icon{color:#00695c}

@@ -196,6 +196,7 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   if(k==="SEG"&&x[2]&&x[2].indexOf("TBEL")>=0)return ""; /* 03.12: the script language lives in the code window header */
   if(k==="SEG"){l=segLabel(x);val=ed?'<div class="tb-toggle-header">'+v.map(function(o){return '<span class="tb-toggle'+(o===x[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>':x[3]}
   else if(k==="X")return '<div class="epd-row epd-full epd-xrow">'+codeBox(x,ed)+'</div>';
+  else if(k==="DBG"){val='<button class="epd-dbg'+(ed?'':' ro')+'"'+(ed?'':' tabindex="-1"')+' title="Debug configuration">'+mi("bug_report")+'<span>'+v+'</span></button>'}
   else if(k==="KEYS"){val='<div class="ep-chips epd-keys'+(ed?' ed':'')+'">'+(v||[]).map(function(o){return '<span class="epd-kchip">'+o+(ed?mi("cancel"):'')+'</span>'}).join("")+(ed?'<input class="epd-kadd" placeholder="Add">':'')+'</div>'}
   else if(k==="PERM"){l="Operations";val='<div class="ep-chips">'+(v||[]).map(function(o){return '<span class="ep-opchip epd-chip">'+o+'</span>'}).join("")+'</div>'}
   else if(ed&&k==="T")val=swHtml("",v).replace(' dis"','"');
@@ -205,7 +206,7 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   else if(k==="P")val="••••••••";
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
-  var hint=((k==="F"||k==="KEYS")&&x[3])?'<span class="epd-hint">'+x[3]+'</span>':'';
+  var hint=((k==="F"||k==="KEYS"||k==="DBG")&&x[3])?'<span class="epd-hint">'+x[3]+'</span>':'';
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+(hint?' epd-hrow':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+hint+'</span><span class="epd-v">'+val+'</span></div>'}
 function detailsD(r){return detailsSecs(r).join("")}
 function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
