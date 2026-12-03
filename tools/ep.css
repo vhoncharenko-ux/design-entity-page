@@ -1439,3 +1439,26 @@ html body .tb-root.ep-vh #epPage>.eph-pbar{flex:0 0 auto!important;min-height:48
 /* 03.12 review: Manage entities full-page table — no frame */
 html body .tb-root.ep-new.ep-new #epPage .eph-asgbody :is(.ep-asg,.ep-asgmain,.eg-tdframe,.eg-tdframe>.eg-tdtbl){border:0!important;border-radius:0!important;box-shadow:none!important}
 html body .tb-root.ep-new.ep-new #epPage .eph-asgbody .ep-asgmain{padding:0!important}
+
+/* 03.12 review: Manage entities full page — divider under the top bar */
+html body .tb-root.ep-asgpage .tb-main-toolbar{border-bottom:1px solid rgba(0,0,0,.12)!important}
+#epGrpBack{width:40px!important;height:40px!important;padding:8px!important;margin:0 4px 0 -8px;display:inline-flex!important;align-items:center;justify-content:center;flex:none;align-self:center}
+#epGrpBack .mat-icon{color:rgba(0,0,0,.76)}
+
+/* 03.12 review: key / secret rows — masked value, eye and copy at the end of the row */
+html body .tb-root .epd-v:has(>.epk){display:block!important;min-width:0}
+.epk{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+.epk .epk-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.epk .epk-acts{display:flex;align-items:center;gap:0;margin-left:auto;flex:none}
+.epk .epk-acts .mdc-icon-button{width:32px!important;height:32px!important;padding:6px!important;display:inline-flex!important;align-items:center;justify-content:center}
+.epk .epk-acts .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)}
+/* 03.12 review: list toolbar — tighter buttons, Add group 32px high */
+html body .tb-root.ep-new #epTbRight .ep-addgrp{margin-right:8px!important;height:32px!important;min-height:32px!important}
+html body .tb-root.ep-new #epTbRight .ep-addbtn{margin-left:0!important}
+html body .tb-root.ep-new #epTbRight>.mdc-icon-button{margin-right:4px}
+
+/* 03.12 review: Manage entities full page — the table itself keeps its frame (only the outer box has none) */
+html body .tb-root.ep-new.ep-new #epPage .eph-asgbody .eg-tdframe>.eg-tdtbl{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:auto}
+
+/* 03.12 review: narrow traffic summary — three items in a row: title + status | pending now | last 24 h */
+@container (max-width:720px){.eph-trl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(150px,180px)!important;grid-template-rows:auto auto;column-gap:16px!important;row-gap:8px!important}.eph-trl>.eph-trh{grid-column:1!important;grid-row:1!important}.eph-trl>.eph-vpill{grid-column:1!important;grid-row:2!important}.eph-trl>.eph-trnow{grid-column:2!important;grid-row:1/span 2!important;align-self:center}.eph-trl>.eph-trtot{grid-column:3!important;grid-row:1/span 2!important}}

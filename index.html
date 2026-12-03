@@ -10018,6 +10018,29 @@ html body .tb-root.ep-vh #epPage>.eph-pbar{flex:0 0 auto!important;min-height:48
 /* 03.12 review: Manage entities full-page table — no frame */
 html body .tb-root.ep-new.ep-new #epPage .eph-asgbody :is(.ep-asg,.ep-asgmain,.eg-tdframe,.eg-tdframe>.eg-tdtbl){border:0!important;border-radius:0!important;box-shadow:none!important}
 html body .tb-root.ep-new.ep-new #epPage .eph-asgbody .ep-asgmain{padding:0!important}
+
+/* 03.12 review: Manage entities full page — divider under the top bar */
+html body .tb-root.ep-asgpage .tb-main-toolbar{border-bottom:1px solid rgba(0,0,0,.12)!important}
+#epGrpBack{width:40px!important;height:40px!important;padding:8px!important;margin:0 4px 0 -8px;display:inline-flex!important;align-items:center;justify-content:center;flex:none;align-self:center}
+#epGrpBack .mat-icon{color:rgba(0,0,0,.76)}
+
+/* 03.12 review: key / secret rows — masked value, eye and copy at the end of the row */
+html body .tb-root .epd-v:has(>.epk){display:block!important;min-width:0}
+.epk{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+.epk .epk-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.epk .epk-acts{display:flex;align-items:center;gap:0;margin-left:auto;flex:none}
+.epk .epk-acts .mdc-icon-button{width:32px!important;height:32px!important;padding:6px!important;display:inline-flex!important;align-items:center;justify-content:center}
+.epk .epk-acts .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)}
+/* 03.12 review: list toolbar — tighter buttons, Add group 32px high */
+html body .tb-root.ep-new #epTbRight .ep-addgrp{margin-right:8px!important;height:32px!important;min-height:32px!important}
+html body .tb-root.ep-new #epTbRight .ep-addbtn{margin-left:0!important}
+html body .tb-root.ep-new #epTbRight>.mdc-icon-button{margin-right:4px}
+
+/* 03.12 review: Manage entities full page — the table itself keeps its frame (only the outer box has none) */
+html body .tb-root.ep-new.ep-new #epPage .eph-asgbody .eg-tdframe>.eg-tdtbl{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;overflow:auto}
+
+/* 03.12 review: narrow traffic summary — three items in a row: title + status | pending now | last 24 h */
+@container (max-width:720px){.eph-trl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(150px,180px)!important;grid-template-rows:auto auto;column-gap:16px!important;row-gap:8px!important}.eph-trl>.eph-trh{grid-column:1!important;grid-row:1!important}.eph-trl>.eph-vpill{grid-column:1!important;grid-row:2!important}.eph-trl>.eph-trnow{grid-column:2!important;grid-row:1/span 2!important;align-self:center}.eph-trl>.eph-trtot{grid-column:3!important;grid-row:1/span 2!important}}
 </style>
 </head>
 <body>
@@ -10651,13 +10674,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v3"; /* review 02.12: new key — everyone starts from the current defaults, old saved settings are ignored */
-var DEF={ent:"device",preset:"3",ver:"h",pver:"h",p3Def:1,gaDef:1,body:"cards",bcDef:1,pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"cards",fDef:1,lcDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",preset:"3",ver:"h",pver:"h",p3Def:1,mng:"menu",mDef:1,gaDef:1,body:"cards",bcDef:1,pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"cards",fDef:1,lcDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";if(!S.p3Def){S.preset="3";S.ver="h";S.pver="h";S.layout="cards";S.p3Def=1} /* review 03.12: preset 3 + Cards is the default */ S.gtab=S.ver==="h"?"Overview":"Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} if(!S.bcDef){S.body="cards";S.bcDef=1} if(!S.lcDef){S.layout="cards";S.lcDef=1} /* review 03.12: Cards is the default layout */ /* review 02.12: Grey + cards is the default content */ if(location.hash==="#page"){S.screen="page";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}} /* "Open in a new tab" opens the details page */ /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";if(!S.mDef){S.mng="menu";S.mDef=1} /* review 03.12: Manage entities via the button by default */ if(!S.p3Def){S.preset="3";S.ver="h";S.pver="h";S.layout="cards";S.p3Def=1} /* review 03.12: preset 3 + Cards is the default */ S.gtab=S.ver==="h"?"Overview":"Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} if(!S.bcDef){S.body="cards";S.bcDef=1} if(!S.lcDef){S.layout="cards";S.lcDef=1} /* review 03.12: Cards is the default layout */ /* review 02.12: Grey + cards is the default content */ if(location.hash==="#page"){S.screen="page";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}} /* "Open in a new tab" opens the details page */ /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab=(typeof V==="function"&&V()==="h")?"Overview":"Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){applyStress();return ENT[S.ent]}
@@ -10699,7 +10722,7 @@ function setMenu(){var e=E(),sn=$("mat-sidenav.tb-site-sidenav");if(!sn)return;
   if(ul){ul.classList.add("tb-toggled");if(!sn.classList.contains("tb-collapsed"))ul.style.height=(ul.children.length*40)+"px"}}
 window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT[x].menu===key})[0];if(k){S.ent=k;S.row=0;resetTabs();S.screen="list";save();show()}};
 /* review 27.11: breadcrumbs as in the edge kit / platform — .eg-bc, 16px, chevron_right icon; a single level stays the 24px page title */
-function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevron_right")+'</span>';
+function crumbs(r){var gb0=$("#epGrpBack");if(gb0&&!(S.grp&&S.screen!=="page"))gb0.remove();var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevron_right")+'</span>';
   var parts=e.crumb.slice();if(hasGroups()&&S.grp)parts[parts.length-1]=S.grp;if(S.screen==="page")parts.push(r.n);
   t.classList.toggle("ep-t2",NEW());
   if(parts.length<2){if(NEW())t.innerHTML='<span class="cur ep-tt2">'+(parts[0]||"")+'</span>';else t.textContent=parts[0]||"";return}
@@ -10708,7 +10731,11 @@ function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevro
   /* 03.12 review: the group picker ("All devices ▾") lives in the top bar instead of "Devices › All"; the list toolbar keeps just the search */
   if(NEW()&&hasGroups()&&GV()==="title"&&S.screen!=="page"){var pre=parts.slice(0,-1); /* 03.12 review: the first level (e.g. Devices) stays above the group title */
     t.innerHTML=(pre.length?'<span class="eg-bc ep-bc2">'+pre.map(function(x,k){return '<a data-ep="crumb0">'+x+'</a>'}).join(sep)+'</span>':'')+
-      '<button class="cur ep-bcdd ep-tt2" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>';return}
+      '<button class="cur ep-bcdd ep-tt2" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>';
+    /* 03.12 review: inside a group — a back arrow returns to All */
+    t.classList.toggle("ep-hasback",!!S.grp);var tb0=$("#epGrpBack");if(tb0)tb0.remove();
+    if(S.grp){(t.closest(".tb-breadcrumb")||t).insertAdjacentHTML("beforebegin",'<button id="epGrpBack" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-ep="grpback" title="Back to all '+e.title.toLowerCase()+'">'+mi("arrow_back")+'</button>')}
+    return}
   if(NEW()){var last=parts[parts.length-1];
     t.innerHTML='<span class="eg-bc ep-bc2">'+parts.slice(0,-1).map(function(x,k){return '<a data-ep="'+(k===0?'crumb0':'back')+'">'+x+'</a>'}).join(sep)+'</span>'+
       (dd?'<button class="cur ep-bcdd ep-tt2" type="button" data-bcdd="1">'+last+mi("arrow_drop_down")+'</button>':'<span class="cur ep-tt2">'+last+'</span>');return}
@@ -10870,7 +10897,7 @@ function V(){var pg=S.screen==="page",v=pg?(S.pver||"g"):(S.ver||"g"),ok=pg?PAGE
 var EDGE_MNG=/^Manage (user groups|asset groups|device groups|entity view groups|dashboard groups|scheduler events|rule chains|integrations)$/;
 var EDGE_ASG=[["devices_other","Devices",12,"Device profile",["default","thermostat","pump","meter"]],["domain","Assets",6,"Asset profile",["default","building","line"]],["view_quilt","Entity views",2,"Type",["default"]],["dashboard","Dashboards",4,"Public",["No","Yes"]],["settings_ethernet","Rule chains",5,"Root",["No"]],["input","Integrations",2,"Type",["MQTT","HTTP","OPC-UA","Modbus"]],["schedule","Scheduler events",3,"Type",["Report","Update attributes","Send RPC"]],["account_circle","User groups",2,"Owner",["Tenant"]]];
 var E0=E;E=function(){var e=E0();if(S.ent!=="edge"||V()==="cur")return e;
-  var t=e.tabs.slice();if((S.mng||"tab")==="tab"&&t.indexOf("Manage entities")<0)t.splice(1,0,"Manage entities");
+  var t=e.tabs.slice();if((S.mng||"menu")==="tab"&&t.indexOf("Manage entities")<0)t.splice(1,0,"Manage entities");
   return Object.assign({},e,{tabs:t,acts:e.acts.map(function(row){return row.filter(function(a){return !EDGE_MNG.test(a)})})})};
 /* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
    The details page itself has no list. */
@@ -11064,14 +11091,15 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   else if(ed&&k==="P")val='<input class="epd-in" type="password" value="'+q(v)+'">';
   else if(k==="T")val=v?"Yes":"No";
   else if(k==="P")val="••••••••";
-  else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
+  else if(k==="K"){var sec=/key|secret|token|password/i.test(l); /* 03.12 review: keys and secrets masked; eye + copy at the end of the row */
+    val='<span class="epk"><span class="ep2-mono epk-v"'+(sec?' data-secret="'+q(v)+'"':'')+'>'+(sec?'••••••••••••••••':v)+'</span><span class="epk-acts">'+(sec?'<button class="mdc-icon-button mat-mdc-icon-button epk-eye" title="Show" data-reveal>'+mi("visibility")+'</button>':'')+'<button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button></span></span>'}
   else val=kvVal(v,k==="L"?"link":"");
   var hint=((k==="F"||k==="KEYS"||k==="DBG")&&x[3])?'<span class="epd-hint">'+x[3]+'</span>':'';
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+(hint?' epd-hrow':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+hint+'</span><span class="epd-v">'+val+'</span></div>'}
 function detailsD(r){return detailsSecs(r).join("")}
 function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
   /* ID and Created belong to General here (no summary strip in D); read-only, so hidden while General is being edited */
-  if(secs.length&&cur!==0){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat([["F","Created",r.c],["K","ID",uuid()]])})}
+  if(secs.length&&cur!==0){secs[0]=Object.assign({},secs[0],{f:secs[0].f.concat(V()==="h"?[["F","Created",r.c]]:[["F","Created",r.c],["K","ID",uuid()]])}) /* 03.12 review: variant 3 — ID moves to a Copy ID button */}
   /* review 27.11: no "Details" heading — it only repeated the active tab's name */
   return secs.map(function(s,j){var ed=cur===j;DEDF=ed;
       var h='<div class="epd-sec'+(ed?' editing':'')+'"><div class="epd-sech">'+mi(sicon(s.t))+'<span>'+s.t+'</span><span class="flex-1"></span>'+
@@ -11368,7 +11396,7 @@ function headH(r,page){if(page)return "";var e=E();
 /* 03.12 review: variant 3 — every action is a button (nothing in ⋮), Delete last */
 function hAll(){var r=rec(),all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});
   return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&(/default$/.test(a)||/^Delete .*profile$/.test(a)))})}
-function hBtns(){return hAll().filter(function(a){return !/^Delete/.test(a)}).map(function(a){return '<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'"><span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")}
+function hBtns(){return hAll().filter(function(a){return !/^Delete/.test(a)}).map(function(a){return '<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'"><span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")+'<button class="mdc-button mdc-button--outlined epe-btn" data-copyid title="Copy '+E().name.toLowerCase()+' ID"><span class="mdc-button__label">Copy ID</span></button>'}
 function hActsSmall0(){var m=hMain();return (m?'<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(m)+'"><span class="mdc-button__label">'+(BARLBL[m]||sc(m))+'</span></button>':'')+
   '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 /* full page: status next to the name in the top bar, main action + ⋮ on its right */
@@ -11516,18 +11544,18 @@ setTimeout(function(){try{preLayout()}catch(e){}},50);
 function hPageBar(){return '<div class="epe-bar eph-bar eph-pbar">'+hBtns()+mngBtn()+'<span class="flex-1"></span>'+hDelMore()+'</div>'}
 var hTopBar0=hTopBar;hTopBar=function(){hTopBar0();var ac=$("#epTopA");if(ac)ac.innerHTML=""};
 var renderPageD0=renderPageD;renderPageD=function(r){
-  if(S.asgFull&&S.ent==="edge"&&NEW()){return asgFullPage(r)}
+  $(".tb-root").classList.remove("ep-asgpage");if(S.asgFull&&S.ent==="edge"&&NEW()){return asgFullPage(r)}
   renderPageD0(r);if(V()==="h"){var p=$("#epPage"),tb=p.querySelector(".ep2-tabbar");if(tb&&!p.querySelector(".eph-pbar"))tb.insertAdjacentHTML("beforebegin",hPageBar())}};
 /* panel bar gets the Manage entities ▾ button in menu mode */
 var hBtns0=hBtns;hBtns=function(){return hBtns0()+(S.screen!=="page"?mngBtn():"")};
 
 /* 03.12 review: A/B "Manage entities" — Tab (as now) or Menu → page: a button with a dropdown of entity types; picking one opens its table on the full page */
-function mngBtn(){if(S.ent!=="edge"||(S.mng||"tab")!=="menu")return "";return '<button class="mdc-button mdc-button--outlined epe-btn eph-mng" data-menu="mngH"><span class="mdc-button__label">Manage entities</span>'+mi("arrow_drop_down")+'</button>'}
+function mngBtn(){if(S.ent!=="edge"||(S.mng||"menu")!=="menu")return "";return '<button class="mdc-button mdc-button--outlined epe-btn eph-mng" data-menu="mngH"><span class="mdc-button__label">Manage entities</span>'+mi("arrow_drop_down")+'</button>'}
 var menuItems1=menuItems;menuItems=function(k){if(k==="mngH")return EDGE_ASG.map(function(a){return {t:a[1]+"  ·  "+a[2],ic:a[0],asg:a[1]}});return menuItems1(k)};
 var menuHtml0=menuHtml;menuHtml=function(items){var h=menuHtml0(items);items.forEach(function(it){if(it&&it.asg)h=h.replace('data-mi="1">'+(it.ic?icon(it.ic):''),'data-mi="1" data-asgfull="'+it.asg+'">'+(it.ic?icon(it.ic):''))});return h};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-asgfull]");if(!b)return;ev.stopPropagation();closeMenu();S.asgFull=b.getAttribute("data-asgfull");S.asgFrom=S.screen;S.screen="page";S.asg=S.asgFull;save();show()},true);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-asgback]");if(!b)return;ev.stopPropagation();S.asgFull="";S.screen=S.asgFrom||"panel";save();show()},true);
-function asgFullPage(r){var p=$("#epPage"),cur=EDGE_ASG.filter(function(a){return a[1]===S.asgFull})[0]||EDGE_ASG[0];
+function asgFullPage(r){$(".tb-root").classList.add("ep-asgpage");var p=$("#epPage"),cur=EDGE_ASG.filter(function(a){return a[1]===S.asgFull})[0]||EDGE_ASG[0];
   /* 03.12 review: no second header — the top bar carries "Edge: Type" and its back arrow returns to the edge */
   p.innerHTML=(V()==="h"?'':'<header class="epd-head eph-asgh"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-asgback title="Back to '+q(r.n)+'">'+mi("arrow_back")+'</button></header>')+
     '<div class="tb-page-body ep-body ep2-body epd-body eph-asgbody">'+tabDemo("manage entities",r).replace(/<nav class="eg-entnav[\s\S]*?<\/nav>/,"")+'</div>';
@@ -11535,6 +11563,12 @@ function asgFullPage(r){var p=$("#epPage"),cur=EDGE_ASG.filter(function(a){retur
 
 var crumbsB=crumbs;crumbs=function(r){crumbsB(r);if(S.asgFull&&S.screen==="page"&&S.ent==="edge"){var t=$("#egTitle .ep-tt2");if(t)t.textContent=r.n+": "+S.asgFull}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#epTopBack");if(!b||!S.asgFull)return;ev.stopPropagation();ev.preventDefault();S.asgFull="";S.screen=S.asgFrom||"panel";save();show()},true);
+
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-copyid]");if(!b)return;ev.stopPropagation();try{navigator.clipboard&&navigator.clipboard.writeText(uuid())}catch(e){}
+  var l=b.querySelector(".mdc-button__label");if(l){l.textContent="Copied";setTimeout(function(){l.textContent="Copy ID"},1500)}},true);
+
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-reveal]");if(!b)return;ev.stopPropagation();var w=b.closest(".epk"),v=w&&w.querySelector(".epk-v");if(!v)return;
+  var on=b.classList.toggle("on");v.textContent=on?v.getAttribute("data-secret"):"••••••••••••••••";b.title=on?"Hide":"Show";var ic=b.querySelector(".mat-icon");if(ic)ic.textContent=on?"visibility_off":"visibility"},true);
 
 
 /* ================================================================
