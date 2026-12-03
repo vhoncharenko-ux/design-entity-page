@@ -1115,7 +1115,7 @@ html body .tb-root .ep-selbar{animation:none!important;border-radius:0!important
 html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button,html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple),html body .tb-root tb-side-menu a.mdc-button.mdc-button{border-radius:0!important}
 
 /* 03.12 review: Flat / Cards switch next to the 1 · 2 presets */
-.pd .ep-preset.ep-layseg{left:146px}
+.pd .ep-preset.ep-layseg{left:176px}
 .pd .ep-preset.ep-layseg button{width:auto;padding:0 12px}
 /* 03.12 review: full page — more vertical space between detail groups (24px) */
 html body .tb-root.ep-new.ep-new.ep-bodyc :is(#epPage,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.epf-card,.ep2-sec){margin-bottom:16px!important}
@@ -1144,7 +1144,7 @@ html body .tb-root.ep-new #egDrawer>header .epd-acts{gap:4px!important}
 }
 
 /* 03.12 review: entity switcher sits with the presets (bottom left), layers icon */
-.pd .ep-entbtn{position:fixed!important;left:272px;bottom:16px;z-index:2147482500;height:36px!important;width:auto!important;padding:0 12px 0 10px!important;border-radius:18px!important;display:inline-flex!important;align-items:center}
+.pd .ep-entbtn{position:fixed!important;left:302px;bottom:16px;z-index:2147482500;height:36px!important;width:auto!important;padding:0 12px 0 10px!important;border-radius:18px!important;display:inline-flex!important;align-items:center}
 .pd .ep-entbtn #epEntLbl{display:inline!important;font:600 13px/1 -apple-system,BlinkMacSystemFont,Roboto,sans-serif}
 .pd .ep-entbtn .ep-caret{display:inline!important}
 html body .pd .pd-btn.ep-entbtn.ep-entbtn{width:auto!important;min-width:0!important;padding:0 12px 0 10px!important;gap:6px!important;background:var(--pd-bg,#1f1f23)!important;border-color:var(--pd-line,rgba(255,255,255,.14))!important;color:#fff!important}
@@ -1168,3 +1168,49 @@ html body .tb-root .tb-main-toolbar #egTitle.ep-t2 button.ep-tt2{display:inline-
 html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body{overflow-x:clip}
 html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body>.epd-sec+.epd-sec{position:relative;overflow:visible}
 html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body>.epd-sec+.epd-sec::before{content:"";position:absolute;top:-6px;left:-100vw;right:-100vw;height:6px;background:#f5f5f5;pointer-events:none} /* 03.12 review: grey 6px band, as between groups in the side panel */
+/* ================= H · Overview (review 03.12, preset 3) ================= */
+/* no icons: no avatar, no section icons */
+html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-av,html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sech>.mat-icon{display:none!important}
+/* full page: the header lives in the top bar */
+#epTopH{display:flex;align-items:center;margin-left:12px;align-self:flex-end;margin-bottom:6px}
+#epTopH .status{height:24px!important;line-height:24px!important;font-size:12px!important}
+#epTopA{display:flex;align-items:center;gap:4px;margin-right:8px}
+#epTopA .eph-main,.eph-acts .eph-main{height:32px!important;padding:0 12px!important;font-size:14px!important;border-radius:4px!important}
+#epTopA .eph-more,.eph-acts .eph-more{width:32px!important;height:32px!important;padding:4px!important;display:inline-flex!important;align-items:center;justify-content:center}
+.eph-acts{display:flex;align-items:center;gap:4px;margin-right:4px}
+html body .tb-root.ep-vh #epPage>.ep2-tabbar{margin-top:0}
+/* side panel header */
+html body .tb-root.ep-vh #egDrawer .eph-head{display:flex;align-items:center;gap:8px;padding:12px 8px 8px 16px!important;min-height:56px;box-sizing:border-box}
+html body .tb-root.ep-vh #egDrawer .eph-head .epd-titles{min-width:0}
+/* overview layout */
+.eph-ov{display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box}
+:is(#epPage,.eg-pagecard) .eph-ov{max-width:1200px;margin:0 auto;padding:16px 0}
+.eph-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#egDrawer .eph-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.eph-stat{display:flex;flex-direction:column;gap:2px;padding:12px 16px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;min-width:0}
+.eph-stat .l{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.eph-stat .v{font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eph-stat .v.ok{color:#198038}.eph-stat .v.warn{color:#b26500}.eph-stat .v.off{color:rgba(0,0,0,.54)}
+.eph-stat .s{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eph-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.eph-grid>.eph-wide{grid-column:1/-1}
+#egDrawer .eph-grid{grid-template-columns:1fr;gap:8px}
+@container (max-width:760px){.eph-grid{grid-template-columns:1fr}}
+html body .tb-root .eph-grid>.eph-card{margin:0!important;background:#fff;border:1px solid rgba(0,0,0,.08)!important;border-radius:8px!important;overflow:hidden}
+html body .tb-root .eph-grid>.eph-card .epd-row:last-child{border-bottom:0!important}
+html body .tb-root.ep-vh :is(#egDrawer,#epPage) :is(.ep-body,.ep2-cbody):has(>.eph-ov){background:#f4f5f7!important;padding:12px!important}
+html body .tb-root.ep-vh :is(#epPage) :is(.ep-body,.ep2-cbody):has(>.eph-ov){padding:0 16px!important}
+.eph-chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px}
+.eph-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:rgba(0,0,0,.06);font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+/* message flow bars */
+.eph-flow{padding:12px 16px 14px}
+.eph-bars{display:flex;align-items:flex-end;gap:3px;height:96px}
+.eph-bars i{flex:1;background:rgba(0,105,92,.55);border-radius:2px 2px 0 0;min-height:2px}
+.eph-bars i.e{background:#d12730}
+.eph-axis{display:flex;justify-content:space-between;margin-top:6px;font:400 11px/14px Roboto,sans-serif;color:rgba(0,0,0,.38)}
+.eph-leg{display:flex;gap:16px;margin-top:8px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eph-leg b{display:inline-block;width:10px;height:10px;border-radius:2px;background:rgba(0,105,92,.55);margin-right:6px;vertical-align:-1px}
+.eph-leg b.e{background:#d12730}.eph-leg b.q{background:rgba(0,0,0,.16)}
+.eph-prog{padding:16px}
+.eph-pbar{display:flex;height:10px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
+.eph-pbar i{background:#00695c}.eph-pbar i.e{background:#d12730}

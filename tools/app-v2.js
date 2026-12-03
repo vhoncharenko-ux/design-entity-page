@@ -4,7 +4,7 @@
    siblings merged with a segmented switch · P4 edit in place per section · P5 panel = quick look, page = full width · P6 same blocks
    ================================================================ */
 /* review 27.11: versions per screen — side panel: Current · D · E · F; details page: Current · C · E · F (A and B stay in the code, not offered) */
-var PANELV=["cur","g","d","e","f"],PAGEV=["cur","g","c","e","f"]; /* review 02.12: G · All — today's tabs and actions in the new style (default) */
+var PANELV=["cur","g","d","e","f","h"],PAGEV=["cur","g","c","e","f","h"]; /* review 02.12: G · All — today's tabs and actions in the new style (default) */
 /* review 02.12: the details page has its own version, side navigation (C) by default; the side panel keeps S.ver */
 function V(){var pg=S.screen==="page",v=pg?(S.pver||"g"):(S.ver||"g"),ok=pg?PAGEV:PANELV;return ok.indexOf(v)>=0?v:"g"}
 
@@ -19,7 +19,7 @@ var E0=E;E=function(){var e=E0();if(S.ent!=="edge"||V()==="cur")return e;
    The details page itself has no list. */
 function PGLIST(){return S.screen==="panel"&&!!S.pmax&&["d","e","f","g"].indexOf(V())>=0}
 function maxBtn(){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(S.pmax?'Collapse panel':'Expand panel')+'" data-ep="pmax">'+mi(S.pmax?"fullscreen_exit":"fullscreen")+'</button>'}
-function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"||v==="g"}
+function ROWS(){var v=V();return v==="c"||v==="d"||v==="e"||v==="f"||v==="g"||v==="h"}
 function NEW(){return V()!=="cur"}
 /* review 27.11: "More ▾" is not a fix — at most 5 tabs that always fit, even in the narrowest panel (560px):
    Details (+ entity-specific config as sub-views) · Data · Alarms · Relations · Activity; a group with one member takes that member's name */
@@ -219,7 +219,7 @@ function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
         s.f.map(rowD).join("")+
         (ed?'<div class="epd-sfoot"><button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button></div>':'')+'</div>';
       DEDF=false;return h})}
-function memberD(n,r){return n==="Details"?detailsD(r):n==="Overview"?overviewF(r):tabDemo(n,r)}
+function memberD(n,r){return n==="Details"?detailsD(r):n==="Overview"?(V()==="h"?overviewH(r):overviewF(r)):tabDemo(n,r)}
 function bodyD(r){var list=TABS(),g=curGroup(list),first=g===list[0];
   if(g[1].length===1)return first?memberD(g[1][0],r):groupBody(g,r);
   var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
@@ -255,8 +255,8 @@ function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(functi
   var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
 function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
 function fTabs(){return grpTabs("Overview",FGRP,[])}
-function TABS(){var v=V();return v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
-function HEAD(r,page){return V()==="d"?headD(r,page):headE(r,page)}
+function TABS(){var v=V();return v==="h"?[["Overview",["Overview"]]].concat(E().tabs.map(function(n){return [n,[n]]})):v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
+function HEAD(r,page){return V()==="h"?headH(r,page):V()==="d"?headD(r,page):headE(r,page)}
 /* review 27.11: C · Side nav — header and actions as in E, no summary strip, one flat list of sections (no group captions), details as rows */
 /* review 27.11: C nav — the main items stay flat; only related entities and technical info get a caption */
 var CGRP=[["Related entities",["Relations"]],["Technical",["Events","Audit logs","Version control","Downlinks"]]];
@@ -476,3 +476,77 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
     var tb=t.closest&&t.closest("[data-pti]");if(tb){ev.preventDefault();ev.stopPropagation();var j=+tb.getAttribute("data-pti");if(j!==S.pti)sw(j)}},true);
   try{render()}catch(e){}
 })();
+
+/* ================================================================
+   H · Overview (review 03.12, preset 3) — as the Edge overview page, without a dashboard:
+   each entity type gets its own overview (key numbers, what changes, related items, recent activity).
+   Full page: the header lives in the top bar (breadcrumbs, name, status, main action + ⋮); no avatar, no icons.
+   Side panel: the same blocks in one column.
+   ================================================================ */
+var bodyD0=bodyD;bodyD=function(r){if(V()!=="h")return bodyD0(r);var g=curGroup(TABS());return memberD(g[1][0],r)};
+function hMain(){var all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!/^Delete/.test(a)});return b[0]||""}
+function hMoreItems(){var m=hMain(),all=allActs().filter(function(a){return a!==m}),nd=all.filter(function(a){return !/^Delete/.test(a)}),dl=all.filter(function(a){return /^Delete/.test(a)});
+  return nd.map(function(a){return {t:BARLBL[a]||sc(a)}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:sc(a),danger:1}}))}
+var menuItems0=menuItems;menuItems=function(k){return k==="moreH"?hMoreItems():menuItems0(k)};
+function hActs(){var m=hMain();return (m?'<button class="mdc-button mdc-button--outlined eph-main" data-act="'+q(m)+'"><span class="mdc-button__label">'+(BARLBL[m]||sc(m))+'</span></button>':'')+
+  '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
+function headH(r,page){if(page)return "";var e=E();
+  return '<header class="epd-head eph-head"><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
+    '<div class="eph-acts">'+hActs()+'</div><div class="epd-acts">'+
+    '<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" href="javascript:void(0)" data-ptab-open>'+mi("tab")+'</a>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button></div></header>'}
+/* full page: status next to the name in the top bar, main action + ⋮ on its right */
+function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var on=V()==="h"&&S.screen==="page",st=$("#epTopH"),ac=$("#epTopA");
+  if(!on){if(st)st.remove();if(ac)ac.remove();return}
+  var r=rec(),bc=tools.querySelector(".tb-breadcrumb"),ai=$("#epAiTop");
+  if(!st){st=document.createElement("div");st.id="epTopH";if(bc)bc.after(st);else tools.prepend(st)}
+  if(!ac){ac=document.createElement("div");ac.id="epTopA";tools.insertBefore(ac,ai||null)}
+  st.innerHTML=statusChip(r);ac.innerHTML=hActs()}
+var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();$(".tb-root").classList.toggle("ep-vh",V()==="h")}catch(e){}return x};
+
+/* --- overview building blocks --- */
+function hAgo(k){return ["just now","2 min ago","14 min ago","1 h ago","3 h ago","Yesterday, 18:20","2 days ago","Nov 28, 09:12"][k%8]}
+function hStats(a){return '<div class="eph-stats">'+a.map(function(x){return '<div class="eph-stat"><span class="l">'+x[0]+'</span><span class="v'+(x[3]?' '+x[3]:'')+'">'+x[1]+'</span>'+(x[2]?'<span class="s">'+x[2]+'</span>':'')+'</div>'}).join("")+'</div>'}
+function hCard(t,body,link,cls){return '<div class="epd-sec eph-card'+(cls?' '+cls:'')+'"><div class="epd-sech"><span>'+t+'</span><span class="flex-1"></span>'+(link?'<button class="mdc-button epd-edit" data-gtab="'+link+'"><span class="mdc-button__label">View all</span></button>':'')+'</div>'+body+'</div>'}
+function hRows(a,empty){return a.length?a.map(function(x){return '<div class="epd-row"><span class="epd-k">'+x[0]+'</span><span class="epd-v">'+x[1]+(x[2]?'<span class="epf-time">'+x[2]+'</span>':'')+'</span></div>'}).join(""):'<div class="epd-row epf-empty">'+(empty||"Nothing yet")+'</div>'}
+function hBars(seed,label,err){var b="";for(var i=0;i<24;i++){var v=20+((seed*31+i*17)%70)+(i>16?((i*7)%20):0),e=err&&((i*13+seed)%11===0);b+='<i style="height:'+Math.min(100,v)+'%"'+(e?' class="e"':'')+'></i>'}
+  return '<div class="eph-flow"><div class="eph-bars">'+b+'</div><div class="eph-axis"><span>24 h ago</span><span>12 h</span><span>now</span></div><div class="eph-leg"><span><b></b>'+label+'</span>'+(err?'<span><b class="e"></b>Errors</span>':'')+'</div></div>'}
+function hAct(a){return hRows(a.map(function(x,k){return [x,"",hAgo(k+1)]}))}
+function hChip(t,k){return '<span class="eph-chip'+(k?' '+k:'')+'">'+t+'</span>'}
+function hSt(on){return on?tbStatus("ok","Active"):tbStatus("off","Inactive")}
+
+function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device||{}).rows||[],A=(ENT.asset||{}).rows||[];
+  var al=activeAlarms(r),alRows=al.map(function(a){return [a[0],'<span class="eg-tdchip eg-td-'+a[1]+'">'+a[2]+'</span>',"12 h ago"]});
+  if(k==="device"){st=[["Status",r.st?"Active":"Inactive",r.st?"Last activity 2 min ago":"Inactive for 3 days",r.st?"ok":"off"],["Active alarms",String(al.length),al.length?al.map(function(a){return a[2]}).join(", "):"All clear",al.length?"warn":""],["Device profile",r.p||"default"],["Customer",r.cust||"—","Owner: Tenant"]];
+    var tel=r.st!==0?telOf(r):[];cards=[hCard("Latest telemetry",hRows(tel.map(function(t,j){return [t[0],t[1],hAgo(j+1)]}),"No telemetry yet"),"Latest telemetry"),hCard("Active alarms",hRows(alRows,"No active alarms"),"Alarms"),
+      hCard("Recent activity",hAct(r.st?["Telemetry received","Attributes updated","Connected","Credentials updated"]:["Disconnected","Alarm created: Device inactive","Attributes updated"]),"Audit logs")]}
+  else if(k==="asset"){var rel=D.slice(i%3,i%3+3);st=[["Related devices",String(rel.length),rel.filter(function(d){return d.st}).length+" active"],["Active alarms","0","All clear"],["Asset profile",r.p||"default"],["Customer","—","Owner: Tenant"]];
+    cards=[hCard("Related devices",hRows(rel.map(function(d){return [d.n,hSt(d.st)]}),"No related devices"),"Relations"),hCard("Latest telemetry",hRows(telOf(r).map(function(t,j){return [t[0],t[1],hAgo(j+2)]}),"No telemetry yet"),"Latest telemetry"),hCard("Recent activity",hAct(["Relation added","Attributes updated","Created"]),"Audit logs")]}
+  else if(k==="deviceProfile"||k==="assetProfile"){var src=k==="deviceProfile"?D:A,us=src.filter(function(x){return x.p===r.n});if(!us.length)us=src.slice(0,2);
+    st=[[k==="deviceProfile"?"Devices":"Assets",String(us.length*7+i),"use this profile"],["Default rule chain","Root Rule Chain"],["Queue","Main"],["Alarm rules",String((i+1)%3),r.def?"Default profile":""]];
+    cards=[hCard((k==="deviceProfile"?"Devices":"Assets")+" with this profile",hRows(us.slice(0,4).map(function(d){return [d.n,k==="deviceProfile"?hSt(d.st):""]})),""),hCard("Alarm rules",hRows((i+1)%3?[["High temperature",'<span class="eg-tdchip eg-td-critical">Critical</span>'],["Low battery",'<span class="eg-tdchip eg-td-warning">Warning</span>']].slice(0,(i+1)%3):[],"No alarm rules"),"Alarm rules"),hCard("Recent changes",hAct(["Transport configuration updated","Alarm rule added","Created"]),"Audit logs")]}
+  else if(k==="customer"){st=[["Devices",String(12+i),"9 active"],["Assets",String(5+i)],["Users",String(3+i%2)],["Dashboards","2"]];
+    var us2=((ENT.user||{}).rows||[]).slice(0,3);cards=[hCard("Active alarms",hRows([["Device inactive",'<span class="eg-tdchip eg-td-warning">Warning</span>',"smart-home-energy-hub-002"]]),""),hCard("Users",hRows(us2.map(function(u){return [u.n,u.fn||"",""]}),"No users"),""),hCard("Recent activity",hAct(["User logged in","Device assigned","Dashboard shared"]),"Audit logs")]}
+  else if(k==="user"){st=[["Status","Active","Activated Jun 29","ok"],["Last login","Today, 09:41"],["Authority","Customer user"],["Customer",r.cust||"—"]];
+    cards=[hCard("Groups",hRows((r.gr||[]).map(function(g){return [g,""]}),"No groups"),""),hCard("Recent activity",hAct(["Logged in","Password changed","Dashboard opened"]),"Audit logs")]}
+  else if(k==="role"){st=[["Role type",r.rt||"Generic"],["Permissions",String((r.ops||[]).length)],["Assigned to","2 user groups"]];
+    cards=[hCard("Permissions",'<div class="eph-chips">'+(r.ops||[]).map(function(o){return hChip(o)}).join("")+'</div>',""),hCard("Assigned to",hRows([["Customer Users",""],["Tenant Administrators",""]]),""),hCard("Recent changes",hAct(["Permissions updated","Created"]),"Audit logs")]}
+  else if(k==="integration"){st=[["Status",r.st||"Active",r.st==="Pending"?"Waiting for the first message":"",r.st==="Pending"?"warn":"ok"],["Messages · 24 h",String(1240+i*37)],["Errors · 24 h",String(i%3),"",i%3?"warn":""],["Last message",hAgo(1)]];
+    cards=[hCard("Message flow",hBars(i+3,"Uplink messages",true),"",'eph-wide'),hCard("Converters",hRows([["Uplink",'<a class="ep-link">'+(r.up||"—")+'</a>'],["Downlink","—"]]),""),hCard("Recent events",hAct(["Uplink message processed","Converter error: payload is not JSON","Started"]),"Events")]}
+  else if(k==="converter"){st=[["Messages · 24 h",String(980+i*41)],["Errors · 24 h",String((i+1)%3),"",(i+1)%3?"warn":""],["Used by","1 integration"],["Debug mode","Failures"]];
+    cards=[hCard("Message flow",hBars(i+7,"Decoded messages",true),"",'eph-wide'),hCard("Used by",hRows([[r.it||"Integration",tbStatus("warn","Pending")]]),""),hCard("Recent debug events",hRows([["Out","deviceName: AM308 Room 101",hAgo(1)],["Error","Cannot read property 'device_id'",hAgo(3)],["In","{ \"end_device_ids\": … }",hAgo(4)]]),"Events")]}
+  else if(k==="calcField"){st=[["Last calculated",hAgo(1)],["Output key",r.key||"result"],["Errors · 24 h","0","","ok"],["Arguments",String((r.args||[]).length)]];
+    cards=[hCard("Latest output",hRows([[r.key||"result","63.2 %",hAgo(1)]]),"",""),hCard("Arguments",hRows((r.args||[]).map(function(a){return [a[0],a[2]+' · '+a[3]]}),"No arguments"),""),hCard("Recent debug events",hRows([["Out",(r.key||"result")+": 63.2",hAgo(1)],["In","depth: 1.42",hAgo(1)]]),"Events")]}
+  else if(k==="edge"){var tot=(window.EDGE_ASG||EDGE_ASG).reduce(function(n,a){return n+a[2]},0);st=[["Status",i%2?"Active":"Inactive",i%2?"Connected":"Disconnected 2 h ago",i%2?"ok":"off"],["Last sync",hAgo(2)],["Pending downlinks",String(i%4)],["Assigned entities",String(tot)]];
+    cards=[hCard("Message flow",hBars(i+11,"Uplink / downlink",false),"",'eph-wide'),hCard("Assigned entities",hRows(EDGE_ASG.slice(0,5).map(function(a){return [a[1],String(a[2])]})),"Manage entities"),hCard("Recent activity",hAct(["Synced","Rule chain assigned","Connected"]),"Audit logs")]}
+  else if(k==="entityView"){st=[["Target entity",r.target||"—"],["Time window","Unlimited"],["Telemetry keys","3"],["Attribute keys","2"]];
+    cards=[hCard("Latest telemetry",hRows([["cargoTemperature","-18.2",hAgo(1)],["doorOpen","false",hAgo(2)]]),"Latest telemetry"),hCard("Recent activity",hAct(["Keys updated","Created"]),"Audit logs")]}
+  else if(k==="ota"){st=[["Version",r.v||"1"],["Type",r.t||"Firmware"],["Device profile",r.p||"—"],["Size",(r.size||"0")+" B"]];
+    cards=[hCard("Rollout",'<div class="eph-prog"><div class="eph-pbar"><i style="width:75%"></i><i class="e" style="width:8%"></i></div><div class="eph-leg"><span><b></b>Updated 9</span><span><b class="e"></b>Failed 1</span><span><b class="q"></b>Queued 2</span></div></div>',""),hCard("Recent activity",hAct(["Assigned to profile","Uploaded"]),"Audit logs")]}
+  else if(k==="resource"||k==="jsResource"){st=[["Type",r.t||"—"],["File",r.file||r.n],["Used by",String(1+i%3)+" widgets"],["Updated",r.c||"—"]];
+    cards=[hCard("Used by",hRows([["Smart energy widget",""],["Tank level card",""]].slice(0,1+i%2)),""),hCard("Recent changes",hAct(["Updated","Created"]),"Audit logs")]}
+  else if(k==="agentProfile"){st=[["Type",r.t||"—"],["Agents","3","2 online"],["Applications","2"]];
+    cards=[hCard("Agents",hRows([["agent-kyiv-01",hSt(1)],["agent-lviv-02",hSt(1)],["agent-test",hSt(0)]]),""),hCard("Recent activity",hAct(["Application deployed","Agent connected"]),"Audit logs")]}
+  else{cards=[hCard("Recent activity",hAct(["Updated","Created"]),"Audit logs")]}
+  return '<div class="eph-ov">'+(st.length?hStats(st):'')+'<div class="eph-grid">'+cards.join("")+'</div></div>'}
