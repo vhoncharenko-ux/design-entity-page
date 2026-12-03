@@ -13,7 +13,7 @@ function V(){var pg=S.screen==="page",v=pg?(S.pver||"g"):(S.ver||"g"),ok=pg?PAGE
 var EDGE_MNG=/^Manage (user groups|asset groups|device groups|entity view groups|dashboard groups|scheduler events|rule chains|integrations)$/;
 var EDGE_ASG=[["devices_other","Devices",12,"Device profile",["default","thermostat","pump","meter"]],["domain","Assets",6,"Asset profile",["default","building","line"]],["view_quilt","Entity views",2,"Type",["default"]],["dashboard","Dashboards",4,"Public",["No","Yes"]],["settings_ethernet","Rule chains",5,"Root",["No"]],["input","Integrations",2,"Type",["MQTT","HTTP","OPC-UA","Modbus"]],["schedule","Scheduler events",3,"Type",["Report","Update attributes","Send RPC"]],["account_circle","User groups",2,"Owner",["Tenant"]]];
 var E0=E;E=function(){var e=E0();if(S.ent!=="edge"||V()==="cur")return e;
-  var t=e.tabs.slice();if(t.indexOf("Manage entities")<0)t.splice(1,0,"Manage entities");
+  var t=e.tabs.slice();if((S.mng||"tab")==="tab"&&t.indexOf("Manage entities")<0)t.splice(1,0,"Manage entities");
   return Object.assign({},e,{tabs:t,acts:e.acts.map(function(row){return row.filter(function(a){return !EDGE_MNG.test(a)})})})};
 /* review 01.12: the side panel can be expanded to (almost) the whole page; the list stays next to it, narrowed (no checkboxes, name · type · status).
    The details page itself has no list. */
@@ -654,3 +654,23 @@ setTimeout(function(){try{preLayout()}catch(e){}},50);
   var sh=show;show=function(){var x=sh.apply(this,arguments);if(prev){var p0=prev;prev=null;try{var nav=$(p0.inPanel?"#egDrawer .ep2-tabs":"#epPage .ep2-tabs"),el=nav&&nav.querySelector("a.active .mdc-tab-indicator__content,a.mdc-tab--active .mdc-tab-indicator__content");
       if(el){var r=el.getBoundingClientRect();if(r.width&&p0.r.width&&Math.abs(r.left-p0.r.left)>1){el.style.transformOrigin="left";el.animate([{transform:"translateX("+(p0.r.left-r.left)+"px) scaleX("+(p0.r.width/r.width)+")"},{transform:"none"}],{duration:250,easing:"cubic-bezier(.4,0,.2,1)"})}}}catch(e){}}return x};
 })();
+
+/* 03.12 review: variant 3 full page — the action buttons sit under the header (not in the top bar) */
+function hPageBar(){return '<div class="epe-bar eph-bar eph-pbar">'+hBtns()+mngBtn()+'<span class="flex-1"></span>'+hDelMore()+'</div>'}
+var hTopBar0=hTopBar;hTopBar=function(){hTopBar0();var ac=$("#epTopA");if(ac)ac.innerHTML=""};
+var renderPageD0=renderPageD;renderPageD=function(r){
+  if(S.asgFull&&S.ent==="edge"&&NEW()){return asgFullPage(r)}
+  renderPageD0(r);if(V()==="h"){var p=$("#epPage"),tb=p.querySelector(".ep2-tabbar");if(tb&&!p.querySelector(".eph-pbar"))tb.insertAdjacentHTML("beforebegin",hPageBar())}};
+/* panel bar gets the Manage entities ▾ button in menu mode */
+var hBtns0=hBtns;hBtns=function(){return hBtns0()+(S.screen!=="page"?mngBtn():"")};
+
+/* 03.12 review: A/B "Manage entities" — Tab (as now) or Menu → page: a button with a dropdown of entity types; picking one opens its table on the full page */
+function mngBtn(){if(S.ent!=="edge"||(S.mng||"tab")!=="menu")return "";return '<button class="mdc-button mdc-button--outlined epe-btn eph-mng" data-menu="mngH"><span class="mdc-button__label">Manage entities</span>'+mi("arrow_drop_down")+'</button>'}
+var menuItems1=menuItems;menuItems=function(k){if(k==="mngH")return EDGE_ASG.map(function(a){return {t:a[1]+"  ·  "+a[2],ic:a[0],asg:a[1]}});return menuItems1(k)};
+var menuHtml0=menuHtml;menuHtml=function(items){var h=menuHtml0(items);items.forEach(function(it){if(it&&it.asg)h=h.replace('data-mi="1">'+(it.ic?icon(it.ic):''),'data-mi="1" data-asgfull="'+it.asg+'">'+(it.ic?icon(it.ic):''))});return h};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-asgfull]");if(!b)return;ev.stopPropagation();closeMenu();S.asgFull=b.getAttribute("data-asgfull");S.asgFrom=S.screen;S.screen="page";S.asg=S.asgFull;save();show()},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-asgback]");if(!b)return;ev.stopPropagation();S.asgFull="";S.screen=S.asgFrom||"panel";save();show()},true);
+function asgFullPage(r){var p=$("#epPage"),cur=EDGE_ASG.filter(function(a){return a[1]===S.asgFull})[0]||EDGE_ASG[0];
+  p.innerHTML='<header class="epd-head eph-asgh"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-asgback title="Back to '+q(r.n)+'">'+mi("arrow_back")+'</button><div class="epd-titles"><h2 class="epd-title">'+r.n+': '+cur[1]+'</h2><span class="epd-sub">Assigned to this edge · '+cur[2]+'</span></div></header>'+
+    '<div class="tb-page-body ep-body ep2-body epd-body eph-asgbody">'+tabDemo("manage entities",r).replace(/<nav class="eg-entnav[\s\S]*?<\/nav>/,"")+'</div>';
+  $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",V())}

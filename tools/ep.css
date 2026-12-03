@@ -1426,3 +1426,12 @@ html body nav.ep-grpnav :is(a,button)>span:not(.ep-mn):not(.mat-icon){min-width:
 html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbLeft{flex:1 1 auto!important;min-width:0!important}
 html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbLeft .ep-tsearch{flex:1 1 240px!important;min-width:120px!important;max-width:280px!important;width:auto!important}
 html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbRight{flex:none!important}
+
+/* 03.12 review: variant 3 page — action bar under the header */
+html body .tb-root.ep-vh #epPage>.eph-pbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 24px!important;background:#fff}
+html body .tb-root.ep-vh #epPage>.eph-pbar .eph-delmore{width:32px!important;height:32px!important;padding:4px!important;display:inline-flex!important;align-items:center;justify-content:center}
+.eph-mng .mat-icon{margin:0 -4px 0 2px!important;font-size:18px!important;width:18px!important;height:18px!important}
+/* full-page table of assigned entities */
+html body .tb-root #epPage>.eph-asgh{display:flex;align-items:center;gap:8px;padding:12px 16px 8px 12px!important}
+html body .tb-root #epPage>.eph-asgbody{background:#fff!important;padding:16px 24px!important}
+html body .tb-root.ep-vh #epPage>.eph-pbar{flex:0 0 auto!important;min-height:48px;box-sizing:border-box;overflow:visible!important}
