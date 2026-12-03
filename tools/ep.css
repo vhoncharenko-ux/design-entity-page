@@ -1113,3 +1113,7 @@ html body .tb-root .ep-selbar{animation:none!important;border-radius:0!important
 
 /* 03.12 review: side menu items square (the global 4px button radius skipped them) */
 html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button,html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple),html body .tb-root tb-side-menu a.mdc-button.mdc-button{border-radius:0!important}
+
+/* 03.12 review: Flat / Cards switch next to the 1 · 2 presets */
+.pd .ep-preset.ep-layseg{left:146px}
+.pd .ep-preset.ep-layseg button{width:auto;padding:0 12px}

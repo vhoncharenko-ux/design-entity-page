@@ -157,6 +157,7 @@ DOCK = '''<div class="pd" id="pd">
   <div class="pd-bar">
     <div class="pd-row" id="pdMainRow">
       <span class="pd-segs ep-preset" title="Saved setups: 1 · 2"><button data-pd="preset" data-val="1">1</button><button data-pd="preset" data-val="2">2</button></span>
+      <span class="pd-segs ep-preset ep-layseg" title="Layout: Flat · Cards"><button data-pd="layout" data-val="flat">Flat</button><button data-pd="layout" data-val="cards">Cards</button></span>
       <button class="pd-btn pd-cmp ep-entbtn" data-pd="entmenu" title="Entity: show / hide the list (the same as the platform's side menu)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span id="epEntLbl">Device</span><svg viewBox="0 0 24 24" class="ep-caret"><path d="M7 14l5-5 5 5"/></svg></button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="spacing" title="Spacing"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="8" y="8" width="8" height="8"/></svg>Spacing</button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="styles" title="Styles"><svg viewBox="0 0 24 24"><path d="M5 20L12 4l7 16"/><path d="M8 14h8"/></svg>Styles</button>
