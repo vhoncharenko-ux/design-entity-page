@@ -21,9 +21,9 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep-pag .navs{display:flex;align-items:center}
 .ep-pag .navs .mat-icon{color:rgba(0,0,0,.26)}
 /* breadcrumbs in the top bar */
-.ep-csep{margin:0 8px;color:rgba(0,0,0,.38)}
-.ep-crumb{cursor:pointer}
-.ep-crumb:hover{text-decoration:underline}
+
+
+
 /* details: platform entity details look — white body, outlined read-only fields */
 .tb-details-drawer .tb-details-header{position:relative;padding:20px 8px 20px 24px;align-items:flex-start}
 .ep-body{background:#fff!important;padding:16px 16px 24px!important;display:block!important}
@@ -178,7 +178,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .ep2-subs{align-self:flex-start}
 .ep2-vnav a{border-bottom:0!important;border-top:0!important;border-right:0!important;text-decoration:none}
 /* ===== dock: entities as a list, not switches ===== */
-.pd .pd-left>.ep-elist{display:flex;flex-direction:column;border:1px solid var(--pd-line,rgba(255,255,255,.1));border-radius:12px;padding:4px 0;overflow:hidden}
+
 .pd .pd-left .ep-ecap{font:500 11px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--pd-mid,#8b8d94);padding:10px 14px 4px}
 .pd .pd-left .ep-eitem{display:flex!important;align-items:center;justify-content:space-between;width:100%;height:32px;padding:0 14px 0 22px!important;border:0;background:none;color:inherit;font:400 13px/1 -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer;border-radius:0;box-shadow:none!important}
 .pd .pd-left .ep-eitem:hover{background:rgba(255,255,255,.06)}
@@ -237,9 +237,9 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epd-acts{display:flex;align-items:center;flex:none}
 .epd-acts .mat-icon{color:rgba(0,0,0,.6)}
 .epd-body{gap:12px!important}
-.epd-dhead{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 4px}
-.epd-dtitle{font:500 16px/24px Roboto;color:rgba(0,0,0,.87)}
-.epd-dhead .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;margin-right:6px}
+
+
+
 .epd-sec{background:#fff;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
 .epd-sech{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.08);font:500 15px/24px Roboto;color:rgba(0,0,0,.87)}
 .epd-sech .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.6)}
@@ -250,7 +250,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .epd-k b{color:#d12730;font-weight:400;margin-left:2px}
 .epd-v{flex:1;min-width:0;font:400 14px/20px Roboto;color:rgba(0,0,0,.87);display:flex;align-items:center;gap:4px;overflow-wrap:anywhere}
 .epd-v .ep-switch{padding:0}
-.epd-code{flex:1;min-width:0}
+
 .epd-chip{color:rgba(0,0,0,.76)!important}
 .epd-full{display:block;padding:12px 16px}
 .epd-in{flex:1;height:40px;border:1px solid rgba(0,0,0,.38);border-radius:4px;padding:0 12px;font:400 14px Roboto;color:rgba(0,0,0,.87);outline:0;background:#fff;min-width:0}
@@ -271,11 +271,11 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .pd .ep-entbtn{gap:6px}
 .pd .ep-entbtn #epEntLbl{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pd .ep-entbtn .ep-caret{width:12px;height:12px}
-.pd-pop.ep-entpop{width:200px;padding:6px 0;max-height:70vh;overflow:auto;background:rgba(28,29,32,.9)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.ep-entpop .ep-ecap2{font:600 10px/14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);padding:8px 14px 2px}
-.ep-entpop .ep-entitem{display:block;width:100%;height:28px;padding:0 14px;border:0;background:none;color:#fff;font:400 13px/28px -apple-system,BlinkMacSystemFont,sans-serif;text-align:left;cursor:pointer}
-.ep-entpop .ep-entitem:hover{background:rgba(255,255,255,.08)}
-.ep-entpop .ep-entitem.on{background:rgba(255,255,255,.14);font-weight:600}
+
+
+
+
+
 /* entity window: open by default, draggable, × to close (same look as the A/B window) */
 .ep-entwin{position:fixed;z-index:2147482400;width:220px;max-height:calc(100vh - 120px);overflow:auto;display:none;padding:40px 0 6px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
   background:rgba(28,29,32,.84);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:0 12px 32px rgba(0,0,0,.4);color:#fff;pointer-events:auto}
@@ -301,7 +301,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .tb-root.ep-resizing .eg-fill,.tb-root.ep-resizing #egDrawer{transition:none!important}
 .ep2-cap{font:400 13px/20px Roboto;color:rgba(0,0,0,.54)}
 /* review 27.11: tab heading vs section titles — platform text styles: "Details" = Title/xs (18/24/500), section titles = Label/large (16/24/500) */
-.epd-dtitle{font:500 18px/24px Roboto!important;letter-spacing:0}
+
 .epd-sech{font:500 16px/24px Roboto!important}
 /* list in a narrow space (split screen): columns by priority, no letter-by-letter wrapping */
 .eg-screen[data-eg="list"] .tb-entity-table-content{container-type:inline-size;container-name:eplist}
@@ -330,7 +330,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .tb-root.ep-split #egDrawer .tb-details-body.ep2-body{background:#fff!important;padding:0!important;gap:0!important}
 .tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
 .tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:6px solid #f5f5f5!important}
-.tb-root.ep-split #egDrawer .ep2-body>.epd-dhead{padding:12px 8px 0 16px!important}
+
 .tb-root.ep-split #egDrawer .ep2-body>.ep2-subs{margin:8px 8px 0!important;align-self:flex-start}
 /* review 27.11: D — Edit per section (header button) with Cancel / Save under the section being edited */
 .epd-sech{padding:8px 8px 8px 16px!important;min-height:48px;box-sizing:border-box}
@@ -398,24 +398,24 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 27.11: details page — list of the other entities on the left */
 .eg-pagecard.epl-on{flex-direction:row!important;align-items:stretch}
 .eg-pagecard.epl-on>#epPage{flex:1;min-width:0}
-.epl-list{width:260px;flex:none;border-right:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;min-height:0;background:#fff}
-.epl-head{display:flex;align-items:center;gap:8px;padding:16px 16px 8px}
-.epl-title{font:500 14px/20px Roboto;color:rgba(0,0,0,.87)}
-.epl-count{font:400 12px/16px Roboto;color:rgba(0,0,0,.54);background:rgba(0,0,0,.06);border-radius:10px;padding:0 6px}
-.epl-search{margin:0 12px 8px!important;height:36px!important;width:auto!important}
-.epl-items{overflow:auto;flex:1;min-height:0;padding-bottom:8px}
-.epl-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;text-decoration:none!important;border-left:3px solid transparent}
-.epl-item:hover{background:rgba(0,0,0,.04)}
-.epl-item.active{background:rgba(0,105,92,.08);border-left-color:var(--tb-primary-500,#00695c)}
-.epl-item.active .epl-n{color:var(--tb-primary-500,#00695c);font-weight:500}
-.epl-txt{display:flex;flex-direction:column;min-width:0}
-.epl-n{font:400 14px/20px Roboto;color:rgba(0,0,0,.87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.epl-s{font:400 12px/16px Roboto;color:rgba(0,0,0,.54);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.epl-dot{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.26);flex:none}
-.epl-dot.on{background:#2e7d32}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .epe-bar{padding-left:24px!important;padding-right:24px!important}
-.epl-search{width:calc(100% - 24px)!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
-.epl-item{border-bottom:0!important;border-top:0!important;border-right:0!important}
+
+
 /* review 27.11: details page (C / E / F) — the list stays on the left, narrowed: no checkboxes, only Name · type · status; the page takes the rest */
 .tb-root.ep-pglist{--ep-lw:400px}
 .tb-root.ep-pglist .ep-tbl .mat-column-select,.tb-root.ep-pglist .ep-tbl .mat-column-actions,.tb-root.ep-pglist .ep-tbl .ep-p3{display:none!important}
@@ -446,27 +446,27 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 .tb-root.ep-aion .tb-main{position:relative}
 .tb-root.ep-aion .tb-workarea,.tb-root.ep-aion nav.tb-router-tabs{margin-right:368px}
 .ep-ai{position:fixed;top:72px;right:8px;bottom:8px;width:360px;z-index:2147482000;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;font-family:Roboto,sans-serif}
-.ep-aihead{display:flex;align-items:center;gap:4px;padding:12px 8px 12px 20px}
-.ep-aititle{display:inline-flex;align-items:center;gap:4px;border:0;background:none;font:400 16px/24px Roboto;color:rgba(0,0,0,.87);cursor:pointer;padding:0}
-.ep-aititle .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
-.ep-aihead .mdc-icon-button .mat-icon{color:rgba(0,0,0,.76)}
-.ep-aibody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
-.ep-aiempty{margin:auto 0;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+
+
+
+
+
+
 .ep-aibot{color:var(--tb-primary-500,#00695c);margin-bottom:8px}
-.ep-aih{font:700 18px/24px Roboto;color:rgba(0,0,0,.87)}
+
 .ep-aip{font:400 14px/20px Roboto;color:rgba(0,0,0,.76)}
-.ep-aichips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 20px}
-.ep-aichip{height:32px;padding:0 14px;border:1px solid rgba(0,0,0,.16);border-radius:16px;background:#fff;font:500 13px/30px Roboto;color:rgba(0,0,0,.76);cursor:pointer}
-.ep-aichip:hover{background:rgba(0,0,0,.04)}
-.ep-aiinput{position:relative;margin:8px 20px 20px;border:1px solid rgba(0,0,0,.2);border-radius:12px;padding:10px 44px 10px 14px}
-.ep-aiinput:focus-within{border-color:var(--tb-primary-500,#00695c)}
-.ep-aiinput textarea{width:100%;border:0;outline:0;resize:none;font:400 14px/20px Roboto;color:rgba(0,0,0,.87);background:none}
-.ep-aisend{position:absolute!important;right:4px;bottom:4px}
-.ep-aisend .mat-icon{color:var(--tb-primary-500,#00695c)!important}
-.ep-aimsgs{display:flex;flex-direction:column;gap:10px;padding:8px 20px 16px;margin-top:auto}
-.ep-aimsg{max-width:85%;padding:8px 12px;border-radius:12px;font:400 14px/20px Roboto}
-.ep-aimsg.user{align-self:flex-end;background:rgba(0,105,92,.1);color:rgba(0,0,0,.87)}
-.ep-aimsg.bot{align-self:flex-start;background:#f5f5f5;color:rgba(0,0,0,.76)}
+
+
+
+
+
+
+
+
+
+
+
+
 .ep-aibtn .ep-spark{width:20px!important;height:20px!important;color:var(--tb-primary-500,#00695c)}
 .ep-aibtn.on{background:rgba(0,105,92,.1)!important}
 /* review 01.12: side panel as a card — same 8px radius and 8px gaps as the table card */
@@ -476,7 +476,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 nav.ep-grpnav{position:absolute;top:8px;left:8px;bottom:8px;width:var(--ep-gw);background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:auto;padding:8px 0;box-sizing:border-box;z-index:2}
 .tb-root.ep-hasgrp .eg-screen[data-eg="list"] .eg-fill{left:calc(var(--ep-gw) + 16px)!important}
 .ep-gtitle{font:500 14px/20px Roboto;color:rgba(0,0,0,.87);padding:8px 16px 8px}
-.ep-gcap{font:500 11px/16px Roboto;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.45);padding:16px 16px 6px}
+
 .ep-gitem{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;text-decoration:none!important;color:rgba(0,0,0,.76);border-left:3px solid transparent;font:400 14px/20px Roboto}
 .ep-gitem .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.54)}
 .ep-gitem .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -493,14 +493,14 @@ nav.ep-grpnav a.ep-gitem{color:rgba(0,0,0,.76)!important;border-bottom:0!importa
 nav.ep-grpnav a.ep-gitem.active{color:var(--tb-primary-500,#00695c)!important}
 .ep-aitop,#epAiTop{margin-right:4px}
 /* review 01.12: AI window floats and can be dragged by its header (default), or docks as a column */
-.ep-ai.ep-aifloat{top:auto;right:auto;bottom:auto;width:400px;height:min(640px,calc(100vh - 120px));border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);border-color:rgba(0,0,0,.08)}
-.ep-ai.ep-aifloat .ep-aihead{cursor:grab;border-bottom:1px solid rgba(0,0,0,.08);user-select:none}
-.ep-ai.ep-aifloat.dragging .ep-aihead{cursor:grabbing}
-.ep-aihead{padding:6px 6px 6px 6px!important;gap:2px!important}
-.ep-aisep{width:1px;height:20px;background:rgba(0,0,0,.12);margin:0 6px}
-.ep-aititle{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px!important}
-.ep-aihead .mdc-icon-button{width:36px!important;height:36px!important;padding:6px!important}
-.ep-aihead .mdc-icon-button .mat-icon{font-size:20px!important;width:20px!important;height:20px!important}
+
+
+
+
+
+
+
+
 /* review 01.12: collapsible group column */
 .ep-gtitle{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px!important}
 .ep-gtitle .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -510,7 +510,7 @@ nav.ep-grpnav a.ep-gitem.active{color:var(--tb-primary-500,#00695c)!important}
 .tb-root.ep-gcol nav.ep-grpnav{overflow:hidden}
 .tb-root.ep-gcol .ep-gtitle{padding:4px 7px!important;justify-content:center}
 .tb-root.ep-gcol .ep-gtitle .t,.tb-root.ep-gcol .ep-gitem .t,.tb-root.ep-gcol .ep-gitem .n,.tb-root.ep-gcol .ep-gnone{display:none}
-.tb-root.ep-gcol .ep-gcap{font-size:0;padding:8px 0 4px;margin:0 12px;border-top:1px solid rgba(0,0,0,.08)}
+
 .tb-root.ep-gcol .ep-gitem{justify-content:center;padding:8px 0}
 nav.ep-grpnav{transition:width .2s ease}
 .tb-root.ep-hasgrp .eg-screen[data-eg="list"] .eg-fill{transition:left .2s ease}
@@ -620,7 +620,7 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 #epTbRight .ep-tsearch-r{width:240px!important;min-width:160px!important;flex:0 1 240px;margin-right:4px;height:36px}
 .tb-root.ep-split #epTbRight .ep-tsearch-r{width:180px!important}
 /* review 01.12: AI input uses the same 8px corners as the other inputs */
-.ep-aiinput{border-radius:8px!important}
+
 /* review 01.12: the splitter shows a three-dot grip again */
 .ep-splitter::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:12px;height:26px;margin:-13px 0 0 -6px;padding:3px 0;border-radius:6px;background:radial-gradient(circle,rgba(0,0,0,.5) 1.5px,transparent 2px) 0 0/10px 6px repeat-y content-box content-box,#fff;border:1px solid rgba(0,0,0,.12);box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.08);transition:border-color .15s}
 .ep-splitter:hover::before,.tb-root.ep-resizing .ep-splitter::before{border-color:var(--tb-primary-500,#00695c)}
@@ -650,21 +650,21 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 .tb-root.ep-aion .tb-workarea,.tb-root.ep-aion nav.tb-router-tabs{margin-right:calc(var(--ep-aiw,360px) + 4px)!important}
 .tb-root .tb-workarea,.tb-root nav.tb-router-tabs{transition:margin-right .24s cubic-bezier(.25,.8,.25,1)}
 .tb-root.ep-airesizing .tb-workarea,.tb-root.ep-airesizing nav.tb-router-tabs{transition:none}
-.ep-ai.ep-aidock{width:var(--ep-aiw,360px)!important}
-.ep-aisplit{position:fixed;top:72px;bottom:8px;right:calc(var(--ep-aiw,360px) + 8px);width:4px;z-index:2147482001;cursor:col-resize}
-.ep-aisplit::after{content:"";position:absolute;inset:8px 0;border-radius:2px;background:transparent;transition:background .15s}
-.ep-aisplit:hover::after,.tb-root.ep-airesizing~.ep-aisplit::after,.ep-aisplit:active::after{background:#00695c}
-.ep-aisplit::before{content:"";position:absolute;z-index:1;top:50%;left:0;width:4px;height:18px;margin-top:-9px;background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
-.ep-aisplit:hover::before,.ep-aisplit:active::before{background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
+
+
+
+
+
+
 /* enter / leave */
 @keyframes epAiFloatIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes epAiDockIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-.ep-ai.ep-aifloat.ep-ai-enter{animation:epAiFloatIn .22s cubic-bezier(.25,.8,.25,1) both}
-.ep-ai.ep-aidock.ep-ai-enter{animation:epAiDockIn .24s cubic-bezier(.25,.8,.25,1) both}
+
+
 .ep-ai.ep-ai-leave{transition:opacity .18s ease,transform .18s ease;opacity:0!important;pointer-events:none}
-.ep-ai.ep-aifloat.ep-ai-leave{transform:translateY(12px) scale(.98)}
-.ep-ai.ep-aidock.ep-ai-leave{transform:translateX(24px)}
-@media (prefers-reduced-motion:reduce){.ep-ai.ep-ai-enter{animation:none}.ep-ai.ep-ai-leave{transition:none}}
+
+
+@media (prefers-reduced-motion:reduce){.ep-ai.ep-ai-leave{transition:none}}
 /* review 01.12: a single-level title uses the breadcrumb size (16px), like "Devices › All" */
 /* review 01.12: single-level page title 20px (a bit larger than the 16px breadcrumb); entity name in the panel / page header 18px */
 .tb-root.ep-new .tb-main-toolbar .tb-breadcrumb #egTitle:not(:has(.eg-bc)){font:400 20px/28px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)!important}
@@ -683,7 +683,7 @@ nav.ep-grpnav .ep-gsep,.tb-root.ep-gcol nav.ep-grpnav .ep-gsep{margin:8px 0!impo
 .tb-root.ep-new mat-toolbar.tb-main-toolbar,.tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{height:48px!important;min-height:48px!important}
 .tb-root.ep-new mat-toolbar.tb-main-toolbar .mat-toolbar-tools{padding-top:0!important;padding-bottom:0!important}
 .tb-root.ep-new mat-toolbar.tb-main-toolbar .mdc-icon-button{width:40px!important;height:40px!important;padding:8px!important}
-body:has(.tb-root.ep-new) .ep-ai.ep-aidock,body:has(.tb-root.ep-new) .ep-aisplit{top:56px!important}
+
 /* review 01.12: details panel minimum width 480px */
 .tb-root.ep-new.ep-split #egDrawer,.tb-root.ep-pcard #egDrawer{min-width:480px!important}
 .tb-root.ep-new.ep-split .eg-screen[data-eg="list"] .tb-entity-table-content{min-width:var(--ep-lmin,420px)!important}
@@ -697,7 +697,7 @@ body:has(.tb-root.ep-new) .ep-ai.ep-aidock,body:has(.tb-root.ep-new) .ep-aisplit
 /* card panel: its minimum includes the 8px offset so the 4px gap to the list holds at the minimum width */
 .tb-root.ep-pcard #egDrawer{min-width:472px!important}
 /* review 01.12: prototype windows (Variants & modes, Entity) stay above the assistant */
-.ep-ai{z-index:2147481000!important}.ep-aisplit{z-index:2147481001!important}
+.ep-ai{z-index:2147481000!important}
 #pd,.pd{z-index:2147483400!important}
 #pd .pd-left{z-index:2147483401!important}
 .ep-entwin{z-index:2147483402!important}
@@ -735,8 +735,8 @@ nav.ep-grpnav .ep-gtitle .t{font:500 14px/20px Roboto,sans-serif!important;lette
 .tb-root.ep-airesizing .tb-workarea{transition:none!important}
 nav.ep-grpnav{transition:width .36s var(--ep-ease)!important}
 .ep-in{animation:epIn .38s var(--ep-ease) both!important}
-.ep-ai.ep-aifloat.ep-ai-enter{animation:epAiFloatIn .36s var(--ep-ease) both!important}
-.ep-ai.ep-aidock.ep-ai-enter{animation:epAiDockIn .4s var(--ep-ease) both!important}
+
+
 .ep-ai.ep-ai-leave{transition:opacity .26s ease,transform .26s var(--ep-ease)!important}
 @media (prefers-reduced-motion:reduce){:root{--ep-dur:0s}}
 /* title view search folds to an icon in a narrow list (specific enough to win) */
@@ -777,18 +777,18 @@ nav.ep-grpnav{transition:width .36s var(--ep-ease)!important}
 .tb-root.ep-flat .eg-screen[data-eg="list"] .mat-mdc-table-toolbar{border-bottom:1px solid rgba(0,0,0,.08)}
 .tb-root.ep-flat #egDrawer .eg-tdtbl th,.tb-root.ep-flat .eg-pagecard .eg-tdtbl th{background:#fafafa}
 /* docked assistant: flush to the right, divider on its left */
-body.ep-flatbody .ep-ai.ep-aidock{top:48px!important;right:0!important;bottom:0!important;border:0!important;border-left:1px solid rgba(0,0,0,.12)!important;border-radius:0!important}
+
 .tb-root.ep-flat.ep-aion .tb-workarea,.tb-root.ep-flat.ep-aion nav.tb-router-tabs{margin-right:var(--ep-aiw,360px)!important}
-body.ep-flatbody .ep-aisplit{top:48px!important;bottom:0!important;right:calc(var(--ep-aiw,360px) - 4px)!important;width:8px!important}
-body.ep-flatbody .ep-aisplit::after{inset:0 2px!important;border-radius:0}
-body.ep-flatbody .ep-aisplit::before{left:2px!important}
+
+
+
 /* flat: vertical dividers between columns are a wider 4px band; splitters sit exactly on it */
 .tb-root.ep-flat{--ep-vdiv:6px solid #e6e6e6}
 .tb-root.ep-flat nav.ep-grpnav{border-right:var(--ep-vdiv)!important;box-sizing:border-box}
 .tb-root.ep-flat #egDrawer,.tb-root.ep-flat.ep-pcard #egDrawer{border-left:var(--ep-vdiv)!important;box-sizing:border-box}
-body.ep-flatbody .ep-ai.ep-aidock{border-left:4px solid #e6e6e6!important;box-sizing:border-box}
+
 .tb-root.ep-flat.ep-split .ep-splitter{right:calc(var(--ep-dw,50%) - 7px)!important;margin-right:0!important}
-body.ep-flatbody .ep-aisplit{right:calc(var(--ep-aiw,360px) - 6px)!important}
+
 .tb-root.ep-flat.ep-split .ep-splitter::before{background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y,#e6e6e6!important}
 /* ================================================================
    review 02.12: the assistant uses the platform's own chat panel (tbai.css). The window keeps the prototype's float / dock / minimize.
@@ -1024,7 +1024,7 @@ html body .tb-root .epx-tidy{height:28px!important;min-height:28px!important;pad
 html body .tb-root .epx-var{display:none;max-height:360px;overflow:auto}
 html body .tb-root .epx-var.on{display:flex}
 html body .tb-root .epx-var pre{margin:0;padding:12px 0;font:400 13px/20px "Roboto Mono",ui-monospace,monospace;white-space:pre;background:transparent;border:0}
-html body .tb-root .epx-gut{flex:none;min-width:36px;padding-right:8px!important;text-align:right;color:#8c959f;background:#fafbfc;border-right:1px solid rgba(0,0,0,.06);user-select:none;position:sticky;left:0}
+
 html body .tb-root .epx-src{flex:1;padding-left:12px!important;padding-right:16px!important;color:#24292f;outline:none;min-width:0}
 html body .tb-root .epx-ed .epx-src{background:#fff;cursor:text}
 html body .tb-root .epx-ed{border-color:rgba(0,0,0,.24)}
@@ -1050,7 +1050,7 @@ html body .tb-root .epd-kchip{display:inline-flex;align-items:center;gap:4px;hei
 html body .tb-root .epd-keys.ed .epd-kchip{padding-right:4px}
 html body .tb-root .epd-kchip .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.38);cursor:pointer}
 html body .tb-root .epd-kadd{border:0;outline:0;background:transparent;font:400 14px/20px Roboto,sans-serif;min-width:80px;flex:1;height:28px}
-html body .tb-root .epd-vhint{display:block;margin-top:6px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+
 html body .tb-root .epd-row:has(.epd-keys){align-items:center}
 html body .tb-root .epd-row .epd-v:has(>.epd-keys){display:block}
 /* 03.12 review: only the code area has a border; header and closing brace are plain rows (as on the platform); the code scrolls inside */
@@ -1062,7 +1062,7 @@ html body .tb-root .epx-ed .epx-b{border-color:rgba(0,0,0,.24)}
 html body .tb-root .epx-ed{border:0!important}
 html body .tb-root .epx-var{height:320px;max-height:none;overflow:auto;overscroll-behavior:contain;align-items:flex-start}
 html body .tb-root .epx-var pre{min-height:100%;box-sizing:border-box}
-html body .tb-root .epx-gut{align-self:stretch}
+
 
 /* 03.12 review: cards 8px apart (was 12) */
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec,.ep2-subs){margin-bottom:8px!important}
@@ -1108,8 +1108,8 @@ html body .tb-root .ep-selbar{animation:none!important;border-radius:0!important
 #epPTabs .ep-ptx,#epPTabs .ep-ptadd{all:unset;flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;cursor:pointer;color:rgba(0,0,0,.54)}
 #epPTabs .ep-ptx:hover,#epPTabs .ep-ptadd:hover{background:rgba(0,0,0,.08)}
 #epPTabs .ep-ptx .mat-icon{font-size:16px!important;width:16px!important;height:16px!important}
-#epPTabs .ep-ptadd{width:28px;height:28px;margin:0 0 3px 4px}
-#epPTabs .ep-ptadd .mat-icon{font-size:20px!important;width:20px!important;height:20px!important}
+
+
 
 /* 03.12 review: side menu items square (the global 4px button radius skipped them) */
 html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button,html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-ripple),html body .tb-root tb-side-menu a.mdc-button.mdc-button{border-radius:0!important}
@@ -1177,7 +1177,7 @@ html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-av,html body .tb-root.ep-vh
 #epTopA{display:flex;align-items:center;gap:4px;margin-right:8px}
 #epTopA .eph-main,.eph-acts .eph-main{height:32px!important;padding:0 12px!important;font-size:14px!important;border-radius:4px!important}
 #epTopA .eph-more,.eph-acts .eph-more{width:32px!important;height:32px!important;padding:4px!important;display:inline-flex!important;align-items:center;justify-content:center}
-.eph-acts{display:flex;align-items:center;gap:4px;margin-right:4px}
+
 html body .tb-root.ep-vh #epPage>.ep2-tabbar{margin-top:0}
 /* side panel header */
 html body .tb-root.ep-vh #egDrawer .eph-head{display:flex;align-items:center;gap:8px;padding:12px 8px 8px 16px!important;min-height:56px;box-sizing:border-box}
