@@ -1294,3 +1294,13 @@ html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-row+.epd-row{border-top:0!i
 
 /* 03.12 review: variant 3 — compact info rows (48 → 36px); edit rows keep their height */
 html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sec:not(.editing) .epd-row:not(.epd-full):not(.epd-xrow){min-height:36px!important;height:auto!important;padding-top:6px!important;padding-bottom:6px!important}
+
+/* 03.12 review: variant 3 — more side padding for rows and section titles (16 → 24px) */
+html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sec :is(.epd-row,.epd-sech){padding-left:24px!important;padding-right:24px!important}
+html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sec .epd-sech{padding-right:16px!important}
+
+/* 03.12 review: field hints in the Material caption style */
+html body .tb-root .epd-hint{font:400 12px/20px Roboto,"Helvetica Neue",sans-serif!important;letter-spacing:.0333em!important;color:rgba(0,0,0,.54)!important;margin-top:0!important}
+
+/* 03.12 review: variant 3 page table tabs on white (as preset 1 / Flat), the table keeps its frame */
+html body .tb-root.ep-vhpage.ep-new.ep-new #epPage :is(.ep-body,.ep2-cbody):has(>.eg-tdframe),html body .tb-root.ep-vhpage.ep-new.ep-new #epPage :is(.ep-body,.ep2-cbody):has(>.ep-asg){background:#fff!important;padding:16px!important}
