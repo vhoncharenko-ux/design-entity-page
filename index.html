@@ -9870,6 +9870,9 @@ html body .tb-root.ep-vh #egDrawer :is(.ep-body,.ep2-cbody):has(>.eph-row){backg
 /* 03.12 review: variant 3 — no dividers between rows or under section titles; only between groups */
 html body .tb-root.ep-vh :is(#egDrawer,#epPage) :is(.epd-row,.epd-sech){border-bottom:0!important;box-shadow:none!important}
 html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-row+.epd-row{border-top:0!important}
+
+/* 03.12 review: variant 3 — compact info rows (48 → 36px); edit rows keep their height */
+html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sec:not(.editing) .epd-row:not(.epd-full):not(.epd-xrow){min-height:36px!important;height:auto!important;padding-top:6px!important;padding-bottom:6px!important}
 </style>
 </head>
 <body>
