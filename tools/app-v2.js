@@ -257,7 +257,7 @@ function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(functi
   var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
 function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
 function fTabs(){return grpTabs("Overview",FGRP,[])}
-function TABS(){var v=V();return v==="h"?[["Overview",["Overview"]]].concat(E().tabs.filter(function(n){return !(S.screen==="page"&&n==="Details")}).map(function(n){return [n,[n]]})):v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
+function TABS(){var v=V();return v==="h"?[["Overview",["Overview"]]].concat(E().tabs.filter(function(n){return n!=="Details"}) /* 03.12 review: one Overview tab in both modes — the details live inside it */.map(function(n){return [n,[n]]})):v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
 function HEAD(r,page){return V()==="h"?headH(r,page):V()==="d"?headD(r,page):headE(r,page)}
 /* review 27.11: C · Side nav — header and actions as in E, no summary strip, one flat list of sections (no group captions), details as rows */
 /* review 27.11: C nav — the main items stay flat; only related entities and technical info get a caption */
@@ -563,7 +563,7 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
     cards=[hCard("Agents",hRows([["agent-kyiv-01",hSt(1)],["agent-lviv-02",hSt(1)],["agent-test",hSt(0)]]),""),hCard("Recent activity",hAct(["Application deployed","Agent connected"]),"Audit logs")]}
   else{cards=[hCard("Recent activity",hAct(["Updated","Created"]),"Audit logs")]}
   /* 03.12 review: side panel — the overview as rows with dividers, like Details (no tiles or cards) */
-  if(S.screen!=="page")return (st.length?hCard("Summary",hRows(st.map(function(x){return [x[0],'<span class="eph-rv'+(x[3]?' '+x[3]:'')+'">'+x[1]+'</span>',x[2]||""]})),"",'eph-row'):'')+cards.join("").replace(/epd-sec eph-card/g,'epd-sec eph-row');
+  if(S.screen!=="page")return (st.length?hCard("Summary",hRows(st.map(function(x){return [x[0],'<span class="eph-rv'+(x[3]?' '+x[3]:'')+'">'+x[1]+'</span>',x[2]||""]})),"",'eph-row'):'')+cards.join("").replace(/epd-sec eph-card/g,'epd-sec eph-row')+detailsD(r);
   var ov='<div class="eph-ov">'+(st.length?hStats(st):'')+'<div class="eph-grid">'+cards.join("")+'</div></div>';
   /* 03.12 review: on the full page all the entity info sits in a side card next to the overview, as rows (as in the Edge overview); no separate Details tab */
   if(S.screen==="page")return '<div class="eph-pg"><div class="eph-main">'+ov+'</div><aside class="eph-side">'+detailsD(r)+'</aside></div>';

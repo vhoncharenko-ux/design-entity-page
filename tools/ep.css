@@ -1310,3 +1310,6 @@ html body .tb-root .eph-side{box-shadow:0 8px 12px 0 rgba(11,17,51,.08)!importan
 /* 03.12 review: one shadow for every table header — the list header row and the tab-table header match the panel tab bar */
 html body .tb-root #egTable :is(mat-header-row,.mat-mdc-header-row){position:relative;z-index:2;box-shadow:0 2px 4px -1px rgba(0,0,0,.08)!important}
 html body .tb-root .eg-tdtbl thead th{position:sticky;top:0;z-index:2;box-shadow:0 2px 4px -1px rgba(0,0,0,.08)!important;background:#fff!important}
+
+/* 03.12 review: entity type under the name in the panel header — 13px */
+html body .tb-root.ep-new #egDrawer .epd-head .epd-sub{font-size:13px!important;line-height:18px!important}
