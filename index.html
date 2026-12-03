@@ -9976,6 +9976,35 @@ html body .tb-root.ep-new #egTable .ep-tbl :is(mat-cell,mat-header-cell):not(.ma
 /* 03.12 review: Manage entities side menu items — square */
 html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new .ep-entnav a.mdc-button.mdc-button,html body .tb-root .ep-entnav a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator){border-radius:0!important}
 html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new :is(#egDrawer,#epPage,#epX) .ep-entnav a.mdc-button.mdc-button.mdc-button{border-radius:0!important}
+
+/* 03.12 review: list title bar — 8px more at the bottom when the breadcrumb sits above the title */
+html body .tb-root.ep-new .tb-main-toolbar:has(#egTitle .ep-bc2:not(:empty)),html body .tb-root.ep-new .tb-main-toolbar:has(#egTitle .ep-bc2:not(:empty))>.mat-toolbar-tools{height:auto!important;min-height:64px!important}
+html body .tb-root.ep-new .tb-main-toolbar:has(#egTitle .ep-bc2:not(:empty))>.mat-toolbar-tools{padding-bottom:8px!important;padding-top:4px!important;box-sizing:border-box}
+/* 03.12 review: group menu — no empty icon slot; long names truncate inside the frame */
+.ep-grpmenu{max-width:360px}
+.ep-grpmenu button span:first-of-type{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ep-grpmenu button .ep-mn{flex:none}
+/* Add group button */
+#epTbRight .ep-addgrp{margin-right:8px}
+/* preset name next to 1 · 2 · 3 */
+.pd .ep-preset .ep-prename{padding:0 12px 0 6px;font:500 12px/28px -apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:rgba(255,255,255,.85);white-space:nowrap}
+/* loading widgets (spinner until each one "arrives") */
+.ep-wl{position:relative}
+.ep-wl>*{visibility:hidden}
+.ep-wl::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid rgba(0,105,92,.15);border-top-color:#00695c;animation:epSpin .8s linear infinite;box-sizing:border-box}
+.epd-row.ep-wl::after{width:14px;height:14px;margin:-7px 0 0 -7px;border-width:2px}
+@keyframes epSpin{to{transform:rotate(360deg)}}
+
+html body .ep-grpmenu button>span:first-of-type{min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;display:block!important}
+html body nav.ep-grpnav :is(a,button)>span:not(.ep-mn):not(.mat-icon){min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+
+/* narrow list: Add group becomes an icon button so the toolbar never overflows */
+@container eplist (max-width:640px){html body #epTbRight .ep-addgrp{min-width:40px!important;width:40px!important;padding:0!important;justify-content:center}html body #epTbRight .ep-addgrp .mdc-button__label{display:none!important}html body #epTbRight .ep-addgrp .mat-icon{margin:0!important}}
+
+/* 03.12: the list toolbar never overflows — the search shrinks first (down to 120px) */
+html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbLeft{flex:1 1 auto!important;min-width:0!important}
+html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbLeft .ep-tsearch{flex:1 1 240px!important;min-width:120px!important;max-width:280px!important;width:auto!important}
+html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbRight{flex:none!important}
 </style>
 </head>
 <body>
@@ -10055,7 +10084,7 @@ html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new :is(#egDrawer,#epPage,#epX
   </div>
   <div class="pd-bar">
     <div class="pd-row" id="pdMainRow">
-      <span class="pd-segs ep-preset" title="Saved setups: 1 · 2 · 3"><button data-pd="preset" data-val="1">1</button><button data-pd="preset" data-val="2">2</button><button data-pd="preset" data-val="3">3</button></span>
+      <span class="pd-segs ep-preset" title="Saved setups: 1 · 2 · 3"><button data-pd="preset" data-val="1" title="1 · not named yet">1</button><button data-pd="preset" data-val="2" title="2 · Groups as a sidebar">2</button><button data-pd="preset" data-val="3" title="3 · Groups in a dropdown, details in Overview">3</button><span class="ep-prename" id="epPreName"></span></span>
       <span class="pd-segs ep-preset ep-layseg" title="Layout: Flat · Cards"><button data-pd="layout" data-val="flat">Flat</button><button data-pd="layout" data-val="cards">Cards</button></span>
       <button class="pd-btn pd-cmp ep-entbtn" data-pd="entmenu" title="Entity type: pick which entity the prototype shows"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><span id="epEntLbl">Device</span><svg viewBox="0 0 24 24" class="ep-caret"><path d="M7 14l5-5 5 5"/></svg></button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="spacing" title="Spacing"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="8" y="8" width="8" height="8"/></svg>Spacing</button>
@@ -10698,6 +10727,7 @@ function toolbar(){var e=E();
   var srch=ttl?(S.grp?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-grpback" title="Back to all '+e.title.toLowerCase()+'" data-ep="grpback">'+mi("arrow_back")+'</button>':'')+'<button class="ep-ttitle ep-ttldd" type="button" data-bcdd="1">'+(S.grp?q(S.grp):"All "+e.title.toLowerCase())+mi("arrow_drop_down")+'</button>':NEW()?'<label class="eg-search eg-tsearch ep-tsearch">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase().replace(/^ota /,'OTA ').replace(/javascript/,'JavaScript')+'" autocomplete="off"></label>':'<span class="ep-ttitle">'+e.title+'</span>';
   $("#epTbLeft").innerHTML=srch+(e.filter?(NEW()?ibtn("filter_list",e.filter) /* review 27.11: icon button in the new versions */:'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button">'+mi("filter_list")+'<span class="mdc-button__label">'+e.filter+'</span></button>'):'')+(e.incl?SW_ON:'');
   $("#epTbRight").innerHTML=(ttl?'<label class="eg-search eg-tsearch ep-tsearch ep-tsearch-r">'+mi("search")+'<input placeholder="Search '+e.title.toLowerCase().replace(/^ota /,'OTA ').replace(/javascript/,'JavaScript')+'" autocomplete="off"></label>' /* review 01.12: title-dropdown view — search stays expanded, before Refresh */:'')+ibtn("refresh","Refresh")+(NEW()?'':ibtn("search","Search"))+(e.ai&&!NEW() /* review 01.12: in the new versions AI lives in the platform header */?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-ai-o">'+SPARK+'<span class="mdc-button__label">Configure with AI</span></button>':'')+
+    (NEW()&&hasGroups()?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ep-addgrp" title="Add group">'+mi("create_new_folder")+'<span class="mdc-button__label">Add group</span></button>':'')+ /* 03.12 review: groups can be added next to Add … */
     '<button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button ep-addbtn" title="'+e.add+'">'+mi("add")+'<span class="mdc-button__label">'+e.add+'</span></button>'}
 
 /* ================================================================
@@ -11311,12 +11341,12 @@ var bodyD0=bodyD;bodyD=function(r){if(V()!=="h")return bodyD0(r);var g=curGroup(
 function hMain(){var all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!/^Delete/.test(a)});return b[0]||""}
 function hMoreItems(){var m=hMain(),all=allActs().filter(function(a){return a!==m}),nd=all.filter(function(a){return !/^Delete/.test(a)}),dl=all.filter(function(a){return /^Delete/.test(a)});
   return nd.map(function(a){return {t:BARLBL[a]||sc(a)}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:sc(a),danger:1}}))}
-var menuItems0=menuItems;menuItems=function(k){return k==="moreH"?hMoreItems():menuItems0(k)};
+var menuItems0=menuItems;menuItems=function(k){return k==="moreH"?hMoreItems():k==="delH"?hAll().filter(function(a){return /^Delete/.test(a)}).map(function(a){return {t:sc(a),ic:"delete",danger:1}}):menuItems0(k)};
 function hActs(){var m=hMain();return (m?'<button class="mdc-button mdc-button--outlined eph-main" data-act="'+q(m)+'"><span class="mdc-button__label">'+(BARLBL[m]||sc(m))+'</span></button>':'')+
   '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 function headH(r,page){if(page)return "";var e=E();
   return '<header class="epd-head eph-head"><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+
+    '<div class="epd-acts">'+hDelMore()+
     '<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" href="javascript:void(0)" data-ptab-open>'+mi("tab")+'</a>'+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>'+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button></div></header>'+
@@ -11325,7 +11355,7 @@ function headH(r,page){if(page)return "";var e=E();
 /* 03.12 review: variant 3 — every action is a button (nothing in ⋮), Delete last */
 function hAll(){var r=rec(),all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});
   return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&(/default$/.test(a)||/^Delete .*profile$/.test(a)))})}
-function hBtns(){return hAll().map(function(a){return '<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'"><span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")}
+function hBtns(){return hAll().filter(function(a){return !/^Delete/.test(a)}).map(function(a){return '<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'"><span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")}
 function hActsSmall0(){var m=hMain();return (m?'<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(m)+'"><span class="mdc-button__label">'+(BARLBL[m]||sc(m))+'</span></button>':'')+
   '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 /* full page: status next to the name in the top bar, main action + ⋮ on its right */
@@ -11338,7 +11368,7 @@ function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)
   /* 03.12 review: back button before the title, as on the Edge page */
   var bk=$("#epTopBack");if(!bk){bk=document.createElement("button");bk.id="epTopBack";bk.className="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base";bk.setAttribute("data-ep","back");tools.insertBefore(bk,bc||tools.firstChild)}
   bk.title="Back to "+E().title.toLowerCase();bk.innerHTML=mi("arrow_back");
-  st.innerHTML=statusChip(r);ac.innerHTML=hBtns()}
+  st.innerHTML=statusChip(r);ac.innerHTML=hBtns()+hDelMore()}
 var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();var rt=$(".tb-root");rt.classList.toggle("ep-vh",V()==="h");["1","2","3"].forEach(function(k){rt.classList.toggle("ep-pre"+k,String(S.preset)===k)})}catch(e){}return x};
 
 /* --- overview building blocks --- */
@@ -11350,6 +11380,8 @@ function hBars(seed,label,err){var b="";for(var i=0;i<24;i++){var v=20+((seed*31
   return '<div class="eph-flow"><div class="eph-bars">'+b+'</div><div class="eph-axis"><span>24 h ago</span><span>12 h</span><span>now</span></div><div class="eph-leg"><span><b></b>'+label+'</span>'+(err?'<span><b class="e"></b>Errors</span>':'')+'</div></div>'}
 function hAct(a){return hRows(a.map(function(x,k){return [x,"",hAgo(k+1)]}))}
 function hSevPills(al){var c={};al.forEach(function(a){c[a[1]]=(c[a[1]]||0)+1});return '<span class="eph-pills">'+[["critical","Critical"],["major","Major"],["minor","Minor"],["warning","Warning"]].filter(function(x){return c[x[0]]}).map(function(x){return '<span class="eg-tdchip eg-td-'+x[0]+'">'+c[x[0]]+' '+x[1]+'</span>'}).join("")+'</span>'}
+/* 03.12 review: the destructive action lives in a ⋮ next to the panel controls (full page: after the buttons) */
+function hDelMore(){var d=hAll().filter(function(a){return /^Delete/.test(a)});return d.length?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-delmore" title="More" data-menu="delH">'+mi("more_vert")+'</button>':''}
 var HIDEEMPTY=false;function hDetails(r){HIDEEMPTY=true;try{return detailsD(r)}finally{HIDEEMPTY=false}}
 function hChip(t,k){return '<span class="eph-chip'+(k?' '+k:'')+'">'+t+'</span>'}
 function hSt(on){return on?tbStatus("ok","Active"):tbStatus("off","Inactive")}
@@ -11437,6 +11469,35 @@ function hEdgeTraffic(r,i){var on=(i%2)===1,seed=i*7+3,N=96;
       '<div class="eph-trtot"><div class="k">Last 24 hours</div><div class="row"><span>Delivered</span><b>'+fmt(d.del)+'</b></div><div class="row"><span>Retries</span><b class="'+(d.ret?'warn':'zero')+'">'+fmt(d.ret)+'</b></div><div class="row"><span>Failed</span><b class="zero">0</b></div></div></div>'+
       '<div class="eph-trr">'+chart(d)+'</div></div>'}
   return '<div class="eph-trf-in">'+sec(dir(true))+'<div class="eph-trdiv"></div>'+sec(dir(false))+'</div>'}
+
+/* 03.12 review: preset names — the active one is spelled out next to 1 · 2 · 3; the Flat/Cards and entity switches follow it */
+var PRENAME={"1":"","2":"Groups sidebar","3":"Groups dropdown · Overview"};
+function preLayout(){var n=$("#epPreName");if(n){var t=PRENAME[String(S.preset)]||"";n.textContent=t;n.style.display=t?"":"none"}
+  var pr=$(".pd .ep-preset:not(.ep-layseg)"),ls=$(".pd .ep-layseg"),eb=$(".pd .ep-entbtn");if(!pr||!ls)return;
+  var r=pr.getBoundingClientRect();if(!r.width)return;ls.style.setProperty("left",(r.right+8)+"px","important");
+  if(eb){var r2=ls.getBoundingClientRect();eb.style.setProperty("left",(r2.right+8)+"px","important")}}
+var show0p=show;show=function(){var x=show0p.apply(this,arguments);try{preLayout()}catch(e){}return x};
+setTimeout(function(){try{preLayout()}catch(e){}},50);
+
+/* 03.12 review (from the Edge management prototype): Overview widgets load one by one — a spinner each, 0.1–0.8 s,
+   then the chart lines sweep in from the left and the bars grow; runs when an entity's Overview opens */
+(function(){var Q=[],last="";
+  function sweep(sv){[].forEach.call(sv.querySelectorAll("polyline,polygon,line"),function(el){try{el.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:700,easing:"cubic-bezier(.4,0,.2,1)"})}catch(e){}});
+    var W=(sv.viewBox&&sv.viewBox.baseVal&&sv.viewBox.baseVal.width)||1000;
+    [].forEach.call(sv.querySelectorAll("rect"),function(el){var x=+el.getAttribute("x")||0;el.style.transformBox="fill-box";el.style.transformOrigin="50% 100%";try{el.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:320,delay:x/W*520,easing:"cubic-bezier(.4,0,.2,1)",fill:"backwards"})}catch(e){}})}
+  function bars(b){[].forEach.call(b.querySelectorAll("i"),function(el,k,all){el.style.transformOrigin="50% 100%";try{el.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:320,delay:k/all.length*520,easing:"cubic-bezier(.4,0,.2,1)",fill:"backwards"})}catch(e){}})}
+  function run(){Q.forEach(clearTimeout);Q=[];var ws=$$(".eph-ov .eph-stat,.eph-trr,.eph-flow,.eph-row:not(.eph-trf) .epd-row,.eph-side .epd-sec").filter(function(w){return w.offsetParent});
+    ws.forEach(function(w){w.classList.add("ep-wl");Q.push(setTimeout(function(){w.classList.remove("ep-wl");var sv=w.querySelector("svg.eph-trsvg");if(sv)sweep(sv);var bb=w.querySelector(".eph-bars");if(bb)bars(bb)},120+Math.round(Math.random()*700)))})}
+  var sh=show;show=function(){var x=sh.apply(this,arguments);try{if(V()==="h"&&S.gtab==="Overview"){var k=[S.ent,S.row,S.screen].join("|");if(k!==last){last=k;setTimeout(run,0)}}else last=""}catch(e){}return x};
+})();
+
+/* 03.12 review (as the platform / Edge tabs): the active-tab underline slides from the old tab to the new one */
+(function(){var prev=null;
+  document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".ep2-tabs [data-gtab]");if(!a)return;var nav=a.closest(".ep2-tabs"),cur=nav.querySelector("a.active .mdc-tab-indicator__content,a.mdc-tab--active .mdc-tab-indicator__content");
+    prev=cur?{r:cur.getBoundingClientRect(),inPanel:!!nav.closest("#egDrawer")}:null},true);
+  var sh=show;show=function(){var x=sh.apply(this,arguments);if(prev){var p0=prev;prev=null;try{var nav=$(p0.inPanel?"#egDrawer .ep2-tabs":"#epPage .ep2-tabs"),el=nav&&nav.querySelector("a.active .mdc-tab-indicator__content,a.mdc-tab--active .mdc-tab-indicator__content");
+      if(el){var r=el.getBoundingClientRect();if(r.width&&p0.r.width&&Math.abs(r.left-p0.r.left)>1){el.style.transformOrigin="left";el.animate([{transform:"translateX("+(p0.r.left-r.left)+"px) scaleX("+(p0.r.width/r.width)+")"},{transform:"none"}],{duration:250,easing:"cubic-bezier(.4,0,.2,1)"})}}}catch(e){}}return x};
+})();
 
 
 /* ================================================================
@@ -11736,7 +11797,7 @@ setTimeout(entWin,0);
 /* review 01.12: the last breadcrumb picks the group from a dropdown (All + groups) */
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-bcdd]");if(!b)return;ev.stopPropagation();
   if($(".ep2-menu.ep-grpmenu")){closeMenu();$$("[data-bcdd]").forEach(function(x){x.setAttribute("aria-expanded","false")});return}closeMenu();b.setAttribute("aria-expanded","true");var e=E(),gs=groupsOf(),cur=S.grp||"";
-  var row=function(g,n){return '<button data-grp="'+q(g)+'"'+(g===cur?' class="on"':'')+'>'+mi(g===cur?"check":"")+'<span>'+(g||(GV()==="title"?"All "+e.title.toLowerCase():"All"))+'</span><span class="ep-mn">'+n+'</span></button>'};
+  var row=function(g,n){return '<button data-grp="'+q(g)+'"'+(g===cur?' class="on"':'')+'><span>'+(g||(GV()==="title"?"All "+e.title.toLowerCase():"All"))+'</span><span class="ep-mn">'+n+'</span></button>'};
   var m=document.createElement("div");m.className="tb-hmenu ep2-menu ep-grpmenu";m.innerHTML=row("",e.rows.length)+(gs.length?'<div class="tb-hmenu-sep"></div>'+gs.map(function(g){return row(g[0],g[1])}).join(""):"");
   document.body.appendChild(m);
   /* review 01.12: the menu opens right under the ▾ arrow, and scrolls when the list is long */

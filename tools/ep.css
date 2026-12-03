@@ -1397,3 +1397,32 @@ html body .tb-root.ep-new #egTable .ep-tbl :is(mat-cell,mat-header-cell):not(.ma
 /* 03.12 review: Manage entities side menu items — square */
 html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new .ep-entnav a.mdc-button.mdc-button,html body .tb-root .ep-entnav a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator){border-radius:0!important}
 html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new :is(#egDrawer,#epPage,#epX) .ep-entnav a.mdc-button.mdc-button.mdc-button{border-radius:0!important}
+
+/* 03.12 review: list title bar — 8px more at the bottom when the breadcrumb sits above the title */
+html body .tb-root.ep-new .tb-main-toolbar:has(#egTitle .ep-bc2:not(:empty)),html body .tb-root.ep-new .tb-main-toolbar:has(#egTitle .ep-bc2:not(:empty))>.mat-toolbar-tools{height:auto!important;min-height:64px!important}
+html body .tb-root.ep-new .tb-main-toolbar:has(#egTitle .ep-bc2:not(:empty))>.mat-toolbar-tools{padding-bottom:8px!important;padding-top:4px!important;box-sizing:border-box}
+/* 03.12 review: group menu — no empty icon slot; long names truncate inside the frame */
+.ep-grpmenu{max-width:360px}
+.ep-grpmenu button span:first-of-type{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ep-grpmenu button .ep-mn{flex:none}
+/* Add group button */
+#epTbRight .ep-addgrp{margin-right:8px}
+/* preset name next to 1 · 2 · 3 */
+.pd .ep-preset .ep-prename{padding:0 12px 0 6px;font:500 12px/28px -apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:rgba(255,255,255,.85);white-space:nowrap}
+/* loading widgets (spinner until each one "arrives") */
+.ep-wl{position:relative}
+.ep-wl>*{visibility:hidden}
+.ep-wl::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid rgba(0,105,92,.15);border-top-color:#00695c;animation:epSpin .8s linear infinite;box-sizing:border-box}
+.epd-row.ep-wl::after{width:14px;height:14px;margin:-7px 0 0 -7px;border-width:2px}
+@keyframes epSpin{to{transform:rotate(360deg)}}
+
+html body .ep-grpmenu button>span:first-of-type{min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;display:block!important}
+html body nav.ep-grpnav :is(a,button)>span:not(.ep-mn):not(.mat-icon){min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+
+/* narrow list: Add group becomes an icon button so the toolbar never overflows */
+@container eplist (max-width:640px){html body #epTbRight .ep-addgrp{min-width:40px!important;width:40px!important;padding:0!important;justify-content:center}html body #epTbRight .ep-addgrp .mdc-button__label{display:none!important}html body #epTbRight .ep-addgrp .mat-icon{margin:0!important}}
+
+/* 03.12: the list toolbar never overflows — the search shrinks first (down to 120px) */
+html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbLeft{flex:1 1 auto!important;min-width:0!important}
+html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbLeft .ep-tsearch{flex:1 1 240px!important;min-width:120px!important;max-width:280px!important;width:auto!important}
+html body .tb-root.ep-new .eg-screen[data-eg="list"] #epTbRight{flex:none!important}

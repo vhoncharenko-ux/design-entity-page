@@ -497,12 +497,12 @@ var bodyD0=bodyD;bodyD=function(r){if(V()!=="h")return bodyD0(r);var g=curGroup(
 function hMain(){var all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!/^Delete/.test(a)});return b[0]||""}
 function hMoreItems(){var m=hMain(),all=allActs().filter(function(a){return a!==m}),nd=all.filter(function(a){return !/^Delete/.test(a)}),dl=all.filter(function(a){return /^Delete/.test(a)});
   return nd.map(function(a){return {t:BARLBL[a]||sc(a)}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:sc(a),danger:1}}))}
-var menuItems0=menuItems;menuItems=function(k){return k==="moreH"?hMoreItems():menuItems0(k)};
+var menuItems0=menuItems;menuItems=function(k){return k==="moreH"?hMoreItems():k==="delH"?hAll().filter(function(a){return /^Delete/.test(a)}).map(function(a){return {t:sc(a),ic:"delete",danger:1}}):menuItems0(k)};
 function hActs(){var m=hMain();return (m?'<button class="mdc-button mdc-button--outlined eph-main" data-act="'+q(m)+'"><span class="mdc-button__label">'+(BARLBL[m]||sc(m))+'</span></button>':'')+
   '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 function headH(r,page){if(page)return "";var e=E();
   return '<header class="epd-head eph-head"><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="epd-acts">'+
+    '<div class="epd-acts">'+hDelMore()+
     '<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" href="javascript:void(0)" data-ptab-open>'+mi("tab")+'</a>'+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>'+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button></div></header>'+
@@ -511,7 +511,7 @@ function headH(r,page){if(page)return "";var e=E();
 /* 03.12 review: variant 3 — every action is a button (nothing in ⋮), Delete last */
 function hAll(){var r=rec(),all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0});
   return b.concat(all.filter(function(a){return b.indexOf(a)<0&&!/^Delete/.test(a)})).concat(all.filter(function(a){return /^Delete/.test(a)})).filter(function(a){return !(r.def&&(/default$/.test(a)||/^Delete .*profile$/.test(a)))})}
-function hBtns(){return hAll().map(function(a){return '<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'"><span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")}
+function hBtns(){return hAll().filter(function(a){return !/^Delete/.test(a)}).map(function(a){return '<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'"><span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}).join("")}
 function hActsSmall0(){var m=hMain();return (m?'<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(m)+'"><span class="mdc-button__label">'+(BARLBL[m]||sc(m))+'</span></button>':'')+
   '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 /* full page: status next to the name in the top bar, main action + ⋮ on its right */
@@ -524,7 +524,7 @@ function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)
   /* 03.12 review: back button before the title, as on the Edge page */
   var bk=$("#epTopBack");if(!bk){bk=document.createElement("button");bk.id="epTopBack";bk.className="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base";bk.setAttribute("data-ep","back");tools.insertBefore(bk,bc||tools.firstChild)}
   bk.title="Back to "+E().title.toLowerCase();bk.innerHTML=mi("arrow_back");
-  st.innerHTML=statusChip(r);ac.innerHTML=hBtns()}
+  st.innerHTML=statusChip(r);ac.innerHTML=hBtns()+hDelMore()}
 var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();var rt=$(".tb-root");rt.classList.toggle("ep-vh",V()==="h");["1","2","3"].forEach(function(k){rt.classList.toggle("ep-pre"+k,String(S.preset)===k)})}catch(e){}return x};
 
 /* --- overview building blocks --- */
@@ -536,6 +536,8 @@ function hBars(seed,label,err){var b="";for(var i=0;i<24;i++){var v=20+((seed*31
   return '<div class="eph-flow"><div class="eph-bars">'+b+'</div><div class="eph-axis"><span>24 h ago</span><span>12 h</span><span>now</span></div><div class="eph-leg"><span><b></b>'+label+'</span>'+(err?'<span><b class="e"></b>Errors</span>':'')+'</div></div>'}
 function hAct(a){return hRows(a.map(function(x,k){return [x,"",hAgo(k+1)]}))}
 function hSevPills(al){var c={};al.forEach(function(a){c[a[1]]=(c[a[1]]||0)+1});return '<span class="eph-pills">'+[["critical","Critical"],["major","Major"],["minor","Minor"],["warning","Warning"]].filter(function(x){return c[x[0]]}).map(function(x){return '<span class="eg-tdchip eg-td-'+x[0]+'">'+c[x[0]]+' '+x[1]+'</span>'}).join("")+'</span>'}
+/* 03.12 review: the destructive action lives in a ⋮ next to the panel controls (full page: after the buttons) */
+function hDelMore(){var d=hAll().filter(function(a){return /^Delete/.test(a)});return d.length?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-delmore" title="More" data-menu="delH">'+mi("more_vert")+'</button>':''}
 var HIDEEMPTY=false;function hDetails(r){HIDEEMPTY=true;try{return detailsD(r)}finally{HIDEEMPTY=false}}
 function hChip(t,k){return '<span class="eph-chip'+(k?' '+k:'')+'">'+t+'</span>'}
 function hSt(on){return on?tbStatus("ok","Active"):tbStatus("off","Inactive")}
@@ -623,3 +625,32 @@ function hEdgeTraffic(r,i){var on=(i%2)===1,seed=i*7+3,N=96;
       '<div class="eph-trtot"><div class="k">Last 24 hours</div><div class="row"><span>Delivered</span><b>'+fmt(d.del)+'</b></div><div class="row"><span>Retries</span><b class="'+(d.ret?'warn':'zero')+'">'+fmt(d.ret)+'</b></div><div class="row"><span>Failed</span><b class="zero">0</b></div></div></div>'+
       '<div class="eph-trr">'+chart(d)+'</div></div>'}
   return '<div class="eph-trf-in">'+sec(dir(true))+'<div class="eph-trdiv"></div>'+sec(dir(false))+'</div>'}
+
+/* 03.12 review: preset names — the active one is spelled out next to 1 · 2 · 3; the Flat/Cards and entity switches follow it */
+var PRENAME={"1":"","2":"Groups sidebar","3":"Groups dropdown · Overview"};
+function preLayout(){var n=$("#epPreName");if(n){var t=PRENAME[String(S.preset)]||"";n.textContent=t;n.style.display=t?"":"none"}
+  var pr=$(".pd .ep-preset:not(.ep-layseg)"),ls=$(".pd .ep-layseg"),eb=$(".pd .ep-entbtn");if(!pr||!ls)return;
+  var r=pr.getBoundingClientRect();if(!r.width)return;ls.style.setProperty("left",(r.right+8)+"px","important");
+  if(eb){var r2=ls.getBoundingClientRect();eb.style.setProperty("left",(r2.right+8)+"px","important")}}
+var show0p=show;show=function(){var x=show0p.apply(this,arguments);try{preLayout()}catch(e){}return x};
+setTimeout(function(){try{preLayout()}catch(e){}},50);
+
+/* 03.12 review (from the Edge management prototype): Overview widgets load one by one — a spinner each, 0.1–0.8 s,
+   then the chart lines sweep in from the left and the bars grow; runs when an entity's Overview opens */
+(function(){var Q=[],last="";
+  function sweep(sv){[].forEach.call(sv.querySelectorAll("polyline,polygon,line"),function(el){try{el.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:700,easing:"cubic-bezier(.4,0,.2,1)"})}catch(e){}});
+    var W=(sv.viewBox&&sv.viewBox.baseVal&&sv.viewBox.baseVal.width)||1000;
+    [].forEach.call(sv.querySelectorAll("rect"),function(el){var x=+el.getAttribute("x")||0;el.style.transformBox="fill-box";el.style.transformOrigin="50% 100%";try{el.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:320,delay:x/W*520,easing:"cubic-bezier(.4,0,.2,1)",fill:"backwards"})}catch(e){}})}
+  function bars(b){[].forEach.call(b.querySelectorAll("i"),function(el,k,all){el.style.transformOrigin="50% 100%";try{el.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:320,delay:k/all.length*520,easing:"cubic-bezier(.4,0,.2,1)",fill:"backwards"})}catch(e){}})}
+  function run(){Q.forEach(clearTimeout);Q=[];var ws=$$(".eph-ov .eph-stat,.eph-trr,.eph-flow,.eph-row:not(.eph-trf) .epd-row,.eph-side .epd-sec").filter(function(w){return w.offsetParent});
+    ws.forEach(function(w){w.classList.add("ep-wl");Q.push(setTimeout(function(){w.classList.remove("ep-wl");var sv=w.querySelector("svg.eph-trsvg");if(sv)sweep(sv);var bb=w.querySelector(".eph-bars");if(bb)bars(bb)},120+Math.round(Math.random()*700)))})}
+  var sh=show;show=function(){var x=sh.apply(this,arguments);try{if(V()==="h"&&S.gtab==="Overview"){var k=[S.ent,S.row,S.screen].join("|");if(k!==last){last=k;setTimeout(run,0)}}else last=""}catch(e){}return x};
+})();
+
+/* 03.12 review (as the platform / Edge tabs): the active-tab underline slides from the old tab to the new one */
+(function(){var prev=null;
+  document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".ep2-tabs [data-gtab]");if(!a)return;var nav=a.closest(".ep2-tabs"),cur=nav.querySelector("a.active .mdc-tab-indicator__content,a.mdc-tab--active .mdc-tab-indicator__content");
+    prev=cur?{r:cur.getBoundingClientRect(),inPanel:!!nav.closest("#egDrawer")}:null},true);
+  var sh=show;show=function(){var x=sh.apply(this,arguments);if(prev){var p0=prev;prev=null;try{var nav=$(p0.inPanel?"#egDrawer .ep2-tabs":"#epPage .ep2-tabs"),el=nav&&nav.querySelector("a.active .mdc-tab-indicator__content,a.mdc-tab--active .mdc-tab-indicator__content");
+      if(el){var r=el.getBoundingClientRect();if(r.width&&p0.r.width&&Math.abs(r.left-p0.r.left)>1){el.style.transformOrigin="left";el.animate([{transform:"translateX("+(p0.r.left-r.left)+"px) scaleX("+(p0.r.width/r.width)+")"},{transform:"none"}],{duration:250,easing:"cubic-bezier(.4,0,.2,1)"})}}}catch(e){}}return x};
+})();

@@ -156,7 +156,7 @@ DOCK = '''<div class="pd" id="pd">
   </div>
   <div class="pd-bar">
     <div class="pd-row" id="pdMainRow">
-      <span class="pd-segs ep-preset" title="Saved setups: 1 · 2 · 3"><button data-pd="preset" data-val="1">1</button><button data-pd="preset" data-val="2">2</button><button data-pd="preset" data-val="3">3</button></span>
+      <span class="pd-segs ep-preset" title="Saved setups: 1 · 2 · 3"><button data-pd="preset" data-val="1" title="1 · not named yet">1</button><button data-pd="preset" data-val="2" title="2 · Groups as a sidebar">2</button><button data-pd="preset" data-val="3" title="3 · Groups in a dropdown, details in Overview">3</button><span class="ep-prename" id="epPreName"></span></span>
       <span class="pd-segs ep-preset ep-layseg" title="Layout: Flat · Cards"><button data-pd="layout" data-val="flat">Flat</button><button data-pd="layout" data-val="cards">Cards</button></span>
       <button class="pd-btn pd-cmp ep-entbtn" data-pd="entmenu" title="Entity type: pick which entity the prototype shows"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><span id="epEntLbl">Device</span><svg viewBox="0 0 24 24" class="ep-caret"><path d="M7 14l5-5 5 5"/></svg></button>
       <button class="pd-btn pd-designer-only pd-cmp" data-pd="spacing" title="Spacing"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><rect x="8" y="8" width="8" height="8"/></svg>Spacing</button>
