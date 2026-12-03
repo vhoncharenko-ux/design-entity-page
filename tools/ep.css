@@ -1335,3 +1335,12 @@ html body .tb-root.ep-vh #egDrawer .eph-bar{display:flex;align-items:center;gap:
 html body .tb-root.ep-vh #egDrawer .eph-bar .epe-more{width:28px!important;height:28px!important;padding:4px!important;display:inline-flex!important;align-items:center;justify-content:center}
 /* 03.12 review: one pill size in the variant 3 overview — statuses and severities are both 24px, 12/500 */
 html body .tb-root :is(.eph-ov,.eph-row,.eph-side) :is(.status,.eg-tdchip){height:24px!important;line-height:24px!important;padding:0 10px!important;border-radius:12px!important;font-size:12px!important;font-weight:500!important;letter-spacing:.25px!important;display:inline-flex!important;align-items:center;width:auto!important}
+
+/* 03.12 review: variant 3 — all actions as small buttons (panel bar wraps; page top bar) */
+html body .tb-root.ep-vh #egDrawer .eph-bar{flex-wrap:wrap;row-gap:8px}
+#epTopA{gap:8px!important;flex-wrap:nowrap;min-width:0;overflow:hidden}
+#epTopA .epe-btn{height:28px!important;min-height:28px!important;padding:0 12px!important;font-size:13px!important;flex:none}
+
+/* 03.12 review: variant 3 panel — action bar 4px on top, 0 below; groups 4px at the bottom */
+html body .tb-root.ep-vh #egDrawer .eph-bar{padding:4px 16px 0!important}
+html body .tb-root.ep-vh #egDrawer .epd-body>.epd-sec{padding-bottom:4px!important}
