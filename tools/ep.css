@@ -1053,3 +1053,13 @@ html body .tb-root .epd-kadd{border:0;outline:0;background:transparent;font:400 
 html body .tb-root .epd-vhint{display:block;margin-top:6px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 html body .tb-root .epd-row:has(.epd-keys){align-items:flex-start}
 html body .tb-root .epd-row .epd-v:has(>.epd-keys){display:block}
+/* 03.12 review: only the code area has a border; header and closing brace are plain rows (as on the platform); the code scrolls inside */
+html body .tb-root .epx{border:0!important;border-radius:0!important;background:transparent!important;overflow:visible}
+html body .tb-root .epx-h{background:transparent!important;border:0!important;padding:0 0 8px!important;min-height:36px}
+html body .tb-root .epx-f{background:transparent!important;border:0!important;padding:8px 0 0!important;min-height:0}
+html body .tb-root .epx-b{border:1px solid rgba(0,0,0,.12);border-radius:4px;overflow:hidden;background:#fff}
+html body .tb-root .epx-ed .epx-b{border-color:rgba(0,0,0,.24)}
+html body .tb-root .epx-ed{border:0!important}
+html body .tb-root .epx-var{height:320px;max-height:none;overflow:auto;overscroll-behavior:contain;align-items:flex-start}
+html body .tb-root .epx-var pre{min-height:100%;box-sizing:border-box}
+html body .tb-root .epx-gut{align-self:stretch}
