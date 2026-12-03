@@ -9923,6 +9923,16 @@ html body .tb-root.ep-vh #egDrawer .eph-bar{flex-wrap:wrap;row-gap:8px}
 /* 03.12 review: variant 3 panel — action bar 4px on top, 0 below; groups 4px at the bottom */
 html body .tb-root.ep-vh #egDrawer .eph-bar{padding:4px 16px 0!important}
 html body .tb-root.ep-vh #egDrawer .epd-body>.epd-sec{padding-bottom:4px!important}
+
+/* 03.12 review: variant 3 action buttons with a green outline */
+html body .tb-root :is(.eph-bar,#epTopA) .epe-btn.mdc-button--outlined{border:1px solid #00695c!important;color:#00695c!important}
+html body .tb-root :is(.eph-bar,#epTopA) .epe-btn.mdc-button--outlined .mdc-button__label{color:#00695c!important}
+/* 03.12 review: variant 3 — Delete is a black outlined button */
+html body .tb-root :is(.eph-bar,#epTopA) .epe-btn.mdc-button--outlined[data-act^="Delete"]{border-color:rgba(0,0,0,.87)!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root :is(.eph-bar,#epTopA) .epe-btn.mdc-button--outlined[data-act^="Delete"] .mdc-button__label{color:rgba(0,0,0,.87)!important}
+/* 03.12 review: variant 3 panel header — 16px on the right too; tab row without side padding */
+html body .tb-root.ep-vh #egDrawer .eph-head{padding-right:16px!important}
+html body .tb-root.ep-vh #egDrawer>.ep2-tabbar>nav{padding-left:0!important;padding-right:0!important}
 </style>
 </head>
 <body>
