@@ -9907,6 +9907,11 @@ html body .tb-root.ep-vh #egDrawer .epd-body>.epd-sec{padding-bottom:8px!importa
 /* 03.12 review: the More tab sits at the end of the tab row */
 html body .tb-root .ep2-tabs{display:flex!important;width:100%;box-sizing:border-box}
 html body .tb-root .ep2-tabs>.ep2-moretab{margin-left:auto!important}
+
+/* 03.12 review: variant 3 panel — small action buttons under the header */
+html body .tb-root.ep-vh #egDrawer .eph-head{padding-bottom:4px!important}
+html body .tb-root.ep-vh #egDrawer .eph-bar{display:flex;align-items:center;gap:8px;padding:0 16px 8px!important}
+html body .tb-root.ep-vh #egDrawer .eph-bar .epe-more{width:28px!important;height:28px!important;padding:4px!important;display:inline-flex!important;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -11247,10 +11252,14 @@ function hActs(){var m=hMain();return (m?'<button class="mdc-button mdc-button--
   '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 function headH(r,page){if(page)return "";var e=E();
   return '<header class="epd-head eph-head"><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="eph-acts">'+hActs()+'</div><div class="epd-acts">'+
+    '<div class="epd-acts">'+
     '<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" href="javascript:void(0)" data-ptab-open>'+mi("tab")+'</a>'+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>'+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button></div></header>'}
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button></div></header>'+
+    /* 03.12 review: actions under the header as small buttons (as in G / E) */
+    '<div class="epe-bar eph-bar">'+hActsSmall()+'</div>'}
+function hActsSmall(){var m=hMain();return (m?'<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(m)+'"><span class="mdc-button__label">'+(BARLBL[m]||sc(m))+'</span></button>':'')+
+  '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 /* full page: status next to the name in the top bar, main action + ⋮ on its right */
 function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var on=V()==="h"&&S.screen==="page",st=$("#epTopH"),ac=$("#epTopA");
   $(".tb-root").classList.toggle("ep-vhpage",on);

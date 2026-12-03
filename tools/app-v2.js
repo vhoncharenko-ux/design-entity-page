@@ -502,10 +502,14 @@ function hActs(){var m=hMain();return (m?'<button class="mdc-button mdc-button--
   '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 function headH(r,page){if(page)return "";var e=E();
   return '<header class="epd-head eph-head"><div class="epd-titles"><div class="epd-tline"><h2 class="epd-title" title="'+q(r.n)+'">'+r.n+'</h2>'+statusChip(r)+'</div><span class="epd-sub">'+e.name+'</span></div><span class="flex-1"></span>'+
-    '<div class="eph-acts">'+hActs()+'</div><div class="epd-acts">'+
+    '<div class="epd-acts">'+
     '<a class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-newtab" title="Open in a new tab" href="javascript:void(0)" data-ptab-open>'+mi("tab")+'</a>'+
     '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Open details page" data-ep="page">'+mi("open_in_full")+'</button>'+
-    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button></div></header>'}
+    '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ep="close">'+mi("close")+'</button></div></header>'+
+    /* 03.12 review: actions under the header as small buttons (as in G / E) */
+    '<div class="epe-bar eph-bar">'+hActsSmall()+'</div>'}
+function hActsSmall(){var m=hMain();return (m?'<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(m)+'"><span class="mdc-button__label">'+(BARLBL[m]||sc(m))+'</span></button>':'')+
+  '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base epe-more" title="More actions" data-menu="moreH">'+mi("more_vert")+'</button>'}
 /* full page: status next to the name in the top bar, main action + ⋮ on its right */
 function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var on=V()==="h"&&S.screen==="page",st=$("#epTopH"),ac=$("#epTopA");
   $(".tb-root").classList.toggle("ep-vhpage",on);

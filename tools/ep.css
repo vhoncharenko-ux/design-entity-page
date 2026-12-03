@@ -1328,3 +1328,8 @@ html body .tb-root.ep-vh #egDrawer .epd-body>.epd-sec{padding-bottom:8px!importa
 /* 03.12 review: the More tab sits at the end of the tab row */
 html body .tb-root .ep2-tabs{display:flex!important;width:100%;box-sizing:border-box}
 html body .tb-root .ep2-tabs>.ep2-moretab{margin-left:auto!important}
+
+/* 03.12 review: variant 3 panel — small action buttons under the header */
+html body .tb-root.ep-vh #egDrawer .eph-head{padding-bottom:4px!important}
+html body .tb-root.ep-vh #egDrawer .eph-bar{display:flex;align-items:center;gap:8px;padding:0 16px 8px!important}
+html body .tb-root.ep-vh #egDrawer .eph-bar .epe-more{width:28px!important;height:28px!important;padding:4px!important;display:inline-flex!important;align-items:center;justify-content:center}
