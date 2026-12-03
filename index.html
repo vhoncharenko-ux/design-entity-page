@@ -9866,6 +9866,10 @@ html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .ep-asg{background:#fff;borde
 html body .tb-root.ep-vh #egDrawer :is(.ep-body,.ep2-cbody):has(>.eph-row){background:#fff!important;padding:0!important}
 .eph-rv.ok{color:#198038;font-weight:500}.eph-rv.warn{color:#b26500;font-weight:500}.eph-rv.off{color:rgba(0,0,0,.54)}
 #egDrawer .eph-row .eph-flow{padding:12px 16px}
+
+/* 03.12 review: variant 3 — no dividers between rows or under section titles; only between groups */
+html body .tb-root.ep-vh :is(#egDrawer,#epPage) :is(.epd-row,.epd-sech){border-bottom:0!important;box-shadow:none!important}
+html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-row+.epd-row{border-top:0!important}
 </style>
 </head>
 <body>
