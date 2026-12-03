@@ -1282,3 +1282,8 @@ html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .eg-tdframe>.eg-tdtbl th{back
 html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .eg-tdframe>.eg-tdfoot{background:transparent!important;padding:8px 0 0!important}
 html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .eg-tdframe>.eg-tdhead :is(.eg-search,.eg-tdsearch,.eg-tdsel){background:#fff!important}
 html body .tb-root.ep-vhpage.ep-new.ep-new #epPage .ep-asg{background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:hidden}
+
+/* 03.12 review: side panel overview (variant 3) — sections of rows like Details */
+html body .tb-root.ep-vh #egDrawer :is(.ep-body,.ep2-cbody):has(>.eph-row){background:#fff!important;padding:0!important}
+.eph-rv.ok{color:#198038;font-weight:500}.eph-rv.warn{color:#b26500;font-weight:500}.eph-rv.off{color:rgba(0,0,0,.54)}
+#egDrawer .eph-row .eph-flow{padding:12px 16px}

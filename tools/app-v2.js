@@ -562,6 +562,8 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
   else if(k==="agentProfile"){st=[["Type",r.t||"—"],["Agents","3","2 online"],["Applications","2"]];
     cards=[hCard("Agents",hRows([["agent-kyiv-01",hSt(1)],["agent-lviv-02",hSt(1)],["agent-test",hSt(0)]]),""),hCard("Recent activity",hAct(["Application deployed","Agent connected"]),"Audit logs")]}
   else{cards=[hCard("Recent activity",hAct(["Updated","Created"]),"Audit logs")]}
+  /* 03.12 review: side panel — the overview as rows with dividers, like Details (no tiles or cards) */
+  if(S.screen!=="page")return (st.length?hCard("Summary",hRows(st.map(function(x){return [x[0],'<span class="eph-rv'+(x[3]?' '+x[3]:'')+'">'+x[1]+'</span>',x[2]||""]})),"",'eph-row'):'')+cards.join("").replace(/epd-sec eph-card/g,'epd-sec eph-row');
   var ov='<div class="eph-ov">'+(st.length?hStats(st):'')+'<div class="eph-grid">'+cards.join("")+'</div></div>';
   /* 03.12 review: on the full page all the entity info sits in a side card next to the overview, as rows (as in the Edge overview); no separate Details tab */
   if(S.screen==="page")return '<div class="eph-pg"><div class="eph-main">'+ov+'</div><aside class="eph-side">'+detailsD(r)+'</aside></div>';
