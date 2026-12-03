@@ -1252,3 +1252,12 @@ html body .tb-root.ep-vhpage .eg-pagecard{margin:0!important;border:0!important;
 html body .tb-root.ep-vhpage #epPage>.ep2-tabbar{background:#fff;border-bottom:1px solid rgba(0,0,0,.12)!important}
 html body .tb-root.ep-vhpage .eg-screen.on>.eg-fill{inset:0!important}
 html body .tb-root.ep-vhpage .eg-screen.on>.eg-fill>.tb-entity-table>.eg-pagecard{border-radius:0!important}
+
+/* 03.12 review: opening the side panel — no animation; the list narrows and the panel appears at once */
+html body .tb-root .eg-screen[data-eg="list"] .eg-fill,html body .tb-root #egDrawer{transition:none!important;animation:none!important}
+
+/* 03.12 review: presets 1 and 3 — list/panel divider 2px wider (Cards layout: 4 → 6px) */
+html body .tb-root.ep-new.ep-split.ep-pcard:not(.ep-flat):is(.ep-pre1,.ep-pre3) .eg-screen[data-eg="list"] .eg-fill{right:calc(var(--ep-dw,50%) + 6px)!important}
+html body .tb-root.ep-new.ep-split.ep-pcard:not(.ep-flat):is(.ep-pre1,.ep-pre3) .ep-splitter{width:6px!important}
+/* 03.12 review: H side card — no dividers between rows, only between groups */
+html body .tb-root .eph-side .epd-row,html body .tb-root .eph-side .epd-sech{border-bottom:0!important;box-shadow:none!important}

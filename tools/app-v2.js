@@ -512,7 +512,7 @@ function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)
   if(!st){st=document.createElement("div");st.id="epTopH";if(bc)bc.after(st);else tools.prepend(st)}
   if(!ac){ac=document.createElement("div");ac.id="epTopA";tools.insertBefore(ac,ai||null)}
   st.innerHTML=statusChip(r);ac.innerHTML=hActs()}
-var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();$(".tb-root").classList.toggle("ep-vh",V()==="h")}catch(e){}return x};
+var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();var rt=$(".tb-root");rt.classList.toggle("ep-vh",V()==="h");["1","2","3"].forEach(function(k){rt.classList.toggle("ep-pre"+k,String(S.preset)===k)})}catch(e){}return x};
 
 /* --- overview building blocks --- */
 function hAgo(k){return ["just now","2 min ago","14 min ago","1 h ago","3 h ago","Yesterday, 18:20","2 days ago","Nov 28, 09:12"][k%8]}

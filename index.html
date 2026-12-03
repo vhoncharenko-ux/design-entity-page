@@ -9831,6 +9831,15 @@ html body .tb-root.ep-vhpage .eg-pagecard{margin:0!important;border:0!important;
 html body .tb-root.ep-vhpage #epPage>.ep2-tabbar{background:#fff;border-bottom:1px solid rgba(0,0,0,.12)!important}
 html body .tb-root.ep-vhpage .eg-screen.on>.eg-fill{inset:0!important}
 html body .tb-root.ep-vhpage .eg-screen.on>.eg-fill>.tb-entity-table>.eg-pagecard{border-radius:0!important}
+
+/* 03.12 review: opening the side panel — no animation; the list narrows and the panel appears at once */
+html body .tb-root .eg-screen[data-eg="list"] .eg-fill,html body .tb-root #egDrawer{transition:none!important;animation:none!important}
+
+/* 03.12 review: presets 1 and 3 — list/panel divider 2px wider (Cards layout: 4 → 6px) */
+html body .tb-root.ep-new.ep-split.ep-pcard:not(.ep-flat):is(.ep-pre1,.ep-pre3) .eg-screen[data-eg="list"] .eg-fill{right:calc(var(--ep-dw,50%) + 6px)!important}
+html body .tb-root.ep-new.ep-split.ep-pcard:not(.ep-flat):is(.ep-pre1,.ep-pre3) .ep-splitter{width:6px!important}
+/* 03.12 review: H side card — no dividers between rows, only between groups */
+html body .tb-root .eph-side .epd-row,html body .tb-root .eph-side .epd-sech{border-bottom:0!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -11177,7 +11186,7 @@ function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)
   if(!st){st=document.createElement("div");st.id="epTopH";if(bc)bc.after(st);else tools.prepend(st)}
   if(!ac){ac=document.createElement("div");ac.id="epTopA";tools.insertBefore(ac,ai||null)}
   st.innerHTML=statusChip(r);ac.innerHTML=hActs()}
-var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();$(".tb-root").classList.toggle("ep-vh",V()==="h")}catch(e){}return x};
+var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();var rt=$(".tb-root");rt.classList.toggle("ep-vh",V()==="h");["1","2","3"].forEach(function(k){rt.classList.toggle("ep-pre"+k,String(S.preset)===k)})}catch(e){}return x};
 
 /* --- overview building blocks --- */
 function hAgo(k){return ["just now","2 min ago","14 min ago","1 h ago","3 h ago","Yesterday, 18:20","2 days ago","Nov 28, 09:12"][k%8]}
