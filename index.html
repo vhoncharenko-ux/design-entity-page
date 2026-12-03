@@ -9464,7 +9464,7 @@ html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-cbody)>.ep2-subs{margin:0 0 12px!important;padding:0!important}
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .epd-sec .epd-row:last-child{border-bottom:0!important}
 html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .epd-sec .ep-args{margin:0!important;border-left:0!important;border-right:0!important;border-radius:0!important}
-html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .tb-toggle-header{background:#fff}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,.eg-pagecard) .tb-toggle-header{background:rgba(0,0,0,.06)}
 /* review 02.12: row actions fold into ⋮ when they don't fit; the ⋮ is hidden while every action fits */
 .tb-root .ep-tbl .ep-racts .ep-rmore{display:none!important}
 .tb-root.ep-new .ep-tbl.ep-actfold .ep-racts>button:not(.ep-rmore){display:none!important}
@@ -9571,7 +9571,7 @@ html body .tb-root.ep-new.ep-new :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdhead :
 html body .tb-root.ep-new .ep-tbl mat-row mat-cell.mat-column-actions .ep-racts{position:relative;top:-4px}
 
 /* 02.12: field hint = description under the row title (label column) */
-html body .tb-root .epd-row.epd-hrow{align-items:flex-start}
+html body .tb-root .epd-row.epd-hrow{align-items:center}
 html body .tb-root .epd-row .epd-k .epd-hint{display:block;margin-top:2px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:normal}
 /* 02.12 edge: Manage entities tab — entity-type side menu (as in the Edge management prototype) + the table */
 html body .tb-root .ep-asg{display:flex;align-items:stretch;min-height:100%;flex:1}
@@ -9595,7 +9595,7 @@ html body .tb-root.ep-new.ep-new #egDrawer .ep-asgmain>.eg-tdframe>.eg-tdhead{pa
 html body .tb-root .epx{border:1px solid rgba(0,0,0,.12);border-radius:4px;overflow:hidden;background:#fff}
 html body .tb-root .epx-h{display:flex;align-items:center;gap:4px;min-height:40px;padding:0 4px 0 8px;background:#f6f8fa;border-bottom:1px solid rgba(0,0,0,.08);box-sizing:border-box}
 html body .tb-root .epx-lang{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:rgba(0,105,92,.08);color:#00695c;font:500 12px/16px Roboto,sans-serif;letter-spacing:.25px}
-html body .tb-root .epx-langs.tb-toggle-header{background:#fff!important;margin:0!important}
+html body .tb-root .epx-langs.tb-toggle-header{background:rgba(0,0,0,.06)!important;margin:0!important}
 html body .tb-root .epx-ib{width:32px!important;height:32px!important;padding:6px!important;display:inline-flex;align-items:center;justify-content:center;border-radius:4px!important}
 html body .tb-root .epx-ib .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)}
 html body .tb-root .epx-ib.done .mat-icon{color:#00695c}
@@ -9630,7 +9630,7 @@ html body .tb-root .epd-keys.ed .epd-kchip{padding-right:4px}
 html body .tb-root .epd-kchip .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.38);cursor:pointer}
 html body .tb-root .epd-kadd{border:0;outline:0;background:transparent;font:400 14px/20px Roboto,sans-serif;min-width:80px;flex:1;height:28px}
 html body .tb-root .epd-vhint{display:block;margin-top:6px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
-html body .tb-root .epd-row:has(.epd-keys){align-items:flex-start}
+html body .tb-root .epd-row:has(.epd-keys){align-items:center}
 html body .tb-root .epd-row .epd-v:has(>.epd-keys){display:block}
 /* 03.12 review: only the code area has a border; header and closing brace are plain rows (as on the platform); the code scrolls inside */
 html body .tb-root .epx{border:0!important;border-radius:0!important;background:transparent!important;overflow:visible}
@@ -9642,6 +9642,10 @@ html body .tb-root .epx-ed{border:0!important}
 html body .tb-root .epx-var{height:320px;max-height:none;overflow:auto;overscroll-behavior:contain;align-items:flex-start}
 html body .tb-root .epx-var pre{min-height:100%;box-sizing:border-box}
 html body .tb-root .epx-gut{align-self:stretch}
+
+/* 03.12 review: cards 8px apart (was 12) */
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec,.ep2-subs){margin-bottom:8px!important}
+html body .tb-root.ep-new.ep-bodyc :is(#egDrawer,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.eg-tdframe,.epf-card,.ep2-sec):last-child{margin-bottom:0!important}
 </style>
 </head>
 <body>
@@ -11199,7 +11203,7 @@ function renderControls(){
   $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";if(k==="btn")cv=S.btn||"8";if(k==="layout")cv=S.layout||"flat";if(k==="body")cv=S.body||"cards";if(k==="data")cv=S.data||"normal";if(k==="gview")cv=S.gview||"col";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
-    if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
+    if(a==="ent"){S.ent=v;S.row=0;resetTabs();S.screen="list";save();show();return} /* 03.12 review: switching entity opens the full-width table, no item opened */
     if(a==="screen"){S.edit="0";go(v);return}
     if(a==="preset"){applyPreset(v);return}
     if(a==="ver"){if(S.screen==="page")S.pver=v;else S.ver=v;resetTabs();save();show();return}

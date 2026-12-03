@@ -368,7 +368,7 @@ function renderControls(){
   $$(".pd-segs [data-val],.ep-eitem[data-val],.ep-entitem[data-val]").forEach(function(x){var k=x.getAttribute("data-pd"),cv=k==="edit"&&ROWS()?(typeof S.dEdit==="number"?"1":"0"):k==="edit"&&NEW()?(S.editSec>=0?"1":"0"):String(S[k]);if(k==="ver")cv=V();if(k==="pstyle")cv=S.pstyle||"card";if(k==="rad")cv=S.rad||"8";if(k==="btn")cv=S.btn||"8";if(k==="layout")cv=S.layout||"flat";if(k==="body")cv=S.body||"cards";if(k==="data")cv=S.data||"normal";if(k==="gview")cv=S.gview||"col";var on=cv===x.getAttribute("data-val");x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")})}
 pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var a=b.getAttribute("data-pd");if(!a)return;ev.preventDefault();
   if(b.hasAttribute("data-val")){var v=b.getAttribute("data-val");
-    if(a==="ent"){S.ent=v;S.row=0;resetTabs();if(S.screen==="list")S.screen="panel";save();show();return}
+    if(a==="ent"){S.ent=v;S.row=0;resetTabs();S.screen="list";save();show();return} /* 03.12 review: switching entity opens the full-width table, no item opened */
     if(a==="screen"){S.edit="0";go(v);return}
     if(a==="preset"){applyPreset(v);return}
     if(a==="ver"){if(S.screen==="page")S.pver=v;else S.ver=v;resetTabs();save();show();return}
