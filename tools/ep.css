@@ -1357,3 +1357,35 @@ html body .tb-root.ep-vh #egDrawer>.ep2-tabbar>nav{padding-left:0!important;padd
 
 /* 03.12 review: variant 3 — no bottom padding under section titles */
 html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sec>.epd-sech{padding-bottom:0!important;height:auto!important;min-height:40px!important}
+
+/* 03.12 review: Edge traffic infographic (from the Edge management prototype) */
+.eph-trf-in{padding:8px 24px 16px;container-type:inline-size}
+.eph-trs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
+.eph-trl{display:flex;flex-direction:column;gap:12px}
+.eph-trh .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-right:8px}
+.eph-trh .s{font:400 14px/24px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap}
+.eph-vpill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:28px;padding:0 12px 0 8px;border-radius:14px;font:500 13px/16px Roboto,sans-serif}
+.eph-vpill .mat-icon{font-size:16px!important;width:16px!important;height:16px!important}
+.eph-vpill.ok{background:rgba(25,128,56,.08);color:#198038}.eph-vpill.warn{background:rgba(230,81,0,.08);color:#e65100}.eph-vpill.off{background:rgba(0,0,0,.06);color:rgba(0,0,0,.6)}
+.eph-trnow .big{font:400 40px/48px Roboto,sans-serif;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums}
+.eph-trnow .big.zero{color:rgba(0,0,0,.38)}
+.eph-trnow .u{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eph-trnow .tr{font:400 14px/20px Roboto,sans-serif;color:#e65100;margin-top:2px}
+.eph-trtot{background:#fafafa;border-radius:8px;padding:10px 12px 8px}
+.eph-trtot .k{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-bottom:4px}
+.eph-trtot .row{display:flex;gap:12px;font:400 14px/26px Roboto,sans-serif}
+.eph-trtot .row span{flex:0 0 76px;color:rgba(0,0,0,.54)}
+.eph-trtot .row b{font-weight:400;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums}
+.eph-trtot .row b.warn{color:#f57c00}.eph-trtot .row b.zero{color:rgba(0,0,0,.38)}
+.eph-trr{min-width:0}
+.eph-trsvg{display:block;width:100%;height:auto}
+.eph-trsvg text{font-family:Roboto,sans-serif}
+.eph-trsvg .ax{font-size:11px;fill:rgba(0,0,0,.54)}
+.eph-trsvg .lb{font-size:12px;fill:rgba(0,0,0,.6)}
+.eph-trsvg .lb.dk{fill:rgba(0,0,0,.87)}
+.eph-trsvg .lb.rt{fill:#c79100}
+.eph-trdiv{height:1px;background:rgba(0,0,0,.12);margin:20px -24px}
+/* narrow (side panel): the summary becomes a row above the chart */
+@container (max-width:720px){.eph-trs{grid-template-columns:1fr;gap:12px}.eph-trl{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,180px);column-gap:20px;align-items:start}.eph-trl>.eph-trh,.eph-trl>.eph-vpill{grid-column:1}.eph-trl>.eph-trtot{grid-column:2;grid-row:1/span 3}}
+html body .tb-root .eph-trf .epd-sech{border-bottom:0!important}
+.eph-trl>.eph-vpill{justify-self:start}

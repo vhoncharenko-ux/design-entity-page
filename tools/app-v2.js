@@ -564,7 +564,7 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
   else if(k==="calcField"){st=[["Last calculated",hAgo(1)],["Output key",r.key||"result"],["Errors · 24 h","0","","ok"],["Arguments",String((r.args||[]).length)]];
     cards=[hCard("Latest output",hRows([[r.key||"result","63.2 %",hAgo(1)]]),"",""),hCard("Arguments",hRows((r.args||[]).map(function(a){return [a[0],a[2]+' · '+a[3]]}),"No arguments"),""),hCard("Recent debug events",hRows([["Out",(r.key||"result")+": 63.2",hAgo(1)],["In","depth: 1.42",hAgo(1)]]),"Events")]}
   else if(k==="edge"){var tot=(window.EDGE_ASG||EDGE_ASG).reduce(function(n,a){return n+a[2]},0);st=[["Status",i%2?"Active":"Inactive",i%2?"Connected":"Disconnected 2 h ago",i%2?"ok":"off"],["Last sync",hAgo(2)],["Pending downlinks",String(i%4)],["Assigned entities",String(tot)]];
-    cards=[hCard("Message flow",hBars(i+11,"Uplink / downlink",false),"",'eph-wide'),hCard("Assigned entities",hRows(EDGE_ASG.slice(0,5).map(function(a){return [a[1],String(a[2])]})),"Manage entities"),hCard("Recent activity",hAct(["Synced","Rule chain assigned","Connected"]),"Audit logs")]}
+    cards=[hCard("Traffic",hEdgeTraffic(r,i),"",'eph-wide eph-trf'),hCard("Assigned entities",hRows(EDGE_ASG.slice(0,5).map(function(a){return [a[1],String(a[2])]})),"Manage entities"),hCard("Recent activity",hAct(["Synced","Rule chain assigned","Connected"]),"Audit logs")]}
   else if(k==="entityView"){st=[["Target entity",r.target||"—"],["Time window","Unlimited"],["Telemetry keys","3"],["Attribute keys","2"]];
     cards=[hCard("Latest telemetry",hRows([["cargoTemperature","-18.2",hAgo(1)],["doorOpen","false",hAgo(2)]]),"Latest telemetry"),hCard("Recent activity",hAct(["Keys updated","Created"]),"Audit logs")]}
   else if(k==="ota"){st=[["Version",r.v||"1"],["Type",r.t||"Firmware"],["Device profile",r.p||"—"],["Size",(r.size||"0")+" B"]];
@@ -580,3 +580,46 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
   /* 03.12 review: on the full page all the entity info sits in a side card next to the overview, as rows (as in the Edge overview); no separate Details tab */
   if(S.screen==="page")return '<div class="eph-pg"><div class="eph-main">'+ov+'</div><aside class="eph-side">'+hDetails(r)+'</aside></div>';
   return ov}
+
+/* 03.12 review: Edge traffic infographic, as in the Edge management prototype ("Statistics"):
+   per direction — status pill, pending now + trend, last-24-h totals; chart: added vs delivered, pending, retries on one time axis */
+function hEdgeTraffic(r,i){var on=(i%2)===1,seed=i*7+3,N=96;
+  function rnd(k){var x=Math.sin(seed*99+k*12.9898)*43758.5453;return x-Math.floor(x)}
+  function wave(k,b,a){return b+a*Math.sin(k/7+seed)+a*.6*Math.sin(k/3.1+seed*2)+(rnd(k)-.5)*a*.8}
+  function dir(up){var delayed=up&&on,onset=delayed?Math.round(N*.86):-1,A=[],D=[],P=[],R=[],pend=0,ret=0,del=0;
+    for(var k=0;k<N;k++){var base=up?wave(k,11,3):wave(k,5,1.5);if(!on&&k>N*.7)base=0;var a=Math.max(0,base);A.push(a);
+      if(onset>=0&&k>=onset){D.push(Math.max(.5,a*.12));pend+=(a-a*.12)*15;var rr=2+Math.round(rnd(k+50)*6);R.push(rr);ret+=rr}else{D.push(a);R.push(0)}
+      P.push(pend);del+=D[k]*15}
+    return {up:up,A:A,D:D,P:P,R:R,onset:onset,pend:Math.round(pend),ret:ret,del:Math.round(del)}}
+  function fmt(n){return n.toLocaleString("en-US")}
+  function clock(k){var m=(14*60+32-1440+1440*(k+1)/N);m=((Math.round(m)%1440)+1440)%1440;return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+  function chart(d){var W=760,L=40,RW=92,CW=W-L-RW,T1=24,H1=150,T2=T1+H1+18,H2=56,T3=T2+H2+12,H3=24,HH=T3+H3+22,mx=Math.max.apply(null,d.A)*1.15||1,
+      x=function(k){return L+CW*k/(N-1)},y1=function(v){return T1+H1-H1*v/mx},pm=Math.max(1,d.pend),y2=function(v){return T2+H2-H2*v/pm};
+    var pts=function(arr,f){return arr.map(function(v,k){return x(k).toFixed(1)+","+f(v).toFixed(1)}).join(" ")},s='';
+    var c="#00695c",cl="rgba(0,105,92,.08)";
+    s+='<text x="'+(L-6)+'" y="'+(T1+4)+'" text-anchor="end" class="ax">'+Math.round(mx)+'/min</text><text x="'+(L-6)+'" y="'+(T1+H1)+'" text-anchor="end" class="ax">0</text>';
+    s+='<polygon points="'+x(0)+','+(T1+H1)+' '+pts(d.D,y1)+' '+x(N-1)+','+(T1+H1)+'" fill="'+cl+'"/>';
+    if(d.onset>=0){var seg=[];for(var k=d.onset;k<N;k++)seg.push(k);
+      s+='<polygon points="'+seg.map(function(k){return x(k).toFixed(1)+","+y1(d.A[k]).toFixed(1)}).join(" ")+' '+seg.slice().reverse().map(function(k){return x(k).toFixed(1)+","+y1(d.D[k]).toFixed(1)}).join(" ")+'" fill="rgba(209,39,48,.1)"/>';
+      s+='<polyline points="'+seg.map(function(k){return x(k).toFixed(1)+","+y1(d.A[k]).toFixed(1)}).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="1.5" stroke-dasharray="2 3" opacity=".7"/>';
+      var xo=x(d.onset);s+='<line x1="'+xo+'" x2="'+xo+'" y1="'+(T1-8)+'" y2="'+(T3+H3)+'" stroke="rgba(0,0,0,.38)" stroke-dasharray="2 3"/><text x="'+(xo-6)+'" y="'+(T1-10)+'" text-anchor="end" class="ax">Behind started at '+clock(d.onset)+'</text>'}
+    s+='<polyline points="'+pts(d.D,y1)+'" fill="none" stroke="'+c+'" stroke-width="1.6"/>';
+    var ya=y1(d.A[N-1]),yd=y1(d.D[N-1]);if(d.onset<0){ya=yd-8;yd=yd+8}
+    s+='<text x="'+(L+CW+8)+'" y="'+(ya+4)+'" class="lb">added</text><text x="'+(L+CW+8)+'" y="'+(yd+4)+'" class="lb dk">delivered</text>';
+    /* pending */
+    s+='<text x="'+(L-6)+'" y="'+(T2+4)+'" text-anchor="end" class="ax">'+(d.pend?fmt(Math.round(pm/1000))+'k':'2')+'</text><text x="'+(L-6)+'" y="'+(T2+H2)+'" text-anchor="end" class="ax">0</text>';
+    if(d.pend){var pp=[];for(k=0;k<N;k++)pp.push(x(k).toFixed(1)+","+y2(d.P[k]).toFixed(1));s+='<polygon points="'+x(d.onset)+','+(T2+H2)+' '+pp.slice(d.onset).join(" ")+' '+x(N-1)+','+(T2+H2)+'" fill="rgba(230,81,0,.08)"/><polyline points="'+pp.join(" ")+'" fill="none" stroke="#e65100" stroke-width="1.6"/>'}
+    else s+='<line x1="'+L+'" x2="'+(L+CW)+'" y1="'+(T2+H2)+'" y2="'+(T2+H2)+'" stroke="rgba(0,0,0,.38)" stroke-width="1.6"/>';
+    s+='<text x="'+(L+CW+8)+'" y="'+(y2(d.P[N-1])+2)+'" class="lb dk">'+fmt(d.pend)+'</text><text x="'+(L+CW+8)+'" y="'+(y2(d.P[N-1])+16)+'" class="lb">pending</text>';
+    /* retries */
+    s+='<text x="'+(L-6)+'" y="'+(T3+H3)+'" text-anchor="end" class="ax">0</text><line x1="'+L+'" x2="'+(L+CW)+'" y1="'+(T3+H3)+'" y2="'+(T3+H3)+'" stroke="rgba(0,0,0,.12)"/>';
+    for(k=0;k<N;k++)if(d.R[k])s+='<rect x="'+(x(k)-1.5).toFixed(1)+'" y="'+(T3+H3-H3*d.R[k]/8).toFixed(1)+'" width="3" height="'+(H3*d.R[k]/8).toFixed(1)+'" fill="#ffc107"/>';
+    s+='<text x="'+(L+CW+8)+'" y="'+(T3+H3)+'" class="lb rt">retries</text>';
+    [0,16,32,48,64,80].forEach(function(k){s+='<text x="'+x(k)+'" y="'+(HH-4)+'" class="ax" text-anchor="'+(k?'middle':'start')+'">'+clock(k)+'</text>'});s+='<text x="'+x(N-1)+'" y="'+(HH-4)+'" class="ax" text-anchor="end">now</text>';
+    return '<svg class="eph-trsvg" viewBox="0 0 '+W+' '+HH+'" preserveAspectRatio="xMidYMid meet">'+s+'</svg>'}
+  function sec(d){var pill=!on?'<span class="eph-vpill off">'+mi("cloud_off")+'Inactive</span>':d.pend?'<span class="eph-vpill warn">'+mi("warning")+'Delayed</span>':'<span class="eph-vpill ok">'+mi("check_circle")+'All delivered</span>';
+    return '<div class="eph-trs"><div class="eph-trl"><div class="eph-trh"><span class="t">'+(d.up?"Uplink":"Downlink")+'</span><span class="s">'+(d.up?"Edge → cloud":"Cloud → edge")+'</span></div>'+pill+
+      '<div class="eph-trnow"><div class="big'+(d.pend?'':' zero')+'">'+fmt(d.pend)+'</div><div class="u">pending now</div>'+(d.pend?'<div class="tr">+'+fmt(Math.round(d.pend/(N-d.onset)*4))+'/h since '+clock(d.onset)+'</div>':'')+'</div>'+
+      '<div class="eph-trtot"><div class="k">Last 24 hours</div><div class="row"><span>Delivered</span><b>'+fmt(d.del)+'</b></div><div class="row"><span>Retries</span><b class="'+(d.ret?'warn':'zero')+'">'+fmt(d.ret)+'</b></div><div class="row"><span>Failed</span><b class="zero">0</b></div></div></div>'+
+      '<div class="eph-trr">'+chart(d)+'</div></div>'}
+  return '<div class="eph-trf-in">'+sec(dir(true))+'<div class="eph-trdiv"></div>'+sec(dir(false))+'</div>'}
