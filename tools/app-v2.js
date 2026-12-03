@@ -164,13 +164,39 @@ function menuD(){var am=actModel(),it=[];am.prim.forEach(function(a){it.push({t:
 function segLabel(x){if(x[2]&&x[2].indexOf("Process right away")>=0)return "Strategy";return x[2]&&x[2].indexOf("Uplink")>=0?"Type":x[2]&&x[2].indexOf("TBEL")>=0?"Language":"Mode"}
 /* review 27.11: D edits one section at a time (Edit in the section header); S.dEdit = index of that section or false */
 var DEDF=false;function dEd(){return typeof S.dEdit==="number"}
+/* 03.12 (review): code window — language toggle (TBEL / JavaScript) in the header, Copy, light syntax colours, line numbers */
+var JSKW=/^(var|let|const|function|return|if|else|for|while|do|switch|case|break|continue|new|throw|try|catch|finally|typeof|instanceof|in|of|export|import|from|default|class|this|true|false|null|undefined)$/;
+function hlCode(src){var out="",re=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)|([\s\S])/g,m,prev="";
+  var esc=function(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+  while((m=re.exec(src))){var t=m[0],c="";
+    if(m[1])c="cm";else if(m[2])c="st";else if(m[3])c="nu";
+    else if(m[4]){if(JSKW.test(t))c="kw";else if(/^\s*\(/.test(src.slice(re.lastIndex)))c="fn";else if(prev===".")c="pr"}
+    out+=c?'<span class="x-'+c+'">'+esc(t)+'</span>':esc(t);if(!/\s/.test(t))prev=t}
+  return out}
+function codeBox(x,ed){var langs=x[3]&&x[3].length?x[3]:["JavaScript"],alt=x[4]||{},cur=langs[0];
+  var SH={JavaScript:"JS"},lang=langs.length>1?'<div class="tb-toggle-header epx-langs'+(ed?'':' dis')+'">'+langs.map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'"'+(ed?' data-xlang="'+n+'"':'')+'>'+(SH[n]||n)+'</span>'}).join("")+'</div>':'<span class="epx-lang">'+(SH[cur]||cur)+'</span>';
+  var sig=alt.sig?'<span class="epx-sig">'+hlCode(alt.sig)+'</span>':'<span class="epx-sig epx-lbl">'+String(x[1]).replace(/\*$/,"")+'</span>';
+  var ib=function(ic,t,a){return '<button class="mdc-icon-button mat-mdc-icon-button epx-ib" title="'+t+'"'+(a||"")+'>'+mi(ic)+'</button>'};
+  var vars=langs.map(function(n,i){var code=i===0?String(x[2]):String(alt[n]||x[2]),lines=code.split("\n").length,g="";for(var j=1;j<=lines;j++)g+=j+"\n";
+    return '<div class="epx-var'+(n===cur?' on':'')+'" data-lang="'+n+'"><pre class="epx-gut" aria-hidden="true">'+g+'</pre><pre class="epx-src"'+(ed?' contenteditable="plaintext-only" spellcheck="false"':'')+'>'+hlCode(code)+'</pre></div>'}).join("");
+  return '<div class="epx'+(ed?' epx-ed':'')+'"><div class="epx-h">'+sig+'<span class="flex-1"></span>'+lang+(ed?'<button class="mdc-button epx-tidy"><span class="mdc-button__label">Tidy</span></button>':'')+
+    ib("content_copy","Copy"," data-xcopy")+(alt.test?ib("bug_report",alt.test," data-xtest"):"")+ib("help_outline","Help")+ib("fullscreen","Fullscreen")+'</div><div class="epx-b">'+vars+'</div>'+(alt.sig?'<div class="epx-f"><span class="epx-sig">}</span></div>':'')+'</div>'}
+document.addEventListener("click",function(ev){var t=ev.target;
+  var lg=t.closest&&t.closest("[data-xlang]");if(lg){ev.stopPropagation();var box=lg.closest(".epx"),n=lg.getAttribute("data-xlang");
+    [].forEach.call(box.querySelectorAll("[data-xlang]"),function(e){e.classList.toggle("checked",e===lg)});
+    [].forEach.call(box.querySelectorAll(".epx-var"),function(e){e.classList.toggle("on",e.getAttribute("data-lang")===n)});return}
+  var cp=t.closest&&t.closest("[data-xcopy]");if(cp){ev.stopPropagation();var src=cp.closest(".epx").querySelector(".epx-var.on .epx-src");
+    try{navigator.clipboard&&navigator.clipboard.writeText(src.textContent)}catch(e){}
+    var ic=cp.querySelector(".mat-icon");if(ic){ic.textContent="check";cp.title="Copied";cp.classList.add("done");setTimeout(function(){ic.textContent="content_copy";cp.title="Copy";cp.classList.remove("done")},1500)}}},true);
 function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   if(k==="I")return '<div class="epd-row epd-full epd-note">'+infoBox(x[1],v)+'</div>';
   if(k==="CMD")return '<div class="epd-row epd-full epd-note">'+cmdBox(v)+'</div>';
   if(k==="IMG")return '<div class="epd-row"><span class="epd-k">'+l+'</span><span class="epd-v"><div class="ep-img">No image</div></span></div>';
   if(k==="ARGS"){EDF=ed;var h='<div class="epd-row epd-full">'+field(x)+'</div>';EDF=false;return h}
+  if(k==="SEG"&&x[2]&&x[2].indexOf("TBEL")>=0)return ""; /* 03.12: the script language lives in the code window header */
   if(k==="SEG"){l=segLabel(x);val=ed?'<div class="tb-toggle-header">'+v.map(function(o){return '<span class="tb-toggle'+(o===x[3]?' checked':'')+'">'+o+'</span>'}).join("")+'</div>':x[3]}
-  else if(k==="X"){val='<div class="epd-code">'+field(x)+'</div>'}
+  else if(k==="X")return '<div class="epd-row epd-full epd-xrow">'+codeBox(x,ed)+'</div>';
+  else if(k==="KEYS"){val='<div class="ep-chips epd-keys'+(ed?' ed':'')+'">'+(v||[]).map(function(o){return '<span class="epd-kchip">'+o+(ed?mi("cancel"):'')+'</span>'}).join("")+(ed?'<input class="epd-kadd" placeholder="Add">':'')+'</div>'}
   else if(k==="PERM"){l="Operations";val='<div class="ep-chips">'+(v||[]).map(function(o){return '<span class="ep-opchip epd-chip">'+o+'</span>'}).join("")+'</div>'}
   else if(ed&&k==="T")val=swHtml("",v).replace(' dis"','"');
   else if(ed&&(k==="F"||k==="L"))val='<input class="epd-in" value="'+q(v)+'" placeholder="'+l+'">';
@@ -179,7 +205,7 @@ function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   else if(k==="P")val="••••••••";
   else if(k==="K")val='<span class="ep2-mono">'+v+'</span><button class="mdc-icon-button mat-mdc-icon-button ep2-copy" title="Copy">'+mi("content_copy")+'</button>';
   else val=kvVal(v,k==="L"?"link":"");
-  var hint=(k==="F"&&x[3])?'<span class="epd-hint">'+x[3]+'</span>':'';
+  var hint=((k==="F"||k==="KEYS")&&x[3])?'<span class="epd-hint">'+x[3]+'</span>':'';
   return '<div class="epd-row'+(k==="X"?' epd-top':'')+(hint?' epd-hrow':'')+'"><span class="epd-k">'+l+(ed&&/\*$/.test(x[1])?'<b>*</b>':'')+hint+'</span><span class="epd-v">'+val+'</span></div>'}
 function detailsD(r){return detailsSecs(r).join("")}
 function detailsSecs(r){var secs=sections(r),cur=dEd()?S.dEdit:-1;
