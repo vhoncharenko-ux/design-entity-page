@@ -14,13 +14,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v3"; /* review 02.12: new key — everyone starts from the current defaults, old saved settings are ignored */
-var DEF={ent:"device",preset:"1",ver:"g",pver:"g",gaDef:1,body:"cards",bcDef:1,pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"flat",fDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={ent:"device",preset:"1",ver:"g",pver:"g",gaDef:1,body:"cards",bcDef:1,pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"cards",fDef:1,lcDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} if(!S.bcDef){S.body="cards";S.bcDef=1} /* review 02.12: Grey + cards is the default content */ if(location.hash==="#page"){S.screen="page";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}} /* "Open in a new tab" opens the details page */ /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} if(!S.bcDef){S.body="cards";S.bcDef=1} if(!S.lcDef){S.layout="cards";S.lcDef=1} /* review 03.12: Cards is the default layout */ /* review 02.12: Grey + cards is the default content */ if(location.hash==="#page"){S.screen="page";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}} /* "Open in a new tab" opens the details page */ /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab="Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){applyStress();return ENT[S.ent]}
@@ -64,8 +64,13 @@ window.epMenu=function(key){var k=Object.keys(ENT).filter(function(x){return ENT
 /* review 27.11: breadcrumbs as in the edge kit / platform — .eg-bc, 16px, chevron_right icon; a single level stays the 24px page title */
 function crumbs(r){var e=E(),t=$("#egTitle"),sep='<span class="sep">'+mi("chevron_right")+'</span>';
   var parts=e.crumb.slice();if(hasGroups()&&S.grp)parts[parts.length-1]=S.grp;if(S.screen==="page")parts.push(r.n);
-  if(parts.length<2){t.textContent=parts[0]||"";return}
+  t.classList.toggle("ep-t2",NEW());
+  if(parts.length<2){if(NEW())t.innerHTML='<span class="cur ep-tt2">'+(parts[0]||"")+'</span>';else t.textContent=parts[0]||"";return}
   var dd=hasGroupCol()&&S.screen!=="page";
+  /* 03.12 review (as in the Edge prototype): breadcrumbs 14/400 on top, the current item (list or entity name) 20/500 under them */
+  if(NEW()){var last=parts[parts.length-1];
+    t.innerHTML='<span class="eg-bc ep-bc2">'+parts.slice(0,-1).map(function(x,k){return '<a data-ep="'+(k===0?'crumb0':'back')+'">'+x+'</a>'}).join(sep)+'</span>'+
+      (dd?'<button class="cur ep-bcdd ep-tt2" type="button" data-bcdd="1">'+last+mi("arrow_drop_down")+'</button>':'<span class="cur ep-tt2">'+last+'</span>');return}
   t.innerHTML='<span class="eg-bc">'+parts.map(function(x,k){if(k<parts.length-1)return '<a data-ep="'+(k===0?'crumb0':'back')+'">'+x+'</a>';return dd&&k===parts.length-1?'<button class="cur ep-bcdd" type="button" data-bcdd="1">'+x+mi("arrow_drop_down")+'</button>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
 function hasGroups(){var e=E();return !!(NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"}))} /* boolean: classList.toggle(x, undefined) would flip the class */

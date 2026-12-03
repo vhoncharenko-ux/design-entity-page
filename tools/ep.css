@@ -1117,3 +1117,54 @@ html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new tb-side-menu a.mdc-button.
 /* 03.12 review: Flat / Cards switch next to the 1 · 2 presets */
 .pd .ep-preset.ep-layseg{left:146px}
 .pd .ep-preset.ep-layseg button{width:auto;padding:0 12px}
+/* 03.12 review: full page — more vertical space between detail groups (24px) */
+html body .tb-root.ep-new.ep-new.ep-bodyc :is(#epPage,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.epf-card,.ep2-sec){margin-bottom:16px!important}
+html body .tb-root.ep-new.ep-new.ep-bodyc :is(#epPage,#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody)>:is(.epd-sec,.epf-card,.ep2-sec):last-child{margin-bottom:0!important}
+html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body{gap:24px!important}
+/* 03.12 review: Cards layout — tab tables on the full page edge to edge, no frame */
+html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe){padding:0!important}
+html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdtbl{border:0!important;border-radius:0!important}
+html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdhead{padding:8px 8px 8px 16px!important}
+html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epX,.eg-pagecard) .eg-tdframe>.eg-tdfoot{padding:8px 16px!important}
+html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epX,.eg-pagecard) .ep-asgmain{padding:0}
+html body .tb-root.ep-new.ep-new:not(.ep-bodyc) :is(#epX,.eg-pagecard) :is(.ep-body,.ep2-cbody):has(>.eg-tdframe)>.ep2-subs{margin:12px 16px 0!important}
+/* 03.12 review: side panel header buttons sized as in the AI window header (28px, 20px icon) */
+html body .tb-root.ep-new #egDrawer>header :is(.mdc-icon-button,.mat-mdc-icon-button,.tb-help-btn,a.ep-newtab){width:28px!important;height:28px!important;min-width:28px!important;padding:4px!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:4px!important;--mdc-icon-button-state-layer-size:28px;--mat-icon-button-state-layer-size:28px}
+html body .tb-root.ep-new #egDrawer>header :is(.mdc-icon-button,.mat-mdc-icon-button,.tb-help-btn,a.ep-newtab) .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:rgba(0,0,0,.54)!important}
+html body .tb-root.ep-new #egDrawer>header :is(.mdc-icon-button,.mat-mdc-icon-button,.tb-help-btn,a.ep-newtab) :is(.mat-mdc-button-touch-target,.mat-mdc-button-persistent-ripple){width:28px!important;height:28px!important;border-radius:4px!important}
+html body .tb-root.ep-new #egDrawer>header .epd-acts{gap:4px!important}
+/* 03.12 review: list search always stays an input (never folds to an icon) */
+@container eplist (max-width:520px){
+  html body .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r){flex:1 1 120px!important;width:auto!important;min-width:120px!important;max-width:280px!important;padding:0 12px!important;justify-content:flex-start;border-color:rgba(0,0,0,.24)!important;cursor:text}
+  html body .tb-root .mat-mdc-table-toolbar .ep-tsearch:not(.ep-tsearch-r) input{display:block!important}
+}
+@container eplist (max-width:560px){
+  html body .tb-root #epTbRight .ep-tsearch.ep-tsearch-r{flex:1 1 120px!important;min-width:120px!important;max-width:240px!important;padding:0 12px!important;justify-content:flex-start;border-color:rgba(0,0,0,.24)!important}
+  html body .tb-root #epTbRight .ep-tsearch.ep-tsearch-r input{display:block!important}
+}
+
+/* 03.12 review: entity switcher sits with the presets (bottom left), layers icon */
+.pd .ep-entbtn{position:fixed!important;left:272px;bottom:16px;z-index:2147482500;height:36px!important;width:auto!important;padding:0 12px 0 10px!important;border-radius:18px!important;display:inline-flex!important;align-items:center}
+.pd .ep-entbtn #epEntLbl{display:inline!important;font:600 13px/1 -apple-system,BlinkMacSystemFont,Roboto,sans-serif}
+.pd .ep-entbtn .ep-caret{display:inline!important}
+html body .pd .pd-btn.ep-entbtn.ep-entbtn{width:auto!important;min-width:0!important;padding:0 12px 0 10px!important;gap:6px!important;background:var(--pd-bg,#1f1f23)!important;border-color:var(--pd-line,rgba(255,255,255,.14))!important;color:#fff!important}
+html body .pd .pd-btn.ep-entbtn.ep-entbtn.on{background:#fff!important;color:#111!important;border-color:#fff!important}
+html body .pd .pd-btn.ep-entbtn.ep-entbtn>*{display:inline-block!important}
+html body .pd .pd-btn.ep-entbtn.ep-entbtn #epEntLbl{max-width:140px}
+
+/* 03.12 review: Cards layout — lighter, softer grey behind the cards */
+html body .tb-root.ep-new:not(.ep-flat) :is(.tb-workarea,.eg-screen,.eg-fill){background-color:#f4f5f7!important}
+
+/* 03.12 review: top bar title as in the Edge prototype — breadcrumbs 14/400 above, current item 20/500 */
+html body .tb-root .tb-main-toolbar #egTitle.ep-t2{display:flex!important;flex-direction:column;justify-content:center;gap:0;margin:0!important;height:auto!important;min-width:0;font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px;color:rgba(0,0,0,.87)!important}
+html body .tb-root .tb-main-toolbar #egTitle.ep-t2 .ep-bc2{display:flex!important;align-items:center;gap:2px;font:400 14px/20px Roboto,sans-serif!important;letter-spacing:.25px;color:rgba(0,0,0,.54)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tb-root .tb-main-toolbar #egTitle.ep-t2 .ep-bc2 a{color:rgba(0,0,0,.54)!important;font:inherit!important;cursor:pointer}
+html body .tb-root .tb-main-toolbar #egTitle.ep-t2 .ep-bc2 a:hover{color:rgba(0,0,0,.87)!important}
+html body .tb-root .tb-main-toolbar #egTitle.ep-t2 .ep-bc2 .sep .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.38)}
+html body .tb-root .tb-main-toolbar #egTitle.ep-t2 .ep-tt2{font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px;color:rgba(0,0,0,.87)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .tb-root .tb-main-toolbar #egTitle.ep-t2 button.ep-tt2{display:inline-flex;align-items:center;border:0;background:none;padding:0;cursor:pointer;align-self:flex-start}
+
+/* 03.12 review: Cards layout, full page — a full-width divider between detail groups */
+html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body{overflow-x:clip}
+html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body>.epd-sec+.epd-sec{position:relative;overflow:visible}
+html body .tb-root.ep-new:not(.ep-bodyc) :is(#epPage,.eg-pagecard) .epd-body>.epd-sec+.epd-sec::before{content:"";position:absolute;top:-12px;left:-100vw;right:-100vw;height:1px;background:rgba(0,0,0,.12);pointer-events:none}

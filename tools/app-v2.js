@@ -464,8 +464,7 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
     if(!on){if(bar)bar.remove();return}
     S.ptabs[S.pti]=snap();
     if(!bar){bar=document.createElement("div");bar.id="epPTabs";m.insertBefore(bar,m.firstChild)}
-    bar.innerHTML=S.ptabs.map(function(o,i){var t=title(o);return '<div class="ep-ptab'+(i===S.pti?' on':'')+'" data-pti="'+i+'" title="'+q(t)+'">'+mi(o.screen!=="page"?"list":(ICO[o.ent]||"article"))+'<span class="t">'+t+'</span><button class="ep-ptx" data-ptx="'+i+'" title="Close tab">'+mi("close")+'</button></div>'}).join("")+
-      '<button class="ep-ptadd" data-ptadd title="New tab">'+mi("add")+'</button>'}
+    bar.innerHTML=S.ptabs.map(function(o,i){var t=title(o);return '<div class="ep-ptab'+(i===S.pti?' on':'')+'" data-pti="'+i+'" title="'+q(t)+'">'+mi(o.screen!=="page"?"list":(ICO[o.ent]||"article"))+'<span class="t">'+t+'</span><button class="ep-ptx" data-ptx="'+i+'" title="Close tab">'+mi("close")+'</button></div>'}).join("")}
   var sh=show;show=function(){var r=sh.apply(this,arguments);try{render()}catch(e){}return r};
   function sw(i){S.ptabs[S.pti]=snap();S.pti=i;load(S.ptabs[i]);save();show()}
   document.addEventListener("click",function(ev){var t=ev.target;
