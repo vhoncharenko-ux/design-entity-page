@@ -411,9 +411,11 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   if(e.cols.some(function(c){return c[0]==="c"}))order.push("c"); /* 03.12 review: Created time is back (after Name / State by priority) */
   e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
   /* the row actions never overlap the columns: all icons when Name (+ State) still fit next to them, otherwise one ⋮ */
-  var full=e.racts.length*40+24,need=MIN.n+(order.indexOf("st")>=0?MIN.st:0),fold=e.racts.length>1&&W-full<need,avail=W-(fold?56:full),used=0,show={actions:1},stop=false;
+  var full=e.racts.length*48+24,need=MIN.n+40+(order.indexOf("st")>=0?MIN.st:0),fold=e.racts.length>1&&W-full<need,avail=W-(fold?64:full),used=0,show={actions:1},stop=false;
   order.forEach(function(k,i){var w=MIN[k]||150;if(!stop&&(i<1||used+w<=avail)){show[k]=1;used+=w}else stop=true});
   t.classList.toggle("ep-actfold",fold);
+  /* the actions column gets exactly the room its icons need (inline !important beats the older width rules) */
+  var aw=fold?64:full;$$("#egTable :is(mat-cell,mat-header-cell).mat-column-actions").forEach(function(c){c.style.setProperty("flex","0 0 "+aw+"px","important");c.style.setProperty("width",aw+"px","important");c.style.setProperty("min-width",aw+"px","important");c.style.setProperty("max-width",aw+"px","important")});
   $$("#egTable mat-header-cell, #egTable mat-cell").forEach(function(x){var m=(x.className.match(/mat-column-([a-z0-9]+)/i)||[])[1];if(!m||m==="select")return;x.classList.toggle("ep-hide",!show[m])})}
 (function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});
   function arm(){var b=$('.eg-screen[data-eg="list"] .tb-entity-table-content');if(b)ro.observe(b)}

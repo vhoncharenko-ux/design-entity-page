@@ -1389,3 +1389,11 @@ html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sec>.epd-sech{padding-botto
 @container (max-width:720px){.eph-trs{grid-template-columns:1fr;gap:12px}.eph-trl{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,180px);column-gap:20px;align-items:start}.eph-trl>.eph-trh,.eph-trl>.eph-vpill{grid-column:1}.eph-trl>.eph-trtot{grid-column:2;grid-row:1/span 3}}
 html body .tb-root .eph-trf .epd-sech{border-bottom:0!important}
 .eph-trl>.eph-vpill{justify-self:start}
+
+/* 03.12 review: the row-actions column never shrinks under its icons — the other columns give way (or the actions fold into ⋮) */
+html body .tb-root.ep-new #egTable .ep-tbl:not(.ep-actfold) :is(mat-cell,mat-header-cell).mat-column-actions{flex:0 0 auto!important;width:auto!important;min-width:max-content!important}
+html body .tb-root.ep-new #egTable .ep-tbl :is(mat-cell,mat-header-cell):not(.mat-column-actions):not(.mat-column-select){min-width:0!important;overflow:hidden}
+
+/* 03.12 review: Manage entities side menu items — square */
+html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new .ep-entnav a.mdc-button.mdc-button,html body .tb-root .ep-entnav a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator){border-radius:0!important}
+html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new :is(#egDrawer,#epPage,#epX) .ep-entnav a.mdc-button.mdc-button.mdc-button{border-radius:0!important}

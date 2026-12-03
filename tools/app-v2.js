@@ -564,7 +564,7 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
   else if(k==="calcField"){st=[["Last calculated",hAgo(1)],["Output key",r.key||"result"],["Errors · 24 h","0","","ok"],["Arguments",String((r.args||[]).length)]];
     cards=[hCard("Latest output",hRows([[r.key||"result","63.2 %",hAgo(1)]]),"",""),hCard("Arguments",hRows((r.args||[]).map(function(a){return [a[0],a[2]+' · '+a[3]]}),"No arguments"),""),hCard("Recent debug events",hRows([["Out",(r.key||"result")+": 63.2",hAgo(1)],["In","depth: 1.42",hAgo(1)]]),"Events")]}
   else if(k==="edge"){var tot=(window.EDGE_ASG||EDGE_ASG).reduce(function(n,a){return n+a[2]},0);st=[["Status",i%2?"Active":"Inactive",i%2?"Connected":"Disconnected 2 h ago",i%2?"ok":"off"],["Last sync",hAgo(2)],["Pending downlinks",String(i%4)],["Assigned entities",String(tot)]];
-    cards=[hCard("Traffic",hEdgeTraffic(r,i),"",'eph-wide eph-trf'),hCard("Assigned entities",hRows(EDGE_ASG.slice(0,5).map(function(a){return [a[1],String(a[2])]})),"Manage entities"),hCard("Recent activity",hAct(["Synced","Rule chain assigned","Connected"]),"Audit logs")]}
+    cards=[hCard("Traffic",hEdgeTraffic(r,i),"",'eph-wide eph-trf'),hCard("Recent activity",hAct(["Synced","Rule chain assigned","Connected"]),"Audit logs")]}
   else if(k==="entityView"){st=[["Target entity",r.target||"—"],["Time window","Unlimited"],["Telemetry keys","3"],["Attribute keys","2"]];
     cards=[hCard("Latest telemetry",hRows([["cargoTemperature","-18.2",hAgo(1)],["doorOpen","false",hAgo(2)]]),"Latest telemetry"),hCard("Recent activity",hAct(["Keys updated","Created"]),"Audit logs")]}
   else if(k==="ota"){st=[["Version",r.v||"1"],["Type",r.t||"Firmware"],["Device profile",r.p||"—"],["Size",(r.size||"0")+" B"]];

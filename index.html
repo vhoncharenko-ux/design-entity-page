@@ -9968,6 +9968,14 @@ html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sec>.epd-sech{padding-botto
 @container (max-width:720px){.eph-trs{grid-template-columns:1fr;gap:12px}.eph-trl{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,180px);column-gap:20px;align-items:start}.eph-trl>.eph-trh,.eph-trl>.eph-vpill{grid-column:1}.eph-trl>.eph-trtot{grid-column:2;grid-row:1/span 3}}
 html body .tb-root .eph-trf .epd-sech{border-bottom:0!important}
 .eph-trl>.eph-vpill{justify-self:start}
+
+/* 03.12 review: the row-actions column never shrinks under its icons — the other columns give way (or the actions fold into ⋮) */
+html body .tb-root.ep-new #egTable .ep-tbl:not(.ep-actfold) :is(mat-cell,mat-header-cell).mat-column-actions{flex:0 0 auto!important;width:auto!important;min-width:max-content!important}
+html body .tb-root.ep-new #egTable .ep-tbl :is(mat-cell,mat-header-cell):not(.mat-column-actions):not(.mat-column-select){min-width:0!important;overflow:hidden}
+
+/* 03.12 review: Manage entities side menu items — square */
+html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new .ep-entnav a.mdc-button.mdc-button,html body .tb-root .ep-entnav a.mdc-button.mdc-button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator){border-radius:0!important}
+html body .tb-root.ep-new.ep-new.ep-new.ep-new.ep-new :is(#egDrawer,#epPage,#epX) .ep-entnav a.mdc-button.mdc-button.mdc-button{border-radius:0!important}
 </style>
 </head>
 <body>
@@ -11370,7 +11378,7 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
   else if(k==="calcField"){st=[["Last calculated",hAgo(1)],["Output key",r.key||"result"],["Errors · 24 h","0","","ok"],["Arguments",String((r.args||[]).length)]];
     cards=[hCard("Latest output",hRows([[r.key||"result","63.2 %",hAgo(1)]]),"",""),hCard("Arguments",hRows((r.args||[]).map(function(a){return [a[0],a[2]+' · '+a[3]]}),"No arguments"),""),hCard("Recent debug events",hRows([["Out",(r.key||"result")+": 63.2",hAgo(1)],["In","depth: 1.42",hAgo(1)]]),"Events")]}
   else if(k==="edge"){var tot=(window.EDGE_ASG||EDGE_ASG).reduce(function(n,a){return n+a[2]},0);st=[["Status",i%2?"Active":"Inactive",i%2?"Connected":"Disconnected 2 h ago",i%2?"ok":"off"],["Last sync",hAgo(2)],["Pending downlinks",String(i%4)],["Assigned entities",String(tot)]];
-    cards=[hCard("Traffic",hEdgeTraffic(r,i),"",'eph-wide eph-trf'),hCard("Assigned entities",hRows(EDGE_ASG.slice(0,5).map(function(a){return [a[1],String(a[2])]})),"Manage entities"),hCard("Recent activity",hAct(["Synced","Rule chain assigned","Connected"]),"Audit logs")]}
+    cards=[hCard("Traffic",hEdgeTraffic(r,i),"",'eph-wide eph-trf'),hCard("Recent activity",hAct(["Synced","Rule chain assigned","Connected"]),"Audit logs")]}
   else if(k==="entityView"){st=[["Target entity",r.target||"—"],["Time window","Unlimited"],["Telemetry keys","3"],["Attribute keys","2"]];
     cards=[hCard("Latest telemetry",hRows([["cargoTemperature","-18.2",hAgo(1)],["doorOpen","false",hAgo(2)]]),"Latest telemetry"),hCard("Recent activity",hAct(["Keys updated","Created"]),"Audit logs")]}
   else if(k==="ota"){st=[["Version",r.v||"1"],["Type",r.t||"Firmware"],["Device profile",r.p||"—"],["Size",(r.size||"0")+" B"]];
@@ -11743,9 +11751,11 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   if(e.cols.some(function(c){return c[0]==="c"}))order.push("c"); /* 03.12 review: Created time is back (after Name / State by priority) */
   e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
   /* the row actions never overlap the columns: all icons when Name (+ State) still fit next to them, otherwise one ⋮ */
-  var full=e.racts.length*40+24,need=MIN.n+(order.indexOf("st")>=0?MIN.st:0),fold=e.racts.length>1&&W-full<need,avail=W-(fold?56:full),used=0,show={actions:1},stop=false;
+  var full=e.racts.length*48+24,need=MIN.n+40+(order.indexOf("st")>=0?MIN.st:0),fold=e.racts.length>1&&W-full<need,avail=W-(fold?64:full),used=0,show={actions:1},stop=false;
   order.forEach(function(k,i){var w=MIN[k]||150;if(!stop&&(i<1||used+w<=avail)){show[k]=1;used+=w}else stop=true});
   t.classList.toggle("ep-actfold",fold);
+  /* the actions column gets exactly the room its icons need (inline !important beats the older width rules) */
+  var aw=fold?64:full;$$("#egTable :is(mat-cell,mat-header-cell).mat-column-actions").forEach(function(c){c.style.setProperty("flex","0 0 "+aw+"px","important");c.style.setProperty("width",aw+"px","important");c.style.setProperty("min-width",aw+"px","important");c.style.setProperty("max-width",aw+"px","important")});
   $$("#egTable mat-header-cell, #egTable mat-cell").forEach(function(x){var m=(x.className.match(/mat-column-([a-z0-9]+)/i)||[])[1];if(!m||m==="select")return;x.classList.toggle("ep-hide",!show[m])})}
 (function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});
   function arm(){var b=$('.eg-screen[data-eg="list"] .tb-entity-table-content');if(b)ro.observe(b)}
