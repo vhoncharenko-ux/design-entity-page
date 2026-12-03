@@ -177,8 +177,9 @@ function codeBox(x,ed){var langs=x[3]&&x[3].length?x[3]:["JavaScript"],alt=x[4]|
   var SH={JavaScript:"JS"},lang=langs.length>1?'<div class="tb-toggle-header epx-langs'+(ed?'':' dis')+'">'+langs.map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'"'+(ed?' data-xlang="'+n+'"':'')+'>'+(SH[n]||n)+'</span>'}).join("")+'</div>':'<span class="epx-lang">'+(SH[cur]||cur)+'</span>';
   var sig=alt.sig?'<span class="epx-sig">'+hlCode(alt.sig)+'</span>':'<span class="epx-sig epx-lbl">'+String(x[1]).replace(/\*$/,"")+'</span>';
   var ib=function(ic,t,a){return '<button class="mdc-icon-button mat-mdc-icon-button epx-ib" title="'+t+'"'+(a||"")+'>'+mi(ic)+'</button>'};
-  var vars=langs.map(function(n,i){var code=i===0?String(x[2]):String(alt[n]||x[2]),lines=code.split("\n").length,g="";for(var j=1;j<=lines;j++)g+=j+"\n";
-    return '<div class="epx-var'+(n===cur?' on':'')+'" data-lang="'+n+'"><pre class="epx-gut" aria-hidden="true">'+g+'</pre><pre class="epx-src"'+(ed?' contenteditable="plaintext-only" spellcheck="false"':'')+'>'+hlCode(code)+'</pre></div>'}).join("");
+  /* 03.12 review: lines wrap (no horizontal scroll); each line keeps its number on its first visual row */
+  var vars=langs.map(function(n,i){var code=i===0?String(x[2]):String(alt[n]||x[2]);
+    return '<div class="epx-var'+(n===cur?' on':'')+'" data-lang="'+n+'"><div class="epx-src"'+(ed?' contenteditable="plaintext-only" spellcheck="false"':'')+'>'+code.split("\n").map(function(ln,j){return '<div class="epx-ln"><span class="n" contenteditable="false">'+(j+1)+'</span><span class="c">'+(hlCode(ln)||"\u200b")+'</span></div>'}).join("")+'</div></div>'}).join("");
   return '<div class="epx'+(ed?' epx-ed':'')+'"><div class="epx-h">'+sig+'<span class="flex-1"></span>'+lang+(ed?'<button class="mdc-button epx-tidy"><span class="mdc-button__label">Tidy</span></button>':'')+
     ib("content_copy","Copy"," data-xcopy")+(alt.test?ib("bug_report",alt.test," data-xtest"):"")+ib("help_outline","Help")+ib("fullscreen","Fullscreen")+'</div><div class="epx-b">'+vars+'</div>'+(alt.sig?'<div class="epx-f"><span class="epx-sig">}</span></div>':'')+'</div>'}
 document.addEventListener("click",function(ev){var t=ev.target;
@@ -186,7 +187,7 @@ document.addEventListener("click",function(ev){var t=ev.target;
     [].forEach.call(box.querySelectorAll("[data-xlang]"),function(e){e.classList.toggle("checked",e===lg)});
     [].forEach.call(box.querySelectorAll(".epx-var"),function(e){e.classList.toggle("on",e.getAttribute("data-lang")===n)});return}
   var cp=t.closest&&t.closest("[data-xcopy]");if(cp){ev.stopPropagation();var src=cp.closest(".epx").querySelector(".epx-var.on .epx-src");
-    try{navigator.clipboard&&navigator.clipboard.writeText(src.textContent)}catch(e){}
+    try{navigator.clipboard&&navigator.clipboard.writeText([].map.call(src.querySelectorAll(".epx-ln .c"),function(c){return c.textContent.replace(/\u200b/g,"")}).join("\n"))}catch(e){}
     var ic=cp.querySelector(".mat-icon");if(ic){ic.textContent="check";cp.title="Copied";cp.classList.add("done");setTimeout(function(){ic.textContent="content_copy";cp.title="Copy";cp.classList.remove("done")},1500)}}},true);
 function rowD(x){var k=x[0],l=String(x[1]).replace(/\*$/,""),v=x[2],ed=DEDF,val;
   if(k==="I")return '<div class="epd-row epd-full epd-note">'+infoBox(x[1],v)+'</div>';

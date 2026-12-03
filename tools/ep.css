@@ -1214,3 +1214,13 @@ html body .tb-root.ep-vh :is(#epPage) :is(.ep-body,.ep2-cbody):has(>.eph-ov){pad
 .eph-prog{padding:16px}
 .eph-pbar{display:flex;height:10px;border-radius:5px;background:rgba(0,0,0,.08);overflow:hidden}
 .eph-pbar i{background:#00695c}.eph-pbar i.e{background:#d12730}
+
+/* 03.12 review: code lines wrap — number column + code column per line, no horizontal scroll */
+html body .tb-root .epx-var{display:none;overflow-y:auto;overflow-x:hidden}
+html body .tb-root .epx-var.on{display:block}
+html body .tb-root .epx-src{display:block;padding:12px 0!important;font:400 13px/20px "Roboto Mono",ui-monospace,monospace;color:#24292f;outline:none;min-height:100%;box-sizing:border-box;background:linear-gradient(to right,#fafbfc 0,#fafbfc 44px,rgba(0,0,0,.06) 44px,rgba(0,0,0,.06) 45px,transparent 45px)}
+html body .tb-root .epx-ln{display:grid;grid-template-columns:45px minmax(0,1fr)}
+html body .tb-root .epx-ln .n{padding-right:8px;text-align:right;color:#8c959f;user-select:none}
+html body .tb-root .epx-ln .c{padding:0 16px 0 12px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;min-width:0}
+/* 03.12 review: light shadow under the side panel tab bar */
+html body .tb-root #egDrawer>.ep2-tabbar{position:relative;z-index:2;box-shadow:0 2px 4px -1px rgba(0,0,0,.08)}
