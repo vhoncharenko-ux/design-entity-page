@@ -526,12 +526,13 @@ function hRows(a,empty){return a.length?a.map(function(x){return '<div class="ep
 function hBars(seed,label,err){var b="";for(var i=0;i<24;i++){var v=20+((seed*31+i*17)%70)+(i>16?((i*7)%20):0),e=err&&((i*13+seed)%11===0);b+='<i style="height:'+Math.min(100,v)+'%"'+(e?' class="e"':'')+'></i>'}
   return '<div class="eph-flow"><div class="eph-bars">'+b+'</div><div class="eph-axis"><span>24 h ago</span><span>12 h</span><span>now</span></div><div class="eph-leg"><span><b></b>'+label+'</span>'+(err?'<span><b class="e"></b>Errors</span>':'')+'</div></div>'}
 function hAct(a){return hRows(a.map(function(x,k){return [x,"",hAgo(k+1)]}))}
+function hSevPills(al){var c={};al.forEach(function(a){c[a[1]]=(c[a[1]]||0)+1});return '<span class="eph-pills">'+[["critical","Critical"],["major","Major"],["minor","Minor"],["warning","Warning"]].filter(function(x){return c[x[0]]}).map(function(x){return '<span class="eg-tdchip eg-td-'+x[0]+'">'+c[x[0]]+' '+x[1]+'</span>'}).join("")+'</span>'}
 function hChip(t,k){return '<span class="eph-chip'+(k?' '+k:'')+'">'+t+'</span>'}
 function hSt(on){return on?tbStatus("ok","Active"):tbStatus("off","Inactive")}
 
 function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device||{}).rows||[],A=(ENT.asset||{}).rows||[];
   var al=activeAlarms(r),alRows=al.map(function(a){return [a[0],'<span class="eg-tdchip eg-td-'+a[1]+'">'+a[2]+'</span>',"12 h ago"]});
-  if(k==="device"){st=[["Status",r.st?"Active":"Inactive",r.st?"Last activity 2 min ago":"Inactive for 3 days",r.st?"ok":"off"],["Active alarms",String(al.length),al.length?al.map(function(a){return a[2]}).join(", "):"All clear",al.length?"warn":""],["Device profile",r.p||"default"],["Customer",r.cust||"—","Owner: Tenant"]];
+  if(k==="device"){st=[["Status",r.st?"Active":"Inactive",r.st?"Last activity 2 min ago":"Inactive for 3 days",r.st?"ok":"off"],["Active alarms",al.length?hSevPills(al):"0",al.length?"":"All clear",""],["Device profile",r.p||"default"],["Customer",r.cust||"—","Owner: Tenant"]];
     var tel=r.st!==0?telOf(r):[];cards=[hCard("Latest telemetry",hRows(tel.map(function(t,j){return [t[0],t[1],hAgo(j+1)]}),"No telemetry yet"),"Latest telemetry"),hCard("Active alarms",hRows(alRows,"No active alarms"),"Alarms"),
       hCard("Recent activity",hAct(r.st?["Telemetry received","Attributes updated","Connected","Credentials updated"]:["Disconnected","Alarm created: Device inactive","Attributes updated"]),"Audit logs")]}
   else if(k==="asset"){var rel=D.slice(i%3,i%3+3);st=[["Related devices",String(rel.length),rel.filter(function(d){return d.st}).length+" active"],["Active alarms","0","All clear"],["Asset profile",r.p||"default"],["Customer","—","Owner: Tenant"]];

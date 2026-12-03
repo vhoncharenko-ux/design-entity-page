@@ -1313,3 +1313,18 @@ html body .tb-root .eg-tdtbl thead th{position:sticky;top:0;z-index:2;box-shadow
 
 /* 03.12 review: entity type under the name in the panel header — 13px */
 html body .tb-root.ep-new #egDrawer .epd-head .epd-sub{font-size:13px!important;line-height:18px!important}
+
+/* 03.12 review: variant 3 — alarm severities as pills */
+html body .tb-root :is(.eph-ov,.eph-row,.eph-side) .eg-tdchip{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:11px;font:500 12px/16px Roboto,sans-serif!important;letter-spacing:.25px}
+html body .tb-root :is(.eph-ov,.eph-row,.eph-side) .eg-tdchip.eg-td-warning{color:#b26500!important;background:rgba(178,101,0,.1)!important}
+html body .tb-root :is(.eph-ov,.eph-row,.eph-side) .eg-tdchip.eg-td-critical{color:#d12730!important;background:rgba(209,39,48,.1)!important}
+html body .tb-root :is(.eph-ov,.eph-row,.eph-side) .eg-tdchip.eg-td-major{color:#f36900!important;background:rgba(243,105,0,.1)!important}
+html body .tb-root :is(.eph-ov,.eph-row,.eph-side) .eg-tdchip.eg-td-minor{color:#ffa20a!important;background:rgba(255,162,10,.12)!important}
+.eph-pills{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle}
+.eph-stat .v .eph-pills{margin-top:2px}
+/* 03.12 review: variant 3 side panel — a little white space at the bottom of every group */
+html body .tb-root.ep-vh #egDrawer .epd-body>.epd-sec{padding-bottom:8px!important}
+
+/* 03.12 review: the More tab sits at the end of the tab row */
+html body .tb-root .ep2-tabs{display:flex!important;width:100%;box-sizing:border-box}
+html body .tb-root .ep2-tabs>.ep2-moretab{margin-left:auto!important}
