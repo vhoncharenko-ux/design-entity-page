@@ -408,12 +408,12 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   var on=NEW()&&!PGLIST();t.classList.toggle("ep-colfit",on);if(!on){$$("#egTable .ep-hide").forEach(function(x){x.classList.remove("ep-hide")});return}
   var e=E(),W=box.clientWidth-56,MIN={n:200,st:120,c:170,lbl:120,gw:90,gr:180},order=[];
   e.cols.forEach(function(c){if(c[0]==="n"||c[0]==="st")order.push(c[0])});
+  if(e.cols.some(function(c){return c[0]==="c"}))order.push("c"); /* 03.12 review: Created time is back (after Name / State by priority) */
   e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
-  order.push("actions"); /* review 02.12: Created time never shows in the new versions — Name stays the first column at any width */
-  /* review 02.12: the row actions never drop out — when they don't fit they fold into one ⋮ at the end of the row */
-  order=order.filter(function(k){return k!=="actions"});var full=e.racts.length*40+16,used=0,show={actions:1},W2=W-56;
-  order.forEach(function(k,i){var w=MIN[k]||150;if(i<1||used+w<=W2){show[k]=1;used+=w}else W2=-1});
-  t.classList.toggle("ep-actfold",e.racts.length>1&&used+full>W);
+  /* the row actions never overlap the columns: all icons when Name (+ State) still fit next to them, otherwise one ⋮ */
+  var full=e.racts.length*40+24,need=MIN.n+(order.indexOf("st")>=0?MIN.st:0),fold=e.racts.length>1&&W-full<need,avail=W-(fold?56:full),used=0,show={actions:1},stop=false;
+  order.forEach(function(k,i){var w=MIN[k]||150;if(!stop&&(i<1||used+w<=avail)){show[k]=1;used+=w}else stop=true});
+  t.classList.toggle("ep-actfold",fold);
   $$("#egTable mat-header-cell, #egTable mat-cell").forEach(function(x){var m=(x.className.match(/mat-column-([a-z0-9]+)/i)||[])[1];if(!m||m==="select")return;x.classList.toggle("ep-hide",!show[m])})}
 (function(){var ro=new ResizeObserver(function(){clearTimeout(window.__epFC);window.__epFC=setTimeout(fitCols,30)});
   function arm(){var b=$('.eg-screen[data-eg="list"] .tb-entity-table-content');if(b)ro.observe(b)}

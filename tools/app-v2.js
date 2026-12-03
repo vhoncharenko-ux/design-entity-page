@@ -43,7 +43,7 @@ function actModel(){var e=E(),x=EXT[S.ent]||{},all=[].concat.apply([],e.acts).ma
   var mng=all.filter(function(a){return /^Manage /.test(a)});
   var rest=all.filter(function(a){return a!=="Open details page"&&prim.indexOf(a)<0&&!/^Delete/.test(a)&&!/^Copy .*(Id|key|secret)$/.test(a)&&(mng.length<2||!/^Manage /.test(a))});
   return {prim:prim,mng:mng.length>=2?mng:[],more:rest,del:all.filter(function(a){return /^Delete/.test(a)})}}
-function menuHtml(items){return items.map(function(it){if(it==="-")return '<div class="tb-hmenu-sep"></div>';var ic=micon(it.t);return '<button class="'+(it.danger?'ep2-danger':'')+'" data-mi="1">'+(ic?icon(ic):'<span class="ep2-noic"></span>')+'<span>'+it.t+'</span></button>'}).join("")}
+function menuHtml(items){return items.map(function(it){if(it==="-")return '<div class="tb-hmenu-sep"></div>';var ic=it.ic||micon(it.t);return '<button class="'+(it.danger?'ep2-danger':'')+'" data-mi="1">'+(ic?icon(ic):'<span class="ep2-noic"></span>')+'<span>'+it.t+'</span></button>'}).join("")}
 function openMenu(anchor,items){closeMenu();var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu";m.innerHTML=menuHtml(items);document.body.appendChild(m);
   var r=anchor.getBoundingClientRect();m.style.top=Math.min(innerHeight-m.offsetHeight-8,r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px"}
 function closeMenu(){$$(".ep2-menu").forEach(function(m){m.remove()})}
@@ -51,7 +51,7 @@ function menuItems(kind){var am=actModel();
   if(kind==="manage"){var own=am.mng.filter(function(a){return /owner and groups/.test(a)}),oth=am.mng.filter(function(a){return !/owner and groups/.test(a)});
     return oth.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}).concat(own.length&&oth.length?["-"]:[]).concat(own.map(function(a){return {t:sc(a.replace(/^Manage /,""))}}))}
   if(kind==="more")return am.more.map(function(a){return {t:sc(a)}}).concat(am.del.length?["-"]:[]).concat(am.del.map(function(a){return {t:sc(a),danger:1}}));
-  if(kind==="rowacts"){var ra=E().racts,nd=ra.filter(function(a){return !/^Delete/.test(a[1])}),dl=ra.filter(function(a){return /^Delete/.test(a[1])});return nd.map(function(a){return {t:a[1]}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:a[1],danger:1}}))}
+  if(kind==="rowacts"){var ra=E().racts,nd=ra.filter(function(a){return !/^Delete/.test(a[1])}),dl=ra.filter(function(a){return /^Delete/.test(a[1])});return nd.map(function(a){return {t:a[1],ic:a[0]}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:a[1],danger:1}}))} /* 03.12 review: each Manage … item keeps its own icon (as in the row) */
   if(kind==="tabs")return (window.__epHid||[]).map(function(n){return {t:n}});if(kind==="moreD")return menuD();if(kind==="moreE")return menuE();return []}
 /* review 27.11: the entity type is a caption, not a pill; only statuses are pills */
 function chipsFor(r){var e=E(),h='<span class="ep2-cap">'+e.name+'</span>';
