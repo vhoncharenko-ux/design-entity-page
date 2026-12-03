@@ -671,6 +671,10 @@ var menuHtml0=menuHtml;menuHtml=function(items){var h=menuHtml0(items);items.for
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-asgfull]");if(!b)return;ev.stopPropagation();closeMenu();S.asgFull=b.getAttribute("data-asgfull");S.asgFrom=S.screen;S.screen="page";S.asg=S.asgFull;save();show()},true);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-asgback]");if(!b)return;ev.stopPropagation();S.asgFull="";S.screen=S.asgFrom||"panel";save();show()},true);
 function asgFullPage(r){var p=$("#epPage"),cur=EDGE_ASG.filter(function(a){return a[1]===S.asgFull})[0]||EDGE_ASG[0];
-  p.innerHTML='<header class="epd-head eph-asgh"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-asgback title="Back to '+q(r.n)+'">'+mi("arrow_back")+'</button><div class="epd-titles"><h2 class="epd-title">'+r.n+': '+cur[1]+'</h2><span class="epd-sub">Assigned to this edge · '+cur[2]+'</span></div></header>'+
+  /* 03.12 review: no second header — the top bar carries "Edge: Type" and its back arrow returns to the edge */
+  p.innerHTML=(V()==="h"?'':'<header class="epd-head eph-asgh"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-asgback title="Back to '+q(r.n)+'">'+mi("arrow_back")+'</button></header>')+
     '<div class="tb-page-body ep-body ep2-body epd-body eph-asgbody">'+tabDemo("manage entities",r).replace(/<nav class="eg-entnav[\s\S]*?<\/nav>/,"")+'</div>';
   $(".eg-pagecard").classList.toggle("ep2-page",true);$(".eg-pagecard").setAttribute("data-ver",V())}
+
+var crumbsB=crumbs;crumbs=function(r){crumbsB(r);if(S.asgFull&&S.screen==="page"&&S.ent==="edge"){var t=$("#egTitle .ep-tt2");if(t)t.textContent=r.n+": "+S.asgFull}};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#epTopBack");if(!b||!S.asgFull)return;ev.stopPropagation();ev.preventDefault();S.asgFull="";S.screen=S.asgFrom||"panel";save();show()},true);

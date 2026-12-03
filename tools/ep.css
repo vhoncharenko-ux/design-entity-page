@@ -1435,3 +1435,7 @@ html body .tb-root.ep-vh #epPage>.eph-pbar .eph-delmore{width:32px!important;hei
 html body .tb-root #epPage>.eph-asgh{display:flex;align-items:center;gap:8px;padding:12px 16px 8px 12px!important}
 html body .tb-root #epPage>.eph-asgbody{background:#fff!important;padding:16px 24px!important}
 html body .tb-root.ep-vh #epPage>.eph-pbar{flex:0 0 auto!important;min-height:48px;box-sizing:border-box;overflow:visible!important}
+
+/* 03.12 review: Manage entities full-page table — no frame */
+html body .tb-root.ep-new.ep-new #epPage .eph-asgbody :is(.ep-asg,.ep-asgmain,.eg-tdframe,.eg-tdframe>.eg-tdtbl){border:0!important;border-radius:0!important;box-shadow:none!important}
+html body .tb-root.ep-new.ep-new #epPage .eph-asgbody .ep-asgmain{padding:0!important}
