@@ -78,7 +78,7 @@ function crumbs(r){var gb0=$("#epGrpBack");if(gb0&&!(S.grp&&S.screen!=="page"))g
     return}
   if(NEW()){var last=parts[parts.length-1];
     t.innerHTML='<span class="eg-bc ep-bc2">'+parts.slice(0,-1).map(function(x,k){return '<a data-ep="'+(k===0?'crumb0':'back')+'">'+x+'</a>'}).join(sep)+'</span>'+
-      (dd?'<button class="cur ep-bcdd ep-tt2" type="button" data-bcdd="1">'+last+mi("arrow_drop_down")+'</button>':'<span class="cur ep-tt2">'+last+'</span>');return}
+      (dd&&GV()!=="col"?'<button class="cur ep-bcdd ep-tt2" type="button" data-bcdd="1">'+last+mi("arrow_drop_down")+'</button>':'<span class="cur ep-tt2">'+last+'</span>');return}
   t.innerHTML='<span class="eg-bc">'+parts.map(function(x,k){if(k<parts.length-1)return '<a data-ep="'+(k===0?'crumb0':'back')+'">'+x+'</a>';return dd&&k===parts.length-1?'<button class="cur ep-bcdd" type="button" data-bcdd="1">'+x+mi("arrow_drop_down")+'</button>':'<span class="cur">'+x+'</span>'}).join(sep)+'</span>'}
 /* review 01.12: new versions — All / Groups become a navigation column next to the table; pick a group to filter the list */
 function hasGroups(){var e=E();return !!(NEW()&&e.rtabs&&e.rtabs.some(function(t){return t[1]==="Groups"}))} /* boolean: classList.toggle(x, undefined) would flip the class */
