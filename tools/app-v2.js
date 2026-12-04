@@ -705,3 +705,29 @@ function hEdgeActivity(r,i,on){var tab=S.eact||"logs",LV={I:["Info","off"],W:["W
     :'<table class="eph-logt"><thead><tr><th>Created time</th><th>Subject</th><th>Message</th></tr></thead><tbody>'+EDGENOTES.map(function(n){return '<tr><td class="t">'+n[0]+'</td><td>'+n[1]+'</td><td class="msg">'+n[2]+'</td></tr>'}).join("")+'</tbody></table>';
   return head+'<div class="eph-actb">'+body+'</div>'}
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("[data-eact]");if(!a)return;ev.stopPropagation();S.eact=a.getAttribute("data-eact");save();var c=a.closest(".eph-act");if(c){var on=((S.row||0)%2)===1;var tmp=document.createElement("div");tmp.innerHTML=hEdgeActivity(rec(),S.row||0,on);var h=c.querySelector(".eph-acth"),b=c.querySelector(".eph-actb");h.replaceWith(tmp.firstChild);b.replaceWith(tmp.firstChild)}},true);
+/* 04.12 review: A/B — actions in the header bar, or inside the Overview next to the data they act on */
+function AOV(){return V()==="h"&&(S.actpos||"head")==="ov"}
+var HCTX={"check connectivity":"Connection","manage credentials":"Connection","copy access token":"-","generate dashboard with ai":"Latest telemetry","sync edge":"Connection","install & connect instructions":"Connection"};
+function hActBtn(a){return '<button class="mdc-button mdc-button--outlined epe-btn" data-act="'+q(a)+'" title="'+q(sc(a))+'"><span class="mdc-button__label">'+(BARLBL[a]||sc(a))+'</span></button>'}
+var hBtnsHead=hBtns;hBtns=function(){return AOV()?"":hBtnsHead()};
+var mngBtnHead=mngBtn;mngBtn=function(){return AOV()?"":mngBtnHead()};
+var hPageBarHead=hPageBar;hPageBar=function(){return AOV()?"":hPageBarHead()};
+var hTopBarHead=hTopBar;hTopBar=function(){hTopBarHead();var ac=$("#epTopA");if(ac&&AOV())ac.innerHTML=hDelMore()};
+function hDevConn(r){var on=!!r.st;
+  return '<div class="epd-sec eph-conn"><div class="epd-sech"><span>Connection</span></div>'+
+    [["Status",hSt(on)],["Last activity",on?"2 min ago":'Nov 30, 12:32 <span class="eph-dim">– 3 days ago</span>'],["Last connected",on?"Today, 09:47":"Nov 30, 08:12"],["Last disconnected",on?"Today, 09:46":"Nov 30, 12:40"],["Inactivity timeout",'10 min <span class="eph-dim">– default</span>'],
+     ["Credentials",'Access token <span class="epk-act"><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-act="Copy access token" title="Copy access token">'+mi("content_copy")+'</button></span>']]
+    .map(function(x){return '<div class="epd-row"><span class="epd-k">'+x[0]+'</span><span class="epd-v">'+x[1]+'</span></div>'}).join("")+'</div>'}
+var hDetailsHead=hDetails;hDetails=function(r){var h=hDetailsHead(r);return AOV()&&S.ent==="device"?h+hDevConn(r):h};
+function hPutActs(h,t,btns){var a='<span>'+t+'</span><span class="flex-1"></span>',b='<span>'+t+'</span></div>',i=h.indexOf(a);
+  if(i>=0)return h.slice(0,i+a.length)+'<span class="eph-cacts">'+btns+'</span>'+h.slice(i+a.length);
+  i=h.indexOf(b);if(i>=0)return h.slice(0,i)+'<span>'+t+'</span><span class="flex-1"></span><span class="eph-cacts">'+btns+'</span></div>'+h.slice(i+b.length);return null}
+var overviewHHead=overviewH;overviewH=function(r){var h=overviewHHead(r);if(!AOV())return h;
+  var mg=hMngList(),grp=mg.length>1,ctx={},order=[],rest=[];
+  hAll().forEach(function(a){if(/^Delete/.test(a)||(grp&&mg.indexOf(a)>=0))return;var t=HCTX[a.toLowerCase()];if(t==="-")return;if(t){if(!ctx[t]){ctx[t]=[];order.push(t)}ctx[t].push(a)}else rest.push(a)});
+  order.forEach(function(t){var x=hPutActs(h,t,ctx[t].map(hActBtn).join(""));if(x)h=x;else rest=rest.concat(ctx[t])});
+  /* Copy ID sits on the Details card, next to Edit */
+  var cid='<button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-copyid title="Copy '+E().name.toLowerCase()+' ID">'+mi("content_copy")+'</button>',x=hPutActs(h,"Details",cid);if(x)h=x;
+  var q2=rest.map(hActBtn).join("")+(grp?'<button class="mdc-button mdc-button--outlined epe-btn eph-mng" data-menu="mngX"><span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+mngBtnHead()+(x?'':'<button class="mdc-button mdc-button--outlined epe-btn" data-copyid><span class="mdc-button__label">Copy ID</span></button>');
+  if(q2){var qa='<div class="eph-qacts">'+q2+'</div>';if(h.indexOf('<div class="eph-main">')>=0)h=h.replace('<div class="eph-main">','<div class="eph-main">'+qa);else h=qa+h}
+  return h};
