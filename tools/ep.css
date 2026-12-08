@@ -1807,3 +1807,4 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-alarms .pl>em.eph-tl-al{top:9px!important;height:10px!important}
 .eph-sevdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:4px;vertical-align:1px}
 .eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
+.eph-tl-lane .pl>i.eph-tl-hov{width:6px!important;height:6px!important;margin:-3px 0 0 -3px!important;background:#00695c!important;box-shadow:0 0 0 4px rgba(0,105,92,.3)!important;opacity:1!important}
