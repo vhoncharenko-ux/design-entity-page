@@ -1371,7 +1371,7 @@ function tlAlarm(r){var A=alarmsOf24(r),R=alRules(r).filter(function(x){return A
     var bars=X.map(function(x){var a=Math.max(0,x.a),b=x.b==null?1:x.b;
       return '<em class="eph-tl-al'+(x.a<0?' cont':'')+'" style="left:'+(a*100).toFixed(2)+'%;width:'+((b-a)*100).toFixed(2)+'%;--c:'+sv[1]+'" title="'+q(sv[0]+" · started "+alStart(x)+(x.b==null?" · active":" · cleared "+hhmm(x.b)))+'"></em>'}).join("");
     var act=X.filter(function(x){return x.b==null})[0],last=X[X.length-1];
-    var val=act?'<b class="al" style="--c:'+sv[2]+'">Active</b><small>since '+alStart(act)+'</small>':last?'<b class="none">Cleared</b><small>at '+(tAt(last.b).getDate()!==NOW.getDate()?"Yesterday, ":"")+hhmm(last.b)+(X.length>1?' · '+X.length+' times':'')+'</small>':'<b class="none">—</b><small>none in 24 h</small>';
+    var val=act?'<b class="al" style="--c:'+sv[2]+'">Active</b><small>since '+alStart(act)+'</small>':last?'<b class="none">Cleared</b><small></small>':'<b class="none">—</b><small>none in 24 h</small>';
     return '<div class="eph-tl-lane eph-tl-alarms" data-al="'+q(X.map(function(x){return [x.a,x.b==null?"":x.b,x.n,x.sev].join("~")}).join("|"))+'"><span class="l" title="'+q(rule[0])+'">'+rule[0]+'<small><span class="eg-tdchip eg-td-'+rule[1]+'">'+sv[0]+'</span></small></span><div class="pl">'+bars+'</div><span class="r">'+val+'</span></div>'}).join("")}
 var favCardAL=favCard;favCard=function(r){var h=favCardAL(r);if((S.pinv||"plain")!=="timeline"||!h||S.ent!=="device")return h;
   /* telemetry first, then alarms, then attributes */
