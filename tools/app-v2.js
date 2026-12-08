@@ -738,7 +738,7 @@ function favDef(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map
 function favOf(r){S.fav=S.fav||{};return S.fav[favKey(r)]||favDef(r)}
 function favHas(r,kind,k){return favOf(r)[kind].indexOf(k)>=0}
 function favToggle(r,kind,k){var f=favOf(r),c={t:f.t.slice(),a:f.a.slice()},i=c[kind].indexOf(k);if(i>=0)c[kind].splice(i,1);else c[kind].push(k);S.fav=S.fav||{};S.fav[favKey(r)]=c;save()}
-function favStar(kind,k,on){return '<button class="mdc-icon-button mat-mdc-icon-button eph-star'+(on?' on':'')+'" data-fav="'+kind+'|'+q(k)+'" title="'+(on?'Remove from favorites':'Add to favorites (shown on Overview)')+'">'+mi(on?"star":"star_border")+'</button>'}
+function favStar(kind,k,on){return '<button class="mdc-icon-button mat-mdc-icon-button eph-star'+(on?' on':'')+'" data-fav="'+kind+'|'+q(k)+'" title="'+(on?'Unpin from Overview':'Pin to Overview')+'">'+mi(on?"star":"star_border")+'</button>'}
 function favCard(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r),ago=function(j){return act?hAgo(j+1):'<span class="eph-stale">3 days ago</span>'};
   var tr=f.t.map(function(k,j){var v=(tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1];return '<div class="epd-row eph-fav"><span class="epd-k">'+favStar("t",k,1)+k+'</span><span class="epd-v">'+v+'<span class="epf-time">'+ago(j)+'</span><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist" title="Show history">'+mi("show_chart")+'</button></span></div>'}).join("");
   var ar=f.a.map(function(k){var a=at.filter(function(x){return x[0]===k})[0]||[k,"—",0];return '<div class="epd-row eph-fav"><span class="epd-k">'+favStar("a",k,1)+k+'</span><span class="epd-v">'+a[1]+'<span class="epf-time">'+(a[2]>=4000?"Updated "+Math.round(a[2]/1440)+" d ago":hAgo(1))+'</span></span></div>'}).join("");
@@ -766,7 +766,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 var tdSelPlat=tdSel;tdSel=function(fr){tdSelPlat(fr);var bar=fr.querySelector(".ep-tdselbar");if(!bar)return;var inp=fr.querySelector(".eg-tdsearch input"),ph=inp?inp.placeholder:"",kind=/telemetry/.test(ph)?"t":/attributes/.test(ph)?"a":"";if(!kind)return;
   var n=fr.querySelectorAll("tbody tr.ep-tdchk").length;bar.querySelector(".ep-selt").textContent=n+(kind==="t"?" telemetry units selected":" attributes selected");
   if(!bar.querySelector(".ep-favsel")){var del=bar.querySelector('[title="Delete selected"]');
-    var fav=(V()==="h"&&["device","asset"].indexOf(S.ent)>=0)?'<button class="mdc-button ep-selbtn ep-favsel" data-favsel="'+kind+'">'+mi("star_border")+'<span class="mdc-button__label">Add to favorites</span></button>':'';
+    var fav=(V()==="h"&&["device","asset"].indexOf(S.ent)>=0)?'<button class="mdc-button ep-selbtn ep-favsel" data-favsel="'+kind+'">'+mi("star_border")+'<span class="mdc-button__label">Pin to Overview</span></button>':'';
     (del||bar.lastChild).insertAdjacentHTML("afterend",fav+'<button class="mdc-button ep-selbtn">'+mi("widgets")+'<span class="mdc-button__label">Show on widget</span></button>'+(kind==="t"?'<button class="mdc-button ep-selbtn ep-selai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>':''))}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-favsel]");if(!b)return;ev.stopPropagation();ev.preventDefault();var kind=b.getAttribute("data-favsel"),fr=b.closest(".eg-tdframe"),r=rec(),f=favOf(r),c={t:f.t.slice(),a:f.a.slice()};
   fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(s){var k=s.getAttribute("data-fav").split("|").slice(1).join("|");if(c[kind].indexOf(k)<0)c[kind].push(k)});S.fav=S.fav||{};S.fav[favKey(r)]=c;save();show()},true);
@@ -955,8 +955,31 @@ function connBar(r,tw){tw=tw||S.ctw||"24 h";var g=connSegs(r,tw),span=tw==="7 d"
   var up=g.filter(function(x){return x[2]}).reduce(function(t,x){return t+x[1]-x[0]},0),offs=g.filter(function(x){return !x[2]}).length;
   var bar=g.map(function(x){return '<i class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%" title="'+(x[2]?'Active':'Inactive')+' · '+fmt(x[0])+' – '+(x[1]>=1?'now':fmt(x[1]))+' ('+dur(x[0],x[1])+')"></i>'}).join("");
   return '<div class="eph-cbar"><div class="eph-cbar-h"><span class="eph-cbar-sum">'+(up>=.999?'Active the whole period':up<=.001?'<span class="warn">Inactive the whole period</span>':Math.round(up*1000)/10+'% active · '+offs+' outage'+(offs===1?'':'s'))+'</span><span class="flex-1"></span>'+dlgToggle("ctw",["24 h","7 d"],tw)+'</div>'+
-    '<div class="eph-cbar-t">'+bar+'</div><div class="eph-cbar-x"><span>'+(tw==="7 d"?"7 d ago":"24 h ago")+'</span><span>'+(tw==="7 d"?"3.5 d":"12 h")+'</span><span>now</span></div>'+
+    '<div class="eph-cbar-t">'+bar+'</div>'+connTicks(g,fmt)+
     '<div class="eph-cbar-l"><span><b class="on"></b>Active</span><span><b class="off"></b>Inactive</span></div></div>'}
+/* 08.12 review: the axis shows the times when the status changed (not 24 h ago / 12 h / now) */
+function connTicks(g,fmt){var t=[],used=[],put=function(f,txt,cls){if(used.some(function(u){return Math.abs(u-f)<.12}))return;used.push(f);t.push('<span style="left:'+(f*100)+'%"'+(cls?' class="'+cls+'"':f>.9?' class="r"':f<.06?' class="l"':'')+'>'+txt+'</span>')};
+  g.forEach(function(x){if(x[2])return;var a=x[0],b=x[1];if(a<=0&&b>=1){put(0,'Inactive since Nov 30, 12:40','l');return}
+    if(b>=1){put(a,fmt(a)+' →');return}if(b-a<.12)put((a+b)/2,fmt(a)+'–'+fmt(b).split(" ").pop());else{put(a,fmt(a));put(b,fmt(b))}});
+  return '<div class="eph-cbar-x eph-cbar-xt">'+t.join("")+'</div>'}
 var hDevConnBar=hDevConn;hDevConn=function(r){var h=hDevConnBar(r);return h.replace('<div class="epd-sech"><span>Connection</span></div>','<div class="epd-sech"><span>Connection</span></div><div class="epd-row eph-cbar-row">'+connBar(r)+'</div>')};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-cbar [data-dlgset^="ctw|"]');if(!b)return;ev.stopPropagation();ev.preventDefault();S.ctw=b.getAttribute("data-dlgset").split("|")[1];save();
   $$(".eph-cbar").forEach(function(c){c.outerHTML=connBar(rec(),S.ctw)})},true);
+/* 08.12 review: not "Favorites" — two sections, Telemetry and Attributes, with the keys pinned to the Overview.
+   A/B (Variants → Pinned keys): rows with sparklines, or cards with charts */
+favCard=function(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r),cards=(S.pinv||"rows")==="cards";
+  var tv=function(k){return (tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1]},av=function(k){return at.filter(function(x){return x[0]===k})[0]||[k,"—",0]};
+  var age=function(j){return act?hAgo(j+1):"3 days ago"},upd=function(m){return m>=1440?Math.round(m/1440)+" d ago":hAgo(1)};
+  var head=function(t,tab,note){return '<div class="epd-sech eph-pinh"><span>'+t+'</span>'+(note?'<span class="eph-favnote2">'+note+'</span>':'')+'<span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="'+tab+'"><span class="mdc-button__label">View all</span></button></div>'};
+  var empty=function(tab,what){return '<div class="epd-row epf-empty eph-favempty">No '+what+' pinned. Use ☆ in <a class="ep-link" data-gtab="'+tab+'">'+tab+'</a>.</div>'};
+  var T,A;
+  if(cards){
+    T=f.t.map(function(k,j){var v=tv(k),m=String(v).match(/^(-?[\d.,]+)\s*(.*)$/);return '<div class="eph-vc eph-fav"><div class="t"><span>'+k+'</span>'+favStar("t",k,1)+'</div><div class="v">'+(m?m[1]+(m[2]?'<span class="u">'+m[2]+'</span>':''):v)+'</div>'+
+      '<div class="s'+(act?'':' stale')+'">'+age(j)+'</div>'+(vcSeries(k,v,act)?'<button class="eph-sparkbtn eph-vcbtn eph-vcchart" title="Open the '+k+' chart">'+vcChart(k,v,act)+'</button>':'')+'</div>'}).join("");
+    A=f.a.map(function(k){var a=av(k);return '<div class="eph-vc eph-vca eph-fav"><div class="t"><span>'+k+'</span>'+favStar("a",k,1)+'</div><div class="v sm">'+a[1]+'</div><div class="s">Updated '+upd(a[2])+'</div></div>'}).join("");
+    T=T?'<div class="eph-vcgrid eph-vcgrid-t">'+T+'</div>':empty("Latest telemetry","telemetry");A=A?'<div class="eph-vcgrid eph-vcgrid-a">'+A+'</div>':empty("Attributes","attributes")}
+  else{
+    T=f.t.map(function(k,j){return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+favStar("t",k,1)+k+'</span><span class="epd-v"><button class="eph-sparkbtn" title="Open the '+k+' chart">'+favSpark(k,act)+'</button>'+tv(k)+'<span class="epf-time'+(act?'':' eph-stale')+'">'+age(j)+'</span></span></div>'}).join("")||empty("Latest telemetry","telemetry");
+    A=f.a.map(function(k){var a=av(k);return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+favStar("a",k,1)+k+'</span><span class="epd-v">'+a[1]+'<span class="epf-time">Updated '+upd(a[2])+'</span></span></div>'}).join("")||empty("Attributes","attributes")}
+  var note='Pinned for all '+(S.ent==="asset"?"assets":"devices")+' with profile '+(r.p||"default");
+  return '<div class="epd-sec eph-favcard eph-pinwrap'+(cards?' eph-pincards':' eph-pinrows')+'"><div class="eph-pinsec">'+head("Telemetry","Latest telemetry",note)+T+'</div><div class="eph-pinsec">'+head("Attributes","Attributes")+A+'</div></div>'};

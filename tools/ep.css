@@ -1650,3 +1650,20 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-cbar-l{display:flex;gap:16px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
 .eph-cbar-l b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}.eph-cbar-l b.on{background:#2e7d32}.eph-cbar-l b.off{background:#d32f2f}
 .eph-cbar-sum .warn{color:#d32f2f;font-weight:500}
+/* 08.12: pinned Telemetry / Attributes sections */
+.eph-pinwrap{padding:0!important}
+.eph-pinsec+.eph-pinsec{border-top:1px solid rgba(0,0,0,.08)}
+#egDrawer .eph-pinsec+.eph-pinsec{border-top:6px solid #f2f2f2}
+.eph-pinrows .eph-pinrow .epd-v{display:flex;align-items:center}
+.eph-pinrows .eph-pinrow .eph-sparkbtn{margin:0 10px 0 0!important;padding:0!important;border:0;background:none;cursor:pointer;line-height:0}
+.eph-pinrows .eph-pinrow .epd-k{display:flex;align-items:center}
+.eph-pincards .eph-vcgrid-t{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important}
+.eph-pincards .eph-vcgrid-t .eph-vc{min-height:160px}
+.eph-pincards .eph-vcchart{margin:8px 0 0!important;width:100%;text-align:left;line-height:normal!important;padding:0!important;border:0;background:none;cursor:pointer}
+.eph-pincards .eph-vcgrid-a .eph-vc{min-height:0}
+.eph-pinh .eph-favnote2{font:400 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important;margin-left:12px}
+.eph-cbar-xt{position:relative;height:14px;display:block!important}
+.eph-cbar-xt span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.eph-cbar-xt span.r{transform:translateX(-100%)}.eph-cbar-xt span.l{transform:none}
+.eph-cbar-xt span::before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:5px;background:rgba(0,0,0,.24)}
+.eph-cbar-xt span.r::before{left:auto;right:0}.eph-cbar-xt span.l::before{left:0}
