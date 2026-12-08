@@ -1808,3 +1808,17 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-sevdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:4px;vertical-align:1px}
 .eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
 .eph-tl-lane .pl>i.eph-tl-hov{width:6px!important;height:6px!important;margin:-3px 0 0 -3px!important;background:#00695c!important;box-shadow:0 0 0 4px rgba(0,105,92,.3)!important;opacity:1!important}
+/* 08.12 review: Timeline type sizes — labels 14, label hints 12, values 16, value times 12, sub-headers 13 */
+.eph-tl-lane .l{font:400 14px/20px Roboto,sans-serif!important}
+.eph-tl-lane .l small{font:400 12px/16px Roboto,sans-serif!important}
+.eph-tl-lane .r b{font:500 16px/22px Roboto,sans-serif!important}
+.eph-tl-lane .r small{font:400 12px/16px Roboto,sans-serif!important}
+.eph-tl-sub{font:500 13px/18px Roboto,sans-serif!important}
+.eph-tl-axis,.eph-tl-lane{grid-template-columns:150px minmax(0,1fr) 172px}
+.eph-tl-cursor{right:208px}
+.eph-tl-lane{min-height:48px}
+.eph-tl-alarms .r b.al,.eph-tl-alarms .r b{max-width:172px}
+.eph-tl-lane .l>.lt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eph-tl-body{position:relative}
+.eph-tl-offs{position:absolute;top:0;bottom:0;left:162px;right:184px;pointer-events:none}
+.eph-tl-offs>u{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.06);text-decoration:none}

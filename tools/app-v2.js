@@ -1381,3 +1381,10 @@ document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.
     sm.textContent="started "+(x.a<0?alStart(x):hhmm(x.a))+(x.a>=0&&d>=1?" · "+minTxt(d)+" before":"")})});
 /* restoring the alarm value: its <b> keeps class and colour */
 var tlRestoreAL=tlRestore;tlRestore=function(tl){tl.querySelectorAll(".eph-tl-alarms .r b").forEach(function(b){if(b.dataset.cv!=null){var t=document.createElement("div");t.innerHTML=b.dataset.cv;b.replaceWith(t.firstChild)}});tlRestoreAL(tl)};
+/* long lane names end with an ellipsis (the full name is in the tooltip) */
+var favCardLT=favCard;favCard=function(r){var h=favCardLT(r);if(!h||h.indexOf("eph-tl")<0)return h;return h.replace(/(<span class="l"[^>]*>)([^<]+)(<small>)/g,'$1<span class="lt">$2</span>$3')};
+/* 08.12 review: time without connection is one grey column through all rows below Connection — no gaps between rows */
+var favCardCol=favCard;favCard=function(r){var h=favCardCol(r);if(!h||h.indexOf('eph-tl-off')<0)return h;
+  var bands="";h=h.replace(/<u class="eph-tl-off" style="([^"]*)"><\/u>/g,function(m,st){if(bands.indexOf(st)<0)bands+='<u style="'+st+'"></u>';return ""});
+  var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">'),c=h.indexOf('<i class="eph-tl-cursor"></i>');if(i<0||c<0)return h;var e=blockEnd(h,i);
+  return h.slice(0,e)+'<div class="eph-tl-body"><div class="eph-tl-offs">'+bands+'</div>'+h.slice(e,c)+'</div>'+h.slice(c)};

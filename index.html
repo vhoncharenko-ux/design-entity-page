@@ -10387,6 +10387,20 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-sevdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:4px;vertical-align:1px}
 .eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
 .eph-tl-lane .pl>i.eph-tl-hov{width:6px!important;height:6px!important;margin:-3px 0 0 -3px!important;background:#00695c!important;box-shadow:0 0 0 4px rgba(0,105,92,.3)!important;opacity:1!important}
+/* 08.12 review: Timeline type sizes — labels 14, label hints 12, values 16, value times 12, sub-headers 13 */
+.eph-tl-lane .l{font:400 14px/20px Roboto,sans-serif!important}
+.eph-tl-lane .l small{font:400 12px/16px Roboto,sans-serif!important}
+.eph-tl-lane .r b{font:500 16px/22px Roboto,sans-serif!important}
+.eph-tl-lane .r small{font:400 12px/16px Roboto,sans-serif!important}
+.eph-tl-sub{font:500 13px/18px Roboto,sans-serif!important}
+.eph-tl-axis,.eph-tl-lane{grid-template-columns:150px minmax(0,1fr) 172px}
+.eph-tl-cursor{right:208px}
+.eph-tl-lane{min-height:48px}
+.eph-tl-alarms .r b.al,.eph-tl-alarms .r b{max-width:172px}
+.eph-tl-lane .l>.lt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eph-tl-body{position:relative}
+.eph-tl-offs{position:absolute;top:0;bottom:0;left:162px;right:184px;pointer-events:none}
+.eph-tl-offs>u{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.06);text-decoration:none}
 </style>
 </head>
 <body>
@@ -12615,6 +12629,13 @@ document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.
     sm.textContent="started "+(x.a<0?alStart(x):hhmm(x.a))+(x.a>=0&&d>=1?" · "+minTxt(d)+" before":"")})});
 /* restoring the alarm value: its <b> keeps class and colour */
 var tlRestoreAL=tlRestore;tlRestore=function(tl){tl.querySelectorAll(".eph-tl-alarms .r b").forEach(function(b){if(b.dataset.cv!=null){var t=document.createElement("div");t.innerHTML=b.dataset.cv;b.replaceWith(t.firstChild)}});tlRestoreAL(tl)};
+/* long lane names end with an ellipsis (the full name is in the tooltip) */
+var favCardLT=favCard;favCard=function(r){var h=favCardLT(r);if(!h||h.indexOf("eph-tl")<0)return h;return h.replace(/(<span class="l"[^>]*>)([^<]+)(<small>)/g,'$1<span class="lt">$2</span>$3')};
+/* 08.12 review: time without connection is one grey column through all rows below Connection — no gaps between rows */
+var favCardCol=favCard;favCard=function(r){var h=favCardCol(r);if(!h||h.indexOf('eph-tl-off')<0)return h;
+  var bands="";h=h.replace(/<u class="eph-tl-off" style="([^"]*)"><\/u>/g,function(m,st){if(bands.indexOf(st)<0)bands+='<u style="'+st+'"></u>';return ""});
+  var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">'),c=h.indexOf('<i class="eph-tl-cursor"></i>');if(i<0||c<0)return h;var e=blockEnd(h,i);
+  return h.slice(0,e)+'<div class="eph-tl-body"><div class="eph-tl-offs">'+bands+'</div>'+h.slice(e,c)+'</div>'+h.slice(c)};
 
 
 /* ================================================================
