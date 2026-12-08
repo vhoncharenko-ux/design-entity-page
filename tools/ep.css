@@ -1852,3 +1852,6 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-axis .l .ep-tgl button.on{background:#fff;color:#00695c;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 /* 08.12 review: no group headers in the Timeline — the row icons tell telemetry, alarms and attributes apart (the markers stay for layout code) */
 .eph-tl .eph-tl-sub{display:none!important}
+.eph-pinh .tb-toggle-header.eph-tlw{flex:none;margin-left:auto}
+.eph-pinh .tb-toggle-header.eph-tlw+.eph-cacts{margin-left:12px}
+.eph-tl-axis .l{min-height:0}

@@ -10431,6 +10431,9 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-axis .l .ep-tgl button.on{background:#fff;color:#00695c;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 /* 08.12 review: no group headers in the Timeline — the row icons tell telemetry, alarms and attributes apart (the markers stay for layout code) */
 .eph-tl .eph-tl-sub{display:none!important}
+.eph-pinh .tb-toggle-header.eph-tlw{flex:none;margin-left:auto}
+.eph-pinh .tb-toggle-header.eph-tlw+.eph-cacts{margin-left:12px}
+.eph-tl-axis .l{min-height:0}
 </style>
 </head>
 <body>
@@ -12738,10 +12741,22 @@ setTimeout(function(){document.addEventListener("mousemove",function(){window.TL
 function tlLoad(root){var Q=[];(root||document).querySelectorAll(".eph-tl-offs").forEach(function(o){o.style.opacity=0;setTimeout(function(){o.style.transition="opacity .4s";o.style.opacity=""},900)});(root||document).querySelectorAll(".eph-tl .eph-tl-lane .pl").forEach(function(pl){if(!pl.offsetParent)return;pl.classList.add("ep-wl","eph-tl-wl");
   setTimeout(function(){pl.classList.remove("ep-wl","eph-tl-wl");[].forEach.call(pl.children,function(c){if(c.classList.contains("eph-tl-hov")||c.classList.contains("eph-tl-tip"))return;
     /* telemetry points just fade in; the Connection and alarm bars sweep in from the left */
-    try{if(pl.closest(".eph-tl-lane[data-pts]"))c.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});else c.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:650,easing:"cubic-bezier(.4,0,.2,1)"})}catch(e){}})},150+Math.round(Math.random()*650))})}
+    try{if(pl.closest(".eph-tl-lane[data-pts]"))c.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});/* Connection, alarm and attribute rows: no animation, they just show after the spinner */}catch(e){}})},150+Math.round(Math.random()*650))})}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-tl [data-dlgset^="tlw|"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
   S.tlw=b.getAttribute("data-dlgset").split("|")[1];save();var w=b.closest(".eph-pinwrap");if(!w)return;var t=document.createElement("div");t.innerHTML=favCard(rec());var nw=t.querySelector(".eph-pinwrap");if(!nw)return;w.replaceWith(nw);tlLoad(nw)},true);
 (function(){var last="",sh=show;show=function(){var x=sh.apply(this,arguments);try{if(S.gtab==="Overview"&&(S.pinv||"plain")==="timeline"){var k=[S.ent,S.row,S.screen].join("|");if(k!==last){last=k;setTimeout(function(){tlLoad()},0)}}else last=""}catch(e){}return x}})();
+/* 08.12 review: the period switch is the Edge one (tb-toggle-header / tb-toggle, 1h·6h·24h·7d style labels) and sits in the section header,
+   as the time window on the Edge overview panels */
+var TLWL={"7h":"7 h","24h":"24 h","3d":"3 d"};
+var tlAxisE=tlAxis;tlAxis=function(){return tlAxisE().replace(/<span class="l">[\s\S]*?<\/span>(<div class="pl">)/,'<span class="l"></span>$1')};
+var favCardE=favCard;favCard=function(r){var h=favCardE(r);if((S.pinv||"plain")!=="timeline"||!h||h.indexOf("eph-tl")<0)return h;
+  var cur=S.tlw||"24 h",tg='<div class="tb-toggle-header eph-tlw" data-seg>'+Object.keys(TLWL).map(function(k){return '<span class="tb-toggle'+(TLWL[k]===cur?' checked':'')+'" data-tlw="'+TLWL[k]+'">'+k+'</span>'}).join("")+'</div>';
+  var i=h.indexOf('<span class="eph-cacts">');if(i<0){var hd=h.indexOf('<div class="epd-sech eph-pinh">');i=hd<0?-1:h.indexOf('<button class="mdc-button epd-edit"',hd)}
+  return i<0?h:h.slice(0,i)+tg+h.slice(i)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-pinwrap [data-tlw]');if(!b)return;ev.stopPropagation();ev.preventDefault();
+  S.tlw=b.getAttribute("data-tlw");save();var w=b.closest(".eph-pinwrap"),t=document.createElement("div");t.innerHTML=favCard(rec());var nw=t.querySelector(".eph-pinwrap");if(!nw)return;w.replaceWith(nw);tlLoad(nw)},true);
+/* the profile note may be cut by the header controls: full text on hover */
+var favCardNT=favCard;favCard=function(r){var h=favCardNT(r);return h?h.replace(/<span class="eph-favnote2">([^<]*)<\/span>/g,'<span class="eph-favnote2" title="$1">$1</span>'):h};
 
 
 /* ================================================================
