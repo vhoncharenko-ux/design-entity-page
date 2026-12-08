@@ -1236,3 +1236,15 @@ tlLane=function(r,k){var a=arrivalOf(r,k),v=telValue(r,k),num=v!=null&&!isNaN(pa
   return '<div class="eph-tl-lane" data-vals="'+q(vals.join("|"))+'"><span class="l" title="'+q(k)+'">'+k+'<small>'+(a.iv?'every '+durTxt(a.iv):keyRhythm(k).iv===-1?'irregular':'on change')+'</small></span><div class="pl">'+
     (empty?'<span class="eph-tl-none">No data in the last 24 h</span>':'<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+path+'</svg>'+dots)+
     '</div><span class="r"><b>'+(v==null?"—":v)+'</b><small'+((!a.act||(a.iv&&mins>a.iv*2.5))?' class="stale"':'')+'>'+agoTxt(mins)+'</small></span></div>'};
+/* 08.12 review: lines break where the connection was off (as before) — no line is drawn through a device outage, on-change steps pause during it */
+var tlLaneConn=tlLane;tlLane=function(r,k){var h=tlLaneConn(r,k),s=SCN[scnOf(r)],outs=(s.out||[]).slice();if(s.stop!=null)outs.push([s.stop,1.01]);if(!outs.length||s.off)return h;
+  var step=keyRhythm(k).iv===0;
+  return h.replace(/<svg viewBox="0 0 100 28" preserveAspectRatio="none">([\s\S]*?)<\/svg>/,function(m,inner){var out="";
+    (inner.match(/<polyline points="[^"]*"\/>/g)||[]).forEach(function(pl){var pts=pl.match(/points="([^"]*)"/)[1].split(" ").map(function(p){var a=p.split(",");return [+a[0]/100,+a[1]]});
+      var segs=[],cur=[pts[0]];
+      for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],cut=outs.filter(function(o){return o[1]>a[0]&&o[0]<b[0]});
+        if(!cut.length){cur.push(b);continue}
+        if(step&&a[1]===b[1]){/* a hold: draw the pieces outside the outages */var x=a[0];cut.forEach(function(o){if(o[0]>x){cur.push([o[0],a[1]])}segs.push(cur);cur=[];x=Math.min(o[1],1);cur=[[x,a[1]]]});if(b[0]>x)cur.push(b);else{segs.push(cur);cur=[b]}}
+        else{segs.push(cur);cur=[b]}}
+      segs.push(cur);segs.forEach(function(sg){if(sg.length>1)out+='<polyline points="'+sg.map(function(p){return (p[0]*100).toFixed(2)+","+p[1].toFixed(1)}).join(" ")+'"/>'})});
+    return '<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+out+'</svg>'})};
