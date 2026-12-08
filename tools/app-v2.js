@@ -956,7 +956,7 @@ function connBar(r,tw){tw=tw||S.ctw||"24 h";var g=connSegs(r,tw),span=tw==="7 d"
   var bar=g.map(function(x){return '<i class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%" title="'+(x[2]?'Active':'Inactive')+' · '+fmt(x[0])+' – '+(x[1]>=1?'now':fmt(x[1]))+' ('+dur(x[0],x[1])+')"></i>'}).join("");
   return '<div class="eph-cbar"><div class="eph-cbar-h"><span class="eph-cbar-sum">'+(up>=.999?'Active the whole period':up<=.001?'<span class="warn">Inactive the whole period</span>':Math.round(up*1000)/10+'% active · '+offs+' outage'+(offs===1?'':'s'))+'</span><span class="flex-1"></span>'+dlgToggle("ctw",["24 h","7 d"],tw)+'</div>'+
     '<div class="eph-cbar-t'+(tw==="7 d"?' dense':'')+'">'+connBuckets(g,tw,fmt)+'</div>'+connTicks(g,fmt)+
-    '<div class="eph-cbar-l"><span><b class="on"></b>Active</span><span><b class="part"></b>Partly inactive</span><span><b class="off"></b>Inactive</span></div></div>'}
+    '<div class="eph-cbar-l"><span><b class="on"></b>Active</span><span><b class="off"></b>Inactive</span></div></div>'}
 /* 08.12 review: the axis shows the times when the status changed (not 24 h ago / 12 h / now) */
 function connTicks(g,fmt){var t=[],used=[],put=function(f,txt,cls){if(used.some(function(u){return Math.abs(u-f)<.12}))return;used.push(f);t.push('<span style="left:'+(f*100)+'%"'+(cls?' class="'+cls+'"':f>.9?' class="r"':f<.06?' class="l"':'')+'>'+txt+'</span>')};
   g.forEach(function(x){if(x[2])return;var a=x[0],b=x[1];if(a<=0&&b>=1){put(0,'Inactive since Nov 30, 12:40','l');return}
@@ -1003,3 +1003,22 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   if(f[kind].length+add>FAVMAX){ev.stopPropagation();ev.preventDefault();dlgToast("Up to "+FAVMAX+" "+(kind==="t"?"telemetry keys":"attributes")+" can be pinned — "+(FAVMAX-f[kind].length)+" left.")}},true);
 var favCardLim=favCard;favCard=function(r){var f=favOf(r),h=favCardLim(r);
   return h.replace('<span>Telemetry</span>','<span>Telemetry</span><span class="eph-pincount">'+f.t.length+' / '+FAVMAX+'</span>').replace('<span>Attributes</span>','<span>Attributes</span><span class="eph-pincount">'+f.a.length+' / '+FAVMAX+'</span>')};
+/* 08.12 review:
+   - demo defaults show up to 4 pinned telemetry keys and 0–4 attributes (varies per profile), no counter;
+   - a section with nothing pinned is not shown (no empty state);
+   - charts only for numeric keys that change over time (no chart for booleans, strings, coordinates, set-points);
+   - connectivity slots are either active or inactive (any inactivity in a slot marks it inactive) */
+favDef=function(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map(function(x){return x[0]}).filter(function(k){return !/^(active|last\w*Time)$/.test(k)});
+  var na={thermo:2,energy:0,air:4,gw:1,truck:3,room:2,tank:2}[r.kind];if(na==null)na=2;return {t:t.slice(0,4),a:a.slice(0,na)}};
+function keyCharts(k,v){return !isNaN(parseFloat(String(v).replace(/,/g,"")))&&!/^(true|false)$/i.test(String(v))&&!/^(latitude|longitude|lat|lon|lng|target|setpoint|heading)/i.test(k)}
+var favCardFinal=favCardLim;favCard=function(r){var tel=telOf(r),h=favCardFinal(r);
+  h=h.replace(/<span class="eph-pincount">[^<]*<\/span>/g,"");
+  /* drop the sections with nothing pinned */
+  ["Telemetry","Attributes"].forEach(function(t){var i=h.indexOf('<span>'+t+'</span>');if(i<0)return;var s0=h.lastIndexOf('<div class="eph-pinsec">',i),e0=blockEnd(h,s0),sec=h.slice(s0,e0);if(/eph-favempty/.test(sec))h=h.slice(0,s0)+h.slice(e0)});
+  /* no chart for keys where a chart means nothing */
+  h=h.replace(/<button class="eph-sparkbtn[^"]*" title="Open the ([^"]+) chart">[\s\S]*?<\/svg>(<\/div>(<i [^>]*><\/i>)*<span class="tip"><\/span>(<div class="xl">[\s\S]*?<\/div>)<\/div><\/div>)?<\/button>/g,function(m,k){var v=(tel.filter(function(x){return x[0]===k})[0]||[k,""])[1];return keyCharts(k,v)?m:''});
+  if(!/eph-pinsec/.test(h))return "";return h};
+var overviewHEmpty=overviewH;overviewH=function(r){var h=overviewHEmpty(r);return h.replace(/<div class="epd-sec [^"]*eph-favcard[^"]*"><\/div>/,"")};
+var connBucketsBin=connBuckets;connBuckets=function(g,tw,fmt){return connBucketsBin(g,tw,fmt).replace(/class="part" title="([^"]*?) · (\d+)% inactive"/g,'class="off" title="$1 · Inactive $2% of the slot"')};
+/* cards variant follows the same rule: no chart for booleans, strings, coordinates, set-points */
+var vcSeriesK=vcSeries;vcSeries=function(k,v,act){return keyCharts(k,v)?vcSeriesK(k,v,act):null};
