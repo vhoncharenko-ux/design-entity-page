@@ -1353,9 +1353,8 @@ var favCardOff=favCard;favCard=function(r){var h=favCardOff(r);if((S.pinv||"plai
    the Gateway that stopped sending raises "No data received", the CO2 sensor has a "High CO2" that is still active */
 var ALSEV={critical:["Critical","#d32f2f","#c62828"],major:["Major","#ef6c00","#e65100"],minor:["Minor","#f9a825","#c17900"],warning:["Warning","#fbc02d","#a37b00"]};
 function alarmsOf24(r){if(S.ent!=="device")return [];var s=SCN[scnOf(r)],n=scnOf(r),a=[];
-  if(n===5)return [{n:"Device inactive",sev:"warning",a:1-(s.la-60)/1440,b:null}];
-  (s.out||[]).forEach(function(o){a.push({n:"Device inactive",sev:"warning",a:o[0],b:o[1]})});
-  if(n===1)a.push({n:"Temperature above target",sev:"minor",a:17/48,b:20/48});
+  if(n===5){var hh=0,nm=r.n||"";for(var ii=0;ii<nm.length;ii++)hh=(hh*31+nm.charCodeAt(ii))%997;return hh%5===1?[{n:"Device inactive",sev:"warning",a:1-(s.la-60)/1440,b:null}]:[]} /* only some profiles have an inactivity alarm rule */
+  if(n===4)(s.out||[]).forEach(function(o){a.push({n:"Device inactive",sev:"warning",a:o[0],b:o[1]})}); /* fewer alarm cases: only the flapping device, the silent gateway, the CO2 sensor and offline devices */
   if(n===3)a.push({n:"No data received",sev:"major",a:s.stop+2/48,b:null});
   if(n===4)a.push({n:"High CO2",sev:"major",a:31/48,b:null});
   return a}
@@ -1426,8 +1425,7 @@ var connSegsW=connSegs;connSegs=function(r,tw){if(!window.TLWIN||tw!=="24 h")ret
   off.forEach(function(x){if(x[0]>p)g.push([p,x[0],1]);g.push([x[0],x[1],0]);p=Math.max(p,x[1])});if(p<1)g.push([p,1,1]);return g};
 var alarmsOf24W=alarmsOf24;alarmsOf24=function(r){if(!window.TLWIN)return alarmsOf24W(r);var w=window.TLWIN;window.TLWIN=null;var A0=alarmsOf24W(r);window.TLWIN=w;
   var n=scnOf(r),L=A0.map(function(x){return {n:x.n,sev:x.sev,u0:dayU(0,x.a),u1:x.b==null?null:dayU(0,x.b)}});
-  [-1,-2].forEach(function(d){var v=scnDay(n,d);if(n!==5)(v.out||[]).forEach(function(o){L.push({n:"Device inactive",sev:"warning",u0:dayU(d,o[0]),u1:dayU(d,o[1])})});
-    if(n===1&&d===-2)L.push({n:"Temperature above target",sev:"minor",u0:dayU(d,30/48),u1:dayU(d,33/48)});
+  [-1,-2].forEach(function(d){var v=scnDay(n,d);if(n===4)(v.out||[]).forEach(function(o){L.push({n:"Device inactive",sev:"warning",u0:dayU(d,o[0]),u1:dayU(d,o[1])})});
     if(n===4&&d===-1)L.push({n:"High CO2",sev:"major",u0:dayU(d,20/48),u1:dayU(d,26/48)})});
   return L.filter(function(x){return x.u1==null||x.u1>-w}).sort(function(a,b){return a.u0-b.u0}).map(function(x){return {n:x.n,sev:x.sev,a:uF(x.u0),b:x.u1==null?null:uF(x.u1)}})};
 var tlAttrLaneW=tlAttrLane;tlAttrLane=function(r,k){if(!window.TLWIN)return tlAttrLaneW(r,k);var W=window.TLWIN,a=attrValue(r,k),val=a[1]==null?"—":a[1],m=a[2],inside=a[1]!=null&&m<W,f=1-m/W;
@@ -1476,3 +1474,6 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   S.tlw=b.getAttribute("data-tlw");save();var w=b.closest(".eph-pinwrap"),t=document.createElement("div");t.innerHTML=favCard(rec());var nw=t.querySelector(".eph-pinwrap");if(!nw)return;w.replaceWith(nw);tlLoad(nw)},true);
 /* the profile note may be cut by the header controls: full text on hover */
 var favCardNT=favCard;favCard=function(r){var h=favCardNT(r);return h?h.replace(/<span class="eph-favnote2">([^<]*)<\/span>/g,'<span class="eph-favnote2" title="$1">$1</span>'):h};
+/* 08.12 review: more telemetry on the Overview — every device profile has 2–4 keys pinned, attributes on some */
+favDef=function(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map(function(x){return x[0]}).filter(function(k){return !/^(active|last\w*Time)$/.test(k)});
+  var n={thermo:[3,1],energy:[4,1],air:[4,0],gw:[3,0],truck:[4,1],room:[2,0],tank:[2,1]}[r.kind]||[2,0];return {t:t.slice(0,n[0]),a:a.slice(0,n[1])}};
