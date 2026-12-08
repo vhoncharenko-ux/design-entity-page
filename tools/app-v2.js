@@ -1081,3 +1081,24 @@ favDef=function(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map
 var overviewHNoAct=overviewH;overviewH=function(r){var h=overviewHNoAct(r);if(["device","asset"].indexOf(S.ent)<0)return h;
   ["Recent activity","Active alarms"].forEach(function(t){var i;while((i=h.indexOf('<span>'+t+'</span>'))>=0){var s0=Math.max(h.lastIndexOf('<div class="epd-sec"',i),h.lastIndexOf('<div class="epd-sec ',i));if(s0<0)break;h=h.slice(0,s0)+h.slice(blockEnd(h,s0))}});
   return h.replace('<div class="eph-grid"></div>','')};
+/* 08.12 decision: the device page is for checks and debugging (monitoring lives on dashboards).
+   Pinned keys — default "Values": value + age, the chart opens on demand (icon). "Arrival": when the data comes in — messages per 30 min over 24 h,
+   the usual interval and the gaps. "Sparklines" and "Cards + charts" stay as variants. */
+function arrivalOf(r,k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var act=r.st!==0,N=48,modes=[1,1,5,10,0],iv=/^target|setpoint|^door|Open$/i.test(k)?0:modes[h%modes.length],c=[];
+  for(i=0;i<N;i++){var n=iv?Math.round(30/iv):(((h*7+i*13)%9)===0?1:0);c.push(act?n:0)}
+  var gaps=0;if(act&&iv&&h%3!==0){var g0=(h%26)+8;for(i=g0;i<g0+3+(h%3);i++){c[i]=0}gaps=1;if(h%4===0){c[g0+10]=0;c[g0+11]=0;gaps=2}}
+  var total=c.reduce(function(a,b){return a+b},0);return {c:c,iv:iv,gaps:gaps,total:total,act:act}}
+function arrivalStrip(r,k){var a=arrivalOf(r,k),W=144,H=20,N=a.c.length,mx=Math.max.apply(null,a.c)||1,bw=W/N,o="";
+  a.c.forEach(function(n,i){var x=(i*bw).toFixed(1);if(n){var hh=a.iv?H-4:Math.max(4,Math.round(n/mx*(H-2)));o+='<rect x="'+x+'" y="'+(H-hh)+'" width="'+(bw-1).toFixed(1)+'" height="'+hh+'" fill="'+(a.iv?'#00695c':'#5c6bc0')+'" opacity="'+(a.iv?.7:.9)+'"/>'}
+    else if(a.iv&&a.act)o+='<rect x="'+x+'" y="0" width="'+(bw-1).toFixed(1)+'" height="'+H+'" fill="rgba(229,72,77,.45)"/>'});
+  if(!a.act)o+='<line x1="0" x2="'+W+'" y1="'+(H-1)+'" y2="'+(H-1)+'" stroke="rgba(0,0,0,.24)" stroke-dasharray="2 2"/>';
+  var txt=!a.act?'<span class="eph-arr-t warn">No messages in 24 h</span>':(a.iv?'<span class="eph-arr-t">every '+a.iv+' min</span>':'<span class="eph-arr-t">on change · '+a.total+' in 24 h</span>')+(a.gaps?'<span class="eph-arr-g">'+a.gaps+' gap'+(a.gaps>1?'s':'')+' · up to '+(a.gaps>1?'2 h':'1.5 h')+'</span>':'');
+  return '<span class="eph-arr" title="Messages per 30 min, last 24 h"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+o+'</svg>'+txt+'</span>'}
+var favCardVariants=favCard;favCard=function(r){var v=S.pinv||"plain";if(v==="rows"||v==="cards")return favCardVariants(r);
+  var keep=S.pinv;S.pinv="rows";var h=favCardVariants(r);S.pinv=keep;
+  h=h.replace('eph-pinrows','eph-pinrows eph-pin-'+v);
+  /* rows: drop the sparkline; add the chart icon (and the arrival strip) */
+  return h.replace(/<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">(<button[^>]*data-fav="t\|([^"]+)"[\s\S]*?)<\/span><span class="epd-v">([\s\S]*?)<\/span><\/div>/g,function(m,kh,k,vh){
+    var v2=vh.replace(/<button class="eph-sparkbtn"[\s\S]*?<\/button>/,'');var val=telValue(r,k),ch=val==null||keyCharts(k,val);
+    var icon=ch&&val!=null?'<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart2" data-kchart="'+k+'" title="Show '+k+' on a chart">'+mi("show_chart")+'</button>':'';
+    return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+kh+'</span><span class="epd-v">'+v2+(v==="arrival"?arrivalStrip(r,k):'')+icon+'</span></div>'})};
