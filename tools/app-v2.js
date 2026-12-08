@@ -1151,8 +1151,8 @@ arrivalStrip=function(r,k){var a=arrivalOf(r,k),W=144,H=20,N=a.c.length,bw=W/N,o
 /* pinned values: the age follows the scenario (periodic keys: last telemetry; on-change keys: the last change) */
 function keyAgeMin(r,k){var s=SCN[scnOf(r)];if(s.off)return s.lt;var a=arrivalOf(r,k);for(var i=a.c.length-1;i>=0;i--)if(a.c[i])return a.iv?Math.max(s.lt,Math.round((a.c.length-1-i)*30)):Math.round((a.c.length-1-i)*30+((k.length*7)%25)+3);return 1440}
 var favCardScn=favCard;favCard=function(r){var h=favCardScn(r);if(S.ent!=="device")return h;
-  h=h.replace(/(<div class="epd-row eph-fav eph-pinrow">(?:(?!<div class="epd-row)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="epd-row)[\s\S])*?<span class="epf-time)([^"]*)">([^<]*)(<\/span>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k),ar=arrivalOf(r,k);return a+(mn>=60&&(ar.iv||!ar.act)?' eph-stale':'')+'">'+agoTxt(mn)+e});
-  h=h.replace(/(<div class="eph-vc eph-fav">(?:(?!<div class="eph-vc)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="eph-vc)[\s\S])*?<div class="s)([^"]*)">([^<]*)(<\/div>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k),ar=arrivalOf(r,k);return a+(mn>=60&&(ar.iv||!ar.act)?' stale':'')+'">'+agoTxt(mn)+e});
+  h=h.replace(/(<div class="epd-row eph-fav eph-pinrow">(?:(?!<div class="epd-row)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="epd-row)[\s\S])*?<span class="epf-time)([^"]*)">([^<]*)(<\/span>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k),ar=arrivalOf(r,k);return a+((!ar.act||(ar.iv&&mn>ar.iv*2.5))?' eph-stale':'')+'">'+agoTxt(mn)+e});
+  h=h.replace(/(<div class="eph-vc eph-fav">(?:(?!<div class="eph-vc)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="eph-vc)[\s\S])*?<div class="s)([^"]*)">([^<]*)(<\/div>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k),ar=arrivalOf(r,k);return a+((!ar.act||(ar.iv&&mn>ar.iv*2.5))?' stale':'')+'">'+agoTxt(mn)+e});
   return h};
 /* outages aligned to the 30-min slots so the bars, the gap labels and the times agree */
 SCN[2].out=[[12/48,15/48]];SCN[4].out=[[10/48,11/48],[25/48,26/48],[39/48,40/48]];SCN[3].stop=1-6/48;SCN[5].out=[];
@@ -1175,7 +1175,7 @@ function tlLane(r,k){var a=arrivalOf(r,k),N=a.c.length,v=telValue(r,k),num=v!=nu
   var mins=keyAgeMin(r,k),empty=!ok.length;
   return '<div class="eph-tl-lane" data-vals="'+q(vals.map(function(x){return x==null?"":x}).join("|"))+'"><span class="l" title="'+q(k)+'">'+k+'</span><div class="pl">'+
     (empty?'<span class="eph-tl-none">No data in the last 24 h</span>':'<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+path+'</svg>'+dots)+gaps+
-    '</div><span class="r"><b>'+(v==null?"—":v)+'</b><small'+(mins>=60&&(a.iv||!a.act)?' class="stale"':'')+'>'+agoTxt(mins)+'</small></span></div>'}
+    '</div><span class="r"><b>'+(v==null?"—":v)+'</b><small'+((!a.act||(a.iv&&mins>a.iv*2.5))?' class="stale"':'')+'>'+agoTxt(mins)+'</small></span></div>'}
 function tlConn(r){var g=connSegs(r,"24 h");return '<div class="eph-tl-lane eph-tl-conn"><span class="l">Connection</span><div class="pl">'+g.map(function(x){return '<em class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%"></em>'}).join("")+'</div><span class="r"><b class="'+(r.st!==0?'ok':'off')+'">'+(r.st!==0?'Active':'Inactive')+'</b></span></div>'}
 function tlAxis(){var t="";for(var hh=4;hh<24;hh+=4){var d=tAt(hh/24),lbl=String(d.getHours()).padStart(2,"0")+":00";if(d.getHours()===0)lbl=d.toLocaleString("en-US",{month:"short",day:"numeric"});t+='<span style="left:'+(hh/24*100)+'%">'+lbl+'</span>'}
   return '<div class="eph-tl-axis"><span class="l"></span><div class="pl">'+t+'<span class="now" style="left:100%">now</span><span class="cur"></span></div><span class="r"></span></div>'}
@@ -1192,3 +1192,47 @@ document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.
 document.addEventListener("mouseleave",function(ev){},true);
 document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl||tl.contains(ev.relatedTarget))return;var c=tl.querySelector(".eph-tl-cursor"),ax=tl.querySelector(".eph-tl-axis .cur");if(c)c.style.display="none";if(ax)ax.style.display="none";
   tl.querySelectorAll(".eph-tl-lane[data-vals] .r b").forEach(function(b){if(b.dataset.v!=null){b.textContent=b.dataset.v;delete b.dataset.v;b.classList.remove("nd")}})});
+/* 08.12 review: more varied telemetry — every key has its own rhythm (15 min, 30 min, 1 h, 2 h, or irregular bursts), some keys have their own
+   gaps in the middle (sensor silent for a while), on top of the device outages. Empty time is just empty space (no red marks).
+   One message list per key drives the Timeline points, the Arrival strip, the interval label and the value age. */
+function keyRhythm(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;if(/^target|setpoint|^door|Open$/i.test(k))return {iv:0,h:h};return {iv:[15,60,30,120,-1][h%5],h:h}}
+function msgsOf(r,k){var s=SCN[scnOf(r)],R=keyRhythm(k),h=R.h,T=1440,out=s.out||[],m=[],t;
+  var down=function(f){return s.off||out.some(function(o){return f>o[0]&&f<o[1]})||(s.stop!=null&&f>s.stop)};
+  var own=(h%3===0)?[(h%40+20)/96,(h%40+20+4+h%5)/96]:null; /* the key's own silence: 1–2 h somewhere in the middle */
+  var rnd=function(n){var x=Math.sin(h*99+n*12.9898)*43758.5453;return x-Math.floor(x)};
+  if(R.iv>0){for(t=R.iv*rnd(1);t<T;t+=R.iv){var f=(t+(rnd(t)-.5)*R.iv*.15)/T;if(f<0||f>1)continue;if(down(f)||(own&&f>own[0]&&f<own[1]))continue;m.push(f)}}
+  else if(R.iv===-1){for(var b=0;b<9;b++){var c=rnd(b+3);for(var j=0;j<2+Math.floor(rnd(b+7)*6);j++){var f2=c+j*4/T;if(f2<1&&!down(f2))m.push(f2)}}m.sort()}
+  else{for(var n=0;n<7;n++){var f3=rnd(n+11);if(rnd(n+21)<.6&&!down(f3))m.push(f3)}m.sort()}
+  return {m:m,iv:R.iv,own:own,h:h}}
+arrivalOf=function(r,k){var s=SCN[scnOf(r)],M=msgsOf(r,k),N=48,c=[];for(var i=0;i<N;i++)c.push(0);M.m.forEach(function(f){c[Math.min(N-1,Math.floor(f*N))]++});
+  var last=M.m.length?M.m[M.m.length-1]:null,sinceMin=last==null?1440:Math.round((1-last)*1440),iv=M.iv>0?M.iv:0,l1,l2="",warn=false;
+  var gaps=0,mx=0;if(iv){var prev=0;M.m.concat([last!=null&&sinceMin<iv*2.5?1:null]).forEach(function(f){if(f==null)return;var d=(f-prev)*1440;if(prev&&d>iv*2.5){gaps++;mx=Math.max(mx,d)}prev=f})}
+  if(s.off){l1="No messages in 24 h";warn=true}
+  else if(iv&&sinceMin>iv*2.5){l1="No messages for "+durTxt(Math.round(sinceMin/30)*30);l2="usually every "+durTxt(iv);warn=true}
+  else{l1=iv?"every "+durTxt(iv):M.iv===-1?"irregular · "+M.m.length+" in 24 h":"on change · "+M.m.length+" in 24 h";if(gaps)l2=gaps+" gap"+(gaps>1?"s":"")+" · "+(gaps>1?"up to ":"")+durTxt(Math.round(mx/30)*30)}
+  return {c:c,iv:iv,act:!s.off,l1:l1,l2:l2,warn:warn,total:M.m.length,m:M.m}};
+/* no red marks: empty time is empty */
+arrivalStrip=function(r,k){var a=arrivalOf(r,k),W=144,H=20,N=a.c.length,bw=W/N,o='<line x1="0" x2="'+W+'" y1="'+(H-.5)+'" y2="'+(H-.5)+'" stroke="rgba(0,0,0,.16)"/>',mx=Math.max.apply(null,a.c)||1;
+  a.c.forEach(function(n,i){if(n){var hh=Math.max(5,Math.round(Math.min(1,n/Math.max(2,mx))*(H-4)));o+='<rect x="'+(i*bw).toFixed(1)+'" y="'+(H-1-hh)+'" width="'+Math.max(1,bw-1).toFixed(1)+'" height="'+hh+'" fill="#00695c" opacity=".75"/>'}});
+  return '<span class="eph-arr" title="Each bar: messages in 30 min over the last 24 h (taller = more messages); empty = nothing arrived"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+o+'</svg>'+
+    '<span class="eph-arr-txt"><span class="eph-arr-t'+(a.warn?' warn':'')+'">'+a.l1+'</span>'+(a.l2?'<span class="'+(a.warn?'eph-arr-t':'eph-arr-g')+'">'+a.l2+'</span>':'')+'</span></span>'};
+keyAgeMin=function(r,k){var s=SCN[scnOf(r)];if(s.off)return s.lt;var a=arrivalOf(r,k);var last=a.m.length?a.m[a.m.length-1]:null;return last==null?1440:Math.max(1,Math.round((1-last)*1440))};
+/* Timeline lane: one point per message at its real time */
+tlLane=function(r,k){var a=arrivalOf(r,k),v=telValue(r,k),num=v!=null&&!isNaN(parseFloat(String(v).replace(/,/g,""))),bool=/^(true|false)$/i.test(String(v)),base=num?parseFloat(String(v).replace(/,/g,"")):0,M=a.m,h=0;
+  for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var dec=/\./.test(String(v))?(String(v).split(".")[1]||"").replace(/\D.*/,"").length:0,amp=Math.max(Math.abs(base)*.08,1);
+  var valAt=function(f){return +(base+amp*(Math.sin(f*14+h)*.6+Math.sin(f*41+h*2)*.25-(Math.sin(14+h)*.6+Math.sin(41+h*2)*.25))).toFixed(dec)};
+  var pts=[];if(a.iv||!bool&&!(!a.iv&&keyRhythm(k).iv===0)){M.forEach(function(f){pts.push([f,num?valAt(f):null])})}
+  var step=keyRhythm(k).iv===0;if(step){var cur=bool?(String(v)==="true"):base;var hist=[];for(i=M.length-1;i>=0;i--){hist.unshift([M[i],cur]);cur=bool?!cur:+(cur+(i%2?.5:-.5)).toFixed(1)}pts=[[0,cur]].concat(hist)}
+  var nums=pts.map(function(p){return p[1]===true?1:p[1]===false?0:p[1]}).filter(function(x){return x!=null}),mn=Math.min.apply(null,nums),mx=Math.max.apply(null,nums);if(!(mx>mn)){mx=mn+1;mn=mn-1}
+  var Y=function(x){x=x===true?1:x===false?0:x;return x==null?14:4+(1-(x-mn)/(mx-mn))*20},X=function(f){return f*100},path="",dots="",seg=[],gapLim=a.iv?a.iv*2.5/1440:(keyRhythm(k).iv===-1?120/1440:2);
+  pts.forEach(function(p,i){var pr=pts[i-1];if(pr&&!step&&p[0]-pr[0]>gapLim){if(seg.length>1)path+='<polyline points="'+seg.join(" ")+'"/>';seg=[]}
+    if(step&&seg.length){seg.push(X(p[0]).toFixed(2)+","+seg[seg.length-1].split(",")[1])}seg.push(X(p[0]).toFixed(2)+","+Y(p[1]).toFixed(1));
+    if(!(step&&i===0))dots+='<i style="left:'+X(p[0]).toFixed(2)+'%;top:'+(Y(p[1])/28*100).toFixed(1)+'%"></i>'});
+  if(step&&a.act&&seg.length)seg.push("100,"+seg[seg.length-1].split(",")[1]);if(seg.length>1)path+='<polyline points="'+seg.join(" ")+'"/>';
+  /* hover values per 30-min slot */
+  var N=48,vals=[];for(i=0;i<N;i++){var inS=pts.filter(function(p){return p[0]>=i/N&&p[0]<(i+1)/N});vals.push(inS.length?String(inS[inS.length-1][1]==null?v:inS[inS.length-1][1]):"")}
+  if(step)for(i=0;i<N;i++)if(vals[i]===""){var pv=pts.filter(function(p){return p[0]<(i+1)/N});vals[i]=pv.length?String(pv[pv.length-1][1]):""}
+  var mins=keyAgeMin(r,k),empty=!M.length;
+  return '<div class="eph-tl-lane" data-vals="'+q(vals.join("|"))+'"><span class="l" title="'+q(k)+'">'+k+'<small>'+(a.iv?'every '+durTxt(a.iv):keyRhythm(k).iv===-1?'irregular':'on change')+'</small></span><div class="pl">'+
+    (empty?'<span class="eph-tl-none">No data in the last 24 h</span>':'<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+path+'</svg>'+dots)+
+    '</div><span class="r"><b>'+(v==null?"—":v)+'</b><small'+((!a.act||(a.iv&&mins>a.iv*2.5))?' class="stale"':'')+'>'+agoTxt(mins)+'</small></span></div>'};

@@ -1754,3 +1754,5 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 /* the timeline already shows the connection: no second bar in the Connection block */
 .tb-root:has(.eph-pin-timeline) .eph-cbar-row{display:none!important}
 .eph-tl-lane .r b.nd{color:#e5484d;font-weight:400}
+.eph-tl-lane .l{display:flex;flex-direction:column;line-height:16px}.eph-tl-lane .l small{font:400 11px/14px Roboto,sans-serif;color:rgba(0,0,0,.45)}
+.eph-tl-lane{min-height:44px}
