@@ -12634,7 +12634,8 @@ var favCardLT=favCard;favCard=function(r){var h=favCardLT(r);if(!h||h.indexOf("e
 /* 08.12 review: time without connection is one grey column through all rows below Connection — no gaps between rows */
 var favCardCol=favCard;favCard=function(r){var h=favCardCol(r);if(!h||h.indexOf('eph-tl-off')<0)return h;
   var bands="";h=h.replace(/<u class="eph-tl-off" style="([^"]*)"><\/u>/g,function(m,st){if(bands.indexOf(st)<0)bands+='<u style="'+st+'"></u>';return ""});
-  var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">'),c=h.indexOf('<i class="eph-tl-cursor"></i>');if(i<0||c<0)return h;var e=blockEnd(h,i);
+  /* only the telemetry rows get it (alarms and attributes don't) */
+  var T='<div class="eph-tl-sub">Telemetry</div>',i=h.indexOf(T);if(i<0)return h;var e=i+T.length,c=h.indexOf('<div class="eph-tl-sub">Attributes</div>',e);if(c<0)c=h.indexOf('<i class="eph-tl-cursor"></i>',e);if(c<0)return h;
   return h.slice(0,e)+'<div class="eph-tl-body"><div class="eph-tl-offs">'+bands+'</div>'+h.slice(e,c)+'</div>'+h.slice(c)};
 
 
