@@ -10365,6 +10365,21 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-pinh>span:first-child{white-space:nowrap;flex:none}
 .eph-pinh .eph-favnote2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
 .eph-pinh .eph-cacts{flex-wrap:nowrap;flex:none;padding-left:12px}
+/* 08.12 review (2): cursor as in the Edge charts — red 1.5 px, rests at "now" */
+.eph-tl-cursor{display:block;left:auto;right:140px;width:1.5px;margin-left:-.75px;background:#c62828;z-index:1}
+.eph-tl-lane .pl>i.eph-tl-hov{width:12px!important;height:12px!important;margin:-6px 0 0 -6px!important;background:rgba(0,105,92,.7)!important;border:0!important;box-shadow:none!important}
+.eph-tl-attr .pl>i.eph-tl-upd{width:7px!important;height:7px!important;margin:-3.5px 0 0 -3.5px!important;top:50%;background:#78909c!important;opacity:1!important}
+.eph-tl-sub{border-bottom:1px solid rgba(0,0,0,.06)}
+.eph-tl-axis,.eph-tl-lane{grid-template-columns:132px minmax(0,1fr) 150px}
+.eph-tl-cursor{right:186px}
+.eph-tl-lane .r small{white-space:nowrap}
+.eph-tl-lane .pl>u.eph-tl-off{position:absolute;top:0;bottom:0;background:rgba(229,72,77,.08);box-shadow:inset 1px 0 0 rgba(229,72,77,.25),inset -1px 0 0 rgba(229,72,77,.25);pointer-events:none;text-decoration:none}
+.eph-tl-lane .pl>u.eph-tl-off{background:rgba(229,72,77,.12)}
+.eph-tl-alarms .pl{height:28px}
+.eph-tl-alarms .pl>em.eph-tl-al{position:absolute;background:color-mix(in srgb,var(--c) 30%,#fff);border-left:2px solid var(--c);border-radius:0 2px 2px 0;box-sizing:border-box;min-width:3px}
+.eph-tl-alarms .pl>em.eph-tl-al.cont{border-left:0;border-radius:2px}
+.eph-tl-alarms .r b.al{color:var(--c)!important;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
 </style>
 </head>
 <body>
@@ -12533,6 +12548,62 @@ var favCardCD=favCard;favCard=function(r){var h=favCardCD(r);if((S.pinv||"plain"
 var overviewHCD=overviewH;overviewH=function(r){var h=overviewHCD(r);if((S.pinv||"plain")!=="timeline"||S.ent!=="device"||h.indexOf("Connection &amp; data")<0)return h;
   var c=h.indexOf('<span>Connection</span>');if(c>=0){var s0=Math.max(h.lastIndexOf('<div class="epd-sec"',c),h.lastIndexOf('<div class="epd-sec ',c));if(s0>=0)h=h.slice(0,s0)+h.slice(blockEnd(h,s0))}
   return h};
+/* 08.12 review (2): units on every numeric key; a "Telemetry" sub-header; attribute lanes only mark where the attribute was updated (no line, no hover
+   values, no "No value"); the cursor line rests at "now" by default (Edge chart cursor: red, 1.5 px) and the right column shows how far the shown value
+   is from the line */
+KEYUNIT.connectedDevices="devices";KEYUNIT.msgCount="msgs";KEYUNIT.occupancy="people";
+function minTxt(m){m=Math.round(m);if(m<60)return m+" min";if(m<1440){var h=Math.floor(m/60),mm=m%60;return h+" h"+(mm?" "+mm+" min":"")}return Math.round(m/1440)+" d"}
+tlAttrLane=function(r,k){var a=attrValue(r,k),val=a[1]==null?"—":a[1],m=a[2],inside=a[1]!=null&&m<1440,f=1-m/1440;
+  var mark=inside?'<i class="eph-tl-upd" style="left:'+(f*100).toFixed(2)+'%" title="Updated '+q(fmtT(tAt(f)))+'"></i>':'';
+  return '<div class="eph-tl-lane eph-tl-attr"><span class="l" title="'+q(k)+'">'+k+'<small>attribute</small></span><div class="pl">'+mark+'</div>'+
+    '<span class="r"><b>'+val+'</b><small>'+(a[1]==null?"":"updated "+agoTxt(m))+'</small></span></div>'};
+var favCardTS=favCard;favCard=function(r){var h=favCardTS(r);if((S.pinv||"plain")!=="timeline"||!h||!favOf(r).t.length)return h;
+  var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(i<0)return h;var e=blockEnd(h,i);return h.slice(0,e)+'<div class="eph-tl-sub">Telemetry</div>'+h.slice(e)};
+/* delta from the line: the value shown on the right arrived this long before the cursor */
+var tlHoverD=tlHover;tlHover=function(l,f){tlHoverD(l,f);var sm=l.querySelector(".r small"),raw=l.getAttribute("data-pts");if(!sm||!raw)return;var last=null;
+  raw.split("|").forEach(function(x){var a=x.split("~");if(+a[0]<=f+1/1440)last=+a[0]});if(last==null)return;var d=Math.max(0,(f-last)*1440);
+  var t=tAt(last);sm.textContent=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+(d>=1?" · "+minTxt(d)+" before":"")};
+/* the line rests at "now": back there whenever the pointer leaves the plot */
+function tlPark(tl){var c=tl.querySelector(".eph-tl-cursor");if(c){c.style.left="";c.style.right="";c.style.display=""}var ax=tl.querySelector(".eph-tl-axis .cur");if(ax)ax.style.display="none"}
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var c=tl.querySelector(".eph-tl-cursor");if(!c)return;
+  if(c.style.display==="none")tlPark(tl);else c.style.right="auto"});
+document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))tlPark(tl)});
+/* 08.12 review (2): where the Connection lane is red, the same time is shaded on every lane below */
+var favCardOff=favCard;favCard=function(r){var h=favCardOff(r);if((S.pinv||"plain")!=="timeline"||!h||h.indexOf('eph-tl-conn')<0)return h;
+  var bands=connSegs(r,"24 h").filter(function(x){return !x[2]}).map(function(x){return '<u class="eph-tl-off" style="left:'+(x[0]*100).toFixed(2)+'%;width:'+((x[1]-x[0])*100).toFixed(2)+'%"></u>'}).join("");
+  if(!bands)return h;return h.replace(/(<div class="eph-tl-lane(?! eph-tl-conn)[^"]*"[^>]*>[\s\S]*?<div class="pl">)/g,'$1'+bands)};
+/* 08.12 review (2): an Alarms lane under Connection — a bar per alarm from the moment it started to when it cleared (or on to "now" while active),
+   coloured by severity; hover shows the alarm at that moment and when it started. Alarms follow the five scenarios: an outage raises "Device inactive",
+   the Gateway that stopped sending raises "No data received", the CO2 sensor has a "High CO2" that is still active */
+var ALSEV={critical:["Critical","#d32f2f","#c62828"],major:["Major","#ef6c00","#e65100"],minor:["Minor","#f9a825","#c17900"],warning:["Warning","#fbc02d","#a37b00"]};
+function alarmsOf24(r){if(S.ent!=="device")return [];var s=SCN[scnOf(r)],n=scnOf(r),a=[];
+  if(n===5)return [{n:"Device inactive",sev:"warning",a:1-(s.la-60)/1440,b:null}];
+  (s.out||[]).forEach(function(o){a.push({n:"Device inactive",sev:"warning",a:o[0],b:o[1]})});
+  if(n===1)a.push({n:"Temperature above target",sev:"minor",a:17/48,b:20/48});
+  if(n===3)a.push({n:"No data received",sev:"major",a:s.stop+2/48,b:null});
+  if(n===4)a.push({n:"High CO2",sev:"major",a:31/48,b:null});
+  return a}
+var activeAlarmsTL=activeAlarms;activeAlarms=function(r){if(S.ent!=="device")return activeAlarmsTL(r);return alarmsOf24(r).filter(function(x){return x.b==null}).map(function(x){return [x.n,x.sev,ALSEV[x.sev][0]]})};
+function hhmm(f){var d=tAt(f);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function alStart(x){return x.a<0?agoTxt(Math.round((1-x.a)*1440)):(tAt(x.a).getDate()!==NOW.getDate()?"Yesterday, ":"")+hhmm(x.a)}
+function tlAlarm(r){var A=alarmsOf24(r),types=[];A.forEach(function(x){if(types.indexOf(x.n)<0)types.push(x.n)});
+  var bars=A.map(function(x){var a=Math.max(0,x.a),b=x.b==null?1:x.b,row=types.indexOf(x.n),hh=types.length>1?9:12,top=types.length>1?3+row*13:8;
+    return '<em class="eph-tl-al'+(x.a<0?' cont':'')+'" style="left:'+(a*100).toFixed(2)+'%;width:'+((b-a)*100).toFixed(2)+'%;top:'+top+'px;height:'+hh+'px;--c:'+ALSEV[x.sev][1]+'" title="'+q(x.n+" · "+ALSEV[x.sev][0]+" · started "+alStart(x)+(x.b==null?" · active":" · cleared "+hhmm(x.b)))+'"></em>'}).join("");
+  var act=A.filter(function(x){return x.b==null}),last=act[act.length-1];
+  var val=act.length?'<b class="al" style="--c:'+ALSEV[last.sev][2]+'">'+(act.length>1?act.length+" active":last.n)+'</b><small>since '+alStart(last)+'</small>':'<b class="none">None active</b><small>'+(A.length?A.length+" cleared in 24 h":"none in 24 h")+'</small>';
+  return '<div class="eph-tl-lane eph-tl-alarms" data-al="'+q(A.map(function(x){return [x.a,x.b==null?"":x.b,x.n,x.sev].join("~")}).join("|"))+'"><span class="l">Alarms</span><div class="pl">'+bars+'</div><span class="r">'+val+'</span></div>'}
+var favCardAL=favCard;favCard=function(r){var h=favCardAL(r);if((S.pinv||"plain")!=="timeline"||!h||S.ent!=="device")return h;
+  var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(i<0)return h;var e=blockEnd(h,i);return h.slice(0,e)+tlAlarm(r)+h.slice(e)};
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var l=tl.querySelector(".eph-tl-alarms");if(!l)return;
+  var pl=tl.querySelector(".eph-tl-lane .pl"),rc=pl.getBoundingClientRect(),f=(ev.clientX-rc.left)/rc.width;if(f<0||f>1)return;
+  var b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(b.dataset.cv==null){b.dataset.cv=b.outerHTML;sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}
+  var raw=l.getAttribute("data-al"),on=(raw?raw.split("|"):[]).map(function(x){var a=x.split("~");return {a:+a[0],b:a[1]===""?null:+a[1],n:a[2],sev:a[3]}}).filter(function(x){return f>=x.a&&f<=(x.b==null?1:x.b)});
+  l.classList.add("eph-tl-at");
+  if(!on.length){b.textContent="No alarm";b.className="none";sm.textContent="";return}
+  var x=on[on.length-1],d=Math.max(0,(f-x.a)*1440);b.textContent=x.n+(on.length>1?" +"+(on.length-1):"");b.className="al";b.style.setProperty("--c",ALSEV[x.sev][2]);
+  b.title=x.n+" · "+ALSEV[x.sev][0];sm.textContent="started "+(x.a<0?alStart(x):hhmm(x.a))+(x.a>=0&&d>=1?" · "+minTxt(d)+" before":"")});
+/* restoring the alarm value: its <b> keeps class and colour */
+var tlRestoreAL=tlRestore;tlRestore=function(tl){tl.querySelectorAll(".eph-tl-alarms .r b").forEach(function(b){if(b.dataset.cv!=null){var t=document.createElement("div");t.innerHTML=b.dataset.cv;b.replaceWith(t.firstChild)}});tlRestoreAL(tl)};
 
 
 /* ================================================================

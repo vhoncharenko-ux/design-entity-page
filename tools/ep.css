@@ -1786,3 +1786,18 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-pinh>span:first-child{white-space:nowrap;flex:none}
 .eph-pinh .eph-favnote2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
 .eph-pinh .eph-cacts{flex-wrap:nowrap;flex:none;padding-left:12px}
+/* 08.12 review (2): cursor as in the Edge charts — red 1.5 px, rests at "now" */
+.eph-tl-cursor{display:block;left:auto;right:140px;width:1.5px;margin-left:-.75px;background:#c62828;z-index:1}
+.eph-tl-lane .pl>i.eph-tl-hov{width:12px!important;height:12px!important;margin:-6px 0 0 -6px!important;background:rgba(0,105,92,.7)!important;border:0!important;box-shadow:none!important}
+.eph-tl-attr .pl>i.eph-tl-upd{width:7px!important;height:7px!important;margin:-3.5px 0 0 -3.5px!important;top:50%;background:#78909c!important;opacity:1!important}
+.eph-tl-sub{border-bottom:1px solid rgba(0,0,0,.06)}
+.eph-tl-axis,.eph-tl-lane{grid-template-columns:132px minmax(0,1fr) 150px}
+.eph-tl-cursor{right:186px}
+.eph-tl-lane .r small{white-space:nowrap}
+.eph-tl-lane .pl>u.eph-tl-off{position:absolute;top:0;bottom:0;background:rgba(229,72,77,.08);box-shadow:inset 1px 0 0 rgba(229,72,77,.25),inset -1px 0 0 rgba(229,72,77,.25);pointer-events:none;text-decoration:none}
+.eph-tl-lane .pl>u.eph-tl-off{background:rgba(229,72,77,.12)}
+.eph-tl-alarms .pl{height:28px}
+.eph-tl-alarms .pl>em.eph-tl-al{position:absolute;background:color-mix(in srgb,var(--c) 30%,#fff);border-left:2px solid var(--c);border-radius:0 2px 2px 0;box-sizing:border-box;min-width:3px}
+.eph-tl-alarms .pl>em.eph-tl-al.cont{border-left:0;border-radius:2px}
+.eph-tl-alarms .r b.al{color:var(--c)!important;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
