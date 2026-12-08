@@ -10401,6 +10401,12 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-body{position:relative}
 .eph-tl-offs{position:absolute;top:0;bottom:0;left:162px;right:184px;pointer-events:none}
 .eph-tl-offs>u{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.06);text-decoration:none}
+.eph-tl-lane .l small .eg-tdchip{font-size:14px;line-height:20px}
+.eph-tl-ic{display:inline-flex;vertical-align:-3px;margin-right:6px}
+.eph-tl-ic .mat-icon{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)}
+.eph-tl-lane .l small{padding-left:22px}
+.eph-tl-alarms .l small,.eph-tl-conn .l small{padding-left:0}
+.eph-tl-ic .mat-icon{overflow:hidden}
 </style>
 </head>
 <body>
@@ -12611,13 +12617,13 @@ function alStart(x){return x.a<0?agoTxt(Math.round((1-x.a)*1440)):(tAt(x.a).getD
    the right column says Active since … / Cleared at … / None in 24 h; hover says whether that rule was active at the cursor and when it started */
 var ALRULES={thermo:[["Temperature above target","minor"]],air:[["High CO2","major"]],gw:[["No data received","major"]],truck:[["High cargo temp","critical"]],tank:[["Low level","warning"]]};
 function alRules(r){var R=[["Device inactive","warning"]].concat(ALRULES[r.kind]||[]);alarmsOf24(r).forEach(function(x){if(!R.some(function(y){return y[0]===x.n}))R.push([x.n,x.sev])});return R}
-function tlAlarm(r){var A=alarmsOf24(r);
-  return '<div class="eph-tl-sub">Alarms</div>'+alRules(r).map(function(rule){var X=A.filter(function(x){return x.n===rule[0]}),sv=ALSEV[rule[1]];
+function tlAlarm(r){var A=alarmsOf24(r),R=alRules(r).filter(function(x){return A.some(function(a){return a.n===x[0]})});if(!R.length)return "";/* only rules that fired in the window */
+  return '<div class="eph-tl-sub">Alarms</div>'+R.map(function(rule){var X=A.filter(function(x){return x.n===rule[0]}),sv=ALSEV[rule[1]];
     var bars=X.map(function(x){var a=Math.max(0,x.a),b=x.b==null?1:x.b;
       return '<em class="eph-tl-al'+(x.a<0?' cont':'')+'" style="left:'+(a*100).toFixed(2)+'%;width:'+((b-a)*100).toFixed(2)+'%;--c:'+sv[1]+'" title="'+q(sv[0]+" · started "+alStart(x)+(x.b==null?" · active":" · cleared "+hhmm(x.b)))+'"></em>'}).join("");
     var act=X.filter(function(x){return x.b==null})[0],last=X[X.length-1];
     var val=act?'<b class="al" style="--c:'+sv[2]+'">Active</b><small>since '+alStart(act)+'</small>':last?'<b class="none">Cleared</b><small>at '+(tAt(last.b).getDate()!==NOW.getDate()?"Yesterday, ":"")+hhmm(last.b)+(X.length>1?' · '+X.length+' times':'')+'</small>':'<b class="none">—</b><small>none in 24 h</small>';
-    return '<div class="eph-tl-lane eph-tl-alarms" data-al="'+q(X.map(function(x){return [x.a,x.b==null?"":x.b,x.n,x.sev].join("~")}).join("|"))+'"><span class="l" title="'+q(rule[0])+'">'+rule[0]+'<small><i class="eph-sevdot" style="--c:'+sv[1]+'"></i>'+sv[0]+'</small></span><div class="pl">'+bars+'</div><span class="r">'+val+'</span></div>'}).join("")}
+    return '<div class="eph-tl-lane eph-tl-alarms" data-al="'+q(X.map(function(x){return [x.a,x.b==null?"":x.b,x.n,x.sev].join("~")}).join("|"))+'"><span class="l" title="'+q(rule[0])+'">'+rule[0]+'<small><span class="eg-tdchip eg-td-'+rule[1]+'">'+sv[0]+'</span></small></span><div class="pl">'+bars+'</div><span class="r">'+val+'</span></div>'}).join("")}
 var favCardAL=favCard;favCard=function(r){var h=favCardAL(r);if((S.pinv||"plain")!=="timeline"||!h||S.ent!=="device")return h;
   var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(i<0)return h;var e=blockEnd(h,i);return h.slice(0,e)+tlAlarm(r)+h.slice(e)};
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;
@@ -12637,6 +12643,11 @@ var favCardCol=favCard;favCard=function(r){var h=favCardCol(r);if(!h||h.indexOf(
   /* only the telemetry rows get it (alarms and attributes don't) */
   var T='<div class="eph-tl-sub">Telemetry</div>',i=h.indexOf(T);if(i<0)return h;var e=i+T.length,c=h.indexOf('<div class="eph-tl-sub">Attributes</div>',e);if(c<0)c=h.indexOf('<i class="eph-tl-cursor"></i>',e);if(c<0)return h;
   return h.slice(0,e)+'<div class="eph-tl-body"><div class="eph-tl-offs">'+bands+'</div>'+h.slice(e,c)+'</div>'+h.slice(c)};
+/* 08.12 review: severity under the rule name as in the Alarms table cell (bold, its colour, same size); bars in the same colours;
+   an icon in front of each telemetry key (timeline) and attribute (label) */
+ALSEV.critical[1]="#d12730";ALSEV.major[1]="#f66716";ALSEV.minor[1]="#faa405";ALSEV.warning[1]="#f2da05";
+var favCardIC=favCard;favCard=function(r){var h=favCardIC(r);if(!h||h.indexOf("eph-tl")<0)return h;
+  return h.replace(/(<div class="eph-tl-lane( eph-tl-attr)?"[^>]*>[\s\S]*?<span class="lt">)/g,function(m,a,attr){return m+'<span class="eph-tl-ic">'+mi(attr?"label":"timeline")+'</span>'})};
 
 
 /* ================================================================

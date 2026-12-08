@@ -1822,3 +1822,9 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-body{position:relative}
 .eph-tl-offs{position:absolute;top:0;bottom:0;left:162px;right:184px;pointer-events:none}
 .eph-tl-offs>u{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.06);text-decoration:none}
+.eph-tl-lane .l small .eg-tdchip{font-size:14px;line-height:20px}
+.eph-tl-ic{display:inline-flex;vertical-align:-3px;margin-right:6px}
+.eph-tl-ic .mat-icon{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)}
+.eph-tl-lane .l small{padding-left:22px}
+.eph-tl-alarms .l small,.eph-tl-conn .l small{padding-left:0}
+.eph-tl-ic .mat-icon{overflow:hidden}
