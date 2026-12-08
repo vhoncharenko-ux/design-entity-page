@@ -168,6 +168,12 @@ function detailsBody(r,page){var e=E();
 function telOf(r){return {energy:[["power","2.41 kW"],["voltage","229.8 V"],["current","10.5 A"],["energyToday","18.6 kWh"]],thermo:[["temperature","22.4"],["targetTemperature","22"],["humidity","41"]],
     air:[["co2","612"],["temperature","23.1"],["humidity","38"],["tvoc","118"]],gw:[["connectedDevices","14"],["msgCount","3,482"],["cpuUsage","23 %"]],
     truck:[["latitude","50.4501"],["longitude","30.5234"],["cargoTemperature","-18.2"],["doorOpen","false"]],room:[["temperature","22.8"],["occupancy","4"]],tank:[["depth","1.42"],["fillLevelPercent","63"]]}[r.kind]||[];}
+/* 08.12: attributes as data, so the Overview favourites and the Attributes tab show the same values: [key, value, minutes ago] */
+function attrsOf(r){var act=r.st!==0;
+  if(S.ent==="device")return [["active",String(act),1],["lastActivityTime",act?"1795767720000":"1795501920000",2],["lastConnectTime","1795498200000",64],["lastDisconnectTime","1795501980000",65],
+    ["installationSite",r.lbl||"Room 204",9000],["maintenanceDue","2027-01-15",9000],["fwVersion",r.fw?r.fw.replace(/^.* /,""):"1.4.2",4320],["serialNumber","SN-"+(r.c||"0").replace(/\D/g,"").slice(2,10),12000]];
+  if(S.ent==="edge")return [["active","true",1],["edgeVersion","4.4.0",3],["lastSyncTime","1795271020000",4320]];
+  if(S.ent==="asset")return [["tankHeight","2.4",9000],["floor","2",9000],["area","48 m²",9000]];return []}
 /* the other tabs: demo tables in the platform's entity-table look (kit: eg-td*) */
 function tabDemo(name,r){var e=E();
   var sel=function(lbl,val){return '<label class="eg-tdsel"><span class="l">'+lbl+'</span><span class="v">'+val+'</span>'+mi("arrow_drop_down")+'</label>'};
@@ -182,9 +188,7 @@ function tabDemo(name,r){var e=E();
   var std=ibtn("refresh","Refresh"),act=r.st!==0,T=name.toLowerCase(),nm=r.n;
   var TEL=telOf(r);
   if(T==="attributes")return frame("Attributes",sel("Attributes scope","Server attributes")+ibtn("add","Add attribute")+ibtn("search","Search")+std,["Last update time","Key","Value"],
-    S.ent==="device"?[[tm(1),"active",String(act)],[tm(2),"lastActivityTime",act?"1795767720000":"1795501920000"],[tm(64),"lastConnectTime","1795498200000"],[tm(65),"lastDisconnectTime","1795501980000"]]:
-    S.ent==="edge"?[[tm(1),"active","true"],[tm(3),"edgeVersion","4.4.0"],[tm(4320),"lastSyncTime","1795271020000"]]:
-    S.ent==="asset"?[[tm(9000),"tankHeight","2.4"],[tm(9000),"floor","2"]]:[],"No attributes");
+    attrsOf(r).map(function(a){return [tm(a[2]),a[0],a[1]]}),"No attributes");
   if(T==="latest telemetry")return frame("Latest telemetry",ibtn("add","Add telemetry")+ibtn("search","Search")+std,["Last update time","Key","Value"],act?TEL.map(function(k,i){return [tm(1+i),k[0],k[1]]}):[],"No telemetry");
   if(T==="calculated fields")return frame("Calculated fields",ibtn("add","Add calculated field")+ibtn("file_upload","Import")+ibtn("search","Search")+std,["Created time","Title","Type","Expression"],r.kind==="air"||r.n==="Smart Thermostats"?[[tm(9000),"Comfort index","Simple",'<span class="eg-tdmono">t - 0.55 * (1 - h / 100) …</span>']]:[],"No calculated fields");
   if(T==="alarm rules")return frame("Alarm rules",ibtn("add","Add alarm rule")+ibtn("search","Search")+std,["Created time","Alarm type","Severity","Condition"],r.kind==="energy"||r.kind==="truck"?[[tm(12000),r.kind==="truck"?"Cargo temperature high":"Power overload",chip("Critical","critical"),r.kind==="truck"?"cargoTemperature > -15":"power > 5 kW"]]:[],"No alarm rules");

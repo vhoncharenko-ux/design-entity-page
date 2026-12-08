@@ -731,3 +731,47 @@ var overviewHHead=overviewH;overviewH=function(r){var h=overviewHHead(r);if(!AOV
   var q2=rest.map(hActBtn).join("")+(grp?'<button class="mdc-button mdc-button--outlined epe-btn eph-mng" data-menu="mngX"><span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+mngBtnHead()+(x?'':'<button class="mdc-button mdc-button--outlined epe-btn" data-copyid><span class="mdc-button__label">Copy ID</span></button>');
   if(q2){var qa='<div class="eph-qacts">'+q2+'</div>';if(h.indexOf('<div class="eph-main">')>=0)h=h.replace('<div class="eph-main">','<div class="eph-main">'+qa);else h=qa+h}
   return h};
+/* 08.12 decision (after the CS and dev interviews): the Overview shows the keys the user pinned as favourites — telemetry and attributes — always in the same place.
+   Pinned per device / asset profile, so one choice works for every entity of that profile. Pin with the star in Latest telemetry or Attributes. */
+function favKey(r){return S.ent+":"+(r.p||"default")}
+function favDef(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map(function(x){return x[0]}).filter(function(k){return !/^(active|last\w*Time)$/.test(k)});return {t:t.slice(0,2),a:a.slice(0,2)}}
+function favOf(r){S.fav=S.fav||{};return S.fav[favKey(r)]||favDef(r)}
+function favHas(r,kind,k){return favOf(r)[kind].indexOf(k)>=0}
+function favToggle(r,kind,k){var f=favOf(r),c={t:f.t.slice(),a:f.a.slice()},i=c[kind].indexOf(k);if(i>=0)c[kind].splice(i,1);else c[kind].push(k);S.fav=S.fav||{};S.fav[favKey(r)]=c;save()}
+function favStar(kind,k,on){return '<button class="mdc-icon-button mat-mdc-icon-button eph-star'+(on?' on':'')+'" data-fav="'+kind+'|'+q(k)+'" title="'+(on?'Remove from favorites':'Add to favorites (shown on Overview)')+'">'+mi(on?"star":"star_border")+'</button>'}
+function favCard(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r),ago=function(j){return act?hAgo(j+1):'<span class="eph-stale">3 days ago</span>'};
+  var tr=f.t.map(function(k,j){var v=(tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1];return '<div class="epd-row eph-fav"><span class="epd-k">'+favStar("t",k,1)+k+'</span><span class="epd-v">'+v+'<span class="epf-time">'+ago(j)+'</span><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist" title="Show history">'+mi("show_chart")+'</button></span></div>'}).join("");
+  var ar=f.a.map(function(k){var a=at.filter(function(x){return x[0]===k})[0]||[k,"—",0];return '<div class="epd-row eph-fav"><span class="epd-k">'+favStar("a",k,1)+k+'</span><span class="epd-v">'+a[1]+'<span class="epf-time">'+(a[2]>=4000?"Updated "+Math.round(a[2]/1440)+" d ago":hAgo(1))+'</span></span></div>'}).join("");
+  var empty=function(kind){return '<div class="epd-row epf-empty eph-favempty">No '+kind+' pinned. Use ☆ in <a class="ep-link" data-gtab="'+(kind==="telemetry"?"Latest telemetry":"Attributes")+'">'+(kind==="telemetry"?"Latest telemetry":"Attributes")+'</a>.</div>'};
+  return '<div class="epd-sec eph-card eph-favcard"><div class="epd-sech"><span>Favorites</span><span class="flex-1"></span></div>'+
+    '<div class="eph-favnote">Pinned for all '+(S.ent==="asset"?"assets":"devices")+' with profile '+(r.p||"default")+'</div>'+
+    '<div class="eph-favsub">Telemetry</div>'+(tr||empty("telemetry"))+'<div class="eph-favsub">Attributes</div>'+(ar||empty("attributes"))+'</div>'}
+var overviewHFav=overviewH;overviewH=function(r){var h=overviewHFav(r);if(["device","asset"].indexOf(S.ent)<0)return h;
+  /* replace the Latest telemetry card with Favorites (both page and panel) */
+  var fc=favCard(r);if(S.screen!=="page")fc=fc.replace('epd-sec eph-card eph-favcard','epd-sec eph-row eph-favcard');
+  var lt=h.search(/<div class="epd-sec eph-(card|row)[^"]*"><div class="epd-sech"><span>Latest telemetry<\/span>/),m=lt>=0;
+  if(m){var d=0,j=lt,re=/<div\b|<\/div>/g,x;re.lastIndex=lt;while((x=re.exec(h))){d+=x[0]==="</div>"?-1:1;if(d===0){j=re.lastIndex;break}}h=h.slice(0,lt)+fc+h.slice(j)}
+  else if(h.indexOf('<div class="eph-grid">')>=0)h=h.replace('<div class="eph-grid">','<div class="eph-grid">'+fc);else h+=fc;
+  /* side panel: favourites right after Details / Connection, before Summary */
+  var sm='<div class="epd-sec eph-row"><div class="epd-sech"><span>Summary</span>';if(S.screen!=="page"&&h.indexOf(sm)>=0&&h.indexOf(fc)>h.indexOf(sm)){h=h.replace(fc,"");h=h.replace(sm,fc+sm)}
+  return h};
+HCTX["generate dashboard with ai"]="Favorites";
+/* stars in the Attributes and Latest telemetry tabs */
+var tabDemoFav=tabDemo;tabDemo=function(name,r){var h=tabDemoFav(name,r),T=name.toLowerCase(),kind=T==="attributes"?"a":T==="latest telemetry"?"t":"";
+  if(!kind||["device","asset"].indexOf(S.ent)<0||V()!=="h")return h;
+  return h.replace(/(<tr><td class="eg-tdcb"><span class="eg-tdbox"><\/span><\/td><td>[^<]*<\/td><td>)([^<]+)(<\/td>)/g,function(_,a,k,b){return a+favStar(kind,k,favHas(r,kind,k))+k+b})};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-fav]");if(!b)return;ev.stopPropagation();ev.preventDefault();var p=b.getAttribute("data-fav").split("|");favToggle(rec(),p[0],p.slice(1).join("|"));show()},true);
+/* 08.12 (platform check): selecting rows in Latest telemetry / Attributes gives "N telemetry units selected" with Show on widget and Generate dashboard with AI;
+   we add "Add to favorites" there, so pinning several keys is one step */
+var tdSelPlat=tdSel;tdSel=function(fr){tdSelPlat(fr);var bar=fr.querySelector(".ep-tdselbar");if(!bar)return;var inp=fr.querySelector(".eg-tdsearch input"),ph=inp?inp.placeholder:"",kind=/telemetry/.test(ph)?"t":/attributes/.test(ph)?"a":"";if(!kind)return;
+  var n=fr.querySelectorAll("tbody tr.ep-tdchk").length;bar.querySelector(".ep-selt").textContent=n+(kind==="t"?" telemetry units selected":" attributes selected");
+  if(!bar.querySelector(".ep-favsel")){var del=bar.querySelector('[title="Delete selected"]');
+    var fav=(V()==="h"&&["device","asset"].indexOf(S.ent)>=0)?'<button class="mdc-button ep-selbtn ep-favsel" data-favsel="'+kind+'">'+mi("star_border")+'<span class="mdc-button__label">Add to favorites</span></button>':'';
+    (del||bar.lastChild).insertAdjacentHTML("afterend",fav+'<button class="mdc-button ep-selbtn">'+mi("widgets")+'<span class="mdc-button__label">Show on widget</span></button>'+(kind==="t"?'<button class="mdc-button ep-selbtn ep-selai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>':''))}};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-favsel]");if(!b)return;ev.stopPropagation();ev.preventDefault();var kind=b.getAttribute("data-favsel"),fr=b.closest(".eg-tdframe"),r=rec(),f=favOf(r),c={t:f.t.slice(),a:f.a.slice()};
+  fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(s){var k=s.getAttribute("data-fav").split("|").slice(1).join("|");if(c[kind].indexOf(k)<0)c[kind].push(k)});S.fav=S.fav||{};S.fav[favKey(r)]=c;save();show()},true);
+/* favourites: a 24 h sparkline per pinned telemetry key (few keys → charts make sense, unlike 20 mini-charts for every key) */
+function favSpark(k,act){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var N=24,pts=[],stop=act?N:Math.round(N*.35);
+  for(i=0;i<stop;i++){var v=.5+.3*Math.sin(i/3+h)+.15*Math.sin(i/1.3+h*2);pts.push((i*(96/(N-1))).toFixed(1)+","+(22-v*18).toFixed(1))}
+  return '<svg class="eph-spark" viewBox="0 0 96 24" width="96" height="24"><polyline points="'+pts.join(" ")+'" fill="none" stroke="'+(act?'#00695c':'rgba(0,0,0,.38)')+'" stroke-width="1.4"/>'+(act?'':'<line x1="'+((stop-1)*96/(N-1)).toFixed(1)+'" x2="96" y1="23" y2="23" stroke="rgba(0,0,0,.24)" stroke-dasharray="2 2"/>')+'</svg>'}
+var favCardSpark=favCard;favCard=function(r){var act=r.st!==0;return favCardSpark(r).replace(/<span class="epd-k">(<button[^>]*data-fav="t\|([^"]+)"[\s\S]*?)<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist" title="Show history">[\s\S]*?<\/button>/g,function(m0,a,k){return m0.replace(/<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist"[\s\S]*?<\/button>$/,'<button class="eph-sparkbtn" title="Last 24 h · open as widget">'+favSpark(k,act)+'</button>')})};
