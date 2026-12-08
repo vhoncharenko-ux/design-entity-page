@@ -1769,3 +1769,6 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-axis .l .ep-tgl button{height:20px;line-height:20px;font-size:11px;padding:0 8px;border-radius:4px}
 .eph-tl-pts polyline{display:none}
 .eph-tl-pts .eph-tl-lane .pl>i{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}
+.eph-tl .pl>i,.eph-tl polyline{transition:opacity .12s}
+.eph-tl.hovering .eph-tl-lane .pl>i:not(.eph-tl-hov),.eph-tl.hovering .eph-tl-lane polyline{opacity:.22}
+.eph-tl-hov{width:10px!important;height:10px!important;margin:-5px 0 0 -5px!important;background:#00695c!important;border:2px solid #fff!important;box-shadow:0 0 0 3px rgba(0,105,92,.25),0 1px 3px rgba(0,0,0,.3)}

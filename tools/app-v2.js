@@ -1263,10 +1263,22 @@ function tlHover(l,f){var raw=l.getAttribute("data-pts"),hov=l.querySelector(".e
   if(!last){hov.style.display="none";tip.style.display="block";tip.textContent="No data before";tip.style.left=(f*100)+"%";tip.classList.add("none");return}
   tip.classList.remove("none");hov.style.display="block";hov.style.left=last.x+"%";hov.style.top=last.y+"%";
   var d=tAt(last.f),t=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),ago=Math.round((f-last.f)*1440);
-  tip.innerHTML='<b>'+last.v+'</b> · '+(d.getDate()!==NOW.getDate()?"Yesterday, ":"")+t+(ago>=60?' <span>('+durTxt(Math.round(ago/30)*30)+' earlier)</span>':'');
+  tip.innerHTML='<b>'+last.v+'</b> – '+(d.getDate()!==NOW.getDate()?"Yesterday, ":"")+t+(ago>=60?' <span>('+durTxt(Math.round(ago/30)*30)+' earlier)</span>':'');
   tip.style.display="block";tip.style.left=(f*100)+"%";tip.classList.toggle("flip",f>.62)}
 /* 08.12 review: Timeline mode toggle — Lines (points joined) or Points only (each message as a dot, nothing joined) */
 var tlAxisMode=tlAxis;tlAxis=function(){return tlAxisMode().replace('<span class="l"></span>','<span class="l">'+dlgToggle("tlm",["Lines","Points"],S.tlm==="pts"?"Points":"Lines")+'</span>')};
 var favCardTLM=favCard;favCard=function(r){var h=favCardTLM(r);return S.tlm==="pts"?h.replace('<div class="eph-tl">','<div class="eph-tl eph-tl-pts">'):h};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-tl [data-dlgset^="tlm|"]');if(!b)return;ev.stopPropagation();ev.preventDefault();var pts=b.getAttribute("data-dlgset")==="tlm|Points";S.tlm=pts?"pts":"lines";save();
   $$(".eph-tl").forEach(function(t){t.classList.toggle("eph-tl-pts",pts);t.querySelectorAll('[data-dlgset^="tlm|"]').forEach(function(x){x.classList.toggle("on",x===b||x.getAttribute("data-dlgset")===b.getAttribute("data-dlgset"))})})},true);
+/* 08.12 review: Lines / Points moves to the Variants panel (A/B), not on the page; values carry their units everywhere in the Timeline */
+tlAxis=tlAxisMode;
+var KEYUNIT={temperature:"°C",targetTemperature:"°C",cargoTemperature:"°C",humidity:"%",co2:"ppm",tvoc:"ppb",depth:"m",fillLevelPercent:"%",latitude:"°",longitude:"°",cpuUsage:"%"};
+function keyUnit(r,k){var v=telValue(r,k),u=v==null?"":String(v).replace(/^-?[\d.,]+\s*/,"");if(u&&u!==String(v))return u;return KEYUNIT[baseKey(k)]||""}
+function withUnit(r,k,x){if(x==null||x==="")return x;var u=keyUnit(r,k);if(!u||String(x).indexOf(u)>=0||/^(true|false)$/i.test(String(x)))return String(x);return x+(/^[°%]/.test(u)?"":" ")+u}
+var tlLaneUnit=tlLane;tlLane=function(r,k){var h=tlLaneUnit(r,k);
+  h=h.replace(/data-pts="([^"]*)"/,function(m,d){return 'data-pts="'+d.split("|").map(function(x){var a=x.split("~");if(a.length>1)a[1]=withUnit(r,k,a[1]);return a.join("~")}).join("|")+'"'});
+  return h.replace(/(<span class="r"><b>)([^<]*)(<\/b>)/,function(m,a,v,b){return a+withUnit(r,k,v==="—"?null:v||null)+b}).replace(/<span class="r"><b>(null|undefined)?<\/b>/,'<span class="r"><b>—</b>')};
+/* hover: the point the plaque talks about lights up, everything else fades */
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");$$(".eph-tl.hovering").forEach(function(x){if(x!==tl)x.classList.remove("hovering")});if(!tl)return;
+  var pl=tl.querySelector(".eph-tl-lane .pl"),rc=pl&&pl.getBoundingClientRect();if(!rc)return;var f=(ev.clientX-rc.left)/rc.width;tl.classList.toggle("hovering",f>=0&&f<=1)});
+document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))tl.classList.remove("hovering")});
