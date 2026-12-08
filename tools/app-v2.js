@@ -939,3 +939,24 @@ document.addEventListener("mousemove",function(ev){var c=ev.target.closest&&ev.t
   var mins=(N-1-i)*30,t=mins<60?(mins?mins+" min ago":"now"):Math.floor(mins/60)+" h "+(mins%60?mins%60+" min ":"")+"ago";if(w.getAttribute("data-act")==="0")t=t.replace("now","Nov 30, 12:32").replace(/ago$/,"before offline");
   hl.style.left=(i/(N-1)*100)+"%";hl.style.display="block";tp.style.display="block";tp.textContent=a[i]+" · "+t;var tl=i/(N-1)*rc.width;tp.style.left=Math.min(Math.max(tl,40),rc.width-40)+"px"});
 document.addEventListener("mouseout",function(ev){var c=ev.target.closest&&ev.target.closest(".eph-vchart .pl");if(!c||c.contains(ev.relatedTarget))return;c.querySelector(".hl").style.display="none";c.querySelector(".tip").style.display="none"});
+/* 08.12 review: back to sparklines in the value cards (the full chart opens on click) */
+favCard=favCardVC;
+/* with sparklines the cards are compact again: telemetry and attributes share one row */
+var favCardOne=favCard;favCard=function(r){return favCardOne(r).replace('</div><div class="eph-vcgrid eph-vcgrid-a">','')};
+/* 08.12 review: connectivity as a status timeline — green = active, red = inactive, over the last 24 h / 7 d.
+   Data: the server raises ACTIVITY / INACTIVITY events (lastConnectTime / lastDisconnectTime keep only the last ones) — a history needs them saved (rule chain or backend) */
+function connSegs(r,tw){var on=r.st!==0,h=0,s=r.n||"";for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;
+  if(!on)return tw==="7 d"?[[0,.42,1],[.42,.47,0],[.47,.58,1],[.58,1,0]]:[[0,1,0]];
+  if(r.kind==="gw")return [[0,.3,1],[.3,.34,0],[.34,1,1]];
+  var g=[[0,.18,1],[.18,.21,0],[.21,.64,1],[.64,.655,0],[.655,1,1]];if(h%3===0)g=[[0,1,1]];return g}
+function connBar(r,tw){tw=tw||S.ctw||"24 h";var g=connSegs(r,tw),span=tw==="7 d"?7*24*60:24*60,now=new Date(2026,11,8,10,0);
+  var fmt=function(f){var d=new Date(now.getTime()-(1-f)*span*60000);return (tw==="7 d"?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getDay()]+" ":"")+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+  var dur=function(a,b){var m=Math.round((b-a)*span);return m<60?m+" min":m<1440?Math.round(m/60)+" h":Math.round(m/1440)+" d"};
+  var up=g.filter(function(x){return x[2]}).reduce(function(t,x){return t+x[1]-x[0]},0),offs=g.filter(function(x){return !x[2]}).length;
+  var bar=g.map(function(x){return '<i class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%" title="'+(x[2]?'Active':'Inactive')+' · '+fmt(x[0])+' – '+(x[1]>=1?'now':fmt(x[1]))+' ('+dur(x[0],x[1])+')"></i>'}).join("");
+  return '<div class="eph-cbar"><div class="eph-cbar-h"><span class="eph-cbar-sum">'+(up>=.999?'Active the whole period':up<=.001?'<span class="warn">Inactive the whole period</span>':Math.round(up*1000)/10+'% active · '+offs+' outage'+(offs===1?'':'s'))+'</span><span class="flex-1"></span>'+dlgToggle("ctw",["24 h","7 d"],tw)+'</div>'+
+    '<div class="eph-cbar-t">'+bar+'</div><div class="eph-cbar-x"><span>'+(tw==="7 d"?"7 d ago":"24 h ago")+'</span><span>'+(tw==="7 d"?"3.5 d":"12 h")+'</span><span>now</span></div>'+
+    '<div class="eph-cbar-l"><span><b class="on"></b>Active</span><span><b class="off"></b>Inactive</span></div></div>'}
+var hDevConnBar=hDevConn;hDevConn=function(r){var h=hDevConnBar(r);return h.replace('<div class="epd-sech"><span>Connection</span></div>','<div class="epd-sech"><span>Connection</span></div><div class="epd-row eph-cbar-row">'+connBar(r)+'</div>')};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-cbar [data-dlgset^="ctw|"]');if(!b)return;ev.stopPropagation();ev.preventDefault();S.ctw=b.getAttribute("data-dlgset").split("|")[1];save();
+  $$(".eph-cbar").forEach(function(c){c.outerHTML=connBar(rec(),S.ctw)})},true);
