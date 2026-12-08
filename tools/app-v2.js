@@ -1065,3 +1065,15 @@ favCard=function(r){var f=favOf(r),act=r.st!==0,cards=(S.pinv||"rows")==="cards"
 })();
 /* attributes that hold a time (…Time, epoch ms) read as a date */
 var attrValueTs=attrValue;attrValue=function(r,k){var a=attrValueTs(r,k);if(/Time$/.test(k)&&/^\d{13}$/.test(String(a[1]))){var d=new Date(+a[1]);a=[a[0],d.toLocaleString("en-US",{month:"short",day:"numeric"})+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),a[2]]}return a};
+/* 08.12 review: never more than 4 + 4 (also for sets saved before the limit); "Pin to Overview" on a selection is checked before it pins;
+   demo defaults: 1–2 telemetry keys and 0–2 attributes */
+var favOfMax=favOf;favOf=function(r){var f=favOfMax(r);return {t:f.t.slice(0,FAVMAX),a:f.a.slice(0,FAVMAX)}};
+favDef=function(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map(function(x){return x[0]}).filter(function(k){return !/^(active|last\w*Time)$/.test(k)});
+  var n={thermo:[2,1],energy:[2,0],air:[2,2],gw:[1,1],truck:[1,2],room:[1,0],tank:[2,1]}[r.kind]||[1,1];return {t:t.slice(0,n[0]),a:a.slice(0,n[1])}};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-favsel]");if(!b)return;var kind=b.getAttribute("data-favsel"),fr=b.closest(".eg-tdframe"),f=favOf(rec()),add=[];
+  fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(x){var k=x.getAttribute("data-fav").split("|").slice(1).join("|");if(f[kind].indexOf(k)<0)add.push(k)});
+  if(f[kind].length+add.length>FAVMAX){ev.stopPropagation();ev.preventDefault();var left=FAVMAX-f[kind].length;
+    dlgToast(left>0?"You can pin "+left+" more "+(kind==="t"?"telemetry key":"attribute")+(left===1?"":"s")+" (up to "+FAVMAX+"). Select fewer rows.":"Up to "+FAVMAX+" "+(kind==="t"?"telemetry keys":"attributes")+" are pinned. Unpin one first.")}},true);
+/* about half of the profiles have nothing pinned (no Telemetry / Attributes sections at all) */
+favDef=function(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map(function(x){return x[0]}).filter(function(k){return !/^(active|last\w*Time)$/.test(k)});
+  var n={thermo:[2,1],energy:[0,0],air:[1,2],gw:[0,0],truck:[0,0],room:[0,0],tank:[2,1]}[r.kind]||[0,0];return {t:t.slice(0,n[0]),a:a.slice(0,n[1])}};
