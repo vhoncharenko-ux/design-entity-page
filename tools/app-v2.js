@@ -1151,9 +1151,44 @@ arrivalStrip=function(r,k){var a=arrivalOf(r,k),W=144,H=20,N=a.c.length,bw=W/N,o
 /* pinned values: the age follows the scenario (periodic keys: last telemetry; on-change keys: the last change) */
 function keyAgeMin(r,k){var s=SCN[scnOf(r)];if(s.off)return s.lt;var a=arrivalOf(r,k);for(var i=a.c.length-1;i>=0;i--)if(a.c[i])return a.iv?Math.max(s.lt,Math.round((a.c.length-1-i)*30)):Math.round((a.c.length-1-i)*30+((k.length*7)%25)+3);return 1440}
 var favCardScn=favCard;favCard=function(r){var h=favCardScn(r);if(S.ent!=="device")return h;
-  h=h.replace(/(<div class="epd-row eph-fav eph-pinrow">(?:(?!<div class="epd-row)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="epd-row)[\s\S])*?<span class="epf-time)([^"]*)">([^<]*)(<\/span>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k);return a+(mn>=60?' eph-stale':'')+'">'+agoTxt(mn)+e});
-  h=h.replace(/(<div class="eph-vc eph-fav">(?:(?!<div class="eph-vc)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="eph-vc)[\s\S])*?<div class="s)([^"]*)">([^<]*)(<\/div>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k);return a+(mn>=60?' stale':'')+'">'+agoTxt(mn)+e});
+  h=h.replace(/(<div class="epd-row eph-fav eph-pinrow">(?:(?!<div class="epd-row)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="epd-row)[\s\S])*?<span class="epf-time)([^"]*)">([^<]*)(<\/span>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k),ar=arrivalOf(r,k);return a+(mn>=60&&(ar.iv||!ar.act)?' eph-stale':'')+'">'+agoTxt(mn)+e});
+  h=h.replace(/(<div class="eph-vc eph-fav">(?:(?!<div class="eph-vc)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="eph-vc)[\s\S])*?<div class="s)([^"]*)">([^<]*)(<\/div>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k),ar=arrivalOf(r,k);return a+(mn>=60&&(ar.iv||!ar.act)?' stale':'')+'">'+agoTxt(mn)+e});
   return h};
 /* outages aligned to the 30-min slots so the bars, the gap labels and the times agree */
 SCN[2].out=[[12/48,15/48]];SCN[4].out=[[10/48,11/48],[25/48,26/48],[39/48,40/48]];SCN[3].stop=1-6/48;SCN[5].out=[];
 var arrivalOfEps=arrivalOf;arrivalOf=function(r,k){var s=SCN[scnOf(r)],keep=s.out;s.out=(keep||[]).map(function(o){return [o[0]+1e-6,o[1]-1e-6]});try{return arrivalOfEps(r,k)}finally{s.out=keep}};
+/* 08.12 review: variant "Timeline" (as the Memfault device timeline): one time axis for the last 24 h; a Connection lane, then a lane per pinned key.
+   Each point is a message (30-min slot), the line breaks where nothing arrived, a red line marks a gap where messages were expected; on-change keys
+   hold their last value (step). Hover: a cursor across all lanes with the time and each key's value at that moment. */
+function tlLane(r,k){var a=arrivalOf(r,k),N=a.c.length,v=telValue(r,k),num=v!=null&&!isNaN(parseFloat(String(v).replace(/,/g,""))),bool=/^(true|false)$/i.test(String(v)),vals=[],i;
+  var ser=num?vcSeriesK(k,v,true):null,base=num?parseFloat(String(v).replace(/,/g,"")):0;
+  if(a.iv){for(i=0;i<N;i++)vals.push(a.c[i]?(ser?ser.a[i]:v):null)}
+  else{var cur=bool?(String(v)==="true"):base,hist=[],last=null;for(i=N-1;i>=0;i--){hist[i]=cur;if(a.c[i]){cur=bool?!cur:+(cur+(i%2?.5:-.5)).toFixed(1)}}
+    for(i=0;i<N;i++)vals.push(a.act?(bool?String(hist[i]):hist[i]):null)}
+  var nums=vals.map(function(x){return x==null?null:(x==="true"?1:x==="false"?0:+x)}),ok=nums.filter(function(x){return x!=null}),mn=Math.min.apply(null,ok),mx=Math.max.apply(null,ok);if(!(mx>mn)){mx=mn+1;mn=mn-1}
+  var X=function(i){return (i+.5)/N*100},Y=function(x){return 4+(1-(x-mn)/(mx-mn))*20},path="",dots="",seg=[];
+  nums.forEach(function(x,i){if(x==null){if(seg.length)path+='<polyline points="'+seg.join(" ")+'"/>';seg=[];return}
+    if(!a.iv&&seg.length){var py=seg[seg.length-1].split(",")[1];seg.push(X(i).toFixed(2)+","+py)}seg.push(X(i).toFixed(2)+","+Y(x).toFixed(1));
+    if(a.iv||a.c[i])dots+='<i style="left:'+X(i).toFixed(2)+'%;top:'+(Y(x)/28*100).toFixed(1)+'%"></i>'});
+  if(seg.length)path+='<polyline points="'+seg.join(" ")+'"/>';
+  var gaps="";if(a.iv&&a.act)a.c.forEach(function(n,i){if(!n)gaps+='<b style="left:'+(i/N*100).toFixed(2)+'%;width:'+(100/N).toFixed(2)+'%"></b>'});
+  var mins=keyAgeMin(r,k),empty=!ok.length;
+  return '<div class="eph-tl-lane" data-vals="'+q(vals.map(function(x){return x==null?"":x}).join("|"))+'"><span class="l" title="'+q(k)+'">'+k+'</span><div class="pl">'+
+    (empty?'<span class="eph-tl-none">No data in the last 24 h</span>':'<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+path+'</svg>'+dots)+gaps+
+    '</div><span class="r"><b>'+(v==null?"—":v)+'</b><small'+(mins>=60&&(a.iv||!a.act)?' class="stale"':'')+'>'+agoTxt(mins)+'</small></span></div>'}
+function tlConn(r){var g=connSegs(r,"24 h");return '<div class="eph-tl-lane eph-tl-conn"><span class="l">Connection</span><div class="pl">'+g.map(function(x){return '<em class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%"></em>'}).join("")+'</div><span class="r"><b class="'+(r.st!==0?'ok':'off')+'">'+(r.st!==0?'Active':'Inactive')+'</b></span></div>'}
+function tlAxis(){var t="";for(var hh=4;hh<24;hh+=4){var d=tAt(hh/24),lbl=String(d.getHours()).padStart(2,"0")+":00";if(d.getHours()===0)lbl=d.toLocaleString("en-US",{month:"short",day:"numeric"});t+='<span style="left:'+(hh/24*100)+'%">'+lbl+'</span>'}
+  return '<div class="eph-tl-axis"><span class="l"></span><div class="pl">'+t+'<span class="now" style="left:100%">now</span><span class="cur"></span></div><span class="r"></span></div>'}
+var favCardTL=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")return favCardTL(r);var keep=S.pinv;S.pinv="rows";var h=favCardTL(r);S.pinv=keep;if(!h)return h;
+  h=h.replace('eph-pinrows','eph-pinrows eph-pin-timeline');var i=h.indexOf('<span>Telemetry</span>');if(i<0)return h;
+  var s0=h.lastIndexOf('<div class="eph-pinsec">',i),e0=blockEnd(h,s0),hd=h.indexOf('<div class="epd-sech eph-pinh">',s0),he=blockEnd(h,hd);
+  var keys=favOf(r).t,tl='<div class="eph-tl">'+tlAxis()+tlConn(r)+keys.map(function(k){return tlLane(r,k)}).join("")+'<i class="eph-tl-cursor"></i></div>';
+  return h.slice(0,he)+tl+h.slice(e0-6,e0)+h.slice(e0)};
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var pl=tl.querySelector(".eph-tl-lane .pl");if(!pl)return;
+  var rc=pl.getBoundingClientRect(),tr=tl.getBoundingClientRect(),f=(ev.clientX-rc.left)/rc.width,cur=tl.querySelector(".eph-tl-cursor"),ax=tl.querySelector(".eph-tl-axis .cur");
+  if(f<0||f>1){cur.style.display="none";ax.style.display="none";tl.querySelectorAll(".eph-tl-lane[data-vals] .r b").forEach(function(b){if(b.dataset.v!=null){b.textContent=b.dataset.v;delete b.dataset.v}});return}
+  var N=48,i=Math.min(N-1,Math.floor(f*N));cur.style.display="block";cur.style.left=(ev.clientX-tr.left)+"px";var d=tAt((i+.5)/N);ax.style.display="block";ax.style.left=(f*100)+"%";ax.textContent=fmtT(d);
+  tl.querySelectorAll(".eph-tl-lane[data-vals]").forEach(function(l){var vs=l.getAttribute("data-vals").split("|"),b=l.querySelector(".r b");if(b.dataset.v==null)b.dataset.v=b.textContent;var x=vs[i];b.textContent=x===""?"no data":x;b.classList.toggle("nd",x==="")})});
+document.addEventListener("mouseleave",function(ev){},true);
+document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl||tl.contains(ev.relatedTarget))return;var c=tl.querySelector(".eph-tl-cursor"),ax=tl.querySelector(".eph-tl-axis .cur");if(c)c.style.display="none";if(ax)ax.style.display="none";
+  tl.querySelectorAll(".eph-tl-lane[data-vals] .r b").forEach(function(b){if(b.dataset.v!=null){b.textContent=b.dataset.v;delete b.dataset.v;b.classList.remove("nd")}})});
