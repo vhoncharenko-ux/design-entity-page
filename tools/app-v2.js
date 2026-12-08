@@ -911,9 +911,31 @@ favCard=function(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r);
     return '<div class="eph-vc eph-vca eph-fav"><div class="t"><span>'+k+'</span>'+favStar("a",k,1)+'</div><div class="v sm">'+a[1]+'</div><div class="s">Attribute · updated '+(a[2]>=1440?Math.round(a[2]/1440)+" d ago":hAgo(1))+'</div></div>'}).join("");
   var add='';
   return '<div class="epd-sec eph-favcard eph-favcards"><div class="epd-sech"><span>Favorites</span><span class="eph-favnote2">Pinned for all '+(S.ent==="asset"?"assets":"devices")+' with profile '+(r.p||"default")+'</span><span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Latest telemetry"><span class="mdc-button__label">Pin a key</span></button></div>'+
-    '<div class="eph-vcgrid">'+tc+ac+add+'</div></div>'};
+    (tc?'<div class="eph-vcgrid">'+tc+'</div>':'')+(ac?'<div class="eph-vcgrid eph-vcgrid-a">'+ac+'</div>':'')+'</div>'};
 var overviewHVC=overviewH;overviewH=function(r){var h=overviewHVC(r);if(["device","asset"].indexOf(S.ent)<0)return h;
   var i=h.search(/<div class="epd-sec [^"]*eph-favcard/);if(i>=0){var e=blockEnd(h,i),fc=h.slice(i,e);h=h.slice(0,i)+h.slice(e);
     if(S.screen==="page"&&h.indexOf('<div class="eph-ov">')>=0)h=h.replace('<div class="eph-ov">','<div class="eph-ov">'+fc.replace("epd-sec ","epd-sec eph-card "));else{var qa=h.indexOf('<div class="eph-qacts">');if(qa===0){var qe=blockEnd(h,0);h=h.slice(0,qe)+fc+h.slice(qe)}else h=fc+h}}
   if(S.editSec<0&&!(typeof S.dEdit==="number")){var n=h.indexOf('<span class="epd-k">Name</span>');if(n>=0){var s0=h.lastIndexOf('<div class="epd-row',n);h=h.slice(0,s0)+h.slice(blockEnd(h,s0))}}
   return h};
+/* 08.12 review: value cards get a real chart (as the platform's Value and chart card): data around the current value, min / max on the Y axis,
+   time on the X axis, last point marked, hover shows the value and time */
+function vcSeries(k,v,act){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var n=parseFloat(String(v).replace(/,/g,""));if(isNaN(n))return null;
+  var N=48,amp=Math.max(Math.abs(n)*.08,1),a=[];for(i=0;i<N;i++){var w=Math.sin(i/7+h)*.6+Math.sin(i/2.3+h*2)*.25+((((Math.sin(h*99+i*12.9898)*43758.5453)%1)+1)%1-.5)*.3;a.push(n+w*amp)}
+  var sh=n-a[N-1];a=a.map(function(x){return x+sh});var dec=/\./.test(String(v))?(String(v).split(".")[1]||"").replace(/\D.*/,"").length:0;
+  a=a.map(function(x){return +x.toFixed(dec)});return {a:a,N:N,dec:dec}}
+function vcChart(k,v,act){var s=vcSeries(k,v,act);if(!s)return "";var a=s.a,N=s.N,W=200,H=64,mn=Math.min.apply(null,a),mx=Math.max.apply(null,a);if(mx===mn){mx+=1;mn-=1}
+  var x=function(i){return i/(N-1)*W},y=function(val){return 4+(1-(val-mn)/(mx-mn))*(H-8)},pts=a.map(function(val,i){return x(i).toFixed(1)+","+y(val).toFixed(1)}).join(" ");
+  var c=act?"#00695c":"rgba(0,0,0,.38)",f=act?"rgba(0,105,92,.1)":"rgba(0,0,0,.05)",li=a.length-1,fmt=function(n){return n.toLocaleString("en-US",{maximumFractionDigits:s.dec})};
+  return '<div class="eph-vchart" data-k="'+q(k)+'" data-s="'+a.join(",")+'" data-n="'+N+'" data-act="'+(act?1:0)+'"><div class="yl"><span>'+fmt(mx)+'</span><span>'+fmt(mn)+'</span></div>'+
+    '<div class="pl"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><line x1="0" x2="'+W+'" y1="4" y2="4" class="g"/><line x1="0" x2="'+W+'" y1="'+(H/2)+'" y2="'+(H/2)+'" class="g"/><line x1="0" x2="'+W+'" y1="'+(H-4)+'" y2="'+(H-4)+'" class="g"/>'+
+    '<polygon points="0,'+H+' '+pts+' '+x(li).toFixed(1)+','+H+'" fill="'+f+'"/><polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'+
+    '<i class="dot'+(act?'':' off')+'" style="left:'+(x(li)/W*100).toFixed(2)+'%;top:'+y(a[li]).toFixed(1)+'px"></i><i class="hl"></i><span class="tip"></span>'+
+    (act?'<div class="xl"><span>24 h ago</span><span>12 h</span><span>now</span></div>':'<div class="xl"><span>Nov 29</span><span>offline since Nov 30, 12:32</span></div>')+'</div></div>'}
+var favCardVC=favCard;favCard=function(r){var act=r.st!==0,h=favCardVC(r),tel=telOf(r);
+  return h.replace(/<button class="eph-sparkbtn eph-vcbtn" title="Show ([^"]+) on a chart">[\s\S]*?<\/button>/g,function(m,k){var v=(tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1],c=vcChart(k,v,act);
+    return c?'<button class="eph-sparkbtn eph-vcbtn" title="Open the '+k+' chart">'+c+'</button>':''})};
+document.addEventListener("mousemove",function(ev){var c=ev.target.closest&&ev.target.closest(".eph-vchart .pl");if(!c)return;var w=c.closest(".eph-vchart"),a=w.getAttribute("data-s").split(",").map(Number),N=+w.getAttribute("data-n");
+  var rc=c.getBoundingClientRect(),i=Math.max(0,Math.min(a.length-1,Math.round((ev.clientX-rc.left)/rc.width*(N-1)))),hl=c.querySelector(".hl"),tp=c.querySelector(".tip");
+  var mins=(N-1-i)*30,t=mins<60?(mins?mins+" min ago":"now"):Math.floor(mins/60)+" h "+(mins%60?mins%60+" min ":"")+"ago";if(w.getAttribute("data-act")==="0")t=t.replace("now","Nov 30, 12:32").replace(/ago$/,"before offline");
+  hl.style.left=(i/(N-1)*100)+"%";hl.style.display="block";tp.style.display="block";tp.textContent=a[i]+" · "+t;var tl=i/(N-1)*rc.width;tp.style.left=Math.min(Math.max(tl,40),rc.width-40)+"px"});
+document.addEventListener("mouseout",function(ev){var c=ev.target.closest&&ev.target.closest(".eph-vchart .pl");if(!c||c.contains(ev.relatedTarget))return;c.querySelector(".hl").style.display="none";c.querySelector(".tip").style.display="none"});
