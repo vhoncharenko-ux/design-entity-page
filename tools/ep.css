@@ -1758,3 +1758,14 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-lane{min-height:44px}
 /* lanes framed on both sides (the grid already draws the right edge) */
 .eph-tl-lane:not(.eph-tl-conn) .pl{box-shadow:inset 1px 0 0 rgba(0,0,0,.1),inset -1px 0 0 rgba(0,0,0,.1)}
+/* timeline hover: marker on the last point + plaque */
+.eph-tl-hov{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;border:2px solid #00695c;box-sizing:border-box;display:none;z-index:2;pointer-events:none}
+.eph-tl-tip{position:absolute;top:50%;transform:translate(8px,-50%);background:rgba(33,33,33,.92);color:#fff;font:400 12px/18px Roboto,sans-serif;padding:1px 8px;border-radius:4px;white-space:nowrap;display:none;z-index:3;pointer-events:none}
+.eph-tl-tip b{font-weight:500}.eph-tl-tip span{color:rgba(255,255,255,.7)}
+.eph-tl-tip.flip{transform:translate(calc(-100% - 8px),-50%)}
+.eph-tl-tip.none{background:rgba(0,0,0,.06);color:rgba(0,0,0,.45)}
+.eph-tl-lane .r b.nd{color:inherit}
+.eph-tl-axis .l .ep-tgl{display:inline-flex;align-self:center;padding:2px;border-radius:6px}
+.eph-tl-axis .l .ep-tgl button{height:20px;line-height:20px;font-size:11px;padding:0 8px;border-radius:4px}
+.eph-tl-pts polyline{display:none}
+.eph-tl-pts .eph-tl-lane .pl>i{width:5px;height:5px;margin:-2.5px 0 0 -2.5px}

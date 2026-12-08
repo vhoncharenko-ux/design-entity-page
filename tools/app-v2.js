@@ -1186,12 +1186,12 @@ var favCardTL=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")retu
   return h.slice(0,he)+tl+h.slice(e0-6,e0)+h.slice(e0)};
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var pl=tl.querySelector(".eph-tl-lane .pl");if(!pl)return;
   var rc=pl.getBoundingClientRect(),tr=tl.getBoundingClientRect(),f=(ev.clientX-rc.left)/rc.width,cur=tl.querySelector(".eph-tl-cursor"),ax=tl.querySelector(".eph-tl-axis .cur");
-  if(f<0||f>1){cur.style.display="none";ax.style.display="none";tl.querySelectorAll(".eph-tl-lane[data-vals] .r b").forEach(function(b){if(b.dataset.v!=null){b.textContent=b.dataset.v;delete b.dataset.v}});return}
-  var N=48,i=Math.min(N-1,Math.floor(f*N));cur.style.display="block";cur.style.left=(ev.clientX-tr.left)+"px";var d=tAt((i+.5)/N);ax.style.display="block";ax.style.left=(f*100)+"%";ax.textContent=fmtT(d);
-  tl.querySelectorAll(".eph-tl-lane[data-vals]").forEach(function(l){var vs=l.getAttribute("data-vals").split("|"),b=l.querySelector(".r b");if(b.dataset.v==null)b.dataset.v=b.textContent;var x=vs[i];b.textContent=x===""?"no data":x;b.classList.toggle("nd",x==="")})});
+  if(f<0||f>1){cur.style.display="none";ax.style.display="none";tl.querySelectorAll(".eph-tl-hov,.eph-tl-tip").forEach(function(x){x.style.display="none"});tl.querySelectorAll(".eph-tl-lane[data-vals] .r b").forEach(function(b){if(b.dataset.v!=null){b.textContent=b.dataset.v;delete b.dataset.v}});return}
+  var N=48,i=Math.min(N-1,Math.floor(f*N));cur.style.display="block";cur.style.left=(ev.clientX-tr.left)+"px";var d=tAt(f);ax.style.display="block";ax.style.left=(f*100)+"%";ax.textContent=fmtT(d);
+  tl.querySelectorAll(".eph-tl-lane[data-pts]").forEach(function(l){tlHover(l,f)})});
 document.addEventListener("mouseleave",function(ev){},true);
 document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl||tl.contains(ev.relatedTarget))return;var c=tl.querySelector(".eph-tl-cursor"),ax=tl.querySelector(".eph-tl-axis .cur");if(c)c.style.display="none";if(ax)ax.style.display="none";
-  tl.querySelectorAll(".eph-tl-lane[data-vals] .r b").forEach(function(b){if(b.dataset.v!=null){b.textContent=b.dataset.v;delete b.dataset.v;b.classList.remove("nd")}})});
+  tl.querySelectorAll(".eph-tl-hov,.eph-tl-tip").forEach(function(x){x.style.display="none"})});
 /* 08.12 review: more varied telemetry — every key has its own rhythm (15 min, 30 min, 1 h, 2 h, or irregular bursts), some keys have their own
    gaps in the middle (sensor silent for a while), on top of the device outages. Empty time is just empty space (no red marks).
    One message list per key drives the Timeline points, the Arrival strip, the interval label and the value age. */
@@ -1248,3 +1248,25 @@ var tlLaneConn=tlLane;tlLane=function(r,k){var h=tlLaneConn(r,k),s=SCN[scnOf(r)]
         else{segs.push(cur);cur=[b]}}
       segs.push(cur);segs.forEach(function(sg){if(sg.length>1)out+='<polyline points="'+sg.map(function(p){return (p[0]*100).toFixed(2)+","+p[1].toFixed(1)}).join(" ")+'"/>'})});
     return '<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+out+'</svg>'})};
+/* 08.12 review: hover shows, per lane, the last value that arrived before the cursor and when — a marker on that point and a plaque next to the cursor
+   (as the chart tooltips in the Edge prototype); the current value on the right stays */
+function tlPts(r,k){var a=arrivalOf(r,k),v=telValue(r,k),num=v!=null&&!isNaN(parseFloat(String(v).replace(/,/g,""))),bool=/^(true|false)$/i.test(String(v)),base=num?parseFloat(String(v).replace(/,/g,"")):0,M=a.m,h=0,i;
+  for(i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var dec=/\./.test(String(v))?(String(v).split(".")[1]||"").replace(/\D.*/,"").length:0,amp=Math.max(Math.abs(base)*.08,1);
+  var valAt=function(f){return +(base+amp*(Math.sin(f*14+h)*.6+Math.sin(f*41+h*2)*.25-(Math.sin(14+h)*.6+Math.sin(41+h*2)*.25))).toFixed(dec)};
+  if(keyRhythm(k).iv===0){var cur=bool?(String(v)==="true"):base,hist=[];for(i=M.length-1;i>=0;i--){hist.unshift([M[i],cur]);cur=bool?!cur:+(cur+(i%2?.5:-.5)).toFixed(1)}return hist}
+  return M.map(function(f){return [f,num?valAt(f):v]})}
+var tlLaneHov=tlLane;tlLane=function(r,k){var h=tlLaneHov(r,k),pts=tlPts(r,k),dots=[];h.replace(/<i style="left:([\d.]+)%;top:([\d.]+)%"><\/i>/g,function(m,x,y){dots.push([+x,+y])});
+  var data=pts.map(function(p,i){var d=dots[i]||[p[0]*100,50];return p[0].toFixed(5)+"~"+p[1]+"~"+d[0].toFixed(2)+"~"+d[1].toFixed(1)}).join("|");
+  return h.replace('<div class="eph-tl-lane"','<div class="eph-tl-lane" data-pts="'+q(data)+'"').replace(/(<div class="pl">)/,'$1<i class="eph-tl-hov"></i><span class="eph-tl-tip"></span>')};
+function tlHover(l,f){var raw=l.getAttribute("data-pts"),hov=l.querySelector(".eph-tl-hov"),tip=l.querySelector(".eph-tl-tip");if(!hov||!tip)return;
+  var P=raw?raw.split("|").map(function(x){var a=x.split("~");return {f:+a[0],v:a[1],x:+a[2],y:+a[3]}}):[],last=null;P.forEach(function(p){if(p.f<=f+1/1440)last=p});
+  if(!last){hov.style.display="none";tip.style.display="block";tip.textContent="No data before";tip.style.left=(f*100)+"%";tip.classList.add("none");return}
+  tip.classList.remove("none");hov.style.display="block";hov.style.left=last.x+"%";hov.style.top=last.y+"%";
+  var d=tAt(last.f),t=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),ago=Math.round((f-last.f)*1440);
+  tip.innerHTML='<b>'+last.v+'</b> · '+(d.getDate()!==NOW.getDate()?"Yesterday, ":"")+t+(ago>=60?' <span>('+durTxt(Math.round(ago/30)*30)+' earlier)</span>':'');
+  tip.style.display="block";tip.style.left=(f*100)+"%";tip.classList.toggle("flip",f>.62)}
+/* 08.12 review: Timeline mode toggle — Lines (points joined) or Points only (each message as a dot, nothing joined) */
+var tlAxisMode=tlAxis;tlAxis=function(){return tlAxisMode().replace('<span class="l"></span>','<span class="l">'+dlgToggle("tlm",["Lines","Points"],S.tlm==="pts"?"Points":"Lines")+'</span>')};
+var favCardTLM=favCard;favCard=function(r){var h=favCardTLM(r);return S.tlm==="pts"?h.replace('<div class="eph-tl">','<div class="eph-tl eph-tl-pts">'):h};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-tl [data-dlgset^="tlm|"]');if(!b)return;ev.stopPropagation();ev.preventDefault();var pts=b.getAttribute("data-dlgset")==="tlm|Points";S.tlm=pts?"pts":"lines";save();
+  $$(".eph-tl").forEach(function(t){t.classList.toggle("eph-tl-pts",pts);t.querySelectorAll('[data-dlgset^="tlm|"]').forEach(function(x){x.classList.toggle("on",x===b||x.getAttribute("data-dlgset")===b.getAttribute("data-dlgset"))})})},true);
