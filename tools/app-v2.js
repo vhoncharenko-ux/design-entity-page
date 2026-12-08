@@ -1220,7 +1220,7 @@ keyAgeMin=function(r,k){var s=SCN[scnOf(r)];if(s.off)return s.lt;var a=arrivalOf
 /* Timeline lane: one point per message at its real time */
 tlLane=function(r,k){var a=arrivalOf(r,k),v=telValue(r,k),num=v!=null&&!isNaN(parseFloat(String(v).replace(/,/g,""))),bool=/^(true|false)$/i.test(String(v)),base=num?parseFloat(String(v).replace(/,/g,"")):0,M=a.m,h=0;
   for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var dec=/\./.test(String(v))?(String(v).split(".")[1]||"").replace(/\D.*/,"").length:0,amp=Math.max(Math.abs(base)*.08,1);
-  var valAt=function(f){return +(base+amp*(Math.sin(f*14+h)*.6+Math.sin(f*41+h*2)*.25-(Math.sin(14+h)*.6+Math.sin(41+h*2)*.25))).toFixed(dec)};
+  var valAt=function(f){return +(base+amp*(Math.sin((f+(window.TLDAY||0))*14+h)*.6+Math.sin((f+(window.TLDAY||0))*41+h*2)*.25-(Math.sin(14+h)*.6+Math.sin(41+h*2)*.25))).toFixed(dec)};
   var pts=[];if(a.iv||!bool&&!(!a.iv&&keyRhythm(k).iv===0)){M.forEach(function(f){pts.push([f,num?valAt(f):null])})}
   var step=keyRhythm(k).iv===0;if(step){var cur=bool?(String(v)==="true"):base;var hist=[];for(i=M.length-1;i>=0;i--){hist.unshift([M[i],cur]);cur=bool?!cur:+(cur+(i%2?.5:-.5)).toFixed(1)}pts=[[0,cur]].concat(hist)}
   var nums=pts.map(function(p){return p[1]===true?1:p[1]===false?0:p[1]}).filter(function(x){return x!=null}),mn=Math.min.apply(null,nums),mx=Math.max.apply(null,nums);if(!(mx>mn)){mx=mn+1;mn=mn-1}
@@ -1252,7 +1252,7 @@ var tlLaneConn=tlLane;tlLane=function(r,k){var h=tlLaneConn(r,k),s=SCN[scnOf(r)]
    (as the chart tooltips in the Edge prototype); the current value on the right stays */
 function tlPts(r,k){var a=arrivalOf(r,k),v=telValue(r,k),num=v!=null&&!isNaN(parseFloat(String(v).replace(/,/g,""))),bool=/^(true|false)$/i.test(String(v)),base=num?parseFloat(String(v).replace(/,/g,"")):0,M=a.m,h=0,i;
   for(i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var dec=/\./.test(String(v))?(String(v).split(".")[1]||"").replace(/\D.*/,"").length:0,amp=Math.max(Math.abs(base)*.08,1);
-  var valAt=function(f){return +(base+amp*(Math.sin(f*14+h)*.6+Math.sin(f*41+h*2)*.25-(Math.sin(14+h)*.6+Math.sin(41+h*2)*.25))).toFixed(dec)};
+  var valAt=function(f){return +(base+amp*(Math.sin((f+(window.TLDAY||0))*14+h)*.6+Math.sin((f+(window.TLDAY||0))*41+h*2)*.25-(Math.sin(14+h)*.6+Math.sin(41+h*2)*.25))).toFixed(dec)};
   if(keyRhythm(k).iv===0){var cur=bool?(String(v)==="true"):base,hist=[];for(i=M.length-1;i>=0;i--){hist.unshift([M[i],cur]);cur=bool?!cur:+(cur+(i%2?.5:-.5)).toFixed(1)}return hist}
   return M.map(function(f){return [f,num?valAt(f):v]})}
 var tlLaneHov=tlLane;tlLane=function(r,k){var h=tlLaneHov(r,k),pts=tlPts(r,k),dots=[];h.replace(/<i style="left:([\d.]+)%;top:([\d.]+)%"><\/i>/g,function(m,x,y){dots.push([+x,+y])});
@@ -1334,7 +1334,7 @@ var favCardTS=favCard;favCard=function(r){var h=favCardTS(r);if((S.pinv||"plain"
   var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(i<0)return h;var e=blockEnd(h,i);return h.slice(0,e)+'<div class="eph-tl-sub">Telemetry</div>'+h.slice(e)};
 /* delta from the line: the value shown on the right arrived this long before the cursor */
 var tlHoverD=tlHover;tlHover=function(l,f){tlHoverD(l,f);var sm=l.querySelector(".r small"),raw=l.getAttribute("data-pts");if(!sm||!raw)return;var last=null;
-  raw.split("|").forEach(function(x){var a=x.split("~");if(+a[0]<=f+1/1440)last=+a[0]});if(last==null)return;var d=Math.max(0,(f-last)*1440);
+  raw.split("|").forEach(function(x){var a=x.split("~");if(+a[0]<=f+1/1440)last=+a[0]});if(last==null)return;var d=Math.max(0,(f-last)*(window.TLWIN||1440));
   var t=tAt(last);sm.textContent=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+(d>=1?" · "+minTxt(d)+" before":"")};
 /* the line rests at "now": back there whenever the pointer leaves the plot */
 function tlPark(tl){var c=tl.querySelector(".eph-tl-cursor");if(c){c.style.left="";c.style.right="";c.style.display=""}var ax=tl.querySelector(".eph-tl-axis .cur");if(ax)ax.style.display="none"}
@@ -1358,7 +1358,7 @@ function alarmsOf24(r){if(S.ent!=="device")return [];var s=SCN[scnOf(r)],n=scnOf
   return a}
 var activeAlarmsTL=activeAlarms;activeAlarms=function(r){if(S.ent!=="device")return activeAlarmsTL(r);return alarmsOf24(r).filter(function(x){return x.b==null}).map(function(x){return [x.n,x.sev,ALSEV[x.sev][0]]})};
 function hhmm(f){var d=tAt(f);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
-function alStart(x){return x.a<0?agoTxt(Math.round((1-x.a)*1440)):(tAt(x.a).getDate()!==NOW.getDate()?"Yesterday, ":"")+hhmm(x.a)}
+function alStart(x){return x.a<0?agoTxt(Math.round((1-x.a)*(window.TLWIN||1440))):(tAt(x.a).getDate()!==NOW.getDate()?"Yesterday, ":"")+hhmm(x.a)}
 /* 08.12 review (3): one row per alarm rule (the device profile's rules), each with its own history: a bar from start to clear (or to "now"),
    the right column says Active since … / Cleared at … / None in 24 h; hover says whether that rule was active at the cursor and when it started */
 var ALRULES={thermo:[["Temperature above target","minor"]],air:[["High CO2","major"]],gw:[["No data received","major"]],truck:[["High cargo temp","critical"]],tank:[["Low level","warning"]]};
@@ -1377,7 +1377,7 @@ document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.
   tl.querySelectorAll(".eph-tl-alarms").forEach(function(l){var b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(b.dataset.cv==null){b.dataset.cv=b.outerHTML;sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}
     var raw=l.getAttribute("data-al"),on=(raw?raw.split("|"):[]).map(function(x){var a=x.split("~");return {a:+a[0],b:a[1]===""?null:+a[1],n:a[2],sev:a[3]}}).filter(function(x){return f>=x.a&&f<=(x.b==null?1:x.b)});
     l.classList.add("eph-tl-at");if(!on.length){b.textContent="Not active";b.className="none";b.style.removeProperty("--c");sm.textContent="";return}
-    var x=on[0],d=Math.max(0,(f-x.a)*1440);b.textContent="Active";b.className="al";b.style.setProperty("--c",ALSEV[x.sev][2]);
+    var x=on[0],d=Math.max(0,(f-x.a)*(window.TLWIN||1440));b.textContent="Active";b.className="al";b.style.setProperty("--c",ALSEV[x.sev][2]);
     sm.textContent="started "+(x.a<0?alStart(x):hhmm(x.a))+(x.a>=0&&d>=1?" · "+minTxt(d)+" before":"")})});
 /* restoring the alarm value: its <b> keeps class and colour */
 var tlRestoreAL=tlRestore;tlRestore=function(tl){tl.querySelectorAll(".eph-tl-alarms .r b").forEach(function(b){if(b.dataset.cv!=null){var t=document.createElement("div");t.innerHTML=b.dataset.cv;b.replaceWith(t.firstChild)}});tlRestoreAL(tl)};
@@ -1393,4 +1393,68 @@ var favCardCol=favCard;favCard=function(r){var h=favCardCol(r);if(!h||h.indexOf(
    an icon in front of each telemetry key (timeline) and attribute (label) */
 ALSEV.critical[1]="#d12730";ALSEV.major[1]="#f66716";ALSEV.minor[1]="#faa405";ALSEV.warning[1]="#f2da05";
 var favCardIC=favCard;favCard=function(r){var h=favCardIC(r);if(!h||h.indexOf("eph-tl")<0)return h;
-  return h.replace(/(<div class="eph-tl-lane( eph-tl-attr)?"[^>]*>[\s\S]*?<span class="lt">)/g,function(m,a,attr){return m+'<span class="eph-tl-ic">'+mi(attr?"label":"timeline")+'</span>'})};
+  return h.replace(/(<div class="eph-tl-lane( eph-tl-attr| eph-tl-alarms)?"[^>]*>[\s\S]*?<span class="lt">)/g,function(m,a,t){return m+'<span class="eph-tl-ic">'+(t===" eph-tl-attr"?ICON_ATTR:mi(t?"notifications":"timeline"))+'</span>'})};
+/* as in the platform's data-key chips: timeseries → "timeline", attribute → mdi:alpha-a-circle-outline, alarm → "notifications" (18 px) */
+var ICON_ATTR='<svg class="eph-mdi" viewBox="0 0 24 24" aria-label="Attribute"><path d="M11,7A2,2 0 0,0 9,9V17H11V13H13V17H15V9A2,2 0 0,0 13,7H11M11,9H13V11H11V9M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z"/></svg>';
+
+/* 08.12 review: Timeline period — 7 h / 24 h / 3 d (switch on the axis); the data reloads with a spinner per row and sweeps in from the left.
+   The 24 h model stays the base: for 3 d the two earlier days are rendered with their own scenario (older outages, other message times, values that
+   continue across midnight) and placed side by side; for 7 h the last 7 h of the day are zoomed in. Everything that maps a position to time
+   (tAt, deltas on hover) reads the window length from TLWIN while the timeline renders or is hovered. */
+var TLWS={"7 h":420,"24 h":1440,"3 d":4320};window.TLWIN=null;window.TLDAY=0;
+var tAtW=tAt;tAt=function(f,span){return tAtW(f,span||window.TLWIN||undefined)};
+var keyRhythmW=keyRhythm;keyRhythm=function(k){var R=keyRhythmW(k);if(window.TLDAY)return {iv:R.iv,h:(R.h+997*(-window.TLDAY))%9973};return R};
+/* earlier days per scenario (d = -1 yesterday, -2 the day before) */
+function scnDay(n,d){var s=SCN[n];if(!d)return s;
+  if(n===2)return {la:2,lt:2,out:d===-2?[[30/48,31/48]]:[]};
+  if(n===4)return {la:2,lt:2,out:d===-1?[[5/48,6/48],[33/48,34/48]]:[[18/48,19/48]]};
+  if(n===5)return d===-1?{off:1,la:s.la,lt:s.lt,out:[]}:{la:2,lt:2,out:[],stop:(4320-s.la)/1440};
+  return {la:2,lt:2,out:[]}}
+function withDay(r,d,fn){var n=scnOf(r),keep=SCN[n],w=window.TLWIN,td=window.TLDAY;SCN[n]=scnDay(n,d);window.TLWIN=null;window.TLDAY=d;try{return fn()}finally{SCN[n]=keep;window.TLWIN=w;window.TLDAY=td}}
+/* minutes-ago u (negative) → window fraction */
+function uF(u){return 1+u/window.TLWIN}
+function dayU(d,f){return (d-1+f)*1440}
+function offsWin(r){var n=scnOf(r),s=SCN[n],o=[];if(s.off)return [[-s.la,0]];
+  [0,-1,-2].forEach(function(d){var v=scnDay(n,d);(v.out||[]).forEach(function(x){o.push([dayU(d,x[0]),dayU(d,Math.min(1,x[1]))])})});return o}
+var connSegsW=connSegs;connSegs=function(r,tw){if(!window.TLWIN||tw!=="24 h")return connSegsW(r,tw);
+  var off=offsWin(r).map(function(x){return [Math.max(0,uF(x[0])),Math.min(1,uF(x[1]))]}).filter(function(x){return x[1]>x[0]}).sort(function(a,b){return a[0]-b[0]}),g=[],p=0;
+  off.forEach(function(x){if(x[0]>p)g.push([p,x[0],1]);g.push([x[0],x[1],0]);p=Math.max(p,x[1])});if(p<1)g.push([p,1,1]);return g};
+var alarmsOf24W=alarmsOf24;alarmsOf24=function(r){if(!window.TLWIN)return alarmsOf24W(r);var w=window.TLWIN;window.TLWIN=null;var A0=alarmsOf24W(r);window.TLWIN=w;
+  var n=scnOf(r),L=A0.map(function(x){return {n:x.n,sev:x.sev,u0:dayU(0,x.a),u1:x.b==null?null:dayU(0,x.b)}});
+  [-1,-2].forEach(function(d){var v=scnDay(n,d);if(n!==5)(v.out||[]).forEach(function(o){L.push({n:"Device inactive",sev:"warning",u0:dayU(d,o[0]),u1:dayU(d,o[1])})});
+    if(n===1&&d===-2)L.push({n:"Temperature above target",sev:"minor",u0:dayU(d,30/48),u1:dayU(d,33/48)});
+    if(n===4&&d===-1)L.push({n:"High CO2",sev:"major",u0:dayU(d,20/48),u1:dayU(d,26/48)})});
+  return L.filter(function(x){return x.u1==null||x.u1>-w}).sort(function(a,b){return a.u0-b.u0}).map(function(x){return {n:x.n,sev:x.sev,a:uF(x.u0),b:x.u1==null?null:uF(x.u1)}})};
+var tlAttrLaneW=tlAttrLane;tlAttrLane=function(r,k){if(!window.TLWIN)return tlAttrLaneW(r,k);var W=window.TLWIN,a=attrValue(r,k),val=a[1]==null?"—":a[1],m=a[2],inside=a[1]!=null&&m<W,f=1-m/W;
+  var mark=inside?'<i class="eph-tl-upd" style="left:'+(f*100).toFixed(2)+'%" title="Updated '+q(fmtT(tAt(f)))+'"></i>':'';
+  return '<div class="eph-tl-lane eph-tl-attr"><span class="l" title="'+q(k)+'">'+k+'<small>attribute</small></span><div class="pl">'+mark+'</div><span class="r"><b>'+val+'</b><small>'+(a[1]==null?"":"updated "+agoTxt(m))+'</small></span></div>'};
+var TLHOV='<i class="eph-tl-hov"></i><span class="eph-tl-tip"></span>';
+function laneParts(h){var i=h.indexOf('<div class="pl">'),e=blockEnd(h,i),m=h.match(/data-pts="([^"]*)"/);
+  return {inner:h.slice(i+16,e-6).replace(TLHOV,""),pts:m&&m[1]?m[1].split("|").map(function(x){return x.split("~")}):[],i:i,e:e}}
+var tlLaneW=tlLane;tlLane=function(r,k){if(!window.TLWIN)return tlLaneW(r,k);var W=window.TLWIN;
+  var base=withDay(r,0,function(){return tlLaneW(r,k)}),P0=laneParts(base),inner,pts,none='<span class="eph-tl-none">No data in the last '+(W===420?"7 h":"3 days")+'</span>';
+  if(W===4320){var days=[-2,-1,0].map(function(d){return laneParts(withDay(r,d,function(){return tlLaneW(r,k)}))});pts=[];
+    days.forEach(function(D,j){D.pts.forEach(function(a){pts.push([((j+(+a[0]))/3).toFixed(5),a[1],((j*100+(+a[2]))/3).toFixed(2),a[3]])})});
+    inner=pts.length?days.map(function(D,j){return '<div class="eph-tl-day" style="left:'+(j*100/3).toFixed(3)+'%;width:'+(100/3).toFixed(3)+'%">'+D.inner.replace(/<span class="eph-tl-none">[^<]*<\/span>/,"")+'</div>'}).join(""):none}
+  else{var z=24/7,o=17/24;pts=P0.pts.map(function(a){return [((+a[0]-o)*z).toFixed(5),a[1],((+a[2]-o*100)*z).toFixed(2),a[3]]});
+    inner=pts.some(function(a){return +a[0]>=0})?'<div class="eph-tl-clip"><div class="eph-tl-day" style="left:'+(-o*z*100).toFixed(3)+'%;width:'+(z*100).toFixed(3)+'%">'+P0.inner+'</div></div>':none}
+  return (base.slice(0,P0.i+16)+TLHOV+inner+base.slice(P0.e-6)).replace(/data-pts="[^"]*"/,'data-pts="'+q(pts.map(function(a){return a.join("~")}).join("|"))+'"')};
+var tlAxisW=tlAxis;tlAxis=function(){var tg='<span class="l">'+dlgToggle("tlw",["7 h","24 h","3 d"],S.tlw||"24 h")+'</span>';if(!window.TLWIN)return tlAxisW().replace(/<span class="l">[\s\S]*?<\/span>(<div class="pl">)/,tg+'$1');
+  var W=window.TLWIN,step=W===420?60:720,t="",nowM=NOW.getHours()*60+NOW.getMinutes(),st=((nowM-W)%1440+1440)%1440,m0=(step-st%step)%step||step;
+  for(var m=m0;m<W-step*.4;m+=step){var f=m/W,d=tAt(f),lbl=d.getHours()===0&&W>1440?d.toLocaleString("en-US",{month:"short",day:"numeric"}):String(d.getHours()).padStart(2,"0")+":00";t+='<span style="left:'+(f*100).toFixed(3)+'%">'+lbl+'</span>'}
+  return '<div class="eph-tl-axis">'+tg+'<div class="pl">'+t+'<span class="now" style="left:100%">now</span><span class="cur"></span></div><span class="r"></span></div>'};
+var favCardW=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")return favCardW(r);var W=TLWS[S.tlw||"24 h"]||1440,h;
+  window.TLWIN=W===1440?null:W;try{h=favCardW(r)}finally{window.TLWIN=null}
+  if(h&&W!==1440)h=h.replace(/(<div class="eph-tl(?: [^"]*)?")/,'$1 data-w="'+W+'"');
+  if(h&&W!==1440)h=h.replace(/No data in the last 24 h/g,"No data in the last "+(W===420?"7 h":"3 days"));
+  return h};
+/* hover: the window length is known while the pointer moves (capture first, reset after everything else) */
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");window.TLWIN=tl&&tl.dataset.w?+tl.dataset.w:null},true);
+setTimeout(function(){document.addEventListener("mousemove",function(){window.TLWIN=null})},0);
+/* loading: a spinner on every row, then the content sweeps in from the left */
+function tlLoad(root){var Q=[];(root||document).querySelectorAll(".eph-tl-offs").forEach(function(o){o.style.opacity=0;setTimeout(function(){o.style.transition="opacity .4s";o.style.opacity=""},900)});(root||document).querySelectorAll(".eph-tl .eph-tl-lane .pl").forEach(function(pl){if(!pl.offsetParent)return;pl.classList.add("ep-wl","eph-tl-wl");
+  setTimeout(function(){pl.classList.remove("ep-wl","eph-tl-wl");[].forEach.call(pl.children,function(c){if(c.classList.contains("eph-tl-hov")||c.classList.contains("eph-tl-tip"))return;
+    try{c.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:650,easing:"cubic-bezier(.4,0,.2,1)"})}catch(e){}})},150+Math.round(Math.random()*650))})}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-tl [data-dlgset^="tlw|"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
+  S.tlw=b.getAttribute("data-dlgset").split("|")[1];save();var w=b.closest(".eph-pinwrap");if(!w)return;var t=document.createElement("div");t.innerHTML=favCard(rec());var nw=t.querySelector(".eph-pinwrap");if(!nw)return;w.replaceWith(nw);tlLoad(nw)},true);
+(function(){var last="",sh=show;show=function(){var x=sh.apply(this,arguments);try{if(S.gtab==="Overview"&&(S.pinv||"plain")==="timeline"){var k=[S.ent,S.row,S.screen].join("|");if(k!==last){last=k;setTimeout(function(){tlLoad()},0)}}else last=""}catch(e){}return x}})();
