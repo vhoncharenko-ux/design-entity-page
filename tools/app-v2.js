@@ -1397,8 +1397,9 @@ var favCardCol=favCard;favCard=function(r){var h=favCardCol(r);if(!h||h.indexOf(
    an icon in front of each telemetry key (timeline) and attribute (label) */
 ALSEV.critical[1]="#d12730";ALSEV.major[1]="#f66716";ALSEV.minor[1]="#faa405";ALSEV.warning[1]="#f2da05";
 var favCardIC=favCard;favCard=function(r){var h=favCardIC(r);if(!h||h.indexOf("eph-tl")<0)return h;
-  return h.replace(/(<div class="eph-tl-lane( eph-tl-attr| eph-tl-alarms)?"[^>]*>[\s\S]*?<span class="lt">)/g,function(m,a,t){return m+'<span class="eph-tl-ic">'+(t===" eph-tl-attr"?ICON_ATTR:mi(t?"notifications":"timeline"))+'</span>'})};
+  return h.replace(/(<div class="eph-tl-lane( eph-tl-attr| eph-tl-alarms)?"[^>]*>[\s\S]*?<span class="lt">)/g,function(m,a,t){return m+'<span class="eph-tl-ic">'+(t===" eph-tl-attr"?ICON_ATTR:t?ICON_ALARM:mi("timeline"))+'</span>'})};
 /* as in the platform's data-key chips: timeseries → "timeline", attribute → mdi:alpha-a-circle-outline, alarm → "notifications" (18 px) */
+var ICON_ALARM='<svg class="eph-mdi" viewBox="0 0 24 24" aria-label="Alarm"><path d="M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16"/></svg>'; /* the platform's Alarms menu icon: mdi:alert-outline */
 var ICON_ATTR='<svg class="eph-mdi" viewBox="0 0 24 24" aria-label="Attribute"><path d="M11,7A2,2 0 0,0 9,9V17H11V13H13V17H15V9A2,2 0 0,0 13,7H11M11,9H13V11H11V9M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z"/></svg>';
 
 /* 08.12 review: Timeline period — 7 h / 24 h / 3 d (switch on the axis); the data reloads with a spinner per row and sweeps in from the left.
@@ -1458,7 +1459,8 @@ setTimeout(function(){document.addEventListener("mousemove",function(){window.TL
 /* loading: a spinner on every row, then the content sweeps in from the left */
 function tlLoad(root){var Q=[];(root||document).querySelectorAll(".eph-tl-offs").forEach(function(o){o.style.opacity=0;setTimeout(function(){o.style.transition="opacity .4s";o.style.opacity=""},900)});(root||document).querySelectorAll(".eph-tl .eph-tl-lane .pl").forEach(function(pl){if(!pl.offsetParent)return;pl.classList.add("ep-wl","eph-tl-wl");
   setTimeout(function(){pl.classList.remove("ep-wl","eph-tl-wl");[].forEach.call(pl.children,function(c){if(c.classList.contains("eph-tl-hov")||c.classList.contains("eph-tl-tip"))return;
-    try{c.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:650,easing:"cubic-bezier(.4,0,.2,1)"})}catch(e){}})},150+Math.round(Math.random()*650))})}
+    /* telemetry points just fade in; the Connection and alarm bars sweep in from the left */
+    try{if(pl.closest(".eph-tl-lane[data-pts]"))c.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"});else c.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:650,easing:"cubic-bezier(.4,0,.2,1)"})}catch(e){}})},150+Math.round(Math.random()*650))})}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-tl [data-dlgset^="tlw|"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
   S.tlw=b.getAttribute("data-dlgset").split("|")[1];save();var w=b.closest(".eph-pinwrap");if(!w)return;var t=document.createElement("div");t.innerHTML=favCard(rec());var nw=t.querySelector(".eph-pinwrap");if(!nw)return;w.replaceWith(nw);tlLoad(nw)},true);
 (function(){var last="",sh=show;show=function(){var x=sh.apply(this,arguments);try{if(S.gtab==="Overview"&&(S.pinv||"plain")==="timeline"){var k=[S.ent,S.row,S.screen].join("|");if(k!==last){last=k;setTimeout(function(){tlLoad()},0)}}else last=""}catch(e){}return x}})();
