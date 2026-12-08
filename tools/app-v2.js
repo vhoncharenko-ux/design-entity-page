@@ -1088,17 +1088,18 @@ function arrivalOf(r,k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(
   for(i=0;i<N;i++){var n=iv?Math.round(30/iv):((((Math.sin(h*7+i*12.9898)*43758.5453)%1)+1)%1<.12?1:0);c.push(act?n:0)}
   var gaps=0;if(act&&iv&&h%3!==0){var g0=(h%26)+8;for(i=g0;i<g0+3+(h%3);i++){c[i]=0}gaps=1;if(h%4===0){c[g0+10]=0;c[g0+11]=0;gaps=2}}
   var total=c.reduce(function(a,b){return a+b},0);return {c:c,iv:iv,gaps:gaps,total:total,act:act}}
-function arrivalStrip(r,k){var a=arrivalOf(r,k),W=144,H=20,N=a.c.length,mx=Math.max.apply(null,a.c)||1,bw=W/N,o="";
-  a.c.forEach(function(n,i){var x=(i*bw).toFixed(1);if(n){var hh=H-4;o+='<rect x="'+x+'" y="'+(H-hh)+'" width="'+(bw-1).toFixed(1)+'" height="'+hh+'" fill="#00695c" opacity=".7"/>'}
-    else if(a.iv&&a.act)o+='<rect x="'+x+'" y="0" width="'+(bw-1).toFixed(1)+'" height="'+H+'" fill="rgba(229,72,77,.45)"/>'});
-  if(!a.act)o+='<line x1="0" x2="'+W+'" y1="'+(H-1)+'" y2="'+(H-1)+'" stroke="rgba(0,0,0,.24)" stroke-dasharray="2 2"/>';
-  var txt=!a.act?'<span class="eph-arr-t warn">No messages in 24 h</span>':(a.iv?'<span class="eph-arr-t">every '+a.iv+' min</span>':'<span class="eph-arr-t">on change · '+a.total+' in 24 h</span>')+(a.gaps?'<span class="eph-arr-g">'+a.gaps+' gap'+(a.gaps>1?'s':'')+' · up to '+(a.gaps>1?'2 h':'1.5 h')+'</span>':'');
-  return '<span class="eph-arr" title="'+(a.iv?'Each bar: messages in 30 min, last 24 h. Red: no messages (gap)':'The key is sent only when the value changes: each bar is a change, so they come at irregular times')+'"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+o+'</svg>'+txt+'</span>'}
+function arrivalStrip(r,k){var a=arrivalOf(r,k),W=144,H=20,N=a.c.length,bw=W/N,o='<line x1="0" x2="'+W+'" y1="'+(H-.5)+'" y2="'+(H-.5)+'" stroke="rgba(0,0,0,.16)"/>';
+  /* one encoding for every key: green bar = messages in that 30 min, empty = none; a red line under empty slots = a gap (messages expected but missing) */
+  a.c.forEach(function(n,i){var x=(i*bw).toFixed(1);if(n)o+='<rect x="'+x+'" y="4" width="'+Math.max(1,bw-1).toFixed(1)+'" height="'+(H-5)+'" fill="#00695c" opacity=".75"/>';
+    else if(a.iv&&a.act)o+='<rect x="'+x+'" y="'+(H-2)+'" width="'+bw.toFixed(1)+'" height="2" fill="#e5484d"/>'});
+  var t1=!a.act?'No messages in 24 h':a.iv?'every '+a.iv+' min':'on change · '+a.total+' in 24 h',t2=a.act&&a.gaps?a.gaps+' gap'+(a.gaps>1?'s':'')+' · up to '+(a.gaps>1?'2 h':'1.5 h'):'';
+  return '<span class="eph-arr" title="'+(a.iv?'Green: messages in that 30 min. Red line: no messages where they were expected (gap)':'Sent only when the value changes: green marks a change, empty time is expected')+'"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+o+'</svg>'+
+    '<span class="eph-arr-txt"><span class="eph-arr-t'+(a.act?'':' warn')+'">'+t1+'</span>'+(t2?'<span class="eph-arr-g">'+t2+'</span>':'')+'</span></span>'}
 var favCardVariants=favCard;favCard=function(r){var v=S.pinv||"plain";if(v==="rows"||v==="cards")return favCardVariants(r);
   var keep=S.pinv;S.pinv="rows";var h=favCardVariants(r);S.pinv=keep;
   h=h.replace('eph-pinrows','eph-pinrows eph-pin-'+v);
   /* rows: drop the sparkline; add the chart icon (and the arrival strip) */
   return h.replace(/<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">(<button[^>]*data-fav="t\|([^"]+)"[\s\S]*?)<\/span><span class="epd-v">([\s\S]*?)<\/span><\/div>/g,function(m,kh,k,vh){
     var v2=vh.replace(/<button class="eph-sparkbtn"[\s\S]*?<\/button>/,'');var val=telValue(r,k),ch=val==null||keyCharts(k,val);
-    var icon=ch&&val!=null?'<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart2" data-kchart="'+k+'" title="Show '+k+' on a chart">'+mi("show_chart")+'</button>':'';
-    return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+kh+'</span><span class="epd-v">'+v2+(v==="arrival"?arrivalStrip(r,k):'')+icon+'</span></div>'})};
+    var icon=ch&&val!=null?'<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart2" data-kchart="'+k+'" title="Show '+k+' on a chart">'+mi("show_chart")+'</button>':'<span class="eph-kchart2 eph-icph"></span>';
+    return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+kh+'</span><span class="epd-v">'+(v==="arrival"?'<span class="eph-vv">'+v2+'</span>'+arrivalStrip(r,k):v2)+icon+'</span></div>'})};

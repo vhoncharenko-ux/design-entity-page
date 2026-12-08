@@ -1711,3 +1711,20 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-arr-t.warn{color:#e65100}
 .eph-arr-g{font:500 12px/16px Roboto,sans-serif;color:#e5484d;white-space:nowrap}
 .eph-pin-arrival .eph-kchart2{margin-left:4px}
+/* Arrival: strips in one column */
+.eph-pin-arrival .eph-pinrow .epd-v{display:grid!important;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;column-gap:0}
+.eph-pin-arrival .eph-pinrow .epd-v>.epf-time{grid-column:1}
+.eph-pin-arrival .eph-arr{margin-left:16px!important;padding-left:0;display:grid;grid-template-columns:144px 132px;column-gap:10px;align-items:center}
+.eph-arr-txt{display:flex;flex-direction:column;line-height:14px}
+.eph-arr-t,.eph-arr-g{font-size:12px!important;line-height:15px!important;min-width:0!important}
+.eph-icph{display:inline-block;width:28px;height:28px}
+.eph-pin-arrival .eph-kchart2{margin-left:0!important}
+.eph-vv{display:inline-flex;align-items:center;min-width:0;white-space:nowrap}
+.eph-pin-arrival .eph-pinrow .epd-v>.eph-vv{grid-column:1}
+.eph-pin-arrival .eph-pinrow .epd-v:not(:has(.eph-arr)){display:flex!important}
+/* 08.12 review: the unpin star doesn't pull attention — it sits in the left gutter and shows on row hover only (cards: on card hover) */
+.eph-pinwrap .eph-pinrow{position:relative}
+.eph-pinwrap .eph-pinrow .epd-k .eph-star{position:absolute;left:0;top:50%;transform:translateY(-50%);margin:0!important;opacity:0;color:rgba(0,0,0,.38)!important;transition:opacity .12s}
+.eph-pinwrap .eph-pinrow:hover .epd-k .eph-star{opacity:1}
+.eph-pinwrap .eph-pinrow .epd-k .eph-star:hover{color:#f9a825!important}
+.eph-pinwrap .eph-vc .eph-star{color:rgba(0,0,0,.38)!important}.eph-pinwrap .eph-vc .eph-star:hover{color:#f9a825!important}
