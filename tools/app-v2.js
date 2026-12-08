@@ -955,13 +955,16 @@ function connBar(r,tw){tw=tw||S.ctw||"24 h";var g=connSegs(r,tw),span=tw==="7 d"
   var up=g.filter(function(x){return x[2]}).reduce(function(t,x){return t+x[1]-x[0]},0),offs=g.filter(function(x){return !x[2]}).length;
   var bar=g.map(function(x){return '<i class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%" title="'+(x[2]?'Active':'Inactive')+' · '+fmt(x[0])+' – '+(x[1]>=1?'now':fmt(x[1]))+' ('+dur(x[0],x[1])+')"></i>'}).join("");
   return '<div class="eph-cbar"><div class="eph-cbar-h"><span class="eph-cbar-sum">'+(up>=.999?'Active the whole period':up<=.001?'<span class="warn">Inactive the whole period</span>':Math.round(up*1000)/10+'% active · '+offs+' outage'+(offs===1?'':'s'))+'</span><span class="flex-1"></span>'+dlgToggle("ctw",["24 h","7 d"],tw)+'</div>'+
-    '<div class="eph-cbar-t">'+bar+'</div>'+connTicks(g,fmt)+
-    '<div class="eph-cbar-l"><span><b class="on"></b>Active</span><span><b class="off"></b>Inactive</span></div></div>'}
+    '<div class="eph-cbar-t'+(tw==="7 d"?' dense':'')+'">'+connBuckets(g,tw,fmt)+'</div>'+connTicks(g,fmt)+
+    '<div class="eph-cbar-l"><span><b class="on"></b>Active</span><span><b class="part"></b>Partly inactive</span><span><b class="off"></b>Inactive</span></div></div>'}
 /* 08.12 review: the axis shows the times when the status changed (not 24 h ago / 12 h / now) */
 function connTicks(g,fmt){var t=[],used=[],put=function(f,txt,cls){if(used.some(function(u){return Math.abs(u-f)<.12}))return;used.push(f);t.push('<span style="left:'+(f*100)+'%"'+(cls?' class="'+cls+'"':f>.9?' class="r"':f<.06?' class="l"':'')+'>'+txt+'</span>')};
   g.forEach(function(x){if(x[2])return;var a=x[0],b=x[1];if(a<=0&&b>=1){put(0,'Inactive since Nov 30, 12:40','l');return}
     if(b>=1){put(a,fmt(a)+' →');return}if(b-a<.12)put((a+b)/2,fmt(a)+'–'+fmt(b).split(" ").pop());else{put(a,fmt(a));put(b,fmt(b))}});
   return '<div class="eph-cbar-x eph-cbar-xt">'+t.join("")+'</div>'}
+/* 08.12 review: status-page style — one thin bar per time slot (24 h: 15 min, 7 d: 1 h); green active, amber partly inactive, red inactive */
+function connBuckets(g,tw,fmt){var N=tw==="7 d"?168:96,o="";for(var i=0;i<N;i++){var a=i/N,b=(i+1)/N,up=0;g.forEach(function(x){if(x[2])up+=Math.max(0,Math.min(b,x[1])-Math.max(a,x[0]))});var fr=up/(b-a),c=fr>=.999?"on":fr<=.001?"off":"part";
+  o+='<i class="'+c+'" title="'+fmt(a)+' – '+(b>=1?'now':fmt(b))+' · '+(c==="on"?"Active":c==="off"?"Inactive":Math.round((1-fr)*100)+"% inactive")+'"></i>'}return o}
 var hDevConnBar=hDevConn;hDevConn=function(r){var h=hDevConnBar(r);return h.replace('<div class="epd-sech"><span>Connection</span></div>','<div class="epd-sech"><span>Connection</span></div><div class="epd-row eph-cbar-row">'+connBar(r)+'</div>')};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-cbar [data-dlgset^="ctw|"]');if(!b)return;ev.stopPropagation();ev.preventDefault();S.ctw=b.getAttribute("data-dlgset").split("|")[1];save();
   $$(".eph-cbar").forEach(function(c){c.outerHTML=connBar(rec(),S.ctw)})},true);
@@ -983,3 +986,20 @@ favCard=function(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r),cards
     A=f.a.map(function(k){var a=av(k);return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+favStar("a",k,1)+k+'</span><span class="epd-v">'+a[1]+'<span class="epf-time">Updated '+upd(a[2])+'</span></span></div>'}).join("")||empty("Attributes","attributes")}
   var note='Pinned for all '+(S.ent==="asset"?"assets":"devices")+' with profile '+(r.p||"default");
   return '<div class="epd-sec eph-favcard eph-pinwrap'+(cards?' eph-pincards':' eph-pinrows')+'"><div class="eph-pinsec">'+head("Telemetry","Latest telemetry",note)+T+'</div><div class="eph-pinsec">'+head("Attributes","Attributes")+A+'</div></div>'};
+/* 08.12 review: side panel — Details first, then the pinned Telemetry / Attributes; "Overwrite activity time for connected device" (gateway setting)
+   moves from Details to Connection, next to the activity facts it changes */
+var overviewHOrder=overviewH;overviewH=function(r){var h=overviewHOrder(r);if(["device","asset"].indexOf(S.ent)<0)return h;
+  var ow=h.indexOf('Overwrite activity time'),owRow="";if(ow>=0){var s0=h.lastIndexOf('<div class="epd-row',ow),e0=blockEnd(h,s0);owRow=h.slice(s0,e0);h=h.slice(0,s0)+h.slice(e0)}
+  if(owRow){var cn=h.indexOf('<span class="epd-k">Inactivity timeout</span>');if(cn>=0){var c0=h.lastIndexOf('<div class="epd-row',cn);
+    owRow='<div class="epd-row epd-hrow"><span class="epd-k">Overwrite activity time<span class="epd-hint">Devices connected through this gateway</span></span><span class="epd-v">'+(owRow.match(/<span class="epd-v">([\s\S]*?)<\/span><\/div>$/)||[0,"No"])[1]+'</span></div>';
+    h=h.slice(0,blockEnd(h,c0))+owRow+h.slice(blockEnd(h,c0))}}
+  if(S.screen!=="page"){var p=h.search(/<div class="epd-sec [^"]*eph-favcard/);if(p>=0){var pe=blockEnd(h,p),pin=h.slice(p,pe);h=h.slice(0,p)+h.slice(pe);
+    var dt=h.indexOf('<span>Details</span>'),d=dt>=0?Math.max(h.lastIndexOf('<div class="epd-sec"',dt),h.lastIndexOf('<div class="epd-sec ',dt)):-1;if(d>=0){var de=blockEnd(h,d);h=h.slice(0,de)+pin+h.slice(de)}else h=pin+h}}
+  return h};
+/* 08.12 review: up to 4 telemetry keys and 4 attributes can be pinned */
+var FAVMAX=4,favToggleLim=favToggle;favToggle=function(r,kind,k){var f=favOf(r);if(f[kind].indexOf(k)<0&&f[kind].length>=FAVMAX){dlgToast("Up to "+FAVMAX+" "+(kind==="t"?"telemetry keys":"attributes")+" can be pinned. Unpin one first.");return}favToggleLim(r,kind,k)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-favsel]");if(!b)return;var kind=b.getAttribute("data-favsel"),fr=b.closest(".eg-tdframe"),f=favOf(rec()),add=0;
+  fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(x){var k=x.getAttribute("data-fav").split("|").slice(1).join("|");if(f[kind].indexOf(k)<0)add++});
+  if(f[kind].length+add>FAVMAX){ev.stopPropagation();ev.preventDefault();dlgToast("Up to "+FAVMAX+" "+(kind==="t"?"telemetry keys":"attributes")+" can be pinned — "+(FAVMAX-f[kind].length)+" left.")}},true);
+var favCardLim=favCard;favCard=function(r){var f=favOf(r),h=favCardLim(r);
+  return h.replace('<span>Telemetry</span>','<span>Telemetry</span><span class="eph-pincount">'+f.t.length+' / '+FAVMAX+'</span>').replace('<span>Attributes</span>','<span>Attributes</span><span class="eph-pincount">'+f.a.length+' / '+FAVMAX+'</span>')};
