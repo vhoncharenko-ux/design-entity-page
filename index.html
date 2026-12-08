@@ -10380,6 +10380,12 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-alarms .pl>em.eph-tl-al.cont{border-left:0;border-radius:2px}
 .eph-tl-alarms .r b.al{color:var(--c)!important;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
+/* 08.12 review (3): time without connection is grey on the lanes below; alarms — one row per rule */
+.eph-tl-lane .pl>u.eph-tl-off{background:rgba(0,0,0,.06)!important;box-shadow:none!important}
+.eph-tl-alarms .pl{height:28px}
+.eph-tl-alarms .pl>em.eph-tl-al{top:9px!important;height:10px!important}
+.eph-sevdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:4px;vertical-align:1px}
+.eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
 </style>
 </head>
 <body>
@@ -12586,22 +12592,26 @@ function alarmsOf24(r){if(S.ent!=="device")return [];var s=SCN[scnOf(r)],n=scnOf
 var activeAlarmsTL=activeAlarms;activeAlarms=function(r){if(S.ent!=="device")return activeAlarmsTL(r);return alarmsOf24(r).filter(function(x){return x.b==null}).map(function(x){return [x.n,x.sev,ALSEV[x.sev][0]]})};
 function hhmm(f){var d=tAt(f);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
 function alStart(x){return x.a<0?agoTxt(Math.round((1-x.a)*1440)):(tAt(x.a).getDate()!==NOW.getDate()?"Yesterday, ":"")+hhmm(x.a)}
-function tlAlarm(r){var A=alarmsOf24(r),types=[];A.forEach(function(x){if(types.indexOf(x.n)<0)types.push(x.n)});
-  var bars=A.map(function(x){var a=Math.max(0,x.a),b=x.b==null?1:x.b,row=types.indexOf(x.n),hh=types.length>1?9:12,top=types.length>1?3+row*13:8;
-    return '<em class="eph-tl-al'+(x.a<0?' cont':'')+'" style="left:'+(a*100).toFixed(2)+'%;width:'+((b-a)*100).toFixed(2)+'%;top:'+top+'px;height:'+hh+'px;--c:'+ALSEV[x.sev][1]+'" title="'+q(x.n+" · "+ALSEV[x.sev][0]+" · started "+alStart(x)+(x.b==null?" · active":" · cleared "+hhmm(x.b)))+'"></em>'}).join("");
-  var act=A.filter(function(x){return x.b==null}),last=act[act.length-1];
-  var val=act.length?'<b class="al" style="--c:'+ALSEV[last.sev][2]+'">'+(act.length>1?act.length+" active":last.n)+'</b><small>since '+alStart(last)+'</small>':'<b class="none">None active</b><small>'+(A.length?A.length+" cleared in 24 h":"none in 24 h")+'</small>';
-  return '<div class="eph-tl-lane eph-tl-alarms" data-al="'+q(A.map(function(x){return [x.a,x.b==null?"":x.b,x.n,x.sev].join("~")}).join("|"))+'"><span class="l">Alarms</span><div class="pl">'+bars+'</div><span class="r">'+val+'</span></div>'}
+/* 08.12 review (3): one row per alarm rule (the device profile's rules), each with its own history: a bar from start to clear (or to "now"),
+   the right column says Active since … / Cleared at … / None in 24 h; hover says whether that rule was active at the cursor and when it started */
+var ALRULES={thermo:[["Temperature above target","minor"]],air:[["High CO2","major"]],gw:[["No data received","major"]],truck:[["High cargo temp","critical"]],tank:[["Low level","warning"]]};
+function alRules(r){var R=[["Device inactive","warning"]].concat(ALRULES[r.kind]||[]);alarmsOf24(r).forEach(function(x){if(!R.some(function(y){return y[0]===x.n}))R.push([x.n,x.sev])});return R}
+function tlAlarm(r){var A=alarmsOf24(r);
+  return '<div class="eph-tl-sub">Alarms</div>'+alRules(r).map(function(rule){var X=A.filter(function(x){return x.n===rule[0]}),sv=ALSEV[rule[1]];
+    var bars=X.map(function(x){var a=Math.max(0,x.a),b=x.b==null?1:x.b;
+      return '<em class="eph-tl-al'+(x.a<0?' cont':'')+'" style="left:'+(a*100).toFixed(2)+'%;width:'+((b-a)*100).toFixed(2)+'%;--c:'+sv[1]+'" title="'+q(sv[0]+" · started "+alStart(x)+(x.b==null?" · active":" · cleared "+hhmm(x.b)))+'"></em>'}).join("");
+    var act=X.filter(function(x){return x.b==null})[0],last=X[X.length-1];
+    var val=act?'<b class="al" style="--c:'+sv[2]+'">Active</b><small>since '+alStart(act)+'</small>':last?'<b class="none">Cleared</b><small>at '+(tAt(last.b).getDate()!==NOW.getDate()?"Yesterday, ":"")+hhmm(last.b)+(X.length>1?' · '+X.length+' times':'')+'</small>':'<b class="none">—</b><small>none in 24 h</small>';
+    return '<div class="eph-tl-lane eph-tl-alarms" data-al="'+q(X.map(function(x){return [x.a,x.b==null?"":x.b,x.n,x.sev].join("~")}).join("|"))+'"><span class="l" title="'+q(rule[0])+'">'+rule[0]+'<small><i class="eph-sevdot" style="--c:'+sv[1]+'"></i>'+sv[0]+'</small></span><div class="pl">'+bars+'</div><span class="r">'+val+'</span></div>'}).join("")}
 var favCardAL=favCard;favCard=function(r){var h=favCardAL(r);if((S.pinv||"plain")!=="timeline"||!h||S.ent!=="device")return h;
   var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(i<0)return h;var e=blockEnd(h,i);return h.slice(0,e)+tlAlarm(r)+h.slice(e)};
-document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var l=tl.querySelector(".eph-tl-alarms");if(!l)return;
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;
   var pl=tl.querySelector(".eph-tl-lane .pl"),rc=pl.getBoundingClientRect(),f=(ev.clientX-rc.left)/rc.width;if(f<0||f>1)return;
-  var b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(b.dataset.cv==null){b.dataset.cv=b.outerHTML;sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}
-  var raw=l.getAttribute("data-al"),on=(raw?raw.split("|"):[]).map(function(x){var a=x.split("~");return {a:+a[0],b:a[1]===""?null:+a[1],n:a[2],sev:a[3]}}).filter(function(x){return f>=x.a&&f<=(x.b==null?1:x.b)});
-  l.classList.add("eph-tl-at");
-  if(!on.length){b.textContent="No alarm";b.className="none";sm.textContent="";return}
-  var x=on[on.length-1],d=Math.max(0,(f-x.a)*1440);b.textContent=x.n+(on.length>1?" +"+(on.length-1):"");b.className="al";b.style.setProperty("--c",ALSEV[x.sev][2]);
-  b.title=x.n+" · "+ALSEV[x.sev][0];sm.textContent="started "+(x.a<0?alStart(x):hhmm(x.a))+(x.a>=0&&d>=1?" · "+minTxt(d)+" before":"")});
+  tl.querySelectorAll(".eph-tl-alarms").forEach(function(l){var b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(b.dataset.cv==null){b.dataset.cv=b.outerHTML;sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}
+    var raw=l.getAttribute("data-al"),on=(raw?raw.split("|"):[]).map(function(x){var a=x.split("~");return {a:+a[0],b:a[1]===""?null:+a[1],n:a[2],sev:a[3]}}).filter(function(x){return f>=x.a&&f<=(x.b==null?1:x.b)});
+    l.classList.add("eph-tl-at");if(!on.length){b.textContent="Not active";b.className="none";b.style.removeProperty("--c");sm.textContent="";return}
+    var x=on[0],d=Math.max(0,(f-x.a)*1440);b.textContent="Active";b.className="al";b.style.setProperty("--c",ALSEV[x.sev][2]);
+    sm.textContent="started "+(x.a<0?alStart(x):hhmm(x.a))+(x.a>=0&&d>=1?" · "+minTxt(d)+" before":"")})});
 /* restoring the alarm value: its <b> keeps class and colour */
 var tlRestoreAL=tlRestore;tlRestore=function(tl){tl.querySelectorAll(".eph-tl-alarms .r b").forEach(function(b){if(b.dataset.cv!=null){var t=document.createElement("div");t.innerHTML=b.dataset.cv;b.replaceWith(t.firstChild)}});tlRestoreAL(tl)};
 

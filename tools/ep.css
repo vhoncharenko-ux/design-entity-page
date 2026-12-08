@@ -1801,3 +1801,9 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-alarms .pl>em.eph-tl-al.cont{border-left:0;border-radius:2px}
 .eph-tl-alarms .r b.al{color:var(--c)!important;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
+/* 08.12 review (3): time without connection is grey on the lanes below; alarms — one row per rule */
+.eph-tl-lane .pl>u.eph-tl-off{background:rgba(0,0,0,.06)!important;box-shadow:none!important}
+.eph-tl-alarms .pl{height:28px}
+.eph-tl-alarms .pl>em.eph-tl-al{top:9px!important;height:10px!important}
+.eph-sevdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:4px;vertical-align:1px}
+.eph-tl-alarms .r b.none{color:rgba(0,0,0,.45)!important;font-weight:400}
