@@ -12084,13 +12084,13 @@ function vcChart(k,v,act){var s=vcSeries(k,v,act);if(!s)return "";var a=s.a,N=s.
     '<div class="pl"><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><line x1="0" x2="'+W+'" y1="4" y2="4" class="g"/><line x1="0" x2="'+W+'" y1="'+(H/2)+'" y2="'+(H/2)+'" class="g"/><line x1="0" x2="'+W+'" y1="'+(H-4)+'" y2="'+(H-4)+'" class="g"/>'+
     '<polygon points="0,'+H+' '+pts+' '+x(li).toFixed(1)+','+H+'" fill="'+f+'"/><polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'+
     '<i class="dot'+(act?'':' off')+'" style="left:'+(x(li)/W*100).toFixed(2)+'%;top:'+y(a[li]).toFixed(1)+'px"></i><i class="hl"></i><span class="tip"></span>'+
-    (act?'<div class="xl"><span>24 h ago</span><span>12 h</span><span>now</span></div>':'<div class="xl"><span>Nov 29</span><span>offline since Nov 30, 12:32</span></div>')+'</div></div>'}
+    (act?'<div class="xl"><span>24 h ago</span><span>12 h</span><span>now</span></div>':'<div class="xl"><span>Dec 4</span><span>offline since '+fmtT(tAt(1-SCN[5].la/1440))+'</span></div>')+'</div></div>'}
 var favCardVC=favCard;favCard=function(r){var act=r.st!==0,h=favCardVC(r),tel=telOf(r);
   return h.replace(/<button class="eph-sparkbtn eph-vcbtn" title="Show ([^"]+) on a chart">[\s\S]*?<\/button>/g,function(m,k){var v=(tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1],c=vcChart(k,v,act);
     return c?'<button class="eph-sparkbtn eph-vcbtn" title="Open the '+k+' chart">'+c+'</button>':''})};
 document.addEventListener("mousemove",function(ev){var c=ev.target.closest&&ev.target.closest(".eph-vchart .pl");if(!c)return;var w=c.closest(".eph-vchart"),a=w.getAttribute("data-s").split(",").map(Number),N=+w.getAttribute("data-n");
   var rc=c.getBoundingClientRect(),i=Math.max(0,Math.min(a.length-1,Math.round((ev.clientX-rc.left)/rc.width*(N-1)))),hl=c.querySelector(".hl"),tp=c.querySelector(".tip");
-  var mins=(N-1-i)*30,t=mins<60?(mins?mins+" min ago":"now"):Math.floor(mins/60)+" h "+(mins%60?mins%60+" min ":"")+"ago";if(w.getAttribute("data-act")==="0")t=t.replace("now","Nov 30, 12:32").replace(/ago$/,"before offline");
+  var mins=(N-1-i)*30,t=mins<60?(mins?mins+" min ago":"now"):Math.floor(mins/60)+" h "+(mins%60?mins%60+" min ":"")+"ago";if(w.getAttribute("data-act")==="0")t=t.replace("now","Dec 5, 11:00").replace(/ago$/,"before offline");
   hl.style.left=(i/(N-1)*100)+"%";hl.style.display="block";tp.style.display="block";tp.textContent=a[i]+" · "+t;var tl=i/(N-1)*rc.width;tp.style.left=Math.min(Math.max(tl,40),rc.width-40)+"px"});
 document.addEventListener("mouseout",function(ev){var c=ev.target.closest&&ev.target.closest(".eph-vchart .pl");if(!c||c.contains(ev.relatedTarget))return;c.querySelector(".hl").style.display="none";c.querySelector(".tip").style.display="none"});
 /* 08.12 review: back to sparklines in the value cards (the full chart opens on click) */
@@ -12113,7 +12113,7 @@ function connBar(r,tw){tw=tw||S.ctw||"24 h";var g=connSegs(r,tw),span=tw==="7 d"
     '<div class="eph-cbar-l"><span><b class="on"></b>Active</span><span><b class="off"></b>Inactive</span></div></div>'}
 /* 08.12 review: the axis shows the times when the status changed (not 24 h ago / 12 h / now) */
 function connTicks(g,fmt){var t=[],used=[],put=function(f,txt,cls){if(used.some(function(u){return Math.abs(u-f)<.12}))return;used.push(f);t.push('<span style="left:'+(f*100)+'%"'+(cls?' class="'+cls+'"':f>.9?' class="r"':f<.06?' class="l"':'')+'>'+txt+'</span>')};
-  g.forEach(function(x){if(x[2])return;var a=x[0],b=x[1];if(a<=0&&b>=1){put(0,'Inactive since Nov 30, 12:40','l');return}
+  g.forEach(function(x){if(x[2])return;var a=x[0],b=x[1];if(a<=0&&b>=1){put(0,'Inactive since '+fmtT(tAt(1-SCN[5].la/1440)),'l');return}
     if(b>=1){put(a,fmt(a)+' →');return}if(b-a<.12)put((a+b)/2,fmt(a)+'–'+fmt(b).split(" ").pop());else{put(a,fmt(a));put(b,fmt(b))}});
   return '<div class="eph-cbar-x eph-cbar-xt">'+t.join("")+'</div>'}
 /* 08.12 review: status-page style — one thin bar per time slot (24 h: 15 min, 7 d: 1 h); green active, amber partly inactive, red inactive */
@@ -12257,6 +12257,60 @@ var favCardVariants=favCard;favCard=function(r){var v=S.pinv||"plain";if(v==="ro
     var v2=vh.replace(/<button class="eph-sparkbtn"[\s\S]*?<\/button>/,'');var val=telValue(r,k),ch=val==null||keyCharts(k,val);
     var icon=ch&&val!=null?'<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart2" data-kchart="'+k+'" title="Show '+k+' on a chart">'+mi("show_chart")+'</button>':'<span class="eph-kchart2 eph-icph"></span>';
     return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+kh+'</span><span class="epd-v">'+(v==="arrival"?'<span class="eph-vv">'+v2+'</span>'+arrivalStrip(r,k):v2)+icon+'</span></div>'})};
+/* 08.12 review: five consistent data scenarios — the header, Connection (facts + bars), Arrival strips and the ages of pinned values
+   all come from the same scenario, so they never contradict each other. Now = Dec 8, 10:00; the 24 h window starts Dec 7, 10:00.
+   1 Healthy · 2 One outage earlier · 3 Connected, no data (keepalive only for 3 h) · 4 Flapping (3 short outages) · 5 Offline for 3 days */
+var SCN={1:{name:"Healthy",la:2,lt:2,out:[]},
+  2:{name:"One outage",la:2,lt:2,out:[[.25,.3125]]},
+  3:{name:"Connected, no data",la:1,lt:180,out:[],stop:1-180/1440},
+  4:{name:"Flapping",la:2,lt:2,out:[[.2083,.2292],[.5208,.5417],[.8125,.8333]]},
+  5:{name:"Offline",la:4260,lt:4262,off:1}};
+function scnOf(r){if(r.st===0)return 5;var n=r.n||"";if(/^Thermostat/.test(n))return 1;if(/^AM308/.test(n))return 2;if(/^Gateway/.test(n))return 3;if(/^CO2/.test(n))return 4;
+  var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%997;return 1+h%4}
+var NOW=new Date(2026,11,8,10,0);
+function tAt(f,span){return new Date(NOW.getTime()-(1-f)*(span||1440)*60000)}
+function fmtT(d,withDay){var t=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");if(!withDay&&d.getDate()===NOW.getDate())return "Today, "+t;if(!withDay&&d.getDate()===NOW.getDate()-1)return "Yesterday, "+t;return d.toLocaleString("en-US",{month:"short",day:"numeric"})+", "+t}
+function agoTxt(m){return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
+function durTxt(m){return m<60?m+" min":(Math.round(m/30)/2)+" h"}
+/* header */
+hHealth=function(r){if(S.ent!=="device")return "";var s=SCN[scnOf(r)],nodata=scnOf(r)===3;
+  return '<span class="eph-health"><span>Last activity <b'+(s.off?' class="warn"':'')+'>'+agoTxt(s.la)+'</b></span><span class="sep">·</span><span>Last telemetry <b'+(s.off||nodata?' class="warn"':'')+'>'+agoTxt(s.lt)+'</b></span>'+
+    (nodata?'<span class="eph-hwarn" title="The device is connected (keepalive) but has sent no telemetry for 3 h">'+mi("warning")+'Connected, no data</span>':'')+'</span>'};
+/* Connection: segments for 24 h / 7 d */
+connSegs=function(r,tw){var s=SCN[scnOf(r)],seven=tw==="7 d";
+  if(s.off){var f=seven?1-s.la/(7*1440):0;return f>0?[[0,f,1],[f,1,0]]:[[0,1,0]]}
+  var out=s.out.map(function(o){return seven?[6/7+o[0]/7,6/7+o[1]/7]:o}),g=[],p=0;
+  out.forEach(function(o){if(o[0]>p)g.push([p,o[0],1]);g.push([o[0],o[1],0]);p=o[1]});if(p<1)g.push([p,1,1]);return g};
+hDevConnBar=function(r){var s=SCN[scnOf(r)],o=s.out,lastOut=o.length?o[o.length-1]:null;
+  var lc=s.off?fmtT(tAt(1-(s.la+2900)/1440)):lastOut?fmtT(tAt(lastOut[1])):"Dec 3, 08:12",ld=s.off?fmtT(tAt(1-s.la/1440))+' <span class="eph-dim">– '+agoTxt(s.la)+'</span>':lastOut?fmtT(tAt(lastOut[0])):"Dec 3, 08:11";
+  var rows=[["Last connected",lc],["Last disconnected",ld],["Inactivity timeout",'10 min <span class="eph-dim">– default</span>'],
+    ["Credentials",'Access token <span class="epk-act"><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-act="Copy access token" title="Copy access token">'+mi("content_copy")+'</button></span>']];
+  return '<div class="epd-sec eph-conn"><div class="epd-sech"><span>Connection</span></div>'+rows.map(function(x){return '<div class="epd-row"><span class="epd-k">'+x[0]+'</span><span class="epd-v">'+x[1]+'</span></div>'}).join("")+'</div>'};
+/* Arrival: messages per 30 min, from the same outages */
+function keyIv(k){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;return /^target|setpoint|^door|Open$/i.test(k)?0:[1,5,10,5][h%4]}
+arrivalOf=function(r,k){var s=SCN[scnOf(r)],N=48,iv=keyIv(k),c=[],h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;
+  for(i=0;i<N;i++){var a=i/N,b=(i+1)/N,down=s.off||s.out.some(function(o){return o[0]<b&&o[1]>a})||(s.stop!=null&&a>=s.stop);
+    var n=down?0:iv?Math.round(30/iv):((((Math.sin(h*7+i*12.9898)*43758.5453)%1)+1)%1<.12?1:0);c.push(n)}
+  var runs=[],run=0;if(iv&&!s.off)c.forEach(function(n,i){if(!n)run++;else{if(run)runs.push([i-run,run]);run=0}});var trailing=run;
+  var gaps=runs.filter(function(x){return x[0]>0}),mx=gaps.reduce(function(m,x){return Math.max(m,x[1])},0);
+  var total=c.reduce(function(x,y){return x+y},0),l1,l2="";
+  if(s.off){l1="No messages in 24 h"}else if(trailing){l1="No messages for "+durTxt(trailing*30);l2=iv?"usually every "+iv+" min":""}
+  else{l1=iv?"every "+iv+" min":"on change · "+total+" in 24 h";if(gaps.length)l2=gaps.length+" gap"+(gaps.length>1?"s":"")+" · "+(gaps.length>1?(gaps.every(function(x){return x[1]===mx})?durTxt(mx*30)+" each":"up to "+durTxt(mx*30)):durTxt(mx*30))}
+  return {c:c,iv:iv,act:!s.off,l1:l1,l2:l2,warn:!!(s.off||trailing),total:total}};
+arrivalStrip=function(r,k){var a=arrivalOf(r,k),W=144,H=20,N=a.c.length,bw=W/N,o='<line x1="0" x2="'+W+'" y1="'+(H-.5)+'" y2="'+(H-.5)+'" stroke="rgba(0,0,0,.16)"/>';
+  a.c.forEach(function(n,i){var x=(i*bw).toFixed(1);if(n)o+='<rect x="'+x+'" y="4" width="'+Math.max(1,bw-1).toFixed(1)+'" height="'+(H-5)+'" fill="#00695c" opacity=".75"/>';
+    else if(a.iv&&a.act)o+='<rect x="'+x+'" y="'+(H-2)+'" width="'+bw.toFixed(1)+'" height="2" fill="#e5484d"/>'});
+  return '<span class="eph-arr" title="'+(a.iv?'Green: messages in that 30 min. Red line: no messages where they were expected':'Sent only when the value changes: green marks a change, empty time is expected')+'"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+o+'</svg>'+
+    '<span class="eph-arr-txt"><span class="eph-arr-t'+(a.warn?' warn':'')+'">'+a.l1+'</span>'+(a.l2?'<span class="'+(a.warn?'eph-arr-t':'eph-arr-g')+'">'+a.l2+'</span>':'')+'</span></span>'};
+/* pinned values: the age follows the scenario (periodic keys: last telemetry; on-change keys: the last change) */
+function keyAgeMin(r,k){var s=SCN[scnOf(r)];if(s.off)return s.lt;var a=arrivalOf(r,k);for(var i=a.c.length-1;i>=0;i--)if(a.c[i])return a.iv?Math.max(s.lt,Math.round((a.c.length-1-i)*30)):Math.round((a.c.length-1-i)*30+((k.length*7)%25)+3);return 1440}
+var favCardScn=favCard;favCard=function(r){var h=favCardScn(r);if(S.ent!=="device")return h;
+  h=h.replace(/(<div class="epd-row eph-fav eph-pinrow">(?:(?!<div class="epd-row)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="epd-row)[\s\S])*?<span class="epf-time)([^"]*)">([^<]*)(<\/span>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k);return a+(mn>=60?' eph-stale':'')+'">'+agoTxt(mn)+e});
+  h=h.replace(/(<div class="eph-vc eph-fav">(?:(?!<div class="eph-vc)[\s\S])*?data-fav="t\|([^"]+)"(?:(?!<div class="eph-vc)[\s\S])*?<div class="s)([^"]*)">([^<]*)(<\/div>)/g,function(m,a,k,cls,t,e){var mn=keyAgeMin(r,k);return a+(mn>=60?' stale':'')+'">'+agoTxt(mn)+e});
+  return h};
+/* outages aligned to the 30-min slots so the bars, the gap labels and the times agree */
+SCN[2].out=[[12/48,15/48]];SCN[4].out=[[10/48,11/48],[25/48,26/48],[39/48,40/48]];SCN[3].stop=1-6/48;SCN[5].out=[];
+var arrivalOfEps=arrivalOf;arrivalOf=function(r,k){var s=SCN[scnOf(r)],keep=s.out;s.out=(keep||[]).map(function(o){return [o[0]+1e-6,o[1]-1e-6]});try{return arrivalOfEps(r,k)}finally{s.out=keep}};
 
 
 /* ================================================================
