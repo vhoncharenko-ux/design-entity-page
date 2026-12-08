@@ -857,10 +857,10 @@ var headHHealth=headH;headH=function(r,page){var h=headHHealth(r,page);if(S.ent!
 var hTopBarHealth=hTopBar;hTopBar=function(){hTopBarHealth();var st=$("#epTopH");if(st&&S.ent==="device"&&V()==="h"&&S.screen==="page"&&!st.querySelector(".eph-health"))st.insertAdjacentHTML("beforeend",hHealth(rec()))};
 /* tech support: Details shows what the device gets from its profile (rule chain, queue, rules) */
 function blockEnd(h,i){var d=0,re=/<div\b|<\/div>/g,x;re.lastIndex=i;while((x=re.exec(h))){d+=x[0]==="</div>"?-1:1;if(d===0)return re.lastIndex}return -1}
-var overviewHProf=overviewH;overviewH=function(r){var h=overviewHProf(r);if(S.ent!=="device")return h;var k=h.indexOf('<span class="epd-k">Device profile');if(k<0||h.indexOf("From profile")>=0)return h;
+var overviewHProf=overviewH;overviewH=function(r){var h=overviewHProf(r);if(S.ent!=="device")return h;var k=h.indexOf('<span class="epd-k">Device profile');if(k<0||h.indexOf('<span class="epd-k">Rule chain')>=0)return h;
   var s0=h.lastIndexOf('<div class="epd-row',k),e0=blockEnd(h,s0);if(e0<0)return h;
   var al=r.kind==="energy"||r.kind==="truck"?1:0,cf=r.kind==="air"||r.p==="Smart Thermostats"?1:0;
-  var row='<div class="epd-row epd-hrow"><span class="epd-k">From profile<span class="epd-hint">Changing the profile changes these</span></span><span class="epd-v eph-fromprof">Root Rule Chain · Main queue <span class="eph-dim">· '+al+' alarm rule'+(al===1?'':'s')+' · '+cf+' calculated field'+(cf===1?'':'s')+'</span></span></div>';
+  var row='<div class="epd-row epd-hrow"><span class="epd-k">Rule chain<span class="epd-hint">Set by the device profile</span></span><span class="epd-v eph-fromprof"><a class="ep-link">Root Rule Chain</a> <span class="eph-dim">· Main queue</span></span></div>';
   return h.slice(0,e0)+row+h.slice(e0)};
 /* tech support #3: `active` is computed by the server — editing it by hand is ignored; warn before editing */
 /* #4: a chart icon next to ⋮ in Latest telemetry builds a chart for that key (today: select rows → Show on widget → pick a bundle) */
@@ -896,3 +896,24 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
     dlgOpen("Edit attribute 'active'?",'<div class="ep-warnbox">'+mi("warning")+'<div>This value is computed by the server (device activity service). A manual change is ignored and will be overwritten by the next message from the device.<br><br>To recalculate the status, change <b>inactivityTimeout</b> instead.</div></div>',dlgBtn("Cancel","close")+dlgBtn("Edit anyway","close"),"ep-dlg-small")}},true);
 /* the favourites sparkline opens the same key chart */
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-sparkbtn");if(!b)return;var row=b.closest(".eph-fav"),f=row&&row.querySelector('[data-fav^="t|"]');if(!f)return;ev.stopPropagation();dlgKChart(f.getAttribute("data-fav").slice(2))},true);
+/* 08.12 review: favourites as value cards (as the platform's Value card widget) at the top of the Overview, above Details;
+   the Name row is not repeated in Details (it is the header) unless the section is being edited */
+function vcSpark(k,act){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var W=160,H=32,K=24,a=[];
+  for(i=0;i<K;i++)a.push(Math.max(.1,Math.min(.95,(.45+.3*Math.sin(i/3+h))*.6+(((Math.sin(h*99+i*12.9898)*43758.5453)%1+1)%1)*.45)));
+  if(!act)a=a.slice(0,Math.floor(K*.6));var mx=Math.max.apply(null,a)||1,xe=((a.length-1)/(K-1)*W).toFixed(1);
+  var d=a.map(function(v,i){return (i/(K-1)*W).toFixed(1)+","+(H-2-v/mx*(H-6)).toFixed(1)}).join(" "),c=act?"#00695c":"rgba(0,0,0,.38)",f=act?"rgba(0,105,92,.1)":"rgba(0,0,0,.05)";
+  return '<svg class="eph-vcspark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><polygon points="0,'+H+' '+d+' '+xe+','+H+'" fill="'+f+'"/><polyline points="'+d+'" fill="none" stroke="'+c+'" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>'}
+favCard=function(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r);
+  var tc=f.t.map(function(k,j){var v=(tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1],m=String(v).match(/^(-?[\d.,]+)\s*(.*)$/);
+    return '<div class="eph-vc eph-fav">'+'<div class="t"><span>'+k+'</span>'+favStar("t",k,1)+'</div><div class="v">'+(m?m[1]+(m[2]?'<span class="u">'+m[2]+'</span>':''):v)+'</div>'+
+      '<div class="s'+(act?'':' stale')+'">'+(act?hAgo(j+1):"3 days ago")+'</div><button class="eph-sparkbtn eph-vcbtn" title="Show '+k+' on a chart">'+vcSpark(k,act)+'</button></div>'}).join("");
+  var ac=f.a.map(function(k){var a=at.filter(function(x){return x[0]===k})[0]||[k,"—",0];
+    return '<div class="eph-vc eph-vca eph-fav"><div class="t"><span>'+k+'</span>'+favStar("a",k,1)+'</div><div class="v sm">'+a[1]+'</div><div class="s">Attribute · updated '+(a[2]>=1440?Math.round(a[2]/1440)+" d ago":hAgo(1))+'</div></div>'}).join("");
+  var add='';
+  return '<div class="epd-sec eph-favcard eph-favcards"><div class="epd-sech"><span>Favorites</span><span class="eph-favnote2">Pinned for all '+(S.ent==="asset"?"assets":"devices")+' with profile '+(r.p||"default")+'</span><span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Latest telemetry"><span class="mdc-button__label">Pin a key</span></button></div>'+
+    '<div class="eph-vcgrid">'+tc+ac+add+'</div></div>'};
+var overviewHVC=overviewH;overviewH=function(r){var h=overviewHVC(r);if(["device","asset"].indexOf(S.ent)<0)return h;
+  var i=h.search(/<div class="epd-sec [^"]*eph-favcard/);if(i>=0){var e=blockEnd(h,i),fc=h.slice(i,e);h=h.slice(0,i)+h.slice(e);
+    if(S.screen==="page"&&h.indexOf('<div class="eph-ov">')>=0)h=h.replace('<div class="eph-ov">','<div class="eph-ov">'+fc.replace("epd-sec ","epd-sec eph-card "));else{var qa=h.indexOf('<div class="eph-qacts">');if(qa===0){var qe=blockEnd(h,0);h=h.slice(0,qe)+fc+h.slice(qe)}else h=fc+h}}
+  if(S.editSec<0&&!(typeof S.dEdit==="number")){var n=h.indexOf('<span class="epd-k">Name</span>');if(n>=0){var s0=h.lastIndexOf('<div class="epd-row',n);h=h.slice(0,s0)+h.slice(blockEnd(h,s0))}}
+  return h};

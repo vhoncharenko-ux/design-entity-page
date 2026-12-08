@@ -1595,3 +1595,21 @@ td.eg-tdact .eph-kchart{color:rgba(0,0,0,.54)}td.eg-tdact{white-space:nowrap}
 .eph-relpath .sep{color:rgba(0,0,0,.38)}
 td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons{font-size:16px;width:16px;height:16px;vertical-align:-3px;margin-right:4px;color:rgba(0,0,0,.54)}
 .epd-v.eph-fromprof{display:block!important}
+/* 08.12: favourites as value cards */
+.eph-favcards .eph-favnote2{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin-left:12px}
+.eph-vcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;padding:4px 16px 16px}
+.eph-vc{position:relative;display:flex;flex-direction:column;gap:2px;min-height:112px;padding:12px 12px 8px;border:1px solid rgba(0,0,0,.12);border-radius:8px;background:#fff;box-sizing:border-box;text-align:left;font-family:Roboto,sans-serif}
+.eph-vc .t{display:flex;align-items:center;gap:4px;font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);min-width:0}
+.eph-vc .t>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eph-vc .t .eph-star{margin:-4px -6px -4px 0}
+.eph-vc:not(:hover) .eph-star.on{opacity:.0}
+.eph-vc .v{font:400 24px/32px Roboto,sans-serif;color:rgba(0,0,0,.87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eph-vc .v.sm{font-size:18px;line-height:28px}
+.eph-vc .v .u{font-size:14px;color:rgba(0,0,0,.54);margin-left:4px}
+.eph-vc .s{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}.eph-vc .s.stale{color:#e65100}
+.eph-vc .eph-vcbtn{margin:auto -4px 0!important;padding:0!important;border:0;background:none;cursor:pointer;display:block;line-height:0}
+.eph-vcspark{width:100%;height:32px;display:block}
+.eph-vcbtn:hover .eph-vcspark{background:rgba(0,105,92,.04);border-radius:4px}
+.eph-vcadd{align-items:center;justify-content:center;flex-direction:row;gap:6px;border-style:dashed;color:rgba(0,0,0,.54);cursor:pointer;font:500 14px/20px Roboto,sans-serif}
+.eph-vcadd:hover{border-color:#00695c;color:#00695c}
+.eph-ov>.eph-favcards{margin-bottom:8px}
