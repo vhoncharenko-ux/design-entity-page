@@ -715,7 +715,7 @@ var hPageBarHead=hPageBar;hPageBar=function(){return AOV()?"":hPageBarHead()};
 var hTopBarHead=hTopBar;hTopBar=function(){hTopBarHead();var ac=$("#epTopA");if(ac&&AOV())ac.innerHTML=hDelMore()};
 function hDevConn(r){var on=!!r.st;
   return '<div class="epd-sec eph-conn"><div class="epd-sech"><span>Connection</span></div>'+
-    [["Status",hSt(on)],["Last activity",on?"2 min ago":'Nov 30, 12:32 <span class="eph-dim">– 3 days ago</span>'],["Last telemetry",on?"2 min ago":'Nov 30, 12:31 <span class="eph-dim">– 3 days ago</span>'],["Last connected",on?"Today, 09:47":"Nov 30, 08:12"],["Last disconnected",on?"Today, 09:46":"Nov 30, 12:40"],["Inactivity timeout",'10 min <span class="eph-dim">– default</span>'],
+    [["Last connected",on?"Today, 09:47":"Nov 30, 08:12"],["Last disconnected",on?"Today, 09:46":"Nov 30, 12:40"],["Inactivity timeout",'10 min <span class="eph-dim">– default</span>'],
      ["Credentials",'Access token <span class="epk-act"><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-act="Copy access token" title="Copy access token">'+mi("content_copy")+'</button></span>']]
     .map(function(x){return '<div class="epd-row"><span class="epd-k">'+x[0]+'</span><span class="epd-v">'+x[1]+'</span></div>'}).join("")+'</div>'}
 var hDetailsHead=hDetails;hDetails=function(r){var h=hDetailsHead(r);return AOV()&&S.ent==="device"?h+hDevConn(r):h};
@@ -840,3 +840,59 @@ document.addEventListener("click",function(ev){var bd=ev.target.closest&&ev.targ
   if(k==="close"||k==="save")dlgClose();else if(k==="ai")dlgAi(r);else if(k==="conn")dlgConn(r);else if(k==="del"){dlgClose();dlgToast("Prototype: the device is not deleted")}});
 document.addEventListener("input",function(ev){var d=ev.target.closest&&ev.target.closest(".ep-dlg");if(!d)return;var s=d.querySelector('[data-dlg="save"]');if(s)s.disabled=false});
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&$(".ep-dlg-bd"))dlgClose()});
+/* 08.12 review: no duplicates on device / asset Overview — Status lives in Connection, the profile in Details, so the Summary rows (panel) and
+   tiles (page) go; the customer moves to Details as "Owner: <name> (Customer)" (tech support: assigning to a customer is the owner, not a relation) */
+function cutBlock(h,i){if(i<0)return h;var d=0,re=/<div\b|<\/div>/g,x;re.lastIndex=i;while((x=re.exec(h))){d+=x[0]==="</div>"?-1:1;if(d===0)return h.slice(0,i)+h.slice(re.lastIndex)}return h}
+var overviewHDedup=overviewH;overviewH=function(r){var h=overviewHDedup(r);if(["device","asset"].indexOf(S.ent)<0)return h;
+  h=cutBlock(h,h.search(/<div class="epd-sec [^"]*"><div class="epd-sech"><span>Summary<\/span>/));h=cutBlock(h,h.indexOf('<div class="eph-stats">'));
+  var own=r.cust?r.cust+' <span class="eph-dim">(Customer)</span>':'Tenant',row='<div class="epd-row"><span class="epd-k">Owner</span><span class="epd-v">'+own+'</span></div>';
+  var c=h.indexOf('<span class="epd-k">Created</span>');if(c>=0&&h.indexOf('<span class="epd-k">Owner</span>')<0){var s=h.lastIndexOf('<div class="epd-row',c);if(s>=0)h=h.slice(0,s)+row+h.slice(s)}
+  return h};
+/* 08.12 (tech support #1): device health in the header — status + last activity (any message, incl. keepalive) + last telemetry (newest key timestamp).
+   Together they show "connected but sends no data". The Connection block keeps the rest (connect / disconnect, timeout, credentials). */
+function hHealth(r){if(S.ent!=="device")return "";var on=r.st!==0,nodata=on&&r.kind==="gw";
+  var la=on?"2 min ago":"3 days ago",lt=on?(nodata?"1 h ago":"2 min ago"):"3 days ago";
+  return '<span class="eph-health"><span>Last activity <b'+(on?'':' class="warn"')+'>'+la+'</b></span><span class="sep">·</span><span>Last telemetry <b'+(on&&!nodata?'':' class="warn"')+'>'+lt+'</b></span>'+(nodata?'<span class="eph-hwarn" title="The device is connected (keepalive) but has not sent telemetry for 1 h">'+mi("warning")+'Connected, no data</span>':'')+'</span>'}
+var headHHealth=headH;headH=function(r,page){var h=headHHealth(r,page);if(S.ent!=="device"||!h)return h;return h.replace(/<span class="epd-sub">[^<]*<\/span>/,'<span class="epd-sub">'+hHealth(r)+'</span>')};
+var hTopBarHealth=hTopBar;hTopBar=function(){hTopBarHealth();var st=$("#epTopH");if(st&&S.ent==="device"&&V()==="h"&&S.screen==="page"&&!st.querySelector(".eph-health"))st.insertAdjacentHTML("beforeend",hHealth(rec()))};
+/* tech support: Details shows what the device gets from its profile (rule chain, queue, rules) */
+function blockEnd(h,i){var d=0,re=/<div\b|<\/div>/g,x;re.lastIndex=i;while((x=re.exec(h))){d+=x[0]==="</div>"?-1:1;if(d===0)return re.lastIndex}return -1}
+var overviewHProf=overviewH;overviewH=function(r){var h=overviewHProf(r);if(S.ent!=="device")return h;var k=h.indexOf('<span class="epd-k">Device profile');if(k<0||h.indexOf("From profile")>=0)return h;
+  var s0=h.lastIndexOf('<div class="epd-row',k),e0=blockEnd(h,s0);if(e0<0)return h;
+  var al=r.kind==="energy"||r.kind==="truck"?1:0,cf=r.kind==="air"||r.p==="Smart Thermostats"?1:0;
+  var row='<div class="epd-row epd-hrow"><span class="epd-k">From profile<span class="epd-hint">Changing the profile changes these</span></span><span class="epd-v eph-fromprof">Root Rule Chain · Main queue <span class="eph-dim">· '+al+' alarm rule'+(al===1?'':'s')+' · '+cf+' calculated field'+(cf===1?'':'s')+'</span></span></div>';
+  return h.slice(0,e0)+row+h.slice(e0)};
+/* tech support #3: `active` is computed by the server — editing it by hand is ignored; warn before editing */
+/* #4: a chart icon next to ⋮ in Latest telemetry builds a chart for that key (today: select rows → Show on widget → pick a bundle) */
+/* #7: Relations — both directions at once and the hierarchy path, instead of the From / To dropdown */
+var tabDemoRel=tabDemo;tabDemo=function(name,r){var T=name.toLowerCase();
+  if(T==="relations"&&V()==="h"&&["device","asset"].indexOf(S.ent)>=0)return relTab(r);
+  var h=tabDemoRel(name,r);if(V()!=="h"||S.ent!=="device")return h;
+  if(T==="attributes")h=h.replace(/(<\/button>active<\/td><td>)(true|false)(<\/td><td class="eg-tdact">)/,function(_,a,v,b){return a+v+'<span class="eph-sys" title="Computed by the server">'+mi("lock")+'Computed by the server</span>'+b.replace('<td class="eg-tdact">','<td class="eg-tdact" data-activewarn>')});
+  if(T==="latest telemetry")h=h.replace(/<\/button>([A-Za-z0-9_]+)<\/td>([\s\S]*?)<td class="eg-tdact">/g,function(m,k,mid){return '</button>'+k+'</td>'+mid+'<td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart" data-kchart="'+k+'" title="Show '+k+' on a chart">'+mi("show_chart")+'</button>'});
+  return h};
+function relTab(r){var up=[],down=[],path=[];
+  if(S.ent==="device"){var lb=r.lbl||"Room 101";path=/^Floor/.test(lb)?["Building A",lb]:["Building A","Floor 2",lb];up=[["Contains","Asset",r.lbl||"Room 101"]];if(r.kind!=="gw")up.push(["Manages","Asset","HVAC line 1"]);if(r.gw)down=[["Created","Device","Thermostat T-101"],["Created","Device","AM308 Room 101"]]}
+  else{path=["Building A","Floor 2"];up=[["Contains","Asset","Floor 2"]];down=[["Contains","Device","AM308 Room 101"],["Contains","Device","Thermostat T-101"]]}
+  var rows=up.map(function(x){return [mi("north")+'Parent',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}).concat(down.map(function(x){return [mi("south")+'Child',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}));
+  var tr=rows.map(function(x){return '<tr><td class="eg-tdcb"><span class="eg-tdbox"></span></td>'+x.map(function(c,i){return '<td'+(i===0?' class="eph-rdir"':'')+'>'+c+'</td>'}).join("")+'<td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="More">'+mi("more_vert")+'</button></td></tr>'}).join("");
+  return '<div class="eph-relpath">'+mi("account_tree")+path.map(function(p){return '<a class="ep-link">'+p+'</a>'}).join('<span class="sep">›</span>')+'<span class="sep">›</span><b>'+r.n+'</b>'+(down.length?'<span class="sep">›</span><span class="eph-dim">'+down.length+' children</span>':'')+'</div>'+
+    '<div class="eg-tdframe"><div class="eg-tdhead"><label class="eg-search eg-tsearch eg-tdsearch">'+mi("search")+'<input placeholder="Search relations"></label><span class="flex-1"></span>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Add relation">'+mi("add")+'</button><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Refresh">'+mi("refresh")+'</button></div>'+
+    (tr?'<div class="eg-tdtbl"><table><thead><tr><th class="eg-tdcb"><span class="eg-tdbox"></span></th><th>Direction</th><th>Type</th><th>Entity type</th><th>Entity name</th><th></th></tr></thead><tbody>'+tr+'</tbody></table></div>':'<div class="eg-tdempty">No relations</div>')+
+    '<div class="eg-tdfoot">1 – '+rows.length+' of '+rows.length+'</div></div>'}
+function kChart(k,tw){var r=rec(),act=r.st!==0,N={"1 h":60,"24 h":96,"7 d":84}[tw],W=720,H=220,L=40,B=24,h0=0;for(var i=0;i<k.length;i++)h0=(h0*31+k.charCodeAt(i))%9973;
+  var pts=[],stop=act?N:Math.round(N*.6);for(i=0;i<stop;i++){var v=.5+.25*Math.sin(i/6+h0)+.12*Math.sin(i/1.7+h0*2)+.05*Math.sin(i*1.3);pts.push([L+i*(W-L-8)/(N-1),10+(1-v)*(H-B-20)])}
+  var d=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "),grid="";for(i=0;i<=4;i++){var y=10+i*(H-B-20)/4;grid+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(0,0,0,.08)"/>'}
+  var lbl={"1 h":["10:00","10:30","now"],"24 h":["Dec 7, 10:00","22:00","now"],"7 d":["Dec 1","Dec 4","now"]}[tw];
+  return '<svg viewBox="0 0 '+W+' '+H+'" class="eph-kchart-svg">'+grid+'<polygon points="'+L+','+(H-B-10)+' '+d+' '+pts[pts.length-1][0].toFixed(1)+','+(H-B-10)+'" fill="'+(act?'rgba(0,105,92,.08)':'rgba(0,0,0,.05)')+'"/><polyline points="'+d+'" fill="none" stroke="'+(act?'#00695c':'rgba(0,0,0,.38)')+'" stroke-width="1.6"/>'+
+    '<text x="'+L+'" y="'+(H-6)+'" class="ax">'+lbl[0]+'</text><text x="'+((W+L)/2)+'" y="'+(H-6)+'" class="ax" text-anchor="middle">'+lbl[1]+'</text><text x="'+(W-8)+'" y="'+(H-6)+'" class="ax" text-anchor="end">'+lbl[2]+'</text></svg>'}
+function dlgKChart(k,tw){tw=tw||"24 h";var r=rec(),v=(telOf(r).filter(function(x){return x[0]===k})[0]||[k,"—"])[1];
+  dlgOpen(k,'<div class="eph-kchead"><span class="v">'+v+'</span><span class="eph-dim">'+(r.st!==0?'Updated 2 min ago':'Last value 3 days ago')+'</span><span class="flex-1"></span>'+dlgToggle("ktw",["1 h","24 h","7 d"],tw)+'</div>'+kChart(k,tw),
+    '<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close">'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart");$(".ep-dlg").setAttribute("data-k",k)}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-kchart]");if(b){ev.stopPropagation();ev.preventDefault();dlgKChart(b.getAttribute("data-kchart"));return}
+  var s=ev.target.closest&&ev.target.closest('[data-dlgset^="ktw|"]');if(s){ev.stopPropagation();dlgKChart($(".ep-dlg").getAttribute("data-k"),s.getAttribute("data-dlgset").split("|")[1]);return}
+  var a=ev.target.closest&&ev.target.closest("[data-activewarn] button");if(a){ev.stopPropagation();ev.preventDefault();
+    dlgOpen("Edit attribute 'active'?",'<div class="ep-warnbox">'+mi("warning")+'<div>This value is computed by the server (device activity service). A manual change is ignored and will be overwritten by the next message from the device.<br><br>To recalculate the status, change <b>inactivityTimeout</b> instead.</div></div>',dlgBtn("Cancel","close")+dlgBtn("Edit anyway","close"),"ep-dlg-small")}},true);
+/* the favourites sparkline opens the same key chart */
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-sparkbtn");if(!b)return;var row=b.closest(".eph-fav"),f=row&&row.querySelector('[data-fav^="t|"]');if(!f)return;ev.stopPropagation();dlgKChart(f.getAttribute("data-fav").slice(2))},true);
