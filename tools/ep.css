@@ -1855,3 +1855,5 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-pinh .tb-toggle-header.eph-tlw{flex:none;margin-left:auto}
 .eph-pinh .tb-toggle-header.eph-tlw+.eph-cacts{margin-left:12px}
 .eph-tl-axis .l{min-height:0}
+/* attributes set apart a little from the rows above */
+.eph-tl .eph-tl-sub+.eph-tl-attr{margin-top:16px;border-top:1px solid rgba(0,0,0,.06)}
