@@ -1022,3 +1022,46 @@ var overviewHEmpty=overviewH;overviewH=function(r){var h=overviewHEmpty(r);retur
 var connBucketsBin=connBuckets;connBuckets=function(g,tw,fmt){return connBucketsBin(g,tw,fmt).replace(/class="part" title="([^"]*?) · (\d+)% inactive"/g,'class="off" title="$1 · Inactive $2% of the slot"')};
 /* cards variant follows the same rule: no chart for booleans, strings, coordinates, set-points */
 var vcSeriesK=vcSeries;vcSeries=function(k,v,act){return keyCharts(k,v)?vcSeriesK(k,v,act):null};
+/* 08.12 review: cards grid — all in one row when the width allows, otherwise 2 per row (4 → 2×2, never 3 + 1) */
+var favCardGrid=favCard;favCard=function(r){var h=favCardGrid(r);
+  return h.replace(/<div class="eph-vcgrid ([^"]*)">([\s\S]*?)<\/div><\/div>(?=<\/div>|<div class="eph-pinsec">)/g,function(m,cls,inner){return m});};
+var favCardGrid2=favCard;favCard=function(r){var h=favCardGrid2(r),out="",i=0,re=/<div class="eph-vcgrid ([^"]*)">/g,x;
+  while((x=re.exec(h))){var s0=x.index,e0=blockEnd(h,s0),blk=h.slice(s0,e0),n=(blk.match(/class="eph-vc /g)||[]).length;out+=h.slice(i,s0)+blk.replace('class="eph-vcgrid '+x[1]+'"','class="eph-vcgrid '+x[1]+' eph-n'+Math.min(n,4)+'"');i=e0;re.lastIndex=e0}
+  return out+h.slice(i)};
+/* 08.12 review: one clean version of the pinned sections.
+   Values of keys that only exist in the stress-test table take the base key's value; a key with no data shows an empty chart ("No data in the last 24 h") */
+function baseKey(k){return k.replace(/(_with_a_long_key_name)?_\d+$/,"")}
+function telValue(r,k){var t=telOf(r),f=t.filter(function(x){return x[0]===k})[0]||t.filter(function(x){return x[0]===baseKey(k)})[0];return f?f[1]:null}
+function attrValue(r,k){var a=attrsOf(r),f=a.filter(function(x){return x[0]===k})[0]||a.filter(function(x){return x[0]===baseKey(k)})[0];return f||[k,null,0]}
+function emptySpark(){return '<svg class="eg-spark eph-spark" width="48" height="24"><line x1="0" x2="48" y1="21" y2="21" stroke="rgba(0,0,0,.24)" stroke-dasharray="2 2"/></svg>'}
+function emptyChart(){return '<div class="eph-vchart eph-vchart-empty"><div class="yl"><span></span><span></span></div><div class="pl"><div class="eph-nochart">No data in the last 24 h</div><div class="xl"><span>24 h ago</span><span>12 h</span><span>now</span></div></div></div>'}
+favCard=function(r){var f=favOf(r),act=r.st!==0,cards=(S.pinv||"rows")==="cards";
+  var age=function(j){return act?hAgo(j+1):"3 days ago"},upd=function(m){return m>=1440?Math.round(m/1440)+" d ago":hAgo(1)};
+  var head=function(t,tab,note){return '<div class="epd-sech eph-pinh"><span>'+t+'</span>'+(note?'<span class="eph-favnote2">'+note+'</span>':'')+'<span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="'+tab+'"><span class="mdc-button__label">View all</span></button></div>'};
+  var grid=function(cls,items){var n=Math.min(items.length,4);return '<div class="eph-vcgrid '+cls+' eph-n'+n+'">'+items.join("")+'</div>'};
+  var T=f.t.map(function(k,j){var v=telValue(r,k),has=v!=null,ch=has?keyCharts(k,v):true,val=has?v:"—";
+    if(cards){var m=String(val).match(/^(-?[\d.,]+)\s*(.*)$/);
+      return '<div class="eph-vc eph-fav"><div class="t"><span>'+k+'</span>'+favStar("t",k,1)+'</div><div class="v">'+(m?m[1]+(m[2]?'<span class="u">'+m[2]+'</span>':''):val)+'</div><div class="s'+(act&&has?'':' stale')+'">'+(has?age(j):"No data")+'</div>'+
+        (ch?'<button class="eph-sparkbtn eph-vcbtn eph-vcchart" title="Open the '+k+' chart">'+(has?vcChart(k,v,act):emptyChart())+'</button>':'')+'</div>'}
+    return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+favStar("t",k,1)+k+'</span><span class="epd-v">'+(ch?'<button class="eph-sparkbtn" title="'+(has?'Open the '+k+' chart':'No data in the last 24 h')+'">'+(has?favSpark(k,act):emptySpark())+'</button>':'')+val+'<span class="epf-time'+(act&&has?'':' eph-stale')+'">'+(has?age(j):"No data")+'</span></span></div>'});
+  var A=f.a.map(function(k){var a=attrValue(r,k),val=a[1]==null?"—":a[1];
+    if(cards)return '<div class="eph-vc eph-vca eph-fav"><div class="t"><span>'+k+'</span>'+favStar("a",k,1)+'</div><div class="v sm">'+val+'</div><div class="s">'+(a[1]==null?"No value":"Updated "+upd(a[2]))+'</div></div>';
+    return '<div class="epd-row eph-fav eph-pinrow"><span class="epd-k">'+favStar("a",k,1)+k+'</span><span class="epd-v">'+val+'<span class="epf-time">'+(a[1]==null?"No value":"Updated "+upd(a[2]))+'</span></span></div>'});
+  if(!T.length&&!A.length)return "";var note='Pinned for all '+(S.ent==="asset"?"assets":"devices")+' with profile '+(r.p||"default");
+  var secT=T.length?'<div class="eph-pinsec">'+head("Telemetry","Latest telemetry",note)+(cards?grid("eph-vcgrid-t",T):T.join(""))+'</div>':'';
+  var secA=A.length?'<div class="eph-pinsec">'+head("Attributes","Attributes",T.length?"":note)+(cards?grid("eph-vcgrid-a",A):A.join(""))+'</div>':'';
+  return '<div class="epd-sec eph-favcard eph-pinwrap'+(cards?' eph-pincards':' eph-pinrows')+'">'+secT+secA+'</div>'};
+/* 08.12 review (from the Edge management prototype): pinned charts and the connectivity bars load — a spinner each (0.15–0.9 s),
+   then the line and area sweep in from the left and the status bars grow one after another */
+(function(){var Q=[],last="",E="cubic-bezier(.4,0,.2,1)";
+  function sweep(el){[].forEach.call(el.querySelectorAll("polyline,polygon"),function(p){try{p.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:700,easing:E})}catch(e){}});
+    [].forEach.call(el.querySelectorAll(".dot"),function(d){try{d.animate([{opacity:0,transform:"scale(.4)"},{opacity:0,offset:.7},{opacity:1,transform:"scale(1)"}],{duration:900,easing:E})}catch(e){}})}
+  function grow(t){var b=t.querySelectorAll("i"),n=b.length;[].forEach.call(b,function(el,k){el.style.transformOrigin="50% 100%";try{el.animate([{transform:"scaleY(0)"},{transform:"scaleY(1)"}],{duration:260,delay:k/n*520,easing:E,fill:"backwards"})}catch(e){}})}
+  function run(){Q.forEach(clearTimeout);Q=[];
+    $$(".eph-pinwrap .eph-sparkbtn,.eph-cbar-t").filter(function(w){return w.offsetParent}).forEach(function(w){w.classList.add("ep-wl","ep-wlc");
+      Q.push(setTimeout(function(){w.classList.remove("ep-wl","ep-wlc");if(w.classList.contains("eph-cbar-t"))grow(w);else sweep(w)},150+Math.round(Math.random()*750)))})}
+  var sh=show;show=function(){var x=sh.apply(this,arguments);try{if(V()==="h"&&S.gtab==="Overview"){var k=[S.ent,S.row,S.screen,S.pinv].join("|");if(k!==last){last=k;setTimeout(run,0)}}else last=""}catch(e){}return x};
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-cbar [data-dlgset^="ctw|"]');if(b)setTimeout(function(){$$(".eph-cbar-t").forEach(grow)},0)});
+})();
+/* attributes that hold a time (…Time, epoch ms) read as a date */
+var attrValueTs=attrValue;attrValue=function(r,k){var a=attrValueTs(r,k);if(/Time$/.test(k)&&/^\d{13}$/.test(String(a[1]))){var d=new Date(+a[1]);a=[a[0],d.toLocaleString("en-US",{month:"short",day:"numeric"})+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),a[2]]}return a};
