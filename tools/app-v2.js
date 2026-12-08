@@ -1371,7 +1371,8 @@ function tlAlarm(r){var A=alarmsOf24(r),R=alRules(r).filter(function(x){return A
     var val=act?'<b class="al" style="--c:'+sv[2]+'">Active</b><small>since '+alStart(act)+'</small>':last?'<b class="none">Cleared</b><small>at '+(tAt(last.b).getDate()!==NOW.getDate()?"Yesterday, ":"")+hhmm(last.b)+(X.length>1?' · '+X.length+' times':'')+'</small>':'<b class="none">—</b><small>none in 24 h</small>';
     return '<div class="eph-tl-lane eph-tl-alarms" data-al="'+q(X.map(function(x){return [x.a,x.b==null?"":x.b,x.n,x.sev].join("~")}).join("|"))+'"><span class="l" title="'+q(rule[0])+'">'+rule[0]+'<small><span class="eg-tdchip eg-td-'+rule[1]+'">'+sv[0]+'</span></small></span><div class="pl">'+bars+'</div><span class="r">'+val+'</span></div>'}).join("")}
 var favCardAL=favCard;favCard=function(r){var h=favCardAL(r);if((S.pinv||"plain")!=="timeline"||!h||S.ent!=="device")return h;
-  var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(i<0)return h;var e=blockEnd(h,i);return h.slice(0,e)+tlAlarm(r)+h.slice(e)};
+  /* telemetry first, then alarms, then attributes */
+  var e=h.indexOf('<div class="eph-tl-sub">Attributes</div>');if(e<0)e=h.indexOf('<i class="eph-tl-cursor"></i>');if(e<0)return h;return h.slice(0,e)+tlAlarm(r)+h.slice(e)};
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;
   var pl=tl.querySelector(".eph-tl-lane .pl"),rc=pl.getBoundingClientRect(),f=(ev.clientX-rc.left)/rc.width;if(f<0||f>1)return;
   tl.querySelectorAll(".eph-tl-alarms").forEach(function(l){var b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(b.dataset.cv==null){b.dataset.cv=b.outerHTML;sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}
@@ -1387,7 +1388,7 @@ var favCardLT=favCard;favCard=function(r){var h=favCardLT(r);if(!h||h.indexOf("e
 var favCardCol=favCard;favCard=function(r){var h=favCardCol(r);if(!h||h.indexOf('eph-tl-off')<0)return h;
   var bands="";h=h.replace(/<u class="eph-tl-off" style="([^"]*)"><\/u>/g,function(m,st){if(bands.indexOf(st)<0)bands+='<u style="'+st+'"></u>';return ""});
   /* only the telemetry rows get it (alarms and attributes don't) */
-  var T='<div class="eph-tl-sub">Telemetry</div>',i=h.indexOf(T);if(i<0)return h;var e=i+T.length,c=h.indexOf('<div class="eph-tl-sub">Attributes</div>',e);if(c<0)c=h.indexOf('<i class="eph-tl-cursor"></i>',e);if(c<0)return h;
+  var T='<div class="eph-tl-sub">Telemetry</div>',i=h.indexOf(T);if(i<0)return h;var e=i+T.length,c=h.indexOf('<div class="eph-tl-sub">Alarms</div>',e);if(c<0)c=h.indexOf('<div class="eph-tl-sub">Attributes</div>',e);if(c<0)c=h.indexOf('<i class="eph-tl-cursor"></i>',e);if(c<0)return h;
   return h.slice(0,e)+'<div class="eph-tl-body"><div class="eph-tl-offs">'+bands+'</div>'+h.slice(e,c)+'</div>'+h.slice(c)};
 /* 08.12 review: severity under the rule name as in the Alarms table cell (bold, its colour, same size); bars in the same colours;
    an icon in front of each telemetry key (timeline) and attribute (label) */
