@@ -1179,7 +1179,10 @@ function tlLane(r,k){var a=arrivalOf(r,k),N=a.c.length,v=telValue(r,k),num=v!=nu
 function tlConn(r){var g=connSegs(r,"24 h");return '<div class="eph-tl-lane eph-tl-conn"><span class="l">Connection</span><div class="pl">'+g.map(function(x){return '<em class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%"></em>'}).join("")+'</div><span class="r"><b class="'+(r.st!==0?'ok':'off')+'">'+(r.st!==0?'Active':'Inactive')+'</b></span></div>'}
 function tlAxis(){var t="";for(var hh=4;hh<24;hh+=4){var d=tAt(hh/24),lbl=String(d.getHours()).padStart(2,"0")+":00";if(d.getHours()===0)lbl=d.toLocaleString("en-US",{month:"short",day:"numeric"});t+='<span style="left:'+(hh/24*100)+'%">'+lbl+'</span>'}
   return '<div class="eph-tl-axis"><span class="l"></span><div class="pl">'+t+'<span class="now" style="left:100%">now</span><span class="cur"></span></div><span class="r"></span></div>'}
-var favCardTL=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")return favCardTL(r);var keep=S.pinv;S.pinv="rows";var h=favCardTL(r);S.pinv=keep;if(!h)return h;
+var favCardTL=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")return favCardTL(r);var keep=S.pinv;S.pinv="rows";var h=favCardTL(r);S.pinv=keep;
+  /* nothing pinned: a device still gets the timeline with Connection and Alarms */
+  if(!h&&S.ent==="device")h='<div class="epd-sec eph-favcard eph-pinwrap eph-pinrows"><div class="eph-pinsec"><div class="epd-sech eph-pinh"><span>Telemetry</span><span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Latest telemetry"><span class="mdc-button__label">View all</span></button></div></div></div>';
+  if(!h)return h;
   h=h.replace('eph-pinrows','eph-pinrows eph-pin-timeline');var i=h.indexOf('<span>Telemetry</span>');if(i<0)return h;
   var s0=h.lastIndexOf('<div class="eph-pinsec">',i),e0=blockEnd(h,s0),hd=h.indexOf('<div class="epd-sech eph-pinh">',s0),he=blockEnd(h,hd);
   var keys=favOf(r).t,tl='<div class="eph-tl">'+tlAxis()+tlConn(r)+keys.map(function(k){return tlLane(r,k)}).join("")+'<i class="eph-tl-cursor"></i></div>';
