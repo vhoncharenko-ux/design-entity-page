@@ -1282,3 +1282,42 @@ var tlLaneUnit=tlLane;tlLane=function(r,k){var h=tlLaneUnit(r,k);
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");$$(".eph-tl.hovering").forEach(function(x){if(x!==tl)x.classList.remove("hovering")});if(!tl)return;
   var pl=tl.querySelector(".eph-tl-lane .pl"),rc=pl&&pl.getBoundingClientRect();if(!rc)return;var f=(ev.clientX-rc.left)/rc.width;tl.classList.toggle("hovering",f>=0&&f<=1)});
 document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))tl.classList.remove("hovering")});
+/* 08.12 review: no plaque — the hovered value and its time replace the current value on the right of each lane (the Connection lane shows the status at
+   that moment); back to the current values when the cursor leaves */
+var tlHoverTip=tlHover;tlHover=function(l,f){tlHoverTip(l,f);var tip=l.querySelector(".eph-tl-tip");if(tip)tip.style.display="none";
+  var b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(!b)return;if(b.dataset.cv==null){b.dataset.cv=b.innerHTML;if(sm){sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}}
+  var raw=l.getAttribute("data-pts"),P=raw?raw.split("|").map(function(x){var a=x.split("~");return {f:+a[0],v:a[1]}}):[],last=null;P.forEach(function(p){if(p.f<=f+1/1440)last=p});
+  l.classList.add("eph-tl-at");if(!last){b.innerHTML="—";if(sm){sm.textContent="no data before";sm.className=""}return}
+  var d=tAt(last.f),t=(d.getDate()!==NOW.getDate()?"Yesterday, ":"")+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");b.innerHTML=last.v;if(sm){sm.textContent=t;sm.className=""}};
+function tlRestore(tl){tl.querySelectorAll(".eph-tl-lane").forEach(function(l){l.classList.remove("eph-tl-at");var b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(b&&b.dataset.cv!=null){b.innerHTML=b.dataset.cv;delete b.dataset.cv}if(sm&&sm.dataset.cv!=null){sm.innerHTML=sm.dataset.cv;sm.className=sm.dataset.cc;delete sm.dataset.cv;delete sm.dataset.cc}})}
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var pl=tl.querySelector(".eph-tl-lane .pl"),rc=pl.getBoundingClientRect(),f=(ev.clientX-rc.left)/rc.width;
+  var cn=tl.querySelector(".eph-tl-conn .r b");if(f<0||f>1){tlRestore(tl);if(cn&&cn.dataset.cv!=null){cn.outerHTML=cn.dataset.cv}return}
+  if(cn){if(cn.dataset.cv==null)cn.dataset.cv=cn.outerHTML;var ems=[].slice.call(tl.querySelectorAll(".eph-tl-conn .pl em")),on=true;ems.forEach(function(e){var a=parseFloat(e.style.left)/100,w=parseFloat(e.style.width)/100;if(f>=a&&f<=a+w)on=e.classList.contains("on")});
+    cn.textContent=on?"Active":"Inactive";cn.className=on?"ok":"off"}});
+document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl||tl.contains(ev.relatedTarget))return;tlRestore(tl);var cn=tl.querySelector(".eph-tl-conn .r b");if(cn&&cn.dataset.cv!=null)cn.outerHTML=cn.dataset.cv});
+/* fix: the Connection lane status restores by text and class (no outerHTML swaps) */
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var cn=tl.querySelectorAll(".eph-tl-conn .r b");if(cn.length>1)for(var i=1;i<cn.length;i++)cn[i].remove()},true);
+/* 08.12 review: attributes in the Timeline too — an attribute keeps one value since its last update: a flat line from that moment (or across the whole
+   window when it was updated earlier), a point where it changed inside the window; the separate Attributes section is not shown in this variant */
+function tlAttrLane(r,k){var a=attrValue(r,k),val=a[1]==null?"—":a[1],m=a[2],f=m<1440?1-m/1440:0,inside=m<1440,y=14;
+  var line=a[1]==null?'':'<svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="'+(f*100).toFixed(2)+','+y+' 100,'+y+'"/></svg>'+(inside?'<i style="left:'+(f*100).toFixed(2)+'%;top:50%"></i>':'');
+  var d=tAt(f),since=inside?fmtT(d):(m>=1440?Math.round(m/1440)+" d ago":"");
+  return '<div class="eph-tl-lane eph-tl-attr" data-pts="'+q(a[1]==null?"":(inside?f:0).toFixed(5)+"~"+val+"~"+(f*100).toFixed(2)+"~50")+'"><span class="l" title="'+q(k)+'">'+k+'<small>attribute</small></span><div class="pl"><i class="eph-tl-hov"></i><span class="eph-tl-tip"></span>'+
+    (a[1]==null?'<span class="eph-tl-none">No value</span>':line)+'</div><span class="r"><b>'+val+'</b><small>'+(a[1]==null?"":"updated "+(inside?agoTxt(m):since))+'</small></span></div>'}
+var favCardTLA=favCard;favCard=function(r){var h=favCardTLA(r);if((S.pinv||"plain")!=="timeline"||!h)return h;var A=favOf(r).a;
+  /* drop the separate Attributes section, add attribute lanes under the telemetry lanes */
+  var i=h.indexOf('<span>Attributes</span>');if(i>=0){var s0=h.lastIndexOf('<div class="eph-pinsec">',i);h=h.slice(0,s0)+h.slice(blockEnd(h,s0))}
+  if(!A.length)return h;var lanes='<div class="eph-tl-sub">Attributes</div>'+A.map(function(k){return tlAttrLane(r,k)}).join("");
+  if(h.indexOf('<i class="eph-tl-cursor"></i>')>=0)return h.replace('<i class="eph-tl-cursor"></i>',lanes+'<i class="eph-tl-cursor"></i>');
+  return h};
+/* 08.12 review: in the Timeline variant the section is "Connection & data": the Connection block below goes away (its lane is here) and its actions
+   (Check connectivity, Credentials) sit in this header */
+var favCardCD=favCard;favCard=function(r){var h=favCardCD(r);if((S.pinv||"plain")!=="timeline"||!h||S.ent!=="device")return h;
+  var i=h.indexOf('<span>Telemetry</span>');if(i<0)return h;var hd=h.lastIndexOf('<div class="epd-sech eph-pinh">',i),he=blockEnd(h,hd),head=h.slice(hd,he);
+  var acts=['Check connectivity','Manage credentials'].map(hActBtn).join("");
+  head=head.replace('<span>Telemetry</span>','<span>Connection &amp; data</span>').replace(/<button class="mdc-button epd-edit"[\s\S]*?<\/button>/,'<span class="eph-cacts">'+acts+'</span>');
+  return h.slice(0,hd)+head+h.slice(he)};
+/* the same actions are not repeated at the top of the Overview */
+var overviewHCD=overviewH;overviewH=function(r){var h=overviewHCD(r);if((S.pinv||"plain")!=="timeline"||S.ent!=="device"||h.indexOf("Connection &amp; data")<0)return h;
+  var c=h.indexOf('<span>Connection</span>');if(c>=0){var s0=Math.max(h.lastIndexOf('<div class="epd-sec"',c),h.lastIndexOf('<div class="epd-sec ',c));if(s0>=0)h=h.slice(0,s0)+h.slice(blockEnd(h,s0))}
+  return h};
