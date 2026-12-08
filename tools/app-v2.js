@@ -1077,3 +1077,7 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
 /* about half of the profiles have nothing pinned (no Telemetry / Attributes sections at all) */
 favDef=function(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map(function(x){return x[0]}).filter(function(k){return !/^(active|last\w*Time)$/.test(k)});
   var n={thermo:[2,1],energy:[0,0],air:[1,2],gw:[0,0],truck:[0,0],room:[0,0],tank:[2,1]}[r.kind]||[0,0];return {t:t.slice(0,n[0]),a:a.slice(0,n[1])}};
+/* 08.12 review: no Recent activity and no Active alarms cards on the device / asset Overview */
+var overviewHNoAct=overviewH;overviewH=function(r){var h=overviewHNoAct(r);if(["device","asset"].indexOf(S.ent)<0)return h;
+  ["Recent activity","Active alarms"].forEach(function(t){var i;while((i=h.indexOf('<span>'+t+'</span>'))>=0){var s0=Math.max(h.lastIndexOf('<div class="epd-sec"',i),h.lastIndexOf('<div class="epd-sec ',i));if(s0<0)break;h=h.slice(0,s0)+h.slice(blockEnd(h,s0))}});
+  return h.replace('<div class="eph-grid"></div>','')};
