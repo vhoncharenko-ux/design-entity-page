@@ -715,7 +715,7 @@ var hPageBarHead=hPageBar;hPageBar=function(){return AOV()?"":hPageBarHead()};
 var hTopBarHead=hTopBar;hTopBar=function(){hTopBarHead();var ac=$("#epTopA");if(ac&&AOV())ac.innerHTML=hDelMore()};
 function hDevConn(r){var on=!!r.st;
   return '<div class="epd-sec eph-conn"><div class="epd-sech"><span>Connection</span></div>'+
-    [["Status",hSt(on)],["Last activity",on?"2 min ago":'Nov 30, 12:32 <span class="eph-dim">– 3 days ago</span>'],["Last connected",on?"Today, 09:47":"Nov 30, 08:12"],["Last disconnected",on?"Today, 09:46":"Nov 30, 12:40"],["Inactivity timeout",'10 min <span class="eph-dim">– default</span>'],
+    [["Status",hSt(on)],["Last activity",on?"2 min ago":'Nov 30, 12:32 <span class="eph-dim">– 3 days ago</span>'],["Last telemetry",on?"2 min ago":'Nov 30, 12:31 <span class="eph-dim">– 3 days ago</span>'],["Last connected",on?"Today, 09:47":"Nov 30, 08:12"],["Last disconnected",on?"Today, 09:46":"Nov 30, 12:40"],["Inactivity timeout",'10 min <span class="eph-dim">– default</span>'],
      ["Credentials",'Access token <span class="epk-act"><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-act="Copy access token" title="Copy access token">'+mi("content_copy")+'</button></span>']]
     .map(function(x){return '<div class="epd-row"><span class="epd-k">'+x[0]+'</span><span class="epd-v">'+x[1]+'</span></div>'}).join("")+'</div>'}
 var hDetailsHead=hDetails;hDetails=function(r){var h=hDetailsHead(r);return AOV()&&S.ent==="device"?h+hDevConn(r):h};
@@ -771,7 +771,72 @@ var tdSelPlat=tdSel;tdSel=function(fr){tdSelPlat(fr);var bar=fr.querySelector(".
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-favsel]");if(!b)return;ev.stopPropagation();ev.preventDefault();var kind=b.getAttribute("data-favsel"),fr=b.closest(".eg-tdframe"),r=rec(),f=favOf(r),c={t:f.t.slice(),a:f.a.slice()};
   fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(s){var k=s.getAttribute("data-fav").split("|").slice(1).join("|");if(c[kind].indexOf(k)<0)c[kind].push(k)});S.fav=S.fav||{};S.fav[favKey(r)]=c;save();show()},true);
 /* favourites: a 24 h sparkline per pinned telemetry key (few keys → charts make sense, unlike 20 mini-charts for every key) */
-function favSpark(k,act){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;var N=24,pts=[],stop=act?N:Math.round(N*.35);
-  for(i=0;i<stop;i++){var v=.5+.3*Math.sin(i/3+h)+.15*Math.sin(i/1.3+h*2);pts.push((i*(96/(N-1))).toFixed(1)+","+(22-v*18).toFixed(1))}
-  return '<svg class="eph-spark" viewBox="0 0 96 24" width="96" height="24"><polyline points="'+pts.join(" ")+'" fill="none" stroke="'+(act?'#00695c':'rgba(0,0,0,.38)')+'" stroke-width="1.4"/>'+(act?'':'<line x1="'+((stop-1)*96/(N-1)).toFixed(1)+'" x2="96" y1="23" y2="23" stroke="rgba(0,0,0,.24)" stroke-dasharray="2 2"/>')+'</svg>'}
-var favCardSpark=favCard;favCard=function(r){var act=r.st!==0;return favCardSpark(r).replace(/<span class="epd-k">(<button[^>]*data-fav="t\|([^"]+)"[\s\S]*?)<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist" title="Show history">[\s\S]*?<\/button>/g,function(m0,a,k){return m0.replace(/<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist"[\s\S]*?<\/button>$/,'<button class="eph-sparkbtn" title="Last 24 h · open as widget">'+favSpark(k,act)+'</button>')})};
+function favSpark(k,act){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%9973;
+  /* 08.12 review: the sparkline from the Edge management table (spark / sparkSer): 48x24, 16 points, filled area;
+     inactive: grey, the line stops where the device went offline */
+  var W=48,H=24,K=16,a=[];for(i=0;i<K;i++)a.push(Math.max(.1,Math.min(.95,(.45+.3*Math.sin(i/3+h))*.6+(((Math.sin(h*99+i*12.9898)*43758.5453)%1+1)%1)*.45)));
+  var n=K;if(!act)a=a.slice(0,Math.max(2,Math.floor(K*.6)));var mx=Math.max.apply(null,a)||1,xe=((a.length-1)/(n-1)*W).toFixed(1);
+  var d=a.map(function(v,i){return (i/(n-1)*W).toFixed(1)+","+(H-2-v/mx*(H-5)).toFixed(1)}).join(" ");
+  if(!act)return '<svg class="eg-spark eph-spark" width="'+W+'" height="'+H+'"><polygon points="0,'+H+' '+d+' '+xe+','+H+'" fill="rgba(0,0,0,.06)"/><polyline points="'+d+'" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  return '<svg class="eg-spark eph-spark" width="'+W+'" height="'+H+'"><polygon points="0,'+H+' '+d+' '+W+','+H+'" fill="rgba(0,105,92,.12)"/><polyline points="'+d+'" fill="none" stroke="#00695c" stroke-width="1.2" stroke-linejoin="round"/></svg>'}
+var favCardSpark=favCard;favCard=function(r){var act=r.st!==0;return favCardSpark(r).replace(/<span class="epd-k">(<button[^>]*data-fav="t\|([^"]+)"[\s\S]*?)<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist" title="Show history">[\s\S]*?<\/button>/g,function(m0,a,k){var sp='<button class="eph-sparkbtn" title="'+(act?'Last 24 h':'Last 24 h, offline since Nov 30')+' · open as widget">'+favSpark(k,act)+'</button>';return m0.replace(/<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist"[\s\S]*?<\/button>$/,'').replace('<span class="epd-v">','<span class="epd-v">'+sp)})};
+/* 08.12: device action dialogs, rebuilt from the platform templates (thingsboard/ui-ngx):
+   device-credentials-dialog + device-credentials, device-check-connectivity-dialog, manage-owner-and-groups-dialog + owner-and-groups,
+   ai-no-telemetry-modal (Generate dashboard with AI when there is no telemetry), the entity delete confirm. Copy texts from locale.constant-en_US.json */
+var DLG={cred:"token",proto:"HTTP",os:"MacOS",sec:"noSec"};
+function dlgTok(r){var h=0,s=r.n||"d";for(var i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))%2147483647;var a="abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(i=0;i<20;i++){h=(h*48271)%2147483647;o+=a[h%a.length]}return o}
+function dlgToast(t){var x=document.createElement("div");x.className="ep-toast";x.textContent=t;document.body.appendChild(x);setTimeout(function(){x.classList.add("out")},1800);setTimeout(function(){x.remove()},2200)}
+function dlgClose(){$$(".ep-dlg-bd").forEach(function(b){b.remove()})}
+function dlgOpen(title,body,foot,cls){dlgClose();var bd=document.createElement("div");bd.className="ep-dlg-bd";
+  bd.innerHTML='<div class="ep-dlg'+(cls?' '+cls:'')+'" role="dialog" aria-label="'+q(title)+'"><div class="ep-dlg-head"><h2>'+title+'</h2><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button ep-dlg-x" data-dlg="close" title="Close">'+mi("close")+'</button></div>'+
+    '<div class="ep-dlg-body">'+body+'</div><div class="ep-dlg-foot">'+foot+'</div></div>';document.body.appendChild(bd)}
+function dlgBtn(t,k,primary,dis){return '<button class="mdc-button '+(primary?'mdc-button--unelevated ep-dlg-pri':'ep-dlg-txt')+'"'+(k?' data-dlg="'+k+'"':'')+(dis?' disabled':'')+'><span class="mdc-button__label">'+t+'</span></button>'}
+function dlgToggle(key,opts,cur){return '<div class="ep-tgl" role="tablist">'+opts.map(function(o){return '<button class="'+(o===cur?'on':'')+'" data-dlgset="'+key+'|'+o+'">'+o+'</button>'}).join("")+'</div>'}
+function dlgField(label,val,suffix,area){return '<label class="ep-ofield'+(area?' area':'')+'"><span class="l">'+label+'</span>'+(area?'<textarea rows="6" spellcheck="false">'+val+'</textarea>':'<input value="'+q(val)+'" spellcheck="false">')+(suffix||'')+'</label>'}
+function dlgCode(cmd){return '<div class="ep-cmd"><pre>'+cmd.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-dlgcopy="'+q(cmd)+'" title="Copy">'+mi("content_copy")+'</button></div>'}
+/* Device Credentials (Manage credentials) */
+function dlgCred(r){var t=dlgTok(r),c=DLG.cred,body='<div class="ep-dlg-sub">Credentials type</div>'+dlgToggle("cred",["Access token","X.509","MQTT Basic"],{token:"Access token",x509:"X.509",mqtt:"MQTT Basic"}[c]);
+  if(c==="token")body+=dlgField("Access token*",t,'<button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-dlgcopy="'+t+'" title="Copy Access token">'+mi("content_copy")+'</button>');
+  if(c==="x509")body+=dlgField("Certificate in PEM format*","-----BEGIN CERTIFICATE-----\nMIIBsjCCAVigAwIBAgIUQ...\n-----END CERTIFICATE-----","",1);
+  if(c==="mqtt")body+=dlgField("Client ID","")+dlgField("User Name","")+dlgField("Password","",'<button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Show">'+mi("visibility")+'</button>')+'<div class="ep-dlg-hint">Client ID and/or User Name are necessary</div>';
+  dlgOpen("Device Credentials",body,dlgBtn("Cancel","close")+dlgBtn("Save","save",1,1),"ep-dlg-cred")}
+/* Check connectivity */
+function dlgConn(r){var t=dlgTok(r),host="thingsboard.cloud",p=DLG.proto,os=DLG.os,body='';
+  var CMD={HTTP:{noSec:'curl -v -X POST http://'+host+'/api/v1/'+t+'/telemetry --header Content-Type:application/json --data "{temperature:25}"',sec:'curl -v -X POST https://'+host+'/api/v1/'+t+'/telemetry --header Content-Type:application/json --data "{temperature:25}"',l:["HTTP","HTTPs"]},
+    MQTT:{noSec:'mosquitto_pub -d -q 1 -h '+host+' -p 1883 -t v1/devices/me/telemetry -u "'+t+'" -m "{temperature:25}"',sec:'mosquitto_pub -d -q 1 --cafile ca-root.pem -h '+host+' -p 8883 -t v1/devices/me/telemetry -u "'+t+'" -m "{temperature:25}"',l:["MQTT","MQTTs"]},
+    CoAP:{noSec:'coap-client -v 6 -m POST coap://'+host+':5683/api/v1/'+t+'/telemetry -t json -e "{temperature:25}"',sec:'coap-client-openssl -v 6 -m POST coaps://'+host+':5684/api/v1/'+t+'/telemetry -t json -e "{temperature:25}"',l:["CoAP","CoAPs"]}};
+  var INST={HTTP:{Windows:"Starting Windows 10 b17063, cURL is available by default",MacOS:"Starting Mac OS X 10.2 6C115 (Jaguar), cURL is available by default",Linux:"$sudo apt-get install curl"},
+    MQTT:{Windows:"Use the instructions to download, install, setup and run mosquitto_pub",MacOS:"$brew install mosquitto",Linux:"$sudo apt-get install mosquitto-clients"},
+    CoAP:{Windows:"Use the instructions to download, install, setup and run coap-client",MacOS:"$brew install libcoap",Linux:"$sudo apt-get install -y libcoap-1-0-bin"}};
+  var ins=INST[p][os],c=CMD[p];
+  body+=dlgToggle("proto",["HTTP","MQTT","CoAP"],p)+'<div class="ep-dlg-hint">Use the following instructions for sending telemetry on behalf of the device using shell</div>'+
+    '<div class="ep-ostabs">'+["Windows","MacOS","Linux"].map(function(o){return '<button class="'+(o===os?'on':'')+'" data-dlgset="os|'+o+'">'+mi(o==="Windows"?"window":o==="MacOS"?"laptop_mac":"terminal")+o+'</button>'}).join("")+'</div>'+
+    '<div class="ep-fpanel"><div class="ep-fpanel-t">Step 1. Install necessary client tools</div>'+(ins[0]==="$"?dlgCode(ins.slice(1)):'<div class="ep-fpanel-x">'+ins+'</div>')+'</div>'+
+    '<div class="ep-fpanel"><div class="ep-fpanel-row"><div class="ep-fpanel-t">Step 2. Execute the following command</div>'+dlgToggle("sec",c.l,DLG.sec==="sec"?c.l[1]:c.l[0])+'</div>'+dlgCode(DLG.sec==="sec"?c.sec:c.noSec)+'</div>';
+  var act=r.st!==0,tel=act?telOf(r):[];
+  body+='<div class="ep-fpanel"><div class="ep-fpanel-row"><div class="ep-fpanel-t">State</div><span class="ep-cstate'+(act?'':' off')+'">'+(act?"Active":"Inactive")+'</span></div><div class="ep-fpanel-x">Latest telemetry</div>'+
+    '<div class="ep-ftbl"><div class="h"><span>Time</span><span>Key</span><span>Value</span></div>'+(tel.length?tel.map(function(x,j){return '<div class="r"><span>2026-12-08 09:'+String(50-j*3).padStart(2,"0")+':12</span><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join(""):'<div class="e">No latest telemetry</div>')+'</div></div>';
+  dlgOpen("Check connectivity",body,'<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="ai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>',"ep-dlg-conn")}
+/* Manage owner and groups */
+function dlgOwner(r){var own=r.cust||"Tenant",gr=(r.gr&&r.gr.length?r.gr:[]);
+  var body=dlgField("Owner*",own,mi("arrow_drop_down"))+'<label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+gr.map(function(g){return '<span class="ep-chip">'+g+mi("cancel")+'</span>'}).join("")+'<input placeholder="'+(gr.length?'':'Enter group name')+'"></span></label>';
+  dlgOpen("Manage owner and groups",body,dlgBtn("Cancel","close")+dlgBtn("Update","save",1,1),"ep-dlg-owner")}
+/* Generate dashboard with AI: no telemetry → the platform's modal; otherwise the assistant gets the prompt */
+function dlgAi(r){var has=r.st!==0&&telOf(r).length;if(has){dlgClose();S.ai=1;save();renderAI();var ta=$("#epAi textarea");if(ta){ta.value="Generate a dashboard for the device "+r.n;ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus()}return}
+  dlgOpen("No telemetry data found",'<div class="ep-nodata">'+mi("sensors_off")+'<span>This device has not sent any telemetry yet.<br>Please send telemetry from the device first, then generate the dashboard.</span></div>',dlgBtn("Cancel","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="conn">'+mi("send")+'<span class="mdc-button__label">Send telemetry</span></button>',"ep-dlg-small")}
+/* Delete device: the confirm dialog */
+function dlgDel(r){dlgOpen("Are you sure you want to delete the device '"+r.n+"'?",'<div class="ep-dlg-x2">Be careful, after the confirmation the device and all related data will become unrecoverable.</div>',dlgBtn("No","close")+dlgBtn("Yes","del",1),"ep-dlg-small ep-dlg-confirm")}
+var DLGMAP={"check connectivity":dlgConn,"manage credentials":dlgCred,"credentials":dlgCred,"manage owner and groups":dlgOwner,"generate dashboard with ai":dlgAi,"delete device":dlgDel};
+document.addEventListener("click",function(ev){if(S.ent!=="device")return;var t=ev.target.closest&&ev.target.closest("[data-act],.ep2-menu button[data-mi]");if(!t)return;
+  var a=(t.getAttribute("data-act")||t.textContent||"").trim().toLowerCase().replace(/^(delete|cancel|trash)+\s*/,function(m){return /delete/.test(m)?"delete ":""});
+  if(a==="copy access token"){ev.stopPropagation();ev.preventDefault();try{navigator.clipboard&&navigator.clipboard.writeText(dlgTok(rec()))}catch(e){}dlgToast("Device access token has been copied to clipboard");return}
+  var f=DLGMAP[a];if(!f)return;ev.stopPropagation();ev.preventDefault();if(t.closest(".ep2-menu"))closeMenu();f(rec())},true);
+document.addEventListener("click",function(ev){var bd=ev.target.closest&&ev.target.closest(".ep-dlg-bd");if(!bd)return;var r=rec();
+  if(ev.target===bd){dlgClose();return}
+  var s=ev.target.closest("[data-dlgset]");if(s){var p=s.getAttribute("data-dlgset").split("|");if(p[0]==="cred"){DLG.cred={"Access token":"token","X.509":"x509","MQTT Basic":"mqtt"}[p[1]];dlgCred(r)}
+    else if(p[0]==="proto"){DLG.proto=p[1];DLG.sec="noSec";dlgConn(r)}else if(p[0]==="os"){DLG.os=p[1];dlgConn(r)}else if(p[0]==="sec"){DLG.sec=/s$/.test(p[1])?"sec":"noSec";dlgConn(r)}return}
+  var cp=ev.target.closest("[data-dlgcopy]");if(cp){try{navigator.clipboard&&navigator.clipboard.writeText(cp.getAttribute("data-dlgcopy"))}catch(e){}dlgToast("Copied to clipboard");return}
+  var b=ev.target.closest("[data-dlg]");if(!b)return;var k=b.getAttribute("data-dlg");
+  if(k==="close"||k==="save")dlgClose();else if(k==="ai")dlgAi(r);else if(k==="conn")dlgConn(r);else if(k==="del"){dlgClose();dlgToast("Prototype: the device is not deleted")}});
+document.addEventListener("input",function(ev){var d=ev.target.closest&&ev.target.closest(".ep-dlg");if(!d)return;var s=d.querySelector('[data-dlg="save"]');if(s)s.disabled=false});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&$(".ep-dlg-bd"))dlgClose()});

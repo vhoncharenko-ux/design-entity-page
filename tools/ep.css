@@ -1523,3 +1523,53 @@ tr:not(:hover) .eph-star:not(.on){opacity:.0}
 .eph-sparkbtn:hover .eph-spark{background:rgba(0,105,92,.06);border-radius:4px}
 .eph-fav .epd-v{display:flex;align-items:center}
 .eph-fav .eph-sparkbtn{margin-left:auto}
+/* 08.12: sparkline as in the Edge management table — before the value */
+.eph-fav .eph-sparkbtn{margin:0 8px 0 0!important;padding:0!important}
+.eph-fav .eph-spark{display:block;flex:none}
+.eph-fav .eph-sparkbtn:hover .eph-spark{background:none;outline:1px solid rgba(0,105,92,.24);border-radius:2px}
+/* 08.12: device dialogs (platform mat-dialog look) */
+.ep-dlg-bd{position:fixed;inset:0;z-index:2147480000;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;font-family:Roboto,sans-serif}
+.ep-dlg{width:min(600px,calc(100vw - 48px));max-height:calc(100vh - 48px);background:#fff;border-radius:4px;display:flex;flex-direction:column;box-shadow:0 11px 15px -7px rgba(0,0,0,.2),0 24px 38px 3px rgba(0,0,0,.14),0 9px 46px 8px rgba(0,0,0,.12)}
+.ep-dlg.ep-dlg-conn{width:min(800px,calc(100vw - 48px))}
+.ep-dlg.ep-dlg-small{width:min(480px,calc(100vw - 48px))}
+.ep-dlg-head{display:flex;align-items:center;gap:8px;min-height:64px;padding:0 8px 0 24px;border-bottom:1px solid rgba(0,0,0,.12);box-sizing:border-box}
+.ep-dlg-head h2{margin:0;font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87);letter-spacing:.15px}
+.ep-dlg-confirm .ep-dlg-head{border-bottom:0;padding-top:12px}.ep-dlg-confirm .ep-dlg-head h2{font-size:18px;line-height:26px}
+.ep-dlg-body{padding:20px 24px;overflow:auto;display:flex;flex-direction:column;gap:16px}
+.ep-dlg-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:8px 16px 16px}
+.ep-dlg .mdc-button{height:36px;padding:0 16px;border-radius:4px!important;font:500 14px/36px Roboto,sans-serif;letter-spacing:.25px;display:inline-flex;align-items:center;gap:6px}
+.ep-dlg .ep-dlg-txt{color:#00695c;background:none}
+.ep-dlg .ep-dlg-pri{background:#00695c!important;color:#fff!important}.ep-dlg .ep-dlg-pri .mdc-button__label{color:#fff!important}
+.ep-dlg .mdc-button[disabled]{background:rgba(0,0,0,.12)!important;color:rgba(0,0,0,.38)!important}.ep-dlg .mdc-button[disabled] .mdc-button__label{color:rgba(0,0,0,.38)!important}
+.ep-dlg .ep-dlg-pri .mat-icon,.ep-dlg .ep-dlg-pri .material-icons{font-size:18px;width:18px;height:18px;color:#fff}
+.ep-dlg-sub{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-bottom:-8px}
+.ep-dlg-hint,.ep-fpanel-x,.ep-dlg-x2{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-tgl{display:flex;background:rgba(0,0,0,.06);border-radius:8px;padding:2px;gap:2px;align-self:stretch}
+.ep-tgl button{flex:1;border:0;background:none;border-radius:6px;height:32px;font:500 14px/32px Roboto,sans-serif;color:rgba(0,0,0,.6);cursor:pointer}
+.ep-tgl button.on{background:#fff;color:#00695c;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ep-fpanel-row .ep-tgl{align-self:auto;flex:none;min-width:180px}
+.ep-ofield{position:relative;display:flex;align-items:center;border:1px solid rgba(0,0,0,.38);border-radius:4px;min-height:48px;padding:0 4px 0 14px;box-sizing:border-box}
+.ep-ofield .l{position:absolute;top:-9px;left:10px;padding:0 4px;background:#fff;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-ofield input,.ep-ofield textarea{flex:1;border:0;outline:0;font:400 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);background:none;min-width:0}
+.ep-ofield.area{align-items:flex-start;padding:12px 4px 12px 14px}.ep-ofield textarea{font:400 13px/20px "Roboto Mono",monospace;resize:vertical}
+.ep-ofield:focus-within{border:2px solid #00695c;padding-left:13px}
+.ep-chips .cs{display:flex;flex-wrap:wrap;gap:6px;flex:1;padding:8px 0}
+.ep-chip{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 8px 0 12px;border-radius:8px;background:rgba(0,0,0,.08);font:400 14px/32px Roboto,sans-serif}
+.ep-chip .mat-icon,.ep-chip .material-icons{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54)}
+.ep-ostabs{display:flex;border-bottom:1px solid rgba(0,0,0,.12)}
+.ep-ostabs button{border:0;background:none;height:48px;padding:0 20px;display:inline-flex;align-items:center;gap:8px;font:500 14px/48px Roboto,sans-serif;color:rgba(0,0,0,.6);border-bottom:2px solid transparent;cursor:pointer}
+.ep-ostabs button.on{color:#00695c;border-bottom-color:#00695c}
+.ep-ostabs .mat-icon,.ep-ostabs .material-icons{font-size:20px;width:20px;height:20px}
+.ep-fpanel{border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ep-fpanel-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ep-fpanel-t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-cmd{display:flex;align-items:flex-start;gap:8px;background:#f3f6fa;border:1px solid rgba(0,0,0,.08);border-radius:6px;padding:8px 8px 8px 12px}
+.ep-cmd pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-all;font:400 13px/20px "Roboto Mono",monospace;color:rgba(0,0,0,.87)}
+.ep-cstate{font:500 14px/24px Roboto,sans-serif;color:#198038;background:rgba(25,128,56,.08);border-radius:16px;padding:0 12px}.ep-cstate.off{color:rgba(0,0,0,.54);background:rgba(0,0,0,.06)}
+.ep-ftbl{border:1px solid rgba(0,0,0,.12);border-radius:6px;overflow:hidden}
+.ep-ftbl .h,.ep-ftbl .r{display:grid;grid-template-columns:1fr 1fr 1fr;padding:0 16px;font:400 14px/40px Roboto,sans-serif}
+.ep-ftbl .h{font-weight:500;color:rgba(0,0,0,.54);background:#fafafa}.ep-ftbl .r{border-top:1px solid rgba(0,0,0,.06)}
+.ep-ftbl .e{padding:24px;text-align:center;color:rgba(0,0,0,.38);font:400 14px/20px Roboto,sans-serif}
+.ep-nodata{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:8px 0;font:400 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.ep-nodata .mat-icon,.ep-nodata .material-icons{font-size:48px;width:48px;height:48px;color:#d12730}
+.ep-toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);z-index:2147480001;background:#323232;color:#fff;font:400 14px/20px Roboto,sans-serif;padding:14px 16px;border-radius:4px;box-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.14);transition:opacity .3s}.ep-toast.out{opacity:0}
