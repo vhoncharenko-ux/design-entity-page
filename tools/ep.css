@@ -2236,7 +2236,6 @@ html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit .mat-icon{width:14
 .eph-tl-adata .r b{font-weight:400;color:rgba(0,0,0,.6)}
 .eph-tl-dev .l .lt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* 09.12 review: plot areas get a barely-grey background (all timeline rows except the thin Connection bar) */
-html body .eph-tl .eph-tl-gridc{background:#f9fafb}
 /* 09.12: ⋮ in the name column, at the right edge of the name */
 .eph-tl-lane>.l{position:relative;padding-right:30px!important;box-sizing:border-box}
 html body .tb-root .eph-tl .eph-tl-lane>.l>.eph-rowmore{position:absolute;right:2px;top:50%;transform:translateY(-50%);margin:0!important}
@@ -2259,10 +2258,16 @@ html body .tb-root .eph-tl .eph-tl-sub .eph-subla{height:24px!important;min-heig
 html body .tb-root .eph-tl .eph-tl-sub .eph-subla .mdc-button__label{line-height:24px!important}
 /* 09.12 review (mobile): plots keep the barely-grey background (the shared grid overlay is off there), ⋮ right after the name */
 @container ephcd (max-width: 620px){
-  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-conn) .eph-tl-zc{background:#f9fafb}
   html body .tb-root .eph-tl .eph-tl-lane>.l:has(>.eph-rowmore){flex-direction:row!important;align-items:center;justify-content:flex-start;padding-right:0!important}
   html body .tb-root .eph-tl .eph-tl-lane>.l:has(>.eph-rowmore)>.lt{flex:0 1 auto;min-width:0}
   html body .tb-root .eph-tl .eph-tl-lane>.l>.eph-rowmore{position:static!important;transform:none!important;margin:0 0 0 2px!important}
 }
 /* ⋮ left the value column: no space reserved for it any more */
 html body .tb-root .eph-tl .eph-tl-lane>.r{padding-right:0!important}
+/* 09.12 review: mobile rows without the bottom divider (the grey plot already separates them); group headers a bit taller again */
+@container ephcd (max-width: 620px){html body .tb-root .eph-tl .eph-tl-lane::after{display:none!important}}
+html body .tb-root .eph-tl .eph-tl-sub{padding:14px 0 4px!important}
+/* 09.12 review: the group header bands are grey (edge to edge), the plots stay white */
+html body .tb-root .eph-tl .eph-tl-sub{background:none!important;isolation:isolate}
+html body .tb-root .eph-tl .eph-tl-sub::before{content:"";position:absolute;left:-20px;right:-20px;top:0;bottom:0;background:#f5f6f8;z-index:-1;pointer-events:none}
+@container ephcd (max-width: 620px){html body .tb-root .eph-tl .eph-tl-sub::before{left:-16px;right:-16px}}
