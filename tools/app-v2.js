@@ -892,7 +892,7 @@ function dlgKChart(k,tw){tw=tw||"24 h";var r=rec(),v=(telOf(r).filter(function(x
     '<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close">'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart");$(".ep-dlg").setAttribute("data-k",k)}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-kchart]");if(b){ev.stopPropagation();ev.preventDefault();dlgKChart(b.getAttribute("data-kchart"));return}
   var s=ev.target.closest&&ev.target.closest('[data-dlgset^="ktw|"]');if(s){ev.stopPropagation();dlgKChart($(".ep-dlg").getAttribute("data-k"),s.getAttribute("data-dlgset").split("|")[1]);return}
-  var a=ev.target.closest&&ev.target.closest("[data-activewarn] button");if(a){ev.stopPropagation();ev.preventDefault();
+  var a=ev.target.closest&&ev.target.closest("[data-activewarn] button:not(.eph-star):not([data-menu])");if(a){ev.stopPropagation();ev.preventDefault();
     dlgOpen("Edit attribute 'active'?",'<div class="ep-warnbox">'+mi("warning")+'<div>This value is computed by the server (device activity service). A manual change is ignored and will be overwritten by the next message from the device.<br><br>To recalculate the status, change <b>inactivityTimeout</b> instead.</div></div>',dlgBtn("Cancel","close")+dlgBtn("Edit anyway","close"),"ep-dlg-small")}},true);
 /* the favourites sparkline opens the same key chart */
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-sparkbtn");if(!b)return;var row=b.closest(".eph-fav"),f=row&&row.querySelector('[data-fav^="t|"]');if(!f)return;ev.stopPropagation();dlgKChart(f.getAttribute("data-fav").slice(2))},true);
@@ -1861,3 +1861,63 @@ var favCardNL=favCard;favCard=function(r){var h=favCardNL(r);if(!h||h.indexOf("e
 
 /* 09.12 review: the row-type icon moves from every row into the group header (chevron · icon · name) */
 function tlGroupIcon(n){return n==="Telemetry"?mi("timeline"):n==="Alarms"?ICON_ALARM:n==="Attributes"?ICON_ATTR:/^Assets/.test(n)?mi("domain"):/devices/i.test(n)?mi("devices"):""}
+/* 09.12 review: a profile has no telemetry of its own — its timeline is only its devices (assets): a row each, no fleet counts.
+   The section is "Devices with this profile" (no group header inside, nothing else to group) */
+var favOfP=favOf;favOf=function(r){if(isProfEnt())return {t:[],a:[]};return favOfP(r)};
+var tlConnP=tlConn;tlConn=function(r){if(isProfEnt())return "";return tlConnP(r)};
+var tlAlarmP=tlAlarm;tlAlarm=function(r){if(!isProfEnt())return tlAlarmP(r);return tlDevs(r).replace(/^<div class="eph-tl-sub">[\s\S]*?<\/div>/,"")};
+var tlDevsOfP=tlDevsOf;tlDevsOf=function(r){if(isProfEnt())return fleetOf(r).us.slice(0,8);return tlDevsOfP(r)};
+var favCardP=favCard;favCard=function(r){var h=favCardP(r);if(!h||!isProfEnt())return h;
+  return h.replace(/(<div class="epd-sech eph-pinh">[\s\S]*?<span>)(?:Device|Asset) fleet(<\/span>)/,'$1'+(S.ent==="deviceProfile"?"Devices":"Assets")+' with this profile$2')};
+/* 09.12 review: profile Summary without the "Alarm rules" count */
+var overviewHAR=overviewH;overviewH=function(r){var h=overviewHAR(r);if(!isProfEnt())return h;
+  ['<div class="epd-row"><span class="epd-k">Alarm rules</span>','<div class="eph-stat"><span class="l">Alarm rules</span>'].forEach(function(m){var i=h.indexOf(m);if(i>=0)h=h.slice(0,i)+h.slice(blockEnd(h,i))});return h};
+/* 09.12 review: Latest telemetry / Attributes rows — the star moves to the row actions (grey, before the ⋮); the ⋮ opens the other row actions */
+var tabDemoRA=tabDemo;tabDemo=function(name,r){var h=tabDemoRA(name,r),T=String(name).toLowerCase();if(T!=="latest telemetry"&&T!=="attributes")return h;
+  return h.replace(/<tr([^>]*)>([\s\S]*?)<\/tr>/g,function(m,attrs,inner){var st=inner.match(/<button class="mdc-icon-button mat-mdc-icon-button eph-star[\s\S]*?<\/button>/);if(!st)return m;
+    var key=(st[0].match(/data-fav="([at])\|([^"]*)"/)||[]);inner=inner.replace(st[0],"");
+    inner=inner.replace(/(<td class="eg-tdact"[^>]*>[\s\S]*?)(<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-unthemed" title="More">|<button class="mdc-icon-button mat-mdc-icon-button[^"]*" title="More">)/,function(mm,pre,more){
+      return pre+st[0]+more.replace('title="More"','title="More" data-menu="tblRow" data-key="'+q(key[2]||"")+'" data-kind="'+(key[1]||"t")+'"')});
+    return '<tr'+attrs+'>'+inner.replace(/data-kchart="([^"]*)" title="[^"]*"/,'data-kchart="$1" title="Show on widget"')+'</tr>'})};
+["pointerdown","mousedown","click"].forEach(function(t){document.addEventListener(t,function(ev){var b=ev.target.closest&&ev.target.closest('[data-menu="tblRow"]');if(b)window.__tblRow={k:b.getAttribute("data-key"),kind:b.getAttribute("data-kind"),row:b.closest("tr")}},true)});
+var menuItemsTR=menuItems;menuItems=function(k){if(k==="tblRow"){var t=(window.__tblRow||{}).kind!=="a";
+    return [{t:"Show on widget",ic:"now_widgets"}].concat(t?[]:[{t:"Edit value",ic:"edit"}]).concat([{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},"-",{t:t?"Delete time series":"Delete attribute",ic:"delete"}])}
+  if(k==="wbundle")return WBUNDLES.map(function(b){return {t:b,ic:WBIC[b]}});return menuItemsTR(k)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b).textContent.trim().replace(/^(now_widgets|edit|content_copy|delete|show_chart|dashboard|speed)/,"");
+  if(WBUNDLES.indexOf(lab)>=0&&$(".ep-dlg-wid")){ev.stopPropagation();ev.preventDefault();closeMenu();S.wbundle=lab;save();dlgKChart($(".ep-dlg").getAttribute("data-k"),$(".ep-dlg").getAttribute("data-tw"),0);return}
+  var R=window.__tblRow,known=["Show on widget","Edit value","Copy key","Copy value","Delete time series","Delete attribute"];if(!R||known.indexOf(lab)<0)return;ev.stopPropagation();ev.preventDefault();closeMenu();
+  if(lab==="Show on widget"){dlgKChart(R.k);return}
+  if(lab==="Copy key"){dlgToast("Key copied: "+R.k);return}
+  if(lab==="Copy value"){var td=R.row&&R.row.children[3];dlgToast("Value copied: "+(td?td.childNodes[0].textContent:""));return}
+  if(/^Delete/.test(lab)){dlgOpen(lab+"?",'<div>Delete <b>'+R.k+'</b>'+(R.kind==="a"?"":" and all its history")+'? This cannot be undone.</div>',dlgBtn("Cancel","close")+dlgBtn("Delete","close",true),"ep-dlg-small");return}
+  if(lab==="Edit value"){dlgToast("Edit "+R.k)}},true);
+/* 09.12 review: "Show on widget" works as in the platform (attribute-table "widget mode"): first pick a widgets bundle, then flip through
+   its widgets showing this key (prev / next), then Add to dashboard. The bundle is remembered, as the platform remembers the last one. */
+var WBUNDLES=["Charts","Cards","Gauges"],WBIC={Charts:"show_chart",Cards:"dashboard",Gauges:"speed"},
+    WLIST={Charts:["Time series chart","Bar chart","State chart"],Cards:["Value card","Simple card"],Gauges:["Radial gauge","Linear gauge"]};
+function wNum(v){var n=parseFloat(String(v).replace(/,/g,""));return isNaN(n)?null:n}
+function wBars(html){var yb=+((html.match(/&quot;yb&quot;:([\d.]+)/)||html.match(/"yb":([\d.]+)/)||[])[1]||190),out="";
+  (html.match(/<polyline points="[^"]*"/g)||[]).forEach(function(pl){var P=pl.slice(18,-1).trim().split(/\s+/).map(function(x){return x.split(",").map(Number)}),step=Math.max(4,(P.length>1?(P[P.length-1][0]-P[0][0])/(P.length-1):8)*.7);
+    P.forEach(function(p,i){if(i%2)return;out+='<rect x="'+(p[0]-step/2).toFixed(1)+'" y="'+p[1].toFixed(1)+'" width="'+step.toFixed(1)+'" height="'+Math.max(0,yb-p[1]).toFixed(1)+'" fill="#00695c" opacity=".8"/>'})});
+  return html.replace(/<polyline[^>]*\/>/g,"").replace('<g class="eph-kchv"></g>',out+'<g class="eph-kchv"></g>').replace(/data-kc="[^"]*"/,'')}
+function wState(k,r){var v=telValue(r,k),on=/^(true|false)$/i.test(String(v)),segs="";for(var i=0;i<12;i++){var o=Math.sin(i*1.7+k.length)>0;segs+='<i style="left:'+(i/12*100).toFixed(2)+'%;width:'+(100/12).toFixed(2)+'%;background:'+(o?'#00695c':'#cfd8dc')+'"></i>'}
+  return '<div class="eph-wstate"><div class="bar">'+segs+'</div><div class="leg"><span><b style="background:#00695c"></b>'+(on?'true':'high')+'</span><span><b style="background:#cfd8dc"></b>'+(on?'false':'low')+'</span></div></div>'}
+function wCard(k,r,simple){var v=telValue(r,k),u=withUnit(r,k,v)||v||"—";return simple?'<div class="eph-wcardv simple"><span class="k">'+k+'</span><span class="v">'+u+'</span></div>':
+  '<div class="eph-wcardv"><span class="k">'+mi("timeline")+k+'</span><span class="v">'+u+'</span><span class="t">'+(r.st!==0?'Updated 2 min ago':'3 days ago')+'</span></div>'}
+function wGauge(k,r,lin){var v=wNum(telValue(r,k)),u=keyUnit(r,k),mx=v==null?100:Math.pow(10,Math.ceil(Math.log10(Math.max(1,Math.abs(v)*1.4)))),f=v==null?0:Math.max(0,Math.min(1,v/mx));
+  if(lin)return '<div class="eph-wlin"><div class="trk"><i style="width:'+(f*100).toFixed(1)+'%"></i></div><div class="sc"><span>0</span><span>'+mx+'</span></div><div class="v">'+(withUnit(r,k,telValue(r,k))||"—")+'</div></div>';
+  var A=function(t){var a=Math.PI*(1-t);return (100+80*Math.cos(a)).toFixed(1)+","+(100-80*Math.sin(a)).toFixed(1)};
+  return '<svg viewBox="0 0 200 120" class="eph-wgauge"><path d="M'+A(0)+' A80,80 0 0 1 '+A(1)+'" fill="none" stroke="#e0e0e0" stroke-width="14"/><path d="M'+A(0)+' A80,80 0 0 1 '+A(f)+'" fill="none" stroke="#00695c" stroke-width="14"/>'+
+    '<text x="100" y="96" text-anchor="middle" font-size="22" font-weight="500" fill="rgba(0,0,0,.87)">'+(v==null?"—":v)+'</text><text x="100" y="114" text-anchor="middle" font-size="11" fill="rgba(0,0,0,.54)">'+u+'</text><text x="20" y="118" font-size="10" fill="rgba(0,0,0,.45)" text-anchor="middle">0</text><text x="180" y="118" font-size="10" fill="rgba(0,0,0,.45)" text-anchor="middle">'+mx+'</text></svg>'}
+var dlgKChartW=dlgKChart;dlgKChart=function(k,tw,wi){tw=ktwOf(tw);var r=rec(),B=S.wbundle&&WLIST[S.wbundle]?S.wbundle:null,L=B?WLIST[B]:[],i=Math.max(0,Math.min(L.length-1,+(wi==null?($(".ep-dlg")&&$(".ep-dlg").getAttribute("data-wi"))||0:wi)||0)),w=L[i]||"";
+  if(wi==null&&!(document.querySelector(".ep-dlg-wid")&&$(".ep-dlg").getAttribute("data-k")===k))i=0,w=L[0]||"";
+  var chart=B==="Charts",tg=chart?'<div class="tb-toggle-header" data-seg>'+KTW.map(function(x){return '<span class="tb-toggle'+(x===tw?' checked':'')+'" data-ktw="'+x+'">'+x+'</span>'}).join("")+'</div>':'';
+  var sel='<span class="eph-wbl">Widgets bundle</span><button class="mdc-button mdc-button--outlined eph-wbsel" data-menu="wbundle">'+(B?mi(WBIC[B]):'')+'<span class="mdc-button__label">'+(B||"Select widgets bundle")+'</span>'+mi("arrow_drop_down")+'</button>';
+  var prev="";if(B){if(w==="Time series chart")prev=kChart(k,tw);else if(w==="Bar chart")prev=wBars(kChart(k,tw));else if(w==="State chart")prev=wState(k,r);else if(w==="Value card")prev=wCard(k,r);else if(w==="Simple card")prev=wCard(k,r,1);else if(w==="Radial gauge")prev=wGauge(k,r);else prev=wGauge(k,r,1)}
+  var body='<div class="eph-wbar">'+sel+'<span class="flex-1"></span>'+tg+'</div>'+(B?'<div class="eph-wcar"><button class="mdc-icon-button mat-mdc-icon-button eph-wnav" data-wnav="-1" title="Previous widget"'+(i>0?'':' disabled')+'>'+mi("chevron_left")+'</button>'+
+      '<div class="eph-wslide"><div class="eph-wtitle">'+w+'<span class="eph-dim"> · '+k+'</span></div><div class="eph-wprev">'+prev+'</div></div><button class="mdc-icon-button mat-mdc-icon-button eph-wnav" data-wnav="1" title="Next widget"'+(i<L.length-1?'':' disabled')+'>'+mi("chevron_right")+'</button></div>'+
+      '<div class="eph-wdots">'+L.map(function(x,j){return '<i class="'+(j===i?'on':'')+'"></i>'}).join("")+'</div>':'<div class="eph-wempty">'+mi("now_widgets")+'<span>Select widgets bundle</span><small>Choose a bundle to see '+k+' on its widgets</small></div>');
+  dlgOpen("Show on widget",body,'<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close"'+(B?'':' disabled')+'>'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart ep-dlg-wid");
+  var d=$(".ep-dlg");d.setAttribute("data-k",k);d.setAttribute("data-tw",tw);d.setAttribute("data-wi",i)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-dlg-wid [data-wnav]");if(!b||b.disabled)return;ev.stopPropagation();ev.preventDefault();var d=$(".ep-dlg");dlgKChart(d.getAttribute("data-k"),d.getAttribute("data-tw"),+d.getAttribute("data-wi")+ +b.getAttribute("data-wnav"))},true);
+document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".ep-dlg-wid [data-ktw]");if(!s)return;ev.stopPropagation();ev.preventDefault();var d=$(".ep-dlg");dlgKChart(d.getAttribute("data-k"),s.getAttribute("data-ktw"),+d.getAttribute("data-wi"))},true);
