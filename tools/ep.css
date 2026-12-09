@@ -1889,3 +1889,10 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-gridc{position:absolute;top:32px;bottom:12px;left:186px;right:208px;overflow:clip;pointer-events:none}
 .eph-tl-grid{position:absolute;top:0;bottom:0;left:var(--zl,0%);width:var(--zw,100%)}
 .eph-tl-grid>i{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.05)}
+.eph-pinh>.eph-pinttl{display:flex;flex-direction:column;min-width:0;flex:0 1 auto;white-space:normal}
+.eph-pinh>.eph-pinttl>span:first-child{white-space:nowrap}
+.eph-pinh .eph-pinttl .eph-favnote2{margin-left:0!important;white-space:normal;overflow:visible}
+.eph-pinh>.eph-pinttl{flex:0 1 auto!important;white-space:normal!important}
+.eph-pinh .eph-tlrf{flex:none;margin-left:auto;margin-right:4px}
+.eph-pinh .eph-tlrf+.tb-toggle-header.eph-tlw{margin-left:0}
+.epd-v:has(>.eph-rowact){display:flex;align-items:center;gap:12px}.epd-v>.eph-rowact{margin-left:auto}

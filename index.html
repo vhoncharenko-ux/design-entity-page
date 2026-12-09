@@ -10468,6 +10468,13 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-gridc{position:absolute;top:32px;bottom:12px;left:186px;right:208px;overflow:clip;pointer-events:none}
 .eph-tl-grid{position:absolute;top:0;bottom:0;left:var(--zl,0%);width:var(--zw,100%)}
 .eph-tl-grid>i{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.05)}
+.eph-pinh>.eph-pinttl{display:flex;flex-direction:column;min-width:0;flex:0 1 auto;white-space:normal}
+.eph-pinh>.eph-pinttl>span:first-child{white-space:nowrap}
+.eph-pinh .eph-pinttl .eph-favnote2{margin-left:0!important;white-space:normal;overflow:visible}
+.eph-pinh>.eph-pinttl{flex:0 1 auto!important;white-space:normal!important}
+.eph-pinh .eph-tlrf{flex:none;margin-left:auto;margin-right:4px}
+.eph-pinh .eph-tlrf+.tb-toggle-header.eph-tlw{margin-left:0}
+.epd-v:has(>.eph-rowact){display:flex;align-items:center;gap:12px}.epd-v>.eph-rowact{margin-left:auto}
 </style>
 </head>
 <body>
@@ -12857,6 +12864,13 @@ function tlGrid(W,a,b){var t=tlTicks(W,a,b),g="";t.replace(/<span style="left:([
 var favCardG=favCard;favCard=function(r){var h=favCardG(r);if((S.pinv||"plain")!=="timeline"||!h)return h;var t0=h.indexOf('<div class="eph-tl');if(t0<0)return h;var Z=tlZ(r);
   var ax=h.indexOf('<div class="eph-tl-axis">',t0);if(ax<0)return h;var ae=blockEnd(h,ax);return h.slice(0,ae)+tlGrid(tlZW(),Z[0],Z[1])+h.slice(ae)};
 var tlZoomApplyG=tlZoomApply;tlZoomApply=function(wrap,a,b,W){tlZoomApplyG(wrap,a,b,W);var g=wrap.querySelector(".eph-tl-gridc");if(g){window.TLWIN=W===1440?null:W;g.outerHTML=tlGrid(W,a,b);window.TLWIN=null}};
+/* 09.12 review: the "Pinned for all devices with profile …" note sits under the section title */
+var favCardSub=favCard;favCard=function(r){var h=favCardSub(r);if(!h)return h;
+  return h.replace(/(<div class="epd-sech eph-pinh">)(<span>[^<]*<\/span>)(<span class="eph-favnote2"[^>]*>[^<]*<\/span>)/,'$1<span class="eph-pinttl">$2$3</span>')};
+/* 09.12 review: a Refresh button next to the period switch — reloads the rows (spinner, then the data) */
+var favCardRf=favCard;favCard=function(r){var h=favCardRf(r);if(!h||h.indexOf('<div class="tb-toggle-header eph-tlw"')<0)return h;
+  return h.replace('<div class="tb-toggle-header eph-tlw"','<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlrf" title="Refresh">'+mi("refresh")+'</button><div class="tb-toggle-header eph-tlw"')};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-tlrf");if(!b)return;ev.preventDefault();ev.stopPropagation();var w=b.closest(".eph-pinwrap");if(w)tlLoad(w)},true);
 
 
 /* ================================================================

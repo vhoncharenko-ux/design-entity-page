@@ -1542,3 +1542,10 @@ function tlGrid(W,a,b){var t=tlTicks(W,a,b),g="";t.replace(/<span style="left:([
 var favCardG=favCard;favCard=function(r){var h=favCardG(r);if((S.pinv||"plain")!=="timeline"||!h)return h;var t0=h.indexOf('<div class="eph-tl');if(t0<0)return h;var Z=tlZ(r);
   var ax=h.indexOf('<div class="eph-tl-axis">',t0);if(ax<0)return h;var ae=blockEnd(h,ax);return h.slice(0,ae)+tlGrid(tlZW(),Z[0],Z[1])+h.slice(ae)};
 var tlZoomApplyG=tlZoomApply;tlZoomApply=function(wrap,a,b,W){tlZoomApplyG(wrap,a,b,W);var g=wrap.querySelector(".eph-tl-gridc");if(g){window.TLWIN=W===1440?null:W;g.outerHTML=tlGrid(W,a,b);window.TLWIN=null}};
+/* 09.12 review: the "Pinned for all devices with profile …" note sits under the section title */
+var favCardSub=favCard;favCard=function(r){var h=favCardSub(r);if(!h)return h;
+  return h.replace(/(<div class="epd-sech eph-pinh">)(<span>[^<]*<\/span>)(<span class="eph-favnote2"[^>]*>[^<]*<\/span>)/,'$1<span class="eph-pinttl">$2$3</span>')};
+/* 09.12 review: a Refresh button next to the period switch — reloads the rows (spinner, then the data) */
+var favCardRf=favCard;favCard=function(r){var h=favCardRf(r);if(!h||h.indexOf('<div class="tb-toggle-header eph-tlw"')<0)return h;
+  return h.replace('<div class="tb-toggle-header eph-tlw"','<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlrf" title="Refresh">'+mi("refresh")+'</button><div class="tb-toggle-header eph-tlw"')};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-tlrf");if(!b)return;ev.preventDefault();ev.stopPropagation();var w=b.closest(".eph-pinwrap");if(w)tlLoad(w)},true);
