@@ -2078,3 +2078,7 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-icon{width:24px;hei
 @container epdr (max-width: 640px){#egDrawer .eph-head .epd-acts>.eph-headai{margin-left:48px!important}}
 .eph-health>span{display:inline-flex;align-items:center;gap:4px}
 .eph-health .eph-hic{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.45)}
+.eph-head .eph-hsub{display:flex;align-items:baseline;gap:6px;min-width:0;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:2px 0 2px}
+.eph-head .eph-hsub>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eph-head .eph-hsub .lb{color:rgba(0,0,0,.76);flex:none;max-width:50%}
+.eph-head .eph-hsub .sep{color:rgba(0,0,0,.38);flex:none}

@@ -1649,3 +1649,12 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 /* 09.12 review: icons in front of Last activity (sensors) and Last telemetry (timeline — the same icon as the telemetry rows) */
 var headHLA=headH;headH=function(r,page){var h=headHLA(r,page);if(!h)return h;
   return h.replace(/<span>Last activity /,'<span>'+mi("sensors").replace('class="','class="eph-hic ')+'Last activity ').replace(/<span>Last telemetry /,'<span>'+mi("timeline").replace('class="','class="eph-hic ')+'Last telemetry ')};
+/* 09.12 review: Label (and Description, when there is one) sit under the entity name in the header instead of rows in Details.
+   Demo descriptions for some device kinds, so both cases are visible */
+var DEMODESC={air:"Indoor air quality: CO2, temperature and humidity",gw:"LoRaWAN gateway for the warehouse sensors",tank:"Water tank level sensor"};
+function entDesc(r){return r.desc||(S.ent==="device"?DEMODESC[r.kind]||"":"")}
+var headHLB=headH;headH=function(r,page){var h=headHLB(r,page);if(!h)return h;var lb=r.lbl||"",ds=entDesc(r);if(!lb&&!ds)return h;
+  var sub='<span class="eph-hsub">'+(lb?'<span class="lb" title="Label">'+lb+'</span>':'')+(lb&&ds?'<span class="sep">·</span>':'')+(ds?'<span class="ds" title="Description">'+ds+'</span>':'')+'</span>';
+  return h.replace('<span class="epd-sub">',sub+'<span class="epd-sub">')};
+var overviewHLB=overviewH;overviewH=function(r){var h=overviewHLB(r);if(h.indexOf('<div class="epd-sfoot">')>=0)return h;
+  return h.replace(/<div class="epd-row[^"]*"><span class="epd-k">(?:Label|Description)<\/span><span class="epd-v">[^<]*<\/span><\/div>/g,"")};
