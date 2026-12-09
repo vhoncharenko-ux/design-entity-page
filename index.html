@@ -10701,6 +10701,10 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-mdc-button-persiste
 /* 09.12 review: no "Connected, no data" badge and no "Pinned for all devices…" note under the Connection & data title */
 .eph-pinttl .eph-hwarn,.eph-cdhealth .eph-hwarn{display:none!important}
 .eph-pinh .eph-pinttl .eph-favnote2,.eph-pinh>.eph-favnote2{display:none!important}
+.eph-head .eph-hsub{display:flex!important;flex-direction:column;align-items:flex-start;gap:0}
+.eph-head .eph-hsub>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+.eph-head .eph-hsub .ds{color:rgba(0,0,0,.54);font-size:13px;line-height:18px}
+.epd-v:has(>.eph-rowact){font-weight:500}.epd-v>.eph-rowact{font-weight:500!important}
 </style>
 </head>
 <body>
@@ -13219,6 +13223,16 @@ var headHAIS=headH;headH=function(r,page){var h=headHAIS(r,page);if(!h)return h;
 /* 09.12 review: a narrower value column (128 px) — compact distances on hover ("−1h 8m"), alarms show the start time without "started" */
 minTxt=function(m){m=Math.round(m);if(m<60)return m+"m";if(m<1440){var h=Math.floor(m/60),mm=m%60;return h+"h"+(mm?" "+mm+"m":"")}return Math.round(m/1440)+"d"};
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;tl.querySelectorAll(".eph-tl-alarms .r small .eph-at").forEach(function(s){s.textContent=s.textContent.replace(/^started /,"")})});
+/* 09.12 review: "Generate dashboard with AI" leaves the title row — it is the first item of the header ⋮ menu (above Delete) */
+var menuItemsAI=menuItems;menuItems=function(k){var it=menuItemsAI(k);if(k==="delH"&&S.ent==="device"&&S.screen!=="page")return [{t:"Generate dashboard with AI",ic:"spark"},"-"].concat(it);return it};
+var headHNoAI=headH;headH=function(r,page){var h=headHNoAI(r,page);return h?h.replace(/<button[^>]*eph-headai[^>]*>[\s\S]*?<\/button>/,""):h};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b||S.ent!=="device")return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
+  if(lab!=="Generate dashboard with AI")return;ev.stopPropagation();ev.preventDefault();closeMenu();DLGMAP["generate dashboard with ai"](rec())},true);
+/* label and description: each on its own line, wrapping, never cut, no separator */
+var headHLB2=headH;headH=function(r,page){var h=headHLB2(r,page);return h?h.replace(/(<span class="eph-hsub">[\s\S]*?)<span class="sep">·<\/span>/,"$1"):h};
+/* 09.12 review: CO2 Display Lite 01 is the device shown by default when the Devices list opens */
+(function(){try{var rows=ENT.device.rows||[];var i=-1;for(var j=0;j<rows.length;j++)if(rows[j].n==="CO2 Display Lite 01"){i=j;break}
+  if(i>=0){window.DEFDEVROW=i;if(S.ent==="device"){S.row=i;try{show()}catch(e){}}}}catch(e){}})();
 
 
 /* ================================================================

@@ -2122,3 +2122,7 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-mdc-button-persiste
 /* 09.12 review: no "Connected, no data" badge and no "Pinned for all devices…" note under the Connection & data title */
 .eph-pinttl .eph-hwarn,.eph-cdhealth .eph-hwarn{display:none!important}
 .eph-pinh .eph-pinttl .eph-favnote2,.eph-pinh>.eph-favnote2{display:none!important}
+.eph-head .eph-hsub{display:flex!important;flex-direction:column;align-items:flex-start;gap:0}
+.eph-head .eph-hsub>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+.eph-head .eph-hsub .ds{color:rgba(0,0,0,.54);font-size:13px;line-height:18px}
+.epd-v:has(>.eph-rowact){font-weight:500}.epd-v>.eph-rowact{font-weight:500!important}
