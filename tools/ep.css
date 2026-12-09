@@ -2053,3 +2053,17 @@ html body .tb-root .eph-head .status[data-st="ok"]{background:#198038!important;
 @container ephcd (max-width: 620px){.eph-tl-lane>.l{align-self:start;min-height:22px}}
 .eph-tl-sub .eph-subla{display:inline-flex;align-items:center;padding-right:2px!important}
 .eph-tl-sub .eph-subla .mat-icon{width:18px;height:18px;font-size:18px;line-height:18px;margin-left:2px;color:#00695c}
+.eph-tl-loff{display:none;position:absolute;inset:0;pointer-events:none}
+.eph-tl-loff>u{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.06);text-decoration:none}
+@container ephcd (max-width: 620px){.eph-tl-loff{display:block}}
+/* header: switch · Refresh · ⋮ — 40 px icon buttons like the panel header's */
+html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore){width:40px!important;height:40px!important;padding:8px!important;display:inline-flex;align-items:center;justify-content:center;flex:none;margin:0!important;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-icon{width:24px;height:24px;font-size:24px;line-height:24px;color:rgba(0,0,0,.54)}
+.eph-pinh .tb-toggle-header.eph-tlw{margin-left:auto!important;margin-right:4px}
+.eph-pinh .eph-tlmore{margin-right:-8px!important}
+@container ephcd (max-width: 620px){
+  .eph-pinh::after{display:none}
+  .eph-pinh>.tb-toggle-header.eph-tlw{order:1!important}
+  .eph-pinh>.eph-tlrf{order:2!important;margin:0!important}
+  .eph-pinh>.eph-tlmore{order:3!important}
+}

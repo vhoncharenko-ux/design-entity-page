@@ -1535,8 +1535,8 @@ var tlParkZ=tlPark;tlPark=function(tl){tlParkZ(tl);var c=tl.querySelector(".eph-
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-nav-reset");if(b){ev.preventDefault();reset(b.closest(".eph-pinwrap"))}},true)})();
 /* 09.12 review: "Owner and groups" moves from the action row into the Owner row of Details (a small Manage action next to the owner) */
 var overviewHOW=overviewH;overviewH=function(r){var h=overviewHOW(r),re=/<button[^>]*data-act="Manage owner and groups"[^>]*>[\s\S]*?<\/button>/;
-  if(h.indexOf('<span class="epd-k">Owner</span>')<0||!re.test(h))return h;
-  h=h.replace(re,"");var i=h.indexOf('<span class="epd-k">Owner</span>'),v=h.indexOf('<span class="epd-v">',i),ve=h.indexOf('</span>',v);
+  if(!re.test(h))return h;h=h.replace(re,""); /* in edit mode (no Owner row) the button is simply not shown */
+  if(h.indexOf('<span class="epd-k">Owner</span>')<0)return h;var i=h.indexOf('<span class="epd-k">Owner</span>'),v=h.indexOf('<span class="epd-v">',i),ve=h.indexOf('</span>',v);
   return h.slice(0,ve)+'<button class="eph-rowact" data-act="Manage owner and groups" title="Manage owner and groups">Manage</button>'+h.slice(ve)};
 
 /* grid lines follow the axis ticks (also when zoomed): one overlay behind the rows */
@@ -1549,7 +1549,7 @@ var favCardSub=favCard;favCard=function(r){var h=favCardSub(r);if(!h)return h;
   return h.replace(/(<div class="epd-sech eph-pinh">)(<span>[^<]*<\/span>)(<span class="eph-favnote2"[^>]*>[^<]*<\/span>)/,'$1<span class="eph-pinttl">$2$3</span>')};
 /* 09.12 review: a Refresh button next to the period switch — reloads the rows (spinner, then the data) */
 var favCardRf=favCard;favCard=function(r){var h=favCardRf(r);if(!h||h.indexOf('<div class="tb-toggle-header eph-tlw"')<0)return h;
-  return h.replace('<div class="tb-toggle-header eph-tlw"','<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlrf" title="Refresh">'+mi("refresh")+'</button><div class="tb-toggle-header eph-tlw"')};
+  var rf='<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlrf" title="Refresh">'+mi("refresh")+'</button>',i=h.indexOf('<div class="tb-toggle-header eph-tlw"'),e=blockEnd(h,i);return h.slice(0,e)+rf+h.slice(e)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-tlrf");if(!b)return;ev.preventDefault();ev.stopPropagation();var w=b.closest(".eph-pinwrap");if(w)tlLoad(w)},true);
 /* 09.12 review: "Generate dashboard with AI" sits in the title row of the panel (before ⋮), not in a row of its own above Details */
 var AIBTN_RE=/<button[^>]*data-act="Generate dashboard with AI"[^>]*>[\s\S]*?<\/button>/;
@@ -1625,3 +1625,24 @@ function tlLGrid(W,a,b){var g="";tlTicks(W,a,b).replace(/<span style="left:([\d.
 var favCardLG=favCard;favCard=function(r){var h=favCardLG(r);if((S.pinv||"plain")!=="timeline"||!h||h.indexOf('eph-tl-zc')<0)return h;var Z=tlZ(r),lg=tlLGrid(tlZW(),Z[0],Z[1]);
   return h.replace(/(<div class="eph-tl-lane[^"]*"[^>]*>(?:(?!<div class="eph-tl-lane)[\s\S])*?<div class="eph-tl-zc"><div class="pl">)/g,'$1'+lg)};
 var tlZoomApplyLG=tlZoomApply;tlZoomApply=function(wrap,a,b,W){tlZoomApplyLG(wrap,a,b,W);window.TLWIN=W===1440?null:W;var lg=tlLGrid(W,a,b);window.TLWIN=null;wrap.querySelectorAll(".eph-tl-lgrid").forEach(function(x){x.outerHTML=lg})};
+/* 09.12 review: narrow layout — the shared grey "no connection" column is hidden (it would cross the names), so each telemetry plot gets its own
+   grey bands at the same times */
+var favCardLO=favCard;favCard=function(r){var h=favCardLO(r);if(!h)return h;var m=h.match(/<div class="eph-tl-offs">((?:<u style="[^"]*"><\/u>)*)<\/div>/);if(!m||!m[1])return h;
+  var lo='<div class="eph-tl-loff">'+m[1]+'</div>';return h.replace(/(<div class="eph-tl-lane" data-pts="[^"]*"[^>]*>(?:(?!<div class="eph-tl-lane)[\s\S])*?<div class="eph-tl-zc"><div class="pl">)/g,'$1'+lo)};
+/* 09.12 review: in the Details edit mode the switches (Is gateway…) are enabled and toggle like the other fields */
+var overviewHSW=overviewH;overviewH=function(r){var h=overviewHSW(r),f=h.indexOf('<div class="epd-sfoot">');if(f<0)return h;
+  var s=Math.max(h.lastIndexOf('<div class="epd-sec"',f),h.lastIndexOf('<div class="epd-sec ',f));if(s<0)return h;var e=blockEnd(h,s),sec=h.slice(s,e);
+  sec=sec.replace(/ep-switch dis/g,"ep-switch").replace(/ mat-disabled/g,"").replace(/ mdc-switch--disabled/g,"").replace(/(role="switch" type="button" aria-checked="(?:true|false)") disabled/g,"$1");
+  if(!/^<div class="epd-sec[^"]*\bediting\b/.test(sec))sec=sec.replace(/^<div class="epd-sec/,'<div class="epd-sec editing');
+  return h.slice(0,s)+sec+h.slice(e)};
+/* 09.12 review: Check connectivity and Credentials move into a ⋮ menu next to Refresh; Refresh and ⋮ are the platform's 40 px icon buttons */
+var menuItemsTL=menuItems;menuItems=function(k){if(k==="tlActs")return [{t:"Check connectivity",ic:"network_check"},{t:"Credentials",ic:"security"}];return menuItemsTL(k)};
+var favCardMN=favCard;favCard=function(r){var h=favCardMN(r);if(!h||h.indexOf('<span class="eph-cacts">')<0||h.indexOf("eph-tlrf")<0)return h;
+  var i=h.indexOf('<span class="eph-cacts">'),e=h.indexOf('</span>',h.indexOf('</button>',h.lastIndexOf('<button',h.indexOf('</span>',i+30)))),cs=h.indexOf('<span class="eph-cacts">');
+  /* drop the actions span (it holds only buttons) */
+  var depth=0,j=cs,end=-1,re=/<\/?span\b[^>]*>/g,m;re.lastIndex=cs;while((m=re.exec(h))){if(m[0][1]!=="/")depth++;else{depth--;if(depth===0){end=m.index+m[0].length;break}}}
+  if(end<0)return h;h=h.slice(0,cs)+h.slice(end);
+  var more='<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlmore" title="More" data-menu="tlActs">'+mi("more_vert")+'</button>';
+  var rb=h.indexOf('eph-tlrf"'),after=rb>=0?h.indexOf('</button>',rb)+9:blockEnd(h,h.indexOf('<div class="tb-toggle-header eph-tlw"'));return h.slice(0,after)+more+h.slice(after)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b||S.ent!=="device")return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
+  var f=lab==="Credentials"?DLGMAP["manage credentials"]:lab==="Check connectivity"?DLGMAP["check connectivity"]:null;if(!f)return;ev.stopPropagation();ev.preventDefault();closeMenu();f(rec())},true);
