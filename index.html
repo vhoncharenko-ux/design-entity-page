@@ -10849,6 +10849,14 @@ html body .tb-root .eph-tl .eph-tl-sub{padding:14px 0 10px!important}
 html body .tb-root .eph-tl .eph-tl-sub{background:none!important;isolation:isolate}
 html body .tb-root .eph-tl .eph-tl-sub::before{content:"";position:absolute;left:-20px;right:-20px;top:0;bottom:0;background:#f5f6f8;z-index:-1;pointer-events:none}
 @container ephcd (max-width: 620px){html body .tb-root .eph-tl .eph-tl-sub::before{left:-16px;right:-16px}}
+/* 09.12 review (mobile): a thin divider on top of each plot (between the name row and the chart) and a wide grey divider between rows */
+@container ephcd (max-width: 620px){
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-conn) .eph-tl-zc{border-top:1px solid rgba(0,0,0,.08);box-sizing:border-box}
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid){margin-bottom:6px}
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid)::after{bottom:-6px!important;height:6px!important;background:#f5f6f8!important}
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):has(+.eph-tl-sub)::after,html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):last-child::after{height:1px!important;bottom:-1px!important;background:rgba(0,0,0,.08)!important}
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):has(+.eph-tl-sub),html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):last-child{margin-bottom:1px}
+}
 </style>
 </head>
 <body>
