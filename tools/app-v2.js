@@ -1921,3 +1921,6 @@ var dlgKChartW=dlgKChart;dlgKChart=function(k,tw,wi){tw=ktwOf(tw);var r=rec(),B=
   var d=$(".ep-dlg");d.setAttribute("data-k",k);d.setAttribute("data-tw",tw);d.setAttribute("data-wi",i)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-dlg-wid [data-wnav]");if(!b||b.disabled)return;ev.stopPropagation();ev.preventDefault();var d=$(".ep-dlg");dlgKChart(d.getAttribute("data-k"),d.getAttribute("data-tw"),+d.getAttribute("data-wi")+ +b.getAttribute("data-wnav"))},true);
 document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".ep-dlg-wid [data-ktw]");if(!s)return;ev.stopPropagation();ev.preventDefault();var d=$(".ep-dlg");dlgKChart(d.getAttribute("data-k"),s.getAttribute("data-ktw"),+d.getAttribute("data-wi"))},true);
+/* 09.12 review: in table rows the star goes before the chart button (star · chart · ⋮) */
+var tabDemoSO=tabDemo;tabDemo=function(name,r){var h=tabDemoSO(name,r),T=String(name).toLowerCase();if(T!=="latest telemetry"&&T!=="attributes")return h;
+  return h.replace(/(<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart[\s\S]*?<\/button>)(<button class="mdc-icon-button mat-mdc-icon-button eph-star[\s\S]*?<\/button>)/g,'$2$1')};
