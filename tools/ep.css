@@ -2247,7 +2247,22 @@ html body .tb-root .eph-tl .eph-tl-lane>.l>.eph-rowmore{position:absolute;right:
 .eph-tl-sub .eph-subtg .mat-icon{width:20px!important;height:20px!important;font-size:20px!important;line-height:20px!important;color:rgba(0,0,0,.45);transition:transform .15s}
 .eph-tl-sub.col .eph-subtg .mat-icon{transform:rotate(-90deg)}
 .eph-tl-sub:hover>span:first-child{color:rgba(0,0,0,.7)}
-.eph-tl .eph-tl-lane.eph-tl-hid{display:none!important}
+/* collapsed rows keep their width (the pointer line measures the plot from the first row) but take no height */
+html body .tb-root .eph-tl .eph-tl-lane.eph-tl-hid{height:0!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;border:0!important;overflow:hidden!important;visibility:hidden!important}
+html body .tb-root .eph-tl .eph-tl-lane.eph-tl-hid::after,html body .tb-root .eph-tl .eph-tl-lane.eph-tl-hid::before{display:none!important}
 /* 09.12 review: group headers in black (text and chevron) */
 html body .eph-tl .eph-tl-sub>span:first-child,html body .eph-tl .eph-tl-sub:hover>span:first-child{color:rgba(0,0,0,.87)!important}
 html body .eph-tl .eph-tl-sub .eph-subtg .mat-icon{color:rgba(0,0,0,.87)!important}
+/* 09.12 review: group headers lower than a row */
+html body .tb-root .eph-tl .eph-tl-sub{padding:8px 0 0!important;min-height:0!important}
+html body .tb-root .eph-tl .eph-tl-sub .eph-subla{height:24px!important;min-height:24px!important}
+html body .tb-root .eph-tl .eph-tl-sub .eph-subla .mdc-button__label{line-height:24px!important}
+/* 09.12 review (mobile): plots keep the barely-grey background (the shared grid overlay is off there), ⋮ right after the name */
+@container ephcd (max-width: 620px){
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-conn) .eph-tl-zc{background:#f9fafb}
+  html body .tb-root .eph-tl .eph-tl-lane>.l:has(>.eph-rowmore){flex-direction:row!important;align-items:center;justify-content:flex-start;padding-right:0!important}
+  html body .tb-root .eph-tl .eph-tl-lane>.l:has(>.eph-rowmore)>.lt{flex:0 1 auto;min-width:0}
+  html body .tb-root .eph-tl .eph-tl-lane>.l>.eph-rowmore{position:static!important;transform:none!important;margin:0 0 0 2px!important}
+}
+/* ⋮ left the value column: no space reserved for it any more */
+html body .tb-root .eph-tl .eph-tl-lane>.r{padding-right:0!important}
