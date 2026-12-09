@@ -1849,12 +1849,15 @@ var favCardML=favCard;favCard=function(r){var h=favCardML(r);if(!h||h.indexOf("e
 /* 09.12 review: every group (Telemetry, Alarms, Related devices, Attributes…) collapses — click the group header; remembered per entity type */
 function tlGroupsApply(root){(root||document).querySelectorAll(".eph-tl").forEach(function(tl){var col=false,S2=S.tlcol||{};
   tl.querySelectorAll(".eph-tl-sub,.eph-tl-lane").forEach(function(e){
-    if(e.classList.contains("eph-tl-sub")){var nm=((e.querySelector("span")||{}).textContent||"").trim();e.dataset.grp=nm;col=!!S2[S.ent+":"+nm];e.classList.toggle("col",col);
-      if(!e.querySelector(".eph-subtg")){var s=e.querySelector("span");if(s){var b=document.createElement("i");b.className="eph-subtg";b.innerHTML=mi("expand_more");s.insertBefore(b,s.firstChild)}}
+    if(e.classList.contains("eph-tl-sub")){var nm=e.dataset.tlg||((e.querySelector("span")||{}).textContent||"").trim();e.dataset.tlg=nm;col=!!S2[S.ent+":"+nm];e.classList.toggle("col",col);
+      if(!e.querySelector(".eph-subtg")){var s=e.querySelector("span");if(s){var gi=document.createElement("i");gi.className="eph-subic";gi.innerHTML=tlGroupIcon(nm);s.insertBefore(gi,s.firstChild);var b=document.createElement("i");b.className="eph-subtg";b.innerHTML=mi("expand_more");s.insertBefore(b,s.firstChild)}}
       e.setAttribute("title",col?"Expand":"Collapse");return}
     if(e.closest(".eph-tl-nav"))return;e.classList.toggle("eph-tl-hid",col)})})}
 document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".eph-tl-sub");if(!s||ev.target.closest("button"))return;ev.preventDefault();ev.stopPropagation();
-  var k=S.ent+":"+(s.dataset.grp||"");S.tlcol=S.tlcol||{};if(S.tlcol[k])delete S.tlcol[k];else S.tlcol[k]=1;save();tlGroupsApply(s.closest(".eph-tl").parentNode)},true);
-(function(){var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;try{if(document.querySelector(".eph-tl-sub:not([data-grp])"))tlGroupsApply()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})})();
+  var k=S.ent+":"+(s.dataset.tlg||"");S.tlcol=S.tlcol||{};if(S.tlcol[k])delete S.tlcol[k];else S.tlcol[k]=1;save();tlGroupsApply(s.closest(".eph-tl").parentNode)},true);
+(function(){var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;try{if(document.querySelector(".eph-tl-sub:not([data-tlg])"))tlGroupsApply()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})})();
 /* 09.12 review: the zoom strip gets a grey row title, like the other rows */
 var favCardNL=favCard;favCard=function(r){var h=favCardNL(r);if(!h||h.indexOf("eph-tl-nav")<0)return h;return h.replace(/(<div class="eph-tl-nav"[^>]*>)<span class="l"><\/span>/,'$1<span class="l eph-navl">Time range</span>')};
+
+/* 09.12 review: the row-type icon moves from every row into the group header (chevron · icon · name) */
+function tlGroupIcon(n){return n==="Telemetry"?mi("timeline"):n==="Alarms"?ICON_ALARM:n==="Attributes"?ICON_ATTR:/^Assets/.test(n)?mi("domain"):/devices/i.test(n)?mi("devices"):""}

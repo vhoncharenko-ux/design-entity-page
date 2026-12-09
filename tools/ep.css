@@ -2295,3 +2295,9 @@ html body .tb-root .eph-tl .eph-rowmore .mat-mdc-button-touch-target{width:28px!
 html body .tb-root .eph-tl .eph-rowmore .mat-icon{display:block;margin:0 auto}
 html body .tb-root .eph-tl-nav>.l.eph-navl{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.45);align-self:center;white-space:nowrap}
 @container ephcd (max-width: 620px){html body .tb-root .eph-tl-nav>.l.eph-navl{display:none}}
+/* 09.12 review: type icons live in the group header, not in the rows */
+html body .tb-root .eph-tl .eph-tl-lane .eph-tl-ic{display:none!important}
+html body .tb-root .eph-tl .eph-tl-lane .l small{padding-left:0!important}
+.eph-tl-sub .eph-subic{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin:0 4px 0 2px;font-style:normal;color:rgba(0,0,0,.6)}
+.eph-tl-sub .eph-subic .mat-icon{width:18px!important;height:18px!important;font-size:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important}
+.eph-tl-sub .eph-subic svg{width:18px;height:18px;fill:rgba(0,0,0,.6);position:static!important}
