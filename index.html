@@ -13499,6 +13499,10 @@ document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.
     var on=true;l.getAttribute("data-segs").split("|").forEach(function(x){var a=x.split("~");if(f>=+a[0]&&f<=+a[1])on=a[2]==="1"});
     l.classList.add("eph-tl-at");b.textContent=on?"Active":"Inactive";b.className=on?"ok":"off";if(sm){sm.textContent="";sm.className=""}})});
 var tlRestoreD=tlRestore;tlRestore=function(tl){tl.querySelectorAll(".eph-tl-dev .r b").forEach(function(b){if(b.dataset.cc!=null){b.className=b.dataset.cc;delete b.dataset.cc}});tlRestoreD(tl)};
+/* asset and profile Overviews always use the timeline — the A/B "pinned" variants are for the device page only */
+function tlForce(fn){return function(){if(S.ent!=="asset"&&!isProfEnt())return fn.apply(this,arguments);var k=S.pinv;S.pinv="timeline";try{return fn.apply(this,arguments)}finally{S.pinv=k}}}
+favCard=tlForce(favCard);overviewH=tlForce(overviewH);
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{if(S.gtab==="Overview"&&(S.ent==="asset"||isProfEnt())&&(S.pinv||"plain")!=="timeline")setTimeout(function(){tlLoad()},0)}catch(e){}return x}})();
 
 
 /* ================================================================
