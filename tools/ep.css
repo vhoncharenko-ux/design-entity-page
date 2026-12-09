@@ -1998,3 +1998,21 @@ html body .tb-root .eph-head .status[data-st="ok"]{background:#198038!important;
 /* 09.12 review: no grid lines / dividers in the gaps between groups (alarms, attributes) — the gap is covered */
 .eph-tl .eph-tl-sub+.eph-tl-alarms,.eph-tl .eph-tl-sub+.eph-tl-attr{position:relative}
 .eph-tl .eph-tl-sub+.eph-tl-alarms::before,.eph-tl .eph-tl-sub+.eph-tl-attr::before{content:"";position:absolute;left:0;right:0;top:-17px;height:16px;background:#fff;pointer-events:none}
+.eph-tl .eph-tl-sub{display:flex!important;align-items:center;justify-content:space-between;position:relative;background:#fff;padding:16px 0 4px;border-bottom:1px solid rgba(0,0,0,.06)}
+.eph-tl .eph-tl-sub+.eph-tl-alarms,.eph-tl .eph-tl-sub+.eph-tl-attr{margin-top:0!important;border-top:0!important}
+.eph-tl .eph-tl-sub+.eph-tl-alarms::before,.eph-tl .eph-tl-sub+.eph-tl-attr::before{display:none}
+.eph-tl-sub .eph-subla{height:28px;min-height:28px;padding:0 8px;margin-right:-8px}
+.eph-tl-sub .eph-subla .mdc-button__label{font:500 13px/28px Roboto,sans-serif;letter-spacing:normal;text-transform:none}
+/* 09.12 review: row dividers run the full width of the card; no divider under the group headers */
+.eph-tl .eph-tl-lane,.eph-tl .eph-tl-axis{border-bottom:0!important;position:relative}
+.eph-tl .eph-tl-lane::after,.eph-tl .eph-tl-axis::after{content:"";position:absolute;left:-24px;right:-24px;bottom:0;height:1px;background:rgba(0,0,0,.08);pointer-events:none}
+.eph-tl .eph-tl-sub{border-bottom:0!important}
+@container ephcd (max-width: 620px){.eph-tl .eph-tl-lane::after,.eph-tl .eph-tl-axis::after{left:-16px;right:-16px}}
+.eph-tl-lgrid{display:none;position:absolute;inset:0;pointer-events:none}
+.eph-tl-lgrid>i{position:absolute!important;top:0!important;bottom:0;width:1px!important;height:auto!important;margin:0!important;border-radius:0!important;background:rgba(0,0,0,.06)!important;opacity:1!important}
+@container ephcd (max-width: 620px){
+  .eph-tl-lgrid{display:block}
+  .eph-tl-lane .l{min-width:0}
+  .eph-tl-lane .l small,.eph-tl-lane .l .lt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eph-tl-lane .r small{white-space:nowrap}
+}

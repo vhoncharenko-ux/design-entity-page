@@ -10577,6 +10577,24 @@ html body .tb-root .eph-head .status[data-st="ok"]{background:#198038!important;
 /* 09.12 review: no grid lines / dividers in the gaps between groups (alarms, attributes) — the gap is covered */
 .eph-tl .eph-tl-sub+.eph-tl-alarms,.eph-tl .eph-tl-sub+.eph-tl-attr{position:relative}
 .eph-tl .eph-tl-sub+.eph-tl-alarms::before,.eph-tl .eph-tl-sub+.eph-tl-attr::before{content:"";position:absolute;left:0;right:0;top:-17px;height:16px;background:#fff;pointer-events:none}
+.eph-tl .eph-tl-sub{display:flex!important;align-items:center;justify-content:space-between;position:relative;background:#fff;padding:16px 0 4px;border-bottom:1px solid rgba(0,0,0,.06)}
+.eph-tl .eph-tl-sub+.eph-tl-alarms,.eph-tl .eph-tl-sub+.eph-tl-attr{margin-top:0!important;border-top:0!important}
+.eph-tl .eph-tl-sub+.eph-tl-alarms::before,.eph-tl .eph-tl-sub+.eph-tl-attr::before{display:none}
+.eph-tl-sub .eph-subla{height:28px;min-height:28px;padding:0 8px;margin-right:-8px}
+.eph-tl-sub .eph-subla .mdc-button__label{font:500 13px/28px Roboto,sans-serif;letter-spacing:normal;text-transform:none}
+/* 09.12 review: row dividers run the full width of the card; no divider under the group headers */
+.eph-tl .eph-tl-lane,.eph-tl .eph-tl-axis{border-bottom:0!important;position:relative}
+.eph-tl .eph-tl-lane::after,.eph-tl .eph-tl-axis::after{content:"";position:absolute;left:-24px;right:-24px;bottom:0;height:1px;background:rgba(0,0,0,.08);pointer-events:none}
+.eph-tl .eph-tl-sub{border-bottom:0!important}
+@container ephcd (max-width: 620px){.eph-tl .eph-tl-lane::after,.eph-tl .eph-tl-axis::after{left:-16px;right:-16px}}
+.eph-tl-lgrid{display:none;position:absolute;inset:0;pointer-events:none}
+.eph-tl-lgrid>i{position:absolute!important;top:0!important;bottom:0;width:1px!important;height:auto!important;margin:0!important;border-radius:0!important;background:rgba(0,0,0,.06)!important;opacity:1!important}
+@container ephcd (max-width: 620px){
+  .eph-tl-lgrid{display:block}
+  .eph-tl-lane .l{min-width:0}
+  .eph-tl-lane .l small,.eph-tl-lane .l .lt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eph-tl-lane .r small{white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -13040,6 +13058,15 @@ document.addEventListener("touchend",function(ev){var tl=ev.target.closest&&ev.t
 var ENTICON={device:"devices_other",asset:"domain",edge:"router",customer:"supervisor_account",user:"account_circle",entityView:"view_quilt",dashboard:"dashboards"};
 var headHIC=headH;headH=function(r,page){var h=headHIC(r,page);if(!h)return h;var ic=ENTICON[S.ent]||"widgets";
   return h.replace('<div class="epd-titles">','<span class="eph-entic">'+mi(ic)+'</span><div class="epd-titles">')};
+/* 09.12 review: group headers are back (Telemetry · Alarms · Attributes), each with "View all" to its full table (tab) */
+var favCardSH=favCard;favCard=function(r){var h=favCardSH(r);if(!h||h.indexOf("eph-tl-sub")<0)return h;var tab={Telemetry:"Latest telemetry",Alarms:"Alarms",Attributes:"Attributes"};
+  return h.replace(/<div class="eph-tl-sub">(Telemetry|Alarms|Attributes)<\/div>/g,function(m,t){return '<div class="eph-tl-sub"><span>'+t+'</span><button class="mdc-button epd-edit eph-subla" data-gtab="'+tab[t]+'"><span class="mdc-button__label">View all</span></button></div>'})};
+/* 09.12 review: in the narrow layout each plot gets its own vertical grid lines (the shared grid would cross the names) — same positions, inside
+   the zoomed plot, so they follow the zoom */
+function tlLGrid(W,a,b){var g="";tlTicks(W,a,b).replace(/<span style="left:([\d.]+)%">/g,function(m,x){g+='<i style="left:'+x+'%"></i>'});return '<div class="eph-tl-lgrid">'+g+'</div>'}
+var favCardLG=favCard;favCard=function(r){var h=favCardLG(r);if((S.pinv||"plain")!=="timeline"||!h||h.indexOf('eph-tl-zc')<0)return h;var Z=tlZ(r),lg=tlLGrid(tlZW(),Z[0],Z[1]);
+  return h.replace(/(<div class="eph-tl-lane[^"]*"[^>]*>(?:(?!<div class="eph-tl-lane)[\s\S])*?<div class="eph-tl-zc"><div class="pl">)/g,'$1'+lg)};
+var tlZoomApplyLG=tlZoomApply;tlZoomApply=function(wrap,a,b,W){tlZoomApplyLG(wrap,a,b,W);window.TLWIN=W===1440?null:W;var lg=tlLGrid(W,a,b);window.TLWIN=null;wrap.querySelectorAll(".eph-tl-lgrid").forEach(function(x){x.outerHTML=lg})};
 
 
 /* ================================================================
