@@ -1962,7 +1962,7 @@ function detailsTidy(){document.querySelectorAll(":is(#egDrawer,#epPage) .epd-se
    raw points only when zoomed to ≤ 2 h; attributes: one "updated" mark + manual changes from Audit logs; related devices problems first;
    profile devices: only the ones that need attention + a counter; pins are per profile */
 function tlReal(){return S.tlreal!=="demo"&&(S.pinv||"plain")==="timeline"}
-if(!S.tlrDef){S.tlreal="real";S.tlrDef=1}
+if(!S.tlr2Def){S.tlreal="demo";S.tlr2Def=1} /* review 09.12: the timeline as before by default; Real is a variant */
 var NOINACT={"AM308":1}; /* demo: profiles without an Inactivity alarm rule */
 function hasInact(d){return !NOINACT[d&&d.p]}
 function devProblem(d){if(d.st===0)return "off";var k0=S.ent;S.ent="device";try{var n=scnOf(d)}finally{S.ent=k0}return n===3?"nodata":n===4?"flap":""}
@@ -2036,7 +2036,7 @@ var attrsOfRL=attrsOf;attrsOf=function(r){var a=attrsOfRL(r);if(!tlReal()||S.ent
 /* 09.12: variant "Details: Strip" (as Memfault) — the key properties of the Details card move into one line under the title,
    visible on every tab: icon · name · value, long values cut; Show more opens them all with Edit. The Details card leaves the Overview
    (it comes back only while editing) */
-if(!S.hsDef){S.hstrip="strip";S.hsDef=1}
+if(!S.hs2Def){S.hstrip="card";S.hs2Def=1} /* review 09.12: the header as before by default; Strip is a variant */
 if(!S.dw1Def){S.splitW=0;S.dw1Def=1} /* 09.12: the panel opens wide by default — only the Name column of the list stays */
 function hStrip(){return S.hstrip==="strip"&&V()==="h"}
 var HSIC={"Device profile":"memory","Asset profile":"category","Rule chain":"account_tree","Is gateway":"router","Owner":"person","Customer":"person","Label":"label","Queue":"low_priority","Transport":"settings_ethernet","Transport type":"settings_ethernet","Default rule chain":"account_tree","Firmware":"system_update","Assigned firmware":"system_update","Created":"schedule","Type":"category","Edge type":"category","Devices":"devices","Assets":"domain","Provisioning":"vpn_key","Profile":"memory"};
