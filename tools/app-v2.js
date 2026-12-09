@@ -1856,3 +1856,5 @@ function tlGroupsApply(root){(root||document).querySelectorAll(".eph-tl").forEac
 document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".eph-tl-sub");if(!s||ev.target.closest("button"))return;ev.preventDefault();ev.stopPropagation();
   var k=S.ent+":"+(s.dataset.grp||"");S.tlcol=S.tlcol||{};if(S.tlcol[k])delete S.tlcol[k];else S.tlcol[k]=1;save();tlGroupsApply(s.closest(".eph-tl").parentNode)},true);
 (function(){var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;try{if(document.querySelector(".eph-tl-sub:not([data-grp])"))tlGroupsApply()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* 09.12 review: the zoom strip gets a grey row title, like the other rows */
+var favCardNL=favCard;favCard=function(r){var h=favCardNL(r);if(!h||h.indexOf("eph-tl-nav")<0)return h;return h.replace(/(<div class="eph-tl-nav"[^>]*>)<span class="l"><\/span>/,'$1<span class="l eph-navl">Time range</span>')};

@@ -2260,7 +2260,7 @@ html body .tb-root .eph-tl .eph-tl-sub .eph-subla .mdc-button__label{line-height
 @container ephcd (max-width: 620px){
   html body .tb-root .eph-tl .eph-tl-lane>.l:has(>.eph-rowmore){flex-direction:row!important;align-items:center;justify-content:flex-start;padding-right:0!important}
   html body .tb-root .eph-tl .eph-tl-lane>.l:has(>.eph-rowmore)>.lt{flex:0 1 auto;min-width:0}
-  html body .tb-root .eph-tl .eph-tl-lane>.l>.eph-rowmore{position:static!important;transform:none!important;margin:0 0 0 2px!important}
+  html body .tb-root .eph-tl .eph-tl-lane>.l>.eph-rowmore{position:relative!important;top:auto!important;right:auto!important;transform:none!important;margin:0 0 0 2px!important}
 }
 /* ⋮ left the value column: no space reserved for it any more */
 html body .tb-root .eph-tl .eph-tl-lane>.r{padding-right:0!important}
@@ -2278,3 +2278,20 @@ html body .tb-root .eph-tl .eph-tl-sub::before{content:"";position:absolute;left
   html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):has(+.eph-tl-sub)::after,html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):last-child::after{height:1px!important;bottom:-1px!important;background:rgba(0,0,0,.08)!important}
   html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):has(+.eph-tl-sub),html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):last-child{margin-bottom:1px}
 }
+/* 09.12 review: alarm severity in the timeline as a pill (same colours as the tables) */
+html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip{display:inline-flex!important;align-items:center;height:20px!important;line-height:20px!important;padding:0 8px!important;border-radius:10px!important;font:500 12px/20px Roboto,sans-serif!important;letter-spacing:.25px;margin-top:2px}
+html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip.eg-td-critical{color:#d12730!important;background:rgba(209,39,48,.1)!important}
+html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip.eg-td-major{color:#f36900!important;background:rgba(243,105,0,.1)!important}
+html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip.eg-td-minor{color:#c77700!important;background:rgba(255,162,10,.14)!important}
+html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip.eg-td-warning{color:#b26500!important;background:rgba(178,101,0,.1)!important}
+html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip.eg-td-indeterminate{color:rgba(0,0,0,.6)!important;background:rgba(0,0,0,.06)!important}
+@container ephcd (max-width: 620px){html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip{margin:0 0 0 6px}}
+/* 09.12 review: names use the whole name cell — room for the ⋮ only where the row has one; the ⋮ is a clean 28 px circle (state layer not clipped) */
+html body .tb-root .eph-tl .eph-tl-lane>.l:not(:has(>.eph-rowmore)){padding-right:0!important}
+html body .tb-root .eph-tl .eph-tl-lane>.l:has(>.eph-rowmore){overflow:visible!important}
+html body .tb-root .eph-tl .eph-rowmore{border-radius:50%!important;overflow:hidden}
+html body .tb-root .eph-tl .eph-rowmore :is(.mat-mdc-button-persistent-ripple,.mat-mdc-button-ripple,.mat-mdc-focus-indicator){inset:0!important;border-radius:50%!important}
+html body .tb-root .eph-tl .eph-rowmore .mat-mdc-button-touch-target{width:28px!important;height:28px!important}
+html body .tb-root .eph-tl .eph-rowmore .mat-icon{display:block;margin:0 auto}
+html body .tb-root .eph-tl-nav>.l.eph-navl{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.45);align-self:center;white-space:nowrap}
+@container ephcd (max-width: 620px){html body .tb-root .eph-tl-nav>.l.eph-navl{display:none}}
