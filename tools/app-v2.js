@@ -1658,3 +1658,10 @@ var headHLB=headH;headH=function(r,page){var h=headHLB(r,page);if(!h)return h;va
   return h.replace('<span class="epd-sub">',sub+'<span class="epd-sub">')};
 var overviewHLB=overviewH;overviewH=function(r){var h=overviewHLB(r);if(h.indexOf('<div class="epd-sfoot">')>=0)return h;
   return h.replace(/<div class="epd-row[^"]*"><span class="epd-k">(?:Label|Description)<\/span><span class="epd-v">[^<]*<\/span><\/div>/g,"")};
+/* 09.12 review: Last activity / Last telemetry move from the panel header to under the "Connection & data" title (Timeline variant, devices);
+   no "·" between them */
+function healthOf(r){var m=headHFull(r).match(/<span class="eph-health">[\s\S]*?<\/span><\/span>(?=<\/span>|<)/);return m?m[0].replace(/<span class="sep">·<\/span>/g,""):""}
+var headHFull=headH;headH=function(r,page){var h=headHFull(r,page);if(!h)return h;h=h.replace(/(<span class="eph-health">[\s\S]*?)<span class="sep">·<\/span>/,"$1");
+  if((S.pinv||"plain")==="timeline"&&S.ent==="device")h=h.replace(/<span class="epd-sub"><span class="eph-health">[\s\S]*?<\/span><\/span><\/span>/,"");return h};
+var favCardHL=favCard;favCard=function(r){var h=favCardHL(r);if(!h||(S.pinv||"plain")!=="timeline"||S.ent!=="device")return h;var hl=healthOf(r);if(!hl)return h;
+  return h.replace(/(<span class="eph-pinttl"><span>[^<]*<\/span>)/,'$1'+hl.replace('class="eph-health"','class="eph-health eph-cdhealth"'))};

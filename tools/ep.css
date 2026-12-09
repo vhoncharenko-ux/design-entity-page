@@ -2089,3 +2089,17 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-icon{width:24px;hei
 /* 09.12 review: row names 13 px / 500 */
 .eph-tl .eph-tl-lane>.l{font-size:13px!important;font-weight:500!important}
 .eph-tl .eph-tl-lane>.l small{font-weight:400}
+/* Refresh and ⋮ in the section header look like the panel header's icon buttons (28 px, 4 px radius, 20 px icon) */
+html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore){width:28px!important;height:28px!important;padding:4px!important;border-radius:4px!important;align-self:center}
+html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-icon{width:20px!important;height:20px!important;font-size:20px!important;line-height:20px!important;color:rgba(0,0,0,.54)!important}
+html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-mdc-button-persistent-ripple,html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mdc-icon-button__ripple{border-radius:4px}
+.eph-pinh .eph-tlrf{margin-left:8px!important}.eph-pinh .eph-tlmore{margin-left:4px!important;margin-right:0!important}
+/* connection bar without rounding */
+.eph-tl-conn .pl>em,.eph-tl-conn .pl>em:first-of-type,.eph-tl-conn .pl>em:last-of-type,.eph-tl-conn .pl>em:only-of-type{border-radius:0!important}
+/* plots a little taller */
+.eph-tl .eph-tl-lane:not(.eph-tl-conn) .pl{height:36px!important}
+.eph-pinh>:is(.tb-toggle-header.eph-tlw,.eph-tlrf,.eph-tlmore){align-self:center!important}
+.eph-head .eph-entic{align-self:flex-start!important;margin-top:2px}
+.eph-health>span+span{margin-left:12px}
+.eph-pinttl .eph-cdhealth{display:flex;flex-wrap:wrap;gap:2px 12px;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:2px 0 2px}
+.eph-pinttl .eph-cdhealth>span+span{margin-left:0}
