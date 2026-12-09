@@ -1924,3 +1924,32 @@ document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.targe
 /* 09.12 review: in table rows the star goes before the chart button (star · chart · ⋮) */
 var tabDemoSO=tabDemo;tabDemo=function(name,r){var h=tabDemoSO(name,r),T=String(name).toLowerCase();if(T!=="latest telemetry"&&T!=="attributes")return h;
   return h.replace(/(<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart[\s\S]*?<\/button>)(<button class="mdc-icon-button mat-mdc-icon-button eph-star[\s\S]*?<\/button>)/g,'$2$1')};
+/* 09.12 review: realistic Alarms and Alarm rules tabs — a handful of rules that fit the entity (2–4), alarms only of those types,
+   as many as the device's behaviour would raise in about a week; these two tabs are not padded by the stress-test data */
+var AL_RULES={
+  air:[["Device inactive","warning","Inactive for more than 10 min"],["High CO2","major","co2 > 1000 ppm for 10 min"],["High temperature","minor","temperature > 28 °C for 15 min"],["Low humidity","warning","humidity < 25 % for 30 min"]],
+  thermo:[["Device inactive","warning","Inactive for more than 10 min"],["Temperature above target","minor","temperature > targetTemperature + 2 °C for 30 min"],["Low battery","warning","batteryLevel < 15 %"]],
+  energy:[["Device inactive","warning","Inactive for more than 10 min"],["Power overload","critical","power > 5 kW"],["Voltage out of range","major","voltage < 207 V or voltage > 253 V"]],
+  gw:[["Device inactive","warning","Inactive for more than 10 min"],["No data received","major","No telemetry for 1 h"],["High CPU","warning","cpuUsage > 90 % for 5 min"]],
+  truck:[["Device inactive","warning","Inactive for more than 30 min"],["High cargo temp","critical","cargoTemperature > -15 °C for 5 min"],["Door open too long","major","doorOpen = true for 10 min"]],
+  room:[["High temperature","minor","temperature > 26 °C for 15 min"],["Occupancy over limit","warning","occupancy > 12"]],
+  building:[["Energy over budget","major","energyToday > 1 200 kWh"],["High temperature","minor","avg temperature > 26 °C for 30 min"]],
+  tank:[["Low level","warning","fillLevelPercent < 20 %"],["Critical level","critical","fillLevelPercent < 5 %"]]};
+function alKindOf(r){if(S.ent==="deviceProfile"||S.ent==="assetProfile"){var F=fleetOf(r);return F.rep?(F.rep.kind||"air"):"air"}if(/^Building/.test(r.n||""))return "building";return r.kind||(S.ent==="asset"?"room":"air")}
+function alarmRulesOf(r){return AL_RULES[alKindOf(r)]||AL_RULES.air}
+var alarmRowsR=alarmRows;alarmRows=function(r,nm,tm,chip){var keep=S.data;S.data="";var base;try{base=alarmRowsR(r,nm,tm,chip)}finally{S.data=keep}
+  if(S.ent!=="device"&&S.ent!=="asset")return base;
+  var R=alarmRulesOf(r),h=hN(r.n),n=S.ent==="device"?scnOf(r):1,st=["Active Unacknowledged","Active Acknowledged","Cleared Unacknowledged","Cleared Acknowledged"],out=[];
+  /* the last 24 h as on the timeline */
+  alarmsOf24(r).forEach(function(x){out.push({m:Math.round((1-x.a)*1440),t:x.n,s:x.sev,st:x.b==null?st[0]:st[3],as:"Unassigned"})});
+  /* the days before: per rule, a pace that fits the device */
+  R.forEach(function(rule,j){var per=rule[0]==="Device inactive"?(n===4?2:n===2?.5:n===5?0:.15):(.25+((h+j*7)%5)*.1);
+    for(var d=1;d<7;d++){var cnt=Math.floor(per)+(((h*13+j*31+d*17)%100)/100<per%1?1:0);for(var c=0;c<cnt;c++){var m=d*1440+((h*37+j*101+d*53+c*311)%1380);if(n===5&&m<4300)continue; /* offline: nothing new while it was silent */
+      out.push({m:m,t:rule[0],s:rule[1],st:((h+d+c)%5===0)?st[2]:st[3],as:((h+d+j)%4===0)?"Tenant admin":"Unassigned"})}}});
+  if(n===5&&!out.some(function(x){return x.t==="Device inactive"&&/^Active/.test(x.st)}))out.push({m:4260,t:"Device inactive",s:"warning",st:st[0],as:"Unassigned"});
+  out.sort(function(a,b){return a.m-b.m});
+  return out.slice(0,18).map(function(x){return [tm(x.m),nm,x.t,chip(ALSEV[x.s][0],x.s),x.st,x.as]})};
+var tabDemoAR=tabDemo;tabDemo=function(name,r){var T=String(name).toLowerCase();if(T!=="alarms"&&T!=="alarm rules")return tabDemoAR(name,r);
+  var keep=S.data;window.__noStress=1;try{var h=tabDemoAR(name,r)}finally{window.__noStress=0}
+  return h};
+var stressRowsA=stressRows;stressRows=function(c,rows){return window.__noStress?rows:stressRowsA(c,rows)};
