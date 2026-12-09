@@ -1931,16 +1931,13 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 /* 09.12 review: page background #f7f8fa, card stroke #e0e0e0 (from the reference) */
 html body .tb-root .tb-workarea,html body .tb-root .eg-screen.on{background:#f7f8fa!important}
 html body .tb-root #egDrawer,html body .tb-root .eg-pagecard{border-color:#e0e0e0!important}
-html body .tb-root #egDrawer .eph-pinwrap{border-top-color:#f7f8fa!important}
 .eg-tdhead .tb-toggle-header.eph-ascope{flex:none;margin-right:8px}
 /* platform's fifth severity level */
 .eg-td-indeterminate{background:rgba(0,0,0,.06);color:rgba(0,0,0,.38)}
 .eg-td-indeterminate.eg-td-indeterminate{color:rgba(0,0,0,.38)!important;font-weight:700}
 /* connection bar segments a little rounded */
 .eph-tl-conn .pl>em{border-radius:3px}
-/* 09.12 review: the Overview as cards on the page background (#f7f8fa), each card with a #e0e0e0 stroke */
-html body .tb-root .epd-body:has(>.epd-sec){background:#f7f8fa!important;padding:12px!important;display:flex;flex-direction:column;gap:12px}
-html body .tb-root .epd-body:has(>.epd-sec)>.epd-sec{background:#fff;border:1px solid #e0e0e0!important;border-radius:8px;margin:0!important}
-html body .tb-root .epd-body:has(>.epd-sec)>.eph-qacts:empty{display:none}
-html body .tb-root #egDrawer .tb-details-body.epd-body:has(>.epd-sec),html body .tb-root #epPage .epd-body:has(>.epd-sec){background:#f7f8fa!important;background-color:#f7f8fa!important;padding:12px!important;display:flex!important;flex-direction:column;gap:12px}
-html body .tb-root #egDrawer .epd-body:has(>.epd-sec)>.epd-sec,html body .tb-root #epPage .epd-body:has(>.epd-sec)>.epd-sec{background:#fff!important;border:1px solid #e0e0e0!important;border-radius:8px!important;margin:0!important}
+/* 09.12 review: the page background (behind the list and the panel) is #f7f8fa — stronger than the earlier ep-new rule */
+html body .tb-root.tb-root.tb-root.tb-root :is(.tb-workarea,.eg-screen,.eg-fill){background:#f7f8fa!important}
+/* card stroke #e0e0e0: the list card, the panel and the details page card */
+html body .tb-root.tb-root.tb-root.tb-root :is(.tb-entity-table-content.tb-outlined-border,#egDrawer,.eg-pagecard,.tb-outlined-border){border-color:#e0e0e0!important}
