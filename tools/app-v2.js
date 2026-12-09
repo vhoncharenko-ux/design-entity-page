@@ -1338,7 +1338,7 @@ var favCardTS=favCard;favCard=function(r){var h=favCardTS(r);if((S.pinv||"plain"
 /* delta from the line: the value shown on the right arrived this long before the cursor */
 var tlHoverD=tlHover;tlHover=function(l,f){tlHoverD(l,f);var sm=l.querySelector(".r small"),raw=l.getAttribute("data-pts");if(!sm||!raw)return;var last=null;
   raw.split("|").forEach(function(x){var a=x.split("~");if(+a[0]<=f+1/1440)last=+a[0]});if(last==null)return;var d=Math.max(0,(f-last)*(window.TLWIN||1440));
-  var t=tAt(last);sm.innerHTML='<span class="eph-at">'+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+'</span>'+(d>=1?'<span class="eph-dt">−'+minTxt(d)+'</span>':'')};
+  var t=tAt(last);sm.innerHTML='<span class="eph-at">'+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+'</span>'+(d>=1?'<span class="eph-dt" style="'+dtTone(d)+'">−'+minTxt(d)+'</span>':'')};
 /* the line rests at "now": back there whenever the pointer leaves the plot */
 function tlPark(tl){var c=tl.querySelector(".eph-tl-cursor");if(c){c.style.left="";c.style.right="";c.style.display=""}var ax=tl.querySelector(".eph-tl-axis .cur");if(ax)ax.style.display="none"}
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var c=tl.querySelector(".eph-tl-cursor");if(!c)return;
@@ -1672,7 +1672,7 @@ var headHAIS=headH;headH=function(r,page){var h=headHAIS(r,page);if(!h)return h;
 minTxt=function(m){m=Math.round(m);if(m<60)return m+"m";if(m<1440){var h=Math.floor(m/60),mm=m%60;return h+"h"+(mm?" "+mm+"m":"")}return Math.round(m/1440)+"d"};
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;tl.querySelectorAll(".eph-tl-alarms .r small .eph-at").forEach(function(s){s.textContent=s.textContent.replace(/^started /,"")})});
 /* 09.12 review: "Generate dashboard with AI" leaves the title row — it is the first item of the header ⋮ menu (above Delete) */
-var menuItemsAI=menuItems;menuItems=function(k){var it=menuItemsAI(k);if(k==="delH"&&S.ent==="device"&&S.screen!=="page")return [{t:"Generate dashboard with AI",ic:"spark"},"-"].concat(it);return it};
+var menuItemsAI=menuItems;menuItems=function(k){var it=menuItemsAI(k);if(k==="delH"&&S.ent==="device")return [{t:"Generate dashboard with AI",ic:"spark"},"-"].concat(it);return it};
 var headHNoAI=headH;headH=function(r,page){var h=headHNoAI(r,page);return h?h.replace(/<button[^>]*eph-headai[^>]*>[\s\S]*?<\/button>/,""):h};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b||S.ent!=="device")return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
   if(lab!=="Generate dashboard with AI")return;ev.stopPropagation();ev.preventDefault();closeMenu();DLGMAP["generate dashboard with ai"](rec())},true);
@@ -1692,6 +1692,21 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
     inp=inp&&inp.querySelector("input");if(inp){inp.scrollIntoView({block:"center",behavior:"smooth"});inp.focus();inp.select&&inp.select()}},60)},true);
 /* 09.12 review: Copy ID leaves the Details header — it is in the panel header ⋮ menu (after the AI item) */
 var overviewHCID=overviewH;overviewH=function(r){var h=overviewHCID(r);return h.replace(/<button[^>]*data-copyid[^>]*>[\s\S]*?<\/button>/,"").replace(/<span class="eph-cacts"><\/span>/,"")};
-var menuItemsCID=menuItems;menuItems=function(k){var it=menuItemsCID(k);if(k==="delH"&&S.screen!=="page"){var i=it.indexOf("-");var c={t:"Copy "+E().name.toLowerCase()+" ID",ic:"content_copy"};if(i>=0)it=it.slice(0,i).concat([c]).concat(it.slice(i));else it=[c,"-"].concat(it)}return it};
+var menuItemsCID=menuItems;menuItems=function(k){var it=menuItemsCID(k);if(k==="delH"){var i=it.indexOf("-");var c={t:"Copy "+E().name.toLowerCase()+" ID",ic:"content_copy"};if(i>=0)it=it.slice(0,i).concat([c]).concat(it.slice(i));else it=[c,"-"].concat(it)}return it};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
   if(!/^Copy .* ID$/.test(lab))return;ev.stopPropagation();ev.preventDefault();closeMenu();var t=document.createElement("button");t.setAttribute("data-copyid","");t.style.display="none";document.body.appendChild(t);t.click();t.remove()},true);
+
+/* 09.12 review: the full page header gets the same changes as the panel header — entity icon, filled Active chip, label + description
+   (with Edit) under the name, no Last activity / Last telemetry (they sit under "Connection & data"); AI and Copy ID are in ⋮ */
+var overviewHPG=overviewH;overviewH=function(r){var h=overviewHPG(r);if(S.screen!=="page")return h;return h.replace(/<button[^>]*data-act="Generate dashboard with AI"[^>]*>[\s\S]*?<\/button>/,"")};
+var hTopBarPG=hTopBar;hTopBar=function(){hTopBarPG();try{if(V()!=="h"||S.screen!=="page")return;var r=rec(),st=$("#epTopH");if(!st)return;
+  if((S.pinv||"plain")==="timeline"&&S.ent==="device"){var hl=st.querySelector(".eph-health");if(hl)hl.remove()}
+  var bc=st.parentNode.querySelector(".tb-breadcrumb");if(bc&&!bc.parentNode.querySelector(".eph-entic")){var ic=document.createElement("span");ic.className="eph-entic eph-pentic";ic.innerHTML=mi(ENTICON[S.ent]||"widgets");bc.parentNode.insertBefore(ic,bc)}
+  if(bc&&!bc.querySelector(".eph-hsub")){var lb=r.lbl||"",ds=entDesc(r);if(lb||ds){var d=document.createElement("span");d.className="eph-hsub eph-psub";
+    d.innerHTML=(lb?'<span class="lb" title="Label">'+lb+'</span>':'')+(ds?'<span class="ds" title="Description">'+ds+'</span>':'')+'<button class="mdc-icon-button mat-mdc-icon-button eph-hedit" title="Edit label and description">'+mi("edit")+'</button>';bc.appendChild(d)}}}catch(e){}};
+/* the status chip sits right after the name, as in the panel */
+var hTopBarST=hTopBar;hTopBar=function(){hTopBarST();try{if(V()!=="h"||S.screen!=="page")return;var st=$("#epTopH .status"),cur=$(".tb-main-toolbar #egTitle .cur");if(st&&cur&&st.parentNode!==cur)cur.appendChild(st)}catch(e){}};
+
+/* 09.12 review: the older the value at the cursor, the redder its distance pill (log scale: ≤5 min neutral grey → ≥4 h red) */
+function dtTone(d){var t=Math.max(0,Math.min(1,Math.log(Math.max(d,1)/5)/Math.log(240/5))),mix=function(a,b){return Math.round(a+(b-a)*t)};
+  return "background:rgba("+mix(0,229)+","+mix(0,72)+","+mix(0,77)+","+(0.05+0.13*t).toFixed(3)+");color:rgb("+mix(110,198)+","+mix(110,40)+","+mix(110,40)+")"}

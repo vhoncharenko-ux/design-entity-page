@@ -2160,3 +2160,21 @@ html body .tb-root.ep-dtw-lbl .epd-sec .epd-row>.epd-k{font-size:13px!important;
 .eph-tl .eph-tl-lane .r small{font-size:13px!important;line-height:18px!important;min-height:18px}
 /* no secondary line → the value sits in the middle of the row */
 .eph-tl .eph-tl-lane .r small:empty{display:none!important}
+/* full page header */
+#epTopH .status[data-st="ok"]{background:#198038!important;color:#fff!important}
+.tb-main-toolbar .eph-pentic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:rgba(0,105,92,.1);margin:0 8px 0 4px}
+.tb-main-toolbar .eph-pentic .mat-icon{color:#00695c;width:24px;height:24px;font-size:24px;line-height:24px}
+.tb-main-toolbar .eph-psub{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);margin-top:-2px}
+.tb-main-toolbar .eph-psub .lb{font-weight:500;color:rgba(0,0,0,.76)}
+.tb-main-toolbar .eph-psub .ds{font-size:13px;color:rgba(0,0,0,.54)}
+html body .tb-root .tb-main-toolbar .eph-psub .eph-hedit{width:24px!important;height:24px!important;padding:2px!important;border-radius:4px!important}
+html body .tb-root .tb-main-toolbar .eph-psub .eph-hedit .mat-icon{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)}
+/* full page cards: 12 px corners, bottom padding in the side card, page background as elsewhere */
+html body .tb-root #epPage .eph-side{border-radius:12px!important;padding-bottom:12px!important}
+html body .tb-root #epPage .eph-card,html body .tb-root #epPage .epd-sec.eph-card{border-radius:12px!important}
+html body .tb-root #epPage .tb-page-body{background:#f7f8fa!important}
+html body .tb-root .tb-main-toolbar #egTitle .status{display:inline-flex!important;align-items:center;vertical-align:3px;margin-left:8px;height:24px!important;line-height:24px!important;padding:0 8px!important;font:500 12px/24px Roboto,sans-serif!important;border-radius:12px!important}
+html body .tb-root .tb-main-toolbar #egTitle .cur .status[data-st="ok"]{background:#198038!important;color:#fff!important}
+html body .tb-root .tb-main-toolbar #egTitle .cur .status:not([data-st="ok"]){background:rgba(0,0,0,.08)!important;color:rgba(0,0,0,.6)!important}
+/* the "attribute" hint under attribute names is redundant (group header + icon) */
+.eph-tl-attr>.l>small{display:none!important}
