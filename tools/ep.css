@@ -1913,3 +1913,4 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-nav-win>i::after{display:none}
 .eph-nav-win>i::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;margin-left:-.5px;background:#acb8d1;z-index:-1}
 .eph-nav-win>i:hover{border-color:#8fb0f7}
+.eph-nav-win::before{display:none!important}
