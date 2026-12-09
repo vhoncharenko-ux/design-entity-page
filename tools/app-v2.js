@@ -1690,3 +1690,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   var ed=root.querySelector('[data-dmode="edit"][data-j="0"]');if(ed)ed.click();
   setTimeout(function(){var inp=[].slice.call((b.closest("#egDrawer,#epPage")||document).querySelectorAll(".epd-row")).filter(function(r){return /^Label/.test((r.querySelector(".epd-k")||{}).textContent||"")})[0];
     inp=inp&&inp.querySelector("input");if(inp){inp.scrollIntoView({block:"center",behavior:"smooth"});inp.focus();inp.select&&inp.select()}},60)},true);
+/* 09.12 review: Copy ID leaves the Details header — it is in the panel header ⋮ menu (after the AI item) */
+var overviewHCID=overviewH;overviewH=function(r){var h=overviewHCID(r);return h.replace(/<button[^>]*data-copyid[^>]*>[\s\S]*?<\/button>/,"").replace(/<span class="eph-cacts"><\/span>/,"")};
+var menuItemsCID=menuItems;menuItems=function(k){var it=menuItemsCID(k);if(k==="delH"&&S.screen!=="page"){var i=it.indexOf("-");var c={t:"Copy "+E().name.toLowerCase()+" ID",ic:"content_copy"};if(i>=0)it=it.slice(0,i).concat([c]).concat(it.slice(i));else it=[c,"-"].concat(it)}return it};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
+  if(!/^Copy .* ID$/.test(lab))return;ev.stopPropagation();ev.preventDefault();closeMenu();var t=document.createElement("button");t.setAttribute("data-copyid","");t.style.display="none";document.body.appendChild(t);t.click();t.remove()},true);

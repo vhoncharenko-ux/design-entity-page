@@ -2152,3 +2152,7 @@ html body .tb-root.ep-dtw-lbl .epd-sec .epd-row>.epd-v>.eph-rowact{font-weight:5
 html body .tb-root .eph-head .eph-hedit{width:24px!important;height:24px!important;padding:2px!important;border-radius:4px!important;flex:none;opacity:.7}
 html body .tb-root .eph-head .eph-hedit .mat-icon{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)}
 .eph-head .eph-hedit:hover{opacity:1}
+html body .tb-root.ep-vh :is(#egDrawer,#epPage) .epd-sec>.epd-sech{padding-bottom:8px!important}
+/* "Labels 500" (default): field names 500 · 13 px · grey as before; values 400 */
+html body .tb-root.ep-dtw-lbl .epd-sec .epd-row>.epd-k{font-size:13px!important;color:rgba(0,0,0,.54)!important}
+.eph-head .eph-hsub{margin-top:-3px!important}
