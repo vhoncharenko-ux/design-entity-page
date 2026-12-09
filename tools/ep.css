@@ -2119,3 +2119,6 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-mdc-button-persiste
 .eph-tl-offc{right:140px}
 .eph-tl-lane .r b,.eph-tl-lane .r small{max-width:128px;overflow:hidden;text-overflow:ellipsis}
 .eph-tl-alarms .r b.al,.eph-tl-alarms .r b{max-width:128px}
+/* 09.12 review: no "Connected, no data" badge and no "Pinned for all devices…" note under the Connection & data title */
+.eph-pinttl .eph-hwarn,.eph-cdhealth .eph-hwarn{display:none!important}
+.eph-pinh .eph-pinttl .eph-favnote2,.eph-pinh>.eph-favnote2{display:none!important}
