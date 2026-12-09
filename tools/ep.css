@@ -2227,3 +2227,11 @@ html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit .mat-icon{width:14
 .eph-tl.hovering .eph-tl-fleet polyline{opacity:.5}
 .eph-tl-lane.eph-tl-fal[data-pts]>.l>small{display:block!important}
 .eph-tl-fleet .pl>.eph-tl-hov{display:none!important}
+/* 09.12: related devices / profile devices as timeline rows — a 10 px connection bar in a normal-height row */
+.eph-tl-dev .pl>em{position:absolute;top:13px;height:10px}
+.eph-tl-dev .pl>em.on{background:#4fbf7f}
+.eph-tl-dev .pl>em.off{background:#e5484d}
+.eph-tl-dev .r b.ok{color:#198038!important}
+.eph-tl-dev .r b.off{color:#e5484d!important}
+.eph-tl-adata .r b{font-weight:400;color:rgba(0,0,0,.6)}
+.eph-tl-dev .l .lt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

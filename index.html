@@ -10806,6 +10806,14 @@ html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit .mat-icon{width:14
 .eph-tl.hovering .eph-tl-fleet polyline{opacity:.5}
 .eph-tl-lane.eph-tl-fal[data-pts]>.l>small{display:block!important}
 .eph-tl-fleet .pl>.eph-tl-hov{display:none!important}
+/* 09.12: related devices / profile devices as timeline rows — a 10 px connection bar in a normal-height row */
+.eph-tl-dev .pl>em{position:absolute;top:13px;height:10px}
+.eph-tl-dev .pl>em.on{background:#4fbf7f}
+.eph-tl-dev .pl>em.off{background:#e5484d}
+.eph-tl-dev .r b.ok{color:#198038!important}
+.eph-tl-dev .r b.off{color:#e5484d!important}
+.eph-tl-adata .r b{font-weight:400;color:rgba(0,0,0,.6)}
+.eph-tl-dev .l .lt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -13440,7 +13448,7 @@ var tlLaneF=tlLane;tlLane=function(r,k){if(!isProfEnt())return tlLaneF(r,k);var 
 var tlAlarmF=tlAlarm;tlAlarm=function(r){if(!isProfEnt())return tlAlarmF(r);var F=fleetOf(r),T=fleetSlots(),out="";
   fleetRules().forEach(function(rule,j){var sv=ALSEV[rule[1]],V=[],i;for(i=0;i<T.N;i++)V.push(Math.min(F.M,fleetAl(F,j,(1-(i+1)/T.N)*T.W)));if(!V.some(function(v){return v>0}))return;
     var bars="",s=-1;V.concat([0]).forEach(function(v,i){if(v&&s<0)s=i;if(!v&&s>=0){bars+='<em class="eph-tl-al" style="left:'+(s/T.N*100).toFixed(2)+'%;width:'+((i-s)/T.N*100).toFixed(2)+'%;--c:'+sv[1]+'"></em>';s=-1}});
-    var fmt=function(v){return v?v+" device"+(v>1?"s":""):"None"},now=V[T.N-1],pts=[];V.forEach(function(v,i){if(!i||V[i-1]!==v)pts.push((i/T.N).toFixed(5)+"~"+fmt(v)+"~"+(i/T.N*100).toFixed(2)+"~50")});
+    var fmt=function(v){return v?v+(F.dev?" device":" asset")+(v>1?"s":""):"None"},now=V[T.N-1],pts=[];V.forEach(function(v,i){if(!i||V[i-1]!==v)pts.push((i/T.N).toFixed(5)+"~"+fmt(v)+"~"+(i/T.N*100).toFixed(2)+"~50")});
     out+='<div class="eph-tl-lane eph-tl-alarms eph-tl-fleet eph-tl-fal" data-pts="'+q(pts.join("|"))+'" data-fv="'+q(V.join("|"))+'" data-sv="'+sv[2]+'" data-fs="with the alarm"><span class="l" title="'+q(rule[0])+'"><span class="lt"><span class="eph-tl-ic">'+ICON_ALARM+'</span>'+rule[0]+'</span><small><span class="eg-tdchip eg-td-'+rule[1]+'">'+sv[0]+'</span></small></span>'+
       '<div class="pl"><i class="eph-tl-hov"></i><span class="eph-tl-tip"></span>'+bars+'</div><span class="r">'+(now?'<b class="al" style="--c:'+sv[2]+'">'+fmt(now)+'</b><small>active now</small>':'<b class="none">None</b><small>active now</small>')+'</span></div>'});
   return out?'<div class="eph-tl-sub">Alarms</div>'+out:""};
@@ -13460,9 +13468,37 @@ document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.
   var rc=pl.getBoundingClientRect(),f=tlF(tl,ev,(ev.clientX-rc.left)/rc.width);if(f<0||f>1)return;
   tl.querySelectorAll(".eph-tl-fleet").forEach(function(l){var V=(l.getAttribute("data-fv")||"").split("|"),i=Math.min(V.length-1,Math.floor(f*V.length)),b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(!b)return;
     if(b.dataset.cv==null&&!l.classList.contains("eph-tl-fal")){b.dataset.cv=b.innerHTML;if(sm){sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}}l.classList.add("eph-tl-at");
-    if(l.classList.contains("eph-tl-fal")){var n=+V[i];b.textContent=n?n+" device"+(n>1?"s":""):"None";b.className=n?"al":"none";if(n)b.style.setProperty("--c",l.getAttribute("data-sv"));else b.style.removeProperty("--c")}
+    if(l.classList.contains("eph-tl-fal")){var n=+V[i];b.textContent=n?n+(S.ent==="assetProfile"?" asset":" device")+(n>1?"s":""):"None";b.className=n?"al":"none";if(n)b.style.setProperty("--c",l.getAttribute("data-sv"));else b.style.removeProperty("--c")}
     else b.textContent=V[i];
     if(sm){sm.textContent=l.getAttribute("data-fs")||"";sm.className=""}})});
+/* 09.12 review: the related devices (asset) and the devices / assets of a profile move into the timeline — a row per device with its connection
+   over the period (green active, red inactive), hover says Active / Inactive at that moment; the separate list card goes away.
+   Assets of an asset profile have no connection: their row shows when data arrived. */
+function tlDevsOf(r){var D=(ENT.device||{}).rows||[],i=S.row||0;if(S.ent==="asset")return D.slice(i%3,i%3+3);if(isProfEnt())return fleetOf(r).us.slice(0,4);return []}
+function tlDevLane(d){var k0=S.ent,g;S.ent="device";try{g=connSegs(d,"24 h")}finally{S.ent=k0}var on=d.st!==0,last=g[g.length-1],since="";
+  if(!on){var dd=last&&tAt(last[0]);since=last&&last[0]>0?"since "+(dd.getDate()!==NOW.getDate()?dd.toLocaleString("en-US",{month:"short",day:"numeric"})+", ":"")+hhmm(last[0]):"whole period"}
+  return '<div class="eph-tl-lane eph-tl-dev" data-segs="'+q(g.map(function(x){return x[0].toFixed(4)+"~"+x[1].toFixed(4)+"~"+(x[2]?1:0)}).join("|"))+'"><span class="l" title="'+q(d.n)+'"><span class="lt"><span class="eph-tl-ic">'+mi("devices")+'</span>'+d.n+'</span></span>'+
+    '<div class="pl">'+g.map(function(x){return '<em class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100).toFixed(2)+'%;width:'+((x[1]-x[0])*100).toFixed(2)+'%"></em>'}).join("")+'</div>'+
+    '<span class="r"><b class="'+(on?'ok':'off')+'">'+(on?'Active':'Inactive')+'</b><small>'+since+'</small></span></div>'}
+function tlAssetLane(a){var h=hN(a.n),W=window.TLWIN||1440,iv=[15,30,60][h%3],dots="",lastM=null,gap=h%2?[(200+h%500),(200+h%500)+150]:null;
+  for(var m=W-(h%iv);m>=0;m-=iv){if(gap&&m>=gap[0]&&m<=gap[1])continue;var f=1-m/W;dots+='<i style="left:'+(f*100).toFixed(2)+'%;top:50%"></i>';lastM=m}
+  var ago=lastM==null?"—":agoTxt(Math.max(1,Math.round(lastM+3+h%9)));
+  return '<div class="eph-tl-lane eph-tl-dev eph-tl-adata"><span class="l" title="'+q(a.n)+'"><span class="lt"><span class="eph-tl-ic">'+mi("domain")+'</span>'+a.n+'</span></span><div class="pl">'+dots+'</div><span class="r"><b>Data</b><small>'+ago+'</small></span></div>'}
+function tlDevs(r){var L=tlDevsOf(r);if(!L.length)return "";var assets=S.ent==="assetProfile",
+    ttl=S.ent==="asset"?"Related devices":assets?"Assets with this profile":"Devices with this profile",
+    btn=S.ent==="asset"?'<button class="mdc-button epd-edit eph-subla" data-gtab="Relations"><span class="mdc-button__label">View all</span>'+mi("chevron_right")+'</button>':'';
+  return '<div class="eph-tl-sub"><span>'+ttl+'</span>'+btn+'</div>'+L.map(assets?tlAssetLane:tlDevLane).join("")}
+var tlAlarmD=tlAlarm;tlAlarm=function(r){var h=tlAlarmD(r);if(S.ent==="asset"||isProfEnt())h+=tlDevs(r);return h};
+function dropSec(h,t){var re=new RegExp('<div class="epd-sec eph-(card|row)[^"]*"><div class="epd-sech"><span>'+t+'<\\/span>'),i=h.search(re);if(i<0)return h;return h.slice(0,i)+h.slice(blockEnd(h,i))}
+var overviewHD=overviewH;overviewH=function(r){var h=overviewHD(r);if((S.pinv||"plain")!=="timeline"||h.indexOf("eph-tl-dev")<0)return h;
+  if(S.ent==="asset")return dropSec(h,"Related devices");if(isProfEnt())return dropSec(h,"(Devices|Assets) with this profile");return h};
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var pl=tl.querySelector(".eph-tl-lane .pl");if(!pl)return;
+  var rc=pl.getBoundingClientRect(),f=tlF(tl,ev,(ev.clientX-rc.left)/rc.width);if(f<0||f>1)return;
+  tl.querySelectorAll(".eph-tl-dev[data-segs]").forEach(function(l){var b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(!b)return;
+    if(b.dataset.cv==null){b.dataset.cv=b.innerHTML;b.dataset.cc=b.className;if(sm){sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}}
+    var on=true;l.getAttribute("data-segs").split("|").forEach(function(x){var a=x.split("~");if(f>=+a[0]&&f<=+a[1])on=a[2]==="1"});
+    l.classList.add("eph-tl-at");b.textContent=on?"Active":"Inactive";b.className=on?"ok":"off";if(sm){sm.textContent="";sm.className=""}})});
+var tlRestoreD=tlRestore;tlRestore=function(tl){tl.querySelectorAll(".eph-tl-dev .r b").forEach(function(b){if(b.dataset.cc!=null){b.className=b.dataset.cc;delete b.dataset.cc}});tlRestoreD(tl)};
 
 
 /* ================================================================
