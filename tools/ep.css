@@ -2220,3 +2220,5 @@ html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit .mat-icon{width:14
 @container ephcd (max-width: 620px){html body .tb-root .eph-pinwrap .eph-pinh>.eph-tlrf{margin-left:auto!important}}
 /* narrow: the status/value block always keeps room for its second line, so rows do not jump while scrubbing */
 @container ephcd (max-width: 620px){.eph-tl .eph-tl-lane .r small,.eph-tl .eph-tl-lane .r small:empty{display:block!important;min-height:18px}}
+/* 09.12 review: no Flat/Cards switch and no preset 1 in the prototype bar */
+#pdMainRow .ep-layseg,#pdMainRow [data-pd="preset"][data-val="1"]{display:none!important}

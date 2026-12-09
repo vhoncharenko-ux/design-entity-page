@@ -1737,3 +1737,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 var STAROFF='<mat-icon class="mat-icon notranslate mat-icon-no-color eph-staroff"><svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%" aria-hidden="true"><path d="M22.1 21.5L2.4 1.7L1.1 3L6.9 8.8L2 9.2L7.5 14L5.9 21L12.1 17.3L18.3 21L18 19.8L20.9 22.7L22.1 21.5M15.8 17.7L12 15.4L8.2 17.7L9.2 13.4L5.9 10.5L8.4 10.3L15.8 17.7M11.2 8L10 6.8L12 2L14.8 8.6L22 9.2L16.9 13.6L15.8 12.5L18.2 10.5L13.8 10.1L12.1 6.1L11.2 8Z"/></svg></mat-icon>';
 var iconSO=icon;icon=function(n){return n==="star_off"?STAROFF:iconSO(n)};
 var menuItemsSO=menuItems;menuItems=function(k){var it=menuItemsSO(k);if(k==="tlRow")it=it.map(function(x){return x&&x.t==="Unpin from Overview"?{t:x.t,ic:"star_off"}:x});return it};
+/* with Flat/Cards hidden, the entity button follows the presets directly */
+var preLayoutH=preLayout;preLayout=function(){preLayoutH();var pr=$(".pd .ep-preset:not(.ep-layseg)"),ls=$(".pd .ep-layseg"),eb=$(".pd .ep-entbtn");if(!pr||!eb)return;
+  if(!ls||!ls.getBoundingClientRect().width){var r=pr.getBoundingClientRect();if(r.width)eb.style.setProperty("left",(r.right+8)+"px","important")}};
+try{preLayout()}catch(e){}
