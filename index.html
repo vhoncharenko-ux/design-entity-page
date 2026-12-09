@@ -10525,6 +10525,58 @@ html body .tb-root.tb-root.tb-root.tb-root :is(.tb-entity-table-content.tb-outli
 .eph-tl-conn .pl>em:first-of-type{border-radius:3px 0 0 3px!important}
 .eph-tl-conn .pl>em:last-of-type{border-radius:0 3px 3px 0!important}
 .eph-tl-conn .pl>em:only-of-type{border-radius:3px!important}
+/* 09.12 review: the plot is framed by two dividers (start and "now" edge) running the full height of the rows, instead of a short frame per row */
+.eph-tl .eph-tl-lane .pl,.eph-tl.zoomed .eph-tl-lane .eph-tl-zc{box-shadow:none!important}
+.eph-tl-gridc{border-left:1px solid #e0e0e0;border-right:1px solid #e0e0e0;margin:0 -1px}
+/* 09.12 review: narrow screens (mobile, a narrow panel) — the section measures itself (container query): each row puts the name and the value on
+   one line and the plot under them at full width; one axis on top; period switch, Refresh and actions wrap under the title */
+.eph-pinwrap{container-type:inline-size;container-name:ephcd}
+@container ephcd (max-width: 620px){
+  .eph-pinh{flex-wrap:wrap;row-gap:8px}
+  .eph-pinh>.eph-pinttl{flex:1 1 100%!important}
+  .eph-pinh .eph-tlrf{margin-left:0}
+  .eph-pinh .eph-cacts{margin-left:auto}
+  .eph-tl{padding:0 16px 12px}
+  .eph-tl-axis{grid-template-columns:minmax(0,1fr)!important}
+  .eph-tl-axis>.l,.eph-tl-axis>.r{display:none}
+  .eph-tl-lane{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"l r" "p p";row-gap:4px;padding:8px 0;min-height:0}
+  .eph-tl-lane>.l{grid-area:l}.eph-tl-lane>.r{grid-area:r}.eph-tl-lane>.eph-tl-zc{grid-area:p}
+  .eph-tl-lane .l small,.eph-tl-alarms .l small{padding-left:24px}
+  .eph-tl-axis .pl span:nth-child(even):not(.now):not(.cur){display:none}
+  .eph-tl-gridc{left:16px;right:16px;display:none}
+  .eph-tl-offc{display:none}
+  .eph-tl-cursor{right:16px}
+  .eph-tl-nav{grid-template-columns:minmax(0,1fr)!important;padding:8px 16px 16px;row-gap:6px}
+  .eph-tl-nav>.l{display:none}
+  .eph-tl-nav>.r{flex-direction:row;justify-content:space-between}
+}
+/* 09.12 review: a narrow panel — the title gets the full first line, "Generate dashboard with AI" wraps under it, the icons stay at the top right */
+#egDrawer{container-type:inline-size;container-name:epdr}
+@container epdr (max-width: 640px){
+  #egDrawer .eph-head{flex-wrap:wrap;row-gap:8px}
+  #egDrawer .eph-head .epd-titles{flex:1 1 0;min-width:0}
+  #egDrawer .eph-head .epd-acts{display:contents}
+  #egDrawer .eph-head .epd-acts>.eph-headai{order:9;margin:0 0 0 0!important}
+  #egDrawer .eph-head .epd-acts>:not(.eph-headai){order:2}
+  #egDrawer .eph-head>.flex-1{display:none}
+}
+@container epdr (max-width: 640px){
+  #egDrawer .eph-head .epd-titles{flex:1 1 calc(100% - 200px)!important;min-width:calc(100% - 200px)!important}
+  #egDrawer .eph-head .epd-acts>.eph-headai{flex:none}
+}
+/* 09.12 review: Active status as an accent chip — green fill, white text */
+html body .tb-root .eph-head .status[data-st="ok"]{background:#198038!important;color:#fff!important}
+/* entity icon on a tinted square */
+.eph-head .eph-entic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:rgba(0,105,92,.1);margin-right:12px;align-self:center}
+.eph-head .eph-entic .mat-icon{color:#00695c;width:24px;height:24px;font-size:24px;line-height:24px}
+@container epdr (max-width: 640px){
+  #egDrawer .eph-head .epd-titles{flex:1 1 calc(100% - 252px)!important;min-width:calc(100% - 252px)!important}
+  #egDrawer .eph-head .eph-entic{order:0}
+  #egDrawer .eph-head .epd-acts>.eph-headai{margin-left:52px!important}
+}
+/* 09.12 review: no grid lines / dividers in the gaps between groups (alarms, attributes) — the gap is covered */
+.eph-tl .eph-tl-sub+.eph-tl-alarms,.eph-tl .eph-tl-sub+.eph-tl-attr{position:relative}
+.eph-tl .eph-tl-sub+.eph-tl-alarms::before,.eph-tl .eph-tl-sub+.eph-tl-attr::before{content:"";position:absolute;left:0;right:0;top:-17px;height:16px;background:#fff;pointer-events:none}
 </style>
 </head>
 <body>
@@ -11158,13 +11210,13 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
    STATE
    ================================================================ */
 var KEY="entity-page-proto-v3"; /* review 02.12: new key — everyone starts from the current defaults, old saved settings are ignored */
-var DEF={pinv:"timeline",tlm:"pts",tlw:"24 h",pvDef:1,actpos:"ov",aoDef:1,ent:"device",preset:"3",ver:"h",pver:"h",p3Def:1,mng:"menu",mDef:1,gaDef:1,body:"cards",bcDef:1,pstyle:"card",rad:"8",data:"stress",gview:"title",layout:"cards",fDef:1,lcDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
+var DEF={pinv:"timeline",tlm:"pts",tlw:"24 h",pvDef:1,actpos:"ov",aoDef:1,ent:"device",preset:"3",ver:"h",pver:"h",p3Def:1,mng:"menu",mDef:1,gaDef:1,body:"cards",bcDef:1,pstyle:"card",rad:"12",data:"stress",gview:"title",layout:"cards",fDef:1,lcDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */
-S.screen="panel";S.row=0;S.tab=0;S.edit="0";if(!S.mDef){S.mng="menu";S.mDef=1} if(!S.pvDef){S.pinv="plain";S.pvDef=1} if(!S.tlDef2){S.pinv="timeline";S.tlm="pts";S.tlDef2=1} /* 08.12: Timeline + Points by default */ if(!S.aoDef){S.actpos="ov";S.aoDef=1} /* review 03.12: Manage entities via the button by default */ if(!S.p3Def){S.preset="3";S.ver="h";S.pver="h";S.layout="cards";S.p3Def=1} /* review 03.12: preset 3 + Cards is the default */ S.gtab=S.ver==="h"?"Overview":"Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} if(!S.bcDef){S.body="cards";S.bcDef=1} if(!S.lcDef){S.layout="cards";S.lcDef=1} /* review 03.12: Cards is the default layout */ /* review 02.12: Grey + cards is the default content */ if(location.hash==="#page"){S.screen="page";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}} /* "Open in a new tab" opens the details page */ /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
+S.screen="panel";S.row=0;S.tab=0;S.edit="0";if(!S.mDef){S.mng="menu";S.mDef=1} if(!S.pvDef){S.pinv="plain";S.pvDef=1} if(!S.tlDef2){S.pinv="timeline";S.tlm="pts";S.tlDef2=1} if(!S.r12Def){S.rad="12";S.r12Def=1} /* 09.12: 12 px corners by default */ /* 08.12: Timeline + Points by default */ if(!S.aoDef){S.actpos="ov";S.aoDef=1} /* review 03.12: Manage entities via the button by default */ if(!S.p3Def){S.preset="3";S.ver="h";S.pver="h";S.layout="cards";S.p3Def=1} /* review 03.12: preset 3 + Cards is the default */ S.gtab=S.ver==="h"?"Overview":"Details";S.sub="";S.editSec=-1;S.dEdit=false;if(!S.fDef){S.layout="flat";S.fDef=1} if(!S.gaDef){S.ver="g";S.pver="g";S.gaDef=1} if(!S.bcDef){S.body="cards";S.bcDef=1} if(!S.lcDef){S.layout="cards";S.lcDef=1} /* review 03.12: Cards is the default layout */ /* review 02.12: Grey + cards is the default content */ if(location.hash==="#page"){S.screen="page";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}} /* "Open in a new tab" opens the details page */ /* review 02.12: G · All is the default */ /* review 02.12: Flat is the default layout */ if(!S.gDef){S.ver="e";S.pstyle="card";S.rad="8";S.data="stress";S.gview="title";S.preset="1";S.gDef=1;S.cDef=1;S.eDef=1;S.dDef=1} /* review 01.12: default = Side panel · E · Card · 8 px · Stress test · Title dropdown · View */ /* review 27.11: D is the default for the side panel */if(!S.ver)S.ver="a";
 function resetTabs(){S.tab=0;S.edit="0";S.gtab=(typeof V==="function"&&V()==="h")?"Overview":"Details";S.sub="";S.editSec=-1;S.dEdit=false}
 window.egS=function(){return S};window.egSave=save;
 function E(){applyStress();return ENT[S.ent]}
@@ -12980,6 +13032,14 @@ function alarmRows(r,nm,tm,chip){var out=[],SEVS=["critical","major","minor","wa
   if(S.data==="stress"){var T=["High temperature","Device inactive","High CO2","No data received","Low battery","Power overload","Sensor error","Low level","Door open too long","Firmware update failed"];
     for(var j=out.length;j<40;j++){var sv=SEVS[j%5];out.push([tm(60+j*97),nm,T[(j*3)%T.length],chip(ALSEV[sv][0],sv),st[(j*7)%4],j%3?"Unassigned":"Tenant admin"])}}
   return out}
+/* touch: dragging a finger over the timeline scrubs it like the mouse does (the same handlers get a synthetic mousemove), lifting it returns to "now" */
+document.addEventListener("touchmove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl||!ev.touches.length)return;var t=ev.touches[0],el=document.elementFromPoint(t.clientX,t.clientY)||tl;
+  el.dispatchEvent(new MouseEvent("mousemove",{clientX:t.clientX,clientY:t.clientY,bubbles:true}))},{passive:true});
+document.addEventListener("touchend",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tl.dispatchEvent(new MouseEvent("mouseout",{bubbles:true,relatedTarget:null}))},{passive:true});
+/* 09.12 review: the entity icon on a tinted square in front of the title (device → devices_other, as in the platform's menu) */
+var ENTICON={device:"devices_other",asset:"domain",edge:"router",customer:"supervisor_account",user:"account_circle",entityView:"view_quilt",dashboard:"dashboards"};
+var headHIC=headH;headH=function(r,page){var h=headHIC(r,page);if(!h)return h;var ic=ENTICON[S.ent]||"widgets";
+  return h.replace('<div class="epd-titles">','<span class="eph-entic">'+mi(ic)+'</span><div class="epd-titles">')};
 
 
 /* ================================================================

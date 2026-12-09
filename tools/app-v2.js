@@ -1608,3 +1608,11 @@ function alarmRows(r,nm,tm,chip){var out=[],SEVS=["critical","major","minor","wa
   if(S.data==="stress"){var T=["High temperature","Device inactive","High CO2","No data received","Low battery","Power overload","Sensor error","Low level","Door open too long","Firmware update failed"];
     for(var j=out.length;j<40;j++){var sv=SEVS[j%5];out.push([tm(60+j*97),nm,T[(j*3)%T.length],chip(ALSEV[sv][0],sv),st[(j*7)%4],j%3?"Unassigned":"Tenant admin"])}}
   return out}
+/* touch: dragging a finger over the timeline scrubs it like the mouse does (the same handlers get a synthetic mousemove), lifting it returns to "now" */
+document.addEventListener("touchmove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl||!ev.touches.length)return;var t=ev.touches[0],el=document.elementFromPoint(t.clientX,t.clientY)||tl;
+  el.dispatchEvent(new MouseEvent("mousemove",{clientX:t.clientX,clientY:t.clientY,bubbles:true}))},{passive:true});
+document.addEventListener("touchend",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tl.dispatchEvent(new MouseEvent("mouseout",{bubbles:true,relatedTarget:null}))},{passive:true});
+/* 09.12 review: the entity icon on a tinted square in front of the title (device → devices_other, as in the platform's menu) */
+var ENTICON={device:"devices_other",asset:"domain",edge:"router",customer:"supervisor_account",user:"account_circle",entityView:"view_quilt",dashboard:"dashboards"};
+var headHIC=headH;headH=function(r,page){var h=headHIC(r,page);if(!h)return h;var ic=ENTICON[S.ent]||"widgets";
+  return h.replace('<div class="epd-titles">','<span class="eph-entic">'+mi(ic)+'</span><div class="epd-titles">')};

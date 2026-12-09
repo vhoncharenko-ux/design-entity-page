@@ -1946,3 +1946,55 @@ html body .tb-root.tb-root.tb-root.tb-root :is(.tb-entity-table-content.tb-outli
 .eph-tl-conn .pl>em:first-of-type{border-radius:3px 0 0 3px!important}
 .eph-tl-conn .pl>em:last-of-type{border-radius:0 3px 3px 0!important}
 .eph-tl-conn .pl>em:only-of-type{border-radius:3px!important}
+/* 09.12 review: the plot is framed by two dividers (start and "now" edge) running the full height of the rows, instead of a short frame per row */
+.eph-tl .eph-tl-lane .pl,.eph-tl.zoomed .eph-tl-lane .eph-tl-zc{box-shadow:none!important}
+.eph-tl-gridc{border-left:1px solid #e0e0e0;border-right:1px solid #e0e0e0;margin:0 -1px}
+/* 09.12 review: narrow screens (mobile, a narrow panel) — the section measures itself (container query): each row puts the name and the value on
+   one line and the plot under them at full width; one axis on top; period switch, Refresh and actions wrap under the title */
+.eph-pinwrap{container-type:inline-size;container-name:ephcd}
+@container ephcd (max-width: 620px){
+  .eph-pinh{flex-wrap:wrap;row-gap:8px}
+  .eph-pinh>.eph-pinttl{flex:1 1 100%!important}
+  .eph-pinh .eph-tlrf{margin-left:0}
+  .eph-pinh .eph-cacts{margin-left:auto}
+  .eph-tl{padding:0 16px 12px}
+  .eph-tl-axis{grid-template-columns:minmax(0,1fr)!important}
+  .eph-tl-axis>.l,.eph-tl-axis>.r{display:none}
+  .eph-tl-lane{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"l r" "p p";row-gap:4px;padding:8px 0;min-height:0}
+  .eph-tl-lane>.l{grid-area:l}.eph-tl-lane>.r{grid-area:r}.eph-tl-lane>.eph-tl-zc{grid-area:p}
+  .eph-tl-lane .l small,.eph-tl-alarms .l small{padding-left:24px}
+  .eph-tl-axis .pl span:nth-child(even):not(.now):not(.cur){display:none}
+  .eph-tl-gridc{left:16px;right:16px;display:none}
+  .eph-tl-offc{display:none}
+  .eph-tl-cursor{right:16px}
+  .eph-tl-nav{grid-template-columns:minmax(0,1fr)!important;padding:8px 16px 16px;row-gap:6px}
+  .eph-tl-nav>.l{display:none}
+  .eph-tl-nav>.r{flex-direction:row;justify-content:space-between}
+}
+/* 09.12 review: a narrow panel — the title gets the full first line, "Generate dashboard with AI" wraps under it, the icons stay at the top right */
+#egDrawer{container-type:inline-size;container-name:epdr}
+@container epdr (max-width: 640px){
+  #egDrawer .eph-head{flex-wrap:wrap;row-gap:8px}
+  #egDrawer .eph-head .epd-titles{flex:1 1 0;min-width:0}
+  #egDrawer .eph-head .epd-acts{display:contents}
+  #egDrawer .eph-head .epd-acts>.eph-headai{order:9;margin:0 0 0 0!important}
+  #egDrawer .eph-head .epd-acts>:not(.eph-headai){order:2}
+  #egDrawer .eph-head>.flex-1{display:none}
+}
+@container epdr (max-width: 640px){
+  #egDrawer .eph-head .epd-titles{flex:1 1 calc(100% - 200px)!important;min-width:calc(100% - 200px)!important}
+  #egDrawer .eph-head .epd-acts>.eph-headai{flex:none}
+}
+/* 09.12 review: Active status as an accent chip — green fill, white text */
+html body .tb-root .eph-head .status[data-st="ok"]{background:#198038!important;color:#fff!important}
+/* entity icon on a tinted square */
+.eph-head .eph-entic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:rgba(0,105,92,.1);margin-right:12px;align-self:center}
+.eph-head .eph-entic .mat-icon{color:#00695c;width:24px;height:24px;font-size:24px;line-height:24px}
+@container epdr (max-width: 640px){
+  #egDrawer .eph-head .epd-titles{flex:1 1 calc(100% - 252px)!important;min-width:calc(100% - 252px)!important}
+  #egDrawer .eph-head .eph-entic{order:0}
+  #egDrawer .eph-head .epd-acts>.eph-headai{margin-left:52px!important}
+}
+/* 09.12 review: no grid lines / dividers in the gaps between groups (alarms, attributes) — the gap is covered */
+.eph-tl .eph-tl-sub+.eph-tl-alarms,.eph-tl .eph-tl-sub+.eph-tl-attr{position:relative}
+.eph-tl .eph-tl-sub+.eph-tl-alarms::before,.eph-tl .eph-tl-sub+.eph-tl-attr::before{content:"";position:absolute;left:0;right:0;top:-17px;height:16px;background:#fff;pointer-events:none}
