@@ -10931,6 +10931,12 @@ html body .tb-root #epPage .eph-side{border:1px solid #e0e0e0!important;box-shad
 html body .tb-root #epPage .eph-side>.epd-sec{border:0!important;box-shadow:none!important}
 html body .tb-root #epPage .eph-main .eph-grid{gap:16px!important}
 html body .tb-root #epPage .eph-main :has(>.eph-stat){gap:16px!important}
+/* 09.12 review: lighter horizontal dividers in the timeline (5 % black, as the info rows) */
+html body .tb-root .eph-tl .eph-tl-lane::after,html body .tb-root .eph-tl .eph-tl-axis::after,html body .tb-root .eph-tl .eph-tl-sub::after{background:rgba(0,0,0,.05)}
+@container ephcd (max-width: 620px){
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-conn) .eph-tl-zc{border-top-color:rgba(0,0,0,.05)}
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):has(+.eph-tl-sub)::after,html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):last-child::after{background:rgba(0,0,0,.05)!important}
+}
 </style>
 </head>
 <body>
