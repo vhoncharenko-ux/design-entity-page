@@ -1537,7 +1537,7 @@ var tlParkZ=tlPark;tlPark=function(tl){tlParkZ(tl);var c=tl.querySelector(".eph-
 var overviewHOW=overviewH;overviewH=function(r){var h=overviewHOW(r),re=/<button[^>]*data-act="Manage owner and groups"[^>]*>[\s\S]*?<\/button>/;
   if(!re.test(h))return h;h=h.replace(re,""); /* in edit mode (no Owner row) the button is simply not shown */
   if(h.indexOf('<span class="epd-k">Owner</span>')<0)return h;var i=h.indexOf('<span class="epd-k">Owner</span>'),v=h.indexOf('<span class="epd-v">',i),ve=h.indexOf('</span>',v);
-  return h.slice(0,ve)+'<button class="eph-rowact" data-act="Manage owner and groups" title="Manage owner and groups">Manage</button>'+h.slice(ve)};
+  return h.slice(0,ve)+'<button class="eph-rowact" data-act="Manage owner and groups" title="Manage owner and groups">Manage owner and groups</button>'+h.slice(ve)};
 
 /* grid lines follow the axis ticks (also when zoomed): one overlay behind the rows */
 function tlGrid(W,a,b){var t=tlTicks(W,a,b),g="";t.replace(/<span style="left:([\d.]+)%">/g,function(m,x){g+='<i style="left:'+x+'%"></i>'});return '<div class="eph-tl-gridc"><div class="eph-tl-grid">'+g+'</div></div>'}
