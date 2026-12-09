@@ -2265,7 +2265,7 @@ html body .tb-root .eph-tl .eph-tl-sub .eph-subla .mdc-button__label{line-height
 /* ⋮ left the value column: no space reserved for it any more */
 html body .tb-root .eph-tl .eph-tl-lane>.r{padding-right:0!important}
 /* 09.12 review: mobile rows without the bottom divider (the grey plot already separates them); group headers a bit taller again */
-html body .tb-root .eph-tl .eph-tl-sub{padding:14px 0 4px!important}
+html body .tb-root .eph-tl .eph-tl-sub{padding:14px 0 10px!important}
 /* 09.12 review: the group header bands are grey (edge to edge), the plots stay white */
 html body .tb-root .eph-tl .eph-tl-sub{background:none!important;isolation:isolate}
 html body .tb-root .eph-tl .eph-tl-sub::before{content:"";position:absolute;left:-20px;right:-20px;top:0;bottom:0;background:#f5f6f8;z-index:-1;pointer-events:none}
