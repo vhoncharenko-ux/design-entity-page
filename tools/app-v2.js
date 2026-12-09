@@ -2033,3 +2033,31 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
 var dlgToastRL=dlgToast;dlgToast=function(t){if(tlReal()&&/ unpinned from the Overview$/.test(t))t=t.replace(/from the Overview$/,"for all devices with profile "+rec().p);return dlgToastRL(t)};
 /* Real data demo: the installation site was edited by hand a few hours ago (shows up in Audit logs) */
 var attrsOfRL=attrsOf;attrsOf=function(r){var a=attrsOfRL(r);if(!tlReal()||S.ent!=="device")return a;return a.map(function(x){return x[0]==="installationSite"?[x[0],x[1],300+hN(r.n)%400]:x})};
+/* 09.12: variant "Details: Strip" (as Memfault) — the key properties of the Details card move into one line under the title,
+   visible on every tab: icon · name · value, long values cut; Show more opens them all with Edit. The Details card leaves the Overview
+   (it comes back only while editing) */
+if(!S.hsDef){S.hstrip="strip";S.hsDef=1}
+if(!S.dw1Def){S.splitW=0;S.dw1Def=1} /* 09.12: the panel opens wide by default — only the Name column of the list stays */
+function hStrip(){return S.hstrip==="strip"&&V()==="h"}
+var HSIC={"Device profile":"memory","Asset profile":"category","Rule chain":"account_tree","Is gateway":"router","Owner":"person","Customer":"person","Label":"label","Queue":"low_priority","Transport":"settings_ethernet","Transport type":"settings_ethernet","Default rule chain":"account_tree","Firmware":"system_update","Assigned firmware":"system_update","Created":"schedule","Type":"category","Edge type":"category","Devices":"devices","Assets":"domain","Provisioning":"vpn_key","Profile":"memory"};
+var hsBusy=false,hsCache={};
+function hsRows(r){var key=S.ent+"|"+(r&&r.n);if(hsCache[key])return hsCache[key];if(hsBusy)return [];hsBusy=true;var rows=[],keep=window.__aiHead,kd=S.dEdit,kg=S.gtab;
+  try{S.dEdit=false;var h=overviewH(r),d=document.createElement("div");d.innerHTML=h;
+    var sec=[].slice.call(d.querySelectorAll(".epd-sec")).filter(function(x){var t=x.querySelector(".epd-sech span:not(.flex-1)");return t&&/^\s*Details\s*$/.test(t.textContent)})[0];
+    if(sec)[].slice.call(sec.querySelectorAll(".epd-row")).forEach(function(rw){var k=rw.querySelector(".epd-k"),v=rw.querySelector(".epd-v");if(!k||!v)return;
+      var hint=k.querySelector(".epd-hint");var kt=k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent.trim():k.textContent.trim();
+      [].slice.call(v.querySelectorAll("button")).forEach(function(b){b.remove()});var vh=v.innerHTML.trim();if(!vh||v.textContent.trim()===""||/^(Name|Title|Email)$/.test(kt))return;
+      rows.push({k:kt,v:vh,t:v.textContent.trim(),hint:hint?hint.textContent:""})})}
+  catch(e){}finally{window.__aiHead=keep;S.dEdit=kd;S.gtab=kg;hsBusy=false}
+  if(r&&r.c&&!rows.some(function(x){return x.k==="Created"}))rows.push({k:"Created",v:r.c.slice(0,16),t:r.c});hsCache[key]=rows;return rows}
+function hsHTML(r){var rows=hsRows(r);if(!rows.length)return "";var open=!!S.hsx;
+  var item=function(x){return '<span class="eph-hsi" title="'+q(x.k+": "+x.t+(x.hint?" ("+x.hint+")":""))+'"><span class="eph-hsic">'+mi(HSIC[x.k]||"info")+'</span><span class="k">'+x.k+'</span><span class="v">'+x.v+'</span></span>'};
+  if(!open)return '<div class="eph-hstrip"><div class="eph-hsl">'+rows.map(item).join("")+'</div><button class="eph-hsmore" data-hsx="1">Show more</button></div>';
+  return '<div class="eph-hstrip open"><div class="eph-hsg">'+rows.map(function(x){return '<div class="eph-hsr"><span class="eph-hsic">'+mi(HSIC[x.k]||"info")+'</span><span class="k">'+x.k+(x.hint?'<small>'+x.hint+'</small>':'')+'</span><span class="v">'+x.v+'</span></div>'}).join("")+'</div>'+
+    '<div class="eph-hsacts"><button class="mdc-button epd-edit" data-dmode="edit" data-j="0" data-gtab-ov="1"><span class="mdc-button__label">Edit</span></button><button class="eph-hsmore" data-hsx="0">Show less</button></div></div>'}
+function hsPlace(){var hd=document.querySelector("#egDrawer header.eph-head")||document.querySelector("header.eph-head");document.querySelectorAll(".eph-hstrip").forEach(function(x){x.remove()});if(!hd||!hStrip())return;var r=rec();if(!r)return;var t=document.createElement("div");t.innerHTML=hsHTML(r);if(t.firstChild)hd.insertAdjacentElement("afterend",t.firstChild)}
+var overviewHHS=overviewH;overviewH=function(r){var h=overviewHHS(r);if(!hStrip()||hsBusy)return h;
+  return h.replace(/<div class="epd-sec"(><div class="epd-sech">(?:(?!<\/div>)[\s\S])*?<span>Details<\/span>)/,'<div class="epd-sec eph-detcard"$1')};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-hsx]");if(b){ev.preventDefault();ev.stopPropagation();S.hsx=b.getAttribute("data-hsx")==="1";save();show();return}
+  var e=ev.target.closest&&ev.target.closest('[data-gtab-ov]');if(e){S.hsx=false;if(S.gtab!=="Overview")S.gtab="Overview"}},true);
+(function(){var sh=show;show=function(){hsCache={};var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt){rt.classList.toggle("ep-hstrip",hStrip());rt.classList.toggle("ep-hsedit",typeof S.dEdit==="number")}hsPlace()}catch(e){}return x};try{show()}catch(e){}})();
