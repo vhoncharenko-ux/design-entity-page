@@ -10982,6 +10982,8 @@ html body .tb-root .eph-tl .eph-tl-lane::after,html body .tb-root .eph-tl .eph-t
 .eph-hsr .v{font-weight:500;min-width:0;overflow-wrap:anywhere}
 .eph-hsacts{display:flex;justify-content:flex-end;gap:8px;padding-top:4px}
 @container ephcd (max-width: 620px){.eph-hstrip{margin:0 12px 10px}.eph-hsl{flex-wrap:wrap;white-space:normal;row-gap:6px}.eph-hsi{border-right:0;margin-right:0}}
+.eph-tl .eph-tl-conn .l small.eph-connwhy{display:block;color:#c62828;text-decoration:underline dotted rgba(198,40,40,.5);text-underline-offset:3px;cursor:help;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eph-tl .eph-tl-conn .r small.eph-why{display:block}
 </style>
 </head>
 <body>
@@ -13890,6 +13892,24 @@ var overviewHHS=overviewH;overviewH=function(r){var h=overviewHHS(r);if(!hStrip(
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-hsx]");if(b){ev.preventDefault();ev.stopPropagation();S.hsx=b.getAttribute("data-hsx")==="1";save();show();return}
   var e=ev.target.closest&&ev.target.closest('[data-gtab-ov]');if(e){S.hsx=false;if(S.gtab!=="Overview")S.gtab="Overview"}},true);
 (function(){var sh=show;show=function(){hsCache={};var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt){rt.classList.toggle("ep-hstrip",hStrip());rt.classList.toggle("ep-hsedit",typeof S.dEdit==="number")}hsPlace()}catch(e){}return x};try{show()}catch(e){}})();
+/* review 09.12: an inactive device says how long it has been silent and the likely reason — only what the platform can signal
+   (tech support, 09.12): session closed · connected but silent · gateway offline · rate limit; HTTP / SNMP have no sessions.
+   Power, network, SIM or firmware look the same as silence — the tooltip says so */
+function sinceTxt(m){var d=new Date(NOW.getTime()-m*60000);return (d.getDate()!==NOW.getDate()?d.toLocaleString("en-US",{month:"short",day:"numeric"})+", ":"")+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function connWhy(r){if(!r||r.st!==0||S.ent!=="device")return null;var s=SCN[scnOf(r)],la=s.la||0,since=sinceTxt(la);
+  var prof=((ENT.deviceProfile||{}).rows||[]).filter(function(p){return p.n===r.p})[0],tt=(prof&&prof.tt)||"Default";
+  var tail=" Power, network, SIM or firmware problems look the same from the platform.";
+  if(/HTTP|SNMP/i.test(tt))return {t:"No messages since "+since,tip:tt+" has no sessions — only the time of the last message is known."+tail};
+  return [{t:"Disconnected "+since,tip:"The session closed: the device disconnected or its network dropped."+tail},
+    {t:"Connected, no messages",tip:"The connection is open, but nothing arrived for longer than the inactivity timeout (10 min). Check what the device sends."},
+    {t:"Gateway offline",tip:"The device works through Gateway GW-01. When a gateway disconnects, the platform disconnects all its devices — check the gateway first."},
+    {t:"Rate limit hit",tip:"The device hit its rate limit: messages are dropped. Tenant administrators got a notification with the device name."}][hN(r.n)%4]}
+var favCardWhy=favCard;favCard=function(r){var h=favCardWhy(r);if(!h||(S.pinv||"plain")!=="timeline")return h;var w=connWhy(r);if(!w)return h;
+  var ci=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(ci<0)return h;var ce=blockEnd(h,ci),lane=h.slice(ci,ce),s=SCN[scnOf(r)];
+  var why='<small class="eph-connwhy" title="'+q(w.tip)+'">'+w.t+'</small>';
+  lane=/<span class="l"[^>]*>Connection<small>/.test(lane)?lane.replace(/(<span class="l"[^>]*>Connection)<small>[^<]*<\/small>/,'$1'+why):lane.replace(/(<span class="l"[^>]*>Connection)/,'$1'+why);
+  if(lane.indexOf('eph-why')<0)lane=lane.replace(/(<b class="off">[^<]*<\/b>)/,'$1<small class="eph-why">silent '+minTxt(s.la)+'</small>');
+  return h.slice(0,ci)+lane+h.slice(ce)};
 
 
 /* ================================================================

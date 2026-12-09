@@ -2403,3 +2403,5 @@ html body .tb-root .eph-tl .eph-tl-lane::after,html body .tb-root .eph-tl .eph-t
 .eph-hsr .v{font-weight:500;min-width:0;overflow-wrap:anywhere}
 .eph-hsacts{display:flex;justify-content:flex-end;gap:8px;padding-top:4px}
 @container ephcd (max-width: 620px){.eph-hstrip{margin:0 12px 10px}.eph-hsl{flex-wrap:wrap;white-space:normal;row-gap:6px}.eph-hsi{border-right:0;margin-right:0}}
+.eph-tl .eph-tl-conn .l small.eph-connwhy{display:block;color:#c62828;text-decoration:underline dotted rgba(198,40,40,.5);text-underline-offset:3px;cursor:help;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eph-tl .eph-tl-conn .r small.eph-why{display:block}
