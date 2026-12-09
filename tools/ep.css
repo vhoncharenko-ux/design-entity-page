@@ -1857,3 +1857,35 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl-axis .l{min-height:0}
 /* attributes set apart a little from the rows above */
 .eph-tl .eph-tl-sub+.eph-tl-attr{margin-top:16px;border-top:1px solid rgba(0,0,0,.06)}
+/* 09.12 review: zoom — clipping plot containers and the navigator */
+.eph-tl-zc{position:relative;min-width:0;overflow-x:clip;overflow-y:visible;align-self:stretch;display:flex;align-items:center}
+.eph-tl-zc>.pl{flex:none;left:var(--zl,0%);width:var(--zw,100%)}
+.eph-tl-axis .eph-tl-zc{align-items:stretch}
+.eph-tl-offc{position:absolute;top:0;bottom:0;left:162px;right:184px;overflow:clip;pointer-events:none}
+.eph-tl-offc>.eph-tl-offs{left:var(--zl,0%)!important;right:auto!important;width:var(--zw,100%)}
+.eph-tl.zoomed .eph-tl-lane .pl{background:none}
+.eph-tl.zoomed .eph-tl-lane:not(.eph-tl-conn) .eph-tl-zc{box-shadow:inset 1px 0 0 rgba(0,0,0,.1),inset -1px 0 0 rgba(0,0,0,.1)}
+.eph-tl.zoomed .eph-tl-lane:not(.eph-tl-conn) .pl{box-shadow:none}
+.eph-tl-nav{display:grid;grid-template-columns:150px minmax(0,1fr) 172px;column-gap:12px;align-items:center;padding:4px 24px 16px}
+.eph-tl-nav>.l{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.eph-tl-nav>.r{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.eph-nav-txt{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap}
+.eph-nav-reset{border:0;background:none;padding:0;font:500 12px/16px Roboto,sans-serif;color:#00695c;cursor:pointer}.eph-nav-reset[hidden]{display:none}
+.eph-tl-nav .pl{position:relative;height:36px;border-radius:4px;background:rgba(0,0,0,.03);cursor:crosshair;user-select:none;touch-action:none}
+.eph-nav-bars{position:absolute;left:0;right:0;top:4px;bottom:10px}
+.eph-nav-bars>i{position:absolute;bottom:0;background:rgba(0,105,92,.35);border-radius:1px 1px 0 0}
+.eph-nav-conn{position:absolute;left:0;right:0;bottom:3px;height:3px}
+.eph-nav-conn>em{position:absolute;top:0;bottom:0}.eph-nav-conn>em.on{background:#4fbf7f}.eph-nav-conn>em.off{background:#e5484d}
+.eph-nav-m{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.65);pointer-events:none}.eph-nav-m.ml{left:0}.eph-nav-m.mr{right:0}
+.eph-nav-win{position:absolute;top:0;bottom:0;border:1px solid #00695c;border-radius:4px;box-sizing:border-box;cursor:grab;background:rgba(0,105,92,.04)}
+.eph-tl-nav .pl.dragging .eph-nav-win{cursor:grabbing}
+.eph-nav-win>i{position:absolute;top:50%;width:8px;height:20px;margin-top:-10px;background:#fff;border:1px solid #00695c;border-radius:3px;box-sizing:border-box;cursor:ew-resize}
+.eph-nav-win>i::after{content:"";position:absolute;left:2px;right:2px;top:6px;bottom:6px;border-left:1px solid #00695c;border-right:1px solid #00695c}
+.eph-nav-win>i.hl{left:-4px}.eph-nav-win>i.hr{right:-4px}
+.eph-rowact{margin-left:12px;border:0;background:none;padding:0;font:500 14px/20px Roboto,sans-serif;color:#00695c;cursor:pointer}
+.eph-rowact:hover{text-decoration:underline}
+.eph-qacts:empty{display:none}
+.eph-tl .eph-tl-lane .pl{background:none!important}
+.eph-tl-gridc{position:absolute;top:32px;bottom:12px;left:186px;right:208px;overflow:clip;pointer-events:none}
+.eph-tl-grid{position:absolute;top:0;bottom:0;left:var(--zl,0%);width:var(--zw,100%)}
+.eph-tl-grid>i{position:absolute;top:0;bottom:0;width:1px;background:rgba(0,0,0,.05)}
