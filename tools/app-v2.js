@@ -1957,3 +1957,79 @@ var stressRowsA=stressRows;stressRows=function(c,rows){return window.__noStress?
 function detailsTidy(){document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sec .epd-row>.epd-k").forEach(function(k){if(k.childNodes[0]&&k.childNodes[0].nodeType===3&&k.childNodes[0].textContent.trim()==="Created"&&!k.closest("table"))k.parentNode.remove()});
   document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sec .epd-k>b:not([data-tip])").forEach(function(b){if(b.textContent.trim()==="*"){b.setAttribute("data-tip","Required — this field can't be empty");b.setAttribute("aria-label","Required field");b.classList.add("eph-req")}})}
 (function(){var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;try{detailsTidy()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true});try{detailsTidy()}catch(e){}})();
+/* 09.12: variant "Timeline data: Real" — what the platform can actually serve (tech engineer, 09.12):
+   Connection from Inactivity-alarm episodes (no rule → "now" only, no grey columns); telemetry as a regularity strip (COUNT per bin),
+   raw points only when zoomed to ≤ 2 h; attributes: one "updated" mark + manual changes from Audit logs; related devices problems first;
+   profile devices: only the ones that need attention + a counter; pins are per profile */
+function tlReal(){return S.tlreal!=="demo"&&(S.pinv||"plain")==="timeline"}
+if(!S.tlrDef){S.tlreal="real";S.tlrDef=1}
+var NOINACT={"AM308":1}; /* demo: profiles without an Inactivity alarm rule */
+function hasInact(d){return !NOINACT[d&&d.p]}
+function devProblem(d){if(d.st===0)return "off";var k0=S.ent;S.ent="device";try{var n=scnOf(d)}finally{S.ent=k0}return n===3?"nodata":n===4?"flap":""}
+function devWhy(d){var p=devProblem(d),k0=S.ent,s;S.ent="device";try{s=SCN[scnOf(d)]}finally{S.ent=k0}
+  return p==="off"?"silent "+minTxt(s.la):p==="nodata"?"no data "+minTxt(s.lt):p==="flap"?(s.out||[]).length+" disconnects":""}
+/* telemetry: messages per bin from the lane's own points */
+var tlLaneRL=tlLane;tlLane=function(r,k){var h=tlLaneRL(r,k);if(!tlReal())return h;var m=h.match(/data-pts="([^"]*)"/);if(!m||!m[1])return h;
+  var W=window.TLWIN||1440,bin=W<=420?15:60,nb=Math.round(W/bin),c=[],i;for(i=0;i<nb;i++)c.push(0);
+  m[1].split("|").forEach(function(x){var a=x.split("~"),px=+a[2];if(isNaN(px))return;c[Math.max(0,Math.min(nb-1,Math.floor(px/100*nb)))]++});
+  var iv=(arrivalOf(r,k)||{}).iv||0,exp=iv>0?bin/iv:0,mx=Math.max(exp,Math.max.apply(null,c))||1,bars="";
+  /* first bin with data — before it the key had not started in this window, don't flag gaps there */
+  var s=SCN[scnOf(r)],stopF=s.stop!=null?s.stop:2;
+  var look=exp>0?Math.max(1,Math.ceil(iv*1.5/bin)):1,seen=-1;for(i=0;i<nb;i++)if(c[i]){seen=i;break}
+  for(i=0;i<nb;i++){var n=c[i],quiet=true;for(var j=Math.max(0,i-look+1);j<=i;j++)if(c[j])quiet=false;
+    var cls=n===0?(exp&&!s.off&&seen>=0&&i-look+1>=0&&quiet?"gap":"none"):exp>=2&&n<exp*.6?"low":"";if(cls==="none")continue;
+    bars+='<i class="'+cls+'" style="left:'+(i/nb*100).toFixed(3)+'%;width:'+(100/nb).toFixed(3)+'%;height:'+(n?Math.max(12,n/mx*100):0).toFixed(1)+'%"></i>'}
+  h=h.replace(/^<div class="eph-tl-lane"([^>]*)>/,'<div class="eph-tl-lane"$1 data-cnt="'+c.join(",")+'" data-bin="'+bin+'" data-exp="'+(+exp.toFixed(2))+'">');
+  return h.replace(/(<div class="pl">)/,'$1<div class="eph-tl-cnt">'+bars+'</div>')};
+var tlHoverRL=tlHover;tlHover=function(l,f){tlHoverRL(l,f);var raw=l.getAttribute("data-cnt"),tl=l.closest(".eph-tl");if(!raw||!tl||tl.classList.contains("zdeep")||!tl.classList.contains("ep-real"))return;
+  var c=raw.split(","),nb=c.length,i=Math.max(0,Math.min(nb-1,Math.floor(f*nb))),bin=+l.getAttribute("data-bin"),exp=+l.getAttribute("data-exp"),W=bin*nb,sm=l.querySelector(".r small");if(!sm)return;
+  var t=tAt(i/nb,W),hh=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"),n=+c[i];
+  sm.innerHTML='<span class="eph-at">'+hh+'</span><span class="eph-cnt'+(exp&&n<exp*.6?" low":"")+'">'+n+(exp?" / "+Math.round(exp):"")+' msgs</span>';sm.className=""};
+/* attributes: one "updated" mark (lastUpdateTs) + manual changes from Audit logs */
+var tlAttrLaneRL=tlAttrLane;tlAttrLane=function(r,k){var h=tlAttrLaneRL(r,k);if(!tlReal())return h;var hk=hN(k);
+  if(!/target|setpoint|threshold|site|room|floor|interval|mode|limit|min|max/i.test(k)&&hk%3)return h;
+  var W=window.TLWIN||1440,m0=attrValue(r,k)[2]||0,M=[m0,m0+700+hk%900,m0+2400+hk%700],who=["Jane Cooper","Tenant admin","Jane Cooper"],mk="",n=0;
+  M.forEach(function(m,j){var f=1-m/W;if(f<0)return;n++;var t=tAt(f,W);mk+='<i class="eph-tl-man" style="left:'+(f*100).toFixed(2)+'%" title="Changed manually by '+who[j]+' · '+q(fmtT(t))+' · from Audit logs"></i>'});
+  if(!n)return h;
+  if(m0<=W)h=h.replace(/<i class="eph-tl-upd"[^>]*><\/i>/,"").replace(/(<span class="r"><b>[^<]*<\/b><small)>updated /,'$1 title="Changed manually by Jane Cooper (Audit logs)">edited by hand · ');
+  return h.replace(/(<div class="pl">)/,'$1'+mk)};
+/* related devices of an asset: problems first; no Inactivity rule → state now only */
+var tlDevsOfRL=tlDevsOf;tlDevsOf=function(r){var L=tlDevsOfRL(r);if(!tlReal())return L;
+  if(S.ent==="asset")return L.slice().sort(function(a,b){return (devProblem(a)?0:1)-(devProblem(b)?0:1)});
+  if(isProfEnt()&&S.ent==="deviceProfile"){var F=fleetOf(r),P=F.us.filter(devProblem),want=Math.min(3+F.h%8,F.us.length*0+12),base=String(r.n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),j=0;
+    while(P.length<want&&j<400){j++;var d={n:base+"-"+String(100+j*7%900).padStart(3,"0"),p:r.n,st:j%3?0:1,kind:(F.us[0]||{}).kind};if(devProblem(d))P.push(d)}
+    window.__profProb={n:P.length,tot:Math.max(F.us.length,120+F.h%900)};return P.slice(0,5)}
+  return L};
+var tlDevLaneRL=tlDevLane;tlDevLane=function(d){var h=tlDevLaneRL(d);if(!tlReal())return h;var why=devWhy(d);
+  if(d.n.length>22)h=h.replace(/(<span class="eph-tl-ic">[\s\S]*?<\/span>)([^<]+)(<\/span>)/,function(m,a,nm,b){return a+nm.slice(0,11)+"…"+nm.slice(-9)+b});
+  if(!hasInact(d)){var i=h.indexOf('<div class="pl">'),e=blockEnd(h,i);h=h.slice(0,i)+'<div class="pl"><span class="eph-tl-none" title="The profile has no Inactivity alarm rule — the platform keeps no history of the connection">Now only · no inactivity rule</span></div>'+h.slice(e)}
+  return why?h.replace(/<small>[^<]*<\/small><\/span><\/div>$/,'<small class="eph-why">'+why+'</small></span></div>'):h};
+/* the card: connection lane, grey columns, zoom depth, profile counter */
+var favCardRL=favCard;favCard=function(r){var h=favCardRL(r);if(!h||!tlReal()||h.indexOf('<div class="eph-tl')<0)return h;
+  var Z=tlZ(r),W=tlZW(),deep=(Z[1]-Z[0])*W<=120;
+  h=h.replace(/<div class="eph-tl( |")/,function(m,c){return '<div class="eph-tl ep-real'+(deep?' zdeep':'')+c});
+  var ci=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');
+  if(ci>=0&&S.ent==="device"){var ce=blockEnd(h,ci),lane=h.slice(ci,ce),s=SCN[scnOf(r)];
+    if(!hasInact(r)){lane=lane.replace(/<em [^>]*><\/em>/g,"").replace(/(<div class="pl">(?:<div class="eph-tl-lgrid">[\s\S]*?<\/div>)?)/,'$1<span class="eph-tl-none eph-tl-nohist">No history — add an Inactivity alarm rule to the profile</span><em class="'+(r.st!==0?"on":"off")+' eph-tl-now" style="left:99%;width:1%"></em>')
+        .replace(/<span class="l">Connection<\/span>/,'<span class="l">Connection<small>now only</small></span>').replace(/(<\/b>)(<\/span><\/div>)$/,'$1<small>'+(r.st!==0?"connected "+agoTxt(540+hN(r.n)%600):"silent "+minTxt(s.la))+'</small>$2');
+      h=h.slice(0,ci)+lane+h.slice(ce);
+      ["eph-tl-offc","eph-tl-loff"].forEach(function(c){var re='<div class="'+c+'"',i;while((i=h.indexOf(re))>=0)h=h.slice(0,i)+h.slice(blockEnd(h,i))})}
+    else{lane=lane.replace(/<span class="l">Connection<\/span>/,'<span class="l" title="Built from the episodes of the &quot;Device inactive&quot; alarm">Connection<small>from inactivity alarms</small></span>');
+      if(r.st===0)lane=lane.replace(/(<\/b>)(<\/span><\/div>)$/,'$1<small class="eph-why">silent '+minTxt(s.la)+'</small>$2');h=h.slice(0,ci)+lane+h.slice(ce)}}
+  /* Telemetry group: what the bars mean */
+  h=h.replace(/(<div class="eph-tl-sub"[^>]*>(?:(?!<div class="eph-tl-sub)[\s\S])*?Telemetry<\/span>)/,'$1<span class="eph-subhint"><em class="c">messages per '+(W<=420?"15 min":"1 h")+' · zoom to 2 h for values</em><em class="v">raw values</em></span>');
+  if(S.ent==="deviceProfile"&&window.__profProb){var P=window.__profProb;
+    h=h.replace(/(<div class="epd-sech eph-pinh">[\s\S]*?<span>)Devices with this profile(<\/span>)/,'$1Devices that need attention$2<span class="eph-pcount" title="Inactive, connected without data or reconnecting often">'+P.n+' of '+P.tot+'</span>');
+    var lb='<button class="mdc-button epd-edit eph-subla eph-flist" title="Devices list filtered by this profile and state"><span class="mdc-button__label">Open in Devices</span>'+mi("chevron_right")+'</button>';
+    var lastDev=h.lastIndexOf('<div class="eph-tl-lane eph-tl-dev');if(lastDev>=0){var de=blockEnd(h,lastDev);h=h.slice(0,de)+'<div class="eph-tl-more"><span>'+(P.n>5?(P.n-5)+" more":"")+'</span>'+lb+'</div>'+h.slice(de)}}
+  return h};
+var tlZoomApplyRL=tlZoomApply;tlZoomApply=function(wrap,a,b,W){tlZoomApplyRL(wrap,a,b,W);var tl=wrap.querySelector(".eph-tl");if(tl)tl.classList.toggle("zdeep",(b-a)*W<=120)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-flist");if(!b)return;ev.preventDefault();ev.stopPropagation();
+  dlgToast("Opens Devices filtered: profile = "+rec().n+", state = needs attention")},true);
+/* pins are per profile (tenant admin) */
+var menuItemsRL=menuItems;menuItems=function(k){var it=menuItemsRL(k);if(k==="tlRow"&&tlReal())it=it.map(function(x){return x&&x.t==="Unpin from Overview"?{t:"Unpin for this profile",ic:x.ic}:x});return it};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var s=b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span");
+  if(s&&s.textContent.trim()==="Unpin for this profile")s.textContent="Unpin from Overview"},true);
+var dlgToastRL=dlgToast;dlgToast=function(t){if(tlReal()&&/ unpinned from the Overview$/.test(t))t=t.replace(/from the Overview$/,"for all devices with profile "+rec().p);return dlgToastRL(t)};
+/* Real data demo: the installation site was edited by hand a few hours ago (shows up in Audit logs) */
+var attrsOfRL=attrsOf;attrsOf=function(r){var a=attrsOfRL(r);if(!tlReal()||S.ent!=="device")return a;return a.map(function(x){return x[0]==="installationSite"?[x[0],x[1],300+hN(r.n)%400]:x})};
