@@ -2103,3 +2103,7 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-mdc-button-persiste
 .eph-health>span+span{margin-left:12px}
 .eph-pinttl .eph-cdhealth{display:flex;flex-wrap:wrap;gap:2px 12px;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:2px 0 2px}
 .eph-pinttl .eph-cdhealth>span+span{margin-left:0}
+/* 09.12 review: the divider under group headers is back (full width, like the row dividers) */
+.eph-tl .eph-tl-sub::after{content:"";position:absolute;left:-24px;right:-24px;bottom:0;height:1px;background:rgba(0,0,0,.08);pointer-events:none}
+@container ephcd (max-width: 620px){.eph-tl .eph-tl-sub::after{left:-16px;right:-16px}}
+#egDrawer .eph-head>.epd-acts{align-self:flex-start!important;margin-top:2px}
