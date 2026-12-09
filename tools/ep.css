@@ -2367,7 +2367,7 @@ html body .tb-root .eph-tl .eph-tl-lane::after,html body .tb-root .eph-tl .eph-t
 .eph-tl.ep-real .eph-tl-cnt>i.low{background:#f2b33d}
 .eph-tl.ep-real .eph-tl-cnt>i.gap{height:3px!important;background:#e5484d;border-radius:2px;opacity:.75}
 .eph-tl.ep-real.zdeep .eph-tl-cnt{display:none}
-.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>svg,.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>i:not(.eph-tl-hov),.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>i.eph-tl-hov,.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>.eph-tl-day{display:none!important}
+.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>svg,.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>i:not(.eph-tl-hov),.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>i.eph-tl-hov,.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>.eph-tl-day,.eph-tl.ep-real:not(.zdeep) .eph-tl-lane[data-cnt] .pl>.eph-tl-clip{display:none!important}
 .eph-tl.ep-real .eph-subhint{margin-left:12px;text-transform:none;letter-spacing:0;font-size:12px;font-weight:400;color:rgba(0,0,0,.54)}
 .eph-tl.ep-real .eph-subhint em{font-style:normal}
 .eph-tl.ep-real .eph-subhint .v,.eph-tl.ep-real.zdeep .eph-subhint .c{display:none}
