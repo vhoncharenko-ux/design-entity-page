@@ -2178,3 +2178,5 @@ html body .tb-root .tb-main-toolbar #egTitle .cur .status[data-st="ok"]{backgrou
 html body .tb-root .tb-main-toolbar #egTitle .cur .status:not([data-st="ok"]){background:rgba(0,0,0,.08)!important;color:rgba(0,0,0,.6)!important}
 /* the "attribute" hint under attribute names is redundant (group header + icon) */
 .eph-tl-attr>.l>small{display:none!important}
+/* Details: more room at the bottom */
+html body .tb-root #egDrawer .epd-body>.epd-sec:not(.eph-pinwrap){padding-bottom:12px!important}

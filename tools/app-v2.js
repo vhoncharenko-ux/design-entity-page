@@ -1710,3 +1710,9 @@ var hTopBarST=hTopBar;hTopBar=function(){hTopBarST();try{if(V()!=="h"||S.screen!
 /* 09.12 review: the older the value at the cursor, the redder its distance pill (log scale: ≤5 min neutral grey → ≥4 h red) */
 function dtTone(d){var t=Math.max(0,Math.min(1,Math.log(Math.max(d,1)/5)/Math.log(240/5))),mix=function(a,b){return Math.round(a+(b-a)*t)};
   return "background:rgba("+mix(0,229)+","+mix(0,72)+","+mix(0,77)+","+(0.05+0.13*t).toFixed(3)+");color:rgb("+mix(110,198)+","+mix(110,40)+","+mix(110,40)+")"}
+/* 09.12 review: loading — the telemetry rows finish together and the grey "no connection" area fades in with their points (same moment, same fade) */
+tlLoad=function(root){root=root||document;var dT=250+Math.round(Math.random()*450);
+  root.querySelectorAll(".eph-tl-offs").forEach(function(o){o.style.transition="none";o.style.opacity=0;setTimeout(function(){o.style.transition="opacity .45s ease-out";o.style.opacity=""},dT)});
+  root.querySelectorAll(".eph-tl .eph-tl-lane .pl").forEach(function(pl){if(!pl.offsetParent)return;var tel=!!pl.closest(".eph-tl-lane[data-pts]");pl.classList.add("ep-wl","eph-tl-wl");
+    setTimeout(function(){pl.classList.remove("ep-wl","eph-tl-wl");if(!tel)return;[].forEach.call(pl.children,function(c){if(c.classList.contains("eph-tl-hov")||c.classList.contains("eph-tl-tip"))return;try{c.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"})}catch(e){}})},
+      tel?dT:150+Math.round(Math.random()*650))})};
