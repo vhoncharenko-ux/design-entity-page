@@ -1932,3 +1932,4 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 html body .tb-root .tb-workarea,html body .tb-root .eg-screen.on{background:#f7f8fa!important}
 html body .tb-root #egDrawer,html body .tb-root .eg-pagecard{border-color:#e0e0e0!important}
 html body .tb-root #egDrawer .eph-pinwrap{border-top-color:#f7f8fa!important}
+.eg-tdhead .tb-toggle-header.eph-ascope{flex:none;margin-right:8px}

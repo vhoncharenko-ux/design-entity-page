@@ -1591,3 +1591,11 @@ document.addEventListener("mousemove",function(ev){var w=ev.target.closest&&ev.t
   tip.innerHTML='<div class="tt">'+d.t[j]+'</div>'+(v==null?'<div>No data</div>':'<div><i></i>'+d.k+':<b>'+v.toLocaleString("en-US")+(d.u?(/^[°%]/.test(d.u)?"":" ")+d.u:"")+'</b></div>');
   var left=X/d.W*r.width+12;if(left+tip.offsetWidth>r.width)left=X/d.W*r.width-12-tip.offsetWidth;tip.style.left=left+"px";tip.style.top=Math.max(0,(ev.clientY-r.top)-tip.offsetHeight/2)+"px"});
 /* 09.12 review: page background and card stroke as in the reference — #f7f8fa behind the cards, #e0e0e0 around them */
+/* 09.12 review: the Attributes scope is a switch (Edge tb-toggle-header): Server · Client · Shared — devices have all three scopes */
+var ASCOPE={Server:null,Client:function(r){return [["firmwareVersion",r.fw?r.fw.replace(/^.* /,""):"1.4.2",4320],["model",(r.n||"").split(" ")[0]||"Device",12000],["ipAddress","10.0.4.17",60]]},
+  Shared:function(r){return [["targetFwVersion","1.5.0",1440],["reportingInterval","60",9000]]}};
+var tabDemoSc=tabDemo;tabDemo=function(name,r){if(name.toLowerCase()!=="attributes"||S.ent!=="device")return tabDemoSc(name,r);var sc=ASCOPE[S.ascope]!==undefined?S.ascope:"Server",keep=attrsOf,h;
+  if(ASCOPE[sc]){attrsOf=function(){return ASCOPE[sc](r)}}try{h=tabDemoSc(name,r)}finally{attrsOf=keep}
+  var tg='<div class="tb-toggle-header eph-ascope" data-seg>'+Object.keys(ASCOPE).map(function(k){return '<span class="tb-toggle'+(k===sc?' checked':'')+'" data-ascope="'+k+'">'+k+'</span>'}).join("")+'</div>';
+  return h.replace(/<label class="eg-tdsel">(?:(?!<\/label>)[\s\S])*?Attributes scope[\s\S]*?<\/label>/,tg)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-ascope]");if(!b)return;ev.preventDefault();ev.stopPropagation();S.ascope=b.getAttribute("data-ascope");save();show()},true);
