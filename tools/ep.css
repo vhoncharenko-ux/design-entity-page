@@ -1919,3 +1919,16 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-tl .eph-tl-sub+.eph-tl-alarms{margin-top:16px;border-top:1px solid rgba(0,0,0,.06)}
 .eph-head .epd-acts .eph-headai{margin-right:8px;height:32px;align-self:center}
 .eph-head .epd-acts{align-items:center}
+/* key chart dialog: Edge widget look */
+.ep-dlg-kchart .eph-kchead .tb-toggle-header{flex:none}
+.eph-kcwrap{position:relative;margin-top:16px}
+.eph-kchart-svg.eg-chart polyline{filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.eph-kctip{position:absolute;z-index:5;pointer-events:none;background:rgba(66,66,66,.92);color:#fff;border-radius:6px;padding:10px 14px;font:500 14px/22px Roboto,sans-serif;white-space:nowrap}
+.eph-kctip .tt{color:rgba(255,255,255,.7);margin-bottom:2px}
+.eph-kctip div{display:flex;align-items:center;gap:8px}
+.eph-kctip i{width:16px;height:3px;border-radius:1px;display:inline-block;background:#00695c}
+.eph-kctip b{margin-left:auto;padding-left:20px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+/* 09.12 review: page background #f7f8fa, card stroke #e0e0e0 (from the reference) */
+html body .tb-root .tb-workarea,html body .tb-root .eg-screen.on{background:#f7f8fa!important}
+html body .tb-root #egDrawer,html body .tb-root .eg-pagecard{border-color:#e0e0e0!important}
+html body .tb-root #egDrawer .eph-pinwrap{border-top-color:#f7f8fa!important}

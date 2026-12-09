@@ -1556,3 +1556,38 @@ var AIBTN_RE=/<button[^>]*data-act="Generate dashboard with AI"[^>]*>[\s\S]*?<\/
 var overviewHAI=overviewH;overviewH=function(r){var h=overviewHAI(r);if(S.screen==="page"||!AIBTN_RE.test(h))return h;window.__aiHead=1;return h.replace(AIBTN_RE,"")};
 var headHAI=headH;headH=function(r,page){var h=headHAI(r,page);if(!h||page||S.screen==="page"||!AOV()||h.indexOf('data-act="Generate dashboard with AI"')>=0)return h;
   return h.replace('<div class="epd-acts">','<div class="epd-acts">'+hActBtn("Generate dashboard with AI").replace('epe-btn"','epe-btn eph-headai"'))};
+/* 09.12 review: the key chart dialog uses the Edge widget — the Edge time-window switch (tb-toggle-header, 1h · 6h · 24h · 7d) and the Edge line chart
+   (left value axis on a nice scale, #e0e0e0 grid, time ticks, 2.5 px line with a soft shadow; hover: red line, a dot on the series, the dark tooltip) */
+var KTW=["1h","6h","24h","7d"],KSPAN={"1h":60,"6h":360,"24h":1440,"7d":10080},KN={"1h":60,"6h":72,"24h":96,"7d":84};
+function ktwOf(tw){tw=String(tw||"24h").replace(/\s/g,"");return KSPAN[tw]?tw:"24h"}
+function kNice(v){if(!v)return 1;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e}
+kChart=function(k,tw){tw=ktwOf(tw);var r=rec(),act=r.st!==0,span=KSPAN[tw],N=KN[tw],W=720,H=260,R=8,T=12,MB=30,h0=0,i;for(i=0;i<k.length;i++)h0=(h0*31+k.charCodeAt(i))%9973;
+  var raw=String((telOf(r).filter(function(x){return x[0]===k})[0]||[k,"0"])[1]),base=parseFloat(raw.replace(/,/g,""))||0,unit=raw.replace(/^-?[\d.,]+\s*/,"")||(KEYUNIT[k]||""),dec=/\./.test(raw)?(raw.split(".")[1]||"").replace(/\D.*/,"").length:0;
+  var amp=Math.max(Math.abs(base)*.12,1),stopF=act?1:(span>4260?(span-4260)/span:0),vals=[];
+  for(i=0;i<N;i++){var f=i/(N-1);vals.push(f<=stopF+1e-9&&stopF>0?+(base+amp*(Math.sin(f*span/240+h0)*.7+Math.sin(f*span/57+h0*2)*.3-(Math.sin(span/240+h0)*.7+Math.sin(span/57+h0*2)*.3)*(act?1:0))).toFixed(dec):null)}
+  var ok=vals.filter(function(v){return v!=null}),mn=Math.min.apply(null,ok.concat([0])),mxv=Math.max.apply(null,ok.concat([1])),top=kNice(mxv*1.1),bot=mn<0?-kNice(-mn*1.1):0;
+  var fmt=function(v){return (Math.abs(v)>=1000?Math.round(v).toLocaleString("en-US"):String(+v.toFixed(2)))};
+  var L=Math.max(30,12+Math.max(fmt(top).length,fmt(bot).length)*7),x=function(j){return L+j/(N-1)*(W-L-R)},y=function(v){return T+(1-(v-bot)/(top-bot))*(H-T-MB)};
+  var ax='font-family="Roboto" font-size="12" fill="rgba(0,0,0,.6)"',GC="#e0e0e0",g="";
+  [0,.25,.5,.75,1].forEach(function(q){var v=bot+(top-bot)*q;g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="'+GC+'"/><text x="'+(L-6)+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end" '+ax+'>'+fmt(v)+'</text>'});
+  var NT=6,t="",lbl=[];for(i=0;i<=NT;i++){var d=tAt(i/NT,span),xx=L+i/NT*(W-L-R),lab=span>=10080?d.toLocaleString("en-US",{month:"short",day:"numeric"}):String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+    t+='<line x1="'+xx.toFixed(1)+'" x2="'+xx.toFixed(1)+'" y1="'+y(top).toFixed(1)+'" y2="'+(y(bot)+5).toFixed(1)+'" stroke="'+GC+'"/><text x="'+xx.toFixed(1)+'" y="'+(y(bot)+20).toFixed(1)+'" text-anchor="'+(i===0?'start':i===NT?'end':'middle')+'" '+ax+'>'+lab+'</text>'}
+  var line="",seg=[];vals.forEach(function(v,j){if(v==null){if(seg.length>1)line+='<polyline points="'+seg.join(" ")+'" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linejoin="round"/>';seg=[];return}seg.push(x(j).toFixed(1)+","+y(v).toFixed(1))});
+  if(seg.length>1)line+='<polyline points="'+seg.join(" ")+'" fill="none" stroke="#00695c" stroke-width="2.5" stroke-linejoin="round"/>';
+  if(!ok.length)line='<text x="'+((L+W-R)/2)+'" y="'+((T+y(bot))/2)+'" text-anchor="middle" '+ax+'>No data: the device is inactive</text>';
+  var times=vals.map(function(v,j){var d=tAt(j/(N-1),span);return (span>1440?d.toLocaleString("en-US",{month:"short",day:"numeric"})+", ":"")+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")});
+  var cfg={x0:L,x1:W-R,W:W,yt:y(top),yb:y(bot),k:k,u:unit,v:vals,y:vals.map(function(v){return v==null?null:+y(v).toFixed(1)}),t:times};
+  return '<div class="eph-kcwrap" data-kc="'+q(JSON.stringify(cfg))+'"><svg viewBox="0 0 '+W+' '+H+'" class="eph-kchart-svg eg-chart eg-one">'+g+t+line+'<g class="eph-kchv"></g></svg></div>'};
+dlgKChart=function(k,tw){tw=ktwOf(tw);var r=rec(),v=(telOf(r).filter(function(x){return x[0]===k})[0]||[k,"—"])[1];
+  var tg='<div class="tb-toggle-header" data-seg>'+KTW.map(function(w){return '<span class="tb-toggle'+(w===tw?' checked':'')+'" data-ktw="'+w+'">'+w+'</span>'}).join("")+'</div>';
+  dlgOpen(k,'<div class="eph-kchead"><span class="v">'+(withUnit(r,k,v)||v)+'</span><span class="eph-dim">'+(r.st!==0?'Updated 2 min ago':'Last value 3 days ago')+'</span><span class="flex-1"></span>'+tg+'</div>'+kChart(k,tw),
+    '<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close">'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart");$(".ep-dlg").setAttribute("data-k",k)};
+document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".ep-dlg [data-ktw]");if(!s)return;ev.stopPropagation();ev.preventDefault();dlgKChart($(".ep-dlg").getAttribute("data-k"),s.getAttribute("data-ktw"))},true);
+document.addEventListener("mousemove",function(ev){var w=ev.target.closest&&ev.target.closest(".eph-kcwrap");$$(".eph-kcwrap .eph-kctip").forEach(function(t){if(!w||!w.contains(t))t.remove()});$$(".eph-kcwrap .eph-kchv").forEach(function(gg){if(!w||!w.contains(gg))gg.innerHTML=""});if(!w)return;
+  var d=JSON.parse(w.getAttribute("data-kc")),sv=w.querySelector("svg"),r=sv.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width*d.W,N=d.v.length,j=Math.round((px-d.x0)/(d.x1-d.x0)*(N-1)),gg=w.querySelector(".eph-kchv"),tip=w.querySelector(".eph-kctip");
+  if(j<0||j>N-1){gg.innerHTML="";if(tip)tip.remove();return}var X=d.x0+j/(N-1)*(d.x1-d.x0),v=d.v[j];
+  gg.innerHTML='<line x1="'+X+'" x2="'+X+'" y1="'+d.yt+'" y2="'+d.yb+'" stroke="#c62828" stroke-width="1.5"/>'+(v==null?'':'<circle cx="'+X+'" cy="'+d.y[j]+'" r="7" fill="#00695c" fill-opacity=".7"/>');
+  if(!tip){tip=document.createElement("div");tip.className="eph-kctip";w.appendChild(tip)}
+  tip.innerHTML='<div class="tt">'+d.t[j]+'</div>'+(v==null?'<div>No data</div>':'<div><i></i>'+d.k+':<b>'+v.toLocaleString("en-US")+(d.u?(/^[°%]/.test(d.u)?"":" ")+d.u:"")+'</b></div>');
+  var left=X/d.W*r.width+12;if(left+tip.offsetWidth>r.width)left=X/d.W*r.width-12-tip.offsetWidth;tip.style.left=left+"px";tip.style.top=Math.max(0,(ev.clientY-r.top)-tip.offsetHeight/2)+"px"});
+/* 09.12 review: page background and card stroke as in the reference — #f7f8fa behind the cards, #e0e0e0 around them */
