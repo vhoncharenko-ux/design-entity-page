@@ -10937,6 +10937,9 @@ html body .tb-root .eph-tl .eph-tl-lane::after,html body .tb-root .eph-tl .eph-t
   html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-conn) .eph-tl-zc{border-top-color:rgba(0,0,0,.05)}
   html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):has(+.eph-tl-sub)::after,html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):last-child::after{background:rgba(0,0,0,.05)!important}
 }
+/* required-field asterisk: tooltip in the platform's tooltip style */
+.epd-k>b.eph-req{position:relative;cursor:help;padding:0 2px}
+.epd-k>b.eph-req:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(97,97,97,.92);color:#fff;font:400 12px/16px Roboto,sans-serif;padding:6px 8px;border-radius:4px;z-index:20;pointer-events:none}
 </style>
 </head>
 <body>
@@ -13737,6 +13740,10 @@ var tabDemoAR=tabDemo;tabDemo=function(name,r){var T=String(name).toLowerCase();
   var keep=S.data;window.__noStress=1;try{var h=tabDemoAR(name,r)}finally{window.__noStress=0}
   return h};
 var stressRowsA=stressRows;stressRows=function(c,rows){return window.__noStress?rows:stressRowsA(c,rows)};
+/* 09.12 review: no "Created" row in Details (any entity); the required-field asterisk in edit mode explains itself on hover */
+function detailsTidy(){document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sec .epd-row>.epd-k").forEach(function(k){if(k.childNodes[0]&&k.childNodes[0].nodeType===3&&k.childNodes[0].textContent.trim()==="Created"&&!k.closest("table"))k.parentNode.remove()});
+  document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sec .epd-k>b:not([data-tip])").forEach(function(b){if(b.textContent.trim()==="*"){b.setAttribute("data-tip","Required — this field can't be empty");b.setAttribute("aria-label","Required field");b.classList.add("eph-req")}})}
+(function(){var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;try{detailsTidy()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true});try{detailsTidy()}catch(e){}})();
 
 
 /* ================================================================

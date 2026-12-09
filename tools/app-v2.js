@@ -1953,3 +1953,7 @@ var tabDemoAR=tabDemo;tabDemo=function(name,r){var T=String(name).toLowerCase();
   var keep=S.data;window.__noStress=1;try{var h=tabDemoAR(name,r)}finally{window.__noStress=0}
   return h};
 var stressRowsA=stressRows;stressRows=function(c,rows){return window.__noStress?rows:stressRowsA(c,rows)};
+/* 09.12 review: no "Created" row in Details (any entity); the required-field asterisk in edit mode explains itself on hover */
+function detailsTidy(){document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sec .epd-row>.epd-k").forEach(function(k){if(k.childNodes[0]&&k.childNodes[0].nodeType===3&&k.childNodes[0].textContent.trim()==="Created"&&!k.closest("table"))k.parentNode.remove()});
+  document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sec .epd-k>b:not([data-tip])").forEach(function(b){if(b.textContent.trim()==="*"){b.setAttribute("data-tip","Required — this field can't be empty");b.setAttribute("aria-label","Required field");b.classList.add("eph-req")}})}
+(function(){var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;try{detailsTidy()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true});try{detailsTidy()}catch(e){}})();

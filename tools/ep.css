@@ -2358,3 +2358,6 @@ html body .tb-root .eph-tl .eph-tl-lane::after,html body .tb-root .eph-tl .eph-t
   html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-conn) .eph-tl-zc{border-top-color:rgba(0,0,0,.05)}
   html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):has(+.eph-tl-sub)::after,html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-hid):last-child::after{background:rgba(0,0,0,.05)!important}
 }
+/* required-field asterisk: tooltip in the platform's tooltip style */
+.epd-k>b.eph-req{position:relative;cursor:help;padding:0 2px}
+.epd-k>b.eph-req:hover::after{content:attr(data-tip);position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(97,97,97,.92);color:#fff;font:400 12px/16px Roboto,sans-serif;padding:6px 8px;border-radius:4px;z-index:20;pointer-events:none}
