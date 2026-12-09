@@ -1551,3 +1551,8 @@ var favCardSub=favCard;favCard=function(r){var h=favCardSub(r);if(!h)return h;
 var favCardRf=favCard;favCard=function(r){var h=favCardRf(r);if(!h||h.indexOf('<div class="tb-toggle-header eph-tlw"')<0)return h;
   return h.replace('<div class="tb-toggle-header eph-tlw"','<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlrf" title="Refresh">'+mi("refresh")+'</button><div class="tb-toggle-header eph-tlw"')};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-tlrf");if(!b)return;ev.preventDefault();ev.stopPropagation();var w=b.closest(".eph-pinwrap");if(w)tlLoad(w)},true);
+/* 09.12 review: "Generate dashboard with AI" sits in the title row of the panel (before ⋮), not in a row of its own above Details */
+var AIBTN_RE=/<button[^>]*data-act="Generate dashboard with AI"[^>]*>[\s\S]*?<\/button>/;
+var overviewHAI=overviewH;overviewH=function(r){var h=overviewHAI(r);if(S.screen==="page"||!AIBTN_RE.test(h))return h;window.__aiHead=1;return h.replace(AIBTN_RE,"")};
+var headHAI=headH;headH=function(r,page){var h=headHAI(r,page);if(!h||page||S.screen==="page"||!AOV()||h.indexOf('data-act="Generate dashboard with AI"')>=0)return h;
+  return h.replace('<div class="epd-acts">','<div class="epd-acts">'+hActBtn("Generate dashboard with AI").replace('epe-btn"','epe-btn eph-headai"'))};
