@@ -1915,3 +1915,5 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-nav-win>i:hover{border-color:#8fb0f7}
 .eph-nav-win::before{display:none!important}
 .eph-tl-nav .eph-nav-sh{display:none}
+/* alarms set apart a little, like the attributes */
+.eph-tl .eph-tl-sub+.eph-tl-alarms{margin-top:16px;border-top:1px solid rgba(0,0,0,.06)}
