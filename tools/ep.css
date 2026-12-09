@@ -2203,3 +2203,20 @@ html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit .mat-icon{width:14
 /* rows without ⋮ keep their values aligned with the rows that have one */
 .eph-tl-lane>.r:not(:has(>.rv)){padding-right:24px}
 .eph-tl-lane>.r:has(>.rv){justify-content:flex-end}
+/* 09.12 review (narrow): plots 20 % taller (36 → 44 px), points a little smaller */
+@container ephcd (max-width: 620px){
+  html body .tb-root .eph-tl .eph-tl-lane:not(.eph-tl-conn) .pl{height:44px!important}
+  .eph-tl-pts .eph-tl-lane .pl>i:not(.eph-tl-hov),.eph-tl-pts .eph-tl-day>i{width:3px!important;height:3px!important;margin:-1.5px 0 0 -1.5px!important}
+  .eph-tl:not(.eph-tl-pts) .eph-tl-lane .pl>i:not(.eph-tl-hov),.eph-tl:not(.eph-tl-pts) .eph-tl-day>i{width:2.5px!important;height:2.5px!important;margin:-1.25px 0 0 -1.25px!important}
+}
+/* narrow header with the Last activity / telemetry line: title block takes the first line, switch (left) · Refresh · ⋮ (right) the second */
+@container ephcd (max-width: 620px){
+  .eph-pinh>.eph-pinttl{flex:1 1 100%!important;min-width:0}
+  .eph-pinh>.tb-toggle-header.eph-tlw{margin-left:0!important}
+  .eph-pinh>.eph-tlrf{margin-left:auto!important}
+  .eph-pinttl>span:first-child{white-space:nowrap!important}
+  .eph-cdhealth>span{white-space:nowrap}
+}
+@container ephcd (max-width: 620px){html body .tb-root .eph-pinwrap .eph-pinh>.eph-tlrf{margin-left:auto!important}}
+/* narrow: the status/value block always keeps room for its second line, so rows do not jump while scrubbing */
+@container ephcd (max-width: 620px){.eph-tl .eph-tl-lane .r small,.eph-tl .eph-tl-lane .r small:empty{display:block!important;min-height:18px}}
