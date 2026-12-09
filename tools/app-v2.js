@@ -1599,3 +1599,12 @@ var tabDemoSc=tabDemo;tabDemo=function(name,r){if(name.toLowerCase()!=="attribut
   var tg='<div class="tb-toggle-header eph-ascope" data-seg>'+Object.keys(ASCOPE).map(function(k){return '<span class="tb-toggle'+(k===sc?' checked':'')+'" data-ascope="'+k+'">'+k+'</span>'}).join("")+'</div>';
   return h.replace(/<label class="eg-tdsel">(?:(?!<\/label>)[\s\S])*?Attributes scope[\s\S]*?<\/label>/,tg)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-ascope]");if(!b)return;ev.preventDefault();ev.stopPropagation();S.ascope=b.getAttribute("data-ascope");save();show()},true);
+/* 09.12 review: alarm severities as in the platform — five levels: Critical, Major, Minor, Warning, Indeterminate (alarm.models.ts colours).
+   The Alarms tab lists the same alarms as the Timeline; with stress-test data it is padded with alarms of all five levels */
+ALSEV.indeterminate=["Indeterminate","rgba(0,0,0,.38)","rgba(0,0,0,.54)"];
+function alarmRows(r,nm,tm,chip){var out=[],SEVS=["critical","major","minor","warning","indeterminate"],st=["Active Unacknowledged","Active Acknowledged","Cleared Unacknowledged","Cleared Acknowledged"];
+  if(S.ent==="device")alarmsOf24(r).slice().reverse().forEach(function(x){out.push([tm(Math.round((1-x.a)*1440)),nm,x.n,chip(ALSEV[x.sev][0],x.sev),x.b==null?st[0]:st[3],"Unassigned"])});
+  else{if(r.st===0)out.push([tm(720),nm,"Device inactive",chip("Warning","warning"),st[0],"Unassigned"])}
+  if(S.data==="stress"){var T=["High temperature","Device inactive","High CO2","No data received","Low battery","Power overload","Sensor error","Low level","Door open too long","Firmware update failed"];
+    for(var j=out.length;j<40;j++){var sv=SEVS[j%5];out.push([tm(60+j*97),nm,T[(j*3)%T.length],chip(ALSEV[sv][0],sv),st[(j*7)%4],j%3?"Unassigned":"Tenant admin"])}}
+  return out}

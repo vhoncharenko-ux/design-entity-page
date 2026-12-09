@@ -10512,6 +10512,17 @@ html body .tb-root .tb-workarea,html body .tb-root .eg-screen.on{background:#f7f
 html body .tb-root #egDrawer,html body .tb-root .eg-pagecard{border-color:#e0e0e0!important}
 html body .tb-root #egDrawer .eph-pinwrap{border-top-color:#f7f8fa!important}
 .eg-tdhead .tb-toggle-header.eph-ascope{flex:none;margin-right:8px}
+/* platform's fifth severity level */
+.eg-td-indeterminate{background:rgba(0,0,0,.06);color:rgba(0,0,0,.38)}
+.eg-td-indeterminate.eg-td-indeterminate{color:rgba(0,0,0,.38)!important;font-weight:700}
+/* connection bar segments a little rounded */
+.eph-tl-conn .pl>em{border-radius:3px}
+/* 09.12 review: the Overview as cards on the page background (#f7f8fa), each card with a #e0e0e0 stroke */
+html body .tb-root .epd-body:has(>.epd-sec){background:#f7f8fa!important;padding:12px!important;display:flex;flex-direction:column;gap:12px}
+html body .tb-root .epd-body:has(>.epd-sec)>.epd-sec{background:#fff;border:1px solid #e0e0e0!important;border-radius:8px;margin:0!important}
+html body .tb-root .epd-body:has(>.epd-sec)>.eph-qacts:empty{display:none}
+html body .tb-root #egDrawer .tb-details-body.epd-body:has(>.epd-sec),html body .tb-root #epPage .epd-body:has(>.epd-sec){background:#f7f8fa!important;background-color:#f7f8fa!important;padding:12px!important;display:flex!important;flex-direction:column;gap:12px}
+html body .tb-root #egDrawer .epd-body:has(>.epd-sec)>.epd-sec,html body .tb-root #epPage .epd-body:has(>.epd-sec)>.epd-sec{background:#fff!important;border:1px solid #e0e0e0!important;border-radius:8px!important;margin:0!important}
 </style>
 </head>
 <body>
@@ -11323,7 +11334,7 @@ function tabDemo(name,r){var e=E();
   if(T==="latest telemetry")return frame("Latest telemetry",ibtn("add","Add telemetry")+ibtn("search","Search")+std,["Last update time","Key","Value"],act?TEL.map(function(k,i){return [tm(1+i),k[0],k[1]]}):[],"No telemetry");
   if(T==="calculated fields")return frame("Calculated fields",ibtn("add","Add calculated field")+ibtn("file_upload","Import")+ibtn("search","Search")+std,["Created time","Title","Type","Expression"],r.kind==="air"||r.n==="Smart Thermostats"?[[tm(9000),"Comfort index","Simple",'<span class="eg-tdmono">t - 0.55 * (1 - h / 100) …</span>']]:[],"No calculated fields");
   if(T==="alarm rules")return frame("Alarm rules",ibtn("add","Add alarm rule")+ibtn("search","Search")+std,["Created time","Alarm type","Severity","Condition"],r.kind==="energy"||r.kind==="truck"?[[tm(12000),r.kind==="truck"?"Cargo temperature high":"Power overload",chip("Critical","critical"),r.kind==="truck"?"cargoTemperature > -15":"power > 5 kW"]]:[],"No alarm rules");
-  if(T==="alarms"){var AL=[];if(r.st===0)AL.push([tm(720),nm,"Device inactive",chip("Warning","warning"),"Active Unacknowledged","Unassigned"]);if(r.kind==="energy")AL.push([tm(2880),nm,"Power overload",chip("Critical","critical"),"Cleared Acknowledged","Tenant admin"]);
+  if(T==="alarms"){var AL=typeof alarmRows==="function"?alarmRows(r,nm,tm,chip):[];if(typeof alarmRows!=="function"){if(r.st===0)AL.push([tm(720),nm,"Device inactive",chip("Warning","warning"),"Active Unacknowledged","Unassigned"]);if(r.kind==="energy")AL.push([tm(2880),nm,"Power overload",chip("Critical","critical"),"Cleared Acknowledged","Tenant admin"]);}
     return frame("Alarms",sel("Status","Any")+ibtn("filter_list","Filter")+ibtn("search","Search")+std,["Created time","Originator","Type","Severity","Status","Assignee"],AL,"No alarms found")}
   if(T==="events")return frame("Events",sel("Event type",S.ent==="calcField"||S.ent==="converter"||S.ent==="integration"?"Debug":"Lifecycle event")+ibtn("search","Search")+std,["Event time","Server","Event","Status","Error"],[
     [tm(64),"tb-core-0","STARTED",chip("Success","ok"),""],[tm(1450),"tb-core-1","UPDATED",chip("Success","ok"),""],[tm(10080),"tb-core-0","STARTED",chip("Success","ok"),""]]);
@@ -12958,6 +12969,15 @@ var tabDemoSc=tabDemo;tabDemo=function(name,r){if(name.toLowerCase()!=="attribut
   var tg='<div class="tb-toggle-header eph-ascope" data-seg>'+Object.keys(ASCOPE).map(function(k){return '<span class="tb-toggle'+(k===sc?' checked':'')+'" data-ascope="'+k+'">'+k+'</span>'}).join("")+'</div>';
   return h.replace(/<label class="eg-tdsel">(?:(?!<\/label>)[\s\S])*?Attributes scope[\s\S]*?<\/label>/,tg)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-ascope]");if(!b)return;ev.preventDefault();ev.stopPropagation();S.ascope=b.getAttribute("data-ascope");save();show()},true);
+/* 09.12 review: alarm severities as in the platform — five levels: Critical, Major, Minor, Warning, Indeterminate (alarm.models.ts colours).
+   The Alarms tab lists the same alarms as the Timeline; with stress-test data it is padded with alarms of all five levels */
+ALSEV.indeterminate=["Indeterminate","rgba(0,0,0,.38)","rgba(0,0,0,.54)"];
+function alarmRows(r,nm,tm,chip){var out=[],SEVS=["critical","major","minor","warning","indeterminate"],st=["Active Unacknowledged","Active Acknowledged","Cleared Unacknowledged","Cleared Acknowledged"];
+  if(S.ent==="device")alarmsOf24(r).slice().reverse().forEach(function(x){out.push([tm(Math.round((1-x.a)*1440)),nm,x.n,chip(ALSEV[x.sev][0],x.sev),x.b==null?st[0]:st[3],"Unassigned"])});
+  else{if(r.st===0)out.push([tm(720),nm,"Device inactive",chip("Warning","warning"),st[0],"Unassigned"])}
+  if(S.data==="stress"){var T=["High temperature","Device inactive","High CO2","No data received","Low battery","Power overload","Sensor error","Low level","Door open too long","Firmware update failed"];
+    for(var j=out.length;j<40;j++){var sv=SEVS[j%5];out.push([tm(60+j*97),nm,T[(j*3)%T.length],chip(ALSEV[sv][0],sv),st[(j*7)%4],j%3?"Unassigned":"Tenant admin"])}}
+  return out}
 
 
 /* ================================================================
