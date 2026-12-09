@@ -12760,6 +12760,10 @@ var favCardNT=favCard;favCard=function(r){var h=favCardNT(r);return h?h.replace(
 /* 08.12 review: more telemetry on the Overview — every device profile has 2–4 keys pinned, attributes on some */
 favDef=function(r){var t=telOf(r).map(function(x){return x[0]}),a=attrsOf(r).map(function(x){return x[0]}).filter(function(k){return !/^(active|last\w*Time)$/.test(k)});
   var n={thermo:[3,1],energy:[4,1],air:[4,0],gw:[3,0],truck:[4,1],room:[2,0],tank:[2,1]}[r.kind]||[2,0];return {t:t.slice(0,n[0]),a:a.slice(0,n[1])}};
+/* 08.12 review: "every 15 min" can't be known from the data — under a telemetry key show what can be counted: how many values arrived in the period */
+var favCardCnt=favCard;favCard=function(r){var h=favCardCnt(r);if((S.pinv||"plain")!=="timeline"||!h)return h;var per=(S.tlw||"24 h");
+  return h.replace(/(<div class="eph-tl-lane" data-pts="([^"]*)"[\s\S]*?<\/span>)<small>[^<]*<\/small>/g,function(m,a,d){var n=d?d.split("|").filter(function(x){return +x.split("~")[0]>=0}).length:0;
+    return a+'<small>'+(n?n.toLocaleString("en-US")+(n===1?" value":" values"):"No values")+' in '+per+'</small>'})};
 
 
 /* ================================================================
