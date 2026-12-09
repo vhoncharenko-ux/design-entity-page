@@ -1618,7 +1618,7 @@ var headHIC=headH;headH=function(r,page){var h=headHIC(r,page);if(!h)return h;va
   return h.replace('<div class="epd-titles">','<span class="eph-entic">'+mi(ic)+'</span><div class="epd-titles">')};
 /* 09.12 review: group headers are back (Telemetry · Alarms · Attributes), each with "View all" to its full table (tab) */
 var favCardSH=favCard;favCard=function(r){var h=favCardSH(r);if(!h||h.indexOf("eph-tl-sub")<0)return h;var tab={Telemetry:"Latest telemetry",Alarms:"Alarms",Attributes:"Attributes"};
-  return h.replace(/<div class="eph-tl-sub">(Telemetry|Alarms|Attributes)<\/div>/g,function(m,t){return '<div class="eph-tl-sub"><span>'+t+'</span><button class="mdc-button epd-edit eph-subla" data-gtab="'+tab[t]+'"><span class="mdc-button__label">View all</span></button></div>'})};
+  return h.replace(/<div class="eph-tl-sub">(Telemetry|Alarms|Attributes)<\/div>/g,function(m,t){return '<div class="eph-tl-sub"><span>'+t+'</span><button class="mdc-button epd-edit eph-subla" data-gtab="'+tab[t]+'"><span class="mdc-button__label">View all</span>'+mi("chevron_right")+'</button></div>'})};
 /* 09.12 review: in the narrow layout each plot gets its own vertical grid lines (the shared grid would cross the names) — same positions, inside
    the zoomed plot, so they follow the zoom */
 function tlLGrid(W,a,b){var g="";tlTicks(W,a,b).replace(/<span style="left:([\d.]+)%">/g,function(m,x){g+='<i style="left:'+x+'%"></i>'});return '<div class="eph-tl-lgrid">'+g+'</div>'}

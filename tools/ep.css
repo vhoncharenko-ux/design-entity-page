@@ -2051,3 +2051,5 @@ html body .tb-root .eph-head .status[data-st="ok"]{background:#198038!important;
 .eph-tl-lane .r small{display:block;min-height:16px}
 .eph-tl-lane .r b{white-space:nowrap}
 @container ephcd (max-width: 620px){.eph-tl-lane>.l{align-self:start;min-height:22px}}
+.eph-tl-sub .eph-subla{display:inline-flex;align-items:center;padding-right:2px!important}
+.eph-tl-sub .eph-subla .mat-icon{width:18px;height:18px;font-size:18px;line-height:18px;margin-left:2px;color:#00695c}
