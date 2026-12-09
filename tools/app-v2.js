@@ -1338,7 +1338,7 @@ var favCardTS=favCard;favCard=function(r){var h=favCardTS(r);if((S.pinv||"plain"
 /* delta from the line: the value shown on the right arrived this long before the cursor */
 var tlHoverD=tlHover;tlHover=function(l,f){tlHoverD(l,f);var sm=l.querySelector(".r small"),raw=l.getAttribute("data-pts");if(!sm||!raw)return;var last=null;
   raw.split("|").forEach(function(x){var a=x.split("~");if(+a[0]<=f+1/1440)last=+a[0]});if(last==null)return;var d=Math.max(0,(f-last)*(window.TLWIN||1440));
-  var t=tAt(last);sm.textContent=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+(d>=1?" · "+minTxt(d)+" before":"")};
+  var t=tAt(last);sm.innerHTML='<span class="eph-at">'+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0")+'</span>'+(d>=1?'<span class="eph-dt">−'+minTxt(d)+'</span>':'')};
 /* the line rests at "now": back there whenever the pointer leaves the plot */
 function tlPark(tl){var c=tl.querySelector(".eph-tl-cursor");if(c){c.style.left="";c.style.right="";c.style.display=""}var ax=tl.querySelector(".eph-tl-axis .cur");if(ax)ax.style.display="none"}
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var c=tl.querySelector(".eph-tl-cursor");if(!c)return;
@@ -1381,7 +1381,7 @@ document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.
     var raw=l.getAttribute("data-al"),on=(raw?raw.split("|"):[]).map(function(x){var a=x.split("~");return {a:+a[0],b:a[1]===""?null:+a[1],n:a[2],sev:a[3]}}).filter(function(x){return f>=x.a&&f<=(x.b==null?1:x.b)});
     l.classList.add("eph-tl-at");if(!on.length){b.textContent="Not active";b.className="none";b.style.removeProperty("--c");sm.textContent="";return}
     var x=on[0],d=Math.max(0,(f-x.a)*(window.TLWIN||1440));b.textContent="Active";b.className="al";b.style.setProperty("--c",ALSEV[x.sev][2]);
-    sm.textContent="started "+(x.a<0?alStart(x):hhmm(x.a))+(x.a>=0&&d>=1?" · "+minTxt(d)+" before":"")})});
+    sm.innerHTML='<span class="eph-at">started '+(x.a<0?alStart(x):hhmm(x.a))+'</span>'+(x.a>=0&&d>=1?'<span class="eph-dt">−'+minTxt(d)+'</span>':'')})});
 /* restoring the alarm value: its <b> keeps class and colour */
 var tlRestoreAL=tlRestore;tlRestore=function(tl){tl.querySelectorAll(".eph-tl-alarms .r b").forEach(function(b){if(b.dataset.cv!=null){var t=document.createElement("div");t.innerHTML=b.dataset.cv;b.replaceWith(t.firstChild)}});tlRestoreAL(tl)};
 /* long lane names end with an ellipsis (the full name is in the tooltip) */
@@ -1509,7 +1509,9 @@ var favCardZ=favCard;favCard=function(r){var h=favCardZ(r);if((S.pinv||"plain")!
   var N=96,c=[],mx=1,j;for(j=0;j<N;j++)c.push(0);(tl.match(/data-pts="[^"]*"/g)||[]).forEach(function(m){m.slice(10,-1).split("|").forEach(function(x){var f=+x.split("~")[0];if(x&&f>=0&&f<=1)c[Math.min(N-1,Math.floor(f*N))]++})});
   mx=Math.max.apply(null,c)||1;var bars=c.map(function(n,j){return n?'<i style="left:'+(j/N*100).toFixed(3)+'%;width:'+(100/N).toFixed(3)+'%;height:'+Math.max(12,Math.round(n/mx*100))+'%"></i>':''}).join("");
   var conn=(tl.match(/<em class="(on|off)" style="left:[^"]*"><\/em>/g)||[]).join("");
-  var nav='<div class="eph-tl-nav" data-w="'+W+'"><span class="l">Period</span><div class="pl"><div class="eph-nav-bars">'+bars+'</div><div class="eph-nav-conn">'+conn+'</div>'+
+  /* as the platform's chart zoom (ECharts dataZoom slider, showDetail off): a data shadow of the series, blue inside the window */
+  var pts=c.map(function(v,j){return ((j+.5)/N*100).toFixed(2)+","+(19-v/mx*16).toFixed(2)}).join(" "),sh='<polygon points="0,20 '+pts+' 100,20"/><polyline points="'+pts+'"/>';
+  var nav='<div class="eph-tl-nav" data-w="'+W+'"><span class="l"></span><div class="pl"><svg class="eph-nav-sh" viewBox="0 0 100 20" preserveAspectRatio="none">'+sh+'</svg><svg class="eph-nav-sh sel" viewBox="0 0 100 20" preserveAspectRatio="none" style="clip-path:inset(0 '+((1-b)*100).toFixed(3)+'% 0 '+(a*100).toFixed(3)+'%)">'+sh+'</svg>'+
     '<b class="eph-nav-m ml" style="width:'+(a*100)+'%"></b><b class="eph-nav-m mr" style="left:'+(b*100)+'%"></b><div class="eph-nav-win" style="left:'+(a*100)+'%;width:'+((b-a)*100)+'%"><i class="hl" title="From"></i><i class="hr" title="To"></i></div></div>'+
     '<span class="r"><small class="eph-nav-txt">'+(zoomed?tlRangeTxt(W,a,b):'Drag to zoom in')+'</small><button class="eph-nav-reset"'+(zoomed?'':' hidden')+'>Show all</button></span></div>';
   return h.slice(0,t0)+tl+nav+h.slice(te)};
@@ -1517,7 +1519,7 @@ function tlZoomApply(wrap,a,b,W){var tl=wrap.querySelector(".eph-tl"),nav=wrap.q
   tl.setAttribute("style",tlZVars(a,b));tl.dataset.za=a;tl.dataset.zb=b;tl.classList.toggle("zoomed",zoomed);tl.classList.toggle("zpast",b<1-1e-4);
   var ap=tl.querySelector(".eph-tl-axis .pl");if(ap){window.TLWIN=W===1440?null:W;ap.innerHTML=tlTicks(W,a,b);window.TLWIN=null}
   nav.querySelector(".ml").style.width=(a*100)+"%";nav.querySelector(".mr").style.left=(b*100)+"%";var w=nav.querySelector(".eph-nav-win");w.style.left=(a*100)+"%";w.style.width=((b-a)*100)+"%";
-  nav.querySelector(".eph-nav-txt").textContent=zoomed?tlRangeTxt(W,a,b):"Drag to zoom in";nav.querySelector(".eph-nav-reset").hidden=!zoomed;tlPark(tl)}
+  var sl=nav.querySelector(".eph-nav-sh.sel");if(sl)sl.style.clipPath="inset(0 "+((1-b)*100).toFixed(3)+"% 0 "+(a*100).toFixed(3)+"%)";nav.querySelector(".eph-nav-txt").textContent=zoomed?tlRangeTxt(W,a,b):"Drag to zoom in";nav.querySelector(".eph-nav-reset").hidden=!zoomed;tlPark(tl)}
 var tlParkZ=tlPark;tlPark=function(tl){tlParkZ(tl);var c=tl.querySelector(".eph-tl-cursor");if(c&&tl.classList.contains("zpast"))c.style.display="none"};
 (function(){var D=null;
   document.addEventListener("pointerdown",function(ev){var pl=ev.target.closest&&ev.target.closest(".eph-tl-nav .pl");if(!pl)return;ev.preventDefault();var wrap=pl.closest(".eph-pinwrap"),tl=wrap.querySelector(".eph-tl"),r=pl.getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));

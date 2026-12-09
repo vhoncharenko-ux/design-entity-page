@@ -1896,3 +1896,20 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 .eph-pinh .eph-tlrf{flex:none;margin-left:auto;margin-right:4px}
 .eph-pinh .eph-tlrf+.tb-toggle-header.eph-tlw{margin-left:0}
 .epd-v:has(>.eph-rowact){display:flex;align-items:center;gap:12px}.epd-v>.eph-rowact{margin-left:auto}
+/* hover readout: the time and the distance to the cursor as two separate pieces */
+.eph-tl-lane .r small .eph-at{color:rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.eph-tl-lane .r small .eph-dt{margin-left:8px;padding:0 5px;border-radius:4px;background:rgba(0,0,0,.05);color:rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+/* 09.12 review: the navigator looks like the platform's chart zoom slider (ECharts 5 dataZoom defaults, as in the Time series chart widget) */
+.eph-tl-nav{padding:14px 24px 16px}
+.eph-tl-nav .pl{height:30px;border:1px solid #d2dbee;border-radius:3px;background:none;cursor:default;box-sizing:border-box}
+.eph-nav-sh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.eph-nav-sh polygon{fill:#d2dbee;fill-opacity:.2;stroke:none}.eph-nav-sh polyline{fill:none;stroke:#d2dbee;stroke-width:.5px;vector-effect:non-scaling-stroke}
+.eph-nav-sh.sel polygon{fill:#8fb0f7;fill-opacity:.2}.eph-nav-sh.sel polyline{stroke:#8fb0f7}
+.eph-nav-m,.eph-nav-bars,.eph-nav-conn{display:none}
+.eph-nav-win{border:0;border-radius:0;background:rgba(135,175,255,.2);cursor:move}
+.eph-nav-win::before{content:"";position:absolute;left:0;right:0;top:-8px;height:7px;background:#d2dbee;cursor:move}
+.eph-nav-win:hover::before,.eph-tl-nav .pl.dragging .eph-nav-win::before{background:#8fb0f7}
+.eph-nav-win>i{width:8px;height:20px;margin-top:-10px;background:#fff;border:1px solid #acb8d1;border-radius:2px;cursor:ew-resize}
+.eph-nav-win>i::after{display:none}
+.eph-nav-win>i::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;margin-left:-.5px;background:#acb8d1;z-index:-1}
+.eph-nav-win>i:hover{border-color:#8fb0f7}
