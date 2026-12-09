@@ -1941,3 +1941,8 @@ html body .tb-root #egDrawer,html body .tb-root .eg-pagecard{border-color:#e0e0e
 html body .tb-root.tb-root.tb-root.tb-root :is(.tb-workarea,.eg-screen,.eg-fill){background:#f7f8fa!important}
 /* card stroke #e0e0e0: the list card, the panel and the details page card */
 html body .tb-root.tb-root.tb-root.tb-root :is(.tb-entity-table-content.tb-outlined-border,#egDrawer,.eg-pagecard,.tb-outlined-border){border-color:#e0e0e0!important}
+/* connection bar: square segments, only the two ends of the whole bar rounded */
+.eph-tl-conn .pl>em{border-radius:0!important}
+.eph-tl-conn .pl>em:first-of-type{border-radius:3px 0 0 3px!important}
+.eph-tl-conn .pl>em:last-of-type{border-radius:0 3px 3px 0!important}
+.eph-tl-conn .pl>em:only-of-type{border-radius:3px!important}
