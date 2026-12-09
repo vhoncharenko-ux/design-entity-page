@@ -1665,3 +1665,9 @@ var headHFull=headH;headH=function(r,page){var h=headHFull(r,page);if(!h)return 
   if((S.pinv||"plain")==="timeline"&&S.ent==="device")h=h.replace(/<span class="epd-sub"><span class="eph-health">[\s\S]*?<\/span><\/span><\/span>/,"");return h};
 var favCardHL=favCard;favCard=function(r){var h=favCardHL(r);if(!h||(S.pinv||"plain")!=="timeline"||S.ent!=="device")return h;var hl=healthOf(r);if(!hl)return h;
   return h.replace(/(<span class="eph-pinttl"><span>[^<]*<\/span>)/,'$1'+hl.replace('class="eph-health"','class="eph-health eph-cdhealth"'))};
+/* 09.12 review: shorter AI button in the panel header — spark icon + "AI dashboard" (the full name stays in the tooltip) */
+var headHAIS=headH;headH=function(r,page){var h=headHAIS(r,page);if(!h)return h;
+  return h.replace(/(<button[^>]*eph-headai[^>]*>)<span class="mdc-button__label">[^<]*<\/span>/,'$1'+icon("spark")+'<span class="mdc-button__label">AI dashboard</span>')};
+/* 09.12 review: a narrower value column (128 px) — compact distances on hover ("−1h 8m"), alarms show the start time without "started" */
+minTxt=function(m){m=Math.round(m);if(m<60)return m+"m";if(m<1440){var h=Math.floor(m/60),mm=m%60;return h+"h"+(mm?" "+mm+"m":"")}return Math.round(m/1440)+"d"};
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;tl.querySelectorAll(".eph-tl-alarms .r small .eph-at").forEach(function(s){s.textContent=s.textContent.replace(/^started /,"")})});

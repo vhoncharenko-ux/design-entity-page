@@ -2107,3 +2107,15 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-mdc-button-persiste
 .eph-tl .eph-tl-sub::after{content:"";position:absolute;left:-24px;right:-24px;bottom:0;height:1px;background:rgba(0,0,0,.08);pointer-events:none}
 @container ephcd (max-width: 620px){.eph-tl .eph-tl-sub::after{left:-16px;right:-16px}}
 #egDrawer .eph-head>.epd-acts{align-self:flex-start!important;margin-top:2px}
+/* long entity names wrap onto the next line instead of being cut */
+#egDrawer .eph-head .epd-tline{flex-wrap:wrap;row-gap:2px;min-width:0}
+#egDrawer .eph-head h2.epd-title{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;min-width:0;max-width:100%}
+#egDrawer .eph-head .eph-headai{display:inline-flex;align-items:center;gap:6px;padding:0 12px!important}
+#egDrawer .eph-head .eph-headai .ep-spark{width:18px;height:18px;color:#00695c}
+/* value column 128 px (was 172): grid, overlays and the cursor follow */
+.eph-tl-axis,.eph-tl-lane,.eph-tl-nav{grid-template-columns:150px minmax(0,1fr) 128px}
+.eph-tl-cursor{right:164px}
+.eph-tl-gridc{right:164px}
+.eph-tl-offc{right:140px}
+.eph-tl-lane .r b,.eph-tl-lane .r small{max-width:128px;overflow:hidden;text-overflow:ellipsis}
+.eph-tl-alarms .r b.al,.eph-tl-alarms .r b{max-width:128px}
