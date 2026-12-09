@@ -10801,6 +10801,11 @@ html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit .mat-icon{width:14
 @container ephcd (max-width: 620px){.eph-tl .eph-tl-lane .r small,.eph-tl .eph-tl-lane .r small:empty{display:block!important;min-height:18px}}
 /* 09.12 review: no Flat/Cards switch and no preset 1 in the prototype bar */
 #pdMainRow .ep-layseg,#pdMainRow [data-pd="preset"][data-val="1"]{display:none!important}
+/* 09.12: fleet rows (device / asset profile Overview) — a step line, always drawn (also in Points mode); alarm rows keep the severity chip */
+.eph-tl .eph-tl-fleet polyline{display:inline!important;stroke-width:1.75}
+.eph-tl.hovering .eph-tl-fleet polyline{opacity:.5}
+.eph-tl-lane.eph-tl-fal[data-pts]>.l>small{display:block!important}
+.eph-tl-fleet .pl>.eph-tl-hov{display:none!important}
 </style>
 </head>
 <body>
@@ -12827,7 +12832,9 @@ function tlLane(r,k){var a=arrivalOf(r,k),N=a.c.length,v=telValue(r,k),num=v!=nu
 function tlConn(r){var g=connSegs(r,"24 h");return '<div class="eph-tl-lane eph-tl-conn"><span class="l">Connection</span><div class="pl">'+g.map(function(x){return '<em class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%"></em>'}).join("")+'</div><span class="r"><b class="'+(r.st!==0?'ok':'off')+'">'+(r.st!==0?'Active':'Inactive')+'</b></span></div>'}
 function tlAxis(){var t="";for(var hh=4;hh<24;hh+=4){var d=tAt(hh/24),lbl=String(d.getHours()).padStart(2,"0")+":00";if(d.getHours()===0)lbl=d.toLocaleString("en-US",{month:"short",day:"numeric"});t+='<span style="left:'+(hh/24*100)+'%">'+lbl+'</span>'}
   return '<div class="eph-tl-axis"><span class="l"></span><div class="pl">'+t+'<span class="now" style="left:100%">now</span><span class="cur"></span></div><span class="r"></span></div>'}
-var favCardTL=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")return favCardTL(r);var keep=S.pinv;S.pinv="rows";var h=favCardTL(r);S.pinv=keep;
+var favCardTL=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")return favCardTL(r);var keep=S.pinv;S.pinv="rows";var h=isProfEnt()?"":favCardTL(r);S.pinv=keep;
+  /* profiles: the fleet timeline — no pinned rows of its own, the header is synthesized */
+  if(isProfEnt())h='<div class="epd-sec'+(S.screen==="page"?' eph-card eph-wide':'')+' eph-favcard eph-pinwrap eph-pinrows eph-fleet"><div class="eph-pinsec"><div class="epd-sech eph-pinh"><span>Telemetry</span><span class="flex-1"></span><button class="mdc-button epd-edit"><span class="mdc-button__label">View all</span></button></div></div></div>';
   /* nothing pinned: a device still gets the timeline with Connection and Alarms */
   if(!h&&S.ent==="device")h='<div class="epd-sec eph-favcard eph-pinwrap eph-pinrows"><div class="eph-pinsec"><div class="epd-sech eph-pinh"><span>Telemetry</span><span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Latest telemetry"><span class="mdc-button__label">View all</span></button></div></div></div>';
   if(!h)return h;
@@ -12982,7 +12989,7 @@ tlAttrLane=function(r,k){var a=attrValue(r,k),val=a[1]==null?"—":a[1],m=a[2],i
   return '<div class="eph-tl-lane eph-tl-attr"><span class="l" title="'+q(k)+'">'+k+'<small>attribute</small></span><div class="pl">'+mark+'</div>'+
     '<span class="r"><b>'+val+'</b><small>'+(a[1]==null?"":"updated "+agoTxt(m))+'</small></span></div>'};
 var favCardTS=favCard;favCard=function(r){var h=favCardTS(r);if((S.pinv||"plain")!=="timeline"||!h||!favOf(r).t.length)return h;
-  var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(i<0)return h;var e=blockEnd(h,i);return h.slice(0,e)+'<div class="eph-tl-sub">Telemetry</div>'+h.slice(e)};
+  var i=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(i<0)i=h.indexOf('<div class="eph-tl-lane eph-tl-fleet eph-tl-fact"');if(i<0)i=h.indexOf('<div class="eph-tl-axis">');if(i<0)return h;var e=blockEnd(h,i);return h.slice(0,e)+'<div class="eph-tl-sub">Telemetry</div>'+h.slice(e)};
 /* delta from the line: the value shown on the right arrived this long before the cursor */
 var tlHoverD=tlHover;tlHover=function(l,f){tlHoverD(l,f);var sm=l.querySelector(".r small"),raw=l.getAttribute("data-pts");if(!sm||!raw)return;var last=null;
   raw.split("|").forEach(function(x){var a=x.split("~");if(+a[0]<=f+1/1440)last=+a[0]});if(last==null)return;var d=Math.max(0,(f-last)*(window.TLWIN||1440));
@@ -13000,7 +13007,7 @@ var favCardOff=favCard;favCard=function(r){var h=favCardOff(r);if((S.pinv||"plai
    coloured by severity; hover shows the alarm at that moment and when it started. Alarms follow the five scenarios: an outage raises "Device inactive",
    the Gateway that stopped sending raises "No data received", the CO2 sensor has a "High CO2" that is still active */
 var ALSEV={critical:["Critical","#d32f2f","#c62828"],major:["Major","#ef6c00","#e65100"],minor:["Minor","#f9a825","#c17900"],warning:["Warning","#fbc02d","#a37b00"]};
-function alarmsOf24(r){if(S.ent!=="device")return [];var s=SCN[scnOf(r)],n=scnOf(r),a=[];
+function alarmsOf24(r){if(S.ent==="asset")return assetAlarms(r);if(S.ent!=="device")return [];var s=SCN[scnOf(r)],n=scnOf(r),a=[];
   if(n===5){var hh=0,nm=r.n||"";for(var ii=0;ii<nm.length;ii++)hh=(hh*31+nm.charCodeAt(ii))%997;return hh%5===1?[{n:"Device inactive",sev:"warning",a:1-(s.la-60)/1440,b:null}]:[]} /* only some profiles have an inactivity alarm rule */
   if(n===4)(s.out||[]).forEach(function(o){a.push({n:"Device inactive",sev:"warning",a:o[0],b:o[1]})}); /* fewer alarm cases: only the flapping device, the silent gateway, the CO2 sensor and offline devices */
   if(n===3)a.push({n:"No data received",sev:"major",a:s.stop+2/48,b:null});
@@ -13020,7 +13027,7 @@ function tlAlarm(r){var A=alarmsOf24(r),R=alRules(r).filter(function(x){return A
     var act=X.filter(function(x){return x.b==null})[0],last=X[X.length-1];
     var val=act?'<b class="al" style="--c:'+sv[2]+'">Active</b><small>since '+alStart(act)+'</small>':last?'<b class="none">Cleared</b><small></small>':'<b class="none">—</b><small>none in 24 h</small>';
     return '<div class="eph-tl-lane eph-tl-alarms" data-al="'+q(X.map(function(x){return [x.a,x.b==null?"":x.b,x.n,x.sev].join("~")}).join("|"))+'"><span class="l" title="'+q(rule[0])+'">'+rule[0]+'<small><span class="eg-tdchip eg-td-'+rule[1]+'">'+sv[0]+'</span></small></span><div class="pl">'+bars+'</div><span class="r">'+val+'</span></div>'}).join("")}
-var favCardAL=favCard;favCard=function(r){var h=favCardAL(r);if((S.pinv||"plain")!=="timeline"||!h||S.ent!=="device")return h;
+var favCardAL=favCard;favCard=function(r){var h=favCardAL(r);if((S.pinv||"plain")!=="timeline"||!h||["device","asset","deviceProfile","assetProfile"].indexOf(S.ent)<0)return h;
   /* telemetry first, then alarms, then attributes */
   var e=h.indexOf('<div class="eph-tl-sub">Attributes</div>');if(e<0)e=h.indexOf('<i class="eph-tl-cursor"></i>');if(e<0)return h;return h.slice(0,e)+tlAlarm(r)+h.slice(e)};
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;
@@ -13251,7 +13258,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
    The Alarms tab lists the same alarms as the Timeline; with stress-test data it is padded with alarms of all five levels */
 ALSEV.indeterminate=["Indeterminate","rgba(0,0,0,.38)","rgba(0,0,0,.54)"];
 function alarmRows(r,nm,tm,chip){var out=[],SEVS=["critical","major","minor","warning","indeterminate"],st=["Active Unacknowledged","Active Acknowledged","Cleared Unacknowledged","Cleared Acknowledged"];
-  if(S.ent==="device")alarmsOf24(r).slice().reverse().forEach(function(x){out.push([tm(Math.round((1-x.a)*1440)),nm,x.n,chip(ALSEV[x.sev][0],x.sev),x.b==null?st[0]:st[3],"Unassigned"])});
+  if(S.ent==="device"||S.ent==="asset")alarmsOf24(r).slice().reverse().forEach(function(x){out.push([tm(Math.round((1-x.a)*1440)),nm,x.n,chip(ALSEV[x.sev][0],x.sev),x.b==null?st[0]:st[3],"Unassigned"])});
   else{if(r.st===0)out.push([tm(720),nm,"Device inactive",chip("Warning","warning"),st[0],"Unassigned"])}
   if(S.data==="stress"){var T=["High temperature","Device inactive","High CO2","No data received","Low battery","Power overload","Sensor error","Low level","Door open too long","Firmware update failed"];
     for(var j=out.length;j<40;j++){var sv=SEVS[j%5];out.push([tm(60+j*97),nm,T[(j*3)%T.length],chip(ALSEV[sv][0],sv),st[(j*7)%4],j%3?"Unassigned":"Tenant admin"])}}
@@ -13389,6 +13396,73 @@ var menuItemsSO=menuItems;menuItems=function(k){var it=menuItemsSO(k);if(k==="tl
 var preLayoutH=preLayout;preLayout=function(){preLayoutH();var pr=$(".pd .ep-preset:not(.ep-layseg)"),ls=$(".pd .ep-layseg"),eb=$(".pd .ep-entbtn");if(!pr||!eb)return;
   if(!ls||!ls.getBoundingClientRect().width){var r=pr.getBoundingClientRect();if(r.width)eb.style.setProperty("left",(r.right+8)+"px","important")}};
 try{preLayout()}catch(e){}
+/* 09.12 review: the Overview timeline on every entity with data.
+   Asset: no connectivity, so no Connection row, no grey "no connection" columns and no connectivity actions; the section is "Data";
+   assets can have their own alarms (asset profile alarm rules).
+   Device / asset profile: the fleet timeline — how many devices are active over time (device profiles only), how many of them report
+   each pinned key (the pins of the profile's devices), and per alarm rule how many devices have the alarm. Demo numbers. */
+function isProfEnt(){return S.ent==="deviceProfile"||S.ent==="assetProfile"}
+var scnOfA=scnOf;scnOf=function(r){if(S.ent==="asset"||isProfEnt())return 1;return scnOfA(r)};
+function hN(s){var h=0;s=String(s||"");for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h}
+function assetAlarms(r){var h=(hN(r.n)+1)%3;
+  if(h===0)return [{n:"High temperature",sev:"minor",a:.52,b:.61},{n:"High temperature",sev:"minor",a:.83,b:null}];
+  if(h===1)return [{n:"Occupancy over limit",sev:"warning",a:.4,b:.47}];
+  return []}
+function fleetOf(r){var dev=S.ent==="deviceProfile",src=((dev?ENT.device:ENT.asset)||{}).rows||[],us=src.filter(function(x){return x.p===r.n});if(!us.length)us=src.slice(0,2);
+  var M=Math.max(1,us.length*7+(S.row||0)),sh=us.length?us.filter(function(x){return x.st!==0}).length/us.length:1;
+  return {dev:dev,M:M,p:dev?Math.max(.88,Math.min(.97,sh)):1,us:us,rep:us[0],h:hN(r.n)}}
+/* counts at "m minutes ago" (absolute time, so 7 h / 24 h / 3 d agree) */
+function fleetAct(F,m){if(!F.dev)return F.M;var d0=200+F.h%800,dip=m>=d0&&m<=d0+80?Math.max(1,Math.round(F.M*.12)):0;
+  return Math.max(0,Math.min(F.M,Math.round(F.M*F.p+F.M*.018*Math.sin(m/1440*6.283+F.h)-F.M*.018*Math.sin(F.h)-dip)))}
+function fleetRep(F,k,m){var hk=hN(k),a=fleetAct(F,m),miss=Math.round(F.M*(.012+.01*Math.sin(m/97+hk)));
+  if(hk%3===0){var e0=260+hk%1100;if(m>=e0&&m<=e0+120)miss+=Math.round(a*.3)}
+  if(/^target|setpoint|^door|Open$/i.test(k))miss+=Math.round(a*.15); /* on-change keys: not every device sends them in every slot */
+  return Math.max(0,Math.min(a,a-miss))}
+function fleetRules(){var i=S.row||0;return [["High temperature","critical"],["Low battery","warning"]].slice(0,(i+1)%3)}
+function fleetAl(F,j,m){var g=F.h%5;
+  if(j===0){if(m<=140)return 2;if(m>=600+g*30&&m<=700+g*30)return 1+(m>640+g*30?2:0);if(m>=2200&&m<=2380)return 1;return 0}
+  return m<=320?2:m>=1500&&m<=1700?0:1}
+function fleetSlots(){var W=window.TLWIN||1440,N=W===420?28:W===4320?72:48;return {W:W,N:N}}
+function fleetFmt(F,v){return v+" / "+F.M}
+/* a step line, the top of the plot = every device of the profile */
+function fleetLane(cls,label,ic,sub,F,valAt,fmt,right){var T=fleetSlots(),V=[],i;for(i=0;i<T.N;i++)V.push(valAt((1-(i+1)/T.N)*T.W));
+  var lo=Math.min.apply(null,V),hi=F.M;lo=Math.max(0,lo-Math.max(1,Math.round((hi-lo)*.25)));if(hi<=lo)lo=hi-1;
+  var Y=function(v){return 4+(1-(v-lo)/(hi-lo))*20},seg=[],pts=[];
+  V.forEach(function(v,i){var x0=i/T.N*100,x1=(i+1)/T.N*100;if(i&&V[i-1]!==v)seg.push(x0.toFixed(2)+","+Y(V[i-1]).toFixed(1));seg.push(x0.toFixed(2)+","+Y(v).toFixed(1));if(i===T.N-1)seg.push(x1.toFixed(2)+","+Y(v).toFixed(1));
+    if(!i||V[i-1]!==v)pts.push((i/T.N).toFixed(5)+"~"+fmt(v)+"~"+x0.toFixed(2)+"~"+(Y(v)/28*100).toFixed(1))});
+  return '<div class="eph-tl-lane eph-tl-fleet'+cls+'" data-pts="'+q(pts.join("|"))+'" data-fv="'+q(V.map(fmt).join("|"))+'" data-fs="'+q(right[1])+'"><span class="l" title="'+q(label)+'"><span class="lt"><span class="eph-tl-ic">'+ic+'</span>'+label+'</span>'+(sub||'')+'</span>'+
+    '<div class="pl"><i class="eph-tl-hov"></i><span class="eph-tl-tip"></span><svg viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="'+seg.join(" ")+'"/></svg></div><span class="r"><b>'+right[0]+'</b><small>'+right[1]+'</small></span></div>'}
+var tlConnF=tlConn;tlConn=function(r){if(S.ent==="asset")return "";if(!isProfEnt())return tlConnF(r);if(S.ent!=="deviceProfile")return "";var F=fleetOf(r),f=function(m){return fleetAct(F,m)};
+  return fleetLane(" eph-tl-fact","Active devices",mi("devices"),"",F,f,function(v){return fleetFmt(F,v)},[fleetFmt(F,f(0)),"active now"])};
+var favOfF=favOf;favOf=function(r){if(!isProfEnt())return favOfF(r);var F=fleetOf(r);if(!F.rep)return {t:[],a:[]};var k0=S.ent;S.ent=F.dev?"device":"asset";try{var f=favOfF(F.rep);return {t:f.t.slice(),a:[]}}finally{S.ent=k0}};
+var tlLaneF=tlLane;tlLane=function(r,k){if(!isProfEnt())return tlLaneF(r,k);var F=fleetOf(r),f=function(m){return fleetRep(F,k,m)};
+  return fleetLane("",k,mi("timeline"),"",F,f,function(v){return fleetFmt(F,v)},[fleetFmt(F,f(0)),"reporting"])};
+var tlAlarmF=tlAlarm;tlAlarm=function(r){if(!isProfEnt())return tlAlarmF(r);var F=fleetOf(r),T=fleetSlots(),out="";
+  fleetRules().forEach(function(rule,j){var sv=ALSEV[rule[1]],V=[],i;for(i=0;i<T.N;i++)V.push(Math.min(F.M,fleetAl(F,j,(1-(i+1)/T.N)*T.W)));if(!V.some(function(v){return v>0}))return;
+    var bars="",s=-1;V.concat([0]).forEach(function(v,i){if(v&&s<0)s=i;if(!v&&s>=0){bars+='<em class="eph-tl-al" style="left:'+(s/T.N*100).toFixed(2)+'%;width:'+((i-s)/T.N*100).toFixed(2)+'%;--c:'+sv[1]+'"></em>';s=-1}});
+    var fmt=function(v){return v?v+" device"+(v>1?"s":""):"None"},now=V[T.N-1],pts=[];V.forEach(function(v,i){if(!i||V[i-1]!==v)pts.push((i/T.N).toFixed(5)+"~"+fmt(v)+"~"+(i/T.N*100).toFixed(2)+"~50")});
+    out+='<div class="eph-tl-lane eph-tl-alarms eph-tl-fleet eph-tl-fal" data-pts="'+q(pts.join("|"))+'" data-fv="'+q(V.join("|"))+'" data-sv="'+sv[2]+'" data-fs="with the alarm"><span class="l" title="'+q(rule[0])+'"><span class="lt"><span class="eph-tl-ic">'+ICON_ALARM+'</span>'+rule[0]+'</span><small><span class="eg-tdchip eg-td-'+rule[1]+'">'+sv[0]+'</span></small></span>'+
+      '<div class="pl"><i class="eph-tl-hov"></i><span class="eph-tl-tip"></span>'+bars+'</div><span class="r">'+(now?'<b class="al" style="--c:'+sv[2]+'">'+fmt(now)+'</b><small>active now</small>':'<b class="none">None</b><small>active now</small>')+'</span></div>'});
+  return out?'<div class="eph-tl-sub">Alarms</div>'+out:""};
+var favCardF=favCard;favCard=function(r){var h=favCardF(r);if(!h||(S.pinv||"plain")!=="timeline")return h;
+  if(S.ent==="asset"){var i=h.indexOf('<div class="epd-sech eph-pinh">');if(i<0)return h;var e=blockEnd(h,i),hd=h.slice(i,e);
+    hd=hd.replace('<span>Telemetry</span>','<span>Data</span>').replace(/<button class="mdc-button epd-edit"(?![^>]*eph-subla)[^>]*>[\s\S]*?<\/button>/,"");return h.slice(0,i)+hd+h.slice(e)}
+  if(isProfEnt()){var i2=h.indexOf('<div class="epd-sech eph-pinh">');if(i2>=0){var e2=blockEnd(h,i2);h=h.slice(0,i2)+h.slice(i2,e2).replace(/<button class="mdc-button epd-edit"(?![^>]*eph-subla)[^>]*>[\s\S]*?<\/button>/,"")+h.slice(e2)}
+    h=h.replace(/(<div class="epd-sech eph-pinh">[\s\S]*?<span>)Telemetry(<\/span>)/,'$1'+(S.ent==="deviceProfile"?"Device fleet":"Asset fleet")+'$2');h=h.replace(/(<div class="eph-tl-sub"><span>Telemetry<\/span>)<button[\s\S]*?<\/button>/,'$1').replace('data-gtab="Alarms"','data-gtab="Alarm rules"');
+    if(!favOf(r).t.length)h=h.replace('<div class="eph-tl-sub"><span>Telemetry</span></div>','')}
+  return h};
+/* profile Overview: the fleet timeline right before the list of its devices / assets */
+var overviewHF=overviewH;overviewH=function(r){var h=overviewHF(r);if(!isProfEnt()||(S.pinv||"plain")!=="timeline")return h;var fc=favCard(r);if(!fc)return h;
+  var at=h.search(/<div class="epd-sec eph-(card|row)[^"]*"><div class="epd-sech"><span>(Devices|Assets) with this profile<\/span>/);
+  if(at>=0)return h.slice(0,at)+fc+h.slice(at);if(h.indexOf('<div class="eph-grid">')>=0)return h.replace('<div class="eph-grid">','<div class="eph-grid">'+fc);return h+fc};
+/* hover on fleet rows: the count in that slot; the caption under it stays */
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;var pl=tl.querySelector(".eph-tl-lane .pl");if(!pl)return;
+  var rc=pl.getBoundingClientRect(),f=tlF(tl,ev,(ev.clientX-rc.left)/rc.width);if(f<0||f>1)return;
+  tl.querySelectorAll(".eph-tl-fleet").forEach(function(l){var V=(l.getAttribute("data-fv")||"").split("|"),i=Math.min(V.length-1,Math.floor(f*V.length)),b=l.querySelector(".r b"),sm=l.querySelector(".r small");if(!b)return;
+    if(b.dataset.cv==null&&!l.classList.contains("eph-tl-fal")){b.dataset.cv=b.innerHTML;if(sm){sm.dataset.cv=sm.innerHTML;sm.dataset.cc=sm.className}}l.classList.add("eph-tl-at");
+    if(l.classList.contains("eph-tl-fal")){var n=+V[i];b.textContent=n?n+" device"+(n>1?"s":""):"None";b.className=n?"al":"none";if(n)b.style.setProperty("--c",l.getAttribute("data-sv"));else b.style.removeProperty("--c")}
+    else b.textContent=V[i];
+    if(sm){sm.textContent=l.getAttribute("data-fs")||"";sm.className=""}})});
 
 
 /* ================================================================

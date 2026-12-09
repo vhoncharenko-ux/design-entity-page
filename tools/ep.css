@@ -2222,3 +2222,8 @@ html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit .mat-icon{width:14
 @container ephcd (max-width: 620px){.eph-tl .eph-tl-lane .r small,.eph-tl .eph-tl-lane .r small:empty{display:block!important;min-height:18px}}
 /* 09.12 review: no Flat/Cards switch and no preset 1 in the prototype bar */
 #pdMainRow .ep-layseg,#pdMainRow [data-pd="preset"][data-val="1"]{display:none!important}
+/* 09.12: fleet rows (device / asset profile Overview) — a step line, always drawn (also in Points mode); alarm rows keep the severity chip */
+.eph-tl .eph-tl-fleet polyline{display:inline!important;stroke-width:1.75}
+.eph-tl.hovering .eph-tl-fleet polyline{opacity:.5}
+.eph-tl-lane.eph-tl-fal[data-pts]>.l>small{display:block!important}
+.eph-tl-fleet .pl>.eph-tl-hov{display:none!important}
