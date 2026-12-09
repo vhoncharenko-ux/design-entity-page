@@ -2084,3 +2084,8 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-icon{width:24px;hei
 .eph-head .eph-hsub .sep{color:rgba(0,0,0,.38);flex:none}
 @container ephcd (max-width: 620px){.eph-tl-lane>.l{align-self:center!important}}
 @container ephcd (max-width: 620px){.eph-tl-alarms>.l>small{background:none!important;padding:0!important;border-radius:0}}
+/* 09.12 review: the value count under telemetry keys is hidden for now */
+.eph-tl-lane[data-pts]>.l>small{display:none!important}
+/* 09.12 review: row names 13 px / 500 */
+.eph-tl .eph-tl-lane>.l{font-size:13px!important;font-weight:500!important}
+.eph-tl .eph-tl-lane>.l small{font-weight:400}
