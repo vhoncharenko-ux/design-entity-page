@@ -2182,3 +2182,24 @@ html body .tb-root .tb-main-toolbar #egTitle .cur .status:not([data-st="ok"]){ba
 html body .tb-root #egDrawer .epd-body>.epd-sec:not(.eph-pinwrap){padding-bottom:12px!important}
 /* full page header: no entity icon (the back arrow and breadcrumbs already frame the name) */
 .tb-main-toolbar .eph-pentic{display:none!important}
+/* row ⋮ next to the value; the value column grows by the button */
+.eph-tl-lane>.r:has(>.rv){flex-direction:row!important;align-items:center;gap:2px}
+.eph-tl-lane>.r>.rv{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+html body .tb-root .eph-tl .eph-rowmore{width:28px!important;height:28px!important;padding:4px!important;border-radius:4px!important;flex:none;margin-right:-6px;opacity:.6}
+html body .tb-root .eph-tl .eph-rowmore .mat-icon{width:20px!important;height:20px!important;font-size:20px!important;line-height:20px!important;color:rgba(0,0,0,.54)}
+.eph-tl-lane:hover .eph-rowmore{opacity:1}
+.eph-tl-axis,.eph-tl-lane,.eph-tl-nav{grid-template-columns:150px minmax(0,1fr) 154px}
+.eph-tl-cursor{right:186px}.eph-tl-gridc{right:186px}.eph-tl-offc{right:166px}
+.eph-tl-lane .r b,.eph-tl-lane .r small{max-width:124px}
+@container ephcd (max-width: 620px){.eph-tl-axis{grid-template-columns:minmax(0,1fr)!important}.eph-tl-lane{grid-template-columns:minmax(0,1fr) auto!important}.eph-tl-cursor{right:16px}}
+/* 09.12 review: no hierarchy path above the Relations table */
+.eph-relpath>:not(.eg-tdframe){display:none!important}
+.eph-relpath{display:block!important;padding:0!important;background:none!important;border:0!important}
+/* smaller Edit icon next to the label / description */
+html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit{width:20px!important;height:20px!important;padding:3px!important}
+html body .tb-root :is(.eph-head,.tb-main-toolbar) .eph-hedit .mat-icon{width:14px!important;height:14px!important;font-size:14px!important;line-height:14px!important}
+/* tab tables already have a search field — no second Search icon */
+.eg-tdhead>button[title="Search"]{display:none!important}
+/* rows without ⋮ keep their values aligned with the rows that have one */
+.eph-tl-lane>.r:not(:has(>.rv)){padding-right:24px}
+.eph-tl-lane>.r:has(>.rv){justify-content:flex-end}

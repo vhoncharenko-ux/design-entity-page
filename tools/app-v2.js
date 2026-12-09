@@ -1716,3 +1716,20 @@ tlLoad=function(root){root=root||document;var dT=250+Math.round(Math.random()*45
   root.querySelectorAll(".eph-tl .eph-tl-lane .pl").forEach(function(pl){if(!pl.offsetParent)return;var tel=!!pl.closest(".eph-tl-lane[data-pts]");pl.classList.add("ep-wl","eph-tl-wl");
     setTimeout(function(){pl.classList.remove("ep-wl","eph-tl-wl");if(!tel)return;[].forEach.call(pl.children,function(c){if(c.classList.contains("eph-tl-hov")||c.classList.contains("eph-tl-tip"))return;try{c.animate([{opacity:0},{opacity:1}],{duration:450,easing:"ease-out"})}catch(e){}})},
       tel?dT:150+Math.round(Math.random()*650))})};
+/* 09.12 review: ⋮ on each pinned row — telemetry: Show history, Copy value, Open in Latest telemetry, Unpin; attributes: Copy value,
+   Open in Attributes, Unpin */
+var favCardRM=favCard;favCard=function(r){var h=favCardRM(r);if(!h||(S.pinv||"plain")!=="timeline")return h;
+  return h.replace(/(<div class="eph-tl-lane( eph-tl-attr)?"[^>]*>[\s\S]*?<span class="l" title="([^"]*)">[\s\S]*?)<span class="r">([\s\S]*?)<\/span>(<\/div>)/g,function(m,pre,attr,k,inner,end){
+    if(/<div class="eph-tl-lane/.test(inner))return m;
+    return pre+'<span class="r"><span class="rv">'+inner+'</span><button class="mdc-icon-button mat-mdc-icon-button eph-rowmore" title="More" data-menu="tlRow" data-key="'+k+'" data-kind="'+(attr?"a":"t")+'">'+mi("more_vert")+'</button></span>'+end})};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-menu="tlRow"]');if(b)window.__tlRow={k:b.getAttribute("data-key"),kind:b.getAttribute("data-kind"),lane:b.closest(".eph-tl-lane")}},true);
+var menuItemsRM=menuItems;menuItems=function(k){if(k!=="tlRow")return menuItemsRM(k);var t=(window.__tlRow||{}).kind==="t";
+  return (t?[{t:"Show history",ic:"show_chart"}]:[]).concat([{t:"Copy value",ic:"content_copy"},{t:t?"Open in Latest telemetry":"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"}])};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");var R=window.__tlRow;if(!b||!R)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
+  var known=["Show history","Copy value","Open in Latest telemetry","Open in Attributes","Unpin from Overview"];if(known.indexOf(lab)<0)return;ev.stopPropagation();ev.preventDefault();closeMenu();var r=rec();
+  if(lab==="Show history"){dlgKChart(R.k);return}
+  if(lab==="Copy value"){var v=(R.lane&&R.lane.querySelector(".rv b")||{}).textContent||"";try{navigator.clipboard&&navigator.clipboard.writeText(v)}catch(e){}dlgToast("Value copied: "+v);return}
+  if(/^Open in /.test(lab)){S.gtab=lab.replace("Open in ","");S.sub="";save();show();return}
+  if(lab==="Unpin from Overview"){var f=favOf(r),n={t:f.t.slice(),a:f.a.slice()},arr=R.kind==="t"?n.t:n.a,i=arr.indexOf(R.k);if(i>=0)arr.splice(i,1);S.fav=S.fav||{};S.fav[favKey(r)]=n;save();
+    var w=R.lane&&R.lane.closest(".eph-pinwrap"),tmp=document.createElement("div");tmp.innerHTML=favCard(r);var nw=tmp.querySelector(".eph-pinwrap");if(w&&nw)w.replaceWith(nw);else show();dlgToast(R.k+" unpinned from the Overview")}},true);
+["pointerdown","mousedown"].forEach(function(t){document.addEventListener(t,function(ev){var b=ev.target.closest&&ev.target.closest('[data-menu="tlRow"]');if(b)window.__tlRow={k:b.getAttribute("data-key"),kind:b.getAttribute("data-kind"),lane:b.closest(".eph-tl-lane")}},true)});
