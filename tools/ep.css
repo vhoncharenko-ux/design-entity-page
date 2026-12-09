@@ -2067,3 +2067,14 @@ html body .tb-root .eph-pinh :is(.eph-tlrf,.eph-tlmore) .mat-icon{width:24px;hei
   .eph-pinh>.eph-tlrf{order:2!important;margin:0!important}
   .eph-pinh>.eph-tlmore{order:3!important}
 }
+/* 09.12 review (narrow): plots run edge to edge of the card and down to the row divider; the axis bleeds the same way so ticks stay aligned */
+@container ephcd (max-width: 620px){
+  .eph-tl-lane>.eph-tl-zc,.eph-tl-axis>.eph-tl-zc{margin:0 -16px}
+  .eph-tl-lane{padding-bottom:0!important}
+  .eph-tl-conn{padding-bottom:8px!important}
+  .eph-tl-none{border-bottom:0!important}
+}
+.eph-head .eph-entic{margin-right:8px!important}
+@container epdr (max-width: 640px){#egDrawer .eph-head .epd-acts>.eph-headai{margin-left:48px!important}}
+.eph-health>span{display:inline-flex;align-items:center;gap:4px}
+.eph-health .eph-hic{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.45)}

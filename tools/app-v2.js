@@ -1646,3 +1646,6 @@ var favCardMN=favCard;favCard=function(r){var h=favCardMN(r);if(!h||h.indexOf('<
   var rb=h.indexOf('eph-tlrf"'),after=rb>=0?h.indexOf('</button>',rb)+9:blockEnd(h,h.indexOf('<div class="tb-toggle-header eph-tlw"'));return h.slice(0,after)+more+h.slice(after)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b||S.ent!=="device")return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
   var f=lab==="Credentials"?DLGMAP["manage credentials"]:lab==="Check connectivity"?DLGMAP["check connectivity"]:null;if(!f)return;ev.stopPropagation();ev.preventDefault();closeMenu();f(rec())},true);
+/* 09.12 review: icons in front of Last activity (sensors) and Last telemetry (timeline — the same icon as the telemetry rows) */
+var headHLA=headH;headH=function(r,page){var h=headHLA(r,page);if(!h)return h;
+  return h.replace(/<span>Last activity /,'<span>'+mi("sensors").replace('class="','class="eph-hic ')+'Last activity ').replace(/<span>Last telemetry /,'<span>'+mi("timeline").replace('class="','class="eph-hic ')+'Last telemetry ')};
