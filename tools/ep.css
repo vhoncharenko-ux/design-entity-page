@@ -2158,3 +2158,5 @@ html body .tb-root.ep-dtw-lbl .epd-sec .epd-row>.epd-k{font-size:13px!important;
 .eph-head .eph-hsub{margin-top:-3px!important}
 /* 09.12 review: the time under a value is 13 px */
 .eph-tl .eph-tl-lane .r small{font-size:13px!important;line-height:18px!important;min-height:18px}
+/* no secondary line → the value sits in the middle of the row */
+.eph-tl .eph-tl-lane .r small:empty{display:none!important}
