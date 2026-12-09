@@ -1681,3 +1681,12 @@ var headHLB2=headH;headH=function(r,page){var h=headHLB2(r,page);return h?h.repl
 /* 09.12 review: CO2 Display Lite 01 is the device shown by default when the Devices list opens */
 (function(){try{var rows=ENT.device.rows||[];var i=-1;for(var j=0;j<rows.length;j++)if(rows[j].n==="CO2 Display Lite 01"){i=j;break}
   if(i>=0){window.DEFDEVROW=i;if(S.ent==="device"){S.row=i;try{show()}catch(e){}}}}catch(e){}})();
+/* 09.12 review: A/B for Details text — values at 500 (default) or field names at 500 and values at 400 */
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-dtw-lbl",S.dtw==="lbl")}catch(e){}return x};try{show()}catch(e){}})();
+/* 09.12 review: an Edit icon next to the label / description opens the Details edit mode below and focuses Label */
+var headHED=headH;headH=function(r,page){var h=headHED(r,page);if(!h||h.indexOf('<span class="eph-hsub">')<0)return h;var i=h.indexOf('<span class="eph-hsub">'),d=0,re=/<\/?span\b[^>]*>/g,m;re.lastIndex=i;
+  while((m=re.exec(h))){if(m[0][1]!=="/")d++;else{d--;if(!d){var e=m.index;return h.slice(0,e)+'<button class="mdc-icon-button mat-mdc-icon-button eph-hedit" title="Edit label and description">'+mi("edit")+'</button>'+h.slice(e)}}}return h};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-hedit");if(!b)return;ev.preventDefault();ev.stopPropagation();var root=b.closest("#egDrawer,#epPage")||document;
+  var ed=root.querySelector('[data-dmode="edit"][data-j="0"]');if(ed)ed.click();
+  setTimeout(function(){var inp=[].slice.call((b.closest("#egDrawer,#epPage")||document).querySelectorAll(".epd-row")).filter(function(r){return /^Label/.test((r.querySelector(".epd-k")||{}).textContent||"")})[0];
+    inp=inp&&inp.querySelector("input");if(inp){inp.scrollIntoView({block:"center",behavior:"smooth"});inp.focus();inp.select&&inp.select()}},60)},true);
