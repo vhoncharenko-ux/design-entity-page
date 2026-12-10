@@ -13817,10 +13817,16 @@ function hasInact(d){return !NOINACT[d&&d.p]}
 function devProblem(d){if(d.st===0)return "off";var k0=S.ent;S.ent="device";try{var n=scnOf(d)}finally{S.ent=k0}return n===3?"nodata":n===4?"flap":""}
 function devWhy(d){var p=devProblem(d),k0=S.ent,s;S.ent="device";try{s=SCN[scnOf(d)]}finally{S.ent=k0}
   return p==="off"?"silent "+minTxt(s.la):p==="nodata"?"no data "+minTxt(s.lt):p==="flap"?(s.out||[]).length+" disconnects":""}
+/* review 10.12: finer bins — as many as fit (≥ 6 px a bar), the API allows up to 700 intervals per request */
+function tlLanePx(){var el=document.querySelector(".eph-tl .pl");if(el&&el.clientWidth)return el.clientWidth;var d=document.querySelector("#egDrawer");return Math.max(300,(d?d.clientWidth:1200)-260)}
+function tlBin(W){var px=tlLanePx(),B=[1,2,5,10,15,30,60,120,180,360],i;for(i=0;i<B.length;i++)if(W/B[i]<=Math.min(700,px/6))return B[i];return 360}
+function binTxt(b){return b<60?b+" min":b/60+" h"}
 /* telemetry: messages per bin from the lane's own points */
 var tlLaneRL=tlLane;tlLane=function(r,k){var h=tlLaneRL(r,k);if(!tlReal())return h;var m=h.match(/data-pts="([^"]*)"/);if(!m||!m[1])return h;
-  var W=window.TLWIN||1440,bin=W<=420?15:60,nb=Math.round(W/bin),c=[],i;for(i=0;i<nb;i++)c.push(0);
-  m[1].split("|").forEach(function(x){var a=x.split("~"),px=+a[2];if(isNaN(px))return;c[Math.max(0,Math.min(nb-1,Math.floor(px/100*nb)))]++});
+  var W=window.TLWIN||1440,bin=tlBin(W),nb=Math.round(W/bin),c=[],i;for(i=0;i<nb;i++)c.push(0);
+  /* counts per bin from the 30-min arrival model: each slot's messages are spread evenly inside it; the 24 h pattern repeats for 3 d */
+  var A=arrivalOf(r,k),AN=A.c.length,SL=1440/AN,d,jj,mm;
+  for(d=0;d*1440<W;d++)for(jj=0;jj<AN;jj++){var nn=A.c[jj];for(mm=0;mm<nn;mm++){var pos=W-1440*(d+1)+jj*SL+(mm+.5)*SL/nn;if(pos>=0&&pos<W)c[Math.min(nb-1,Math.floor(pos/bin))]++}}
   var iv=(arrivalOf(r,k)||{}).iv||0,exp=iv>0?bin/iv:0,mx=Math.max(exp,Math.max.apply(null,c))||1,bars="";
   /* first bin with data — before it the key had not started in this window, don't flag gaps there */
   var s=SCN[scnOf(r)],stopF=s.stop!=null?s.stop:2;
@@ -13866,7 +13872,7 @@ var favCardRL=favCard;favCard=function(r){var h=favCardRL(r);if(!h||!tlReal()||h
     else{lane=lane.replace(/<span class="l">Connection<\/span>/,'<span class="l" title="Built from the episodes of the &quot;Device inactive&quot; alarm">Connection<small>from inactivity alarms</small></span>');
       if(r.st===0)lane=lane.replace(/(<\/b>)(<\/span><\/div>)$/,'$1<small class="eph-why">silent '+minTxt(s.la)+'</small>$2');h=h.slice(0,ci)+lane+h.slice(ce)}}
   /* Telemetry group: what the bars mean */
-  h=h.replace(/(<div class="eph-tl-sub"[^>]*>(?:(?!<div class="eph-tl-sub)[\s\S])*?Telemetry<\/span>)/,'$1<span class="eph-subhint"><em class="c">messages per '+(W<=420?"15 min":"1 h")+' · zoom to 2 h for values</em><em class="v">raw values</em></span>');
+  h=h.replace(/(<div class="eph-tl-sub"[^>]*>(?:(?!<div class="eph-tl-sub)[\s\S])*?Telemetry<\/span>)/,'$1<span class="eph-subhint"><em class="c">messages per '+binTxt(tlBin(window.TLWIN||1440))+' · zoom to 2 h for values</em><em class="v">raw values</em></span>');
   if(S.ent==="deviceProfile"&&window.__profProb){var P=window.__profProb;
     h=h.replace(/(<div class="epd-sech eph-pinh">[\s\S]*?<span>)Devices with this profile(<\/span>)/,'$1Devices that need attention$2<span class="eph-pcount" title="Inactive, connected without data or reconnecting often">'+P.n+' of '+P.tot+'</span>');
     var lb='<button class="mdc-button epd-edit eph-subla eph-flist" title="Devices list filtered by this profile and state"><span class="mdc-button__label">Open in Devices</span>'+mi("chevron_right")+'</button>';
