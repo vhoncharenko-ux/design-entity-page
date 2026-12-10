@@ -2476,3 +2476,6 @@ html body .tb-root .ep2-subtabs a{border:0!important;background:none;box-shadow:
 html body .tb-root .ep2-subtabs a:hover{background:rgba(0,0,0,.03)}
 /* review 10.12: the sub-tab indicator matches the main tabs — full width, 2 px, square */
 .ep2-subtabs a.active::after{left:0!important;right:0!important;border-radius:0!important}
+/* review 10.12: compact list (State column hidden) — the state stays as a dot before the name: filled green = Active, grey ring = Inactive */
+.mat-mdc-row:has(.mat-column-st.ep-hide .status) .mat-column-n .ep-clip::before{content:"";display:inline-block;flex:none;box-sizing:border-box;width:8px;height:8px;margin:0 8px 1px 0;border-radius:50%;vertical-align:middle;background:rgb(25,128,56)}
+.mat-mdc-row:has(.mat-column-st.ep-hide .status[data-st="off"]) .mat-column-n .ep-clip::before{background:transparent;border:1.5px solid rgba(0,0,0,.38)}
