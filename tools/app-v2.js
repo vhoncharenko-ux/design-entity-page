@@ -1992,8 +1992,9 @@ var tlHoverRL=tlHover;tlHover=function(l,f){tlHoverRL(l,f);var raw=l.getAttribut
   var c=raw.split(","),nb=c.length,i=Math.max(0,Math.min(nb-1,Math.floor(f*nb)));while(i>0&&!+c[i])i--;/* review 10.12: like the points — the last bar at or before the cursor */var bin=+l.getAttribute("data-bin"),exp=+l.getAttribute("data-exp"),W=bin*nb,sm=l.querySelector(".r small");if(!sm)return;
   if(!+c[i]){var h0=l.querySelector(".eph-tl-cnt>i.hot");if(h0)h0.classList.remove("hot");sm.textContent="no data before";sm.className="";return}
   var hot=l.querySelector(".eph-tl-cnt>i.hot"),nh=l.querySelector('.eph-tl-cnt>i[data-i="'+i+'"]');if(hot!==nh){if(hot)hot.classList.remove("hot");if(nh)nh.classList.add("hot")}
-  var t=tAt(i/nb,W),hh=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"),n=+c[i];
-  sm.innerHTML='<span class="eph-at">'+hh+'</span><span class="eph-cnt'+(exp>=2&&n<exp*.6?" low":"")+'">'+n+(exp>=1?" / "+Math.round(exp):"")+(n===1&&exp<1.5?' msg':' msgs')+'</span>';sm.className=""};
+  /* review 10.12: like the Default variant — the time of that bar and how long before the cursor */
+  var fm=(i+.5)/nb,t=tAt(fm,W),hh=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"),n=+c[i],d=Math.max(0,Math.round((f-fm)*W));
+  sm.innerHTML='<span class="eph-at" title="'+n+(n===1?' message':' messages')+' in '+binTxt(bin)+'">'+hh+'</span>'+(d>=1?'<span class="eph-dt" style="'+dtTone(d)+'">−'+minTxt(d)+'</span>':'');sm.className=""};
 /* attributes: one "updated" mark (lastUpdateTs) + manual changes from Audit logs */
 var tlAttrLaneRL=tlAttrLane;tlAttrLane=function(r,k){var h=tlAttrLaneRL(r,k);if(!tlReal())return h;var hk=hN(k);
   if(!/target|setpoint|threshold|site|room|floor|interval|mode|limit|min|max/i.test(k)&&hk%3)return h;
@@ -2091,7 +2092,9 @@ var CWIC={"Disconnected":"link_off","No messages":"schedule","Connected,":"sms_f
 var favCardWhy=favCard;favCard=function(r){var h=favCardWhy(r);if(!h||(S.pinv||"plain")!=="timeline")return h;var w=connWhy(r);if(!w)return h;
   var s=SCN[scnOf(r)],tail=" Power, network, SIM or firmware problems look the same from the platform.",main=w.tip.replace(tail,""),ic="link_off";
   Object.keys(CWIC).forEach(function(k){if(w.t.indexOf(k)===0)ic=CWIC[k]});
-  var ban='<div class="eph-cban" role="status"><span class="eph-cban-ic">'+mi(ic)+'</span><div class="eph-cban-t"><b>'+w.t+'</b><span class="eph-cban-s"> · silent '+minTxt(s.la)+'</span>'+
+  /* review 10.12: when offline, Last activity / Last telemetry move from the block title into the banner */
+  var hm=h.match(/<span class="eph-health eph-cdhealth">(?:<span>[\s\S]*?<\/span>){2}<\/span>/),hl="";if(hm){hl=hm[0].replace('class="eph-health eph-cdhealth"','class="eph-health eph-cban-h"');h=h.replace(hm[0],"")}
+  var ban='<div class="eph-cban" role="status"><span class="eph-cban-ic">'+mi(ic)+'</span><div class="eph-cban-t"><b>'+w.t+'</b>'+(hl||'<span class="eph-cban-s"> · silent '+minTxt(s.la)+'</span>')+
     '<div class="eph-cban-d">'+main+(w.tip.indexOf(tail)>=0?' <span class="eph-cban-m">'+tail.trim()+'</span>':'')+'</div></div></div>';
   var ti=h.indexOf('<div class="eph-tl');if(ti<0)return h;
   /* the lane keeps its own "silent N" on the right */
