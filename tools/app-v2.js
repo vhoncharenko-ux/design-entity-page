@@ -2014,7 +2014,7 @@ var tlDevLaneRL=tlDevLane;tlDevLane=function(d){var h=tlDevLaneRL(d);if(!tlReal(
   return why?h.replace(/<small>[^<]*<\/small><\/span><\/div>$/,'<small class="eph-why">'+why+'</small></span></div>'):h};
 /* the card: connection lane, grey columns, zoom depth, profile counter */
 var favCardRL=favCard;favCard=function(r){var h=favCardRL(r);if(!h||!tlReal()||h.indexOf('<div class="eph-tl')<0)return h;
-  var Z=tlZ(r),W=tlZW(),deep=W<=420||(Z[1]-Z[0])*W<=120; /* 7h: raw values are cheap — show them; 24h / 3d: messages per bin */
+  var Z=tlZ(r),W=tlZW(),deep=(Z[1]-Z[0])*W<=120; /* review 10.12: 7 h shows message bars too */ /* 7h: raw values are cheap — show them; 24h / 3d: messages per bin */
   h=h.replace(/<div class="eph-tl( |")/,function(m,c){return '<div class="eph-tl ep-real'+(deep?' zdeep':'')+c});
   var ci=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');
   if(ci>=0&&S.ent==="device"){var ce=blockEnd(h,ci),lane=h.slice(ci,ce),s=SCN[scnOf(r)];
@@ -2031,7 +2031,7 @@ var favCardRL=favCard;favCard=function(r){var h=favCardRL(r);if(!h||!tlReal()||h
     var lb='<button class="mdc-button epd-edit eph-subla eph-flist" title="Devices list filtered by this profile and state"><span class="mdc-button__label">Open in Devices</span>'+mi("chevron_right")+'</button>';
     var lastDev=h.lastIndexOf('<div class="eph-tl-lane eph-tl-dev');if(lastDev>=0){var de=blockEnd(h,lastDev);h=h.slice(0,de)+'<div class="eph-tl-more"><span>'+(P.n>5?(P.n-5)+" more":"")+'</span>'+lb+'</div>'+h.slice(de)}}
   return h};
-var tlZoomApplyRL=tlZoomApply;tlZoomApply=function(wrap,a,b,W){tlZoomApplyRL(wrap,a,b,W);var tl=wrap.querySelector(".eph-tl");if(tl)tl.classList.toggle("zdeep",W<=420||(b-a)*W<=120)};
+var tlZoomApplyRL=tlZoomApply;tlZoomApply=function(wrap,a,b,W){tlZoomApplyRL(wrap,a,b,W);var tl=wrap.querySelector(".eph-tl");if(tl)tl.classList.toggle("zdeep",(b-a)*W<=120)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-flist");if(!b)return;ev.preventDefault();ev.stopPropagation();
   dlgToast("Opens Devices filtered: profile = "+rec().n+", state = needs attention")},true);
 /* pins are per profile (tenant admin) */
