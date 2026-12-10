@@ -11032,6 +11032,18 @@ html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip.eg-tdchip{background
 .eph-cban .eph-cban-h>span{display:inline-flex;align-items:center;gap:4px}
 .eph-cban .eph-cban-h .eph-hic{font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.54)}
 .eph-cban .eph-cban-h b{font-weight:500;color:#b71c1c}
+/* review 10.12: last activity / telemetry — one plain line at the end of the banner */
+.eph-cban div.eph-cban-h{display:block;margin:6px 0 0;font-size:12px;line-height:16px;color:rgba(0,0,0,.54)}
+.eph-cban div.eph-cban-h b{font-weight:500;color:rgba(0,0,0,.87)}
+.eph-cban-rl{background:#fff4e5;margin-top:-4px}
+.eph-cban-rl .eph-cban-ic .material-icons,.eph-cban-rl .eph-cban-ic .mat-icon{color:#b26500}
+.eph-cban-rl .eph-cban-t b{color:#8a4b00}
+/* review 10.12: list toolbar buttons — one height (32px) */
+html body .tb-root.ep-new.ep-split #epTbRight .ep-addbtn{flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important}
+html body .tb-root #epTbRight .ep-addgrp{height:32px!important;min-height:32px!important}
+/* review 10.12: group items — lower */
+html body .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{min-height:44px!important;padding:5px 6px!important;gap:2px!important}
+html body .tb-root:not(.ep-gcol) nav.ep-grpnav a.ep-gitem{height:40px!important}
 </style>
 </head>
 <body>
@@ -13958,23 +13970,29 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
    (tech support, 09.12): session closed · connected but silent · gateway offline · rate limit; HTTP / SNMP have no sessions.
    Power, network, SIM or firmware look the same as silence — the tooltip says so */
 function sinceTxt(m){var d=new Date(NOW.getTime()-m*60000);return (d.getDate()!==NOW.getDate()?d.toLocaleString("en-US",{month:"short",day:"numeric"})+", ":"")+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+/* review 10.12: only what the tech support engineer listed (09.12) — nothing invented */
 function connWhy(r){if(!r||r.st!==0||S.ent!=="device")return null;var s=SCN[scnOf(r)],la=s.la||0,since=sinceTxt(la);
   var prof=((ENT.deviceProfile||{}).rows||[]).filter(function(p){return p.n===r.p})[0],tt=(prof&&prof.tt)||"Default";
   var tail=" Power, network, SIM or firmware problems look the same from the platform.";
-  if(/HTTP|SNMP/i.test(tt))return {t:"No messages since "+since,tip:tt+" has no sessions — only the time of the last message is known."+tail};
+  if(/SNMP/i.test(tt))return {t:"No messages since "+since,tip:"SNMP has no sessions — only the time of the last message is known. Polling errors are in Events."+tail};
+  if(/HTTP/i.test(tt))return {t:"No messages since "+since,tip:"HTTP has no sessions — only the time of the last message is known."+tail};
+  var k=hN(r.n)%4;
   return [{t:"Disconnected "+since,tip:"The session closed: the device disconnected or its network dropped."+tail},
-    {t:"Connected, no messages",tip:"The connection is open, but nothing arrived for longer than the inactivity timeout (10 min). Check what the device sends."},
-    {t:"Gateway offline",tip:"The device works through Gateway GW-01. When a gateway disconnects, the platform disconnects all its devices — check the gateway first."},
-    {t:"Rate limit hit",tip:"The device hit its rate limit: messages are dropped. Tenant administrators got a notification with the device name."}][hN(r.n)%4]}
+    {t:"Connected, no messages",tip:"The connection is open, but nothing arrived for longer than the inactivity timeout."+tail},
+    {t:"Gateway offline",tip:"The device works through a gateway. When a gateway disconnects, the platform disconnects all its devices — check the gateway first."},
+    {t:"Connected, no messages",tip:"The connection is open, but nothing arrived for longer than the inactivity timeout."+tail,rate:1}][k]}
 /* review 10.12: the reason is a banner in the Connection & data block, not a line under the lane label */
 var CWIC={"Disconnected":"link_off","No messages":"schedule","Connected,":"sms_failed","Gateway":"router","Rate":"speed"};
 var favCardWhy=favCard;favCard=function(r){var h=favCardWhy(r);if(!h||(S.pinv||"plain")!=="timeline")return h;var w=connWhy(r);if(!w)return h;
   var s=SCN[scnOf(r)],tail=" Power, network, SIM or firmware problems look the same from the platform.",main=w.tip.replace(tail,""),ic="link_off";
   Object.keys(CWIC).forEach(function(k){if(w.t.indexOf(k)===0)ic=CWIC[k]});
   /* review 10.12: when offline, Last activity / Last telemetry move from the block title into the banner */
-  var hm=h.match(/<span class="eph-health eph-cdhealth">(?:<span>[\s\S]*?<\/span>){2}<\/span>/),hl="";if(hm){hl=hm[0].replace('class="eph-health eph-cdhealth"','class="eph-health eph-cban-h"');h=h.replace(hm[0],"")}
-  var ban='<div class="eph-cban" role="status"><span class="eph-cban-ic">'+mi(ic)+'</span><div class="eph-cban-t"><b>'+w.t+'</b>'+(hl||'<span class="eph-cban-s"> · silent '+minTxt(s.la)+'</span>')+
-    '<div class="eph-cban-d">'+main+(w.tip.indexOf(tail)>=0?' <span class="eph-cban-m">'+tail.trim()+'</span>':'')+'</div></div></div>';
+  var hm=h.match(/<span class="eph-health eph-cdhealth">(?:<span>[\s\S]*?<\/span>){2}<\/span>/),hl="";if(hm){h=h.replace(hm[0],"");
+    var bs=(hm[0].match(/<b[^>]*>[^<]*<\/b>/g)||[]).map(function(x){return x.replace(/<b[^>]*>/,"<b>")});
+    hl='<div class="eph-cban-h">Last activity '+(bs[0]||"")+' · Last telemetry '+(bs[1]||"")+'</div>'}
+  var ban='<div class="eph-cban" role="status"><span class="eph-cban-ic">'+mi(ic)+'</span><div class="eph-cban-t"><b>'+w.t+'</b>'+(hl?'':'<span class="eph-cban-s"> · silent '+minTxt(s.la)+'</span>')+
+    '<div class="eph-cban-d">'+main+(w.tip.indexOf(tail)>=0?' <span class="eph-cban-m">'+tail.trim()+'</span>':'')+'</div>'+hl+'</div></div>'+
+    (w.rate?'<div class="eph-cban eph-cban-rl" role="status"><span class="eph-cban-ic">'+mi("speed")+'</span><div class="eph-cban-t"><b>Rate limit hit — messages are dropped</b><div class="eph-cban-d">Tenant administrators got a notification with the device name.</div></div></div>':'');
   var ti=h.indexOf('<div class="eph-tl');if(ti<0)return h;
   /* the lane keeps its own "silent N" on the right */
   var ci=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(ci>=0){var ce=blockEnd(h,ci),lane=h.slice(ci,ce);
