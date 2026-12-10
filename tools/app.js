@@ -371,7 +371,7 @@ function openPop(pop,anchor){closePops();pop.classList.add("open");var r=anchor.
    1 — Side panel · E · Card · 8 px · Stress test · Title dropdown
    2 — Side panel · D · Card · 8 px · Normal · Side column, LoRaWAN group, AM308 Room 101 on Alarms, AI docked */
 var PRESETS={"1":{screen:"panel",ver:"g",pver:"g",gtab:"Details",pstyle:"card",rad:"8",gview:"title",ai:0},
-  "2":{screen:"panel",ver:"d",pver:"g",gtab:"Details",pstyle:"card",rad:"8",gview:"col",ai:1,aiMode:"dock",gcol:0},
+  "2":{screen:"panel",ver:"d",pver:"g",gtab:"Details",pstyle:"card",rad:"8",gview:"col",ai:0,gcol:0} /* review 10.12: preset 2 does not open the AI panel */,
   "3":{screen:"panel",ver:"h",pver:"h",gtab:"Overview",pstyle:"card",rad:"8",gview:"title",ai:0}};
 /* review 01.12: a setup changes only the view — the same entity, row, group and tab stay open (and the Data choice stays) */
 function applyPreset(k){var p=PRESETS[k];if(!p)return;Object.keys(p).forEach(function(f){S[f]=p[f]});S.preset=k;S.dEdit=false;S.editSec=-1;S.pmax=0;

@@ -259,7 +259,11 @@ function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(functi
   var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
 function eTabs(){return grpTabs("Details",EGRP,[])}
 function fTabs(){return grpTabs("Overview",FGRP,[])}
-function TABS(){var v=V();return v==="h"?[["Overview",["Overview"]]].concat(E().tabs.filter(function(n){return n!=="Details"}) /* 03.12 review: one Overview tab in both modes — the details live inside it */.map(function(n){return [n,[n]]})):v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
+/* review 10.12: H gets the E tabs — Overview · Attributes · Latest telemetry · Alarms · Rules · Relations · Activity; tabs outside these groups stay on their own */
+function hTabs(){var t=E().tabs,used={},out=[["Overview",["Overview"]]];EGRP.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
+  EGRP.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});
+  t.forEach(function(n){if(n!=="Details"&&!used[n])out.splice(out.length-(out[out.length-1][0]==="Activity"?1:0),0,[n,[n]])});return out}
+function TABS(){var v=V();return v==="h"?hTabs():v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
 function HEAD(r,page){return V()==="h"?headH(r,page):V()==="d"?headD(r,page):headE(r,page)}
 /* review 27.11: C · Side nav — header and actions as in E, no summary strip, one flat list of sections (no group captions), details as rows */
 /* review 27.11: C nav — the main items stay flat; only related entities and technical info get a caption */
@@ -494,7 +498,10 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
    Full page: the header lives in the top bar (breadcrumbs, name, status, main action + ⋮); no avatar, no icons.
    Side panel: the same blocks in one column.
    ================================================================ */
-var bodyD0=bodyD;bodyD=function(r){if(V()!=="h")return bodyD0(r);var g=curGroup(TABS());return memberD(g[1][0],r)};
+var bodyD0=bodyD;bodyD=function(r){if(V()!=="h")return bodyD0(r);var g=curGroup(TABS());if(g[1].length===1)return memberD(g[1][0],r);
+  /* review 10.12: grouped tabs (Rules, Activity) — sub-tabs as in E */
+  var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
+  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)};
 function hMain(){var all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!/^Delete/.test(a)});return b[0]||""}
 function hMoreItems(){var m=hMain(),all=allActs().filter(function(a){return a!==m}),nd=all.filter(function(a){return !/^Delete/.test(a)}),dl=all.filter(function(a){return /^Delete/.test(a)});
   return nd.map(function(a){return {t:BARLBL[a]||sc(a)}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:sc(a),danger:1}}))}
@@ -2107,3 +2114,5 @@ var favCardWhy=favCard;favCard=function(r){var h=favCardWhy(r);if(!h||(S.pinv||"
   var ci=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(ci>=0){var ce=blockEnd(h,ci),lane=h.slice(ci,ce);
     if(lane.indexOf('eph-why')<0)lane=lane.replace(/(<b class="off">[^<]*<\/b>)/,'$1<small class="eph-why">silent '+minTxt(s.la)+'</small>');h=h.slice(0,ci)+lane+h.slice(ce)}
   return h.slice(0,ti)+ban+h.slice(ti)};
+/* review 10.12: in H a link to a grouped tab (e.g. "Alarm rules", "Audit logs") opens its group with that sub-tab */
+(function(){var sh=show;show=function(){try{if(V()==="h"&&S.gtab){var L=TABS();if(!L.some(function(g){return g[0]===S.gtab})){var g=L.filter(function(x){return x[1].indexOf(S.gtab)>=0})[0];if(g){S.sub=S.gtab;S.gtab=g[0]}}}}catch(e){}return sh.apply(this,arguments)}})();
