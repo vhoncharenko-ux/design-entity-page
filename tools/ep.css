@@ -2446,3 +2446,6 @@ html body .tb-root .eph-hst th small{font-size:11px!important;line-height:14px!i
 .eph-cban-s{color:rgba(0,0,0,.6)}
 .eph-cban-d{margin-top:2px;color:rgba(0,0,0,.7)}
 .eph-cban-m{color:rgba(0,0,0,.5)}
+/* review 10.12: alarm severity in the timeline label — coloured text, no pill */
+.eph-tl .eph-tl-lane .l small .eg-tdchip{background:none!important;padding:0!important;border-radius:0!important;height:auto!important;min-height:0!important;font-weight:500;line-height:inherit}
+html body .tb-root .eph-tl .eph-tl-lane .l small .eg-tdchip.eg-tdchip{background:none!important;padding:0!important;border-radius:0!important;height:auto!important;min-height:0!important;font-weight:500!important}
