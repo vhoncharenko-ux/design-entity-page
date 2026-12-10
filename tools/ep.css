@@ -2405,3 +2405,18 @@ html body .tb-root .eph-tl .eph-tl-lane::after,html body .tb-root .eph-tl .eph-t
 @container ephcd (max-width: 620px){.eph-hstrip{margin:0 12px 10px}.eph-hsl{flex-wrap:wrap;white-space:normal;row-gap:6px}.eph-hsi{border-right:0;margin-right:0}}
 .eph-tl .eph-tl-conn .l small.eph-connwhy{display:block;color:#c62828;text-decoration:underline dotted rgba(198,40,40,.5);text-underline-offset:3px;cursor:help;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .eph-tl .eph-tl-conn .r small.eph-why{display:block}
+/* review 10.12: the strip is lower (32px); Show more opens a table — name | value rows */
+html body .tb-root .eph-hstrip{gap:8px;margin:0 16px 8px;padding:2px 4px 2px 12px;border-radius:8px;font-size:13px;line-height:18px;min-height:32px}
+html body .tb-root .eph-hsi{gap:4px;padding-right:10px;margin-right:10px}
+html body .tb-root .eph-hsic .mat-icon{font-size:16px;width:16px;height:16px;line-height:16px}
+html body .tb-root .eph-hsi .v{max-width:150px}
+html body .tb-root .eph-hsmore{font-size:13px;padding:4px 8px}
+html body .tb-root .eph-hstrip.open{padding:4px 12px 6px;gap:0}
+.eph-hst{width:100%;border-collapse:collapse;font-size:13px;line-height:18px}
+.eph-hst th{width:180px;text-align:left;font-weight:400;color:rgba(0,0,0,.54);padding:7px 12px 7px 0;vertical-align:top;white-space:nowrap}
+.eph-hst th .eph-hsic{vertical-align:-3px;margin-right:6px}
+.eph-hst th small{display:block;margin-left:22px;font-size:11px;color:rgba(0,0,0,.38)}
+.eph-hst td{font-weight:500;padding:7px 0;vertical-align:top;overflow-wrap:anywhere}
+.eph-hst td a{color:#305680}
+.eph-hst tr+tr th,.eph-hst tr+tr td{border-top:1px solid rgba(0,0,0,.06)}
+html body .tb-root .eph-hsacts{padding-top:2px}

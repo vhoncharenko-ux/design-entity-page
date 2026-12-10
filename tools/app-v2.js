@@ -2049,11 +2049,15 @@ function hsRows(r){var key=S.ent+"|"+(r&&r.n);if(hsCache[key])return hsCache[key
       [].slice.call(v.querySelectorAll("button")).forEach(function(b){b.remove()});var vh=v.innerHTML.trim();if(!vh||v.textContent.trim()===""||/^(Name|Title|Email)$/.test(kt))return;
       rows.push({k:kt,v:vh,t:v.textContent.trim(),hint:hint?hint.textContent:""})})}
   catch(e){}finally{window.__aiHead=keep;S.dEdit=kd;S.gtab=kg;hsBusy=false}
-  if(r&&r.c&&!rows.some(function(x){return x.k==="Created"}))rows.push({k:"Created",v:r.c.slice(0,16),t:r.c});hsCache[key]=rows;return rows}
+  if(r&&r.c&&!rows.some(function(x){return x.k==="Created"}))rows.push({k:"Created",v:r.c.slice(0,16),t:r.c});
+  /* review 10.12: what people look for first — profile, owner, gateway; inherited / technical and dates last */
+  var ORD=["Device profile","Asset profile","Owner","Customer","Label","Is gateway","Type","Edge type","Entity view type","Rule chain","Queue","Created"];
+  var rk=function(k){var i=ORD.indexOf(k);return i<0?ORD.length-2:i};rows=rows.map(function(x,i){x.i=i;return x}).sort(function(a,b){return rk(a.k)-rk(b.k)||a.i-b.i});
+  hsCache[key]=rows;return rows}
 function hsHTML(r){var rows=hsRows(r);if(!rows.length)return "";var open=!!S.hsx;
   var item=function(x){return '<span class="eph-hsi" title="'+q(x.k+": "+x.t+(x.hint?" ("+x.hint+")":""))+'"><span class="eph-hsic">'+mi(HSIC[x.k]||"info")+'</span><span class="k">'+x.k+'</span><span class="v">'+x.v+'</span></span>'};
   if(!open)return '<div class="eph-hstrip"><div class="eph-hsl">'+rows.map(item).join("")+'</div><button class="eph-hsmore" data-hsx="1">Show more</button></div>';
-  return '<div class="eph-hstrip open"><div class="eph-hsg">'+rows.map(function(x){return '<div class="eph-hsr"><span class="eph-hsic">'+mi(HSIC[x.k]||"info")+'</span><span class="k">'+x.k+(x.hint?'<small>'+x.hint+'</small>':'')+'</span><span class="v">'+x.v+'</span></div>'}).join("")+'</div>'+
+  return '<div class="eph-hstrip open"><table class="eph-hst"><tbody>'+rows.map(function(x){return '<tr><th><span class="eph-hsic">'+mi(HSIC[x.k]||"info")+'</span>'+x.k+(x.hint?'<small>'+x.hint+'</small>':'')+'</th><td>'+x.v+'</td></tr>'}).join("")+'</tbody></table>'+
     '<div class="eph-hsacts"><button class="mdc-button epd-edit" data-dmode="edit" data-j="0" data-gtab-ov="1"><span class="mdc-button__label">Edit</span></button><button class="eph-hsmore" data-hsx="0">Show less</button></div></div>'}
 function hsPlace(){var hd=document.querySelector("#egDrawer header.eph-head")||document.querySelector("header.eph-head");document.querySelectorAll(".eph-hstrip").forEach(function(x){x.remove()});if(!hd||!hStrip())return;var r=rec();if(!r)return;var t=document.createElement("div");t.innerHTML=hsHTML(r);if(t.firstChild)hd.insertAdjacentElement("afterend",t.firstChild)}
 var overviewHHS=overviewH;overviewH=function(r){var h=overviewHHS(r);if(!hStrip()||hsBusy)return h;
