@@ -1983,7 +1983,7 @@ var tlLaneRL=tlLane;tlLane=function(r,k){var h=tlLaneRL(r,k);if(!tlReal())return
   var s=SCN[scnOf(r)],stopF=s.stop!=null?s.stop:2;
   var look=exp>0?Math.max(1,Math.ceil(iv*1.5/bin)):1,seen=-1;for(i=0;i<nb;i++)if(c[i]){seen=i;break}
   for(i=0;i<nb;i++){var n=c[i],quiet=true;for(var j=Math.max(0,i-look+1);j<=i;j++)if(c[j])quiet=false;
-    var cls=n===0?(exp&&!s.off&&seen>=0&&i-look+1>=0&&quiet?"gap":"none"):exp>=2&&n<exp*.6?"low":"";if(cls==="none")continue;
+    var cls=n===0?"none":exp>=2&&n<exp*.6?"low":"";if(cls==="none")continue; /* review 10.12: no red gap marks — empty means no messages */
     bars+='<i class="'+cls+'" style="left:'+(i/nb*100).toFixed(3)+'%;width:'+(100/nb).toFixed(3)+'%;height:'+(n?Math.max(12,n/mx*100):0).toFixed(1)+'%"></i>'}
   h=h.replace(/^<div class="eph-tl-lane"([^>]*)>/,'<div class="eph-tl-lane"$1 data-cnt="'+c.join(",")+'" data-bin="'+bin+'" data-exp="'+(+exp.toFixed(2))+'">');
   return h.replace(/(<div class="pl">)/,'$1<div class="eph-tl-cnt">'+bars+'</div>')};

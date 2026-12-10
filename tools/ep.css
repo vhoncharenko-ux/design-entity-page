@@ -2423,3 +2423,7 @@ html body .tb-root .eph-hsacts{padding-top:2px}
 /* review 10.12: open strip table keeps the collapsed 13px size */
 html body .tb-root .eph-hst th,html body .tb-root .eph-hst td{font-size:13px!important;line-height:18px!important}
 html body .tb-root .eph-hst th small{font-size:11px!important;line-height:14px!important}
+/* review 10.12: message bars stand on the row's baseline, solid teal */
+.eph-tl.ep-real .eph-tl-cnt{top:8px;bottom:0;border-bottom:1px solid rgba(0,0,0,.2)}
+.eph-tl.ep-real .eph-tl-cnt>i{background:#00695c;opacity:.8;border-radius:1px 1px 0 0}
+.eph-tl.ep-real .eph-tl-cnt>i.low{background:#e8a33d;opacity:1}
