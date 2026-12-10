@@ -2439,3 +2439,10 @@ html body .tb-root .eph-hst th small{font-size:11px!important;line-height:14px!i
 .eph-tl.ep-real.hovering .eph-tl-cnt>i.low.hot{background:#d48a16}
 /* review 10.12: a bit lower */
 .eph-tl.ep-real .eph-tl-cnt{top:8px;bottom:-6px}
+/* review 10.12: why inactive — banner above the timeline */
+.eph-cban{display:flex;gap:10px;align-items:flex-start;margin:4px 16px 12px;padding:10px 14px;border-radius:8px;background:#fdecea;color:rgba(0,0,0,.87);font:400 13px/18px Roboto,sans-serif}
+.eph-cban-ic .material-icons,.eph-cban-ic .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:#c62828}
+.eph-cban-t b{font-weight:500;color:#b71c1c}
+.eph-cban-s{color:rgba(0,0,0,.6)}
+.eph-cban-d{margin-top:2px;color:rgba(0,0,0,.7)}
+.eph-cban-m{color:rgba(0,0,0,.5)}
