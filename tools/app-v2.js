@@ -252,7 +252,7 @@ document.addEventListener("change",function(ev){if(!ROWS()||!dEd())return;$$(".e
    E: Details (+ entity config, Relations) · Data · Alarms · Rules · History — state / configuration / history apart
    F: Overview (key fields + latest telemetry + active alarms) · Data · Alarms · Relations · Activity
    ================================================================ */
-var EGRP=[["Attributes",["Attributes"]],["Latest telemetry",["Latest telemetry"]],["Alarms",["Alarms"]],["Rules",["Calculated fields","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs","Version control","Downlinks"]]]; /* review 10.12: attributes and telemetry as their own tabs, Relations its own tab, History → Activity */
+var EGRP=[["Attributes",["Attributes"]],["Latest telemetry",["Latest telemetry"]],["Alarms",["Alarms"]],["Logic",["Calculated fields","Alarm rules"]] /* review 10.12: not "Rules" — reads as alarm rules only */,["Relations",["Relations"]],["Activity",["Events","Audit logs","Version control","Downlinks"]]]; /* review 10.12: attributes and telemetry as their own tabs, Relations its own tab, History → Activity */
 var FGRP=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs","Version control","Downlinks"]]];
 function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
   var f=[first];t.forEach(function(n){if(n!=="Details"&&!used[n]&&extraFirst.indexOf(n)<0)f.push(n)});extraFirst.forEach(function(n){if(t.indexOf(n)>=0)f.push(n)});

@@ -2474,3 +2474,5 @@ html body .tb-root:not(.ep-gcol) nav.ep-grpnav a.ep-gitem{height:40px!important}
 html body .tb-root :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-body,.ep2-cbody,.epd-body)>.ep2-subtabs{margin:0 0 8px!important;width:auto!important;max-width:none!important;align-self:stretch!important}
 html body .tb-root .ep2-subtabs a{border:0!important;background:none;box-shadow:none!important;border-radius:0!important}
 html body .tb-root .ep2-subtabs a:hover{background:rgba(0,0,0,.03)}
+/* review 10.12: the sub-tab indicator matches the main tabs — full width, 2 px, square */
+.ep2-subtabs a.active::after{left:0!important;right:0!important;border-radius:0!important}
