@@ -252,12 +252,12 @@ document.addEventListener("change",function(ev){if(!ROWS()||!dEd())return;$$(".e
    E: Details (+ entity config, Relations) · Data · Alarms · Rules · History — state / configuration / history apart
    F: Overview (key fields + latest telemetry + active alarms) · Data · Alarms · Relations · Activity
    ================================================================ */
-var EGRP=[["Data",["Attributes","Latest telemetry"]],["Alarms",["Alarms"]],["Rules",["Calculated fields","Alarm rules"]],["History",["Events","Audit logs","Version control","Downlinks"]]];
+var EGRP=[["Attributes",["Attributes"]],["Latest telemetry",["Latest telemetry"]],["Alarms",["Alarms"]],["Rules",["Calculated fields","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs","Version control","Downlinks"]]]; /* review 10.12: attributes and telemetry as their own tabs, Relations its own tab, History → Activity */
 var FGRP=[["Data",["Attributes","Latest telemetry","Calculated fields"]],["Alarms",["Alarms","Alarm rules"]],["Relations",["Relations"]],["Activity",["Events","Audit logs","Version control","Downlinks"]]];
 function grpTabs(first,grp,extraFirst){var t=E().tabs,used={};grp.forEach(function(g){g[1].forEach(function(n){used[n]=1})});
   var f=[first];t.forEach(function(n){if(n!=="Details"&&!used[n]&&extraFirst.indexOf(n)<0)f.push(n)});extraFirst.forEach(function(n){if(t.indexOf(n)>=0)f.push(n)});
   var out=[[first,f]];grp.forEach(function(g){var m=g[1].filter(function(n){return t.indexOf(n)>=0});if(m.length)out.push([g[0],m])});return out}
-function eTabs(){return grpTabs("Details",EGRP,["Relations"])}
+function eTabs(){return grpTabs("Details",EGRP,[])}
 function fTabs(){return grpTabs("Overview",FGRP,[])}
 function TABS(){var v=V();return v==="h"?[["Overview",["Overview"]]].concat(E().tabs.filter(function(n){return n!=="Details"}) /* 03.12 review: one Overview tab in both modes — the details live inside it */.map(function(n){return [n,[n]]})):v==="g"?E().tabs.map(function(n){return [n,[n]]}):v==="e"?eTabs():v==="f"?fTabs():gTabs()}
 function HEAD(r,page){return V()==="h"?headH(r,page):V()==="d"?headD(r,page):headE(r,page)}
