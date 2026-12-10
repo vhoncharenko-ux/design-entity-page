@@ -1970,27 +1970,29 @@ function devWhy(d){var p=devProblem(d),k0=S.ent,s;S.ent="device";try{s=SCN[scnOf
   return p==="off"?"silent "+minTxt(s.la):p==="nodata"?"no data "+minTxt(s.lt):p==="flap"?(s.out||[]).length+" disconnects":""}
 /* review 10.12: finer bins — as many as fit (≥ 6 px a bar), the API allows up to 700 intervals per request */
 function tlLanePx(){var el=document.querySelector(".eph-tl .pl");if(el&&el.clientWidth)return el.clientWidth;var d=document.querySelector("#egDrawer");return Math.max(300,(d?d.clientWidth:1200)-260)}
-function tlBin(W){var px=tlLanePx(),B=[1,2,5,10,15,30,60,120,180,360],i;for(i=0;i<B.length;i++)if(W/B[i]<=Math.min(700,px/6))return B[i];return 360}
+function tlBin(W){return W<=420?5:W<=1440?10:30} /* review 10.12: fixed — 144 bars for 24 h and 3 d, no dependence on the panel width at render */
 function binTxt(b){return b<60?b+" min":b/60+" h"}
 /* telemetry: messages per bin from the lane's own points */
 var tlLaneRL=tlLane;tlLane=function(r,k){var h=tlLaneRL(r,k);if(!tlReal())return h;var m=h.match(/data-pts="([^"]*)"/);if(!m||!m[1])return h;
   var W=window.TLWIN||1440,bin=tlBin(W),nb=Math.round(W/bin),c=[],i;for(i=0;i<nb;i++)c.push(0);
   /* counts per bin from the 30-min arrival model: each slot's messages are spread evenly inside it; the 24 h pattern repeats for 3 d */
-  var A=arrivalOf(r,k),AN=A.c.length,SL=1440/AN,d,jj,mm;
-  for(d=0;d*1440<W;d++)for(jj=0;jj<AN;jj++){var nn=A.c[jj];for(mm=0;mm<nn;mm++){var pos=W-1440*(d+1)+jj*SL+(mm+.5)*SL/nn;if(pos>=0&&pos<W)c[Math.min(nb-1,Math.floor(pos/bin))]++}}
+  var d,jj,mm;
+  for(d=0;d*1440<W;d++){var A=d&&typeof withDay==="function"?withDay(r,-d,function(){return arrivalOf(r,k)}):arrivalOf(r,k),AN=A.c.length,SL=1440/AN;
+  for(jj=0;jj<AN;jj++){var nn=A.c[jj];for(mm=0;mm<nn;mm++){var pos=W-1440*(d+1)+jj*SL+(mm+.5)*SL/nn;if(pos>=0&&pos<W)c[Math.min(nb-1,Math.floor(pos/bin))]++}}}
   var iv=(arrivalOf(r,k)||{}).iv||0,exp=iv>0?bin/iv:0,mx=Math.max(exp,Math.max.apply(null,c))||1,bars="";
   /* first bin with data — before it the key had not started in this window, don't flag gaps there */
   var s=SCN[scnOf(r)],stopF=s.stop!=null?s.stop:2;
   var look=exp>0?Math.max(1,Math.ceil(iv*1.5/bin)):1,seen=-1;for(i=0;i<nb;i++)if(c[i]){seen=i;break}
   for(i=0;i<nb;i++){var n=c[i],quiet=true;for(var j=Math.max(0,i-look+1);j<=i;j++)if(c[j])quiet=false;
     var cls=n===0?"none":exp>=2&&n<exp*.6?"low":"";if(cls==="none")continue; /* review 10.12: no red gap marks — empty means no messages */
-    bars+='<i class="'+cls+'" style="left:'+(i/nb*100).toFixed(3)+'%;width:'+(100/nb).toFixed(3)+'%;height:'+(n?Math.max(12,n/mx*100):0).toFixed(1)+'%"></i>'}
+    bars+='<i data-i="'+i+'" class="'+cls+'" style="left:'+(i/nb*100).toFixed(3)+'%;width:'+(100/nb).toFixed(3)+'%;height:'+(n?Math.max(12,n/mx*100):0).toFixed(1)+'%"></i>'}
   h=h.replace(/^<div class="eph-tl-lane"([^>]*)>/,'<div class="eph-tl-lane"$1 data-cnt="'+c.join(",")+'" data-bin="'+bin+'" data-exp="'+(+exp.toFixed(2))+'">');
   return h.replace(/(<div class="pl">)/,'$1<div class="eph-tl-cnt">'+bars+'</div>')};
 var tlHoverRL=tlHover;tlHover=function(l,f){tlHoverRL(l,f);var raw=l.getAttribute("data-cnt"),tl=l.closest(".eph-tl");if(!raw||!tl||tl.classList.contains("zdeep")||!tl.classList.contains("ep-real"))return;
   var c=raw.split(","),nb=c.length,i=Math.max(0,Math.min(nb-1,Math.floor(f*nb))),bin=+l.getAttribute("data-bin"),exp=+l.getAttribute("data-exp"),W=bin*nb,sm=l.querySelector(".r small");if(!sm)return;
+  var hot=l.querySelector(".eph-tl-cnt>i.hot"),nh=l.querySelector('.eph-tl-cnt>i[data-i="'+i+'"]');if(hot!==nh){if(hot)hot.classList.remove("hot");if(nh)nh.classList.add("hot")}
   var t=tAt(i/nb,W),hh=String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0"),n=+c[i];
-  sm.innerHTML='<span class="eph-at">'+hh+'</span><span class="eph-cnt'+(exp&&n<exp*.6?" low":"")+'">'+n+(exp?" / "+Math.round(exp):"")+' msgs</span>';sm.className=""};
+  sm.innerHTML='<span class="eph-at">'+hh+'</span><span class="eph-cnt'+(exp>=2&&n<exp*.6?" low":"")+'">'+n+(exp>=1?" / "+Math.round(exp):"")+(n===1&&exp<1.5?' msg':' msgs')+'</span>';sm.className=""};
 /* attributes: one "updated" mark (lastUpdateTs) + manual changes from Audit logs */
 var tlAttrLaneRL=tlAttrLane;tlAttrLane=function(r,k){var h=tlAttrLaneRL(r,k);if(!tlReal())return h;var hk=hN(k);
   if(!/target|setpoint|threshold|site|room|floor|interval|mode|limit|min|max/i.test(k)&&hk%3)return h;
@@ -2023,7 +2025,7 @@ var favCardRL=favCard;favCard=function(r){var h=favCardRL(r);if(!h||!tlReal()||h
     else{lane=lane.replace(/<span class="l">Connection<\/span>/,'<span class="l" title="Built from the episodes of the &quot;Device inactive&quot; alarm">Connection<small>from inactivity alarms</small></span>');
       if(r.st===0)lane=lane.replace(/(<\/b>)(<\/span><\/div>)$/,'$1<small class="eph-why">silent '+minTxt(s.la)+'</small>$2');h=h.slice(0,ci)+lane+h.slice(ce)}}
   /* Telemetry group: what the bars mean */
-  h=h.replace(/(<div class="eph-tl-sub"[^>]*>(?:(?!<div class="eph-tl-sub)[\s\S])*?Telemetry<\/span>)/,'$1<span class="eph-subhint"><em class="c">messages per '+binTxt(tlBin(window.TLWIN||1440))+' · zoom to 2 h for values</em><em class="v">raw values</em></span>');
+  h=h.replace(/(<div class="eph-tl-sub"[^>]*>(?:(?!<div class="eph-tl-sub)[\s\S])*?Telemetry<\/span>)/,'$1<span class="eph-subhint"><em class="c">messages per '+binTxt(tlBin(TLWS[S.tlw||"24 h"]||1440))+' · zoom to 2 h for values</em><em class="v">raw values</em></span>');
   if(S.ent==="deviceProfile"&&window.__profProb){var P=window.__profProb;
     h=h.replace(/(<div class="epd-sech eph-pinh">[\s\S]*?<span>)Devices with this profile(<\/span>)/,'$1Devices that need attention$2<span class="eph-pcount" title="Inactive, connected without data or reconnecting often">'+P.n+' of '+P.tot+'</span>');
     var lb='<button class="mdc-button epd-edit eph-subla eph-flist" title="Devices list filtered by this profile and state"><span class="mdc-button__label">Open in Devices</span>'+mi("chevron_right")+'</button>';

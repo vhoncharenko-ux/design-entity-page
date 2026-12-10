@@ -2427,3 +2427,13 @@ html body .tb-root .eph-hst th small{font-size:11px!important;line-height:14px!i
 .eph-tl.ep-real .eph-tl-cnt{top:8px;bottom:0;border-bottom:1px solid rgba(0,0,0,.2)}
 .eph-tl.ep-real .eph-tl-cnt>i{background:#00695c;opacity:.8;border-radius:1px 1px 0 0}
 .eph-tl.ep-real .eph-tl-cnt>i.low{background:#e8a33d;opacity:1}
+.eph-tl.ep-real .eph-tl-cnt>i{border-left:0;border-right:1px solid #fff}
+/* review 10.12: no extra baseline — bars stand on the row divider and take almost the whole row */
+.eph-tl.ep-real .eph-tl-cnt{top:4px;bottom:0;border-bottom:0}
+.eph-tl.ep-real .eph-subhint .c{display:none}
+/* review 10.12: bars fill the row down to its divider; hover dims the others, like the points */
+.eph-tl.ep-real .eph-tl-cnt{top:-2px;bottom:-6px}
+.eph-tl.ep-real .eph-tl-cnt>i{transition:opacity .12s}
+.eph-tl.ep-real.hovering .eph-tl-cnt>i{opacity:.3}
+.eph-tl.ep-real.hovering .eph-tl-cnt>i.hot{opacity:1;background:#004d40}
+.eph-tl.ep-real.hovering .eph-tl-cnt>i.low.hot{background:#d48a16}
