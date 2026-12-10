@@ -501,7 +501,11 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
 var bodyD0=bodyD;bodyD=function(r){if(V()!=="h")return bodyD0(r);var g=curGroup(TABS());if(g[1].length===1)return memberD(g[1][0],r);
   /* review 10.12: grouped tabs (Rules, Activity) — sub-tabs as in E */
   var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
-  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)};
+  return subTabsH(g[1],cur)+memberD(cur,r)};
+/* review 10.12: sub-tabs as a second row of tabs (not toggle chips) — H and E */
+function subTabsH(L,cur){return '<nav class="ep2-subtabs">'+L.map(function(n){return '<a data-sub="'+n+'"'+(n===cur?' class="active"':'')+'>'+n+'</a>'}).join("")+'</nav>'}
+var bodyDsub=bodyD;bodyD=function(r){var h=bodyDsub(r);if(V()!=="e")return h;
+  return h.replace(/^<div class="tb-toggle-header ep2-subs">([\s\S]*?)<\/div>/,function(m,inner){var L=[],cur="";inner.replace(/<span class="tb-toggle( checked)?" data-sub="([^"]+)">/g,function(x,c,n){L.push(n);if(c)cur=n});return subTabsH(L,cur)})};
 function hMain(){var all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!/^Delete/.test(a)});return b[0]||""}
 function hMoreItems(){var m=hMain(),all=allActs().filter(function(a){return a!==m}),nd=all.filter(function(a){return !/^Delete/.test(a)}),dl=all.filter(function(a){return /^Delete/.test(a)});
   return nd.map(function(a){return {t:BARLBL[a]||sc(a)}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:sc(a),danger:1}}))}

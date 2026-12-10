@@ -2465,3 +2465,12 @@ html body .tb-root #epTbRight .ep-addgrp{height:32px!important;min-height:32px!i
 /* review 10.12: group items — lower */
 html body .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{min-height:44px!important;padding:5px 6px!important;gap:2px!important}
 html body .tb-root:not(.ep-gcol) nav.ep-grpnav a.ep-gitem{height:40px!important}
+/* review 10.12: sub-tabs — a second, lighter row of tabs */
+.ep2-subtabs{display:flex;gap:4px;align-self:stretch;margin:0 0 8px;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.08);background:#fff;flex:none}
+.ep2-subtabs a{position:relative;padding:10px 12px 9px;font:500 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6);cursor:pointer;text-decoration:none!important;white-space:nowrap}
+.ep2-subtabs a:hover{color:rgba(0,0,0,.87);background:rgba(0,0,0,.03)}
+.ep2-subtabs a.active{color:var(--tb-primary-500,#00695c)}
+.ep2-subtabs a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--tb-primary-500,#00695c)}
+html body .tb-root :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-body,.ep2-cbody,.epd-body)>.ep2-subtabs{margin:0 0 8px!important;width:auto!important;max-width:none!important;align-self:stretch!important}
+html body .tb-root .ep2-subtabs a{border:0!important;background:none;box-shadow:none!important;border-radius:0!important}
+html body .tb-root .ep2-subtabs a:hover{background:rgba(0,0,0,.03)}

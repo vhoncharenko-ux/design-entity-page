@@ -11044,6 +11044,15 @@ html body .tb-root #epTbRight .ep-addgrp{height:32px!important;min-height:32px!i
 /* review 10.12: group items — lower */
 html body .tb-root.ep-gcol nav.ep-grpnav a.ep-gitem{min-height:44px!important;padding:5px 6px!important;gap:2px!important}
 html body .tb-root:not(.ep-gcol) nav.ep-grpnav a.ep-gitem{height:40px!important}
+/* review 10.12: sub-tabs — a second, lighter row of tabs */
+.ep2-subtabs{display:flex;gap:4px;align-self:stretch;margin:0 0 8px;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.08);background:#fff;flex:none}
+.ep2-subtabs a{position:relative;padding:10px 12px 9px;font:500 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6);cursor:pointer;text-decoration:none!important;white-space:nowrap}
+.ep2-subtabs a:hover{color:rgba(0,0,0,.87);background:rgba(0,0,0,.03)}
+.ep2-subtabs a.active{color:var(--tb-primary-500,#00695c)}
+.ep2-subtabs a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--tb-primary-500,#00695c)}
+html body .tb-root :is(#egDrawer,.eg-pagecard) :is(.ep-body,.ep2-body,.ep2-cbody,.epd-body)>.ep2-subtabs{margin:0 0 8px!important;width:auto!important;max-width:none!important;align-self:stretch!important}
+html body .tb-root .ep2-subtabs a{border:0!important;background:none;box-shadow:none!important;border-radius:0!important}
+html body .tb-root .ep2-subtabs a:hover{background:rgba(0,0,0,.03)}
 </style>
 </head>
 <body>
@@ -12392,7 +12401,11 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
 var bodyD0=bodyD;bodyD=function(r){if(V()!=="h")return bodyD0(r);var g=curGroup(TABS());if(g[1].length===1)return memberD(g[1][0],r);
   /* review 10.12: grouped tabs (Rules, Activity) — sub-tabs as in E */
   var cur=g[1].indexOf(S.sub)>=0?S.sub:g[1][0];
-  return '<div class="tb-toggle-header ep2-subs">'+g[1].map(function(n){return '<span class="tb-toggle'+(n===cur?' checked':'')+'" data-sub="'+n+'">'+n+'</span>'}).join("")+'</div>'+memberD(cur,r)};
+  return subTabsH(g[1],cur)+memberD(cur,r)};
+/* review 10.12: sub-tabs as a second row of tabs (not toggle chips) — H and E */
+function subTabsH(L,cur){return '<nav class="ep2-subtabs">'+L.map(function(n){return '<a data-sub="'+n+'"'+(n===cur?' class="active"':'')+'>'+n+'</a>'}).join("")+'</nav>'}
+var bodyDsub=bodyD;bodyD=function(r){var h=bodyDsub(r);if(V()!=="e")return h;
+  return h.replace(/^<div class="tb-toggle-header ep2-subs">([\s\S]*?)<\/div>/,function(m,inner){var L=[],cur="";inner.replace(/<span class="tb-toggle( checked)?" data-sub="([^"]+)">/g,function(x,c,n){L.push(n);if(c)cur=n});return subTabsH(L,cur)})};
 function hMain(){var all=allActs(),b=(BAR[S.ent]||[]).filter(function(a){return all.indexOf(a)>=0&&!/^Delete/.test(a)});return b[0]||""}
 function hMoreItems(){var m=hMain(),all=allActs().filter(function(a){return a!==m}),nd=all.filter(function(a){return !/^Delete/.test(a)}),dl=all.filter(function(a){return /^Delete/.test(a)});
   return nd.map(function(a){return {t:BARLBL[a]||sc(a)}}).concat(nd.length&&dl.length?["-"]:[]).concat(dl.map(function(a){return {t:sc(a),danger:1}}))}
