@@ -2132,8 +2132,10 @@ function gEntName(){var e=E();return (e.name||e.title).toLowerCase()}
 function gMenuOpen(anchor,kind,o,g){closeMenu();var e=E(),it=[],all=!g;
   if(kind==="g"){var pub=gPub(o,g);
     it=[["open_in_new","Open entity group","open"],["settings","Entity group details","det"],"-",["assignment_ind","Share entity group","share"],pub?["reply","Make entity group private","prv"]:["share","Make entity group public","pub"],["content_copy","Copy entity group Id","copy"],"-",["delete","Delete entity group","del",all]]}
+  else if(kind==="t")it=[["add","Add "+gEntName()+" group","add"],"-",["unfold_more","Expand all customers","exp"],["unfold_less","Collapse all","col"]];
+  else if(kind==="u")it=[["unfold_more","Expand all customers","exp"],["unfold_less","Collapse all customers","colc"]];
   else if(kind==="c")it=[["open_in_new","Open "+o+"’s "+e.title.toLowerCase(),"open"],["add","Add "+gEntName()+" group for "+o,"add"],["account_circle","Customer details","cust"]];
-  var m=document.createElement("div");m.className="tb-hmenu ep2-menu ep-gmenu";
+  var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-gmenu";
   m.innerHTML=it.map(function(x){if(x==="-")return '<div class="tb-hmenu-sep"></div>';return '<button data-gact="'+x[2]+'" data-gk="'+q(kind+"|"+o+"|"+g)+'"'+(x[3]?' disabled title="The All group cannot be deleted"':'')+(x[2]==="del"?' class="ep2-danger"':'')+'>'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("");
   document.body.appendChild(m);var r=anchor.getBoundingClientRect();m.style.top=Math.min(innerHeight-m.offsetHeight-8,r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+"px"}
 function gSelect(o,g){S.own=o||"";S.grp=g||"";if(o){S.gexp=S.gexp||{};S.gexp["c:"+o]=1}save();show()}
@@ -2178,10 +2180,10 @@ function dlgGDet(o,g,tab){GD.det={o:o,g:g,tab:tab||GD.det&&GD.det.g===g&&GD.det.
   else body='<div class="ep-dlg-x">Version control is not configured. Set up a repository in Settings › Repository to export this entity group.</div>';
   dlgOpen(q(gTitle(o,g))+'<small class="ep-gdsub">Entity group details'+(o?' · '+q(o):'')+'</small>',tabs+'<div class="ep-gdbody">'+body+'</div>',dlgBtn("Close","close"),"ep-dlg-gdet")}
 /* bulk actions on selected entities */
-function dlgGTarget(mode){var e=E(),gs=gList(OWN()).map(function(g){return g[0]}).filter(function(g){return g!==S.grp});GD.tg={mode:mode,neu:0};
-  var t={add:"Add to group",move:"Move to group",owner:"Change owner"}[mode],n=$$("#egTable mat-row.eg-rowchk").length;
+function dlgGTarget(mode,one){var e=E(),gs=gList(OWN()).map(function(g){return g[0]}).filter(function(g){return g!==S.grp});GD.tg={mode:mode,neu:0};
+  var t={add:"Add to group",move:"Move to group",owner:"Change owner"}[mode],n=one?1:$$("#egTable mat-row.eg-rowchk").length;
   var body=mode==="owner"?gSelectHtml("New owner*",["Tenant"].concat(gCustList()),"Tenant"):dlgToggle("gtgn",["Existing group","New group"],"Existing group")+gSelectHtml("Target "+gEntName()+" group*",gs.length?gs:["No groups"],gs[0]);
-  dlgOpen(t,'<div class="ep-dlg-hint">'+n+' '+(n===1?gEntName():e.title.toLowerCase())+' selected</div>'+body,dlgBtn("Cancel","close")+dlgBtn(mode==="owner"?"Change owner":mode==="add"?"Add":"Move","gtgo",1),"ep-dlg-gtg")}
+  dlgOpen(t,'<div class="ep-dlg-hint">'+(one?q(one):n+' '+(n===1?gEntName():e.title.toLowerCase())+' selected')+'</div>'+body,dlgBtn("Cancel","close")+dlgBtn(mode==="owner"?"Change owner":mode==="add"?"Add":"Move","gtgo",1),"ep-dlg-gtg")}
 /* clicks */
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var m=t.closest("[data-gmenu]");if(m){ev.stopPropagation();ev.preventDefault();var p=m.getAttribute("data-gmenu").split("|");if($(".ep-gmenu")){closeMenu();return}gMenuOpen(m,p[0],p[1],p[2]);return}
@@ -2192,7 +2194,8 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)ret
   var b=t.closest(".ep-gmenu button[data-gact]");if(b){ev.stopPropagation();var k=b.getAttribute("data-gact"),p2=b.getAttribute("data-gk").split("|"),o=p2[1],g=p2[2];closeMenu();
     if(k==="open")gSelect(o,g);else if(k==="det")dlgGDet(o,g,"Details");else if(k==="share")dlgGShare(o,g);else if(k==="pub")dlgGPub(o,g,1);else if(k==="prv")dlgGPub(o,g,0);
     else if(k==="copy"){dlgToast("Entity group Id has been copied to clipboard")}else if(k==="del")dlgGDel(o,g);
-    else if(k==="add"){GD.add={step:1,own:o,n:"",desc:"",sw:"Customer",perm:"Read"};dlgGAdd()}else if(k==="cust")dlgToast("Prototype: opens the customer’s details");return}
+    else if(k==="add"){GD.add={step:1,own:o.indexOf("__")===0?"":o,n:"",desc:"",sw:"Customer",perm:"Read"};dlgGAdd()}else if(k==="cust")dlgToast("Prototype: opens the customer’s details");
+    else if(k==="exp"||k==="colc"||k==="col"){S.gexp=S.gexp||{};var on=k==="exp"?1:0;gCustList().forEach(function(c){S.gexp["c:"+c]=on});if(on){S.gexp.cust=1;S.gexp.root=1}if(k==="col"){S.gexp.tg=0}save();show()}return}
   if(!t.closest(".ep-gmenu")&&$(".ep-gmenu"))closeMenu()},true);
 document.addEventListener("input",function(ev){var t=ev.target;if(t.matches&&t.matches("input[data-gq]")){S.gq=t.value;save();var nav=$("#epGrpNav .ep-tbody");if(nav)nav.innerHTML=treeNav(E());var lab=t.closest(".ep-tsearch");if(lab&&!!S.gq!==!!lab.querySelector(".ep-tclr"))lab.insertAdjacentHTML("beforeend",S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')}
   var f=t.closest&&t.closest(".ep-dlg [data-gf]");if(f&&GD.add&&$(".ep-dlg-gadd")){GD.add[f.getAttribute("data-gf")]=f.value;var ab=$('.ep-dlg-gadd [data-dlg="gadd"]');if(ab&&GD.add.step===1)ab.disabled=!(GD.add.n||"").trim()}
@@ -2220,3 +2223,27 @@ var selBarG0=selBar;selBar=function(){selBarG0();var bar=$(".ep-selbar");if(!bar
   if(del)del.insertAdjacentHTML("beforebegin",h);else bar.insertAdjacentHTML("beforeend",h)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gbulk]");if(!b)return;ev.stopPropagation();var k=b.getAttribute("data-gbulk");
   if(k==="rm"){dlgToast("Prototype: removed from “"+S.grp+"”");return}dlgGTarget(k)},true);
+
+/* review 11.12: the row ⋮ gets the platform's group actions too (Change owner · Add to group · Move / Remove inside a group), before Delete */
+var menuItemsG0=menuItems;menuItems=function(kind){var it=menuItemsG0(kind);if(kind!=="rowacts"||!hasGroups()||!NEW())return it;
+  var g=[{t:"Change owner",ic:"assignment_ind"},{t:"Add to group",ic:"add_circle"}].concat(S.grp?[{t:"Move to group",ic:"swap_vertical_circle"},{t:"Remove from group",ic:"remove_circle"}]:[]);
+  var di=-1;it.forEach(function(x,i){if(x&&x.danger&&di<0)di=i});if(di<0)return it.concat(["-"]).concat(g);
+  var pre=it.slice(0,di),post=it.slice(di);if(pre.length&&pre[pre.length-1]==="-")pre=pre.slice(0,-1);return pre.concat(pre.length?["-"]:[]).concat(g).concat(["-"]).concat(post)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector("span")||b).textContent.trim(),
+  k={"Change owner":"owner","Add to group":"add","Move to group":"move","Remove from group":"rm"}[lab];if(!k)return;ev.stopPropagation();ev.preventDefault();closeMenu();
+  var row=window.__epMenuFor&&window.__epMenuFor.closest&&window.__epMenuFor.closest("mat-row"),r=row?E().rows[+row.getAttribute("data-row")]:null,nm=r?r.n:"";
+  if(k==="rm"){dlgToast("Prototype: "+(nm||"the device")+" removed from “"+S.grp+"”");return}dlgGTarget(k,nm||1)},true);
+/* tree captions get ⋮ too: Device groups → Add entity group · Expand all · Collapse all; Customers → Expand all · Collapse all */
+/* review 11.12: inside a group the list toolbar has what the platform's group page has — Entity group details, Import, Add from IoT Hub — and "Add group" works */
+var toolbarG0=toolbar;toolbar=function(){toolbarG0.apply(this,arguments);var r=$("#epTbRight");if(!r||!NEW()||!hasGroups())return;
+  var inG=GV()==="tree"||!!S.grp;if(!inG)return;var ib=function(ic,t,k){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-gtb="'+k+'" title="'+t+'">'+mi(ic)+'</button>'};
+  /* one ⋮ keeps the narrow list toolbar from overflowing; in Hierarchy the tree's + adds groups, so "Add group" goes */
+  var ag=r.querySelector(".ep-addgrp");if(ag&&GV()==="tree")ag.remove();
+  var h=ib("more_vert","Group actions","more");var ad=r.querySelector(".ep-addbtn");if(ad)ad.insertAdjacentHTML("beforebegin",h);else r.insertAdjacentHTML("beforeend",h)};
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-gtb],.ep-addgrp");if(!t)return;ev.stopPropagation();ev.preventDefault();
+  if(t.classList.contains("ep-addgrp")){GD.add={step:1,own:OWN(),n:"",desc:"",sw:"Customer",perm:"Read"};dlgGAdd();return}
+  var k=t.getAttribute("data-gtb");if(k==="more"){if($(".ep-gtbm")){closeMenu();return}closeMenu();var gn=S.grp||"All",it=[["settings","Entity group details","det"],["assignment_ind","Share entity group","share"],[gPub(OWN(),S.grp||"")?"reply":"share",gPub(OWN(),S.grp||"")?"Make entity group private":"Make entity group public","pub"],"-"].concat(S.ent==="device"||S.ent==="asset"?[["file_upload","Import "+gEntName(),"imp"]]:[]).concat(S.ent==="device"?[["hub","Add from IoT Hub","hub"]]:[]);
+    var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-gtbm";m.innerHTML='<div class="ep-gtbm-h">'+q(gn)+(OWN()?' · '+q(OWN()):'')+'</div>'+it.map(function(x){return x==="-"?'<div class="tb-hmenu-sep"></div>':'<button data-gtb="'+x[2]+'">'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("");document.body.appendChild(m);
+    var rr=t.getBoundingClientRect();m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.right-m.offsetWidth))+"px";return}
+  closeMenu();if(k==="share"){dlgGShare(OWN(),S.grp||"");return}if(k==="pub"){dlgGPub(OWN(),S.grp||"",!gPub(OWN(),S.grp||""));return}
+  if(k==="det")dlgGDet(OWN(),S.grp||"","Details");else if(k==="imp")dlgToast("Prototype: Import "+gEntName()+" into “"+(S.grp||"All")+"”");else dlgToast("Prototype: Add from IoT Hub into “"+(S.grp||"All")+"”")},true);
