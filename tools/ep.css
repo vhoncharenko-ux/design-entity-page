@@ -2479,3 +2479,15 @@ html body .tb-root .ep2-subtabs a:hover{background:rgba(0,0,0,.03)}
 /* review 10.12: compact list (State column hidden) — the state stays as a dot before the name: filled green = Active, grey ring = Inactive */
 .mat-mdc-row:has(.mat-column-st.ep-hide .status) .mat-column-n .ep-clip::before{content:"";display:inline-block;flex:none;box-sizing:border-box;width:8px;height:8px;margin:0 8px 1px 0;border-radius:50%;vertical-align:middle;background:rgb(25,128,56)}
 .mat-mdc-row:has(.mat-column-st.ep-hide .status[data-st="off"]) .mat-column-n .ep-clip::before{background:transparent;border:1.5px solid rgba(0,0,0,.38)}
+/* review 11.12: Groups · Hierarchy — tree of owners and groups (as Customers › Hierarchy) */
+html body nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem{height:36px!important;padding:0 12px 0 calc(8px + var(--lv,0) * 16px)!important;gap:6px!important;position:relative}
+nav.ep-grpnav.ep-tree a.ep-titem .mat-icon{display:inline-block!important}
+nav.ep-grpnav.ep-tree .ep-ttog{width:20px;height:20px;flex:0 0 20px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;cursor:pointer}
+nav.ep-grpnav.ep-tree .ep-ttog .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)!important}
+nav.ep-grpnav.ep-tree .ep-ttog:not(.ep-tsp):hover{background:rgba(0,0,0,.08)}
+nav.ep-grpnav.ep-tree a.ep-titem[data-lv]:not([data-lv="0"])::before{content:"";position:absolute;top:0;bottom:0;left:calc(18px + (var(--lv) - 1) * 16px);border-left:1px solid rgba(0,0,0,.12)}
+nav.ep-grpnav.ep-tree a.ep-titem.ep-tcap .t{font-weight:500;color:rgba(0,0,0,.6)}
+nav.ep-grpnav.ep-tree a.ep-titem.ep-tcap{cursor:pointer}
+nav.ep-grpnav.ep-tree .ep-tnone{padding:8px 12px 8px calc(36px + var(--lv,1) * 16px);font-size:12px;color:rgba(0,0,0,.45)}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-ttog,.tb-root.ep-gcol nav.ep-grpnav.ep-tree a.ep-titem[data-lv="3"],.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tcap,.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tnone,.tb-root.ep-gcol nav.ep-grpnav.ep-tree a.ep-titem::before{display:none!important}
+html body .tb-root.ep-gcol nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem{padding:0!important;justify-content:center;height:40px!important}

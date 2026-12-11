@@ -446,7 +446,7 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
   function play(el){if(!el)return;el.classList.remove("ep-cin");void el.offsetWidth;el.classList.add("ep-cin")}
   document.addEventListener("animationend",function(ev){if(ev.animationName==="epCin"&&ev.target.classList)ev.target.classList.remove("ep-cin")},true);
   function bodies(root){return [].filter.call(root.querySelectorAll(".ep-body,.tb-details-body,.tb-page-body,.ep2-cbody"),function(b){return b.offsetParent&&!(b.parentElement.closest(".ep-body,.tb-details-body,.tb-page-body,.ep2-cbody"))})}
-  function run(){var scr=S.screen,k={view:scr+"|"+S.ver,row:S.ent+"|"+S.row,tab:S.tab+"|"+S.gtab,sub:String(S.sub||""),list:S.ent+"|"+(S.grp||"")+"|"+S.data};
+  function run(){var scr=S.screen,k={view:scr+"|"+S.ver,row:S.ent+"|"+S.row,tab:S.tab+"|"+S.gtab,sub:String(S.sub||""),list:S.ent+"|"+(S.grp||"")+"|"+(S.own||"")+"|"+S.data};
     var root=scr==="panel"?$("#egDrawer"):scr==="page"?$('.eg-screen[data-eg="page"] .eg-pagecard'):null,first=!last.view;
     if(!first&&k.list!==last.list){play($('.eg-screen[data-eg="list"] .ep-tbl')||$('.eg-screen[data-eg="list"] mat-table'))}
     if(!first&&root&&k.view===last.view){
