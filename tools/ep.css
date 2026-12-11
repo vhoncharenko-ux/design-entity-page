@@ -2485,9 +2485,77 @@ nav.ep-grpnav.ep-tree a.ep-titem .mat-icon{display:inline-block!important}
 nav.ep-grpnav.ep-tree .ep-ttog{width:20px;height:20px;flex:0 0 20px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;cursor:pointer}
 nav.ep-grpnav.ep-tree .ep-ttog .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)!important}
 nav.ep-grpnav.ep-tree .ep-ttog:not(.ep-tsp):hover{background:rgba(0,0,0,.08)}
-nav.ep-grpnav.ep-tree a.ep-titem[data-lv]:not([data-lv="0"])::before{content:"";position:absolute;top:0;bottom:0;left:calc(18px + (var(--lv) - 1) * 16px);border-left:1px solid rgba(0,0,0,.12)}
 nav.ep-grpnav.ep-tree a.ep-titem.ep-tcap .t{font-weight:500;color:rgba(0,0,0,.6)}
 nav.ep-grpnav.ep-tree a.ep-titem.ep-tcap{cursor:pointer}
 nav.ep-grpnav.ep-tree .ep-tnone{padding:8px 12px 8px calc(36px + var(--lv,1) * 16px);font-size:12px;color:rgba(0,0,0,.45)}
 .tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-ttog,.tb-root.ep-gcol nav.ep-grpnav.ep-tree a.ep-titem[data-lv="3"],.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tcap,.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tnone,.tb-root.ep-gcol nav.ep-grpnav.ep-tree a.ep-titem::before{display:none!important}
 html body .tb-root.ep-gcol nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem{padding:0!important;justify-content:center;height:40px!important}
+
+/* review 11.12: Hierarchy — indent guides: one line per ancestor level, centred under its chevron (x = 8 + 16·k + 10) */
+nav.ep-grpnav.ep-tree a.ep-titem::before{content:none!important}
+html body nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem:not([data-lv="0"]),nav.ep-grpnav.ep-tree .ep-tnone{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1px,transparent 1px 16px);background-repeat:no-repeat;background-position:17px 0;background-size:calc(var(--lv,1) * 16px) 100%}
+html body .tb-root nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem.ep-titem[data-lv]{border-left:0!important;padding-left:calc(8px + var(--lv,0) * 16px)!important}
+html body nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem.active{background-color:rgba(0,105,92,.08)!important;box-shadow:inset 3px 0 0 var(--tb-primary-500,#00695c)}
+nav.ep-grpnav.ep-tree .ep-tnone{padding:8px 12px 8px calc(8px + var(--lv,1) * 16px + 26px)!important;margin:0!important}
+nav.ep-grpnav.ep-tree .ep-tnores{background:none!important;padding:16px!important;text-align:center}
+/* header: + add, search, Public / Private */
+nav.ep-grpnav.ep-tree{display:flex;flex-direction:column;padding:0!important;overflow:hidden!important}
+nav.ep-grpnav.ep-tree .ep-gtitle{flex:none;padding:6px 4px 2px 16px!important}
+nav.ep-grpnav.ep-tree .ep-tbody{flex:1;min-height:0;overflow:auto;padding:4px 0 72px}
+nav.ep-grpnav.ep-tree .ep-tgadd{width:32px!important;height:32px!important;padding:4px!important}
+nav.ep-grpnav.ep-tree .ep-tgadd .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
+.ep-ttools{flex:none;display:flex;flex-direction:column;gap:8px;padding:4px 12px 8px;border-bottom:1px solid rgba(0,0,0,.08)}
+.ep-tsearch{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 8px;border:1px solid rgba(0,0,0,.16);border-radius:6px;box-sizing:border-box;cursor:text}
+.ep-tsearch:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c}
+.ep-tsearch .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.45)}
+.ep-tsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-tclr{cursor:pointer;display:inline-flex;border-radius:4px}.ep-tclr:hover{background:rgba(0,0,0,.06)}
+.ep-tpv{display:flex;background:rgba(0,0,0,.06);border-radius:6px;padding:2px;gap:2px}
+.ep-tpv button{flex:1;border:0;background:none;border-radius:4px;height:24px;font:500 12px/24px Roboto,sans-serif;color:rgba(0,0,0,.6);cursor:pointer}
+.ep-tpv button.on{background:#fff;color:#00695c;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+nav.ep-grpnav.ep-tree mark{background:rgba(255,193,7,.35);color:inherit;border-radius:2px}
+/* node: public mark, ⋮ on hover / when active, + on the "groups" caption */
+nav.ep-grpnav.ep-tree .ep-tpub{display:inline-flex;flex:none}
+nav.ep-grpnav.ep-tree .ep-tpub .mat-icon{font-size:15px!important;width:15px!important;height:15px!important;color:#00695c!important}
+nav.ep-grpnav.ep-tree .ep-tmore,nav.ep-grpnav.ep-tree .ep-tadd{display:none;flex:none;width:24px;height:24px;align-items:center;justify-content:center;border-radius:4px;margin-right:-6px}
+nav.ep-grpnav.ep-tree .ep-tmore .mat-icon,nav.ep-grpnav.ep-tree .ep-tadd .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.6)!important}
+nav.ep-grpnav.ep-tree .ep-tmore:hover,nav.ep-grpnav.ep-tree .ep-tadd:hover{background:rgba(0,0,0,.08)}
+nav.ep-grpnav.ep-tree a.ep-titem:hover .ep-tmore,nav.ep-grpnav.ep-tree a.ep-titem.active .ep-tmore,nav.ep-grpnav.ep-tree a.ep-titem:hover .ep-tadd{display:inline-flex}
+nav.ep-grpnav.ep-tree a.ep-titem:hover .n,nav.ep-grpnav.ep-tree a.ep-titem.active .n{display:none}
+nav.ep-grpnav.ep-tree a.ep-titem.ep-tcap:hover .n{display:none}
+nav.ep-grpnav.ep-tree a.ep-titem .t{flex:1}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-ttools,.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tgadd,.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tmore,.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tpub,.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tadd{display:none!important}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem{background-image:none!important}
+/* menus and dialogs */
+.ep-gmenu button[disabled]{opacity:.38;pointer-events:none}
+.ep-gmenu button{display:flex;align-items:center;gap:12px}
+.ep-dlg-x{font:400 14px/22px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.ep-dlg .ep-dlg-danger{background:#d12730!important}
+.ep-gsteps{display:flex;align-items:center;gap:12px;margin:-4px 0 4px}
+.ep-gsteps span{display:inline-flex;align-items:center;gap:8px;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.45)}
+.ep-gsteps span b{width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.38);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.ep-gsteps span.on{color:rgba(0,0,0,.87)}.ep-gsteps span.on b,.ep-gsteps span.done b{background:#00695c}
+.ep-gsteps small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.45);margin-left:2px}
+.ep-gsteps i{flex:1;height:1px;background:rgba(0,0,0,.12)}
+.ep-gsel select{flex:1;border:0;outline:0;background:none;font:400 16px/24px Roboto,sans-serif;height:46px;color:rgba(0,0,0,.87)}
+.ep-dlg.ep-dlg-gdet{width:min(860px,calc(100vw - 48px));height:min(680px,calc(100vh - 48px))}
+.ep-dlg-gdet .ep-dlg-body{padding:0 24px 20px;gap:0}
+.ep-gdsub{display:block;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-gdtabs{display:flex;overflow-x:auto;border-bottom:1px solid rgba(0,0,0,.12);margin:0 -24px;padding:0 12px;position:sticky;top:0;background:#fff;z-index:1}
+.ep-gdtabs button{flex:none;border:0;background:none;height:48px;padding:0 14px;font:500 14px/48px Roboto,sans-serif;color:rgba(0,0,0,.6);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.ep-gdtabs button.on{color:#00695c;border-bottom-color:#00695c}
+.ep-gdbody{display:flex;flex-direction:column;gap:16px;padding-top:20px}
+.ep-gdacts{display:flex;flex-wrap:wrap;gap:8px}
+.ep-gdacts .mdc-button{border:1px solid rgba(0,0,0,.2)!important;color:#00695c;background:#fff;height:32px!important;line-height:32px!important;padding:0 12px!important}
+.ep-gdacts .mdc-button .mat-icon{font-size:18px;width:18px;height:18px}
+.ep-gdacts .mdc-button[disabled]{background:#fff!important;opacity:.45}
+.ep-gdmeta{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-gdmeta b{font-weight:500;color:rgba(0,0,0,.87)}
+.ep-gdtbl .h,.ep-gdtbl .r{grid-template-columns:repeat(var(--c,3),minmax(0,1fr))!important}
+.ep-gdtbl .h{font-weight:500!important;color:rgba(0,0,0,.6);background:rgba(0,0,0,.02)}
+.ep-gdtbl .r{border-top:1px solid rgba(0,0,0,.08)}
+.ep-gdtbl .e{padding:24px 16px;text-align:center;color:rgba(0,0,0,.45);font:400 14px/20px Roboto,sans-serif;border-top:1px solid rgba(0,0,0,.08)}
+.ep-gdset{display:flex;flex-direction:column;gap:12px}
+.ep-gdtgl{display:flex;align-items:center;gap:12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-gdtgl .mat-icon{font-size:32px;width:32px;height:32px;color:#00695c}
+.ep-ttools{min-width:0}.ep-tsearch{width:100%;min-width:0}.ep-tsearch input{width:0}
+.ep-dlg-gdet .ep-dlg-body{flex:1;min-height:0}

@@ -2120,3 +2120,103 @@ var favCardWhy=favCard;favCard=function(r){var h=favCardWhy(r);if(!h||(S.pinv||"
   return h.slice(0,ti)+ban+h.slice(ti)};
 /* review 10.12: in H a link to a grouped tab (e.g. "Alarm rules", "Audit logs") opens its group with that sub-tab */
 (function(){var sh=show;show=function(){try{if(V()==="h"&&S.gtab){var L=TABS();if(!L.some(function(g){return g[0]===S.gtab})){var g=L.filter(function(x){return x[1].indexOf(S.gtab)>=0})[0];if(g){S.sub=S.gtab;S.gtab=g[0]}}}}catch(e){}return sh.apply(this,arguments)}})();
+
+/* ===== review 11.12: entity groups in the Hierarchy view — everything the platform's Groups tab does (researched on thingsboard.cloud 11.12):
+   list: search, Add entity group (step 1 Name + Description, step 2 optional Share), row actions Share · Make public / Make private ·
+   Entity group details · Delete ("All" cannot be deleted); group details: Details · Columns · Settings · Actions · Permissions · Attributes ·
+   Latest telemetry · Audit logs · Version control, actions Open · Delete · Share · Make public · Copy Id; inside a group: selection →
+   Change owner · Add to group · Move to group · Remove from group · Delete ===== */
+var GD={};
+function gTitle(o,g){var e=E();return g||("All")}
+function gEntName(){var e=E();return (e.name||e.title).toLowerCase()}
+function gMenuOpen(anchor,kind,o,g){closeMenu();var e=E(),it=[],all=!g;
+  if(kind==="g"){var pub=gPub(o,g);
+    it=[["open_in_new","Open entity group","open"],["settings","Entity group details","det"],"-",["assignment_ind","Share entity group","share"],pub?["reply","Make entity group private","prv"]:["share","Make entity group public","pub"],["content_copy","Copy entity group Id","copy"],"-",["delete","Delete entity group","del",all]]}
+  else if(kind==="c")it=[["open_in_new","Open "+o+"’s "+e.title.toLowerCase(),"open"],["add","Add "+gEntName()+" group for "+o,"add"],["account_circle","Customer details","cust"]];
+  var m=document.createElement("div");m.className="tb-hmenu ep2-menu ep-gmenu";
+  m.innerHTML=it.map(function(x){if(x==="-")return '<div class="tb-hmenu-sep"></div>';return '<button data-gact="'+x[2]+'" data-gk="'+q(kind+"|"+o+"|"+g)+'"'+(x[3]?' disabled title="The All group cannot be deleted"':'')+(x[2]==="del"?' class="ep2-danger"':'')+'>'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("");
+  document.body.appendChild(m);var r=anchor.getBoundingClientRect();m.style.top=Math.min(innerHeight-m.offsetHeight-8,r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+"px"}
+function gSelect(o,g){S.own=o||"";S.grp=g||"";if(o){S.gexp=S.gexp||{};S.gexp["c:"+o]=1}save();show()}
+function gSet(map,o,g,v){S[map]=S[map]||{};S[map][gKey(o,g)]=v;save()}
+function gCustList(){var c={};E().rows.forEach(function(r){if(r.cust)c[r.cust]=1});return Object.keys(c).sort()}
+function gSelectHtml(label,opts,cur,attr){return '<label class="ep-ofield ep-gsel"><span class="l">'+label+'</span><select '+(attr||'')+'>'+opts.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+q(o)+'</option>'}).join("")+'</select></label>'}
+/* Add entity group — 2 steps, as on the platform */
+function dlgGAdd(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";
+  var steps='<div class="ep-gsteps"><span class="'+(d.step===1?'on':'done')+'"><b>1</b>Entity group details</span><i></i><span class="'+(d.step===2?'on':'')+'"><b>2</b>Share entity group<small>Optional</small></span></div>';
+  var body=steps+(d.step===1?dlgField("Name*",d.n||"").replace("<input",'<input data-gf="n" placeholder="Name"')+dlgField("Description",d.desc||"","",1).replace("<textarea",'<textarea data-gf="desc"').replace('rows="6"','rows="3"')+
+      '<div class="ep-dlg-hint">Owner: <b>'+q(ownL)+'</b> · '+(e.name||e.title)+' group</div>':gShareBody(d));
+  var foot=d.step===1?dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Next: Share entity group","gnext")+dlgBtn("Add","gadd",1,!(d.n||"").trim()):
+    dlgBtn("Back","gback")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Add","gadd",1);
+  dlgOpen("Add entity group",body,foot,"ep-dlg-gadd")}
+function gShareBody(d){var cl=gCustList();return '<div class="ep-dlg-sub">Share with</div>'+dlgToggle("gsw",["Customer","All users"],d.sw||"Customer")+
+  ((d.sw||"Customer")==="Customer"?gSelectHtml("Customer*",cl.length?cl:["No customers"],d.cust||cl[0],'data-gf="cust"'):'<div class="ep-dlg-hint">Every user of this tenant gets access</div>')+
+  '<div class="ep-dlg-sub">Permissions</div>'+dlgToggle("gperm",["Read","Write","Other"],d.perm||"Read")+
+  ((d.perm||"Read")==="Other"?gSelectHtml("Role*",["Select a role…","Tenant administrator","Customer user","Read only"],d.role||"Select a role…",'data-gf="role"'):'')}
+function dlgGShare(o,g){GD.sh={o:o,g:g,sw:"Customer",perm:"Read"};gShareDlg()}
+function gShareDlg(){var d=GD.sh;dlgOpen("Share entity group",'<div class="ep-dlg-hint">'+q(gTitle(d.o,d.g))+(d.o?' · '+q(d.o):'')+'</div>'+gShareBody(d),dlgBtn("Cancel","close")+dlgBtn("Share","gsharego",1),"ep-dlg-gshare")}
+function dlgGPub(o,g,mk){GD.pub={o:o,g:g,mk:mk};var n=q(gTitle(o,g));
+  dlgOpen(mk?"Make entity group public?":"Make entity group private?",'<div class="ep-dlg-x">'+(mk?'After the confirmation the entity group <b>'+n+'</b> and all its '+E().title.toLowerCase()+' become public: anyone with the link can see them, without signing in.':'After the confirmation the entity group <b>'+n+'</b> and its '+E().title.toLowerCase()+' are no longer public.')+'</div>',
+    dlgBtn("Cancel","close")+dlgBtn(mk?"Make public":"Make private","gpubgo",1),"ep-dlg-gpub")}
+function dlgGDel(o,g){GD.del={o:o,g:g};dlgOpen("Delete entity group?",'<div class="ep-dlg-x">Be careful: after the confirmation the entity group <b>'+q(g)+'</b> will be deleted. The '+E().title.toLowerCase()+' stay in the All group.</div>',dlgBtn("Cancel","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri ep-dlg-danger" data-dlg="gdelgo"><span class="mdc-button__label">Delete</span></button>',"ep-dlg-gdel")}
+/* Entity group details — the platform shows them in the side panel with these tabs */
+var GTABS=["Details","Columns","Settings","Actions","Permissions","Attributes","Latest telemetry","Audit logs","Version control"];
+function dlgGDet(o,g,tab){GD.det={o:o,g:g,tab:tab||GD.det&&GD.det.g===g&&GD.det.tab||"Details"};var d=GD.det,e=E(),pub=gPub(o,g),body='';
+  var tabs='<nav class="ep-gdtabs">'+GTABS.map(function(t){return '<button class="'+(t===d.tab?'on':'')+'" data-dlgset="gdtab|'+t+'">'+t+'</button>'}).join("")+'</nav>';
+  var tbl=function(h,rows,empty){return '<div class="ep-ftbl ep-gdtbl" style="--c:'+h.length+'"><div class="h">'+h.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div>'+(rows.length?rows.map(function(r){return '<div class="r">'+r.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div>'}).join(""):'<div class="e">'+empty+'</div>')+'</div>'};
+  var sh=(S.gshare||{})[gKey(o,g)];
+  if(d.tab==="Details")body='<div class="ep-gdacts">'+[["open_in_new","Open entity group","gdopen"],["delete","Delete entity group","gddel",!g],["assignment_ind","Share entity group","gdshare"],[pub?"reply":"share",pub?"Make entity group private":"Make entity group public","gdpub"],["content_copy","Copy entity group Id","gdcopy"]].map(function(a){return '<button class="mdc-button mdc-button--outlined" data-dlg="'+a[2]+'"'+(a[3]?' disabled':'')+'>'+mi(a[0])+'<span class="mdc-button__label">'+a[1]+'</span></button>'}).join("")+'</div>'+
+    dlgField("Name*",gTitle(o,g))+(S.ent==="device"?dlgField("Assigned firmware","")+dlgField("Assigned software",""):"")+dlgField("Description","","",1).replace('rows="6"','rows="2"')+
+    '<div class="ep-gdmeta"><span>Owner</span><b>'+(o?q(o)+' (Customer)':'Tenant')+'</b><span>Visibility</span><b>'+(pub?'Public':'Private')+'</b><span>Shared</span><b>'+(sh?q(sh):'No')+'</b></div>';
+  else if(d.tab==="Columns")body=tbl(["#","Column type","Value","Default sort order","Mobile hidden"],e.cols.filter(function(c){return c[0]!=="gr"}).map(function(c,i){return [String(i+1)+".","Entity field",c[1],i===0?"Descending":"None",mi("check_box_outline_blank")]}),"No columns");
+  else if(d.tab==="Settings")body='<div class="ep-gdset">'+[["Group table title",""],["Enable entities search",1],["Enable entities add",1],["Enable entities delete",1],["Enable entities selection",1],["Enable group transfer actions",1],["Display pagination",1],["Enable credentials management",S.ent==="device"?1:-1]].filter(function(x){return x[1]!==-1}).map(function(x){return x[1]===""?dlgField(x[0],""):'<label class="ep-gdtgl">'+mi(x[1]?"toggle_on":"toggle_off")+'<span>'+x[0]+'</span></label>'}).join("")+
+    gSelectHtml("Open entity details on",["On row click","On double click","On click on the details button"],"On row click")+gSelectHtml("Default page size",["10","20","50"],"10")+'</div>';
+  else if(d.tab==="Actions")body=tbl(["Action source","Name","Icon","Type"],[],"No actions found");
+  else if(d.tab==="Permissions")body=tbl(["Role name","User group name","User group owner"],sh?[[q(sh.split(" · ")[1]||"Read"),"All",q(sh.split(" · ")[0])]]:[],"No group permissions found");
+  else if(d.tab==="Attributes")body=tbl(["Last update time","Key","Value"],[],"No attributes found");
+  else if(d.tab==="Latest telemetry")body=tbl(["Last update time","Key","Value"],[],"No telemetry found");
+  else if(d.tab==="Audit logs")body=tbl(["Timestamp","User","Type","Status"],[["2026-12-10 13:02:28","tenant@thingsboard.org","Added","Success"]],"No audit logs found");
+  else body='<div class="ep-dlg-x">Version control is not configured. Set up a repository in Settings › Repository to export this entity group.</div>';
+  dlgOpen(q(gTitle(o,g))+'<small class="ep-gdsub">Entity group details'+(o?' · '+q(o):'')+'</small>',tabs+'<div class="ep-gdbody">'+body+'</div>',dlgBtn("Close","close"),"ep-dlg-gdet")}
+/* bulk actions on selected entities */
+function dlgGTarget(mode){var e=E(),gs=gList(OWN()).map(function(g){return g[0]}).filter(function(g){return g!==S.grp});GD.tg={mode:mode,neu:0};
+  var t={add:"Add to group",move:"Move to group",owner:"Change owner"}[mode],n=$$("#egTable mat-row.eg-rowchk").length;
+  var body=mode==="owner"?gSelectHtml("New owner*",["Tenant"].concat(gCustList()),"Tenant"):dlgToggle("gtgn",["Existing group","New group"],"Existing group")+gSelectHtml("Target "+gEntName()+" group*",gs.length?gs:["No groups"],gs[0]);
+  dlgOpen(t,'<div class="ep-dlg-hint">'+n+' '+(n===1?gEntName():e.title.toLowerCase())+' selected</div>'+body,dlgBtn("Cancel","close")+dlgBtn(mode==="owner"?"Change owner":mode==="add"?"Add":"Move","gtgo",1),"ep-dlg-gtg")}
+/* clicks */
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var m=t.closest("[data-gmenu]");if(m){ev.stopPropagation();ev.preventDefault();var p=m.getAttribute("data-gmenu").split("|");if($(".ep-gmenu")){closeMenu();return}gMenuOpen(m,p[0],p[1],p[2]);return}
+  var a=t.closest("[data-gadd]");if(a){ev.stopPropagation();ev.preventDefault();GD.add={step:1,own:a.getAttribute("data-gadd")||"",n:"",desc:"",sw:"Customer",perm:"Read"};dlgGAdd();return}
+  var v=t.closest("[data-gpv]");if(v){ev.stopPropagation();S.gpv=v.getAttribute("data-gpv");save();show();return}
+  var c=t.closest("[data-gqclr]");if(c){ev.stopPropagation();ev.preventDefault();S.gq="";save();show();return}
+  if(t.closest(".ep-tsearch")){ev.stopPropagation();return}
+  var b=t.closest(".ep-gmenu button[data-gact]");if(b){ev.stopPropagation();var k=b.getAttribute("data-gact"),p2=b.getAttribute("data-gk").split("|"),o=p2[1],g=p2[2];closeMenu();
+    if(k==="open")gSelect(o,g);else if(k==="det")dlgGDet(o,g,"Details");else if(k==="share")dlgGShare(o,g);else if(k==="pub")dlgGPub(o,g,1);else if(k==="prv")dlgGPub(o,g,0);
+    else if(k==="copy"){dlgToast("Entity group Id has been copied to clipboard")}else if(k==="del")dlgGDel(o,g);
+    else if(k==="add"){GD.add={step:1,own:o,n:"",desc:"",sw:"Customer",perm:"Read"};dlgGAdd()}else if(k==="cust")dlgToast("Prototype: opens the customer’s details");return}
+  if(!t.closest(".ep-gmenu")&&$(".ep-gmenu"))closeMenu()},true);
+document.addEventListener("input",function(ev){var t=ev.target;if(t.matches&&t.matches("input[data-gq]")){S.gq=t.value;save();var nav=$("#epGrpNav .ep-tbody");if(nav)nav.innerHTML=treeNav(E());var lab=t.closest(".ep-tsearch");if(lab&&!!S.gq!==!!lab.querySelector(".ep-tclr"))lab.insertAdjacentHTML("beforeend",S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')}
+  var f=t.closest&&t.closest(".ep-dlg [data-gf]");if(f&&GD.add&&$(".ep-dlg-gadd")){GD.add[f.getAttribute("data-gf")]=f.value;var ab=$('.ep-dlg-gadd [data-dlg="gadd"]');if(ab&&GD.add.step===1)ab.disabled=!(GD.add.n||"").trim()}
+  if(f&&GD.sh&&$(".ep-dlg-gshare"))GD.sh[f.getAttribute("data-gf")]=f.value},true);
+document.addEventListener("change",function(ev){var f=ev.target.closest&&ev.target.closest(".ep-dlg select[data-gf]");if(!f)return;var d=$(".ep-dlg-gadd")?GD.add:$(".ep-dlg-gshare")?GD.sh:null;if(d)d[f.getAttribute("data-gf")]=f.value},true);
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&ev.target.matches&&ev.target.matches("input[data-gq]")&&S.gq){S.gq="";save();show()}});
+document.addEventListener("click",function(ev){var bd=ev.target.closest&&ev.target.closest(".ep-dlg-bd");if(!bd)return;
+  var s=ev.target.closest("[data-dlgset]");if(s){var p=s.getAttribute("data-dlgset").split("|"),d=$(".ep-dlg-gadd")?GD.add:GD.sh;
+    if(p[0]==="gsw"&&d){d.sw=p[1];$(".ep-dlg-gadd")?dlgGAdd():gShareDlg()}else if(p[0]==="gperm"&&d){d.perm=p[1];$(".ep-dlg-gadd")?dlgGAdd():gShareDlg()}
+    else if(p[0]==="gdtab"){dlgGDet(GD.det.o,GD.det.g,p[1])}else if(p[0]==="gtgn"){GD.tg.neu=p[1]==="New group";var x=$(".ep-dlg-gtg .ep-gsel");if(x)x.outerHTML=GD.tg.neu?dlgField("New group name*",""):gSelectHtml("Target "+gEntName()+" group*",gList(OWN()).map(function(g){return g[0]}).filter(function(g){return g!==S.grp}),"");$$(".ep-dlg-gtg .ep-tgl button").forEach(function(b){b.classList.toggle("on",b.textContent===p[1])})}
+    return}
+  var b=ev.target.closest("[data-dlg]");if(!b)return;var k=b.getAttribute("data-dlg");
+  if(k==="gnext"){GD.add.step=2;dlgGAdd()}else if(k==="gback"){GD.add.step=1;dlgGAdd()}
+  else if(k==="gadd"){var d=GD.add,n=(d.n||"").trim();if(!n){GD.add.step=1;dlgGAdd();return}S.ugroups=(S.ugroups||[]).concat([{ent:S.ent,own:d.own,n:n,desc:d.desc}]);if(d.step===2)gSet("gshare",d.own,n,((d.sw||"Customer")==="Customer"?(d.cust||gCustList()[0]||"Customer"):"All users")+" · "+(d.perm||"Read"));
+    if(S.gdel)delete S.gdel[gKey(d.own,n)];S.gexp=S.gexp||{};S.gexp[d.own?"c:"+d.own:"tg"]=1;dlgClose();gSelect(d.own,n);dlgToast("Entity group “"+n+"” created")}
+  else if(k==="gsharego"){var h=GD.sh;gSet("gshare",h.o,h.g,((h.sw||"Customer")==="Customer"?(h.cust||gCustList()[0]||"Customer"):"All users")+" · "+(h.perm||"Read"));dlgClose();dlgToast("Entity group shared")}
+  else if(k==="gpubgo"){var u=GD.pub;gSet("gpub",u.o,u.g,u.mk?1:0);dlgClose();show();dlgToast(u.mk?"Entity group is public":"Entity group is private")}
+  else if(k==="gdelgo"){var x=GD.del;gSet("gdel",x.o,x.g,1);S.ugroups=(S.ugroups||[]).filter(function(u){return !(u.ent===S.ent&&(u.own||"")===(x.o||"")&&u.n===x.g)});if(S.grp===x.g&&(S.own||"")===(x.o||""))S.grp="";dlgClose();save();show();dlgToast("Entity group deleted")}
+  else if(k==="gdopen"){var o=GD.det;dlgClose();gSelect(o.o,o.g)}else if(k==="gddel"){dlgGDel(GD.det.o,GD.det.g)}else if(k==="gdshare"){dlgGShare(GD.det.o,GD.det.g)}else if(k==="gdpub"){dlgGPub(GD.det.o,GD.det.g,!gPub(GD.det.o,GD.det.g))}else if(k==="gdcopy"){dlgToast("Entity group Id has been copied to clipboard")}
+  else if(k==="gtgo"){var m=GD.tg.mode;dlgClose();dlgToast(m==="owner"?"Prototype: owner changed":m==="add"?"Prototype: added to the group":"Prototype: moved to the group")}},true);
+/* selection bar: the platform's group actions (Change owner · Add to group · Move / Remove — only inside a group · Delete) */
+var selBarG0=selBar;selBar=function(){selBarG0();var bar=$(".ep-selbar");if(!bar||!hasGroups()||!NEW())return;if(bar.querySelector("[data-gbulk]"))return;
+  var ib=function(ic,t,k){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-gbulk="'+k+'" title="'+t+'">'+mi(ic)+'</button>'};
+  var del=bar.querySelector('[title="Delete selected"]');var h=ib("assignment_ind","Change owner","owner")+ib("add_circle","Add to group","add")+(S.grp?ib("swap_vertical_circle","Move to group","move")+ib("remove_circle","Remove from group","rm"):"");
+  if(del)del.insertAdjacentHTML("beforebegin",h);else bar.insertAdjacentHTML("beforeend",h)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gbulk]");if(!b)return;ev.stopPropagation();var k=b.getAttribute("data-gbulk");
+  if(k==="rm"){dlgToast("Prototype: removed from “"+S.grp+"”");return}dlgGTarget(k)},true);

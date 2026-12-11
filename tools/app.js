@@ -92,30 +92,50 @@ function OWN(){return GV()==="tree"&&hasGroups()?(S.own||""):""}
 function inSel(r){if(!hasGroups())return true;var o=OWN();if(o&&r.cust!==o)return false;return !S.grp||(r.gr||[]).indexOf(S.grp)>=0}
 function selLabel(){var o=OWN();return o?(S.grp?o+" · "+S.grp:o):S.grp}
 function gExp(k){S.gexp=S.gexp||{};return S.gexp[k]===undefined?(k==="root"||k==="cust"||k==="tg"):!!S.gexp[k]}
+/* review 11.12: Hierarchy as on the platform — search, add group, per-node ⋮ actions (details, share, public / private, copy Id, delete), Public / Private filter */
+var GPUB0=["Smart parking","Street lighting","LoRaWAN"]; /* tenant groups that start public (demo) */
+function gKey(o,g){return (o||"")+"|"+(g||"")}
+function gPub(o,g){var m=S.gpub||{},k=gKey(o,g);return k in m?!!m[k]:(!o&&GPUB0.indexOf(g)>=0)}
+function gDel(o,g){return !!(S.gdel||{})[gKey(o,g)]}
+function gList(o){var e=E(),c={};e.rows.forEach(function(r){if(o&&r.cust!==o)return;(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});
+  (S.ugroups||[]).forEach(function(u){if(u.ent===S.ent&&(u.own||"")===(o||"")&&!(u.n in c))c[u.n]=0});
+  return Object.keys(c).filter(function(g){return !gDel(o,g)}).sort(function(a,b){return a.localeCompare(b)}).map(function(g){return [g,c[g]]})}
 function treeNav(e){var rows=e.rows,cs={};rows.forEach(function(r){if(r.cust)cs[r.cust]=(cs[r.cust]||0)+1});var cl=Object.keys(cs).sort();if(S.own&&!cs[S.own])S.own="";
-  var gof=function(o){var c={};rows.forEach(function(r){if(o&&r.cust!==o)return;(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})};
-  var node=function(lv,o,g,label,n,ic,key){var on=(S.own||"")===o&&(S.grp||"")===g,ex=key&&gExp(key);
-    return '<a class="ep-gitem ep-titem'+(on?' active':'')+'" data-lv="'+lv+'" style="--lv:'+lv+'" data-grp="'+q(g)+'" data-own="'+q(o)+'" title="'+q(label+" · "+n)+'">'+(key?'<span class="ep-ttog" data-gexp="'+q(key)+'">'+mi(ex?"expand_more":"chevron_right")+'</span>':'<span class="ep-ttog ep-tsp"></span>')+mi(ic)+'<span class="ep-gcnt">'+n+'</span><span class="t">'+q(label)+'</span><span class="n">'+n+'</span></a>'};
-  var h=node(0,"","","All "+e.title.toLowerCase(),rows.length,"account_tree","root");
-  var cap=function(label,n,ic,key){return node(1,"__"+key,"",label,n,ic,key).replace('class="ep-gitem ep-titem','class="ep-gitem ep-titem ep-tcap').replace(/data-grp="[^"]*" /,'').replace('data-own=','data-cap="'+key+'" data-own=')};
-  if(gExp("root")){var tg=gof("");h+=cap((e.name||e.title)+" groups",tg.length,"folder","tg");
-    if(gExp("tg"))h+=tg.length?tg.map(function(g){return node(2,"",g[0],g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone ep-tnone" style="--lv:2">No groups yet</div>';
-    if(cl.length){h+=cap("Customers",cl.length,"supervisor_account","cust");
-      if(gExp("cust"))cl.forEach(function(c){var k="c:"+c;h+=node(2,c,"",c,cs[c],"account_circle",k);if(gExp(k)){var g2=gof(c);h+=g2.length?g2.map(function(g){return node(3,c,g[0],g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone ep-tnone" style="--lv:3">No groups</div>'}})}}
+  var qq=(S.gq||"").trim().toLowerCase(),pv=S.gpv||"all",srch=!!qq;
+  var hit=function(t){return !qq||String(t).toLowerCase().indexOf(qq)>=0};
+  var pass=function(o,g){return (pv==="all"||(pv==="pub")===gPub(o,g))};
+  var gof=function(o,all){return gList(o).filter(function(g){return pass(o,g[0])&&(all||hit(g[0]))})};
+  var mk=function(H,t){if(!qq)return q(t);var i=String(t).toLowerCase().indexOf(qq);return i<0?q(t):q(t.slice(0,i))+'<mark>'+q(t.slice(i,i+qq.length))+'</mark>'+q(t.slice(i+qq.length))};
+  var node=function(lv,o,g,label,n,ic,key,kind){var on=(S.own||"")===o&&(S.grp||"")===g,ex=key&&(srch||gExp(key)),pub=kind==="g"&&gPub(o,g);
+    return '<a class="ep-gitem ep-titem'+(on?' active':'')+'" data-lv="'+lv+'" style="--lv:'+lv+'" data-grp="'+q(g)+'" data-own="'+q(o)+'" title="'+q(label+" · "+n+(pub?" · Public":""))+'">'+(key?'<span class="ep-ttog" data-gexp="'+q(key)+'">'+mi(ex?"expand_more":"chevron_right")+'</span>':'<span class="ep-ttog ep-tsp"></span>')+mi(ic)+'<span class="ep-gcnt">'+n+'</span><span class="t">'+mk(0,label)+'</span>'+(pub?'<span class="ep-tpub" title="Public">'+mi("public")+'</span>':'')+'<span class="n">'+n+'</span>'+(kind?'<span class="ep-tmore" data-gmenu="'+kind+'|'+q(o)+'|'+q(g)+'" title="More actions">'+mi("more_vert")+'</span>':'')+'</a>'};
+  var cap=function(label,n,ic,key,add){return node(1,"__"+key,"",label,n,ic,key).replace('class="ep-gitem ep-titem','class="ep-gitem ep-titem ep-tcap').replace(/data-grp="[^"]*" /,'').replace('data-own=','data-cap="'+key+'" data-own=').replace('<span class="n">',add?'<span class="ep-tadd" data-gadd="'+q(add)+'" title="Add entity group">'+mi("add")+'</span><span class="n">':'<span class="n">')};
+  var none=function(lv,t){return '<div class="ep-gnone ep-tnone" style="--lv:'+lv+'">'+t+'</div>'};
+  var h=node(0,"","","All "+e.title.toLowerCase(),rows.length,"account_tree","root","g");
+  if(srch||gExp("root")){var tg=gof("");
+    if(!srch||tg.length){h+=cap((e.name||e.title)+" groups",tg.length,"folder","tg","");
+      if(srch||gExp("tg"))h+=tg.length?tg.map(function(g){return node(2,"",g[0],g[0],g[1],"folder_open",null,"g")}).join(""):none(2,pv==="all"?"No groups yet":"No "+(pv==="pub"?"public":"private")+" groups")}
+    var cv=cl.filter(function(c){return pv!=="all"?gof(c,srch&&hit(c)).length>0:(!srch||hit(c)||gof(c).length)});
+    if(cv.length){h+=cap("Customers",cv.length,"supervisor_account","cust");
+      if(srch||gExp("cust"))cv.forEach(function(c){var k="c:"+c,g2=gof(c,srch&&hit(c));h+=node(2,c,"",c,cs[c],"account_circle",k,"c");if(srch||gExp(k)){h+=g2.length?g2.map(function(g){return node(3,c,g[0],g[0],g[1],"folder_open",null,"g")}).join(""):none(3,pv==="all"?"No groups":"No "+(pv==="pub"?"public":"private")+" groups")}})}
+    if(srch&&!tg.length&&!cv.length)h+='<div class="ep-gnone ep-tnone ep-tnores">No groups match “'+q(S.gq)+'”</div>'}
   return h}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
 function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=hasGroupCol();$(".tb-root").classList.toggle("ep-hasgrp",on);$(".tb-root").classList.toggle("ep-gcol",on&&!!S.gcol);
   if(!on){if(el)el.remove();if(!hasGroups())S.grp="";return}
-  var gs=groupsOf();if(S.grp&&!gs.some(function(g){return g[0]===S.grp}))S.grp="";
+  var gs=GV()==="tree"?gList(OWN()):groupsOf();if(S.grp&&!gs.some(function(g){return g[0]===S.grp}))S.grp="";
   if(!el){el=document.createElement("nav");el.id="epGrpNav";el.className="ep-grpnav";scr.insertBefore(el,scr.firstChild)}
   var e=E(),it=function(g,n,ic){return '<a class="ep-gitem'+((S.grp||"")===g?' active':'')+'" data-grp="'+q(g)+'" title="'+q((g||"All")+" · "+n)+'">'+mi(ic)+'<span class="ep-gcnt">'+n+'</span><span class="t">'+(g||"All")+'</span><span class="n">'+n+'</span></a>'};
   /* review 01.12: the group column can be collapsed to a rail (←| / |→), as Grafana's outline */
   var tg='<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtoggle" data-gcol="1" title="'+(S.gcol?'Expand groups':'Collapse groups')+'">'+mi(S.gcol?"last_page":"first_page")+'</button>';
-  if(GV()==="tree"){el.classList.add("ep-tree");el.innerHTML='<div class="ep-gtitle"><span class="t">Hierarchy</span>'+tg+'</div>'+treeNav(e);
+  if(GV()==="tree"){el.classList.add("ep-tree");var pv=S.gpv||"all";
+    el.innerHTML='<div class="ep-gtitle"><span class="t">Hierarchy</span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add entity group">'+mi("add")+'</button>'+tg+'</div>'+
+      '<div class="ep-ttools"><label class="ep-tsearch">'+mi("search")+'<input data-gq="1" placeholder="Search groups" value="'+q(S.gq||"")+'" autocomplete="off">'+(S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')+'</label>'+
+      '<div class="ep-tpv" role="tablist" title="Show groups by visibility">'+[["all","All"],["pub","Public"],["prv","Private"]].map(function(x){return '<button class="'+(pv===x[0]?'on':'')+'" data-gpv="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div></div>'+
+      '<div class="ep-tbody">'+treeNav(e)+'</div>';
     requestAnimationFrame(function(){var ac=el.querySelector(".ep-titem.active");if(!ac)return;var nr=el.getBoundingClientRect(),ar=ac.getBoundingClientRect();if(ar.top<nr.top+52)el.scrollTop-=nr.top+52-ar.top;else if(ar.bottom>nr.bottom-80)el.scrollTop+=ar.bottom-nr.bottom+80});return} /* the picked node stays in view */el.classList.remove("ep-tree");
   el.innerHTML='<div class="ep-gtitle"><span class="t">Groups</span>'+tg+'</div>'+it("",e.rows.length,"list")+'<div class="ep-gsep"></div>'+(gs.length?gs.map(function(g){return it(g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone">No groups yet</div>')}
 document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest("[data-gcol]");if(!c)return;ev.stopPropagation();S.gcol=S.gcol?0:1;save();show();setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},50)},true);
-document.addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest("[data-gexp]");if(x){ev.stopPropagation();ev.preventDefault();var k=x.getAttribute("data-gexp");S.gexp=S.gexp||{};S.gexp[k]=gExp(k)?0:1;save();show();return}
+document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("[data-gmenu],[data-gadd],[data-gpv],[data-gqclr],.ep-tsearch"))return;var x=ev.target.closest&&ev.target.closest("[data-gexp]");if(x){ev.stopPropagation();ev.preventDefault();var k=x.getAttribute("data-gexp");S.gexp=S.gexp||{};S.gexp[k]=gExp(k)?0:1;save();show();return}
   var c=ev.target.closest&&ev.target.closest(".ep-tcap");if(c){ev.stopPropagation();var ck=c.getAttribute("data-cap");S.gexp=S.gexp||{};S.gexp[ck]=gExp(ck)?0:1;save();show();return}
   var g=ev.target.closest&&ev.target.closest("[data-grp]");if(!g)return;ev.stopPropagation();closeMenu();S.grp=g.getAttribute("data-grp");S.own=g.getAttribute("data-own")||"";if(S.own){S.gexp=S.gexp||{};S.gexp["c:"+S.own]=1}save();show()},true);
 function routerTabs(){var e=E(),nav=$("nav.tb-router-tabs");grpNav();
