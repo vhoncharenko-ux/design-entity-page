@@ -2354,3 +2354,15 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!G
   if(d.menu&&!t.closest(".ep-accmenu")){keep();d.menu=null;dlgGAdd()}},true);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-gadd [data-dlg="gadd"]');if(!b||!GD.add)return;var d=GD.add,n=(d.n||"").trim();
   if(n&&d.share&&d.cust)gSet("gshare",d.own,n,d.cust+" · "+(d.allUsers!==false?"All users":d.ugroup)+" · "+(d.perm==="Other"?d.role:(d.perm||"Read")))},true);
+/* 14.12 review: the Add entity group form as table rows — label on the left, input on the right, full-width dividers (like Details) */
+dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;d.pub=false;gAccSync(d);
+  var ok=(d.n||"").trim()&&(!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role)));
+  var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'};
+  var acc=gAccRow(d).replace('<div class="ep-dlg-sub">General access</div>','');
+  var body='<div class="ep-gform">'+
+    row("Name*",'<input class="ep-gfin" data-gf="n" placeholder="Group name" value="'+q(d.n||"")+'" spellcheck="false">')+
+    row("Description",'<textarea class="ep-gfin" data-gf="desc" rows="2" placeholder="Optional" spellcheck="false">'+q(d.desc||"")+'</textarea>')+
+    row("General access",acc,"acc")+
+    (d.share&&d.perm==="Other"?row("Role*",gSelectHtml("",["Select a role…"].concat(GROLES),d.role||"Select a role…",'data-gf="role"').replace('<span class="l"></span>','')):'')+
+    row("Owner",'<span class="ep-gfro">'+q(ownL)+' · '+(e.name||e.title)+' group</span>')+'</div>';
+  dlgOpen("Add entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","gadd",1,!ok),"ep-dlg-gadd ep-dlg-gform")};

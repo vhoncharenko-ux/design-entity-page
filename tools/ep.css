@@ -2825,3 +2825,22 @@ span.ep-accsub2{display:block}
 .ep-acclab .ep-acctrg.box{height:40px!important}
 .ep-acclab .ep-acctrg.box.on+*,.ep-acclab:has(.ep-acctrg.on) .ep-acclabt{color:#00695c}
 .ep-accrt{padding-top:6px}
+/* Add entity group as rows */
+.ep-dlg-gform .ep-dlg-body{padding:0!important;gap:0!important}
+.ep-gform{display:flex;flex-direction:column}
+.ep-gfr{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid rgba(0,0,0,.08);min-height:64px;box-sizing:border-box}
+.ep-gfr>.k{flex:0 0 140px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-gfr>.v{flex:1;min-width:0;position:relative}
+.ep-gfr:has(textarea){align-items:flex-start}.ep-gfr:has(textarea)>.k{padding-top:10px}
+.ep-gfin{width:100%;box-sizing:border-box;border:1px solid rgba(0,0,0,.24);border-radius:4px;padding:9px 12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);outline:none;background:#fff;resize:vertical}
+.ep-gfin:hover{border-color:rgba(0,0,0,.54)}.ep-gfin:focus{border-color:#00695c;box-shadow:0 0 0 1px #00695c inset}
+.ep-gfin::placeholder{color:rgba(0,0,0,.38)}
+.ep-gfr .ep-ofield{min-height:40px;margin:0}.ep-gfr .ep-ofield>.l:empty{display:none}
+.ep-gfr.acc .ep-accwrap{margin:0}.ep-gfr.acc .ep-accrow2{padding:0}
+.ep-gfro{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-gfr:last-child{border-bottom:0}
+.ep-gfr.acc .ep-accrow2{flex-wrap:wrap;row-gap:12px}
+.ep-gfr.acc .ep-acctx2{flex:1 0 auto}
+.ep-gfr.acc small.ep-accsub2{white-space:nowrap}
+.ep-gfr .ep-ofield select{height:38px;font-size:14px}
+.ep-gfr .ep-ofield{border-color:rgba(0,0,0,.24)}.ep-gfr .ep-ofield select{padding-left:0}

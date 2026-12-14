@@ -11404,6 +11404,25 @@ span.ep-accsub2{display:block}
 .ep-acclab .ep-acctrg.box{height:40px!important}
 .ep-acclab .ep-acctrg.box.on+*,.ep-acclab:has(.ep-acctrg.on) .ep-acclabt{color:#00695c}
 .ep-accrt{padding-top:6px}
+/* Add entity group as rows */
+.ep-dlg-gform .ep-dlg-body{padding:0!important;gap:0!important}
+.ep-gform{display:flex;flex-direction:column}
+.ep-gfr{display:flex;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid rgba(0,0,0,.08);min-height:64px;box-sizing:border-box}
+.ep-gfr>.k{flex:0 0 140px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-gfr>.v{flex:1;min-width:0;position:relative}
+.ep-gfr:has(textarea){align-items:flex-start}.ep-gfr:has(textarea)>.k{padding-top:10px}
+.ep-gfin{width:100%;box-sizing:border-box;border:1px solid rgba(0,0,0,.24);border-radius:4px;padding:9px 12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);outline:none;background:#fff;resize:vertical}
+.ep-gfin:hover{border-color:rgba(0,0,0,.54)}.ep-gfin:focus{border-color:#00695c;box-shadow:0 0 0 1px #00695c inset}
+.ep-gfin::placeholder{color:rgba(0,0,0,.38)}
+.ep-gfr .ep-ofield{min-height:40px;margin:0}.ep-gfr .ep-ofield>.l:empty{display:none}
+.ep-gfr.acc .ep-accwrap{margin:0}.ep-gfr.acc .ep-accrow2{padding:0}
+.ep-gfro{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-gfr:last-child{border-bottom:0}
+.ep-gfr.acc .ep-accrow2{flex-wrap:wrap;row-gap:12px}
+.ep-gfr.acc .ep-acctx2{flex:1 0 auto}
+.ep-gfr.acc small.ep-accsub2{white-space:nowrap}
+.ep-gfr .ep-ofield select{height:38px;font-size:14px}
+.ep-gfr .ep-ofield{border-color:rgba(0,0,0,.24)}.ep-gfr .ep-ofield select{padding-left:0}
 </style>
 </head>
 <body>
@@ -14642,6 +14661,18 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!G
   if(d.menu&&!t.closest(".ep-accmenu")){keep();d.menu=null;dlgGAdd()}},true);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-gadd [data-dlg="gadd"]');if(!b||!GD.add)return;var d=GD.add,n=(d.n||"").trim();
   if(n&&d.share&&d.cust)gSet("gshare",d.own,n,d.cust+" · "+(d.allUsers!==false?"All users":d.ugroup)+" · "+(d.perm==="Other"?d.role:(d.perm||"Read")))},true);
+/* 14.12 review: the Add entity group form as table rows — label on the left, input on the right, full-width dividers (like Details) */
+dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;d.pub=false;gAccSync(d);
+  var ok=(d.n||"").trim()&&(!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role)));
+  var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'};
+  var acc=gAccRow(d).replace('<div class="ep-dlg-sub">General access</div>','');
+  var body='<div class="ep-gform">'+
+    row("Name*",'<input class="ep-gfin" data-gf="n" placeholder="Group name" value="'+q(d.n||"")+'" spellcheck="false">')+
+    row("Description",'<textarea class="ep-gfin" data-gf="desc" rows="2" placeholder="Optional" spellcheck="false">'+q(d.desc||"")+'</textarea>')+
+    row("General access",acc,"acc")+
+    (d.share&&d.perm==="Other"?row("Role*",gSelectHtml("",["Select a role…"].concat(GROLES),d.role||"Select a role…",'data-gf="role"').replace('<span class="l"></span>','')):'')+
+    row("Owner",'<span class="ep-gfro">'+q(ownL)+' · '+(e.name||e.title)+' group</span>')+'</div>';
+  dlgOpen("Add entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","gadd",1,!ok),"ep-dlg-gadd ep-dlg-gform")};
 
 
 /* ================================================================
