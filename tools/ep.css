@@ -2575,3 +2575,11 @@ html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]) .n,html 
 html body .tb-root nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem.ep-titem[data-lv]{padding-left:16px!important;gap:10px!important}
 nav.ep-grpnav.ep-tree .ep-tsep{margin:4px 16px!important}
 nav.ep-grpnav.ep-tree .ep-tnone{padding:8px 16px!important;background:none!important}
+/* review 14.12: search takes the title's place; no folder / root icons in the expanded column (the rail keeps them) */
+nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{display:flex;align-items:center;gap:8px;padding:12px 8px 8px 12px!important;min-height:0!important}
+nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch .ep-tsearch{flex:1;min-width:0;height:32px}
+nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch .ep-tgadd{margin-right:0}
+nav.ep-grpnav.ep-tree .ep-ttools{padding-top:0!important}
+.tb-root:not(.ep-gcol) nav.ep-grpnav.ep-tree a.ep-titem > .mat-icon{display:none!important}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{justify-content:center;padding:6px 0!important}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-gtitle .ep-tsearch{display:none!important}

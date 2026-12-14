@@ -11154,6 +11154,14 @@ html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]) .n,html 
 html body .tb-root nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem.ep-titem[data-lv]{padding-left:16px!important;gap:10px!important}
 nav.ep-grpnav.ep-tree .ep-tsep{margin:4px 16px!important}
 nav.ep-grpnav.ep-tree .ep-tnone{padding:8px 16px!important;background:none!important}
+/* review 14.12: search takes the title's place; no folder / root icons in the expanded column (the rail keeps them) */
+nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{display:flex;align-items:center;gap:8px;padding:12px 8px 8px 12px!important;min-height:0!important}
+nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch .ep-tsearch{flex:1;min-width:0;height:32px}
+nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch .ep-tgadd{margin-right:0}
+nav.ep-grpnav.ep-tree .ep-ttools{padding-top:0!important}
+.tb-root:not(.ep-gcol) nav.ep-grpnav.ep-tree a.ep-titem > .mat-icon{display:none!important}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{justify-content:center;padding:6px 0!important}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-gtitle .ep-tsearch{display:none!important}
 </style>
 </head>
 <body>
@@ -11898,9 +11906,8 @@ function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=h
   /* review 01.12: the group column can be collapsed to a rail (←| / |→), as Grafana's outline */
   var tg='<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtoggle" data-gcol="1" title="'+(S.gcol?'Expand groups':'Collapse groups')+'">'+mi(S.gcol?"last_page":"first_page")+'</button>';
   if(GV()==="tree"){el.classList.add("ep-tree");var pv=S.gpv||"all";
-    el.innerHTML='<div class="ep-gtitle"><span class="t">Groups</span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add '+(E().name||"entity").toLowerCase()+' group">'+mi("create_new_folder")+'</button>'+tg+'</div>'+
-      '<div class="ep-ttools"><label class="ep-tsearch">'+mi("search")+'<input data-gq="1" placeholder="Search groups" value="'+q(S.gq||"")+'" autocomplete="off">'+(S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')+'</label>'+
-      '<div class="ep-tpv" role="tablist" title="Show groups by visibility">'+[["all","All"],["pub","Public"],["prv","Private"]].map(function(x){return '<button class="'+(pv===x[0]?'on':'')+'" data-gpv="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div></div>'+
+    el.innerHTML='<div class="ep-gtitle ep-tgsearch"><label class="ep-tsearch">'+mi("search")+'<input data-gq="1" placeholder="Search" value="'+q(S.gq||"")+'" autocomplete="off">'+(S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')+'</label><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add '+(E().name||"entity").toLowerCase()+' group">'+mi("create_new_folder")+'</button>'+tg+'</div>'+
+      '<div class="ep-ttools"><div class="ep-tpv" role="tablist" title="Show groups by visibility">'+[["all","All"],["pub","Public"],["prv","Private"]].map(function(x){return '<button class="'+(pv===x[0]?'on':'')+'" data-gpv="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div></div>'+
       '<div class="ep-tbody">'+treeNav(e)+'</div>';
     requestAnimationFrame(function(){var ac=el.querySelector(".ep-titem.active");if(!ac)return;var nr=el.getBoundingClientRect(),ar=ac.getBoundingClientRect();if(ar.top<nr.top+52)el.scrollTop-=nr.top+52-ar.top;else if(ar.bottom>nr.bottom-80)el.scrollTop+=ar.bottom-nr.bottom+80});return} /* the picked node stays in view */el.classList.remove("ep-tree");
   el.innerHTML='<div class="ep-gtitle"><span class="t">Groups</span>'+tg+'</div>'+it("",e.rows.length,"list")+'<div class="ep-gsep"></div>'+(gs.length?gs.map(function(g){return it(g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone">No groups yet</div>')}
