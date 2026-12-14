@@ -2505,10 +2505,10 @@ nav.ep-grpnav.ep-tree .ep-tbody{flex:1;min-height:0;overflow:auto;padding:4px 0 
 nav.ep-grpnav.ep-tree .ep-tgadd{width:32px!important;height:32px!important;padding:4px!important}
 nav.ep-grpnav.ep-tree .ep-tgadd .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
 .ep-ttools{flex:none;display:flex;flex-direction:column;gap:8px;padding:4px 12px 8px;border-bottom:1px solid rgba(0,0,0,.08)}
-.ep-tsearch{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 8px;border:1px solid rgba(0,0,0,.16);border-radius:6px;box-sizing:border-box;cursor:text}
-.ep-tsearch:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c}
-.ep-tsearch .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.45)}
-.ep-tsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+nav.ep-grpnav.ep-tree .ep-tsearch{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 8px;border:1px solid rgba(0,0,0,.16);border-radius:6px;box-sizing:border-box;cursor:text}
+nav.ep-grpnav.ep-tree .ep-tsearch:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c}
+nav.ep-grpnav.ep-tree .ep-tsearch .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.45)}
+nav.ep-grpnav.ep-tree .ep-tsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .ep-tclr{cursor:pointer;display:inline-flex;border-radius:4px}.ep-tclr:hover{background:rgba(0,0,0,.06)}
 .ep-tpv{display:flex;background:rgba(0,0,0,.06);border-radius:6px;padding:2px;gap:2px}
 .ep-tpv button{flex:1;border:0;background:none;border-radius:4px;height:24px;font:500 12px/24px Roboto,sans-serif;color:rgba(0,0,0,.6);cursor:pointer}
@@ -2557,7 +2557,7 @@ nav.ep-grpnav.ep-tree a.ep-titem .t{flex:1}
 .ep-gdset{display:flex;flex-direction:column;gap:12px}
 .ep-gdtgl{display:flex;align-items:center;gap:12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .ep-gdtgl .mat-icon{font-size:32px;width:32px;height:32px;color:#00695c}
-.ep-ttools{min-width:0}.ep-tsearch{width:100%;min-width:0}.ep-tsearch input{width:0}
+.ep-ttools{min-width:0}nav.ep-grpnav.ep-tree .ep-tsearch{width:100%;min-width:0}nav.ep-grpnav.ep-tree .ep-tsearch input{width:0}
 .ep-dlg-gdet .ep-dlg-body{flex:1;min-height:0}
 .ep-gtbm button{display:flex;align-items:center;gap:12px}.ep-gtbm-h{padding:8px 16px 4px;font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* review 14.12: the Hierarchy "+" is the same accent button as "+ Add …" in the list toolbar */
@@ -2587,3 +2587,7 @@ nav.ep-grpnav.ep-tree .ep-ttools{padding-top:0!important}
 html body nav.ep-grpnav.ep-tree a.ep-titem .t{flex:0 1 auto!important;min-width:0}
 html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tpub{margin-left:-4px}
 html body nav.ep-grpnav.ep-tree a.ep-titem .n,html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tmore{margin-left:auto}
+/* review 14.12: dividers between groups */
+html body nav.ep-grpnav.ep-tree a.ep-titem{position:relative}
+html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""])::after{content:"";position:absolute;left:16px;right:16px;bottom:0;border-bottom:1px solid rgba(0,0,0,.08);pointer-events:none}
+html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]):last-of-type::after{display:none}

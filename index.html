@@ -11084,10 +11084,10 @@ nav.ep-grpnav.ep-tree .ep-tbody{flex:1;min-height:0;overflow:auto;padding:4px 0 
 nav.ep-grpnav.ep-tree .ep-tgadd{width:32px!important;height:32px!important;padding:4px!important}
 nav.ep-grpnav.ep-tree .ep-tgadd .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
 .ep-ttools{flex:none;display:flex;flex-direction:column;gap:8px;padding:4px 12px 8px;border-bottom:1px solid rgba(0,0,0,.08)}
-.ep-tsearch{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 8px;border:1px solid rgba(0,0,0,.16);border-radius:6px;box-sizing:border-box;cursor:text}
-.ep-tsearch:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c}
-.ep-tsearch .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.45)}
-.ep-tsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+nav.ep-grpnav.ep-tree .ep-tsearch{display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 8px;border:1px solid rgba(0,0,0,.16);border-radius:6px;box-sizing:border-box;cursor:text}
+nav.ep-grpnav.ep-tree .ep-tsearch:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c}
+nav.ep-grpnav.ep-tree .ep-tsearch .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.45)}
+nav.ep-grpnav.ep-tree .ep-tsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .ep-tclr{cursor:pointer;display:inline-flex;border-radius:4px}.ep-tclr:hover{background:rgba(0,0,0,.06)}
 .ep-tpv{display:flex;background:rgba(0,0,0,.06);border-radius:6px;padding:2px;gap:2px}
 .ep-tpv button{flex:1;border:0;background:none;border-radius:4px;height:24px;font:500 12px/24px Roboto,sans-serif;color:rgba(0,0,0,.6);cursor:pointer}
@@ -11136,7 +11136,7 @@ nav.ep-grpnav.ep-tree a.ep-titem .t{flex:1}
 .ep-gdset{display:flex;flex-direction:column;gap:12px}
 .ep-gdtgl{display:flex;align-items:center;gap:12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .ep-gdtgl .mat-icon{font-size:32px;width:32px;height:32px;color:#00695c}
-.ep-ttools{min-width:0}.ep-tsearch{width:100%;min-width:0}.ep-tsearch input{width:0}
+.ep-ttools{min-width:0}nav.ep-grpnav.ep-tree .ep-tsearch{width:100%;min-width:0}nav.ep-grpnav.ep-tree .ep-tsearch input{width:0}
 .ep-dlg-gdet .ep-dlg-body{flex:1;min-height:0}
 .ep-gtbm button{display:flex;align-items:center;gap:12px}.ep-gtbm-h{padding:8px 16px 4px;font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* review 14.12: the Hierarchy "+" is the same accent button as "+ Add …" in the list toolbar */
@@ -11166,6 +11166,10 @@ nav.ep-grpnav.ep-tree .ep-ttools{padding-top:0!important}
 html body nav.ep-grpnav.ep-tree a.ep-titem .t{flex:0 1 auto!important;min-width:0}
 html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tpub{margin-left:-4px}
 html body nav.ep-grpnav.ep-tree a.ep-titem .n,html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tmore{margin-left:auto}
+/* review 14.12: dividers between groups */
+html body nav.ep-grpnav.ep-tree a.ep-titem{position:relative}
+html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""])::after{content:"";position:absolute;left:16px;right:16px;bottom:0;border-bottom:1px solid rgba(0,0,0,.08);pointer-events:none}
+html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]):last-of-type::after{display:none}
 </style>
 </head>
 <body>
@@ -11911,7 +11915,7 @@ function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=h
   var tg='<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtoggle" data-gcol="1" title="'+(S.gcol?'Expand groups':'Collapse groups')+'">'+mi(S.gcol?"last_page":"first_page")+'</button>';
   if(GV()==="tree"){el.classList.add("ep-tree");var pv=S.gpv||"all";
     el.innerHTML='<div class="ep-gtitle ep-tgsearch"><label class="ep-tsearch">'+mi("search")+'<input data-gq="1" placeholder="Search" value="'+q(S.gq||"")+'" autocomplete="off">'+(S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')+'</label><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add '+(E().name||"entity").toLowerCase()+' group">'+mi("create_new_folder")+'</button>'+tg+'</div>'+
-      '<div class="ep-ttools"><div class="ep-tpv" role="tablist" title="Show groups by visibility">'+[["all","All"],["pub","Public"],["prv","Private"]].map(function(x){return '<button class="'+(pv===x[0]?'on':'')+'" data-gpv="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div></div>'+
+      '<div class="ep-ttools"><div class="tb-toggle-header ep-tpvt" data-seg title="Show groups by visibility">'+[["all","All"],["pub","Public"],["prv","Private"]].map(function(x){return '<span class="tb-toggle'+(pv===x[0]?' checked':'')+'" data-gpv="'+x[0]+'">'+x[1]+'</span>'}).join("")+'</div></div>'+
       '<div class="ep-tbody">'+treeNav(e)+'</div>';
     requestAnimationFrame(function(){var ac=el.querySelector(".ep-titem.active");if(!ac)return;var nr=el.getBoundingClientRect(),ar=ac.getBoundingClientRect();if(ar.top<nr.top+52)el.scrollTop-=nr.top+52-ar.top;else if(ar.bottom>nr.bottom-80)el.scrollTop+=ar.bottom-nr.bottom+80});return} /* the picked node stays in view */el.classList.remove("ep-tree");
   el.innerHTML='<div class="ep-gtitle"><span class="t">Groups</span>'+tg+'</div>'+it("",e.rows.length,"list")+'<div class="ep-gsep"></div>'+(gs.length?gs.map(function(g){return it(g[0],g[1],"folder_open")}).join(""):'<div class="ep-gnone">No groups yet</div>')}
