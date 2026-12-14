@@ -100,7 +100,7 @@ function gDel(o,g){return !!(S.gdel||{})[gKey(o,g)]}
 function gList(o){var e=E(),c={};e.rows.forEach(function(r){if(o&&r.cust!==o)return;(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});
   (S.ugroups||[]).forEach(function(u){if(u.ent===S.ent&&(u.own||"")===(o||"")&&!(u.n in c))c[u.n]=0});
   return Object.keys(c).filter(function(g){return !gDel(o,g)}).sort(function(a,b){return a.localeCompare(b)}).map(function(g){return [g,c[g]]})}
-function treeNav(e){var rows=e.rows,cs={};rows.forEach(function(r){if(r.cust)cs[r.cust]=(cs[r.cust]||0)+1});var cl=Object.keys(cs).sort();if(S.own&&!cs[S.own])S.own="";
+function treeNav(e){S.own="";var rows=e.rows,cs={};rows.forEach(function(r){if(r.cust)cs[r.cust]=(cs[r.cust]||0)+1});var cl=Object.keys(cs).sort();if(S.own&&!cs[S.own])S.own="";
   var qq=(S.gq||"").trim().toLowerCase(),pv=S.gpv||"all",srch=!!qq;
   var hit=function(t){return !qq||String(t).toLowerCase().indexOf(qq)>=0};
   var pass=function(o,g){return (pv==="all"||(pv==="pub")===gPub(o,g))};
@@ -112,12 +112,8 @@ function treeNav(e){var rows=e.rows,cs={};rows.forEach(function(r){if(r.cust)cs[
   var none=function(lv,t){return '<div class="ep-gnone ep-tnone" style="--lv:'+lv+'">'+t+'</div>'};
   var h=node(0,"","","All "+e.title.toLowerCase(),rows.length,"account_tree","root","g");
   if(srch||gExp("root")){var tg=gof("");
-    if(!srch||tg.length){h+=cap((e.name||e.title)+" groups",tg.length,"folder","tg","");
-      if(srch||gExp("tg"))h+=tg.length?tg.map(function(g){return node(2,"",g[0],g[0],g[1],"folder_open",null,"g")}).join(""):none(2,pv==="all"?"No groups yet":"No "+(pv==="pub"?"public":"private")+" groups")}
-    var cv=cl.filter(function(c){return pv!=="all"?gof(c,srch&&hit(c)).length>0:(!srch||hit(c)||gof(c).length)});
-    if(cv.length){h+=cap("Customers",cv.length,"supervisor_account","cust");
-      if(srch||gExp("cust"))cv.forEach(function(c){var k="c:"+c,g2=gof(c,srch&&hit(c));h+=node(2,c,"",c,cs[c],"account_circle",k,"c");if(srch||gExp(k)){h+=g2.length?g2.map(function(g){return node(3,c,g[0],g[0],g[1],"folder_open",null,"g")}).join(""):none(3,pv==="all"?"No groups":"No "+(pv==="pub"?"public":"private")+" groups")}})}
-    if(srch&&!tg.length&&!cv.length)h+='<div class="ep-gnone ep-tnone ep-tnores">No groups match “'+q(S.gq)+'”</div>'}
+    /* review 14.12 (option A): as on the platform's Devices › Groups — only the tenant's groups; customers' groups live in Customers › Hierarchy */
+    h+=tg.length?tg.map(function(g){return node(1,"",g[0],g[0],g[1],"folder_open",null,"g")}).join(""):(srch?'<div class="ep-gnone ep-tnone ep-tnores">No groups match “'+q(S.gq)+'”</div>':none(1,pv==="all"?"No groups yet":"No "+(pv==="pub"?"public":"private")+" groups"))}
   return h}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
 function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=hasGroupCol();$(".tb-root").classList.toggle("ep-hasgrp",on);$(".tb-root").classList.toggle("ep-gcol",on&&!!S.gcol);
@@ -128,7 +124,7 @@ function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=h
   /* review 01.12: the group column can be collapsed to a rail (←| / |→), as Grafana's outline */
   var tg='<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtoggle" data-gcol="1" title="'+(S.gcol?'Expand groups':'Collapse groups')+'">'+mi(S.gcol?"last_page":"first_page")+'</button>';
   if(GV()==="tree"){el.classList.add("ep-tree");var pv=S.gpv||"all";
-    el.innerHTML='<div class="ep-gtitle"><span class="t">Hierarchy</span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add entity group">'+mi("add")+'</button>'+tg+'</div>'+
+    el.innerHTML='<div class="ep-gtitle"><span class="t">Hierarchy</span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add '+(E().name||"entity").toLowerCase()+' group">'+mi("create_new_folder")+'</button>'+tg+'</div>'+
       '<div class="ep-ttools"><label class="ep-tsearch">'+mi("search")+'<input data-gq="1" placeholder="Search groups" value="'+q(S.gq||"")+'" autocomplete="off">'+(S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')+'</label>'+
       '<div class="ep-tpv" role="tablist" title="Show groups by visibility">'+[["all","All"],["pub","Public"],["prv","Private"]].map(function(x){return '<button class="'+(pv===x[0]?'on':'')+'" data-gpv="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div></div>'+
       '<div class="ep-tbody">'+treeNav(e)+'</div>';
