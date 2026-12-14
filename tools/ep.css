@@ -2630,3 +2630,8 @@ html body .tb-root.ep-new #egTable mat-row:hover .ep-racts,html body .tb-root.ep
 html body .tb-root.ep-new #egTable mat-row.selected .mat-column-actions{position:relative}
 html body .tb-root.ep-new #egTable mat-row.selected:not(:hover) .mat-column-actions::after{content:"chevron_right";font-family:"Material Icons";font-feature-settings:"liga";-webkit-font-feature-settings:"liga";font-size:20px;line-height:20px;width:20px;height:20px;color:var(--tb-primary-500,#00695c);position:absolute;right:var(--ep-chev-r,26px);top:50%;transform:translateY(-50%);pointer-events:none}
 }
+/* review 14.12: on hover the ⋮ takes the chevron's place (as in the list) */
+html body nav.ep-grpnav.ep-tree a.ep-titem.active:hover .ep-tchev{display:none!important}
+html body nav.ep-grpnav.ep-tree a.ep-titem.active:hover .ep-tmore{margin-right:-6px}
+/* review 14.12: State hugs its chip (Inactive ≈ 84 px) — the rest goes to Name */
+html body .tb-root.ep-new #egTable :is(mat-cell,mat-header-cell).mat-column-st{flex:0 0 108px!important;width:108px!important;min-width:108px!important;max-width:108px!important}

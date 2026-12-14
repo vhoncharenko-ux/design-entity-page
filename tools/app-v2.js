@@ -2253,3 +2253,5 @@ var renderListQ0=renderList;renderList=function(){renderListQ0.apply(this,argume
   if(S.lq&&!t.querySelector("mat-row"))t.insertAdjacentHTML("beforeend",'<div class="ep-lqnone">No '+E().title.toLowerCase()+' match “'+q(S.lq)+'”</div>')};
 document.addEventListener("input",function(ev){var t=ev.target;if(!t.matches||!t.matches("#epTbLeft input"))return;S.lq=t.value;save();renderList()},true);
 document.addEventListener("keydown",function(ev){var t=ev.target;if(ev.key==="Escape"&&t.matches&&t.matches("#epTbLeft input")&&S.lq){t.value="";S.lq="";save();renderList()}});
+/* review 14.12: State hugs its chip — fixed 108 px set inline like the actions column (the CSS width alone lost to the table's layout) */
+var fitColsSt0=fitCols;fitCols=function(){fitColsSt0.apply(this,arguments);if(!NEW())return;$$("#egTable :is(mat-cell,mat-header-cell).mat-column-st").forEach(function(c){["width","min-width","max-width"].forEach(function(k){c.style.setProperty(k,"108px","important")});c.style.setProperty("flex","0 0 108px","important")})};
