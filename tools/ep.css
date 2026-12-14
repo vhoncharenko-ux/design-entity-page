@@ -2849,3 +2849,5 @@ span.ep-accsub2{display:block}
 .ep-gfr>.k{flex:none;padding-top:0!important;font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
 .ep-gfr.acc .ep-accrow2{flex-wrap:nowrap}
 .ep-gfr.acc .ep-acctx2{flex:1 1 auto}
+/* 14.12 review: a big divider before General access (8px band, as after All devices) */
+.ep-gfr.acc{border-top:8px solid #eceeef}
