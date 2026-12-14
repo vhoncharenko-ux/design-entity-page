@@ -2865,3 +2865,7 @@ html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html 
 .ep-gfr.acc>.k{flex:none}
 .ep-gfr.acc .ep-accrow2{flex-wrap:nowrap}
 .ep-gfr.acc .ep-acctx2{flex:1 1 auto}
+/* 14.12 review: all rows vertical (label above the input) */
+.ep-gfr,.ep-gfr.acc{flex-direction:column;align-items:stretch!important;gap:8px;padding:14px 24px 16px}
+.ep-gfr>.k{flex:none;padding-top:0!important;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-gfr:has(textarea){align-items:stretch!important}.ep-gfr:has(textarea)>.k{padding-top:0!important}
