@@ -11267,6 +11267,9 @@ html body .tb-root.ep-new :is(#epTbRight,#epTbLeft){gap:4px}
 html body .tb-root mat-toolbar:has(#epTbLeft){padding-right:12px!important}
 html body .tb-root #epTbLeft{gap:4px!important}
 html body .tb-root #epTbRight{margin-left:4px!important}
+/* 14.12 review: no right padding in the row actions cell; selected-row chevron follows the ⋮ */
+html body .tb-root.ep-new #egTable :is(mat-cell,mat-header-cell).mat-column-actions{padding-right:0!important}
+html body .tb-root.ep-new #egTable{--ep-chev-r:14px}
 </style>
 </head>
 <body>
