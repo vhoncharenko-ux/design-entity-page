@@ -2614,3 +2614,9 @@ html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tchev{display:inline-flex;flex:no
 html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tchev .mat-icon{display:inline-block!important;font-size:20px!important;width:20px!important;height:20px!important;color:var(--tb-primary-500,#00695c)!important}
 html body nav.ep-grpnav.ep-tree a.ep-titem.active .ep-tmore{margin-right:0}
 .tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tchev{display:none!important}
+/* review 14.12: ⋮ only on hover — the selected item shows just its chevron */
+html body nav.ep-grpnav.ep-tree a.ep-titem.active:not(:hover) .ep-tmore{display:none!important}
+html body nav.ep-grpnav.ep-tree a.ep-titem.active:not(:hover) .n{display:inline!important}
+html body nav.ep-grpnav.ep-tree a.ep-titem.active .ep-tchev{margin-left:auto}
+html body nav.ep-grpnav.ep-tree a.ep-titem.active:hover .ep-tchev{margin-left:0}
+html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]).active .n{display:none!important}
