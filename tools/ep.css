@@ -2794,3 +2794,20 @@ html body nav.ep-grpnav.ep-tree .ep-tsep{height:8px!important;min-height:8px!imp
 .ep-accpub{height:auto;min-height:48px;padding-top:6px;padding-bottom:6px}
 .ep-accpub .t{display:flex;flex-direction:column}
 .ep-accpub .t small{font-size:12px;line-height:16px;color:rgba(0,0,0,.54)}
+/* General access, flat: one row, three inline triggers */
+.ep-accrow2{display:flex;align-items:center;gap:12px;padding:4px 0}
+.ep-acctx2{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1}
+.ep-acctrg{display:inline-flex;align-items:center;gap:0;border:0;background:none;padding:2px 4px 2px 6px;margin-left:-6px;border-radius:6px;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;max-width:100%}
+.ep-acctrg:hover,.ep-acctrg.on{background:rgba(0,0,0,.05)}
+.ep-acctrg .mat-icon,.ep-acctrg .material-icons{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
+.ep-acctrg.sm{font-weight:400;font-size:12px;line-height:16px;color:rgba(0,0,0,.6)}
+.ep-acctrg.sm .mat-icon,.ep-acctrg.sm .material-icons{font-size:18px;width:18px;height:18px}
+.ep-acctrg.perm{flex:none;font-weight:400;color:rgba(0,0,0,.87);padding:6px 6px 6px 10px}
+small.ep-accsub2{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-accm-who{left:40px;top:calc(100% + 2px);min-width:280px}
+.ep-accm-users{left:40px;top:calc(100% + 2px);min-width:240px}
+.ep-accm-perm{left:auto;right:0;top:calc(100% + 2px);min-width:260px}
+.ep-accit .t small{display:block;font-size:12px;line-height:16px;color:rgba(0,0,0,.54)}
+.ep-accm-who .ep-accit,.ep-accm-perm .ep-accit{height:auto;min-height:40px;padding-top:6px;padding-bottom:6px}
+.ep-acctrg{white-space:nowrap;width:auto!important;min-width:0;height:auto!important}
+span.ep-accsub2{display:block}
