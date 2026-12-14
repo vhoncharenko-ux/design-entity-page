@@ -2595,3 +2595,12 @@ html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]):last-of-
 html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""])::after{left:0!important;right:0!important}
 html body nav.ep-grpnav.ep-tree .ep-tsep{margin:0!important}
 html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp=""]{border-bottom:0}
+/* review 14.12: the groups search is the same input as the list search next to it */
+html body nav.ep-grpnav.ep-tree .ep-tsearch{height:40px!important;border:1px solid rgba(0,0,0,.24)!important;border-radius:4px!important;padding:0 12px!important;gap:8px!important;box-shadow:none!important}
+html body nav.ep-grpnav.ep-tree .ep-tsearch input{font:400 14px Roboto,sans-serif!important;color:rgba(0,0,0,.87)}
+html body nav.ep-grpnav.ep-tree .ep-tsearch > .mat-icon{font-size:24px!important;width:24px!important;height:24px!important;color:rgba(0,0,0,.54)!important}
+html body nav.ep-grpnav.ep-tree .ep-tsearch .ep-tclr .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)!important}
+html body nav.ep-grpnav.ep-tree .ep-tsearch:focus-within{border-color:rgba(0,0,0,.24)!important}
+/* review 14.12: room above the All / Public / Private switcher */
+html body nav.ep-grpnav.ep-tree .ep-ttools{padding:12px 12px 12px!important}
+html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 8px 0 12px!important}
