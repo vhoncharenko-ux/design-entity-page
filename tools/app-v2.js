@@ -2320,3 +2320,44 @@ function gAddShare(d){var sw=d.sw||"No one",cl=gCustList();
     (sw!=="No one"?'<div class="ep-dlg-sub">Permissions</div>'+dlgToggle("gperm",["Read","Write","Other"],d.perm||"Read")+((d.perm||"Read")==="Other"?gSelectHtml("Role*",["Select a role…","Tenant administrator","Customer user","Read only"],d.role||"Select a role…",'data-gf="role"'):''):'')}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-gadd [data-dlg="gadd"]');if(!b||!GD.add)return;var d=GD.add,n=(d.n||"").trim();
   if(n&&d.sw&&d.sw!=="No one"){gSet("gshare",d.own,n,(d.sw==="Customer"?(d.cust||gCustList()[0]||"Customer"):"All users")+" · "+(d.perm||"Read"))}},true);
+/* 14.12 review (pattern from the Claude share dialog): the platform's Share step — Share entity group ☐, Customer*, All users ☐ / user group*,
+   Permissions Read · Write · Other (+ Roles) — folds into one "General access" row with a menu; Make public stays a separate switch. */
+var GUG=["Customer Administrators","Customer Users"],GROLES=["Entity Group Read-only User"];
+function gAccSync(d){d.sw=d.share?"Customer":"No one"}
+function gAccRow(d){var cl=gCustList(),cust=d.cust||"",lvl=d.perm||"Read",who=d.allUsers!==false?"All users":(d.ugroup||"");
+  var title=d.share?(cust?q(cust):"Pick a customer"):"Not shared",
+      sub=d.share?(cust?(who?q(who):"Pick a user group")+" · "+(lvl==="Other"?(d.role?q(d.role):"pick a role"):lvl):"Choose the customer to share with"):"Only users who can see the owner’s groups";
+  var chk=function(on){return on?mi("check","ep-acccheck"):""},menu="";
+  if(d.accOpen){menu='<div class="ep-accmenu">'+
+      '<button type="button" class="ep-accit" data-gacc="none">'+mi("lock")+'<span class="t">Not shared</span>'+chk(!d.share)+'</button>'+
+      '<button type="button" class="ep-accit sub" data-gaccsub="cust">'+mi("supervisor_account")+'<span class="t">Share with customer</span><span class="v">'+(d.share&&cust?q(cust):'')+'</span>'+mi("chevron_right","ep-accchev")+'</button>'+
+      (d.share?'<i class="ep-accsep"></i><button type="button" class="ep-accit sub" data-gaccsub="users"><span class="t">Users</span><span class="v">'+(who?q(who):'—')+'</span>'+mi("chevron_right","ep-accchev")+'</button>'+
+        '<button type="button" class="ep-accit sub" data-gaccsub="lvl"><span class="t">Permissions</span><span class="v">'+lvl+'</span>'+mi("chevron_right","ep-accchev")+'</button>':'')+'</div>';
+    var sm=function(cls,h,items){return '<div class="ep-accmenu ep-accsub '+cls+'"><div class="ep-acch">'+h+'</div>'+items+'</div>'};
+    if(d.accSub==="cust")menu+=sm("ep-accsub-1","Customer*",(cl.length?cl:["No customers"]).map(function(c){return '<button type="button" class="ep-accit" data-gacccust="'+q(c)+'"><span class="t">'+q(c)+'</span>'+chk(d.share&&c===cust)+'</button>'}).join(""));
+    if(d.accSub==="users")menu+=sm("ep-accsub-2",q(cust||"Customer")+" users",'<button type="button" class="ep-accit" data-gaccusr="__all">'+mi("groups")+'<span class="t">All users</span>'+chk(d.allUsers!==false)+'</button><i class="ep-accsep"></i><div class="ep-acch">User group*</div>'+
+      GUG.map(function(g){return '<button type="button" class="ep-accit" data-gaccusr="'+q(g)+'"><span class="t">'+q(g)+'</span>'+chk(d.allUsers===false&&d.ugroup===g)+'</button>'}).join(""));
+    if(d.accSub==="lvl")menu+=sm("ep-accsub-3","Permissions",["Read","Write","Other"].map(function(l){return '<button type="button" class="ep-accit" data-gacclvl="'+l+'"><span class="t">'+l+'</span>'+chk(l===lvl)+'</button>'}).join(""))}
+  return '<div class="ep-dlg-sub">General access</div><div class="ep-accwrap"><button type="button" class="ep-accrow" data-gaccopen="1"><span class="ep-accic">'+mi(d.share?"supervisor_account":"lock")+'</span><span class="ep-acctx"><b>'+title+mi("arrow_drop_down")+'</b><small>'+sub+'</small></span></button>'+menu+'</div>'}
+dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;gAccSync(d);
+  var ok=(d.n||"").trim()&&(!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role)));
+  var body=dlgField("Name*",d.n||"").replace("<input",'<input data-gf="n" placeholder="Name"')+dlgField("Description",d.desc||"","",1).replace("<textarea",'<textarea data-gf="desc"').replace('rows="6"','rows="3"')+
+    gAccRow(d)+(d.share&&d.perm==="Other"?gSelectHtml("Role*",["Select a role…"].concat(GROLES),d.role||"Select a role…",'data-gf="role"'):'')+
+    '<div class="ep-dlg-pubrow">'+epSwitch(!!d.pub,'data-gpubsw="1"',"Make public")+'<div class="ep-dlg-hint">'+(d.pub?'Anyone with the link can see this group and its '+e.title.toLowerCase()+', without signing in.':'Off: only the users above see the group.')+'</div></div>'+
+    '<div class="ep-dlg-hint">Owner: <b>'+q(ownL)+'</b> · '+(e.name||e.title)+' group</div>';
+  dlgOpen("Add entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","gadd",1,!ok),"ep-dlg-gadd")};
+document.addEventListener("change",function(ev){var f=ev.target.closest&&ev.target.closest('.ep-dlg-gadd select[data-gf="role"]');if(!f||!GD.add)return;GD.add.role=f.value==="Select a role…"?"":f.value;dlgGAdd()},true);
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!GD.add||!t.closest(".ep-dlg-gadd"))return;var d=GD.add;
+  var keep=function(){var n=$('.ep-dlg-gadd [data-gf="n"]'),de=$('.ep-dlg-gadd [data-gf="desc"]');if(n)d.n=n.value;if(de)d.desc=de.value};
+  var hit=function(sel){return t.closest(sel)},done=function(){d.accOpen=false;d.accSub=null},go=function(){ev.stopPropagation();ev.preventDefault();keep()};
+  var x;
+  if(hit("[data-gaccopen]")){go();d.accOpen=!d.accOpen;d.accSub=null;dlgGAdd();return}
+  if((x=hit("[data-gacc]"))){go();d.share=false;done();dlgGAdd();return}
+  if((x=hit("[data-gaccsub]"))){go();var k=x.getAttribute("data-gaccsub");d.accSub=d.accSub===k?null:k;dlgGAdd();return}
+  if((x=hit("[data-gacccust]"))){go();d.share=true;d.cust=x.getAttribute("data-gacccust");if(d.allUsers==null)d.allUsers=true;d.accSub=null;dlgGAdd();return}
+  if((x=hit("[data-gaccusr]"))){go();var u=x.getAttribute("data-gaccusr");if(u==="__all"){d.allUsers=true;d.ugroup=""}else{d.allUsers=false;d.ugroup=u}d.accSub=null;dlgGAdd();return}
+  if((x=hit("[data-gacclvl]"))){go();d.perm=x.getAttribute("data-gacclvl");if(d.perm!=="Other")d.role="";done();dlgGAdd();return}
+  if(d.accOpen&&!hit(".ep-accmenu")){keep();done();dlgGAdd()}},true);
+/* on Add: store the share as the platform would (customer · users · permission) */
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-gadd [data-dlg="gadd"]');if(!b||!GD.add)return;var d=GD.add,n=(d.n||"").trim();
+  if(n&&d.share&&d.cust)gSet("gshare",d.own,n,d.cust+" · "+(d.allUsers!==false?"All users":d.ugroup)+" · "+(d.perm==="Other"?d.role:(d.perm||"Read")))},true);
