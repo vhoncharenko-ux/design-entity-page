@@ -14531,15 +14531,22 @@ if(typeof HSIC!=="undefined"){HSIC.Connectivity="network_check";HSIC.Credentials
 var favCardNoMore=favCard;favCard=function(r){var h=favCardNoMore(r);return h?h.replace(/<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlmore"[\s\S]*?<\/button>/,""):h};
 /* 14.12 review: Add entity group in one step — name, description and a "Make public" switch; sharing stays in the group's ⋮ (Share entity group) */
 function epSwitch(on,attr,label){return '<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-dlgsw" '+attr+'><div class="mdc-form-field mat-internal-form-field"><button class="mdc-switch'+(on?' mdc-switch--selected mdc-switch--checked':' mdc-switch--unselected')+'" role="switch" type="button" aria-checked="'+(on?'true':'false')+'"><span class="mdc-switch__track"></span><span class="mdc-switch__handle-track"><span class="mdc-switch__handle"><span class="mdc-switch__shadow"><span class="mdc-elevation-overlay"></span></span><span class="mdc-switch__ripple"></span><span class="mdc-switch__icons"><svg class="mdc-switch__icon mdc-switch__icon--on" viewBox="0 0 24 24"><path d="M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z"></path></svg><svg class="mdc-switch__icon mdc-switch__icon--off" viewBox="0 0 24 24"><path d="M20 13H4v-2h16v2z"></path></svg></span></span></span></button><label class="mdc-label">'+label+'</label></div></mat-slide-toggle>'}
-dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;
+dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;if(!d.shDef){d.sw="No one";d.shDef=1}
   var body=dlgField("Name*",d.n||"").replace("<input",'<input data-gf="n" placeholder="Name"')+dlgField("Description",d.desc||"","",1).replace("<textarea",'<textarea data-gf="desc"').replace('rows="6"','rows="3"')+
     '<div class="ep-dlg-pubrow">'+epSwitch(!!d.pub,'data-gpubsw="1"',"Make public")+'<div class="ep-dlg-hint">'+(d.pub?'Anyone with the link can see this group and its '+e.title.toLowerCase()+', without signing in.':'Only users with access to the group see it.')+'</div></div>'+
-    '<div class="ep-dlg-hint">Owner: <b>'+q(ownL)+'</b> · '+(e.name||e.title)+' group</div>';
+    gAddShare(d)+'<div class="ep-dlg-hint">Owner: <b>'+q(ownL)+'</b> · '+(e.name||e.title)+' group</div>';
   dlgOpen("Add entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","gadd",1,!(d.n||"").trim()),"ep-dlg-gadd")};
 document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".ep-dlg-gadd [data-gpubsw]");if(!s||!GD.add)return;ev.stopPropagation();ev.preventDefault();
   var n=$('.ep-dlg-gadd [data-gf="n"]'),de=$('.ep-dlg-gadd [data-gf="desc"]');if(n)GD.add.n=n.value;if(de)GD.add.desc=de.value;GD.add.pub=!GD.add.pub;dlgGAdd()},true);
 /* the new group takes the switch's visibility */
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-gadd [data-dlg="gadd"]');if(!b||!GD.add)return;var d=GD.add,n=(d.n||"").trim();if(n&&d.pub){gSet("gpub",d.own,n,1);setTimeout(show,0)}},true);
+/* 14.12 review: the Share step's content moves into the same dialog — "Share with" starts at No one; permissions appear once someone is picked */
+function gAddShare(d){var sw=d.sw||"No one",cl=gCustList();
+  return '<div class="ep-dlg-sub">Share with</div>'+dlgToggle("gsw",["No one","Customer","All users"],sw)+
+    (sw==="Customer"?gSelectHtml("Customer*",cl.length?cl:["No customers"],d.cust||cl[0],'data-gf="cust"'):sw==="All users"?'<div class="ep-dlg-hint">Every user of this tenant gets access</div>':'')+
+    (sw!=="No one"?'<div class="ep-dlg-sub">Permissions</div>'+dlgToggle("gperm",["Read","Write","Other"],d.perm||"Read")+((d.perm||"Read")==="Other"?gSelectHtml("Role*",["Select a role…","Tenant administrator","Customer user","Read only"],d.role||"Select a role…",'data-gf="role"'):''):'')}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-gadd [data-dlg="gadd"]');if(!b||!GD.add)return;var d=GD.add,n=(d.n||"").trim();
+  if(n&&d.sw&&d.sw!=="No one"){gSet("gshare",d.own,n,(d.sw==="Customer"?(d.cust||gCustList()[0]||"Customer"):"All users")+" · "+(d.perm||"Read"))}},true);
 
 
 /* ================================================================
