@@ -2591,3 +2591,7 @@ html body nav.ep-grpnav.ep-tree a.ep-titem .n,html body nav.ep-grpnav.ep-tree a.
 html body nav.ep-grpnav.ep-tree a.ep-titem{position:relative}
 html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""])::after{content:"";position:absolute;left:16px;right:16px;bottom:0;border-bottom:1px solid rgba(0,0,0,.08);pointer-events:none}
 html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]):last-of-type::after{display:none}
+/* review 14.12: dividers run the full width of the column */
+html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""])::after{left:0!important;right:0!important}
+html body nav.ep-grpnav.ep-tree .ep-tsep{margin:0!important}
+html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp=""]{border-bottom:0}
