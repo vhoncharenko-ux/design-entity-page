@@ -110,10 +110,11 @@ function treeNav(e){S.own="";var rows=e.rows,cs={};rows.forEach(function(r){if(r
     return '<a class="ep-gitem ep-titem'+(on?' active':'')+'" data-lv="'+lv+'" style="--lv:'+lv+'" data-grp="'+q(g)+'" data-own="'+q(o)+'" title="'+q(label+" · "+n+(pub?" · Public":""))+'">'+(key?'<span class="ep-ttog" data-gexp="'+q(key)+'">'+mi(ex?"expand_more":"chevron_right")+'</span>':'<span class="ep-ttog ep-tsp"></span>')+mi(ic)+'<span class="ep-gcnt">'+n+'</span><span class="t">'+mk(0,label)+'</span>'+(pub?'<span class="ep-tpub" title="Public">'+mi("public")+'</span>':'')+'<span class="n">'+n+'</span>'+(kind?'<span class="ep-tmore" data-gmenu="'+kind+'|'+q(o)+'|'+q(g)+'" title="More actions">'+mi("more_vert")+'</span>':'')+'</a>'};
   var cap=function(label,n,ic,key,add){return node(1,"__"+key,"",label,n,ic,key,key==="tg"?"t":"u").replace('class="ep-gitem ep-titem','class="ep-gitem ep-titem ep-tcap').replace(/data-grp="[^"]*" /,'').replace('data-own=','data-cap="'+key+'" data-own=').replace('<span class="n">',add?'<span class="ep-tadd" data-gadd="'+q(add)+'" title="Add entity group">'+mi("add")+'</span><span class="n">':'<span class="n">')};
   var none=function(lv,t){return '<div class="ep-gnone ep-tnone" style="--lv:'+lv+'">'+t+'</div>'};
-  var h=node(0,"","","All "+e.title.toLowerCase(),rows.length,"account_tree","root","g");
-  if(srch||gExp("root")){var tg=gof("");
+  /* review 14.12: one level only — a flat list: All, a divider, the groups; no chevrons or indent guides */
+  var h=node(0,"","","All "+e.title.toLowerCase(),rows.length,"account_tree",null,"g")+'<div class="ep-gsep ep-tsep"></div>';
+  {var tg=gof("");
     /* review 14.12 (option A): as on the platform's Devices › Groups — only the tenant's groups; customers' groups live in Customers › Hierarchy */
-    h+=tg.length?tg.map(function(g){return node(1,"",g[0],g[0],g[1],"folder_open",null,"g")}).join(""):(srch?'<div class="ep-gnone ep-tnone ep-tnores">No groups match “'+q(S.gq)+'”</div>':none(1,pv==="all"?"No groups yet":"No "+(pv==="pub"?"public":"private")+" groups"))}
+    h+=tg.length?tg.map(function(g){return node(0,"",g[0],g[0],g[1],"folder_open",null,"g")}).join(""):(srch?'<div class="ep-gnone ep-tnone ep-tnores">No groups match “'+q(S.gq)+'”</div>':none(1,pv==="all"?"No groups yet":"No "+(pv==="pub"?"public":"private")+" groups"))}
   return h}
 function groupsOf(){var c={};E().rows.forEach(function(r){(r.gr||[]).forEach(function(g){c[g]=(c[g]||0)+1})});return Object.keys(c).sort().map(function(g){return [g,c[g]]})}
 function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=hasGroupCol();$(".tb-root").classList.toggle("ep-hasgrp",on);$(".tb-root").classList.toggle("ep-gcol",on&&!!S.gcol);
@@ -124,7 +125,7 @@ function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=h
   /* review 01.12: the group column can be collapsed to a rail (←| / |→), as Grafana's outline */
   var tg='<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtoggle" data-gcol="1" title="'+(S.gcol?'Expand groups':'Collapse groups')+'">'+mi(S.gcol?"last_page":"first_page")+'</button>';
   if(GV()==="tree"){el.classList.add("ep-tree");var pv=S.gpv||"all";
-    el.innerHTML='<div class="ep-gtitle"><span class="t">Hierarchy</span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add '+(E().name||"entity").toLowerCase()+' group">'+mi("create_new_folder")+'</button>'+tg+'</div>'+
+    el.innerHTML='<div class="ep-gtitle"><span class="t">Groups</span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add '+(E().name||"entity").toLowerCase()+' group">'+mi("create_new_folder")+'</button>'+tg+'</div>'+
       '<div class="ep-ttools"><label class="ep-tsearch">'+mi("search")+'<input data-gq="1" placeholder="Search groups" value="'+q(S.gq||"")+'" autocomplete="off">'+(S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')+'</label>'+
       '<div class="ep-tpv" role="tablist" title="Show groups by visibility">'+[["all","All"],["pub","Public"],["prv","Private"]].map(function(x){return '<button class="'+(pv===x[0]?'on':'')+'" data-gpv="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div></div>'+
       '<div class="ep-tbody">'+treeNav(e)+'</div>';

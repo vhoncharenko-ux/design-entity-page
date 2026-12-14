@@ -2569,3 +2569,9 @@ html body nav.ep-grpnav.ep-tree .ep-tgadd{display:inline-flex!important;align-it
 html body nav.ep-grpnav.ep-tree .ep-tgadd .mat-icon{margin:0!important;line-height:20px!important;display:block!important}
 /* review 14.12: group (folder) items carry no counter; only "All devices" keeps the total */
 html body nav.ep-grpnav.ep-tree a.ep-titem:not([data-lv="0"]) .n,html body nav.ep-grpnav.ep-tree a.ep-titem:not([data-lv="0"]) .ep-gcnt{display:none!important}
+/* review 14.12: flat Hierarchy — no chevron spacer, groups at the same level as All, counters on groups stay hidden */
+nav.ep-grpnav.ep-tree .ep-ttog.ep-tsp{display:none!important}
+html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]) .n,html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]) .ep-gcnt{display:none!important}
+html body .tb-root nav.ep-grpnav.ep-tree a.ep-gitem.ep-titem.ep-titem[data-lv]{padding-left:16px!important;gap:10px!important}
+nav.ep-grpnav.ep-tree .ep-tsep{margin:4px 16px!important}
+nav.ep-grpnav.ep-tree .ep-tnone{padding:8px 16px!important;background:none!important}
