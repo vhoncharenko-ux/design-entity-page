@@ -458,7 +458,7 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
   /* the row actions never overlap the columns: all icons when Name (+ State) still fit next to them, otherwise one ⋮ */
   var full=e.racts.length*48+24,need=MIN.n+40+(order.indexOf("st")>=0?MIN.st:0),fold=e.racts.length>1&&W-full<need,avail=W-(fold?64:full),used=0,show={actions:1},stop=false;
-  order.forEach(function(k,i){var w=MIN[k]||150;if(!stop&&(i<1||used+w<=avail)){show[k]=1;used+=w}else stop=true});
+  order.forEach(function(k,i){var w=MIN[k]||150;if(k==="st"){show[k]=1;used+=w;return} /* review 14.12: State always shows as the status chip, never as a dot */if(!stop&&(i<1||used+w<=avail)){show[k]=1;used+=w}else stop=true});
   t.classList.toggle("ep-actfold",fold);
   /* the actions column gets exactly the room its icons need (inline !important beats the older width rules) */
   var aw=fold?64:full;$$("#egTable :is(mat-cell,mat-header-cell).mat-column-actions").forEach(function(c){c.style.setProperty("flex","0 0 "+aw+"px","important");c.style.setProperty("width",aw+"px","important");c.style.setProperty("min-width",aw+"px","important");c.style.setProperty("max-width",aw+"px","important")});
