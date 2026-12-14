@@ -11272,6 +11272,14 @@ html body .tb-root.ep-new #egTable :is(mat-cell,mat-header-cell).mat-column-acti
 html body .tb-root.ep-new #egTable{--ep-chev-r:14px}
 /* 14.12 review: smaller left inset in the search fields (list + groups stay identical) */
 html body .tb-root #epTbLeft>label.eg-search,html body .tb-root nav.ep-grpnav.ep-tree .ep-tsearch{padding-left:8px!important}
+/* gateway tag beside the state chip */
+.ep-stgw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ep-gwtag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 6px;border:1px solid rgba(0,0,0,.12);border-radius:12px;font:500 12px/24px Roboto,sans-serif;color:rgba(0,0,0,.6);background:#fff}
+.ep-gwtag .mat-icon,.ep-gwtag .material-icons{font-size:16px;width:16px;height:16px;line-height:16px;color:rgba(0,0,0,.54)}
+.ep-stgw{display:flex;width:100%}
+.ep-gwtag{margin-left:auto;width:24px;padding:0;justify-content:center;flex:none}
+.ep-gwtag{border:0;background:none;width:24px;height:24px}
+.ep-gwtag .mat-icon,.ep-gwtag .material-icons{font-size:20px;width:20px;height:20px;line-height:20px;color:rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -14431,6 +14439,11 @@ document.addEventListener("input",function(ev){var t=ev.target;if(!t.matches||!t
 document.addEventListener("keydown",function(ev){var t=ev.target;if(ev.key==="Escape"&&t.matches&&t.matches("#epTbLeft input")&&S.lq){t.value="";S.lq="";save();renderList()}});
 /* review 14.12: State hugs its chip — fixed 108 px set inline like the actions column (the CSS width alone lost to the table's layout) */
 var fitColsSt0=fitCols;fitCols=function(){fitColsSt0.apply(this,arguments);if(!NEW())return;$$("#egTable :is(mat-cell,mat-header-cell).mat-column-st").forEach(function(c){["width","min-width","max-width"].forEach(function(k){c.style.setProperty(k,"108px","important")});c.style.setProperty("flex","0 0 108px","important")})};
+/* 14.12 review: a gateway device shows a "Gateway" tag next to its state in the list */
+var cellHtmlGw=cellHtml;cellHtml=function(c,r){var h=cellHtmlGw(c,r);if(c[2]!=="state"||S.ent!=="device"||!r||!r.gw)return h;
+  return '<span class="ep-stgw">'+h+'<span class="ep-gwtag" title="Gateway: other devices connect through it" aria-label="Gateway">'+mi("router")+'</span></span>'};
+var fitColsGw=fitCols;fitCols=function(){fitColsGw.apply(this,arguments);if(!NEW())return;var w=$("#egTable .ep-gwtag")?140:108;
+  $$("#egTable :is(mat-cell,mat-header-cell).mat-column-st").forEach(function(c){["width","min-width","max-width"].forEach(function(k){c.style.setProperty(k,w+"px","important")});c.style.setProperty("flex","0 0 "+w+"px","important")})};
 
 
 /* ================================================================

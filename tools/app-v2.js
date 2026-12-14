@@ -2275,3 +2275,8 @@ document.addEventListener("input",function(ev){var t=ev.target;if(!t.matches||!t
 document.addEventListener("keydown",function(ev){var t=ev.target;if(ev.key==="Escape"&&t.matches&&t.matches("#epTbLeft input")&&S.lq){t.value="";S.lq="";save();renderList()}});
 /* review 14.12: State hugs its chip — fixed 108 px set inline like the actions column (the CSS width alone lost to the table's layout) */
 var fitColsSt0=fitCols;fitCols=function(){fitColsSt0.apply(this,arguments);if(!NEW())return;$$("#egTable :is(mat-cell,mat-header-cell).mat-column-st").forEach(function(c){["width","min-width","max-width"].forEach(function(k){c.style.setProperty(k,"108px","important")});c.style.setProperty("flex","0 0 108px","important")})};
+/* 14.12 review: a gateway device shows a "Gateway" tag next to its state in the list */
+var cellHtmlGw=cellHtml;cellHtml=function(c,r){var h=cellHtmlGw(c,r);if(c[2]!=="state"||S.ent!=="device"||!r||!r.gw)return h;
+  return '<span class="ep-stgw">'+h+'<span class="ep-gwtag" title="Gateway: other devices connect through it" aria-label="Gateway">'+mi("router")+'</span></span>'};
+var fitColsGw=fitCols;fitCols=function(){fitColsGw.apply(this,arguments);if(!NEW())return;var w=$("#egTable .ep-gwtag")?140:108;
+  $$("#egTable :is(mat-cell,mat-header-cell).mat-column-st").forEach(function(c){["width","min-width","max-width"].forEach(function(k){c.style.setProperty(k,w+"px","important")});c.style.setProperty("flex","0 0 "+w+"px","important")})};

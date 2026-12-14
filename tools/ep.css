@@ -2693,3 +2693,11 @@ html body .tb-root.ep-new #egTable :is(mat-cell,mat-header-cell).mat-column-acti
 html body .tb-root.ep-new #egTable{--ep-chev-r:14px}
 /* 14.12 review: smaller left inset in the search fields (list + groups stay identical) */
 html body .tb-root #epTbLeft>label.eg-search,html body .tb-root nav.ep-grpnav.ep-tree .ep-tsearch{padding-left:8px!important}
+/* gateway tag beside the state chip */
+.ep-stgw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ep-gwtag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 6px;border:1px solid rgba(0,0,0,.12);border-radius:12px;font:500 12px/24px Roboto,sans-serif;color:rgba(0,0,0,.6);background:#fff}
+.ep-gwtag .mat-icon,.ep-gwtag .material-icons{font-size:16px;width:16px;height:16px;line-height:16px;color:rgba(0,0,0,.54)}
+.ep-stgw{display:flex;width:100%}
+.ep-gwtag{margin-left:auto;width:24px;padding:0;justify-content:center;flex:none}
+.ep-gwtag{border:0;background:none;width:24px;height:24px}
+.ep-gwtag .mat-icon,.ep-gwtag .material-icons{font-size:20px;width:20px;height:20px;line-height:20px;color:rgba(0,0,0,.6)}
