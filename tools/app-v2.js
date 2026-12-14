@@ -2275,8 +2275,14 @@ document.addEventListener("input",function(ev){var t=ev.target;if(!t.matches||!t
 document.addEventListener("keydown",function(ev){var t=ev.target;if(ev.key==="Escape"&&t.matches&&t.matches("#epTbLeft input")&&S.lq){t.value="";S.lq="";save();renderList()}});
 /* review 14.12: State hugs its chip — fixed 108 px set inline like the actions column (the CSS width alone lost to the table's layout) */
 var fitColsSt0=fitCols;fitCols=function(){fitColsSt0.apply(this,arguments);if(!NEW())return;$$("#egTable :is(mat-cell,mat-header-cell).mat-column-st").forEach(function(c){["width","min-width","max-width"].forEach(function(k){c.style.setProperty(k,"108px","important")});c.style.setProperty("flex","0 0 108px","important")})};
-/* 14.12 review: a gateway device shows a "Gateway" tag next to its state in the list */
-var cellHtmlGw=cellHtml;cellHtml=function(c,r){var h=cellHtmlGw(c,r);if(c[2]!=="state"||S.ent!=="device"||!r||!r.gw)return h;
-  return '<span class="ep-stgw">'+h+'<span class="ep-gwtag" title="Gateway: other devices connect through it" aria-label="Gateway">'+mi("router")+'</span></span>'};
-var fitColsGw=fitCols;fitCols=function(){fitColsGw.apply(this,arguments);if(!NEW())return;var w=$("#egTable .ep-gwtag")?140:108;
-  $$("#egTable :is(mat-cell,mat-header-cell).mat-column-st").forEach(function(c){["width","min-width","max-width"].forEach(function(k){c.style.setProperty(k,w+"px","important")});c.style.setProperty("flex","0 0 "+w+"px","important")})};
+/* 14.12 review: gateway devices are marked right after the name in the list */
+var cellHtmlGw=cellHtml;cellHtml=function(c,r){var h=cellHtmlGw(c,r);if(c[0]!=="n"||S.ent!=="device"||!r||!r.gw)return h;
+  return '<span class="ep-ngw"><span class="ep-ngw-t">'+h+'</span><span class="ep-gwtag" title="Gateway: other devices connect through it" aria-label="Gateway">'+mi("router")+'</span></span>'};
+/* 14.12 review: Timeline "Charts" variant — plain area charts in the telemetry lanes instead of message dots */
+var favCardCh=favCard;favCard=function(r){var h=favCardCh(r);return S.tlm==="chart"?h.replace('<div class="eph-tl">','<div class="eph-tl eph-tl-chart">'):h};
+function tlAreas(root){$$(".eph-tl").forEach(function(t){var on=S.tlm==="chart";if(t.classList.contains("eph-tl-chart")!==on)t.classList.toggle("eph-tl-chart",on)});if(S.tlm!=="chart")return;(root||document).querySelectorAll(".eph-tl-chart .eph-tl-lane:not(.eph-tl-attr):not(.eph-tl-fleet) .pl>svg polyline").forEach(function(pl){
+  var pv=pl.previousElementSibling;if(pv&&pv.classList&&pv.classList.contains("eph-tl-area"))return;var P=(pl.getAttribute("points")||"").trim().split(/\s+/);if(P.length<2)return;
+  var x0=P[0].split(",")[0],x1=P[P.length-1].split(",")[0],g=document.createElementNS("http://www.w3.org/2000/svg","polygon");g.setAttribute("class","eph-tl-area");g.setAttribute("points",x0+",28 "+P.join(" ")+" "+x1+",28");pl.parentNode.insertBefore(g,pl)})}
+(function(){var T=0,mo=new MutationObserver(function(){if(T)return;T=1;requestAnimationFrame(function(){T=0;tlAreas()})});
+  function arm(){mo.observe(document.body,{childList:true,subtree:true});tlAreas()}if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
+if(!S.tlChDef){S.tlm="chart";S.tlChDef=1;try{save()}catch(e){}}
