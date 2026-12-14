@@ -2642,3 +2642,49 @@ html body .tb-root.ep-new :is(#epTbRight,#epTbLeft) .mdc-icon-button :is(.mat-md
 html body .tb-root.ep-new :is(#epTbRight,#epTbLeft) .mdc-icon-button .mat-mdc-button-touch-target{width:32px!important;height:32px!important}
 html body .tb-root.ep-new :is(#epTbRight,#epTbLeft) .mdc-icon-button:hover{background:rgba(0,0,0,.04)}
 html body .tb-root.ep-new :is(#epTbRight,#epTbLeft){gap:4px}
+/* 14.12: Relations as a flow diagram (parents → this → children) */
+.eph-relv.tb-toggle-header{flex:none;margin-right:8px!important}
+.eph-relframe .eg-tdhead{display:flex;align-items:center}
+.eph-rflow{--rl:rgba(0,0,0,.24);display:flex;flex-direction:column;align-items:center;padding:12px 16px 20px;overflow-x:auto;font:400 14px/20px Roboto,sans-serif}
+.eph-rlbl{align-self:stretch;display:flex;align-items:center;gap:4px;font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);text-transform:uppercase;letter-spacing:.4px;margin:4px 0 8px}
+.eph-rlbl .mat-icon,.eph-rlbl .material-icons{font-size:16px;width:16px;height:16px}
+.eph-rlbl b{font-weight:500;color:rgba(0,0,0,.38);margin-left:2px}
+.eph-rflow .eph-rlbl:last-child{margin:8px 0 0}
+.eph-rrow{display:flex;justify-content:center;align-items:stretch;max-width:100%}
+.eph-rcell{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 8px;flex:0 1 auto;width:236px;min-width:160px;box-sizing:border-box}
+.eph-rghost-c{width:auto}
+.eph-rup .eph-rcell{justify-content:flex-end}
+/* horizontal bus: parents join below, children split above */
+.eph-rrow:not(.empty) .eph-rcell::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--rl)}
+.eph-rup .eph-rcell::after{bottom:0}.eph-rdown .eph-rcell::after{top:0}
+.eph-rrow .eph-rcell:first-child::after{left:50%}.eph-rrow .eph-rcell:last-child::after{right:50%}
+.eph-rrow .eph-rcell:only-child::after{display:none}
+.eph-rv{display:block;width:1px;height:12px;background:var(--rl);flex:none;position:relative}
+.eph-rv.dash{background:none;border-left:1px dashed var(--rl);width:0}
+.eph-rarr{height:16px}
+.eph-rarr::after{content:"";position:absolute;left:-4px;bottom:-1px;border:4px solid transparent;border-top:5px solid rgba(0,0,0,.38);border-bottom:0}
+.eph-rarr.dash::after{display:none}
+.eph-rselfc{display:flex;flex-direction:column;align-items:center}
+.eph-rselfc>.eph-rv{height:20px}
+.eph-rtype{flex:none;font:500 12px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);background:#f3f4f4;border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:0 8px;white-space:nowrap}
+.eph-rnode{position:relative;display:flex;align-items:center;gap:8px;width:100%;max-width:220px;box-sizing:border-box;padding:8px 8px 8px 12px;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.eph-rnode:hover{border-color:rgba(0,0,0,.24);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.eph-rnode>.mat-icon,.eph-rnode>.material-icons{flex:none;font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
+.eph-rnode .t{display:flex;flex-direction:column;min-width:0;flex:1}
+.eph-rnode .t>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eph-rnode .t small{font-size:12px;line-height:16px;color:rgba(0,0,0,.54)}
+.eph-rnode .t b{font-weight:500}
+.eph-rnode .eph-rmore{flex:none;width:28px!important;height:28px!important;padding:2px!important;visibility:hidden}
+.eph-rnode .eph-rmore .mat-icon,.eph-rnode .eph-rmore .material-icons{font-size:18px;width:18px;height:18px}
+@media (hover:hover){.eph-rnode:hover .eph-rmore,.eph-rnode:focus-within .eph-rmore{visibility:visible}}
+@media (hover:none){.eph-rnode .eph-rmore{visibility:visible}}
+.eph-rself{cursor:default;width:260px;max-width:260px;border:2px solid #00695c;background:rgba(0,105,92,.06);padding:10px 14px}
+.eph-rself:hover{border-color:#00695c;box-shadow:none}
+.eph-rself>.mat-icon,.eph-rself>.material-icons{color:#00695c}
+.eph-rghost{border:1px dashed rgba(0,0,0,.24);background:none;color:rgba(0,0,0,.54);justify-content:center;max-width:160px}
+.eph-rghost:hover{border-color:#00695c;color:#00695c;box-shadow:none}
+.eph-rghost>.mat-icon,.eph-rghost>.material-icons{color:inherit}
+/* 14.12 review: tighter list toolbar — right padding = left (12), 4px rhythm between search and icon buttons */
+html body .tb-root mat-toolbar:has(#epTbLeft){padding-right:12px!important}
+html body .tb-root #epTbLeft{gap:4px!important}
+html body .tb-root #epTbRight{margin-left:4px!important}

@@ -446,7 +446,7 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
   function play(el){if(!el)return;el.classList.remove("ep-cin");void el.offsetWidth;el.classList.add("ep-cin")}
   document.addEventListener("animationend",function(ev){if(ev.animationName==="epCin"&&ev.target.classList)ev.target.classList.remove("ep-cin")},true);
   function bodies(root){return [].filter.call(root.querySelectorAll(".ep-body,.tb-details-body,.tb-page-body,.ep2-cbody"),function(b){return b.offsetParent&&!(b.parentElement.closest(".ep-body,.tb-details-body,.tb-page-body,.ep2-cbody"))})}
-  function run(){var scr=S.screen,k={view:scr+"|"+S.ver,row:S.ent+"|"+S.row,tab:S.tab+"|"+S.gtab,sub:String(S.sub||""),list:S.ent+"|"+(S.grp||"")+"|"+(S.own||"")+"|"+S.data};
+  function run(){var scr=S.screen,k={view:scr+"|"+S.ver,row:S.ent+"|"+S.row,tab:S.tab+"|"+S.gtab,sub:String(S.sub||"")+"|"+(S.relv||""),list:S.ent+"|"+(S.grp||"")+"|"+(S.own||"")+"|"+S.data};
     var root=scr==="panel"?$("#egDrawer"):scr==="page"?$('.eg-screen[data-eg="page"] .eg-pagecard'):null,first=!last.view;
     if(!first&&k.list!==last.list){play($('.eg-screen[data-eg="list"] .ep-tbl')||$('.eg-screen[data-eg="list"] mat-table'))}
     if(!first&&root&&k.view===last.view){
@@ -887,11 +887,31 @@ function relTab(r){var up=[],down=[],path=[];
   else{path=["Building A","Floor 2"];up=[["Contains","Asset","Floor 2"]];down=[["Contains","Device","AM308 Room 101"],["Contains","Device","Thermostat T-101"]]}
   var rows=up.map(function(x){return [mi("north")+'Parent',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}).concat(down.map(function(x){return [mi("south")+'Child',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}));
   var tr=rows.map(function(x){return '<tr><td class="eg-tdcb"><span class="eg-tdbox"></span></td>'+x.map(function(c,i){return '<td'+(i===0?' class="eph-rdir"':'')+'>'+c+'</td>'}).join("")+'<td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="More">'+mi("more_vert")+'</button></td></tr>'}).join("");
+  var rv=S.relv||"diagram",tg='<div class="tb-toggle-header eph-relv" data-seg>'+[["diagram","Diagram"],["table","Table"]].map(function(x){return '<span class="tb-toggle'+(rv===x[0]?' checked':'')+'" data-relv="'+x[0]+'">'+x[1]+'</span>'}).join("")+'</div>';
+  if(rv==="diagram")return '<div class="eg-tdframe eph-relframe"><div class="eg-tdhead">'+tg+'<span class="flex-1"></span>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Add relation" data-reladd>'+mi("add")+'</button><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Refresh">'+mi("refresh")+'</button></div>'+relFlow(r,up,down)+'</div>';
   return '<div class="eph-relpath">'+mi("account_tree")+path.map(function(p){return '<a class="ep-link">'+p+'</a>'}).join('<span class="sep">›</span>')+'<span class="sep">›</span><b>'+r.n+'</b>'+(down.length?'<span class="sep">›</span><span class="eph-dim">'+down.length+' children</span>':'')+'</div>'+
-    '<div class="eg-tdframe"><div class="eg-tdhead"><label class="eg-search eg-tsearch eg-tdsearch">'+mi("search")+'<input placeholder="Search relations"></label><span class="flex-1"></span>'+
-    '<button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Add relation">'+mi("add")+'</button><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Refresh">'+mi("refresh")+'</button></div>'+
+    '<div class="eg-tdframe"><div class="eg-tdhead">'+tg+'<label class="eg-search eg-tsearch eg-tdsearch">'+mi("search")+'<input placeholder="Search relations"></label><span class="flex-1"></span>'+
+    '<button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Add relation" data-reladd>'+mi("add")+'</button><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Refresh">'+mi("refresh")+'</button></div>'+
     (tr?'<div class="eg-tdtbl"><table><thead><tr><th class="eg-tdcb"><span class="eg-tdbox"></span></th><th>Direction</th><th>Type</th><th>Entity type</th><th>Entity name</th><th></th></tr></thead><tbody>'+tr+'</tbody></table></div>':'<div class="eg-tdempty">No relations</div>')+
     '<div class="eg-tdfoot">1 – '+rows.length+' of '+rows.length+'</div></div>'}
+function relFlow(r,up,down){var IC={Asset:"domain",Device:"devices_other",Customer:"supervisor_account"};
+  function node(x,dir){return '<div class="eph-rnode" data-rnode="'+x[1]+'|'+x[2]+'" tabindex="0">'+mi(IC[x[1]]||"category")+'<span class="t"><a class="ep-link">'+x[2]+'</a><small>'+x[1]+'</small></span><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></div>'}
+  function chip(t,dir){return '<span class="eph-rtype" title="'+(dir==="up"?t+' → this':'this → '+t)+'">'+t+'</span>'}
+  function ghost(t){return '<div class="eph-rcell eph-rghost-c"><div class="eph-rnode eph-rghost" data-reladd>'+mi("add")+'<span class="t">'+t+'</span></div></div>'}
+  var me=S.ent==="device"?"This device":"This asset";
+  var ups=up.length?up.map(function(x){return '<div class="eph-rcell">'+node(x,"up")+'<i class="eph-rv"></i>'+chip(x[0],"up")+'<i class="eph-rv"></i></div>'}).join(""):ghost("Add parent");
+  var dns=down.length?down.map(function(x){return '<div class="eph-rcell">'+'<i class="eph-rv"></i>'+chip(x[0],"down")+'<i class="eph-rv eph-rarr"></i>'+node(x,"down")+'</div>'}).join(""):ghost("Add child");
+  return '<div class="eph-rflow"><div class="eph-rlbl">'+mi("north")+'Parents<b>'+up.length+'</b></div>'+
+    '<div class="eph-rrow eph-rup'+(up.length?'':' empty')+'">'+ups+'</div>'+
+    '<div class="eph-rselfc"><i class="eph-rv eph-rarr'+(up.length?'':' dash')+'"></i><div class="eph-rnode eph-rself">'+mi(IC[S.ent==="device"?"Device":"Asset"])+'<span class="t"><b>'+r.n+'</b><small>'+me+'</small></span></div><i class="eph-rv'+(down.length?'':' dash')+'"></i></div>'+
+    '<div class="eph-rrow eph-rdown'+(down.length?'':' empty')+'">'+dns+'</div>'+
+    '<div class="eph-rlbl">'+mi("south")+'Children<b>'+down.length+'</b></div></div>'}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var v=t.closest("[data-relv]");if(v){ev.stopPropagation();ev.preventDefault();S.relv=v.getAttribute("data-relv");save();show();return}
+  if(t.closest("[data-reladd]")){ev.stopPropagation();ev.preventDefault();dlgToast("Add relation dialog");return}
+  if(t.closest("[data-rmore]")){ev.stopPropagation();ev.preventDefault();dlgToast("Relation menu: Edit relation, Delete relation");return}
+  var n=t.closest("[data-rnode]");if(n){ev.stopPropagation();ev.preventDefault();var a=n.getAttribute("data-rnode").split("|");dlgToast("Open "+a[0].toLowerCase()+" “"+a[1]+"”")}},true);
 function kChart(k,tw){var r=rec(),act=r.st!==0,N={"1 h":60,"24 h":96,"7 d":84}[tw],W=720,H=220,L=40,B=24,h0=0;for(var i=0;i<k.length;i++)h0=(h0*31+k.charCodeAt(i))%9973;
   var pts=[],stop=act?N:Math.round(N*.6);for(i=0;i<stop;i++){var v=.5+.25*Math.sin(i/6+h0)+.12*Math.sin(i/1.7+h0*2)+.05*Math.sin(i*1.3);pts.push([L+i*(W-L-8)/(N-1),10+(1-v)*(H-B-20)])}
   var d=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "),grid="";for(i=0;i<=4;i++){var y=10+i*(H-B-20)/4;grid+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(0,0,0,.08)"/>'}
