@@ -11184,6 +11184,15 @@ html body nav.ep-grpnav.ep-tree .ep-tsearch:focus-within{border-color:rgba(0,0,0
 html body nav.ep-grpnav.ep-tree .ep-ttools{padding:12px 12px 12px!important}
 html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 8px 0 12px!important}
 html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 12px 0 12px!important}
+.ep-lqnone{padding:32px 16px;text-align:center;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* review 14.12: the three frames' header lines sit at one height (the panel's tab bar) */
+html body nav.ep-grpnav.ep-tree .ep-ttools{padding-bottom:21px!important}
+html body .tb-root.ep-new #egTable mat-header-row{min-height:54px!important;height:54px!important}
+/* review 14.12: the selected group ends with a chevron (it opens on the right) */
+html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tchev{display:inline-flex;flex:none;margin-right:-6px}
+html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tchev .mat-icon{display:inline-block!important;font-size:20px!important;width:20px!important;height:20px!important;color:var(--tb-primary-500,#00695c)!important}
+html body nav.ep-grpnav.ep-tree a.ep-titem.active .ep-tmore{margin-right:0}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tchev{display:none!important}
 </style>
 </head>
 <body>
@@ -11892,7 +11901,7 @@ var GAUTO=false;function GV(){return GAUTO?"title":(S.gview||"col")}
 function hasGroupCol(){return hasGroups()&&(GV()==="col"||GV()==="tree")}
 /* review 11.12: Hierarchy — the group column as a tree (as Customers › Hierarchy on the platform): All › tenant groups, then customers › their groups */
 function OWN(){return GV()==="tree"&&hasGroups()?(S.own||""):""}
-function inSel(r){if(!hasGroups())return true;var o=OWN();if(o&&r.cust!==o)return false;return !S.grp||(r.gr||[]).indexOf(S.grp)>=0}
+function inSel(r){if(S.lq){var qq=S.lq.trim().toLowerCase();if(qq&&[r.n,r.lbl,r.p,r.cust].join(" ").toLowerCase().indexOf(qq)<0)return false} /* review 14.12: the list search filters by name, label, profile, customer */if(!hasGroups())return true;var o=OWN();if(o&&r.cust!==o)return false;return !S.grp||(r.gr||[]).indexOf(S.grp)>=0}
 function selLabel(){var o=OWN();return o?(S.grp?o+" · "+S.grp:o):S.grp}
 function gExp(k){S.gexp=S.gexp||{};return S.gexp[k]===undefined?(k==="root"||k==="cust"||k==="tg"):!!S.gexp[k]}
 /* review 11.12: Hierarchy as on the platform — search, add group, per-node ⋮ actions (details, share, public / private, copy Id, delete), Public / Private filter */
@@ -11910,7 +11919,7 @@ function treeNav(e){S.own="";var rows=e.rows,cs={};rows.forEach(function(r){if(r
   var gof=function(o,all){return gList(o).filter(function(g){return pass(o,g[0])&&(all||hit(g[0]))})};
   var mk=function(H,t){if(!qq)return q(t);var i=String(t).toLowerCase().indexOf(qq);return i<0?q(t):q(t.slice(0,i))+'<mark>'+q(t.slice(i,i+qq.length))+'</mark>'+q(t.slice(i+qq.length))};
   var node=function(lv,o,g,label,n,ic,key,kind){var on=(S.own||"")===o&&(S.grp||"")===g,ex=key&&(srch||gExp(key)),pub=kind==="g"&&gPub(o,g);
-    return '<a class="ep-gitem ep-titem'+(on?' active':'')+'" data-lv="'+lv+'" style="--lv:'+lv+'" data-grp="'+q(g)+'" data-own="'+q(o)+'" title="'+q(label+" · "+n+(pub?" · Public":""))+'">'+(key?'<span class="ep-ttog" data-gexp="'+q(key)+'">'+mi(ex?"expand_more":"chevron_right")+'</span>':'<span class="ep-ttog ep-tsp"></span>')+mi(ic)+'<span class="ep-gcnt">'+n+'</span><span class="t">'+mk(0,label)+'</span>'+(pub?'<span class="ep-tpub" title="Public">'+mi("public")+'</span>':'')+'<span class="n">'+n+'</span>'+(kind?'<span class="ep-tmore" data-gmenu="'+kind+'|'+q(o)+'|'+q(g)+'" title="More actions">'+mi("more_vert")+'</span>':'')+'</a>'};
+    return '<a class="ep-gitem ep-titem'+(on?' active':'')+'" data-lv="'+lv+'" style="--lv:'+lv+'" data-grp="'+q(g)+'" data-own="'+q(o)+'" title="'+q(label+" · "+n+(pub?" · Public":""))+'">'+(key?'<span class="ep-ttog" data-gexp="'+q(key)+'">'+mi(ex?"expand_more":"chevron_right")+'</span>':'<span class="ep-ttog ep-tsp"></span>')+mi(ic)+'<span class="ep-gcnt">'+n+'</span><span class="t">'+mk(0,label)+'</span>'+(pub?'<span class="ep-tpub" title="Public">'+mi("public")+'</span>':'')+'<span class="n">'+n+'</span>'+(kind?'<span class="ep-tmore" data-gmenu="'+kind+'|'+q(o)+'|'+q(g)+'" title="More actions">'+mi("more_vert")+'</span>':'')+(on?'<span class="ep-tchev">'+mi("chevron_right")+'</span>':'')+'</a>'};
   var cap=function(label,n,ic,key,add){return node(1,"__"+key,"",label,n,ic,key,key==="tg"?"t":"u").replace('class="ep-gitem ep-titem','class="ep-gitem ep-titem ep-tcap').replace(/data-grp="[^"]*" /,'').replace('data-own=','data-cap="'+key+'" data-own=').replace('<span class="n">',add?'<span class="ep-tadd" data-gadd="'+q(add)+'" title="Add entity group">'+mi("add")+'</span><span class="n">':'<span class="n">')};
   var none=function(lv,t){return '<div class="ep-gnone ep-tnone" style="--lv:'+lv+'">'+t+'</div>'};
   /* review 14.12: one level only — a flat list: All, a divider, the groups; no chevrons or indent guides */
@@ -14315,6 +14324,12 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
     var rr=t.getBoundingClientRect();m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.right-m.offsetWidth))+"px";return}
   closeMenu();if(k==="share"){dlgGShare(OWN(),S.grp||"");return}if(k==="pub"){dlgGPub(OWN(),S.grp||"",!gPub(OWN(),S.grp||""));return}
   if(k==="det")dlgGDet(OWN(),S.grp||"","Details");else if(k==="imp")dlgToast("Prototype: Import "+gEntName()+" into “"+(S.grp||"All")+"”");else dlgToast("Prototype: Add from IoT Hub into “"+(S.grp||"All")+"”")},true);
+/* review 14.12: the list search works — filters the rows as you type, keeps its text across renders, shows an empty state */
+var toolbarQ0=toolbar;toolbar=function(){toolbarQ0.apply(this,arguments);var i=$("#epTbLeft input");if(i&&S.lq)i.value=S.lq};
+var renderListQ0=renderList;renderList=function(){renderListQ0.apply(this,arguments);var t=$("#egTable .ep-tbl");if(!t)return;var old=$("#egTable .ep-lqnone");if(old)old.remove();
+  if(S.lq&&!t.querySelector("mat-row"))t.insertAdjacentHTML("beforeend",'<div class="ep-lqnone">No '+E().title.toLowerCase()+' match “'+q(S.lq)+'”</div>')};
+document.addEventListener("input",function(ev){var t=ev.target;if(!t.matches||!t.matches("#epTbLeft input"))return;S.lq=t.value;save();renderList()},true);
+document.addEventListener("keydown",function(ev){var t=ev.target;if(ev.key==="Escape"&&t.matches&&t.matches("#epTbLeft input")&&S.lq){t.value="";S.lq="";save();renderList()}});
 
 
 /* ================================================================

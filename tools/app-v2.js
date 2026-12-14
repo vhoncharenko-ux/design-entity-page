@@ -2247,3 +2247,9 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
     var rr=t.getBoundingClientRect();m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.right-m.offsetWidth))+"px";return}
   closeMenu();if(k==="share"){dlgGShare(OWN(),S.grp||"");return}if(k==="pub"){dlgGPub(OWN(),S.grp||"",!gPub(OWN(),S.grp||""));return}
   if(k==="det")dlgGDet(OWN(),S.grp||"","Details");else if(k==="imp")dlgToast("Prototype: Import "+gEntName()+" into “"+(S.grp||"All")+"”");else dlgToast("Prototype: Add from IoT Hub into “"+(S.grp||"All")+"”")},true);
+/* review 14.12: the list search works — filters the rows as you type, keeps its text across renders, shows an empty state */
+var toolbarQ0=toolbar;toolbar=function(){toolbarQ0.apply(this,arguments);var i=$("#epTbLeft input");if(i&&S.lq)i.value=S.lq};
+var renderListQ0=renderList;renderList=function(){renderListQ0.apply(this,arguments);var t=$("#egTable .ep-tbl");if(!t)return;var old=$("#egTable .ep-lqnone");if(old)old.remove();
+  if(S.lq&&!t.querySelector("mat-row"))t.insertAdjacentHTML("beforeend",'<div class="ep-lqnone">No '+E().title.toLowerCase()+' match “'+q(S.lq)+'”</div>')};
+document.addEventListener("input",function(ev){var t=ev.target;if(!t.matches||!t.matches("#epTbLeft input"))return;S.lq=t.value;save();renderList()},true);
+document.addEventListener("keydown",function(ev){var t=ev.target;if(ev.key==="Escape"&&t.matches&&t.matches("#epTbLeft input")&&S.lq){t.value="";S.lq="";save();renderList()}});

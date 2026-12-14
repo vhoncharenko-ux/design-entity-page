@@ -2605,3 +2605,12 @@ html body nav.ep-grpnav.ep-tree .ep-tsearch:focus-within{border-color:rgba(0,0,0
 html body nav.ep-grpnav.ep-tree .ep-ttools{padding:12px 12px 12px!important}
 html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 8px 0 12px!important}
 html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 12px 0 12px!important}
+.ep-lqnone{padding:32px 16px;text-align:center;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* review 14.12: the three frames' header lines sit at one height (the panel's tab bar) */
+html body nav.ep-grpnav.ep-tree .ep-ttools{padding-bottom:21px!important}
+html body .tb-root.ep-new #egTable mat-header-row{min-height:54px!important;height:54px!important}
+/* review 14.12: the selected group ends with a chevron (it opens on the right) */
+html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tchev{display:inline-flex;flex:none;margin-right:-6px}
+html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tchev .mat-icon{display:inline-block!important;font-size:20px!important;width:20px!important;height:20px!important;color:var(--tb-primary-500,#00695c)!important}
+html body nav.ep-grpnav.ep-tree a.ep-titem.active .ep-tmore{margin-right:0}
+.tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-tchev{display:none!important}
