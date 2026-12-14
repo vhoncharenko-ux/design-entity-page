@@ -11390,6 +11390,14 @@ small.ep-accsub2{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 .ep-accm-who .ep-accit,.ep-accm-perm .ep-accit{height:auto;min-height:40px;padding-top:6px;padding-bottom:6px}
 .ep-acctrg{white-space:nowrap;width:auto!important;min-width:0;height:auto!important}
 span.ep-accsub2{display:block}
+/* 14.12 review: Users and Permissions are visible controls on the right, not grey text */
+.ep-accrt{display:flex;gap:8px;flex:none}
+.ep-acctrg.box{height:36px!important;padding:0 4px 0 10px;margin:0;border:1px solid rgba(0,0,0,.24);border-radius:4px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);gap:6px}
+.ep-acctrg.box:hover,.ep-acctrg.box.on{border-color:rgba(0,0,0,.54);background:none}
+.ep-acctrg.box.on{border-color:#00695c;box-shadow:0 0 0 1px #00695c inset}
+.ep-acctrg .ep-acctic{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.54)}
+.ep-accm-users{left:auto;right:110px;top:calc(100% + 2px)}
+.ep-accm-perm{right:0}
 </style>
 </head>
 <body>
@@ -14608,8 +14616,9 @@ function gAccRow(d){var cl=gCustList(),cust=d.cust||"",lvl=d.perm||"Read",who=d.
   if(m==="users")menu='<div class="ep-accmenu ep-accm-users"><button type="button" class="ep-accit" data-gusr="__all"><span class="t">All users</span>'+chk(d.allUsers!==false)+'</button><i class="ep-accsep"></i><div class="ep-acch">User group</div>'+
     GUG.map(function(g){return '<button type="button" class="ep-accit" data-gusr="'+q(g)+'"><span class="t">'+q(g)+'</span>'+chk(d.allUsers===false&&d.ugroup===g)+'</button>'}).join("")+'</div>';
   if(m==="perm")menu='<div class="ep-accmenu ep-accm-perm">'+["Read","Write","Other"].map(function(l){return '<button type="button" class="ep-accit" data-gperm="'+l+'"><span class="t">'+l+'<small>'+GPERM[l]+'</small></span>'+chk(l===lvl)+'</button>'}).join("")+'</div>';
-  var main=d.share?trg("who",q(cust))+'<span class="ep-accsub2">'+trg("users",q(who),"sm")+'</span>':trg("who","Private")+'<small class="ep-accsub2">Not shared with any customer</small>';
-  return '<div class="ep-dlg-sub">General access</div><div class="ep-accwrap"><div class="ep-accrow2"><span class="ep-accic">'+mi(d.share?"supervisor_account":"lock")+'</span><span class="ep-acctx2">'+main+'</span>'+(d.share?trg("perm",lvl,"perm"):'')+'</div>'+menu+'</div>'}
+  var main=d.share?trg("who",q(cust))+'<small class="ep-accsub2">Shared with this customer</small>':trg("who","Private")+'<small class="ep-accsub2">Not shared with any customer</small>';
+  return '<div class="ep-dlg-sub">General access</div><div class="ep-accwrap"><div class="ep-accrow2"><span class="ep-accic">'+mi(d.share?"supervisor_account":"lock")+'</span><span class="ep-acctx2">'+main+'</span>'+
+    (d.share?'<span class="ep-accrt">'+trg("users",mi("group","ep-acctic")+q(who),"box")+trg("perm",mi("key","ep-acctic")+lvl,"box")+'</span>':'')+'</div>'+menu+'</div>'}
 dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;d.pub=false;gAccSync(d);
   var ok=(d.n||"").trim()&&(!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role)));
   var body=dlgField("Name*",d.n||"").replace("<input",'<input data-gf="n" placeholder="Name"')+dlgField("Description",d.desc||"","",1).replace("<textarea",'<textarea data-gf="desc"').replace('rows="6"','rows="3"')+

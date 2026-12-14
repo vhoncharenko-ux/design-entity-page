@@ -2334,8 +2334,9 @@ function gAccRow(d){var cl=gCustList(),cust=d.cust||"",lvl=d.perm||"Read",who=d.
   if(m==="users")menu='<div class="ep-accmenu ep-accm-users"><button type="button" class="ep-accit" data-gusr="__all"><span class="t">All users</span>'+chk(d.allUsers!==false)+'</button><i class="ep-accsep"></i><div class="ep-acch">User group</div>'+
     GUG.map(function(g){return '<button type="button" class="ep-accit" data-gusr="'+q(g)+'"><span class="t">'+q(g)+'</span>'+chk(d.allUsers===false&&d.ugroup===g)+'</button>'}).join("")+'</div>';
   if(m==="perm")menu='<div class="ep-accmenu ep-accm-perm">'+["Read","Write","Other"].map(function(l){return '<button type="button" class="ep-accit" data-gperm="'+l+'"><span class="t">'+l+'<small>'+GPERM[l]+'</small></span>'+chk(l===lvl)+'</button>'}).join("")+'</div>';
-  var main=d.share?trg("who",q(cust))+'<span class="ep-accsub2">'+trg("users",q(who),"sm")+'</span>':trg("who","Private")+'<small class="ep-accsub2">Not shared with any customer</small>';
-  return '<div class="ep-dlg-sub">General access</div><div class="ep-accwrap"><div class="ep-accrow2"><span class="ep-accic">'+mi(d.share?"supervisor_account":"lock")+'</span><span class="ep-acctx2">'+main+'</span>'+(d.share?trg("perm",lvl,"perm"):'')+'</div>'+menu+'</div>'}
+  var main=d.share?trg("who",q(cust))+'<small class="ep-accsub2">Shared with this customer</small>':trg("who","Private")+'<small class="ep-accsub2">Not shared with any customer</small>';
+  return '<div class="ep-dlg-sub">General access</div><div class="ep-accwrap"><div class="ep-accrow2"><span class="ep-accic">'+mi(d.share?"supervisor_account":"lock")+'</span><span class="ep-acctx2">'+main+'</span>'+
+    (d.share?'<span class="ep-accrt">'+trg("users",mi("group","ep-acctic")+q(who),"box")+trg("perm",mi("key","ep-acctic")+lvl,"box")+'</span>':'')+'</div>'+menu+'</div>'}
 dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;d.pub=false;gAccSync(d);
   var ok=(d.n||"").trim()&&(!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role)));
   var body=dlgField("Name*",d.n||"").replace("<input",'<input data-gf="n" placeholder="Name"')+dlgField("Description",d.desc||"","",1).replace("<textarea",'<textarea data-gf="desc"').replace('rows="6"','rows="3"')+
