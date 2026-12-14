@@ -2860,3 +2860,8 @@ html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html 
 .ep-gfr:has(textarea){align-items:flex-start!important}.ep-gfr:has(textarea)>.k{padding-top:10px!important}
 .ep-gfr.acc .ep-accrow2{flex-wrap:wrap}
 .ep-gfr.acc .ep-acctx2{flex:1 0 auto}
+/* 14.12 review: only the General access row is vertical (label above); the other rows stay horizontal */
+.ep-gfr.acc{flex-direction:column;align-items:stretch!important;gap:10px;padding:14px 24px 16px}
+.ep-gfr.acc>.k{flex:none}
+.ep-gfr.acc .ep-accrow2{flex-wrap:nowrap}
+.ep-gfr.acc .ep-acctx2{flex:1 1 auto}
