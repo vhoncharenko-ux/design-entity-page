@@ -11433,6 +11433,12 @@ span.ep-accsub2{display:block}
 /* 14.12 review: no "Open in a new tab" button in the panel header */
 html body .tb-root #egDrawer>header a.ep-newtab{display:none!important}
 html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html body .tb-root #egDrawer>header .epd-acts a.ep-newtab.ep-newtab{display:none!important}
+/* 14.12 review: back to the horizontal rows (label left, input right); the 8px divider before General access stays */
+.ep-gfr{flex-direction:row;align-items:center!important;gap:16px;padding:12px 24px}
+.ep-gfr>.k{flex:0 0 140px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-gfr:has(textarea){align-items:flex-start!important}.ep-gfr:has(textarea)>.k{padding-top:10px!important}
+.ep-gfr.acc .ep-accrow2{flex-wrap:wrap}
+.ep-gfr.acc .ep-acctx2{flex:1 0 auto}
 </style>
 </head>
 <body>
