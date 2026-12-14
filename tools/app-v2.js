@@ -2326,26 +2326,21 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 var GUG=["Customer Administrators","Customer Users"],GROLES=["Entity Group Read-only User"];
 var GPERM={Read:"View the group and its entities",Write:"View and change them",Other:"Pick a role"};
 function gAccSync(d){d.sw=d.share?"Customer":"No one"}
-function gAccRow(d){var cl=gCustList(),PH="Select…";
-  /* 14.12 review: General access as regular outlined inputs, like Name / Description */
-  var h='<div class="ep-dlg-sub">General access</div>'+gSelectHtml("Access",["Private","Shared with a customer"],d.share?"Shared with a customer":"Private",'data-ga="acc"');
-  if(d.share){h+=gSelectHtml("Customer*",[PH].concat(cl),d.cust||PH,'data-ga="cust"')+
-    '<div class="ep-garow2">'+gSelectHtml("Users",["All users"].concat(GUG),d.allUsers!==false?"All users":(d.ugroup||"All users"),'data-ga="users"')+gSelectHtml("Permissions",["Read","Write","Other"],d.perm||"Read",'data-ga="perm"')+'</div>'+
-    ((d.perm||"Read")==="Other"?gSelectHtml("Role*",[PH].concat(GROLES),d.role||PH,'data-ga="role"'):'')}
-  else h+='<div class="ep-dlg-hint ep-gahint">Not shared with any customer</div>';
-  return h}
-document.addEventListener("change",function(ev){var f=ev.target.closest&&ev.target.closest(".ep-dlg-gadd select[data-ga]");if(!f||!GD.add)return;ev.stopPropagation();var d=GD.add,k=f.getAttribute("data-ga"),v=f.value;
-  var n=$('.ep-dlg-gadd [data-gf="n"]'),de=$('.ep-dlg-gadd [data-gf="desc"]');if(n)d.n=n.value;if(de)d.desc=de.value;
-  if(k==="acc"){d.share=v!=="Private";if(d.share&&d.allUsers==null)d.allUsers=true}
-  else if(k==="cust")d.cust=v==="Select…"?"":v;
-  else if(k==="users"){if(v==="All users"){d.allUsers=true;d.ugroup=""}else{d.allUsers=false;d.ugroup=v}}
-  else if(k==="perm"){d.perm=v;if(v!=="Other")d.role=""}
-  else if(k==="role")d.role=v==="Select…"?"":v;
-  dlgGAdd()},true);
+function gAccRow(d){var cl=gCustList(),cust=d.cust||"",lvl=d.perm||"Read",who=d.allUsers!==false?"All users":(d.ugroup||"Pick a user group");
+  var chk=function(on){return on?mi("check","ep-acccheck"):""},m=d.menu,menu="";
+  var trg=function(k,label,cls){return '<button type="button" class="ep-acctrg '+(cls||"")+(m===k?' on':'')+'" data-gm="'+k+'">'+label+mi("arrow_drop_down")+'</button>'};
+  if(m==="who")menu='<div class="ep-accmenu ep-accm-who"><button type="button" class="ep-accit" data-gwho="__priv">'+mi("lock")+'<span class="t">Private<small>Not shared with any customer</small></span>'+chk(!d.share)+'</button><i class="ep-accsep"></i><div class="ep-acch">Share with customer</div>'+
+    (cl.length?cl:["No customers"]).map(function(c){return '<button type="button" class="ep-accit" data-gwho="'+q(c)+'">'+mi("supervisor_account")+'<span class="t">'+q(c)+'</span>'+chk(d.share&&c===cust)+'</button>'}).join("")+'</div>';
+  if(m==="users")menu='<div class="ep-accmenu ep-accm-users"><button type="button" class="ep-accit" data-gusr="__all"><span class="t">All users</span>'+chk(d.allUsers!==false)+'</button><i class="ep-accsep"></i><div class="ep-acch">User group</div>'+
+    GUG.map(function(g){return '<button type="button" class="ep-accit" data-gusr="'+q(g)+'"><span class="t">'+q(g)+'</span>'+chk(d.allUsers===false&&d.ugroup===g)+'</button>'}).join("")+'</div>';
+  if(m==="perm")menu='<div class="ep-accmenu ep-accm-perm">'+["Read","Write","Other"].map(function(l){return '<button type="button" class="ep-accit" data-gperm="'+l+'"><span class="t">'+l+'<small>'+GPERM[l]+'</small></span>'+chk(l===lvl)+'</button>'}).join("")+'</div>';
+  var main=d.share?trg("who",q(cust))+'<small class="ep-accsub2">Shared with this customer</small>':trg("who","Private")+'<small class="ep-accsub2">Not shared with any customer</small>';
+  return '<div class="ep-dlg-sub">General access</div><div class="ep-accwrap"><div class="ep-accrow2"><span class="ep-accic">'+mi(d.share?"supervisor_account":"lock")+'</span><span class="ep-acctx2">'+main+'</span>'+
+    (d.share?'<span class="ep-accrt">'+trg("users",mi("group","ep-acctic")+q(who),"box")+trg("perm",mi("key","ep-acctic")+lvl,"box")+'</span>':'')+'</div>'+menu+'</div>'}
 dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;d.pub=false;gAccSync(d);
   var ok=(d.n||"").trim()&&(!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role)));
   var body=dlgField("Name*",d.n||"").replace("<input",'<input data-gf="n" placeholder="Name"')+dlgField("Description",d.desc||"","",1).replace("<textarea",'<textarea data-gf="desc"').replace('rows="6"','rows="3"')+
-    gAccRow(d)+
+    gAccRow(d)+(d.share&&d.perm==="Other"?gSelectHtml("Role*",["Select a role…"].concat(GROLES),d.role||"Select a role…",'data-gf="role"'):'')+
     '<div class="ep-dlg-hint">Owner: <b>'+q(ownL)+'</b> · '+(e.name||e.title)+' group</div>';
   dlgOpen("Add entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","gadd",1,!ok),"ep-dlg-gadd")};
 document.addEventListener("change",function(ev){var f=ev.target.closest&&ev.target.closest('.ep-dlg-gadd select[data-gf="role"]');if(!f||!GD.add)return;GD.add.role=f.value==="Select a role…"?"":f.value;dlgGAdd()},true);
@@ -2353,8 +2348,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!G
   var keep=function(){var n=$('.ep-dlg-gadd [data-gf="n"]'),de=$('.ep-dlg-gadd [data-gf="desc"]');if(n)d.n=n.value;if(de)d.desc=de.value};
   var go=function(){ev.stopPropagation();ev.preventDefault();keep()},fin=function(){d.menu=null;dlgGAdd()};
   if((x=t.closest("[data-gm]"))){go();var k=x.getAttribute("data-gm");d.menu=d.menu===k?null:k;dlgGAdd();return}
-  if((x=t.closest("[data-gwho]"))){go();var w=x.getAttribute("data-gwho");if(w==="__priv")d.share=false;else if(w==="__share"){d.share=true;if(d.allUsers==null)d.allUsers=true}else{d.share=true;d.cust=w;if(d.allUsers==null)d.allUsers=true}fin();return}
-  if((x=t.closest("[data-grole]"))){go();d.role=x.getAttribute("data-grole");fin();return}
+  if((x=t.closest("[data-gwho]"))){go();var w=x.getAttribute("data-gwho");if(w==="__priv")d.share=false;else{d.share=true;d.cust=w;if(d.allUsers==null)d.allUsers=true}fin();return}
   if((x=t.closest("[data-gusr]"))){go();var u=x.getAttribute("data-gusr");if(u==="__all"){d.allUsers=true;d.ugroup=""}else{d.allUsers=false;d.ugroup=u}fin();return}
   if((x=t.closest("[data-gperm]"))){go();d.perm=x.getAttribute("data-gperm");if(d.perm!=="Other")d.role="";fin();return}
   if(d.menu&&!t.closest(".ep-accmenu")){keep();d.menu=null;dlgGAdd()}},true);

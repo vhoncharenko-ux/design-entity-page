@@ -2819,18 +2819,3 @@ span.ep-accsub2{display:block}
 .ep-acctrg .ep-acctic{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.54)}
 .ep-accm-users{left:auto;right:110px;top:calc(100% + 2px)}
 .ep-accm-perm{right:0}
-/* General access rows (label / value, like Details) */
-.ep-garows{border-top:1px solid rgba(0,0,0,.08);margin:4px 0 12px}
-.ep-gar{display:flex;align-items:center;min-height:52px;border-bottom:1px solid rgba(0,0,0,.08);gap:16px}
-.ep-gar>.k{flex:0 0 160px;display:flex;flex-direction:column;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
-.ep-gar>.k small{font-size:12px;line-height:16px;color:rgba(0,0,0,.38)}
-.ep-gar>.v{flex:1;min-width:0;position:relative}
-.ep-garv{display:inline-flex;align-items:center;gap:2px;max-width:100%;border:0;background:none;padding:4px 4px 4px 8px;margin-left:-8px;border-radius:6px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;white-space:nowrap}
-.ep-garv:hover,.ep-gar.open .ep-garv{background:rgba(0,0,0,.05)}
-.ep-garv.ph{color:rgba(0,0,0,.38)}
-.ep-garv .mat-icon,.ep-garv .material-icons{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
-.ep-garm{left:-8px;top:calc(100% + 2px);min-width:280px}
-.ep-garm .ep-accit{height:auto;min-height:40px;padding-top:6px;padding-bottom:6px}
-/* General access as inputs: Users and Permissions side by side */
-.ep-garow2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ep-gahint{margin:-4px 0 12px}
