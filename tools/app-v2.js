@@ -1675,7 +1675,7 @@ var overviewHSW=overviewH;overviewH=function(r){var h=overviewHSW(r),f=h.indexOf
   if(!/^<div class="epd-sec[^"]*\bediting\b/.test(sec))sec=sec.replace(/^<div class="epd-sec/,'<div class="epd-sec editing');
   return h.slice(0,s)+sec+h.slice(e)};
 /* 09.12 review: Check connectivity and Credentials move into a ⋮ menu next to Refresh; Refresh and ⋮ are the platform's 40 px icon buttons */
-var menuItemsTL=menuItems;menuItems=function(k){if(k==="tlActs")return [{t:"Check connectivity",ic:"network_check"},{t:"Credentials",ic:"security"}];return menuItemsTL(k)};
+var menuItemsTL=menuItems;menuItems=function(k){if(k==="tlActs")return [{t:"Check connectivity",ic:"network_check"}]; /* 14.12 review: Credentials moved to Details */return menuItemsTL(k)};
 var favCardMN=favCard;favCard=function(r){var h=favCardMN(r);if(!h||h.indexOf('<span class="eph-cacts">')<0||h.indexOf("eph-tlrf")<0)return h;
   var i=h.indexOf('<span class="eph-cacts">'),e=h.indexOf('</span>',h.indexOf('</button>',h.lastIndexOf('<button',h.indexOf('</span>',i+30)))),cs=h.indexOf('<span class="eph-cacts">');
   /* drop the actions span (it holds only buttons) */
@@ -2098,7 +2098,7 @@ function hsRows(r){var key=S.ent+"|"+(r&&r.n);if(hsCache[key])return hsCache[key
   catch(e){}finally{window.__aiHead=keep;S.dEdit=kd;S.gtab=kg;hsBusy=false}
   if(r&&r.c&&!rows.some(function(x){return x.k==="Created"}))rows.push({k:"Created",v:r.c.slice(0,16),t:r.c});
   /* review 10.12: what people look for first — profile, owner, gateway; inherited / technical and dates last */
-  var ORD=["Device profile","Asset profile","Owner","Connectivity","Customer","Label","Is gateway","Type","Edge type","Entity view type","Rule chain","Queue","Created"];
+  var ORD=["Device profile","Asset profile","Owner","Connectivity","Credentials","Customer","Label","Is gateway","Type","Edge type","Entity view type","Rule chain","Queue","Created"];
   var rk=function(k){var i=ORD.indexOf(k);return i<0?ORD.length-2:i};rows=rows.map(function(x,i){x.i=i;return x}).sort(function(a,b){return rk(a.k)-rk(b.k)||a.i-b.i});
   hsCache[key]=rows;return rows}
 function hsHTML(r){var rows=hsRows(r);if(!rows.length)return "";var open=!!S.hsx;
@@ -2296,6 +2296,7 @@ if(!S.tlChDef){S.tlm="chart";S.tlChDef=1;try{save()}catch(e){}}
 var overviewHCN=overviewH;overviewH=function(r){var h=overviewHCN(r);if(S.ent!=="device"||!r||h.indexOf('<span class="epd-k">Connectivity')>=0)return h;
   var i=h.indexOf('<span class="epd-k">Owner</span>');if(i<0)i=h.indexOf('<span class="epd-k">Rule chain');if(i<0)return h;var s0=h.lastIndexOf('<div class="epd-row',i),e0=blockEnd(h,s0);if(e0<0)return h;
   var on=r.st!==0,tr=r.gw?"MQTT · gateway API":"MQTT",st='<span>'+(on?'<b class="eph-cn-on">Connected</b> <span class="eph-dim">since 08:12</span>':'<b class="eph-cn-off">Disconnected</b> <span class="eph-dim">3 days ago</span>')+'</span>';
-  var row='<div class="epd-row epd-hrow eph-cnrow"><span class="epd-k">Connectivity<span class="epd-hint">Inactive after 10 min without data</span></span><span class="epd-v"><span class="eph-cnv">'+st+'<span class="eph-dim eph-cnt">'+tr+' · Access token</span></span><button class="eph-rowact" data-act="Check connectivity" title="Check connectivity">Check connectivity</button></span></div>';
+  var row='<div class="epd-row epd-hrow eph-cnrow"><span class="epd-k">Connectivity<span class="epd-hint">Inactive after 10 min without data</span></span><span class="epd-v"><span class="eph-cnv">'+st+'</span><button class="eph-rowact" data-act="Check connectivity" title="Check connectivity">Check connectivity</button></span></div>'+
+    '<div class="epd-row epd-hrow eph-crrow"><span class="epd-k">Credentials<span class="epd-hint">Transport set by the device profile</span></span><span class="epd-v"><span class="eph-cnv"><span>Access token <span class="eph-dim">· '+tr+'</span></span></span><button class="eph-rowact" data-act="Manage credentials" title="Manage credentials">Manage credentials</button></span></div>';
   return h.slice(0,e0)+row+h.slice(e0)};
-if(typeof HSIC!=="undefined")HSIC.Connectivity="network_check";
+if(typeof HSIC!=="undefined"){HSIC.Connectivity="network_check";HSIC.Credentials="security"}

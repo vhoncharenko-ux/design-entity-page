@@ -2747,3 +2747,12 @@ html body .tb-root nav.ep-grpnav.ep-tree .ep-ttools{padding-top:17px!important;p
 .eph-rtype{background:#f3f4f4;border-color:rgba(0,0,0,.08)}
 .eph-rghost{background:none}
 .eph-rlbl2{background:#fff}
+/* 14.12 review: this entity sits in the vertical centre of the diagram — parent and child rows take the same height */
+.eph-rrow{min-height:100px}
+.eph-rup{align-items:flex-end}.eph-rup .eph-rcell{align-self:stretch}
+.eph-rdown{align-items:flex-start}
+.eph-rrow.empty.eph-rup{align-items:flex-end}.eph-rrow.empty.eph-rdown{align-items:flex-start}
+.eph-rrow.empty>.eph-rcell{align-self:auto}
+.eph-rselfc>.eph-rv,.eph-rselfc>.eph-rv.eph-rarr{height:12px}
+.eph-rflow{padding:24px 16px!important}
+.eph-rdown.hasadd .eph-rcell{align-self:stretch}
