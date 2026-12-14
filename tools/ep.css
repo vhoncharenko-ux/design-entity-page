@@ -2620,3 +2620,13 @@ html body nav.ep-grpnav.ep-tree a.ep-titem.active:not(:hover) .n{display:inline!
 html body nav.ep-grpnav.ep-tree a.ep-titem.active .ep-tchev{margin-left:auto}
 html body nav.ep-grpnav.ep-tree a.ep-titem.active:hover .ep-tchev{margin-left:0}
 html body nav.ep-grpnav.ep-tree a.ep-titem[data-grp]:not([data-grp=""]).active .n{display:none!important}
+/* review 14.12: list row actions (icons and ⋮) only on row hover; space stays reserved, touch screens keep them */
+@media (hover:hover){
+html body .tb-root.ep-new #egTable mat-row .ep-racts{visibility:hidden}
+html body .tb-root.ep-new #egTable mat-row:hover .ep-racts,html body .tb-root.ep-new #egTable mat-row:focus-within .ep-racts{visibility:visible}
+}
+/* review 14.12: the opened row ends with a chevron, as the selected group; on hover its ⋮ takes the place */
+@media (hover:hover){
+html body .tb-root.ep-new #egTable mat-row.selected .mat-column-actions{position:relative}
+html body .tb-root.ep-new #egTable mat-row.selected:not(:hover) .mat-column-actions::after{content:"chevron_right";font-family:"Material Icons";font-feature-settings:"liga";-webkit-font-feature-settings:"liga";font-size:20px;line-height:20px;width:20px;height:20px;color:var(--tb-primary-500,#00695c);position:absolute;right:var(--ep-chev-r,26px);top:50%;transform:translateY(-50%);pointer-events:none}
+}
