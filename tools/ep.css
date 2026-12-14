@@ -2583,3 +2583,7 @@ nav.ep-grpnav.ep-tree .ep-ttools{padding-top:0!important}
 .tb-root:not(.ep-gcol) nav.ep-grpnav.ep-tree a.ep-titem > .mat-icon{display:none!important}
 .tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{justify-content:center;padding:6px 0!important}
 .tb-root.ep-gcol nav.ep-grpnav.ep-tree .ep-gtitle .ep-tsearch{display:none!important}
+/* review 14.12: the Public mark sits right after the name; the counter / ⋮ stay at the edge */
+html body nav.ep-grpnav.ep-tree a.ep-titem .t{flex:0 1 auto!important;min-width:0}
+html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tpub{margin-left:-4px}
+html body nav.ep-grpnav.ep-tree a.ep-titem .n,html body nav.ep-grpnav.ep-tree a.ep-titem .ep-tmore{margin-left:auto}
