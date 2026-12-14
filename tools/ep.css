@@ -2791,3 +2791,6 @@ html body nav.ep-grpnav.ep-tree .ep-tsep{height:8px!important;min-height:8px!imp
 .ep-accsub-2{top:calc(100% + 4px + 93px)}
 .ep-accsub-3{top:calc(100% + 4px + 133px)}
 .ep-accsub-l{top:auto}
+.ep-accpub{height:auto;min-height:48px;padding-top:6px;padding-bottom:6px}
+.ep-accpub .t{display:flex;flex-direction:column}
+.ep-accpub .t small{font-size:12px;line-height:16px;color:rgba(0,0,0,.54)}
