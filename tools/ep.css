@@ -2851,3 +2851,6 @@ span.ep-accsub2{display:block}
 .ep-gfr.acc .ep-acctx2{flex:1 1 auto}
 /* 14.12 review: a big divider before General access (8px band, as after All devices) */
 .ep-gfr.acc{border-top:8px solid #eceeef}
+/* 14.12 review: no "Open in a new tab" button in the panel header */
+html body .tb-root #egDrawer>header a.ep-newtab{display:none!important}
+html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html body .tb-root #egDrawer>header .epd-acts a.ep-newtab.ep-newtab{display:none!important}
