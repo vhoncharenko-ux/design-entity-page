@@ -11335,6 +11335,14 @@ html body .tb-root nav.ep-grpnav.ep-tree .ep-ttools{padding-top:17px!important;p
 .eph-rselfc>.eph-rv,.eph-rselfc>.eph-rv.eph-rarr{height:12px}
 .eph-rflow{padding:24px 16px!important}
 .eph-rdown.hasadd .eph-rcell{align-self:stretch}
+/* 14.12 review: the diagram fills the tab and this entity sits in the middle of the visible height */
+.eph-relframe{flex-direction:column}
+.eph-relframe>.eph-rflow{flex:1 1 auto;justify-content:center}
+.ep-dlg-pubrow{display:flex;flex-direction:column;gap:4px;margin:4px 0 12px}
+.ep-dlg-pubrow .ep-dlg-hint{margin:0 0 0 52px}
+.ep-dlgsw .mdc-label{padding-left:12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+/* 14.12 review: a big divider after "All devices" — an 8px band, like the gaps between Details sections */
+html body nav.ep-grpnav.ep-tree .ep-tsep{height:8px!important;min-height:8px!important;background:#eceeef!important;border:0!important;margin:0!important;flex:none;display:block!important}
 </style>
 </head>
 <body>
@@ -14519,6 +14527,19 @@ var overviewHCN=overviewH;overviewH=function(r){var h=overviewHCN(r);if(S.ent!==
     '<div class="epd-row epd-hrow eph-crrow"><span class="epd-k">Credentials<span class="epd-hint">Transport set by the device profile</span></span><span class="epd-v"><span class="eph-cnv"><span>Access token <span class="eph-dim">· '+tr+'</span></span></span><button class="eph-rowact" data-act="Manage credentials" title="Manage credentials">Manage credentials</button></span></div>';
   return h.slice(0,e0)+row+h.slice(e0)};
 if(typeof HSIC!=="undefined"){HSIC.Connectivity="network_check";HSIC.Credentials="security"}
+/* 14.12 review: no ⋮ in the Connection & data header — Check connectivity and Credentials live in Details */
+var favCardNoMore=favCard;favCard=function(r){var h=favCardNoMore(r);return h?h.replace(/<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlmore"[\s\S]*?<\/button>/,""):h};
+/* 14.12 review: Add entity group in one step — name, description and a "Make public" switch; sharing stays in the group's ⋮ (Share entity group) */
+function epSwitch(on,attr,label){return '<mat-slide-toggle class="mat-mdc-slide-toggle mat-primary ep-dlgsw" '+attr+'><div class="mdc-form-field mat-internal-form-field"><button class="mdc-switch'+(on?' mdc-switch--selected mdc-switch--checked':' mdc-switch--unselected')+'" role="switch" type="button" aria-checked="'+(on?'true':'false')+'"><span class="mdc-switch__track"></span><span class="mdc-switch__handle-track"><span class="mdc-switch__handle"><span class="mdc-switch__shadow"><span class="mdc-elevation-overlay"></span></span><span class="mdc-switch__ripple"></span><span class="mdc-switch__icons"><svg class="mdc-switch__icon mdc-switch__icon--on" viewBox="0 0 24 24"><path d="M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z"></path></svg><svg class="mdc-switch__icon mdc-switch__icon--off" viewBox="0 0 24 24"><path d="M20 13H4v-2h16v2z"></path></svg></span></span></span></button><label class="mdc-label">'+label+'</label></div></mat-slide-toggle>'}
+dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;
+  var body=dlgField("Name*",d.n||"").replace("<input",'<input data-gf="n" placeholder="Name"')+dlgField("Description",d.desc||"","",1).replace("<textarea",'<textarea data-gf="desc"').replace('rows="6"','rows="3"')+
+    '<div class="ep-dlg-pubrow">'+epSwitch(!!d.pub,'data-gpubsw="1"',"Make public")+'<div class="ep-dlg-hint">'+(d.pub?'Anyone with the link can see this group and its '+e.title.toLowerCase()+', without signing in.':'Only users with access to the group see it.')+'</div></div>'+
+    '<div class="ep-dlg-hint">Owner: <b>'+q(ownL)+'</b> · '+(e.name||e.title)+' group</div>';
+  dlgOpen("Add entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","gadd",1,!(d.n||"").trim()),"ep-dlg-gadd")};
+document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".ep-dlg-gadd [data-gpubsw]");if(!s||!GD.add)return;ev.stopPropagation();ev.preventDefault();
+  var n=$('.ep-dlg-gadd [data-gf="n"]'),de=$('.ep-dlg-gadd [data-gf="desc"]');if(n)GD.add.n=n.value;if(de)GD.add.desc=de.value;GD.add.pub=!GD.add.pub;dlgGAdd()},true);
+/* the new group takes the switch's visibility */
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-gadd [data-dlg="gadd"]');if(!b||!GD.add)return;var d=GD.add,n=(d.n||"").trim();if(n&&d.pub){gSet("gpub",d.own,n,1);setTimeout(show,0)}},true);
 
 
 /* ================================================================

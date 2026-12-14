@@ -2756,3 +2756,11 @@ html body .tb-root nav.ep-grpnav.ep-tree .ep-ttools{padding-top:17px!important;p
 .eph-rselfc>.eph-rv,.eph-rselfc>.eph-rv.eph-rarr{height:12px}
 .eph-rflow{padding:24px 16px!important}
 .eph-rdown.hasadd .eph-rcell{align-self:stretch}
+/* 14.12 review: the diagram fills the tab and this entity sits in the middle of the visible height */
+.eph-relframe{flex-direction:column}
+.eph-relframe>.eph-rflow{flex:1 1 auto;justify-content:center}
+.ep-dlg-pubrow{display:flex;flex-direction:column;gap:4px;margin:4px 0 12px}
+.ep-dlg-pubrow .ep-dlg-hint{margin:0 0 0 52px}
+.ep-dlgsw .mdc-label{padding-left:12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+/* 14.12 review: a big divider after "All devices" — an 8px band, like the gaps between Details sections */
+html body nav.ep-grpnav.ep-tree .ep-tsep{height:8px!important;min-height:8px!important;background:#eceeef!important;border:0!important;margin:0!important;flex:none;display:block!important}
