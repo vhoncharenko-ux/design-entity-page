@@ -11410,6 +11410,9 @@ span.ep-accsub2{display:block}
 .ep-garv .mat-icon,.ep-garv .material-icons{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
 .ep-garm{left:-8px;top:calc(100% + 2px);min-width:280px}
 .ep-garm .ep-accit{height:auto;min-height:40px;padding-top:6px;padding-bottom:6px}
+/* General access as inputs: Users and Permissions side by side */
+.ep-garow2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ep-gahint{margin:-4px 0 12px}
 </style>
 </head>
 <body>
@@ -14620,20 +14623,22 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 var GUG=["Customer Administrators","Customer Users"],GROLES=["Entity Group Read-only User"];
 var GPERM={Read:"View the group and its entities",Write:"View and change them",Other:"Pick a role"};
 function gAccSync(d){d.sw=d.share?"Customer":"No one"}
-function gAccRow(d){var cl=gCustList(),cust=d.cust||"",lvl=d.perm||"Read",m=d.menu;
-  /* 14.12 review: General access as label / value rows, like the Details rows */
-  var chk=function(on){return on?mi("check","ep-acccheck"):""};
-  var it=function(attr,val,label,on,sub){return '<button type="button" class="ep-accit" '+attr+'="'+q(val)+'"><span class="t">'+label+(sub?'<small>'+sub+'</small>':'')+'</span>'+chk(on)+'</button>'};
-  var row=function(k,label,hint,value,ph,items){return '<div class="ep-gar'+(m===k?' open':'')+'"><span class="k">'+label+(hint?'<small>'+hint+'</small>':'')+'</span><span class="v"><button type="button" class="ep-garv'+(value?'':' ph')+'" data-gm="'+k+'">'+(value||ph)+mi("arrow_drop_down")+'</button>'+(m===k?'<div class="ep-accmenu ep-garm">'+items+'</div>':'')+'</span></div>'};
-  var h=row("acc","Access","",d.share?"Shared with a customer":"Private","",
-    it("data-gwho","__priv","Private",!d.share,"Not shared with any customer")+it("data-gwho","__share","Shared with a customer",!!d.share,"Pick the customer, its users and permissions"));
-  if(d.share){
-    h+=row("who","Customer*","",cust?q(cust):"","Select a customer",(cl.length?cl:["No customers"]).map(function(c){return it("data-gwho",c,q(c),c===cust)}).join(""));
-    h+=row("users","Users","All users or one user group",d.allUsers!==false?"All users":(d.ugroup?q(d.ugroup):""),"Select a user group",
-      it("data-gusr","__all","All users",d.allUsers!==false)+'<i class="ep-accsep"></i><div class="ep-acch">User group</div>'+GUG.map(function(g){return it("data-gusr",g,q(g),d.allUsers===false&&d.ugroup===g)}).join(""));
-    h+=row("perm","Permissions","",lvl,"",["Read","Write","Other"].map(function(l){return it("data-gperm",l,l,l===lvl,GPERM[l])}).join(""));
-    if(lvl==="Other")h+=row("role","Role*","",d.role?q(d.role):"","Select a role",GROLES.map(function(r){return it("data-grole",r,q(r),r===d.role)}).join(""))}
-  return '<div class="ep-dlg-sub">General access</div><div class="ep-garows">'+h+'</div>'}
+function gAccRow(d){var cl=gCustList(),PH="Select…";
+  /* 14.12 review: General access as regular outlined inputs, like Name / Description */
+  var h='<div class="ep-dlg-sub">General access</div>'+gSelectHtml("Access",["Private","Shared with a customer"],d.share?"Shared with a customer":"Private",'data-ga="acc"');
+  if(d.share){h+=gSelectHtml("Customer*",[PH].concat(cl),d.cust||PH,'data-ga="cust"')+
+    '<div class="ep-garow2">'+gSelectHtml("Users",["All users"].concat(GUG),d.allUsers!==false?"All users":(d.ugroup||"All users"),'data-ga="users"')+gSelectHtml("Permissions",["Read","Write","Other"],d.perm||"Read",'data-ga="perm"')+'</div>'+
+    ((d.perm||"Read")==="Other"?gSelectHtml("Role*",[PH].concat(GROLES),d.role||PH,'data-ga="role"'):'')}
+  else h+='<div class="ep-dlg-hint ep-gahint">Not shared with any customer</div>';
+  return h}
+document.addEventListener("change",function(ev){var f=ev.target.closest&&ev.target.closest(".ep-dlg-gadd select[data-ga]");if(!f||!GD.add)return;ev.stopPropagation();var d=GD.add,k=f.getAttribute("data-ga"),v=f.value;
+  var n=$('.ep-dlg-gadd [data-gf="n"]'),de=$('.ep-dlg-gadd [data-gf="desc"]');if(n)d.n=n.value;if(de)d.desc=de.value;
+  if(k==="acc"){d.share=v!=="Private";if(d.share&&d.allUsers==null)d.allUsers=true}
+  else if(k==="cust")d.cust=v==="Select…"?"":v;
+  else if(k==="users"){if(v==="All users"){d.allUsers=true;d.ugroup=""}else{d.allUsers=false;d.ugroup=v}}
+  else if(k==="perm"){d.perm=v;if(v!=="Other")d.role=""}
+  else if(k==="role")d.role=v==="Select…"?"":v;
+  dlgGAdd()},true);
 dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.step=1;d.pub=false;gAccSync(d);
   var ok=(d.n||"").trim()&&(!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role)));
   var body=dlgField("Name*",d.n||"").replace("<input",'<input data-gf="n" placeholder="Name"')+dlgField("Description",d.desc||"","",1).replace("<textarea",'<textarea data-gf="desc"').replace('rows="6"','rows="3"')+

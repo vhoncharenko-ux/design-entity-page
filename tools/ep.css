@@ -2831,3 +2831,6 @@ span.ep-accsub2{display:block}
 .ep-garv .mat-icon,.ep-garv .material-icons{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
 .ep-garm{left:-8px;top:calc(100% + 2px);min-width:280px}
 .ep-garm .ep-accit{height:auto;min-height:40px;padding-top:6px;padding-bottom:6px}
+/* General access as inputs: Users and Permissions side by side */
+.ep-garow2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ep-gahint{margin:-4px 0 12px}
