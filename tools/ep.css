@@ -2604,3 +2604,4 @@ html body nav.ep-grpnav.ep-tree .ep-tsearch:focus-within{border-color:rgba(0,0,0
 /* review 14.12: room above the All / Public / Private switcher */
 html body nav.ep-grpnav.ep-tree .ep-ttools{padding:12px 12px 12px!important}
 html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 8px 0 12px!important}
+html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 12px 0 12px!important}

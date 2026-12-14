@@ -11183,6 +11183,7 @@ html body nav.ep-grpnav.ep-tree .ep-tsearch:focus-within{border-color:rgba(0,0,0
 /* review 14.12: room above the All / Public / Private switcher */
 html body nav.ep-grpnav.ep-tree .ep-ttools{padding:12px 12px 12px!important}
 html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 8px 0 12px!important}
+html body nav.ep-grpnav.ep-tree .ep-gtitle.ep-tgsearch{padding:12px 12px 0 12px!important}
 </style>
 </head>
 <body>
@@ -11926,8 +11927,8 @@ function grpNav(){var scr=$('.eg-screen[data-eg="list"]'),el=$("#epGrpNav"),on=h
   var e=E(),it=function(g,n,ic){return '<a class="ep-gitem'+((S.grp||"")===g?' active':'')+'" data-grp="'+q(g)+'" title="'+q((g||"All")+" · "+n)+'">'+mi(ic)+'<span class="ep-gcnt">'+n+'</span><span class="t">'+(g||"All")+'</span><span class="n">'+n+'</span></a>'};
   /* review 01.12: the group column can be collapsed to a rail (←| / |→), as Grafana's outline */
   var tg='<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtoggle" data-gcol="1" title="'+(S.gcol?'Expand groups':'Collapse groups')+'">'+mi(S.gcol?"last_page":"first_page")+'</button>';
-  if(GV()==="tree"){el.classList.add("ep-tree");var pv=S.gpv||"all";
-    el.innerHTML='<div class="ep-gtitle ep-tgsearch"><label class="ep-tsearch">'+mi("search")+'<input data-gq="1" placeholder="Search" value="'+q(S.gq||"")+'" autocomplete="off">'+(S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')+'</label><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add '+(E().name||"entity").toLowerCase()+' group">'+mi("create_new_folder")+'</button>'+tg+'</div>'+
+  if(GV()==="tree"){el.classList.add("ep-tree");if(S.gcol){S.gcol=0;$(".tb-root").classList.remove("ep-gcol")} /* review 14.12: no collapse here */var pv=S.gpv||"all";
+    el.innerHTML='<div class="ep-gtitle ep-tgsearch"><label class="ep-tsearch">'+mi("search")+'<input data-gq="1" placeholder="Search groups" value="'+q(S.gq||"")+'" autocomplete="off">'+(S.gq?'<span class="ep-tclr" data-gqclr="1" title="Clear">'+mi("close")+'</span>':'')+'</label><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-tgadd" data-gadd="" title="Add '+(E().name||"entity").toLowerCase()+' group">'+mi("create_new_folder")+'</button></div>'+
       '<div class="ep-ttools"><div class="tb-toggle-header ep-tpvt" data-seg title="Show groups by visibility">'+[["all","All"],["pub","Public"],["prv","Private"]].map(function(x){return '<span class="tb-toggle'+(pv===x[0]?' checked':'')+'" data-gpv="'+x[0]+'">'+x[1]+'</span>'}).join("")+'</div></div>'+
       '<div class="ep-tbody">'+treeNav(e)+'</div>';
     requestAnimationFrame(function(){var ac=el.querySelector(".ep-titem.active");if(!ac)return;var nr=el.getBoundingClientRect(),ar=ac.getBoundingClientRect();if(ar.top<nr.top+52)el.scrollTop-=nr.top+52-ar.top;else if(ar.bottom>nr.bottom-80)el.scrollTop+=ar.bottom-nr.bottom+80});return} /* the picked node stays in view */el.classList.remove("ep-tree");
@@ -14198,7 +14199,7 @@ function gTitle(o,g){var e=E();return g||("All")}
 function gEntName(){var e=E();return (e.name||e.title).toLowerCase()}
 function gMenuOpen(anchor,kind,o,g){closeMenu();var e=E(),it=[],all=!g;
   if(kind==="g"){var pub=gPub(o,g);
-    it=[["open_in_new","Open entity group","open"],["settings","Entity group details","det"],"-",["assignment_ind","Share entity group","share"],pub?["reply","Make entity group private","prv"]:["share","Make entity group public","pub"],["content_copy","Copy entity group Id","copy"],"-",["delete","Delete entity group","del",all]]}
+    it=[["settings","Entity group details","det"],"-",["assignment_ind","Share entity group","share"],pub?["reply","Make entity group private","prv"]:["share","Make entity group public","pub"],["content_copy","Copy entity group Id","copy"],"-",["delete","Delete entity group","del",all]]}
   else if(kind==="t")it=[["add","Add "+gEntName()+" group","add"],"-",["unfold_more","Expand all customers","exp"],["unfold_less","Collapse all","col"]];
   else if(kind==="u")it=[["unfold_more","Expand all customers","exp"],["unfold_less","Collapse all customers","colc"]];
   else if(kind==="c")it=[["open_in_new","Open "+o+"’s "+e.title.toLowerCase(),"open"],["add","Add "+gEntName()+" group for "+o,"add"],["account_circle","Customer details","cust"]];
@@ -14233,7 +14234,7 @@ function dlgGDet(o,g,tab){GD.det={o:o,g:g,tab:tab||GD.det&&GD.det.g===g&&GD.det.
   var tabs='<nav class="ep-gdtabs">'+GTABS.map(function(t){return '<button class="'+(t===d.tab?'on':'')+'" data-dlgset="gdtab|'+t+'">'+t+'</button>'}).join("")+'</nav>';
   var tbl=function(h,rows,empty){return '<div class="ep-ftbl ep-gdtbl" style="--c:'+h.length+'"><div class="h">'+h.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div>'+(rows.length?rows.map(function(r){return '<div class="r">'+r.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div>'}).join(""):'<div class="e">'+empty+'</div>')+'</div>'};
   var sh=(S.gshare||{})[gKey(o,g)];
-  if(d.tab==="Details")body='<div class="ep-gdacts">'+[["open_in_new","Open entity group","gdopen"],["delete","Delete entity group","gddel",!g],["assignment_ind","Share entity group","gdshare"],[pub?"reply":"share",pub?"Make entity group private":"Make entity group public","gdpub"],["content_copy","Copy entity group Id","gdcopy"]].map(function(a){return '<button class="mdc-button mdc-button--outlined" data-dlg="'+a[2]+'"'+(a[3]?' disabled':'')+'>'+mi(a[0])+'<span class="mdc-button__label">'+a[1]+'</span></button>'}).join("")+'</div>'+
+  if(d.tab==="Details")body='<div class="ep-gdacts">'+[["delete","Delete entity group","gddel",!g],["assignment_ind","Share entity group","gdshare"],[pub?"reply":"share",pub?"Make entity group private":"Make entity group public","gdpub"],["content_copy","Copy entity group Id","gdcopy"]].map(function(a){return '<button class="mdc-button mdc-button--outlined" data-dlg="'+a[2]+'"'+(a[3]?' disabled':'')+'>'+mi(a[0])+'<span class="mdc-button__label">'+a[1]+'</span></button>'}).join("")+'</div>'+
     dlgField("Name*",gTitle(o,g))+(S.ent==="device"?dlgField("Assigned firmware","")+dlgField("Assigned software",""):"")+dlgField("Description","","",1).replace('rows="6"','rows="2"')+
     '<div class="ep-gdmeta"><span>Owner</span><b>'+(o?q(o)+' (Customer)':'Tenant')+'</b><span>Visibility</span><b>'+(pub?'Public':'Private')+'</b><span>Shared</span><b>'+(sh?q(sh):'No')+'</b></div>';
   else if(d.tab==="Columns")body=tbl(["#","Column type","Value","Default sort order","Mobile hidden"],e.cols.filter(function(c){return c[0]!=="gr"}).map(function(c,i){return [String(i+1)+".","Entity field",c[1],i===0?"Descending":"None",mi("check_box_outline_blank")]}),"No columns");
