@@ -11214,6 +11214,13 @@ html body nav.ep-grpnav.ep-tree a.ep-titem.active:hover .ep-tchev{display:none!i
 html body nav.ep-grpnav.ep-tree a.ep-titem.active:hover .ep-tmore{margin-right:-6px}
 /* review 14.12: State hugs its chip (Inactive ≈ 84 px) — the rest goes to Name */
 html body .tb-root.ep-new #egTable :is(mat-cell,mat-header-cell).mat-column-st{flex:0 0 108px!important;width:108px!important;min-width:108px!important;max-width:108px!important}
+/* review 14.12: list toolbar icon buttons are square, as in the details panel header (radius 4, icon 20); 32 px to line up with "+ Add" */
+html body .tb-root.ep-new :is(#epTbRight,#epTbLeft) .mdc-icon-button{width:32px!important;height:32px!important;min-width:32px!important;padding:6px!important;border-radius:4px!important;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 32px}
+html body .tb-root.ep-new :is(#epTbRight,#epTbLeft) .mdc-icon-button .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+html body .tb-root.ep-new :is(#epTbRight,#epTbLeft) .mdc-icon-button :is(.mat-mdc-button-persistent-ripple,.mdc-icon-button__ripple,.mat-mdc-button-ripple,.mat-mdc-focus-indicator){border-radius:4px!important}
+html body .tb-root.ep-new :is(#epTbRight,#epTbLeft) .mdc-icon-button .mat-mdc-button-touch-target{width:32px!important;height:32px!important}
+html body .tb-root.ep-new :is(#epTbRight,#epTbLeft) .mdc-icon-button:hover{background:rgba(0,0,0,.04)}
+html body .tb-root.ep-new :is(#epTbRight,#epTbLeft){gap:4px}
 </style>
 </head>
 <body>
