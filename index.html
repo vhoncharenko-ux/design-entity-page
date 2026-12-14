@@ -11296,6 +11296,31 @@ html body .tb-root #epTbLeft>label.eg-search,html body .tb-root nav.ep-grpnav.ep
 html body .tb-root #egTable mat-cell.mat-column-n{font-weight:500!important}
 /* 14.12 review: visibility switcher centred vertically in its 66px band (bottom line stays at the list header's) */
 html body .tb-root nav.ep-grpnav.ep-tree .ep-ttools{padding-top:17px!important;padding-bottom:16px!important}
+/* 14.12 review: Parents / Children labels sit on the line above and below this entity; an Add button closes each row */
+.eph-rlbl2{display:inline-flex;align-items:center;gap:4px;font:500 11px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);text-transform:uppercase;letter-spacing:.4px;padding:2px 0}
+.eph-rlbl2 .mat-icon,.eph-rlbl2 .material-icons{font-size:14px;width:14px;height:14px}
+.eph-rlbl2 b{font-weight:500;color:rgba(0,0,0,.38);margin-left:2px}
+.eph-rselfc>.eph-rv{height:10px}
+.eph-rselfc>.eph-rv.eph-rarr{height:12px}
+.eph-rflow{padding-top:20px}
+/* the Add cell stays outside the bus */
+.eph-rrow.hasadd .eph-raddc::after{display:none}
+.eph-rrow.hasadd .eph-rcell:nth-last-child(2)::after{right:50%}
+.eph-rrow.hasadd .eph-rcell:nth-last-child(2):first-child::after{display:none}
+.eph-raddc{width:auto;min-width:0;flex:none}
+.eph-rup .eph-raddc{justify-content:flex-start}
+.eph-rdown .eph-raddc{justify-content:flex-end}
+.eph-raddc .eph-rghost{max-width:none;white-space:nowrap;padding:8px 12px;min-height:52px}
+/* 14.12 review: the diagram sits on a whiteboard-like canvas — light grey with a dot grid */
+.eph-rflow{background-color:#f5f6f7;background-image:radial-gradient(rgba(0,0,0,.14) 1px,transparent 1.2px);background-size:16px 16px;background-position:8px 8px;border-top:1px solid rgba(0,0,0,.06);min-height:280px;box-sizing:border-box;padding-bottom:28px}
+.eph-rtype{background:#fff;border-color:rgba(0,0,0,.12)}
+.eph-rghost{background:rgba(255,255,255,.6)}
+.eph-rlbl2{background:#f5f6f7;padding:2px 6px;border-radius:10px}
+.eph-cnv{display:flex;flex-direction:column;gap:2px;min-width:0}
+.eph-cnv b{font-weight:500}.eph-cn-on{color:#1b7f3b}.eph-cn-off{color:rgba(0,0,0,.6)}
+.eph-cnt{font-size:12px;line-height:16px}
+/* Charts timeline: no grey for "no data", the area reaches the lane's bottom line */
+.eph-tl-chart .eph-tl-loff,.eph-tl-chart .eph-tl-offc,.eph-tl-chart .eph-tl-offs{display:none!important}
 </style>
 </head>
 <body>
@@ -13080,13 +13105,16 @@ function relFlow(r,up,down){var IC={Asset:"domain",Device:"devices_other",Custom
   function chip(t,dir){return '<span class="eph-rtype" title="'+(dir==="up"?t+' → this':'this → '+t)+'">'+t+'</span>'}
   function ghost(t){return '<div class="eph-rcell eph-rghost-c"><div class="eph-rnode eph-rghost" data-reladd>'+mi("add")+'<span class="t">'+t+'</span></div></div>'}
   var me=S.ent==="device"?"This device":"This asset";
-  var ups=up.length?up.map(function(x){return '<div class="eph-rcell">'+node(x,"up")+'<i class="eph-rv"></i>'+chip(x[0],"up")+'<i class="eph-rv"></i></div>'}).join(""):ghost("Add parent");
-  var dns=down.length?down.map(function(x){return '<div class="eph-rcell">'+'<i class="eph-rv"></i>'+chip(x[0],"down")+'<i class="eph-rv eph-rarr"></i>'+node(x,"down")+'</div>'}).join(""):ghost("Add child");
-  return '<div class="eph-rflow"><div class="eph-rlbl">'+mi("north")+'Parents<b>'+up.length+'</b></div>'+
-    '<div class="eph-rrow eph-rup'+(up.length?'':' empty')+'">'+ups+'</div>'+
-    '<div class="eph-rselfc"><i class="eph-rv eph-rarr'+(up.length?'':' dash')+'"></i><div class="eph-rnode eph-rself">'+mi(IC[S.ent==="device"?"Device":"Asset"])+'<span class="t"><b>'+r.n+'</b><small>'+me+'</small></span></div><i class="eph-rv'+(down.length?'':' dash')+'"></i></div>'+
-    '<div class="eph-rrow eph-rdown'+(down.length?'':' empty')+'">'+dns+'</div>'+
-    '<div class="eph-rlbl">'+mi("south")+'Children<b>'+down.length+'</b></div></div>'}
+  function add(t){return '<div class="eph-rcell eph-rghost-c eph-raddc"><div class="eph-rnode eph-rghost" data-reladd title="'+t+'">'+mi("add")+'<span class="t">'+t+'</span></div></div>'}
+  function lbl(ic,t,n){return '<span class="eph-rlbl2">'+mi(ic)+t+'<b>'+n+'</b></span>'}
+  var ups=up.length?up.map(function(x){return '<div class="eph-rcell">'+node(x,"up")+'<i class="eph-rv"></i>'+chip(x[0],"up")+'<i class="eph-rv"></i></div>'}).join("")+add("Add parent"):ghost("Add parent");
+  var dns=down.length?down.map(function(x){return '<div class="eph-rcell">'+'<i class="eph-rv"></i>'+chip(x[0],"down")+'<i class="eph-rv eph-rarr"></i>'+node(x,"down")+'</div>'}).join("")+add("Add child"):ghost("Add child");
+  return '<div class="eph-rflow">'+
+    '<div class="eph-rrow eph-rup'+(up.length?' hasadd':' empty')+'">'+ups+'</div>'+
+    '<div class="eph-rselfc"><i class="eph-rv'+(up.length?'':' dash')+'"></i>'+lbl("north","Parents",up.length)+'<i class="eph-rv eph-rarr'+(up.length?'':' dash')+'"></i>'+
+    '<div class="eph-rnode eph-rself">'+mi(IC[S.ent==="device"?"Device":"Asset"])+'<span class="t"><b>'+r.n+'</b><small>'+me+'</small></span></div>'+
+    '<i class="eph-rv'+(down.length?'':' dash')+'"></i>'+lbl("south","Children",down.length)+'<i class="eph-rv'+(down.length?'':' dash')+'"></i></div>'+
+    '<div class="eph-rrow eph-rdown'+(down.length?' hasadd':' empty')+'">'+dns+'</div></div>'}
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var v=t.closest("[data-relv]");if(v){ev.stopPropagation();ev.preventDefault();S.relv=v.getAttribute("data-relv");save();show();return}
   if(t.closest("[data-reladd]")){ev.stopPropagation();ev.preventDefault();dlgToast("Add relation dialog");return}
@@ -13618,27 +13646,30 @@ var ICON_ATTR='<svg class="eph-mdi" viewBox="0 0 24 24" aria-label="Attribute"><
    The 24 h model stays the base: for 3 d the two earlier days are rendered with their own scenario (older outages, other message times, values that
    continue across midnight) and placed side by side; for 7 h the last 7 h of the day are zoomed in. Everything that maps a position to time
    (tAt, deltas on hover) reads the window length from TLWIN while the timeline renders or is hovered. */
-var TLWS={"7 h":420,"24 h":1440,"3 d":4320};window.TLWIN=null;window.TLDAY=0;
+var TLWS={"1 h":60,"6 h":360,"24 h":1440,"7 d":10080}; /* 14.12 review: usual monitoring periods 1 h · 6 h · 24 h · 7 d */
+if(S.tlw==="7 h")S.tlw="6 h";if(S.tlw==="3 d")S.tlw="7 d";
+function winTxt(W){return W<1440?(W/60)+" h":W===1440?"24 h":(W/1440)+" days"}
+function tlDays(){return Math.max(3,Math.ceil((window.TLWIN||1440)/1440))}window.TLWIN=null;window.TLDAY=0;
 var tAtW=tAt;tAt=function(f,span){return tAtW(f,span||window.TLWIN||undefined)};
 var keyRhythmW=keyRhythm;keyRhythm=function(k){var R=keyRhythmW(k);if(window.TLDAY)return {iv:R.iv,h:(R.h+997*(-window.TLDAY))%9973};return R};
 /* earlier days per scenario (d = -1 yesterday, -2 the day before) */
 function scnDay(n,d){var s=SCN[n];if(!d)return s;
   if(n===2)return {la:2,lt:2,out:d===-2?[[30/48,31/48]]:[]};
   if(n===4)return {la:2,lt:2,out:d===-1?[[5/48,6/48],[33/48,34/48]]:[[18/48,19/48]]};
-  if(n===5)return d===-1?{off:1,la:s.la,lt:s.lt,out:[]}:{la:2,lt:2,out:[],stop:(4320-s.la)/1440};
+  if(n===5)return d===-1?{off:1,la:s.la,lt:s.lt,out:[]}:d===-2?{la:2,lt:2,out:[],stop:(4320-s.la)/1440}:{la:2,lt:2,out:[]};
   return {la:2,lt:2,out:[]}}
 function withDay(r,d,fn){var n=scnOf(r),keep=SCN[n],w=window.TLWIN,td=window.TLDAY;SCN[n]=scnDay(n,d);window.TLWIN=null;window.TLDAY=d;try{return fn()}finally{SCN[n]=keep;window.TLWIN=w;window.TLDAY=td}}
 /* minutes-ago u (negative) → window fraction */
 function uF(u){return 1+u/window.TLWIN}
 function dayU(d,f){return (d-1+f)*1440}
 function offsWin(r){var n=scnOf(r),s=SCN[n],o=[];if(s.off)return [[-s.la,0]];
-  [0,-1,-2].forEach(function(d){var v=scnDay(n,d);(v.out||[]).forEach(function(x){o.push([dayU(d,x[0]),dayU(d,Math.min(1,x[1]))])})});return o}
+  for(var dd=0,DS=[];dd<tlDays();dd++)DS.push(-dd);DS.forEach(function(d){var v=scnDay(n,d);(v.out||[]).forEach(function(x){o.push([dayU(d,x[0]),dayU(d,Math.min(1,x[1]))])})});return o}
 var connSegsW=connSegs;connSegs=function(r,tw){if(!window.TLWIN||tw!=="24 h")return connSegsW(r,tw);
   var off=offsWin(r).map(function(x){return [Math.max(0,uF(x[0])),Math.min(1,uF(x[1]))]}).filter(function(x){return x[1]>x[0]}).sort(function(a,b){return a[0]-b[0]}),g=[],p=0;
   off.forEach(function(x){if(x[0]>p)g.push([p,x[0],1]);g.push([x[0],x[1],0]);p=Math.max(p,x[1])});if(p<1)g.push([p,1,1]);return g};
 var alarmsOf24W=alarmsOf24;alarmsOf24=function(r){if(!window.TLWIN)return alarmsOf24W(r);var w=window.TLWIN;window.TLWIN=null;var A0=alarmsOf24W(r);window.TLWIN=w;
   var n=scnOf(r),L=A0.map(function(x){return {n:x.n,sev:x.sev,u0:dayU(0,x.a),u1:x.b==null?null:dayU(0,x.b)}});
-  [-1,-2].forEach(function(d){var v=scnDay(n,d);if(n===4)(v.out||[]).forEach(function(o){L.push({n:"Device inactive",sev:"warning",u0:dayU(d,o[0]),u1:dayU(d,o[1])})});
+  for(var dd=1,DS=[];dd<tlDays();dd++)DS.push(-dd);DS.forEach(function(d){var v=scnDay(n,d);if(n===4)(v.out||[]).forEach(function(o){L.push({n:"Device inactive",sev:"warning",u0:dayU(d,o[0]),u1:dayU(d,o[1])})});
     if(n===4&&d===-1)L.push({n:"High CO2",sev:"major",u0:dayU(d,20/48),u1:dayU(d,26/48)})});
   return L.filter(function(x){return x.u1==null||x.u1>-w}).sort(function(a,b){return a.u0-b.u0}).map(function(x){return {n:x.n,sev:x.sev,a:uF(x.u0),b:x.u1==null?null:uF(x.u1)}})};
 var tlAttrLaneW=tlAttrLane;tlAttrLane=function(r,k){if(!window.TLWIN)return tlAttrLaneW(r,k);var W=window.TLWIN,a=attrValue(r,k),val=a[1]==null?"—":a[1],m=a[2],inside=a[1]!=null&&m<W,f=1-m/W;
@@ -13648,21 +13679,21 @@ var TLHOV='<i class="eph-tl-hov"></i><span class="eph-tl-tip"></span>';
 function laneParts(h){var i=h.indexOf('<div class="pl">'),e=blockEnd(h,i),m=h.match(/data-pts="([^"]*)"/);
   return {inner:h.slice(i+16,e-6).replace(TLHOV,""),pts:m&&m[1]?m[1].split("|").map(function(x){return x.split("~")}):[],i:i,e:e}}
 var tlLaneW=tlLane;tlLane=function(r,k){if(!window.TLWIN)return tlLaneW(r,k);var W=window.TLWIN;
-  var base=withDay(r,0,function(){return tlLaneW(r,k)}),P0=laneParts(base),inner,pts,none='<span class="eph-tl-none">No data in the last '+(W===420?"7 h":"3 days")+'</span>';
-  if(W===4320){var days=[-2,-1,0].map(function(d){return laneParts(withDay(r,d,function(){return tlLaneW(r,k)}))});pts=[];
-    days.forEach(function(D,j){D.pts.forEach(function(a){pts.push([((j+(+a[0]))/3).toFixed(5),a[1],((j*100+(+a[2]))/3).toFixed(2),a[3]])})});
-    inner=pts.length?days.map(function(D,j){return '<div class="eph-tl-day" style="left:'+(j*100/3).toFixed(3)+'%;width:'+(100/3).toFixed(3)+'%">'+D.inner.replace(/<span class="eph-tl-none">[^<]*<\/span>/,"")+'</div>'}).join(""):none}
-  else{var z=24/7,o=17/24;pts=P0.pts.map(function(a){return [((+a[0]-o)*z).toFixed(5),a[1],((+a[2]-o*100)*z).toFixed(2),a[3]]});
+  var base=withDay(r,0,function(){return tlLaneW(r,k)}),P0=laneParts(base),inner,pts,none='<span class="eph-tl-none">No data in the last '+winTxt(W)+'</span>';
+  if(W>1440){var ND=Math.round(W/1440),DL=[];for(var di=ND-1;di>=0;di--)DL.push(-di);var days=DL.map(function(d){return laneParts(withDay(r,d,function(){return tlLaneW(r,k)}))});pts=[];
+    days.forEach(function(D,j){D.pts.forEach(function(a){pts.push([((j+(+a[0]))/ND).toFixed(5),a[1],((j*100+(+a[2]))/ND).toFixed(2),a[3]])})});
+    inner=pts.length?days.map(function(D,j){return '<div class="eph-tl-day" style="left:'+(j*100/ND).toFixed(3)+'%;width:'+(100/ND).toFixed(3)+'%">'+D.inner.replace(/<span class="eph-tl-none">[^<]*<\/span>/,"")+'</div>'}).join(""):none}
+  else{var z=1440/W,o=1-W/1440;pts=P0.pts.map(function(a){return [((+a[0]-o)*z).toFixed(5),a[1],((+a[2]-o*100)*z).toFixed(2),a[3]]});
     inner=pts.some(function(a){return +a[0]>=0})?'<div class="eph-tl-clip"><div class="eph-tl-day" style="left:'+(-o*z*100).toFixed(3)+'%;width:'+(z*100).toFixed(3)+'%">'+P0.inner+'</div></div>':none}
   return (base.slice(0,P0.i+16)+TLHOV+inner+base.slice(P0.e-6)).replace(/data-pts="[^"]*"/,'data-pts="'+q(pts.map(function(a){return a.join("~")}).join("|"))+'"')};
-var tlAxisW=tlAxis;tlAxis=function(){var tg='<span class="l">'+dlgToggle("tlw",["7 h","24 h","3 d"],S.tlw||"24 h")+'</span>';if(!window.TLWIN)return tlAxisW().replace(/<span class="l">[\s\S]*?<\/span>(<div class="pl">)/,tg+'$1');
-  var W=window.TLWIN,step=W===420?60:720,t="",nowM=NOW.getHours()*60+NOW.getMinutes(),st=((nowM-W)%1440+1440)%1440,m0=(step-st%step)%step||step;
-  for(var m=m0;m<W-step*.4;m+=step){var f=m/W,d=tAt(f),lbl=d.getHours()===0&&W>1440?d.toLocaleString("en-US",{month:"short",day:"numeric"}):String(d.getHours()).padStart(2,"0")+":00";t+='<span style="left:'+(f*100).toFixed(3)+'%">'+lbl+'</span>'}
+var tlAxisW=tlAxis;tlAxis=function(){var tg='<span class="l">'+dlgToggle("tlw",Object.keys(TLWS),S.tlw||"24 h")+'</span>';if(!window.TLWIN)return tlAxisW().replace(/<span class="l">[\s\S]*?<\/span>(<div class="pl">)/,tg+'$1');
+  var W=window.TLWIN,step=W<=60?10:W<=360?60:W<=1440?240:1440,t="",nowM=NOW.getHours()*60+NOW.getMinutes(),st=((nowM-W)%1440+1440)%1440,m0=(step-st%step)%step||step;
+  for(var m=m0;m<W-step*.4;m+=step){var f=m/W,d=tAt(f),lbl=d.getHours()===0&&d.getMinutes()===0&&W>1440?d.toLocaleString("en-US",{month:"short",day:"numeric"}):String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");t+='<span style="left:'+(f*100).toFixed(3)+'%">'+lbl+'</span>'}
   return '<div class="eph-tl-axis">'+tg+'<div class="pl">'+t+'<span class="now" style="left:100%">now</span><span class="cur"></span></div><span class="r"></span></div>'};
 var favCardW=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")return favCardW(r);var W=TLWS[S.tlw||"24 h"]||1440,h;
   window.TLWIN=W===1440?null:W;try{h=favCardW(r)}finally{window.TLWIN=null}
   if(h&&W!==1440)h=h.replace(/(<div class="eph-tl(?: [^"]*)?")/,'$1 data-w="'+W+'"');
-  if(h&&W!==1440)h=h.replace(/No data in the last 24 h/g,"No data in the last "+(W===420?"7 h":"3 days"));
+  if(h&&W!==1440)h=h.replace(/No data in the last 24 h/g,"No data in the last "+winTxt(W));
   return h};
 /* hover: the window length is known while the pointer moves (capture first, reset after everything else) */
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");window.TLWIN=tl&&tl.dataset.w?+tl.dataset.w:null},true);
@@ -13677,7 +13708,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 (function(){var last="",sh=show;show=function(){var x=sh.apply(this,arguments);try{if(S.gtab==="Overview"&&(S.pinv||"plain")==="timeline"){var k=[S.ent,S.row,S.screen].join("|");if(k!==last){last=k;setTimeout(function(){tlLoad()},0)}}else last=""}catch(e){}return x}})();
 /* 08.12 review: the period switch is the Edge one (tb-toggle-header / tb-toggle, 1h·6h·24h·7d style labels) and sits in the section header,
    as the time window on the Edge overview panels */
-var TLWL={"7h":"7 h","24h":"24 h","3d":"3 d"};
+var TLWL={"1h":"1 h","6h":"6 h","24h":"24 h","7d":"7 d"};
 var tlAxisE=tlAxis;tlAxis=function(){return tlAxisE().replace(/<span class="l">[\s\S]*?<\/span>(<div class="pl">)/,'<span class="l"></span>$1')};
 var favCardE=favCard;favCard=function(r){var h=favCardE(r);if((S.pinv||"plain")!=="timeline"||!h||h.indexOf("eph-tl")<0)return h;
   var cur=S.tlw||"24 h",tg='<div class="tb-toggle-header eph-tlw" data-seg>'+Object.keys(TLWL).map(function(k){return '<span class="tb-toggle'+(TLWL[k]===cur?' checked':'')+'" data-tlw="'+TLWL[k]+'">'+k+'</span>'}).join("")+'</div>';
@@ -13980,7 +14011,7 @@ function fleetRules(){var i=S.row||0;return [["High temperature","critical"],["L
 function fleetAl(F,j,m){var g=F.h%5;
   if(j===0){if(m<=140)return 2;if(m>=600+g*30&&m<=700+g*30)return 1+(m>640+g*30?2:0);if(m>=2200&&m<=2380)return 1;return 0}
   return m<=320?2:m>=1500&&m<=1700?0:1}
-function fleetSlots(){var W=window.TLWIN||1440,N=W===420?28:W===4320?72:48;return {W:W,N:N}}
+function fleetSlots(){var W=window.TLWIN||1440,N=W<=60?12:W<=360?24:W<=1440?48:84;return {W:W,N:N}}
 function fleetFmt(F,v){return v+" / "+F.M}
 /* a step line, the top of the plot = every device of the profile */
 function fleetLane(cls,label,ic,sub,F,valAt,fmt,right){var T=fleetSlots(),V=[],i;for(i=0;i<T.N;i++)V.push(valAt((1-(i+1)/T.N)*T.W));
@@ -14181,7 +14212,7 @@ function devWhy(d){var p=devProblem(d),k0=S.ent,s;S.ent="device";try{s=SCN[scnOf
   return p==="off"?"silent "+minTxt(s.la):p==="nodata"?"no data "+minTxt(s.lt):p==="flap"?(s.out||[]).length+" disconnects":""}
 /* review 10.12: finer bins — as many as fit (≥ 6 px a bar), the API allows up to 700 intervals per request */
 function tlLanePx(){var el=document.querySelector(".eph-tl .pl");if(el&&el.clientWidth)return el.clientWidth;var d=document.querySelector("#egDrawer");return Math.max(300,(d?d.clientWidth:1200)-260)}
-function tlBin(W){return W<=420?5:W<=1440?10:30} /* review 10.12: fixed — 144 bars for 24 h and 3 d, no dependence on the panel width at render */
+function tlBin(W){return W<=60?1:W<=360?5:W<=1440?10:60} /* review 10.12: fixed — 144 bars for 24 h and 3 d, no dependence on the panel width at render */
 function binTxt(b){return b<60?b+" min":b/60+" h"}
 /* telemetry: messages per bin from the lane's own points */
 var tlLaneRL=tlLane;tlLane=function(r,k){var h=tlLaneRL(r,k);if(!tlReal())return h;var m=h.match(/data-pts="([^"]*)"/);if(!m||!m[1])return h;
@@ -14272,7 +14303,7 @@ function hsRows(r){var key=S.ent+"|"+(r&&r.n);if(hsCache[key])return hsCache[key
   catch(e){}finally{window.__aiHead=keep;S.dEdit=kd;S.gtab=kg;hsBusy=false}
   if(r&&r.c&&!rows.some(function(x){return x.k==="Created"}))rows.push({k:"Created",v:r.c.slice(0,16),t:r.c});
   /* review 10.12: what people look for first — profile, owner, gateway; inherited / technical and dates last */
-  var ORD=["Device profile","Asset profile","Owner","Customer","Label","Is gateway","Type","Edge type","Entity view type","Rule chain","Queue","Created"];
+  var ORD=["Device profile","Asset profile","Owner","Connectivity","Customer","Label","Is gateway","Type","Edge type","Entity view type","Rule chain","Queue","Created"];
   var rk=function(k){var i=ORD.indexOf(k);return i<0?ORD.length-2:i};rows=rows.map(function(x,i){x.i=i;return x}).sort(function(a,b){return rk(a.k)-rk(b.k)||a.i-b.i});
   hsCache[key]=rows;return rows}
 function hsHTML(r){var rows=hsRows(r);if(!rows.length)return "";var open=!!S.hsx;
@@ -14460,12 +14491,19 @@ var cellHtmlGw=cellHtml;cellHtml=function(c,r){var h=cellHtmlGw(c,r);if(c[0]!=="
   return '<span class="ep-ngw"><span class="ep-ngw-t">'+h+'</span><span class="ep-gwtag" title="Gateway: other devices connect through it" aria-label="Gateway">'+mi("router")+'</span></span>'};
 /* 14.12 review: Timeline "Charts" variant — plain area charts in the telemetry lanes instead of message dots */
 var favCardCh=favCard;favCard=function(r){var h=favCardCh(r);return S.tlm==="chart"?h.replace('<div class="eph-tl">','<div class="eph-tl eph-tl-chart">'):h};
-function tlAreas(root){$$(".eph-tl").forEach(function(t){var on=S.tlm==="chart";if(t.classList.contains("eph-tl-chart")!==on)t.classList.toggle("eph-tl-chart",on)});if(S.tlm!=="chart")return;(root||document).querySelectorAll(".eph-tl-chart .eph-tl-lane:not(.eph-tl-attr):not(.eph-tl-fleet) .pl>svg polyline").forEach(function(pl){
+function tlAreas(root){$$(".eph-tl").forEach(function(t){var on=S.tlm==="chart";if(t.classList.contains("eph-tl-chart")!==on)t.classList.toggle("eph-tl-chart",on)});if(S.tlm!=="chart")return;(root||document).querySelectorAll(".eph-tl-chart .eph-tl-lane:not(.eph-tl-attr):not(.eph-tl-fleet) .pl svg polyline").forEach(function(pl){
   var pv=pl.previousElementSibling;if(pv&&pv.classList&&pv.classList.contains("eph-tl-area"))return;var P=(pl.getAttribute("points")||"").trim().split(/\s+/);if(P.length<2)return;
-  var x0=P[0].split(",")[0],x1=P[P.length-1].split(",")[0],g=document.createElementNS("http://www.w3.org/2000/svg","polygon");g.setAttribute("class","eph-tl-area");g.setAttribute("points",x0+",28 "+P.join(" ")+" "+x1+",28");pl.parentNode.insertBefore(g,pl)})}
+  var x0=P[0].split(",")[0],x1=P[P.length-1].split(",")[0],g=document.createElementNS("http://www.w3.org/2000/svg","polygon");g.setAttribute("class","eph-tl-area");var yb=28*(pl.closest(".pl").parentNode.getBoundingClientRect().bottom-pl.closest("svg").getBoundingClientRect().top)/Math.max(1,pl.closest("svg").getBoundingClientRect().height);if(!isFinite(yb)||yb<28)yb=28;g.setAttribute("points",x0+","+yb.toFixed(1)+" "+P.join(" ")+" "+x1+","+yb.toFixed(1));pl.parentNode.insertBefore(g,pl)})}
 (function(){var T=0,mo=new MutationObserver(function(){if(T)return;T=1;requestAnimationFrame(function(){T=0;tlAreas()})});
   function arm(){mo.observe(document.body,{childList:true,subtree:true});tlAreas()}if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
 if(!S.tlChDef){S.tlm="chart";S.tlChDef=1;try{save()}catch(e){}}
+/* 14.12 review: Details gets a Connectivity row — connection state, transport and credentials type, inactivity timeout; Check connectivity next to it */
+var overviewHCN=overviewH;overviewH=function(r){var h=overviewHCN(r);if(S.ent!=="device"||!r||h.indexOf('<span class="epd-k">Connectivity')>=0)return h;
+  var i=h.indexOf('<span class="epd-k">Owner</span>');if(i<0)i=h.indexOf('<span class="epd-k">Rule chain');if(i<0)return h;var s0=h.lastIndexOf('<div class="epd-row',i),e0=blockEnd(h,s0);if(e0<0)return h;
+  var on=r.st!==0,tr=r.gw?"MQTT · gateway API":"MQTT",st='<span>'+(on?'<b class="eph-cn-on">Connected</b> <span class="eph-dim">since 08:12</span>':'<b class="eph-cn-off">Disconnected</b> <span class="eph-dim">3 days ago</span>')+'</span>';
+  var row='<div class="epd-row epd-hrow eph-cnrow"><span class="epd-k">Connectivity<span class="epd-hint">Inactive after 10 min without data</span></span><span class="epd-v"><span class="eph-cnv">'+st+'<span class="eph-dim eph-cnt">'+tr+' · Access token</span></span><button class="eph-rowact" data-act="Check connectivity" title="Check connectivity">Check connectivity</button></span></div>';
+  return h.slice(0,e0)+row+h.slice(e0)};
+if(typeof HSIC!=="undefined")HSIC.Connectivity="network_check";
 
 
 /* ================================================================

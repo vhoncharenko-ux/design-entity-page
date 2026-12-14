@@ -2717,3 +2717,28 @@ html body .tb-root #epTbLeft>label.eg-search,html body .tb-root nav.ep-grpnav.ep
 html body .tb-root #egTable mat-cell.mat-column-n{font-weight:500!important}
 /* 14.12 review: visibility switcher centred vertically in its 66px band (bottom line stays at the list header's) */
 html body .tb-root nav.ep-grpnav.ep-tree .ep-ttools{padding-top:17px!important;padding-bottom:16px!important}
+/* 14.12 review: Parents / Children labels sit on the line above and below this entity; an Add button closes each row */
+.eph-rlbl2{display:inline-flex;align-items:center;gap:4px;font:500 11px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);text-transform:uppercase;letter-spacing:.4px;padding:2px 0}
+.eph-rlbl2 .mat-icon,.eph-rlbl2 .material-icons{font-size:14px;width:14px;height:14px}
+.eph-rlbl2 b{font-weight:500;color:rgba(0,0,0,.38);margin-left:2px}
+.eph-rselfc>.eph-rv{height:10px}
+.eph-rselfc>.eph-rv.eph-rarr{height:12px}
+.eph-rflow{padding-top:20px}
+/* the Add cell stays outside the bus */
+.eph-rrow.hasadd .eph-raddc::after{display:none}
+.eph-rrow.hasadd .eph-rcell:nth-last-child(2)::after{right:50%}
+.eph-rrow.hasadd .eph-rcell:nth-last-child(2):first-child::after{display:none}
+.eph-raddc{width:auto;min-width:0;flex:none}
+.eph-rup .eph-raddc{justify-content:flex-start}
+.eph-rdown .eph-raddc{justify-content:flex-end}
+.eph-raddc .eph-rghost{max-width:none;white-space:nowrap;padding:8px 12px;min-height:52px}
+/* 14.12 review: the diagram sits on a whiteboard-like canvas — light grey with a dot grid */
+.eph-rflow{background-color:#f5f6f7;background-image:radial-gradient(rgba(0,0,0,.14) 1px,transparent 1.2px);background-size:16px 16px;background-position:8px 8px;border-top:1px solid rgba(0,0,0,.06);min-height:280px;box-sizing:border-box;padding-bottom:28px}
+.eph-rtype{background:#fff;border-color:rgba(0,0,0,.12)}
+.eph-rghost{background:rgba(255,255,255,.6)}
+.eph-rlbl2{background:#f5f6f7;padding:2px 6px;border-radius:10px}
+.eph-cnv{display:flex;flex-direction:column;gap:2px;min-width:0}
+.eph-cnv b{font-weight:500}.eph-cn-on{color:#1b7f3b}.eph-cn-off{color:rgba(0,0,0,.6)}
+.eph-cnt{font-size:12px;line-height:16px}
+/* Charts timeline: no grey for "no data", the area reaches the lane's bottom line */
+.eph-tl-chart .eph-tl-loff,.eph-tl-chart .eph-tl-offc,.eph-tl-chart .eph-tl-offs{display:none!important}
