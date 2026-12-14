@@ -2819,3 +2819,9 @@ span.ep-accsub2{display:block}
 .ep-acctrg .ep-acctic{font-size:18px!important;width:18px!important;height:18px!important;color:rgba(0,0,0,.54)}
 .ep-accm-users{left:auto;right:110px;top:calc(100% + 2px)}
 .ep-accm-perm{right:0}
+/* 14.12 review: labels on the Users / Permissions boxes, notched into the border like the outlined fields */
+.ep-acclab{position:relative;display:inline-flex}
+.ep-acclabt{position:absolute;left:8px;top:-8px;padding:0 4px;background:#fff;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);pointer-events:none;z-index:1}
+.ep-acclab .ep-acctrg.box{height:40px!important}
+.ep-acclab .ep-acctrg.box.on+*,.ep-acclab:has(.ep-acctrg.on) .ep-acclabt{color:#00695c}
+.ep-accrt{padding-top:6px}
