@@ -3040,3 +3040,17 @@ html body .eph-rtflow>.eph-rself{background:#fff!important}
 /* 15.12 review: Relations · Tables span the full width (no side gutters, no side borders) */
 html body .eph-relframe>.eph-rtflow{padding:0!important}
 html body .eph-rtflow>.eph-rtbl{border-left:0!important;border-right:0!important;border-radius:0!important}
+/* 15.12 review: entity links as outlined pills with an icon (Edge management pattern) */
+html body .tb-root a.ep-link.eph-lkp{display:inline-flex!important;align-items:center;gap:4px;height:28px;max-width:100%;padding:0 10px 0 6px;border:1px solid rgba(0,0,0,.16)!important;border-radius:99px;background:transparent;color:rgba(0,0,0,.87)!important;text-decoration:none!important;font:400 13px/20px Roboto,sans-serif;white-space:nowrap;box-sizing:border-box;vertical-align:middle;cursor:pointer;min-width:0}
+html body .tb-root a.ep-link.eph-lkp>.mat-icon,html body .tb-root a.ep-link.eph-lkp>.material-icons{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)!important;flex:none}
+html body .tb-root a.ep-link.eph-lkp>.t{overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body .tb-root a.ep-link.eph-lkp:hover{background:rgba(0,105,92,.06);border-color:#00695c!important;color:#00695c!important}
+html body .tb-root a.ep-link.eph-lkp:hover>.mat-icon{color:#00695c!important}
+html body .tb-root .epd-v:has(>a.eph-lkp),html body .tb-root .epd-v .eph-cnv:has(a.eph-lkp){display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+html body .tb-root .epd-v.eph-fromprof:has(a.eph-lkp){display:flex!important;flex-wrap:wrap;gap:6px}
+/* Relations · Tables: the entity cell becomes the same pill */
+html body .tb-root.ep-lkpill .eph-rtname{display:inline-flex!important;align-items:center;gap:4px;height:28px;padding:0 10px 0 6px;border:1px solid rgba(0,0,0,.16);border-radius:99px;box-sizing:border-box;cursor:pointer;max-width:100%}
+html body .tb-root.ep-lkpill .eph-rtname>.mat-icon,html body .tb-root.ep-lkpill .eph-rtname>.material-icons{font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.54)!important;margin:0!important}
+html body .tb-root.ep-lkpill .eph-rtname>a.ep-link{color:rgba(0,0,0,.87)!important;text-decoration:none!important;font:400 13px/20px Roboto,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .tb-root.ep-lkpill .eph-rtname:hover{background:rgba(0,105,92,.06);border-color:#00695c}
+html body .tb-root.ep-lkpill .eph-rtname:hover>*{color:#00695c!important}

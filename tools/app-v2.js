@@ -2556,3 +2556,10 @@ document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.targ
 /* 15.12 review: protocol is a fairly static choice — a dropdown (like OS), preselected with the device's transport when the dialog opens */
 document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-connproto]");if(!s)return;DLG.proto=s.value;DLG.sec="noSec";dlgConn(rec())});
 DLGMAP["check connectivity"]=function(r){DLG.proto="MQTT";DLG.sec="noSec";dlgConn(r)};
+/* 15.12 review: links to other entities are outlined pills with the entity's icon (as in Edge management) — A/B: Text / Pills */
+if(!S.lkDef){S.lkchip="pill";S.lkDef=1}
+var LKIC={"Device profile":"memory","Asset profile":"category","Profile":"memory","Groups":"folder","Group":"folder","Rule chain":"account_tree","Default rule chain":"account_tree","Owner":"supervisor_account","Customer":"supervisor_account","Gateway":"router","Edge":"router","Dashboard":"dashboard","Assigned firmware":"system_update","Assigned software":"system_update"};
+var overviewHLk=overviewH;overviewH=function(r){var h=overviewHLk(r);if(!h||S.lkchip!=="pill")return h;
+  return h.replace(/<div class="epd-row[^"]*"><span class="epd-k">([^<]*)[\s\S]*?<\/span><\/div>/g,function(row,k){var ic=LKIC[k.trim()];if(!ic||row.indexOf('class="ep-link"')<0)return row;
+    return row.replace(/<span class="eph-dim">,&nbsp;<\/span>/g,"").replace(/<a class="ep-link"([^>]*)>([\s\S]*?)<\/a>/g,'<a class="ep-link eph-lkp"$1>'+mi(ic)+'<span class="t">$2</span></a>')})};
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-lkpill",S.lkchip==="pill")}catch(e){}return x}})();
