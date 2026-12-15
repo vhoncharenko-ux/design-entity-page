@@ -2965,3 +2965,5 @@ html body .tb-root.tb-root :is(#egDrawer,.eg-pagecard)>header .eph-hsub .eph-hed
 html body .tb-root.ep-pleft #epPage .eph-pg{grid-template-columns:minmax(360px,440px) minmax(0,1fr)}
 html body .tb-root.ep-pleft #epPage .eph-pg>.eph-side{order:-1}
 html body .tb-root.tb-root #epPage .eph-hedit.eph-hedit.eph-hedit{display:none!important}
+/* 14.12 review: dividers between the Details groups — the same 6px band as between sections */
+.eph-dsecs .eph-dsub{border-top:6px solid #f5f5f5!important;margin-top:0!important;padding-top:14px}
