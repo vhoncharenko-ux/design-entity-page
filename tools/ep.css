@@ -2937,3 +2937,15 @@ html body .tb-root #egDrawer>header .epd-acts>.eph-copyid{order:7}
 html body .tb-root .eph-copyid{display:inline-flex!important;align-items:center;gap:4px;height:28px;padding:0 8px 0 6px;border:0;border-radius:4px;background:none;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.7);cursor:pointer;white-space:nowrap;width:auto!important;min-width:0!important}
 html body .tb-root .eph-copyid:hover{background:rgba(0,0,0,.05)}
 html body .tb-root .eph-copyid .mat-icon,html body .tb-root .eph-copyid .material-icons{font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.6)}
+/* facts block under the header */
+.eph-facts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:4px 24px 12px 88px;font:400 14px/20px Roboto,sans-serif}
+.eph-fact{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.eph-fact>.k{color:rgba(0,0,0,.54)}
+.eph-fchip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:1px solid rgba(0,0,0,.12);border-radius:14px;color:rgba(0,0,0,.78);white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.eph-fchip a.ep-link{color:inherit;text-decoration:none}.eph-fchip:has(a):hover{border-color:rgba(0,0,0,.3)}
+.eph-fchip code{font:400 13px/20px "Roboto Mono",ui-monospace,monospace}
+.eph-fchip[data-copyid]{cursor:pointer}.eph-fchip[data-copyid]:hover{border-color:rgba(0,0,0,.3);background:rgba(0,0,0,.03)}
+.eph-fchip .mat-icon,.eph-fchip .material-icons{font-size:14px;width:14px;height:14px;color:rgba(0,0,0,.45)}
+.eph-facts{padding:2px 16px 12px 17px;gap:8px 16px;font-size:13px}
+.eph-fchip{height:26px;padding:0 9px;font-size:13px}
+.eph-fchip code{font-size:12px}

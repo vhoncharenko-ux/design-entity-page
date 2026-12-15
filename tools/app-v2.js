@@ -2415,3 +2415,16 @@ var menuItemsNoCID=menuItems;menuItems=function(k){var it=menuItemsNoCID(k);if(k
 var hDelMoreCID=hDelMore;hDelMore=function(){var nm=E().name||"entity";return '<button class="eph-copyid" title="Copy '+nm.toLowerCase()+' ID" data-copyid>'+mi("content_copy")+'<span>Copy ID</span></button>'+hDelMoreCID()};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-copyid]");if(!b)return;ev.stopPropagation();ev.preventDefault();
   try{var pr=navigator.clipboard&&navigator.clipboard.writeText("784f394c-42b6-435a-983c-b7beff2784f9");if(pr&&pr.catch)pr.catch(function(){})}catch(e){}dlgToast((E().name||"Entity")+" ID copied to clipboard")},true);
+/* 14.12 review: a facts block under the header — Profile, Groups, Connection (device), ID — label + outlined chips; ID copies on click.
+   Replaces the header "Copy ID" button. */
+function factId(r){var h=0,s=(r&&r.n)||"";for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;var x=("00000000"+h.toString(16)).slice(-8)+("0000"+((h*7)>>>0).toString(16)).slice(-4);return x.slice(0,4)+"…"+x.slice(-4)}
+function factsHTML(r){if(!r||V()!=="h")return "";var f=[],chip=function(t,attr){return '<span class="eph-fchip"'+(attr||"")+'>'+t+'</span>'};
+  if(r.p)f.push(['Profile',chip('<a class="ep-link">'+q(r.p)+'</a>')]);
+  if(r.gr&&r.gr.length)f.push(['Groups',r.gr.slice(0,3).map(function(g){return chip(q(g))}).join("")+(r.gr.length>3?chip("+"+(r.gr.length-3)):"")]);
+  if(S.ent==="device")f.push(['Connection',chip(r.gw?"MQTT — gateway API":"MQTT — access token")]);
+  if(r.cust)f.push(['Customer',chip(q(r.cust))]);
+  f.push(['ID',chip('<code>'+factId(r)+'</code>'+mi("content_copy"),' data-copyid title="Copy '+(E().name||"entity").toLowerCase()+' ID" role="button" tabindex="0"')]);
+  return '<div class="eph-facts">'+f.map(function(x){return '<span class="eph-fact"><span class="k">'+x[0]+'</span>'+x[1]+'</span>'}).join("")+'</div>'}
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{document.querySelectorAll(".eph-facts").forEach(function(n){n.remove()});
+  var r=rec();["#egDrawer header.eph-head",".eg-pagecard header.eph-head"].forEach(function(sel){var hd=document.querySelector(sel);if(!hd||!hd.offsetParent)return;var t=document.createElement("div");t.innerHTML=factsHTML(r);if(t.firstChild)hd.insertAdjacentElement("afterend",t.firstChild)})}catch(e){}return x}})();
+hDelMore=hDelMoreCID; /* the header Copy ID button gives way to the ID chip */
