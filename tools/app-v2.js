@@ -2457,7 +2457,7 @@ var overviewHSec=overviewH;overviewH=function(r){var h=overviewHSec(r);if(S.dvar
     row("Created",q(r.c||"—")); /* review: no ID row — Copy ID sits in the header */
   if(S.ent==="device")out+=sub("Connection")+pick("Connectivity")+pick("Credentials");
   out+=sub("Organization")+pick("Owner")+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>');
-  if(S.ent==="device")out+=sub("Firmware &amp; software")+row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
+  var otaS=(S.ota||{})[r.n]||{};if(S.ent==="device"&&(otaS.firmware||otaS.software||r.sw))out+=sub("Firmware &amp; software")+row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
   var rest=Object.keys(rows).map(function(k){return rows[k]}).join("");if(rest)out+=sub("Processing")+rest;
   var bal=(out.match(/<div\b/g)||[]).length-(out.match(/<\/div>/g)||[]).length;while(bal-->0)out+='</div>'; /* rows picked by regex can leave a div open — close them so the next section is not nested */
   return h.slice(0,i)+'<div class="epd-sec eph-dsecs">'+out+'</div>'+h.slice(e)};
@@ -2507,3 +2507,9 @@ var overviewHTip=overviewH;overviewH=function(r){var h=overviewHTip(r);if(!h)ret
 /* the group titles no longer collapse (they look like plain titles now) */
 document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".eph-tl-sub");if(!s||ev.target.closest("button"))return;ev.stopPropagation();ev.preventDefault()},true);
 (function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{document.querySelectorAll(".eph-tl-sub[title]").forEach(function(n){n.removeAttribute("title")})}catch(e){}return x}})();
+/* 14.12 review: Firmware & software is hidden while nothing is assigned or reported; assigning starts from ⋮ */
+var menuItemsOTA=menuItems;menuItems=function(k){var it=menuItemsOTA(k);if(k!=="delH"||S.ent!=="device")return it;var r=rec(),o=(S.ota||{})[r&&r.n]||{};
+  if(o.firmware||o.software||(r&&r.sw))return it;var add=[{t:"Assign firmware",ic:"system_update"},{t:"Assign software",ic:"apps"}],i=it.indexOf("-");
+  return i>=0?it.slice(0,i).concat(add).concat(it.slice(i)):add.concat(["-"]).concat(it)};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".mat-mdc-menu-item");if(!b)return;var t=b.textContent.replace(/^\s*\S+\s/,"").trim();
+  var m=/Assign (firmware|software)$/.exec(b.textContent.trim());if(!m)return;ev.stopPropagation();ev.preventDefault();if(typeof closeMenu==="function")closeMenu();dlgOta(m[1])},true);
