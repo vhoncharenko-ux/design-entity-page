@@ -2506,7 +2506,7 @@ function dlgOta(k){var r=rec(),o=((S.ota||{})[r.n]||{})[k]||"";GD.ota={k:k,v:o};
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target;if(!t||!t.closest)return;
   var a=t.closest("[data-ota]");if(a){ev.stopPropagation();ev.preventDefault();dlgOta(a.getAttribute("data-ota"));return}
   if(t.closest('.ep-dlg-ota [data-dlg="otago"]')){ev.stopPropagation();ev.preventDefault();var r=rec(),s=$(".ep-dlg-ota [data-otasel]"),v=s?s.value:"None";S.ota=S.ota||{};S.ota[r.n]=S.ota[r.n]||{};S.ota[r.n][GD.ota.k]=v==="None"?"":v;save();dlgClose();show();dlgToast(v==="None"?"Package unassigned":"“"+v+"” assigned");return}
-  if(t.closest("[data-editprof]")){ev.stopPropagation();ev.preventDefault();var p=rec().p;S.ent="deviceProfile";var e=E(),i=0;e.rows.forEach(function(x,j){if(x.n===p)i=j});S.row=i;S.sub="";save();show();dlgToast("Rule chain and queue are set in the device profile")}},true);
+  if(t.closest("[data-editprof]")){ev.stopPropagation();ev.preventDefault();var p=rec().p;S.ent="deviceProfile";var e=E(),i=0;e.rows.forEach(function(x,j){if(x.n===p)i=j});S.row=i;S.sub="";S.gtab="";S.dBlk="pproc";S.dEdit=0;save();show();dlgToast("Rule chain and queue are set in the device profile")}},true);
 /* 14.12 review: the credentials type uses the platform switch (tb-toggle-header), not the segmented buttons */
 var dlgCredTg=dlgCred;dlgCred=function(r){dlgCredTg(r);var g=$(".ep-dlg-cred .ep-tgl");if(!g)return;
   g.outerHTML='<div class="tb-toggle-header ep-credtg" data-seg>'+[].map.call(g.querySelectorAll("button"),function(b){return '<span class="tb-toggle'+(b.classList.contains("on")?' checked':'')+'" data-dlgset="'+b.getAttribute("data-dlgset")+'">'+b.textContent+'</span>'}).join("")+'</div>'};
@@ -2729,7 +2729,7 @@ dlgGDet=function(o,g,tab){var keep=GD.det&&GD.det.g===g&&GD.det.o===o;GD.det={o:
     rw('Authentication method<b>*</b>','<select class="epd-in ep-gdsl"><option>Password / access token</option><option>Private key</option></select>')+rw("Username",'<input class="epd-in">')+rw("Password / access token",'<input class="epd-in" type="password">')+
     '<div class="ep-gdff"><button class="mdc-button mdc-button--outlined"><span class="mdc-button__label">Check access</span></button><button class="mdc-button mdc-button--unelevated ep-dlg-pri ep-gdsave" disabled><span class="mdc-button__label">Save</span></button></div></div>';
   var head='<span class="ep-gdhd">'+q(gTitle(o,g))+'<small>Entity group details</small></span>';
-  dlgOpen(head,tabs+'<div class="ep-gdbody">'+body+'</div>','',"ep-dlg-gdet ep-gdpanel"+(ed?" ep-gded":"")+(["Actions","Permissions","Attributes","Latest telemetry","Audit logs"].indexOf(d.tab)>=0?" ep-gdfull":"")+(d.tab==="Version control"?" ep-gdgrey":""));
+  dlgOpen(head,tabs+'<div class="ep-gdbody">'+body+'</div>','',"ep-dlg-gdet ep-gdpanel"+(ed?" ep-gded":"")+(["Actions","Permissions","Attributes","Latest telemetry","Audit logs"].indexOf(d.tab)>=0?" ep-gdfull":"")+(["Actions","Permissions","Attributes","Latest telemetry","Audit logs"].indexOf(d.tab)<0?" ep-gdgrey":""));
   /* 15.12 review: actions live in the header, as on the entity page — key action + Copy ID as buttons, the rest in ⋮ (Delete last) */
   var hx=$(".ep-gdpanel .ep-dlg-x");if(hx)hx.insertAdjacentHTML("beforebegin",'<button class="mdc-button mdc-button--outlined ep-gdhb" data-dlg="gdopen">'+mi("open_in_new")+'<span class="mdc-button__label">Open entity group</span></button><button class="eph-copyid ep-gdhcopy" data-dlg="gdcopy" title="Copy entity group Id">'+mi("content_copy")+'<span>Copy ID</span></button><button class="mdc-icon-button mat-mdc-icon-button ep-gdmore" data-dlg="gdmore" title="More">'+mi("more_vert")+'</button>');
 };
@@ -2774,3 +2774,113 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   ev.stopPropagation();ev.preventDefault();var old=$(".ep-gdmenu");if(old){old.remove();return}var d=GD.det,pub=gPub(d.o,d.g),it=[["assignment_ind","Share entity group","gdshare"],[pub?"reply":"share",pub?"Make entity group private":"Make entity group public","gdpub"]];
   var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep-gtbm ep-gdmenu";m.innerHTML=it.map(function(x){return '<button data-dlg="'+x[2]+'">'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("")+(d.g?'<div class="tb-hmenu-sep"></div><button class="ep2-danger" data-dlg="gddel">'+mi("delete")+'<span>Delete entity group</span></button>':'');
   b.closest(".ep-dlg-bd").appendChild(m);var rr=b.getBoundingClientRect();m.style.position="fixed";m.style.zIndex="2147480500";m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,rr.right-m.offsetWidth)+"px"},true);
+
+/* ===================================================================================================================
+   15.12 · DEVICE PROFILE PAGE (checked against thingsboard.cloud and the repo: device-profile.component, queue-autocomplete)
+   Platform fields: Name, Default rule chain, Mobile dashboard, Queue, Default edge rule chain, Assigned firmware / software,
+   Device profile image, Description. Queues on the platform: HighPriority, LowPriority (deprecated), Main, SequentialByOriginator.
+   Here: the same fields as blocks with inline Edit; Queue explains itself and asks before it changes many devices.
+   =================================================================================================================== */
+var QS=[["Main","Submit Strategy: BURST, Processing Strategy: SKIP_ALL_FAILURES","Default queue. Messages are processed as they arrive; a message that fails is skipped, not retried."],
+  ["HighPriority","Submit Strategy: BURST, Processing Strategy: RETRY_FAILED_AND_TIMED_OUT","A separate queue for urgent messages, so they don’t wait behind Main. Failed and timed-out messages are retried."],
+  ["SequentialByOriginator","Submit Strategy: SEQUENTIAL_BY_ORIGINATOR, Processing Strategy: RETRY_FAILED_AND_TIMED_OUT","Messages of one device are processed strictly one by one, in the order they came. Failed and timed-out messages are retried."],
+  ["LowPriority","Deprecated, Burst, Skip all failures and timeouts","Deprecated — kept for old setups. Don’t choose it for new profiles."]];
+function qInfo(k){return QS.filter(function(x){return x[0]===k})[0]||QS[0]}
+function profCfg(n){S.prof=S.prof||{};return S.prof[n]||{}}
+function profQ(n){return profCfg(n).q||QPROF[n]||"Main"}
+function profRC(n){var c=profCfg(n);return c.rc!=null?c.rc:(n==="Refrigerated Delivery Truck"?"Cold chain rule chain":"")}
+qOf=function(r){return profQ(r&&r.p)};
+qRC=function(r){return profRC(r&&r.p)||"Root Rule Chain"};
+QS.forEach(function(x){QTIP[x[0]]=x[2]});
+devTransport=function(r){var pr=((ENT.deviceProfile||{}).rows||[]).filter(function(x){return x.n===(r&&r.p)})[0];return pr&&pr.tt==="MQTT"?"MQTT":"DEFAULT"};
+function profUse(r){var dev=S.ent==="deviceProfile",src=((dev?ENT.device:ENT.asset)||{}).rows||[];return src.filter(function(x){return x.p===r.n}).length}
+var PRC=["Cold chain rule chain","Thermostat alarms","Energy metering"],PDASH=["Device details (mobile)","Thermostat control"],PERC=["Edge Root Rule Chain","Edge Telemetry Processing"];
+function pHelp(t){return '<span class="eph-help" tabindex="0" role="img" aria-label="'+q(t)+'" data-tip="'+q(t)+'">'+mi("help_outline")+'</span>'}
+function pRow(k,v,tip,cls){return '<div class="epd-row'+(cls?' '+cls:'')+'"><span class="epd-k">'+k+(tip?pHelp(tip):'')+'</span><span class="epd-v">'+v+'</span></div>'}
+function pPill(ic,t){return '<a class="ep-link eph-lkp">'+mi(ic)+'<span class="t">'+q(t)+'</span></a>'}
+function pDim(t){return '<span class="eph-dim">'+t+'</span>'}
+function pSel(attr,opts,cur){return '<select class="epd-in eph-esel" '+attr+'>'+opts.map(function(o){var v=o[0],l=o[1]||o[0];return '<option value="'+q(v)+'"'+(v===cur?' selected':'')+'>'+q(l)+'</option>'}).join("")+'</select>'}
+function pQueueView(k){var i=qInfo(k);return '<span class="eph-qv"><span class="'+(k==="Main"?"eph-q":"eph-qchip")+'">'+(k==="Main"?"":mi(k==="HighPriority"?"priority_high":k==="LowPriority"?"low_priority":"format_list_numbered"))+k+'</span><small>'+i[2]+'</small></span>'}
+function pQueueEdit(cur,n){return '<div class="eph-qlist" role="radiogroup">'+QS.map(function(x){return '<label class="eph-qopt'+(x[0]===cur?' on':'')+(x[0]==="LowPriority"?' dep':'')+'" data-pq="'+x[0]+'" role="radio" aria-checked="'+(x[0]===cur)+'"><span class="rd"></span><span class="tx"><b>'+x[0]+(x[0]==="Main"?'<em>Default</em>':x[0]==="LowPriority"?'<em class="dep">Deprecated</em>':'')+'</b><span class="d">'+x[2]+'</span><code>'+x[1]+'</code></span></label>'}).join("")+
+  '<div class="eph-qnote">'+mi("devices_other")+'<span>The queue applies to all <b>'+n+'</b> '+(n===1?"device":"devices")+' of this profile.</span></div>'+
+  '<div class="eph-qnote">'+mi("info")+'<span>New queues can’t be created here. A system administrator adds them on the Queues page; a tenant gets its own queues when its tenant profile uses isolated rule engine queues.</span></div></div>'}
+var overviewHProfPg=overviewH;overviewH=function(r){var h=overviewHProfPg(r);if(!h||!r||S.dvar!=="sections"||(S.ent!=="deviceProfile"&&S.ent!=="assetProfile"))return h;
+  var dev=S.ent==="deviceProfile",ty=dev?"device":"asset",n=r.n,c=profCfg(n),use=profUse(r),blk=(S.dEdit===0&&/^p(gen|proc|fw|mob)$/.test(S.dBlk||""))?S.dBlk:"";
+  var i=h.search(/<div class="epd-sec(?: editing)?">/);if(i<0)return h;var e=blockEnd(h,i);if(e<0)return h;
+  var j=h.indexOf('<div class="epd-sec eph-card eph-row">',e),e2=j>=0&&h.slice(j,j+200).indexOf("<span>Summary</span>")>=0?blockEnd(h,j):-1;
+  var edb=function(key){return blk?'':'<button class="mdc-button epd-edit eph-bedit" data-dblk="'+key+'">'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>'};
+  var mode='<span class="eph-bmode">'+mi("edit")+'Edit mode</span>';
+  var sub=function(t,key,first){return '<div class="'+(first?'epd-sech':'eph-dsub')+(blk===key?' on':'')+'"><span>'+t+'</span><span class="flex-1"></span>'+(blk===key?mode:edb(key))+'</div>'};
+  var foot='<div class="epd-sfoot"><button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button></div>';
+  var wrap=function(key,html){return blk===key?'<div class="epd-sec editing eph-dblk">'+html+foot+'</div>':html};
+  var desc=c.desc!=null?c.desc:(r.desc||""),rc=profRC(n),qk=profQ(n),erc=c.erc||"",fw=c.fw||"",sw=c.sw||"",dash=c.dash||"";
+  var gen=blk==="pgen"?pRow('Name<b>*</b>','<input class="epd-in" data-pe="name" value="'+q(n)+'">')+pRow("Description",'<textarea class="epd-in eph-eta" data-pe="desc" placeholder="Description">'+q(desc)+'</textarea>',"","eph-ptop")+
+      pRow(dev?"Device profile image":"Asset profile image",'<span class="eph-pimg">'+mi("image")+'<span>No image selected</span></span><button type="button" class="eph-rowact eph-pimgb">'+mi("photo_library")+'Browse from gallery</button><button type="button" class="eph-rowact eph-pimgb">'+mi("link")+'Set link</button>',"","eph-pimgrow")
+    :pRow("Name",q(n))+pRow("Description",desc?q(desc):pDim("—"))+(dev?pRow("Profile type","Default")+pRow("Transport type",(r.tt||"Default"),r.tt==="MQTT"?"Enables advanced MQTT transport settings. Change it in the Transport configuration tab.":"Supports basic MQTT, HTTP and CoAP transport. Change it in the Transport configuration tab."):"")+
+      pRow("Default profile",r.def?'Yes '+pDim("· used for new "+ty+"s with no profile specified"):"No")+pRow(dev?"Device profile image":"Asset profile image",pDim("No image"))+
+      pRow(dev?"Devices":"Assets",'<span class="eph-cnv"><span><b>'+use+'</b> '+pDim("use this profile")+'</span></span>'+(use?'<button class="eph-rowact" data-pview title="Show these '+ty+'s in the list">'+mi("filter_list")+'View '+ty+'s</button>':''));
+  var proc=blk==="pproc"?pRow("Default rule chain",pSel('data-pe="rc"',[["","Root Rule Chain (tenant root)"]].concat(PRC.map(function(x){return [x]})),rc),"Processes the messages of this profile’s "+ty+"s. Leave the tenant root to use the Root Rule Chain.")+
+      (dev?pRow("Queue",pQueueEdit(S.dPq||qk,use),"","eph-ptop eph-pqrow")+pRow("Default edge rule chain",pSel('data-pe="erc"',[["","None"]].concat(PERC.map(function(x){return [x]})),erc),"Used on edge as rule chain to process incoming data for devices of this device profile"):'')
+    :pRow("Default rule chain",rc?pPill("account_tree",rc):pPill("account_tree","Root Rule Chain")+pDim("tenant root, nothing set in the profile"),"Processes the messages of this profile’s "+ty+"s.")+
+      (dev?pRow("Queue",pQueueView(qk),qInfo(qk)[1],"eph-ptop")+pRow("Default edge rule chain",erc?pPill("account_tree",erc):pDim("—"),"Used on edge as rule chain to process incoming data for devices of this device profile"):'');
+  var fws=blk==="pfw"?pRow("Assigned firmware",pSel('data-pe="fw"',[["","None"]].concat(OTAPK.firmware.map(function(x){return [x]})),fw),"Choose firmware that will be distributed to the devices")+pRow("Assigned software",pSel('data-pe="sw"',[["","None"]].concat(OTAPK.software.map(function(x){return [x]})),sw),"Choose software that will be distributed to the devices")
+    :pRow("Assigned firmware",fw?q(fw):pDim("None assigned"),"Firmware that will be distributed to the devices of this profile")+pRow("Assigned software",sw?q(sw):pDim("None assigned"),"Software that will be distributed to the devices of this profile");
+  var mob=blk==="pmob"?pRow("Mobile dashboard",pSel('data-pe="dash"',[["","None"]].concat(PDASH.map(function(x){return [x]})),dash),"Used by mobile application as a device details dashboard")
+    :pRow("Mobile dashboard",dash?pPill("dashboard",dash):pDim("—"),"Used by mobile application as a device details dashboard");
+  var out=sub("General details","pgen",1)+wrap("pgen",gen)+sub("Processing","pproc")+wrap("pproc",proc)+(dev?sub("Firmware &amp; software","pfw")+wrap("pfw",fws)+sub("Mobile app","pmob")+wrap("pmob",mob):'');
+  var res=h.slice(0,i)+'<div class="epd-sec eph-dsecs eph-psecs'+(blk?' eph-bedit-on':'')+'">'+out+'</div>';
+  return res+(e2>0?h.slice(e,j)+h.slice(e2):h.slice(e))};
+/* queue option, selects, inputs → Save turns on */
+document.addEventListener("click",function(ev){var o=ev.target.closest&&ev.target.closest(".eph-qopt");if(o){ev.stopPropagation();S.dPq=o.getAttribute("data-pq");$$(".eph-qopt").forEach(function(x){var on=x===o;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});dEnableSave();return}
+  var v=ev.target.closest&&ev.target.closest("[data-pview]");if(v){ev.stopPropagation();ev.preventDefault();var n=rec().n,dev=S.ent==="deviceProfile";S.ent=dev?"device":"asset";S.fprof=n;S.fprofEnt=S.ent;S.fstate="";S.grp="";S.own="";S.screen="list";S.dEdit=false;S.dBlk="";save();show();dlgToast("Filtered by profile “"+n+"”");return}
+  if(ev.target.closest&&ev.target.closest(".eph-pimgb")){ev.stopPropagation();dlgToast("Prototype: image picker")}},true);
+/* Save: Processing asks first when the queue or rule chain changes for existing devices */
+function profApply(n,k){var c=S.prof[n]=S.prof[n]||{},g=function(a){var x=$('[data-pe="'+a+'"]');return x?x.value:null};
+  if(k==="pgen"){var d=g("desc");if(d!=null)c.desc=d}
+  if(k==="pproc"){var rc=g("rc");if(rc!=null)c.rc=rc;var er=g("erc");if(er!=null)c.erc=er;if(S.dPq)c.q=S.dPq}
+  if(k==="pfw"){c.fw=g("fw")||"";c.sw=g("sw")||""}
+  if(k==="pmob"){c.dash=g("dash")||""}}
+function profDone(msg){S.dEdit=false;S.dBlk="";S.dPq="";save();show();dlgToast(msg)}
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dmode="save"],[data-dmode="cancel"]');if(!b||!/^p(gen|proc|fw|mob|tr|prov)$/.test(S.dBlk||""))return;
+  if(b.getAttribute("data-dmode")==="cancel"){S.dPq="";S.dTr=null;S.dProv=null;return}
+  if(b.disabled)return;var r=rec(),n=r.n,k=S.dBlk;S.prof=S.prof||{};
+  if(k==="ptr"||k==="pprov"){ev.stopImmediatePropagation();ev.preventDefault();profTabApply(r,k);return}
+  if(k==="pproc"&&S.ent==="deviceProfile"){var use=profUse(r),oq=profQ(n),nq=S.dPq||oq,orc=profRC(n),x=$('[data-pe="rc"]'),nrc=x?x.value:orc,chg=[];
+    if(nq!==oq)chg.push('queue: <b>'+oq+'</b> → <b>'+nq+'</b>');if(nrc!==orc)chg.push('rule chain: <b>'+q(orc||"Root Rule Chain")+'</b> → <b>'+q(nrc||"Root Rule Chain")+'</b>');
+    if(chg.length&&use){ev.stopImmediatePropagation();ev.preventDefault();window.__pq={n:n,erc:($('[data-pe="erc"]')||{}).value,rc:nrc,q:nq};
+      dlgOpen("Change processing for "+use+" "+(use===1?"device":"devices")+"?",'<div class="ep-dlg-x2">All devices of the profile <b>'+q(n)+'</b> are affected:</div><ul class="ep-pqchg">'+chg.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul>'+
+        (nq!==oq?'<div class="ep-pqinfo">'+mi("info")+'<span><b>'+nq+'</b> — '+qInfo(nq)[2]+'<code>'+qInfo(nq)[1]+'</code></span></div>':'')+
+        '<div class="ep-dlg-x2">This is a profile setting — it can’t be different for a single device.</div>',dlgBtn("Cancel","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="pqgo"><span class="mdc-button__label">'+(nq!==oq?"Change queue":"Change rule chain")+'</span></button>',"ep-dlg-small ep-dlg-pq");return}}
+  profApply(n,k);setTimeout(function(){dlgToast((S.ent==="deviceProfile"?"Device":"Asset")+" profile saved")},50);S.dPq=""},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="pqgo"]');if(!b)return;ev.stopPropagation();ev.preventDefault();var w=window.__pq;if(!w)return;S.prof=S.prof||{};var c=S.prof[w.n]=S.prof[w.n]||{};c.q=w.q;c.rc=w.rc;if(w.erc!=null)c.erc=w.erc;dlgClose();profDone("Processing updated for the profile’s devices")},true);
+/* leaving a tab ends any inline edit */
+window.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#egDrawer .mdc-tab,#epPage .mdc-tab,.eg-pagecard .mdc-tab");if(t&&typeof S.dEdit==="number"&&/^p/.test(S.dBlk||"")){S.dEdit=false;S.dBlk="";S.dPq="";S.dTr=null;S.dProv=null}},true);
+
+/* Transport configuration and Device provisioning tabs — rows with inline Edit, fields as on the platform */
+function profTabApply(r,k){var c=S.prof[r.n]=S.prof[r.n]||{};
+  if(k==="ptr"){var t=$('[data-pe="tt"]');if(t)r.tt=t.value;["tel","apub","asub","pay"].forEach(function(a){var x=$('[data-pe="'+a+'"]');if(x)c[a]=x.value});["spark","puback"].forEach(function(a){var x=$('[data-pck="'+a+'"]');if(x)c[a]=/check_box$/.test(x.textContent.trim())?1:0})}
+  if(k==="pprov"){var s=$('[data-pe="prov"]');if(s)c.prov=s.value}
+  S.dTr=null;S.dProv=null;profDone(k==="ptr"?"Transport configuration saved":"Device provisioning saved")}
+var tabDemoProfPg=tabDemo;tabDemo=function(name,r){var T=String(name).toLowerCase();if(S.ent!=="deviceProfile"||(T!=="transport configuration"&&T!=="device provisioning"))return tabDemoProfPg(name,r);
+  var c=profCfg(r.n),key=T==="transport configuration"?"ptr":"pprov",ed=S.dEdit===0&&S.dBlk===key;
+  var head=function(t){return '<div class="epd-sech'+(ed?' on':'')+'"><span>'+t+'</span><span class="flex-1"></span>'+(ed?'<span class="eph-bmode">'+mi("edit")+'Edit mode</span>':'<button class="mdc-button epd-edit eph-bedit" data-dblk="'+key+'">'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'};
+  var foot='<div class="epd-sfoot"><button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button></div>';
+  var ck=function(a,on){return '<span class="eph-pck'+(ed?'':' dis')+'" data-pck="'+a+'">'+mi(on?"check_box":"check_box_outline_blank")+'</span>'},inp=function(a,v){return ed?'<input class="epd-in" data-pe="'+a+'" value="'+q(v)+'">':'<span class="ep2-mono">'+q(v)+'</span>'},body="";
+  if(key==="ptr"){var tt=ed&&S.dTr?S.dTr:(r.tt==="MQTT"?"MQTT":"Default"),TH={Default:"Supports basic MQTT, HTTP and CoAP transport",MQTT:"Enables advanced MQTT transport settings",CoAP:"Enables advanced CoAP transport settings",LWM2M:"LWM2M transport type",SNMP:"Specify SNMP transport configuration"};
+    body=pRow("Transport type"+(ed?"<b>*</b>":""),ed?pSel('data-pe="tt"',[["Default"],["MQTT"],["CoAP"],["LWM2M"],["SNMP"]],tt):tt+' '+pDim("· "+TH[tt]),ed?TH[tt]:"");
+    if(tt==="MQTT")body+=pRow("MQTT Sparkplug B Edge of Network (EoN) node",ed?ck("spark",c.spark):(c.spark?"Yes":"No"))+
+      '<div class="eph-dsub"><span>MQTT device topic filters</span></div>'+pRow("Telemetry topic filter"+(ed?"<b>*</b>":""),inp("tel",c.tel||"v1/devices/me/telemetry"))+pRow("Attributes publish topic filter"+(ed?"<b>*</b>":""),inp("apub",c.apub||"v1/devices/me/attributes"))+pRow("Attributes subscribe topic filter"+(ed?"<b>*</b>":""),inp("asub",c.asub||"v1/devices/me/attributes"))+
+      '<div class="epd-row eph-enote"><span class="epd-k"></span><span class="epd-v"><span class="eph-ehint">'+mi("info")+'<span>Single [+] and multi-level [#] wildcards supported. [+] is suitable for any topic filter level, e.g. v1/devices/+/telemetry. [#] can replace the topic filter itself and must be the last symbol of the topic, e.g. v1/devices/me/#.</span></span></span></div>'+
+      '<div class="eph-dsub"><span>MQTT device payload</span></div>'+pRow("Payload",ed?pSel('data-pe="pay"',[["JSON"],["Protobuf"]],c.pay||"JSON"):(c.pay||"JSON"))+
+      pRow("Send PUBACK on PUBLISH message validation failure",ed?ck("puback",c.puback):(c.puback?"Yes":"No"),"By default, the platform will close the MQTT session on message validation failure. When enabled, the platform will send publish acknowledgment instead of closing the session.");
+    else if(tt!=="Default")body+='<div class="epd-row eph-enote"><span class="epd-k"></span><span class="epd-v"><span class="eph-ehint">'+mi("info")+'<span>'+tt+' settings are not part of this prototype.</span></span></span></div>';
+    return '<div class="epd-sec eph-dsecs eph-psecs">'+head("Transport configuration")+(ed?'<div class="epd-sec editing eph-dblk">'+body+foot+'</div>':body)+'</div>'}
+  var pv=ed&&S.dProv?S.dProv:(c.prov||"Disabled"),PO=["Disabled","Allow to create new devices","Check for pre-provisioned devices","X509 Certificates Chain"];
+  body=pRow("Provision strategy"+(ed?"<b>*</b>":""),ed?pSel('data-pe="prov"',PO.map(function(x){return [x]}),pv):pv,"How devices of this profile can register themselves on the platform.");
+  if(pv===PO[1]||pv===PO[2])body+=pRow("Provision device key"+(ed?"<b>*</b>":""),inp("pkey","nfl2k8p1yd5o9bqwe7xz"))+pRow("Provision device secret"+(ed?"<b>*</b>":""),inp("psec","t3mzv0aq84ncl6ruy2ho"));
+  if(pv===PO[3])body+=pRow("Create new devices",ed?ck("x5new",1):"Yes","If selected new devices will be created and client certificate will be used as device credentials.")+pRow("Certificate in PEM format"+(ed?"<b>*</b>":""),ed?'<textarea class="epd-in eph-eta" placeholder="-----BEGIN CERTIFICATE-----"></textarea>':pDim("—"),"","eph-ptop")+pRow("CN Regular Expression variable"+(ed?"<b>*</b>":""),inp("cn","(.*)"),"Required to fetch device name from device's X509 certificate's common name.");
+  return '<div class="epd-sec eph-dsecs eph-psecs">'+head("Device provisioning")+(ed?'<div class="epd-sec editing eph-dblk">'+body+foot+'</div>':body)+'</div>'};
+document.addEventListener("change",function(ev){var t=ev.target;if(!t.closest||!t.closest(".eph-psecs .eph-dblk"))return;var a=t.getAttribute("data-pe");
+  if(a==="tt"){S.dTr=t.value;show();dEnableSave();return}if(a==="prov"){S.dProv=t.value;show();dEnableSave();return}dEnableSave()},true);
+document.addEventListener("input",function(ev){if(ev.target.closest&&ev.target.closest(".eph-psecs .eph-dblk"))dEnableSave()},true);
+document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".eph-psecs .eph-dblk .eph-pck");if(!c)return;var i=c.querySelector(".mat-icon");if(i){i.textContent=i.textContent.trim()==="check_box"?"check_box_outline_blank":"check_box";dEnableSave()}},true);

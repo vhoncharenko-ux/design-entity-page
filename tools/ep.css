@@ -3331,3 +3331,40 @@ html body .tb-root .epd-sec.eph-dsecs{container-type:inline-size;container-name:
 .ep-gdpanel.ep-gdgrey .ep-gdtabs{background:#fff}
 .ep-gdpanel .ep-gdnote{display:flex;align-items:flex-start;gap:8px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
 .ep-gdpanel .ep-gdnote .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.45);flex:none}
+/* 15.12 · device profile page */
+html body .tb-root span.eph-rv{display:inline!important;width:auto!important;height:auto!important;background:none!important;position:static!important} /* Summary values are not relation connectors */
+html body .tb-root .eph-psecs .epd-row>.epd-k b{color:#d12730;font-weight:400;margin-left:2px}
+html body .tb-root .eph-psecs .epd-row.eph-ptop{align-items:flex-start}
+html body .tb-root .eph-psecs .epd-row.eph-ptop>.epd-k{padding-top:10px}
+html body .tb-root .eph-psecs .epd-v{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+html body .tb-root .eph-psecs .epd-v>.eph-rowact{margin-left:auto}
+html body .tb-root .eph-psecs .epd-v>.epd-in{flex:1;min-width:0}
+html body .tb-root .eph-qv{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+html body .tb-root .eph-qv small{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6);white-space:normal}
+html body .tb-root .eph-qv .eph-q{font-weight:500}
+html body .tb-root .eph-qlist{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+html body .tb-root .eph-qopt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid rgba(0,0,0,.16);border-radius:6px;background:#fff;cursor:pointer}
+html body .tb-root .eph-qopt:hover{border-color:rgba(0,0,0,.38)}
+html body .tb-root .eph-qopt.on{border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c;background:rgba(0,105,92,.04)}
+html body .tb-root .eph-qopt .rd{flex:none;width:18px;height:18px;margin-top:1px;border:2px solid rgba(0,0,0,.54);border-radius:50%;box-sizing:border-box;position:relative}
+html body .tb-root .eph-qopt.on .rd{border-color:#00695c}
+html body .tb-root .eph-qopt.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#00695c}
+html body .tb-root .eph-qopt .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body .tb-root .eph-qopt b{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);display:flex;align-items:center;gap:8px}
+html body .tb-root .eph-qopt b em{font:500 11px/16px Roboto,sans-serif;font-style:normal;padding:0 6px;border-radius:8px;background:rgba(0,105,92,.1);color:#00695c}
+html body .tb-root .eph-qopt b em.dep{background:rgba(0,0,0,.08);color:rgba(0,0,0,.6)}
+html body .tb-root .eph-qopt .d{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+html body .tb-root .eph-qopt code{font:400 11px/16px "Roboto Mono",monospace;color:rgba(0,0,0,.54);word-break:break-word}
+html body .tb-root .eph-qopt.dep:not(.on){opacity:.7}
+html body .tb-root .eph-qnote{display:flex;gap:8px;align-items:flex-start;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .tb-root .eph-qnote .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.45);flex:none}
+html body .tb-root .eph-qnote b{color:rgba(0,0,0,.87);font-weight:500}
+html body .tb-root .eph-pimg{display:inline-flex;align-items:center;gap:6px;color:rgba(0,0,0,.38);margin-right:auto}
+html body .tb-root .eph-pimgrow .eph-rowact{margin-left:0!important;width:auto!important}
+html body .tb-root .eph-pck .mat-icon{color:#00695c;cursor:pointer}
+html body .tb-root .eph-pck.dis .mat-icon{color:rgba(0,0,0,.38);cursor:default}
+html body .tb-root .eph-psecs textarea.eph-eta{flex:1;width:100%;box-sizing:border-box}
+.ep-dlg-pq .ep-pqchg{margin:8px 0 12px;padding-left:20px;font:400 14px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-dlg-pq .ep-pqinfo{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:6px;background:#f5f6f7;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.76);margin-bottom:12px}
+.ep-dlg-pq .ep-pqinfo .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54);flex:none}
+.ep-dlg-pq .ep-pqinfo code{display:block;margin-top:4px;font:400 11px/16px "Roboto Mono",monospace;color:rgba(0,0,0,.54)}
