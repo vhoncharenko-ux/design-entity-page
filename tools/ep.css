@@ -2898,3 +2898,11 @@ html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html 
 .eph-rtbl td,.eph-rtbl td.eph-dim{font:400 14px/20px Roboto,sans-serif!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .eph-rtbl td.eph-dim{color:rgba(0,0,0,.6)}
 .eph-rtname{max-width:100%;overflow:hidden}.eph-rtname a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 14.12 review: Tables variant fills the tab — both tables stretch, each scrolls inside */
+.eph-relframe>.eph-rtflow{justify-content:stretch!important;align-items:stretch;padding:16px!important;min-height:0;overflow:hidden}
+.eph-rtflow>.eph-rtbl{max-width:none;flex:1 1 0;min-height:120px;display:flex;flex-direction:column}
+.eph-rtflow>.eph-rself{align-self:center;flex:none}
+.eph-rtflow>.eph-rv{align-self:center;flex:none}
+.eph-rtsc{flex:1 1 auto;min-height:0;overflow:auto}
+.eph-rtsc thead th{position:sticky;top:0;background:#fff;z-index:1}
+.eph-relframe{min-height:0}

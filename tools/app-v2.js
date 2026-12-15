@@ -901,7 +901,7 @@ function relTab(r){var up=[],down=[],path=[];
 function relTables(r,up,down){var IC={Asset:"domain",Device:"devices_other",Customer:"supervisor_account"},me=S.ent==="device"?"This device":"This asset";
   var tbl=function(dir,ic,ttl,rows,add){var body=rows.length?rows.map(function(x){return '<tr data-rnode="'+x[1]+'|'+x[2]+'"><td><span class="eph-rtname">'+mi(IC[x[1]]||"category")+'<a class="ep-link">'+x[2]+'</a></span></td><td class="eph-dim">'+x[1]+'</td><td><span class="eph-rtype">'+x[0]+'</span></td><td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></td></tr>'}).join(""):'<tr class="eph-rtempty"><td colspan="4">No '+ttl.toLowerCase()+'</td></tr>';
     return '<div class="eph-rtbl"><div class="eph-rth">'+mi(ic)+'<b>'+ttl+'</b><span class="eph-dim">'+rows.length+'</span><span class="flex-1"></span><button class="mdc-button eph-rtadd" data-reladd>'+mi("add")+'<span>'+add+'</span></button></div>'+
-      '<table><thead><tr><th>Entity</th><th>Type</th><th>Relation</th><th></th></tr></thead><tbody>'+body+'</tbody></table></div>'};
+      '<div class="eph-rtsc"><table><thead><tr><th>Entity</th><th>Type</th><th>Relation</th><th></th></tr></thead><tbody>'+body+'</tbody></table></div></div>'};
   return '<div class="eph-rflow eph-rtflow">'+tbl("up","north","Parents",up,"Add parent")+'<i class="eph-rv eph-rarr"></i>'+
     '<div class="eph-rnode eph-rself">'+mi(IC[S.ent==="device"?"Device":"Asset"])+'<span class="t"><b>'+r.n+'</b><small>'+me+'</small></span></div>'+
     '<i class="eph-rv eph-rarr"></i>'+tbl("down","south","Children",down,"Add child")+'</div>'}
