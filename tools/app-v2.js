@@ -2485,3 +2485,22 @@ if(!S.pside)S.pside="right";
 /* 14.12 review: hints under Details labels become a "?" with a tooltip */
 var overviewHHelp=overviewH;overviewH=function(r){var h=overviewHHelp(r);if(!h)return h;
   return h.replace(/<span class="epd-hint">([^<]*)<\/span>/g,function(m,t){return '<span class="eph-help" tabindex="0" role="img" aria-label="'+q(t)+'" data-tip="'+q(t)+'">'+mi("help_outline")+'</span>'})};
+/* 14.12 review: "?" tooltips that say what a field is and why it matters */
+var KTIP={
+  "Device profile":"A template shared by many devices: transport, alarm rules, rule chain and queue, OTA packages. Changing it changes how this device is processed.",
+  "Asset profile":"A template shared by many assets: rule chain, queue and dashboard. Changing it changes how this asset is processed.",
+  "Is gateway":"A gateway connects other devices (e.g. Modbus, BLE, OPC-UA) to the platform and sends their data on their behalf.",
+  "Connectivity":"Whether the device is talking to the platform now. It turns Inactive after 10 min without any data (inactivity timeout).",
+  "Credentials":"How the device proves who it is when it connects: access token, X.509 certificate or MQTT username / password. The transport (MQTT, HTTP, CoAP…) comes from the device profile.",
+  "Rule chain":"The processing flow for this device’s messages: saves telemetry, raises alarms, forwards data. The queue sets how messages wait for processing. Both come from the device profile.",
+  "Assigned firmware":"The OTA firmware package this device should install. It can be set here or for all devices of the profile.",
+  "Assigned software":"The OTA software package (apps or config on the device) to install. It can be set here or for all devices of the profile.",
+  "Reported firmware":"The version the device itself reports back. If it differs from the assigned one, the update has not finished yet.",
+  "Owner":"Who owns the device: the tenant or a customer. The owner’s users can see it; changing the owner can change who has access.",
+  "Groups":"Entity groups this device is in. Groups are used for sharing, permissions and bulk actions."};
+var overviewHTip=overviewH;overviewH=function(r){var h=overviewHTip(r);if(!h)return h;
+  Object.keys(KTIP).forEach(function(k){var t=q(KTIP[k]),help='<span class="eph-help" tabindex="0" role="img" aria-label="'+t+'" data-tip="'+t+'">'+mi("help_outline")+'</span>';
+    var re1=new RegExp('<span class="epd-k">'+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'<span class="eph-help"[^>]*data-tip="[^"]*">','g');
+    h=h.replace(re1,'<span class="epd-k">'+k+'<span class="eph-help" tabindex="0" role="img" aria-label="'+t+'" data-tip="'+t+'">');
+    h=h.replace(new RegExp('<span class="epd-k">'+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'</span>','g'),'<span class="epd-k">'+k+help+'</span>')});
+  return h};
