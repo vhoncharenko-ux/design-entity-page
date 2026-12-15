@@ -2409,3 +2409,9 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 /* 14.12 review: the header says it is a gateway — a "Gateway" tag next to the state */
 var statusChipGw=statusChip;statusChip=function(r){var h=statusChipGw(r);if(S.ent!=="device"||!r||!r.gw)return h;
   return '<span class="eph-gwchip" title="Gateway: other devices connect through it">'+mi("router")+'Gateway</span>'+h}; /* review: gateway first, then the state */
+/* 14.12 review: Copy <entity> ID moves from ⋮ into the header as an icon button (before ⋮) */
+var menuItemsNoCID=menuItems;menuItems=function(k){var it=menuItemsNoCID(k);if(k!=="delH")return it;it=it.filter(function(x){return !(x&&x.ic==="content_copy"&&/ ID$/.test(x.t))});
+  while(it.length&&it[0]==="-")it.shift();while(it.length&&it[it.length-1]==="-")it.pop();return it.filter(function(x,i){return !(x==="-"&&it[i-1]==="-")})};
+var hDelMoreCID=hDelMore;hDelMore=function(){var nm=E().name||"entity";return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eph-copyid" title="Copy '+nm.toLowerCase()+' ID" data-copyid>'+mi("content_copy")+'</button>'+hDelMoreCID()};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-copyid]");if(!b)return;ev.stopPropagation();ev.preventDefault();
+  try{var pr=navigator.clipboard&&navigator.clipboard.writeText("784f394c-42b6-435a-983c-b7beff2784f9");if(pr&&pr.catch)pr.catch(function(){})}catch(e){}dlgToast((E().name||"Entity")+" ID copied to clipboard")},true);
