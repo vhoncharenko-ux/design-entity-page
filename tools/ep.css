@@ -3271,3 +3271,27 @@ html body .tb-root .epd-sec.eph-dsecs{container-type:inline-size;container-name:
 .ep-dlg-bd:has(.ep-gdpanel){justify-content:center!important;align-items:center!important;padding:24px!important;box-sizing:border-box}
 .ep-dlg.ep-gdpanel{width:calc(100vw - 48px)!important;max-width:none!important;height:calc(100vh - 48px)!important;max-height:none!important;border-radius:8px!important;animation:none!important}
 .ep-gdpanel .ep-gdbody{max-width:1200px;width:100%;margin:0 auto;box-sizing:border-box}
+/* 15.12 review: group details — 800px frame, form tabs as rows */
+.ep-gdpanel .ep-gdbody{max-width:800px!important}
+.ep-gdpanel .ep-gdframe{border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:hidden;background:#fff}
+.ep-gdpanel .ep-gdr{display:flex;align-items:center;gap:16px;min-height:52px;padding:6px 16px 6px 20px;border-bottom:1px solid rgba(0,0,0,.08);box-sizing:border-box;font:400 14px/20px Roboto,sans-serif}
+.ep-gdpanel .ep-gdr:last-child{border-bottom:0}
+.ep-gdpanel .ep-gdr>.k{flex:0 0 240px;color:rgba(0,0,0,.6)}
+.ep-gdpanel .ep-gdr>.k b{color:#d12730;font-weight:400;margin-left:2px}
+.ep-gdpanel .ep-gdr>.v{flex:1;min-width:0;color:rgba(0,0,0,.87);display:flex;align-items:center}
+.ep-gdpanel .ep-gdr.top{align-items:flex-start}.ep-gdpanel .ep-gdr.top>.k{padding-top:10px}.ep-gdpanel .ep-gdr.top>.v{padding:4px 0}
+.ep-gdpanel .ep-gddim{color:rgba(0,0,0,.38)}
+.ep-gdpanel .ep-gdr .epd-in{flex:1;width:100%;box-sizing:border-box;height:40px}
+.ep-gdpanel .ep-gdr textarea.ep-gdta{height:64px;padding:8px 12px;resize:vertical;font:400 14px/20px Roboto,sans-serif}
+.ep-gdpanel .ep-gdr select.ep-gdsl{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 8px center;padding-right:36px;cursor:pointer}
+.ep-gdpanel .ep-gdck .mat-icon{font-size:24px;width:24px;height:24px;color:#00695c;cursor:pointer}
+.ep-gdpanel .ep-gdck.dis .mat-icon{color:rgba(0,0,0,.38);cursor:default}
+.ep-gdpanel .ep-gdacts{margin-bottom:0}
+/* 15.12 review: table tabs of group details fill the whole modal (as tab tables on the full entity page) */
+.ep-gdpanel.ep-gdfull .ep-dlg-body{padding:0!important;display:flex;flex-direction:column}
+.ep-gdpanel.ep-gdfull .ep-gdtabs{margin:0!important;padding-left:12px}
+.ep-gdpanel.ep-gdfull .ep-gdbody{max-width:none!important;width:100%;flex:1 1 auto;min-height:0;padding:0!important;margin:0;display:flex;flex-direction:column}
+.ep-gdpanel.ep-gdfull .ep-gdcard{flex:1 1 auto;min-height:0;border:0!important;border-radius:0!important}
+.ep-gdpanel.ep-gdfull .ep-gdct{padding:0 16px 0 24px}
+.ep-gdpanel.ep-gdfull .ep-gdth{padding:0 24px}
+.ep-gdpanel.ep-gdfull .ep-gdpag{padding:0 20px}

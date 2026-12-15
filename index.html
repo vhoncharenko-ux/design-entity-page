@@ -11850,6 +11850,30 @@ html body .tb-root .epd-sec.eph-dsecs{container-type:inline-size;container-name:
 .ep-dlg-bd:has(.ep-gdpanel){justify-content:center!important;align-items:center!important;padding:24px!important;box-sizing:border-box}
 .ep-dlg.ep-gdpanel{width:calc(100vw - 48px)!important;max-width:none!important;height:calc(100vh - 48px)!important;max-height:none!important;border-radius:8px!important;animation:none!important}
 .ep-gdpanel .ep-gdbody{max-width:1200px;width:100%;margin:0 auto;box-sizing:border-box}
+/* 15.12 review: group details — 800px frame, form tabs as rows */
+.ep-gdpanel .ep-gdbody{max-width:800px!important}
+.ep-gdpanel .ep-gdframe{border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:hidden;background:#fff}
+.ep-gdpanel .ep-gdr{display:flex;align-items:center;gap:16px;min-height:52px;padding:6px 16px 6px 20px;border-bottom:1px solid rgba(0,0,0,.08);box-sizing:border-box;font:400 14px/20px Roboto,sans-serif}
+.ep-gdpanel .ep-gdr:last-child{border-bottom:0}
+.ep-gdpanel .ep-gdr>.k{flex:0 0 240px;color:rgba(0,0,0,.6)}
+.ep-gdpanel .ep-gdr>.k b{color:#d12730;font-weight:400;margin-left:2px}
+.ep-gdpanel .ep-gdr>.v{flex:1;min-width:0;color:rgba(0,0,0,.87);display:flex;align-items:center}
+.ep-gdpanel .ep-gdr.top{align-items:flex-start}.ep-gdpanel .ep-gdr.top>.k{padding-top:10px}.ep-gdpanel .ep-gdr.top>.v{padding:4px 0}
+.ep-gdpanel .ep-gddim{color:rgba(0,0,0,.38)}
+.ep-gdpanel .ep-gdr .epd-in{flex:1;width:100%;box-sizing:border-box;height:40px}
+.ep-gdpanel .ep-gdr textarea.ep-gdta{height:64px;padding:8px 12px;resize:vertical;font:400 14px/20px Roboto,sans-serif}
+.ep-gdpanel .ep-gdr select.ep-gdsl{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 8px center;padding-right:36px;cursor:pointer}
+.ep-gdpanel .ep-gdck .mat-icon{font-size:24px;width:24px;height:24px;color:#00695c;cursor:pointer}
+.ep-gdpanel .ep-gdck.dis .mat-icon{color:rgba(0,0,0,.38);cursor:default}
+.ep-gdpanel .ep-gdacts{margin-bottom:0}
+/* 15.12 review: table tabs of group details fill the whole modal (as tab tables on the full entity page) */
+.ep-gdpanel.ep-gdfull .ep-dlg-body{padding:0!important;display:flex;flex-direction:column}
+.ep-gdpanel.ep-gdfull .ep-gdtabs{margin:0!important;padding-left:12px}
+.ep-gdpanel.ep-gdfull .ep-gdbody{max-width:none!important;width:100%;flex:1 1 auto;min-height:0;padding:0!important;margin:0;display:flex;flex-direction:column}
+.ep-gdpanel.ep-gdfull .ep-gdcard{flex:1 1 auto;min-height:0;border:0!important;border-radius:0!important}
+.ep-gdpanel.ep-gdfull .ep-gdct{padding:0 16px 0 24px}
+.ep-gdpanel.ep-gdfull .ep-gdth{padding:0 24px}
+.ep-gdpanel.ep-gdfull .ep-gdpag{padding:0 20px}
 </style>
 </head>
 <body>
@@ -15441,16 +15465,22 @@ dlgGDet=function(o,g,tab){var keep=GD.det&&GD.det.g===g&&GD.det.o===o;GD.det={o:
   var fld=function(l,v,ta){var h=dlgField(l,v,"",ta?1:0);if(ta)h=h.replace('rows="6"','rows="2"');return ed?h:h.replace(/<(input|textarea)/,'<$1 disabled')};
   var cb=function(l,on){return '<label class="ep-gdcb'+(ed?'':' dis')+'">'+mi(on?"check_box":"check_box_outline_blank")+'<span>'+l+'</span></label>'};
   var sel=function(l,opts,cur){var h=gSelectHtml(l,opts,cur);return ed?h:h.replace('<select','<select disabled')};
+  /* 15.12 review: form tabs are rows (label left, value right) inside an 800px frame; values are text until Edit */
+  var rw=function(l,v,cls){return '<div class="ep-gdr'+(cls?' '+cls:'')+'"><span class="k">'+l+'</span><div class="v">'+v+'</div></div>'},dim=function(t){return '<span class="ep-gddim">'+t+'</span>'};
+  var tx=function(l,v,o){o=o||{};var req=/\*$/.test(l),lab=req?l.replace(/\*$/,'')+(ed?'<b>*</b>':''):l;
+    return rw(lab,ed&&!o.ro?(o.ta?'<textarea class="epd-in ep-gdta" rows="2">'+q(v||"")+'</textarea>':'<input class="epd-in" value="'+q(v||"")+'"'+(o.ph?' placeholder="'+o.ph+'"':'')+'>'):(v?q(v):dim(o.empty||"—")),o.ta?"top":"")};
+  var ck=function(l,on){return rw(l,'<span class="ep-gdck'+(ed?'':' dis')+'">'+mi(on?"check_box":"check_box_outline_blank")+'</span>')};
+  var sl=function(l,opts,cur){return rw(l,ed?'<select class="epd-in ep-gdsl">'+opts.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+x+'</option>'}).join("")+'</select>':q(cur))};
   if(d.tab==="Details"){body=(ed?'':'<div class="ep-gdacts">'+[["Open entity group","gdopen"],all?null:["Delete entity group","gddel"],["Share entity group","gdshare"],[pub?"Make entity group private":"Make entity group public","gdpub"]].filter(Boolean).map(function(a){return '<button class="mdc-button mdc-button--outlined" data-dlg="'+a[1]+'"><span class="mdc-button__label">'+a[0]+'</span></button>'}).join("")+
       '<button class="mdc-button mdc-button--outlined ep-gdcopy" data-dlg="gdcopy">'+mi("content_paste_go")+'<span class="mdc-button__label">Copy entity group Id</span></button></div>')+
     (pub&&!ed?'<div class="ep-gdpubt">Entity group is public</div>':'')+
-    (all?fld("Name*",gTitle(o,g)).replace(/<input( disabled)?/,'<input readonly disabled'):fld("Name*",gTitle(o,g)))+(S.ent==="device"?fld("Assigned firmware","")+fld("Assigned software",""):"")+fld("Description","",1)}
+    '<div class="ep-gdframe">'+tx("Name*",gTitle(o,g),{ro:all})+(S.ent==="device"?tx("Assigned firmware","",{empty:"None assigned",ph:"Assigned firmware"})+tx("Assigned software","",{empty:"None assigned",ph:"Assigned software"}):"")+tx("Description","",{ta:1})+'</div>'}
   else if(d.tab==="Columns"){var KL={n:"Name",c:"Created time",st:"State",lbl:"Label",p:S.ent==="asset"?"Asset profile":"Device profile",cust:"Customer name",gw:"Is gateway"};
     body='<div class="ep-gdcols'+(ed?'':' dis')+'"><div class="ep-gdcolh"><span></span><span>Column type</span><span>Value</span><span>Mobile hidden</span><span></span></div>'+
       e.cols.filter(function(c){return c[0]!=="gr"}).map(function(c,i){return '<div class="ep-gdcolr"><span class="n">'+(i+1)+'.</span><span class="ep-gdsel">'+(c[0]==="st"?"Server attribute":"Entity field")+mi("arrow_drop_down")+'</span><span class="ep-gdsel">'+(KL[c[0]]||c[1])+mi("arrow_drop_down")+'</span><span>'+mi("check_box_outline_blank")+'</span><span>'+ib("more_vert","Column details")+'</span></div>'}).join("")+'</div>'+
       (ed?'<div class="ep-gdadd"><button class="mdc-button mdc-button--outlined">'+mi("add")+'<span class="mdc-button__label">Add</span></button></div>':'')}
-  else if(d.tab==="Settings")body='<div class="ep-gdset">'+fld("Group table title","")+cb("Enable entities search",1)+cb("Enable entities add",1)+cb("Enable entities delete",1)+cb("Enable entities selection",1)+cb("Enable group transfer actions",1)+
-    sel("Open entity details on",["On row click","On details button click","Disabled"],"On row click")+cb("Display pagination",1)+fld("Page step increment*","10")+fld("Number of steps*","3")+sel("Default page size",["10","20","30"],"10")+(S.ent==="device"?cb("Enable credentials management",1):'')+'</div>';
+  else if(d.tab==="Settings")body='<div class="ep-gdframe">'+tx("Group table title","")+ck("Enable entities search",1)+ck("Enable entities add",1)+ck("Enable entities delete",1)+ck("Enable entities selection",1)+ck("Enable group transfer actions",1)+
+    sl("Open entity details on",["On row click","On details button click","Disabled"],"On row click")+ck("Display pagination",1)+tx("Page step increment*","10")+tx("Number of steps*","3")+sl("Default page size",["10","20","30"],"10")+(S.ent==="device"?ck("Enable credentials management",1):'')+'</div>';
   else if(d.tab==="Actions")body=card("Actions",[["more_vert","More"],["add","Add action"],["search","Search"]],["Action source ↑","Name","Icon","Type"],"No actions found");
   else if(d.tab==="Permissions")body=card("Entity group permissions",[["add","Add"],["search","Search"],["refresh","Refresh"]],["Role name ↑","User group name","User group owner"],"No group permissions found");
   else if(d.tab==="Attributes")body=card("Server attributes",[["add","Add attribute"],["refresh","Refresh"],["search","Search"]],["Last update time","Key ↑","Value"],"No attributes found");
@@ -15460,7 +15490,7 @@ dlgGDet=function(o,g,tab){var keep=GD.det&&GD.det.g===g&&GD.det.o===o;GD.det={o:
     '<label class="ep-gdcb">'+mi("check_box_outline_blank")+'<span>Read-only</span></label><label class="ep-gdcb">'+mi("check_box_outline_blank")+'<span>Show merge commits</span></label>'+gSelectHtml("Authentication method*",["Password / access token","Private key"],"Password / access token")+dlgField("Username","")+dlgField("Password / access token","")+
     '<div class="ep-gdvca"><button class="mdc-button mdc-button--outlined"><span class="mdc-button__label">Check access</span></button><button class="mdc-button mdc-button--unelevated ep-dlg-pri"><span class="mdc-button__label">Save</span></button></div></div></div>';
   var head='<span class="ep-gdhd">'+q(gTitle(o,g))+'<small>Entity group details</small></span>';
-  dlgOpen(head,tabs+'<div class="ep-gdbody">'+body+'</div><button class="ep-gdfab" data-dlg="gded" title="'+(ed?'Cancel edit':'Edit')+'">'+mi(ed?"close":"edit")+'</button>','',"ep-dlg-gdet ep-gdpanel"+(ed?" ep-gded":""));
+  dlgOpen(head,tabs+'<div class="ep-gdbody">'+body+'</div><button class="ep-gdfab" data-dlg="gded" title="'+(ed?'Cancel edit':'Edit')+'">'+mi(ed?"close":"edit")+'</button>','',"ep-dlg-gdet ep-gdpanel"+(ed?" ep-gded":"")+(["Actions","Permissions","Attributes","Latest telemetry","Audit logs"].indexOf(d.tab)>=0?" ep-gdfull":""));
   var x=$(".ep-gdpanel .ep-dlg-x");if(x)x.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button ep-gddone"'+(ed?'':' disabled')+' data-dlg="gddone" title="Apply changes">'+mi("done")+'</button><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Help">'+mi("help")+'</button>')};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-gdpanel [data-dlg="gded"],.ep-gdpanel [data-dlg="gddone"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
   var k=b.getAttribute("data-dlg");if(k==="gddone"&&b.disabled)return;GD.det.ed=k==="gded"?!GD.det.ed:false;dlgGDet(GD.det.o,GD.det.g,GD.det.tab);if(k==="gddone")dlgToast("Entity group saved")},true);
