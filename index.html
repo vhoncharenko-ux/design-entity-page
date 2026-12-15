@@ -11876,6 +11876,40 @@ html body .tb-root .epd-sec.eph-dsecs{container-type:inline-size;container-name:
 .ep-gdpanel.ep-gdfull .ep-gdpag{padding:0 20px}
 /* 15.12 review: empty area of group-details tables gets a light grey fill */
 .ep-gdpanel .ep-gdempty{background:#f7f8f9}
+/* 15.12 review: group details — inline edit per frame, only ✕ in the header */
+.ep-gdpanel .ep-gdtabs{padding-right:12px!important}
+.ep-gdpanel .ep-gdfh{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 8px 0 20px;border-bottom:1px solid rgba(0,0,0,.08)}
+.ep-gdpanel .ep-gdfh b{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-gdpanel .ep-gdfh .epd-edit{color:#00695c;border:0;background:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:4px;font:500 14px Roboto,sans-serif;cursor:pointer}
+.ep-gdpanel .ep-gdfh .epd-edit:hover{background:rgba(0,105,92,.06)}
+.ep-gdpanel .ep-gdfh .epd-edit .mat-icon{font-size:18px;width:18px;height:18px;color:#00695c}
+.ep-gdpanel .ep-gdfh .eph-bmode{padding-right:12px}
+.ep-gdpanel .ep-gdframe.editing{box-shadow:inset 3px 0 0 #00695c}
+.ep-gdpanel .ep-gdframe.editing .ep-gdfh b{color:#00695c}
+.ep-gdpanel .ep-gdff{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid rgba(0,0,0,.08)}
+.ep-gdpanel .ep-gdff .mdc-button{height:36px;padding:0 16px;border-radius:4px;font:500 14px Roboto,sans-serif;cursor:pointer}
+.ep-gdpanel .ep-gdff .mdc-button--outlined{border:1px solid rgba(0,0,0,.2);background:#fff;color:#00695c}
+.ep-gdpanel .ep-gdff .ep-gdsave{border:0;background:#00695c;color:#fff}
+.ep-gdpanel .ep-gdff .ep-gdsave[disabled]{background:rgba(0,0,0,.12);color:rgba(0,0,0,.38);cursor:default}
+.ep-gdpanel .ep-gdframe .ep-gdcols{border:0;border-radius:0;padding:8px 16px}
+.ep-gdpanel .ep-gdframe .ep-gdadd{padding:4px 16px 12px}
+.ep-gdpanel .ep-gdframe .ep-gdr:last-of-type{border-bottom:0}
+/* 15.12 review: group details header actions (entity-page rules) and Version control on a grey ground */
+.ep-gdpanel .ep-dlg-head{align-items:center!important;padding-top:0!important;gap:8px}
+.ep-gdpanel .ep-gdhb{height:36px!important;padding:0 14px 0 10px!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:4px!important;color:#00695c!important;background:#fff!important;display:inline-flex!important;align-items:center;gap:6px;font:500 14px Roboto,sans-serif!important;cursor:pointer;white-space:nowrap}
+.ep-gdpanel .ep-gdhb .mat-icon{font-size:18px;width:18px;height:18px;color:#00695c}
+.ep-gdpanel .ep-gdhb:hover{background:rgba(0,105,92,.04)!important}
+.ep-gdpanel .ep-gdhcopy{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border:0;border-radius:4px;background:none;color:rgba(0,0,0,.76);font:500 14px Roboto,sans-serif;cursor:pointer;white-space:nowrap}
+.ep-gdpanel .ep-gdhcopy:hover{background:rgba(0,0,0,.05)}
+.ep-gdpanel .ep-gdhcopy .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54)}
+.ep-gdpanel .ep-gdhcopy.done,.ep-gdpanel .ep-gdhcopy.done .mat-icon{color:#00695c}
+.ep-gdpanel .ep-gdmore{width:40px;height:40px;border:0;background:none;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ep-gdpanel .ep-gdmore:hover{background:rgba(0,0,0,.05)}
+.ep-gdmenu .ep2-danger,.ep-gdmenu .ep2-danger .mat-icon{color:#d12730!important}
+.ep-gdpanel.ep-gdgrey .ep-dlg-body{background:#f7f8f9}
+.ep-gdpanel.ep-gdgrey .ep-gdtabs{background:#fff}
+.ep-gdpanel .ep-gdnote{display:flex;align-items:flex-start;gap:8px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-gdpanel .ep-gdnote .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.45);flex:none}
 </style>
 </head>
 <body>
@@ -15469,33 +15503,39 @@ dlgGDet=function(o,g,tab){var keep=GD.det&&GD.det.g===g&&GD.det.o===o;GD.det={o:
   var sel=function(l,opts,cur){var h=gSelectHtml(l,opts,cur);return ed?h:h.replace('<select','<select disabled')};
   /* 15.12 review: form tabs are rows (label left, value right) inside an 800px frame; values are text until Edit */
   var rw=function(l,v,cls){return '<div class="ep-gdr'+(cls?' '+cls:'')+'"><span class="k">'+l+'</span><div class="v">'+v+'</div></div>'},dim=function(t){return '<span class="ep-gddim">'+t+'</span>'};
+  /* 15.12 review: edit is inline — every frame has its own Edit; Cancel / Save sit at the frame's bottom (no FAB, no header ✓) */
+  var fr=function(title,inner,extra){return '<div class="ep-gdframe'+(ed?' editing':'')+'"><div class="ep-gdfh"><b>'+title+'</b><span class="flex-1"></span>'+(ed?'<span class="eph-bmode">'+mi("edit")+'Edit mode</span>':'<button class="mdc-button epd-edit" data-dlg="gded">'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>')+'</div>'+inner+
+    (ed?(extra||'')+'<div class="ep-gdff"><button class="mdc-button mdc-button--outlined" data-dlg="gdcancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated ep-dlg-pri ep-gdsave" data-dlg="gddone" disabled><span class="mdc-button__label">Save</span></button></div>':'')+'</div>'};
   var tx=function(l,v,o){o=o||{};var req=/\*$/.test(l),lab=req?l.replace(/\*$/,'')+(ed?'<b>*</b>':''):l;
     return rw(lab,ed&&!o.ro?(o.ta?'<textarea class="epd-in ep-gdta" rows="2">'+q(v||"")+'</textarea>':'<input class="epd-in" value="'+q(v||"")+'"'+(o.ph?' placeholder="'+o.ph+'"':'')+'>'):(v?q(v):dim(o.empty||"—")),o.ta?"top":"")};
   var ck=function(l,on){return rw(l,'<span class="ep-gdck'+(ed?'':' dis')+'">'+mi(on?"check_box":"check_box_outline_blank")+'</span>')};
   var sl=function(l,opts,cur){return rw(l,ed?'<select class="epd-in ep-gdsl">'+opts.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+x+'</option>'}).join("")+'</select>':q(cur))};
-  if(d.tab==="Details"){body=(ed?'':'<div class="ep-gdacts">'+[["Open entity group","gdopen"],all?null:["Delete entity group","gddel"],["Share entity group","gdshare"],[pub?"Make entity group private":"Make entity group public","gdpub"]].filter(Boolean).map(function(a){return '<button class="mdc-button mdc-button--outlined" data-dlg="'+a[1]+'"><span class="mdc-button__label">'+a[0]+'</span></button>'}).join("")+
-      '<button class="mdc-button mdc-button--outlined ep-gdcopy" data-dlg="gdcopy">'+mi("content_paste_go")+'<span class="mdc-button__label">Copy entity group Id</span></button></div>')+
+  if(d.tab==="Details"){body=
     (pub&&!ed?'<div class="ep-gdpubt">Entity group is public</div>':'')+
-    '<div class="ep-gdframe">'+tx("Name*",gTitle(o,g),{ro:all})+(S.ent==="device"?tx("Assigned firmware","",{empty:"None assigned",ph:"Assigned firmware"})+tx("Assigned software","",{empty:"None assigned",ph:"Assigned software"}):"")+tx("Description","",{ta:1})+'</div>'}
+    fr("General details",tx("Name*",gTitle(o,g),{ro:all})+(S.ent==="device"?tx("Assigned firmware","",{empty:"None assigned",ph:"Assigned firmware"})+tx("Assigned software","",{empty:"None assigned",ph:"Assigned software"}):"")+tx("Description","",{ta:1}))}
   else if(d.tab==="Columns"){var KL={n:"Name",c:"Created time",st:"State",lbl:"Label",p:S.ent==="asset"?"Asset profile":"Device profile",cust:"Customer name",gw:"Is gateway"};
-    body='<div class="ep-gdcols'+(ed?'':' dis')+'"><div class="ep-gdcolh"><span></span><span>Column type</span><span>Value</span><span>Mobile hidden</span><span></span></div>'+
-      e.cols.filter(function(c){return c[0]!=="gr"}).map(function(c,i){return '<div class="ep-gdcolr"><span class="n">'+(i+1)+'.</span><span class="ep-gdsel">'+(c[0]==="st"?"Server attribute":"Entity field")+mi("arrow_drop_down")+'</span><span class="ep-gdsel">'+(KL[c[0]]||c[1])+mi("arrow_drop_down")+'</span><span>'+mi("check_box_outline_blank")+'</span><span>'+ib("more_vert","Column details")+'</span></div>'}).join("")+'</div>'+
-      (ed?'<div class="ep-gdadd"><button class="mdc-button mdc-button--outlined">'+mi("add")+'<span class="mdc-button__label">Add</span></button></div>':'')}
-  else if(d.tab==="Settings")body='<div class="ep-gdframe">'+tx("Group table title","")+ck("Enable entities search",1)+ck("Enable entities add",1)+ck("Enable entities delete",1)+ck("Enable entities selection",1)+ck("Enable group transfer actions",1)+
-    sl("Open entity details on",["On row click","On details button click","Disabled"],"On row click")+ck("Display pagination",1)+tx("Page step increment*","10")+tx("Number of steps*","3")+sl("Default page size",["10","20","30"],"10")+(S.ent==="device"?ck("Enable credentials management",1):'')+'</div>';
+    body=fr("Columns",'<div class="ep-gdcols'+(ed?'':' dis')+'"><div class="ep-gdcolh"><span></span><span>Column type</span><span>Value</span><span>Mobile hidden</span><span></span></div>'+
+      e.cols.filter(function(c){return c[0]!=="gr"}).map(function(c,i){return '<div class="ep-gdcolr"><span class="n">'+(i+1)+'.</span><span class="ep-gdsel">'+(c[0]==="st"?"Server attribute":"Entity field")+mi("arrow_drop_down")+'</span><span class="ep-gdsel">'+(KL[c[0]]||c[1])+mi("arrow_drop_down")+'</span><span>'+mi("check_box_outline_blank")+'</span><span>'+ib("more_vert","Column details")+'</span></div>'}).join("")+'</div>','<div class="ep-gdadd"><button class="mdc-button mdc-button--outlined">'+mi("add")+'<span class="mdc-button__label">Add</span></button></div>')}
+  else if(d.tab==="Settings")body=fr("Settings",tx("Group table title","")+ck("Enable entities search",1)+ck("Enable entities add",1)+ck("Enable entities delete",1)+ck("Enable entities selection",1)+ck("Enable group transfer actions",1)+
+    sl("Open entity details on",["On row click","On details button click","Disabled"],"On row click")+ck("Display pagination",1)+tx("Page step increment*","10")+tx("Number of steps*","3")+sl("Default page size",["10","20","30"],"10")+(S.ent==="device"?ck("Enable credentials management",1):''));
   else if(d.tab==="Actions")body=card("Actions",[["more_vert","More"],["add","Add action"],["search","Search"]],["Action source ↑","Name","Icon","Type"],"No actions found");
   else if(d.tab==="Permissions")body=card("Entity group permissions",[["add","Add"],["search","Search"],["refresh","Refresh"]],["Role name ↑","User group name","User group owner"],"No group permissions found");
   else if(d.tab==="Attributes")body=card("Server attributes",[["add","Add attribute"],["refresh","Refresh"],["search","Search"]],["Last update time","Key ↑","Value"],"No attributes found");
   else if(d.tab==="Latest telemetry")body=card("Latest telemetry",[["add","Add telemetry"],["refresh","Refresh"],["search","Search"]],["Last update time","Key ↑","Value"],"No telemetry found");
   else if(d.tab==="Audit logs")body=card("",[["refresh","Refresh"],["search","Search"]],["Timestamp ↓","User","Type","Status","Details"],"No logs found",'<button class="mdc-button mdc-button--outlined ep-gdtb">'+mi("filter_list")+'<span class="mdc-button__label">Audit log filter</span></button><button class="mdc-button mdc-button--outlined ep-gdtb">'+mi("history")+'<span class="mdc-button__label">last 1 day</span></button>');
-  else body='<div class="ep-gdcard ep-gdvc"><div class="ep-gdct"><b>Repository settings</b><span class="flex-1"></span>'+ib("help","Help")+'</div><div class="ep-gdvcb">'+dlgField("Repository URL*","")+dlgField("Default branch name","main")+
-    '<label class="ep-gdcb">'+mi("check_box_outline_blank")+'<span>Read-only</span></label><label class="ep-gdcb">'+mi("check_box_outline_blank")+'<span>Show merge commits</span></label>'+gSelectHtml("Authentication method*",["Password / access token","Private key"],"Password / access token")+dlgField("Username","")+dlgField("Password / access token","")+
-    '<div class="ep-gdvca"><button class="mdc-button mdc-button--outlined"><span class="mdc-button__label">Check access</span></button><button class="mdc-button mdc-button--unelevated ep-dlg-pri"><span class="mdc-button__label">Save</span></button></div></div></div>';
+  else body='<div class="ep-gdnote">'+mi("info")+'<span>No repository is connected yet, so there are no versions of this group. Connect a Git repository to export and restore it.</span></div>'+
+    '<div class="ep-gdframe"><div class="ep-gdfh"><b>Repository settings</b><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Help">'+mi("help_outline")+'</button></div>'+
+    rw('Repository URL<b>*</b>','<input class="epd-in" placeholder="https://github.com/…">')+rw("Default branch name",'<input class="epd-in" value="main">')+
+    rw("Read-only",'<span class="ep-gdck">'+mi("check_box_outline_blank")+'</span>')+rw("Show merge commits",'<span class="ep-gdck">'+mi("check_box_outline_blank")+'</span>')+
+    rw('Authentication method<b>*</b>','<select class="epd-in ep-gdsl"><option>Password / access token</option><option>Private key</option></select>')+rw("Username",'<input class="epd-in">')+rw("Password / access token",'<input class="epd-in" type="password">')+
+    '<div class="ep-gdff"><button class="mdc-button mdc-button--outlined"><span class="mdc-button__label">Check access</span></button><button class="mdc-button mdc-button--unelevated ep-dlg-pri ep-gdsave" disabled><span class="mdc-button__label">Save</span></button></div></div>';
   var head='<span class="ep-gdhd">'+q(gTitle(o,g))+'<small>Entity group details</small></span>';
-  dlgOpen(head,tabs+'<div class="ep-gdbody">'+body+'</div><button class="ep-gdfab" data-dlg="gded" title="'+(ed?'Cancel edit':'Edit')+'">'+mi(ed?"close":"edit")+'</button>','',"ep-dlg-gdet ep-gdpanel"+(ed?" ep-gded":"")+(["Actions","Permissions","Attributes","Latest telemetry","Audit logs"].indexOf(d.tab)>=0?" ep-gdfull":""));
-  var x=$(".ep-gdpanel .ep-dlg-x");if(x)x.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button ep-gddone"'+(ed?'':' disabled')+' data-dlg="gddone" title="Apply changes">'+mi("done")+'</button><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Help">'+mi("help")+'</button>')};
-document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-gdpanel [data-dlg="gded"],.ep-gdpanel [data-dlg="gddone"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
-  var k=b.getAttribute("data-dlg");if(k==="gddone"&&b.disabled)return;GD.det.ed=k==="gded"?!GD.det.ed:false;dlgGDet(GD.det.o,GD.det.g,GD.det.tab);if(k==="gddone")dlgToast("Entity group saved")},true);
+  dlgOpen(head,tabs+'<div class="ep-gdbody">'+body+'</div>','',"ep-dlg-gdet ep-gdpanel"+(ed?" ep-gded":"")+(["Actions","Permissions","Attributes","Latest telemetry","Audit logs"].indexOf(d.tab)>=0?" ep-gdfull":"")+(d.tab==="Version control"?" ep-gdgrey":""));
+  /* 15.12 review: actions live in the header, as on the entity page — key action + Copy ID as buttons, the rest in ⋮ (Delete last) */
+  var hx=$(".ep-gdpanel .ep-dlg-x");if(hx)hx.insertAdjacentHTML("beforebegin",'<button class="mdc-button mdc-button--outlined ep-gdhb" data-dlg="gdopen">'+mi("open_in_new")+'<span class="mdc-button__label">Open entity group</span></button><button class="eph-copyid ep-gdhcopy" data-dlg="gdcopy" title="Copy entity group Id">'+mi("content_copy")+'<span>Copy ID</span></button><button class="mdc-icon-button mat-mdc-icon-button ep-gdmore" data-dlg="gdmore" title="More">'+mi("more_vert")+'</button>');
+};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-gdpanel [data-dlg="gded"],.ep-gdpanel [data-dlg="gddone"],.ep-gdpanel [data-dlg="gdcancel"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
+  var k=b.getAttribute("data-dlg");if(k==="gddone"&&b.disabled)return;GD.det.ed=k==="gded";dlgGDet(GD.det.o,GD.det.g,GD.det.tab);if(k==="gddone")dlgToast("Entity group saved")},true);
 
 /* ===== 15.12 · list vs platform (thingsboard.cloud): Add device is a menu; Device filter opens a panel that filters the list ===== */
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".ep-addbtn");if(!t||["device","asset"].indexOf(S.ent)<0)return;ev.stopPropagation();ev.preventDefault();
@@ -15521,6 +15561,20 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)ret
 document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest(".ep-fltp")){var u=$('.ep-fltp [data-flt="update"]');if(u)u.disabled=false}},true);
 /* 15.12 review: row actions keep their name as a tooltip (they collapse to an icon in a narrow Details column) */
 (function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{$$(".epd-v>.eph-rowact").forEach(function(b){if(!b.getAttribute("title")){var t=(b.lastChild&&b.lastChild.nodeType===3?b.lastChild.textContent:b.textContent).trim();if(t)b.setAttribute("title",t)}})}catch(e){}return x}})();
+
+/* group details inline edit: Save turns on after the first change; switching tabs leaves edit mode; checkboxes toggle */
+document.addEventListener("input",function(ev){if(ev.target.closest&&ev.target.closest(".ep-gdpanel .ep-gdframe.editing")){var b=$(".ep-gdpanel .ep-gdsave");if(b)b.disabled=false}},true);
+document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest(".ep-gdpanel .ep-gdframe.editing")){var b=$(".ep-gdpanel .ep-gdsave");if(b)b.disabled=false}},true);
+document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".ep-gdpanel .ep-gdframe.editing .ep-gdck, .ep-gdpanel .ep-gdframe.editing .ep-gdcols .mat-icon");if(c){var i=c.classList.contains("mat-icon")?c:c.querySelector(".mat-icon");if(i&&/check_box/.test(i.textContent)){i.textContent=i.textContent.trim()==="check_box"?"check_box_outline_blank":"check_box";var b=$(".ep-gdpanel .ep-gdsave");if(b)b.disabled=false}}
+},true);
+window.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest('.ep-gdpanel [data-dlgset^="gdtab|"]');if(t&&GD.det)GD.det.ed=false},true);
+
+/* group details header ⋮: Share, Make public / private, Delete (not for All) */
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-gdpanel [data-dlg="gdmore"]');
+  if(!b){var mm=$(".ep-gdmenu");if(mm&&!(ev.target.closest&&ev.target.closest(".ep-gdmenu")))mm.remove();else if(mm)setTimeout(function(){var x=$(".ep-gdmenu");if(x)x.remove()},0);return}
+  ev.stopPropagation();ev.preventDefault();var old=$(".ep-gdmenu");if(old){old.remove();return}var d=GD.det,pub=gPub(d.o,d.g),it=[["assignment_ind","Share entity group","gdshare"],[pub?"reply":"share",pub?"Make entity group private":"Make entity group public","gdpub"]];
+  var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep-gtbm ep-gdmenu";m.innerHTML=it.map(function(x){return '<button data-dlg="'+x[2]+'">'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("")+(d.g?'<div class="tb-hmenu-sep"></div><button class="ep2-danger" data-dlg="gddel">'+mi("delete")+'<span>Delete entity group</span></button>':'');
+  b.closest(".ep-dlg-bd").appendChild(m);var rr=b.getBoundingClientRect();m.style.position="fixed";m.style.zIndex="2147480500";m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,rr.right-m.offsetWidth)+"px"},true);
 
 
 /* ================================================================

@@ -3297,3 +3297,37 @@ html body .tb-root .epd-sec.eph-dsecs{container-type:inline-size;container-name:
 .ep-gdpanel.ep-gdfull .ep-gdpag{padding:0 20px}
 /* 15.12 review: empty area of group-details tables gets a light grey fill */
 .ep-gdpanel .ep-gdempty{background:#f7f8f9}
+/* 15.12 review: group details — inline edit per frame, only ✕ in the header */
+.ep-gdpanel .ep-gdtabs{padding-right:12px!important}
+.ep-gdpanel .ep-gdfh{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 8px 0 20px;border-bottom:1px solid rgba(0,0,0,.08)}
+.ep-gdpanel .ep-gdfh b{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-gdpanel .ep-gdfh .epd-edit{color:#00695c;border:0;background:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:4px;font:500 14px Roboto,sans-serif;cursor:pointer}
+.ep-gdpanel .ep-gdfh .epd-edit:hover{background:rgba(0,105,92,.06)}
+.ep-gdpanel .ep-gdfh .epd-edit .mat-icon{font-size:18px;width:18px;height:18px;color:#00695c}
+.ep-gdpanel .ep-gdfh .eph-bmode{padding-right:12px}
+.ep-gdpanel .ep-gdframe.editing{box-shadow:inset 3px 0 0 #00695c}
+.ep-gdpanel .ep-gdframe.editing .ep-gdfh b{color:#00695c}
+.ep-gdpanel .ep-gdff{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid rgba(0,0,0,.08)}
+.ep-gdpanel .ep-gdff .mdc-button{height:36px;padding:0 16px;border-radius:4px;font:500 14px Roboto,sans-serif;cursor:pointer}
+.ep-gdpanel .ep-gdff .mdc-button--outlined{border:1px solid rgba(0,0,0,.2);background:#fff;color:#00695c}
+.ep-gdpanel .ep-gdff .ep-gdsave{border:0;background:#00695c;color:#fff}
+.ep-gdpanel .ep-gdff .ep-gdsave[disabled]{background:rgba(0,0,0,.12);color:rgba(0,0,0,.38);cursor:default}
+.ep-gdpanel .ep-gdframe .ep-gdcols{border:0;border-radius:0;padding:8px 16px}
+.ep-gdpanel .ep-gdframe .ep-gdadd{padding:4px 16px 12px}
+.ep-gdpanel .ep-gdframe .ep-gdr:last-of-type{border-bottom:0}
+/* 15.12 review: group details header actions (entity-page rules) and Version control on a grey ground */
+.ep-gdpanel .ep-dlg-head{align-items:center!important;padding-top:0!important;gap:8px}
+.ep-gdpanel .ep-gdhb{height:36px!important;padding:0 14px 0 10px!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:4px!important;color:#00695c!important;background:#fff!important;display:inline-flex!important;align-items:center;gap:6px;font:500 14px Roboto,sans-serif!important;cursor:pointer;white-space:nowrap}
+.ep-gdpanel .ep-gdhb .mat-icon{font-size:18px;width:18px;height:18px;color:#00695c}
+.ep-gdpanel .ep-gdhb:hover{background:rgba(0,105,92,.04)!important}
+.ep-gdpanel .ep-gdhcopy{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border:0;border-radius:4px;background:none;color:rgba(0,0,0,.76);font:500 14px Roboto,sans-serif;cursor:pointer;white-space:nowrap}
+.ep-gdpanel .ep-gdhcopy:hover{background:rgba(0,0,0,.05)}
+.ep-gdpanel .ep-gdhcopy .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54)}
+.ep-gdpanel .ep-gdhcopy.done,.ep-gdpanel .ep-gdhcopy.done .mat-icon{color:#00695c}
+.ep-gdpanel .ep-gdmore{width:40px;height:40px;border:0;background:none;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ep-gdpanel .ep-gdmore:hover{background:rgba(0,0,0,.05)}
+.ep-gdmenu .ep2-danger,.ep-gdmenu .ep2-danger .mat-icon{color:#d12730!important}
+.ep-gdpanel.ep-gdgrey .ep-dlg-body{background:#f7f8f9}
+.ep-gdpanel.ep-gdgrey .ep-gdtabs{background:#fff}
+.ep-gdpanel .ep-gdnote{display:flex;align-items:flex-start;gap:8px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-gdpanel .ep-gdnote .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.45);flex:none}
