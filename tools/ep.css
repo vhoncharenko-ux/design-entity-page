@@ -3005,3 +3005,17 @@ html body .ep-dlg .epx-var{height:auto!important;max-height:240px}
 html body .ep-dlg .epx-ib[title="Help"]{display:none!important}
 /* 15.12 review: row actions in Details share one width */
 html body .tb-root .epd-v>.eph-rowact{width:176px;justify-content:center}
+/* 15.12 review: Edit per block in Details · Sections */
+.eph-dsecs .eph-dsub{display:flex;align-items:center;gap:8px;min-height:36px;box-sizing:content-box}
+.eph-dsecs .eph-dsub .epd-edit{margin:-6px 0}
+.eph-bmode{display:inline-flex;align-items:center;gap:6px;font:500 13px/20px Roboto,sans-serif;color:#00695c}
+.eph-bmode .mat-icon,.eph-bmode .material-icons{font-size:16px;width:16px;height:16px}
+.eph-dsecs .eph-dsub.on{color:#00695c!important}
+.eph-dblk{border-radius:0!important;background:rgba(0,105,92,.03)!important;box-shadow:inset 3px 0 0 #00695c!important}
+/* 15.12 review: Relations · Tables sit on a light grey background */
+.eph-relframe>.eph-rtflow{background:#f3f4f5!important}
+/* 15.12 review: Relations · Tables — crisp arrows (one SVG: centered line + open arrowhead) */
+.eph-rtflow>.eph-rv.eph-rarr{width:12px!important;height:24px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='24' viewBox='0 0 12 24'%3E%3Cpath d='M6 0V22M2 18l4 4.5 4-4.5' fill='none' stroke='%23000' stroke-opacity='.4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 24px no-repeat!important;border:0!important}
+.eph-rtflow>.eph-rv.eph-rarr::after{display:none!important}
+/* 15.12 review: alarm bars on the timeline are taller */
+.eph-tl-alarms .pl>em.eph-tl-al{top:4px!important;height:20px!important}

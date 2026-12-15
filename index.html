@@ -11584,6 +11584,20 @@ html body .ep-dlg .epx-var{height:auto!important;max-height:240px}
 html body .ep-dlg .epx-ib[title="Help"]{display:none!important}
 /* 15.12 review: row actions in Details share one width */
 html body .tb-root .epd-v>.eph-rowact{width:176px;justify-content:center}
+/* 15.12 review: Edit per block in Details · Sections */
+.eph-dsecs .eph-dsub{display:flex;align-items:center;gap:8px;min-height:36px;box-sizing:content-box}
+.eph-dsecs .eph-dsub .epd-edit{margin:-6px 0}
+.eph-bmode{display:inline-flex;align-items:center;gap:6px;font:500 13px/20px Roboto,sans-serif;color:#00695c}
+.eph-bmode .mat-icon,.eph-bmode .material-icons{font-size:16px;width:16px;height:16px}
+.eph-dsecs .eph-dsub.on{color:#00695c!important}
+.eph-dblk{border-radius:0!important;background:rgba(0,105,92,.03)!important;box-shadow:inset 3px 0 0 #00695c!important}
+/* 15.12 review: Relations · Tables sit on a light grey background */
+.eph-relframe>.eph-rtflow{background:#f3f4f5!important}
+/* 15.12 review: Relations · Tables — crisp arrows (one SVG: centered line + open arrowhead) */
+.eph-rtflow>.eph-rv.eph-rarr{width:12px!important;height:24px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='24' viewBox='0 0 12 24'%3E%3Cpath d='M6 0V22M2 18l4 4.5 4-4.5' fill='none' stroke='%23000' stroke-opacity='.4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px 24px no-repeat!important;border:0!important}
+.eph-rtflow>.eph-rv.eph-rarr::after{display:none!important}
+/* 15.12 review: alarm bars on the timeline are taller */
+.eph-tl-alarms .pl>em.eph-tl-al{top:4px!important;height:20px!important}
 </style>
 </head>
 <body>
@@ -14915,20 +14929,43 @@ if(!S.dvDef){S.dvar="sections";S.hfacts="off";S.dvDef=1}
 var factsHTMLV=factsHTML;factsHTML=function(r){return S.hfacts==="on"?factsHTMLV(r):""};
 hDelMore=function(){return (S.hfacts==="on"?"":hDelMoreCIDBtn())+hDelMoreCID()};
 function hDelMoreCIDBtn(){var nm=E().name||"entity";return '<button class="eph-copyid" title="Copy '+nm.toLowerCase()+' ID" data-copyid>'+mi("content_copy")+'<span>Copy ID</span></button>'}
-var overviewHSec=overviewH;overviewH=function(r){var h=overviewHSec(r);if(S.dvar!=="sections"||!r||["device","asset"].indexOf(S.ent)<0)return h;
+/* 15.12 review: Details · Sections — Edit per block (General details, Firmware & software inline; Organization opens Manage owner and groups) */
+var overviewHSec=overviewH;overviewH=function(r){if(S.dvar!=="sections"||!r||["device","asset"].indexOf(S.ent)<0)return overviewHSec(r);
+  var blk=(S.dEdit===0&&S.dBlk)?S.dBlk:"",eRows={};
+  var rowMap=function(sec){var m={};(sec.match(/<div class="epd-row[^"]*">[\s\S]*?<\/span><\/div>/g)||[]).forEach(function(x){var k=(x.match(/<span class="epd-k">([^<]*)/)||[])[1];if(k)m[k.trim()]=x});return m};
+  if(blk){var eh=overviewHSec(r),ei=eh.indexOf('<div class="epd-sec editing">');if(ei>=0){var ee=blockEnd(eh,ei);if(ee>0)eRows=rowMap(eh.slice(ei,ee))}}
+  var sv=S.dEdit;if(blk)S.dEdit=false;var h=overviewHSec(r);S.dEdit=sv;
   var i=h.indexOf('<div class="epd-sec">');if(i<0)return h;var e=blockEnd(h,i);if(e<0)return h;var sec=h.slice(i,e);if(sec.indexOf('data-dmode="edit"')<0||/editing/.test(sec))return h;
   var hd=sec.match(/^<div class="epd-sec"><div class="epd-sech">[\s\S]*?<\/div>/);if(!hd)return h;var rows={};(sec.match(/<div class="epd-row[^"]*">[\s\S]*?<\/div>/g)||[]).forEach(function(x){var k=(x.match(/<span class="epd-k">([^<]*)/)||[])[1];if(k)rows[k.trim()]=x});
-  var row=function(k,v){return '<div class="epd-row"><span class="epd-k">'+k+'</span><span class="epd-v">'+v+'</span></div>'},sub=function(t){return '<div class="eph-dsub">'+t+'</div>'},pick=function(k){var x=rows[k];delete rows[k];return x||""};
-  var nm=E().name||"Entity",desc=(typeof DEMODESC!=="undefined"&&DEMODESC[r.kind])||"—";
-  var out=hd[0].replace(/<span>Details<\/span>/,"<span>General details</span>")+
-    row("Name",q(r.n))+(r.lbl?row("Label",q(r.lbl)):"")+row("Description",q(desc))+pick("Device profile")+pick("Asset profile")+pick("Is gateway")+
-    row("Created",q(r.c||"—")); /* review: no ID row — Copy ID sits in the header */
+  var row=function(k,v){return '<div class="epd-row"><span class="epd-k">'+k+'</span><span class="epd-v">'+v+'</span></div>'},pick=function(k){var x=rows[k];delete rows[k];return x||""};
+  var edb=function(key){return blk?'':'<button class="mdc-button epd-edit eph-bedit" data-dblk="'+key+'">'+mi("edit")+'<span class="mdc-button__label">Edit</span></button>'};
+  var sub=function(t,key){return '<div class="eph-dsub'+(key&&blk===key?' on':'')+'"><span>'+t+'</span>'+(key?'<span class="flex-1"></span>'+(blk===key?'<span class="eph-bmode">'+mi("edit")+'Edit mode</span>':edb(key)):'')+'</div>'};
+  var foot='<div class="epd-sfoot"><button class="mdc-button mdc-button--outlined" data-dmode="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated epd-save" data-dmode="save" disabled><span class="mdc-button__label">Save</span></button></div>';
+  var blkWrap=function(key,html){return blk===key?'<div class="epd-sec editing eph-dblk">'+html+foot+'</div>':html};
+  var er=function(k,fallback){return eRows[k]||fallback};
+  var nm=E().name||"Entity",desc=(typeof DEMODESC!=="undefined"&&DEMODESC[r.kind])||"—",isG=blk==="general";
+  var prof=S.ent==="device"?"Device profile":"Asset profile";
+  var gen=isG?er("Name",row("Name",q(r.n)))+er("Label",r.lbl?row("Label",q(r.lbl)):"")+er("Description",row("Description",q(desc)))+er(prof,pick(prof))+er("Is gateway",pick("Is gateway"))
+            :row("Name",q(r.n))+(r.lbl?row("Label",q(r.lbl)):"")+row("Description",q(desc))+pick(prof)+pick("Is gateway")+row("Created",q(r.c||"—"));
+  if(isG){pick(prof);pick("Is gateway")}
+  var hdr=hd[0].replace(/<span>Details<\/span>/,"<span>General details</span>").replace(/<button[^>]*data-dmode="edit"[\s\S]*?<\/button>/,blk?'':edb("general"));
+  if(isG)hdr=hdr.replace(/<span class="flex-1"><\/span>/,'<span class="flex-1"></span><span class="eph-bmode">'+mi("edit")+'Edit mode</span>');
+  var out=hdr+blkWrap("general",gen);
   if(S.ent==="device")out+=sub("Connection")+pick("Connectivity")+pick("Credentials");
-  out+=sub("Organization")+pick("Owner")+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>');
-  var otaS=(S.ota||{})[r.n]||{};if(S.ent==="device"&&(otaS.firmware||otaS.software||r.sw))out+=sub("Firmware &amp; software")+row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
+  out+=sub("Organization",S.ent==="device"?"org":"")+pick("Owner")+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>');
+  var otaS=(S.ota||{})[r.n]||{};
+  if(S.ent==="device"&&(otaS.firmware||otaS.software||r.sw||blk==="fw")){var fw=blk==="fw"?er("Assigned firmware","")+er("Assigned software","")+row("Reported firmware",r.sw?q(r.sw):"—")
+      :row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
+    out+=sub("Firmware &amp; software","fw")+blkWrap("fw",fw)}
+  pick("Assigned firmware");pick("Assigned software");
   var rest=Object.keys(rows).map(function(k){return rows[k]}).join("");if(rest)out+=sub("Processing")+rest;
-  var bal=(out.match(/<div\b/g)||[]).length-(out.match(/<\/div>/g)||[]).length;while(bal-->0)out+='</div>'; /* rows picked by regex can leave a div open — close them so the next section is not nested */
-  return h.slice(0,i)+'<div class="epd-sec eph-dsecs">'+out+'</div>'+h.slice(e)};
+  var bal=(out.match(/<div\b/g)||[]).length-(out.match(/<\/div>/g)||[]).length;while(bal-->0)out+='</div>';
+  return h.slice(0,i)+'<div class="epd-sec eph-dsecs'+(blk?' eph-bedit-on':'')+'">'+out+'</div>'+h.slice(e)};
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-dblk],[data-dmode]");if(!t)return;
+  if(t.hasAttribute("data-dmode")){S.dBlk="";save();return}
+  ev.stopPropagation();ev.preventDefault();var k=t.getAttribute("data-dblk");
+  if(k==="org"){var f=DLGMAP["manage owner and groups"];if(f)f(rec());return}
+  S.dBlk=k;S.dEdit=0;save();show()},true);
 /* 14.12 review: actions in Details · Sections — Assign firmware / software (OTA packages), Rule chain → Edit in profile */
 var OTAPK={firmware:["Thermostat FW 1.4.2","Thermostat FW 1.5.0","AM308 FW 2.1"],software:["Gateway agent 3.6.2","Gateway agent 3.7.0"]};
 var overviewHOTA=overviewH;overviewH=function(r){var h=overviewHOTA(r);if(S.ent!=="device"||!r||h.indexOf("eph-dsecs")<0)return h;var o=(S.ota||{})[r.n]||{};
