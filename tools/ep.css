@@ -2969,3 +2969,10 @@ html body .tb-root.tb-root #epPage .eph-hedit.eph-hedit.eph-hedit{display:none!i
 .eph-dsecs .eph-dsub{border-top:6px solid #f5f5f5!important;margin-top:0!important;padding-top:14px}
 /* 14.12 review: group titles in the same type as "General details" */
 .eph-dsecs .eph-dsub{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:rgba(0,0,0,.87)!important;padding:14px 16px 6px 20px!important}
+/* "?" help with tooltip next to a Details label */
+.epd-k:has(.eph-help){display:flex!important;flex-direction:row!important;align-items:center;gap:4px}
+.eph-help{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;color:rgba(0,0,0,.38);cursor:help;outline:0;flex:none}
+.eph-help .mat-icon,.eph-help .material-icons{font-size:16px;width:16px;height:16px}
+.eph-help:hover,.eph-help:focus-visible{color:rgba(0,0,0,.6)}
+.eph-help::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);z-index:30;width:max-content;max-width:240px;padding:6px 8px;border-radius:4px;background:rgba(97,97,97,.95);color:#fff;font:400 12px/16px Roboto,sans-serif;white-space:normal;text-transform:none;letter-spacing:normal;opacity:0;visibility:hidden;transition:opacity .12s;pointer-events:none}
+.eph-help:hover::after,.eph-help:focus-visible::after{opacity:1;visibility:visible}

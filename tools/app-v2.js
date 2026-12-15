@@ -2454,7 +2454,7 @@ var overviewHSec=overviewH;overviewH=function(r){var h=overviewHSec(r);if(S.dvar
   var nm=E().name||"Entity",desc=(typeof DEMODESC!=="undefined"&&DEMODESC[r.kind])||"—";
   var out=hd[0].replace(/<span>Details<\/span>/,"<span>General details</span>")+
     row("Name",q(r.n))+(r.lbl?row("Label",q(r.lbl)):"")+row("Description",q(desc))+pick("Device profile")+pick("Asset profile")+pick("Is gateway")+
-    row("ID",'<span class="eph-idv"><code>'+factId(r)+'</code><button class="eph-rowact" data-copyid title="Copy '+nm.toLowerCase()+' ID">Copy</button></span>')+row("Created",q(r.c||"—"));
+    row("Created",q(r.c||"—")); /* review: no ID row — Copy ID sits in the header */
   if(S.ent==="device")out+=sub("Connection")+pick("Connectivity")+pick("Credentials");
   out+=sub("Organization")+pick("Owner")+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>');
   if(S.ent==="device")out+=sub("Firmware &amp; software")+row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
@@ -2482,3 +2482,6 @@ DLGMAP["manage credentials"]=DLGMAP.credentials=dlgCred;
 /* 14.12 review: variant — on the full page the Details card can sit on the left */
 if(!S.pside)S.pside="right";
 (function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-pleft",S.pside==="left")}catch(e){}return x}})();
+/* 14.12 review: hints under Details labels become a "?" with a tooltip */
+var overviewHHelp=overviewH;overviewH=function(r){var h=overviewHHelp(r);if(!h)return h;
+  return h.replace(/<span class="epd-hint">([^<]*)<\/span>/g,function(m,t){return '<span class="eph-help" tabindex="0" role="img" aria-label="'+q(t)+'" data-tip="'+q(t)+'">'+mi("help_outline")+'</span>'})};
