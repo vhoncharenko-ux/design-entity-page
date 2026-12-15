@@ -807,7 +807,7 @@ var QPROF={"Smart Thermostats":"HighPriority","Refrigerated Delivery Truck":"Seq
 var QTIP={Main:"Default queue for all messages",HighPriority:"Separate queue for urgent messages — processed ahead of the Main queue",SequentialByOriginator:"Messages from one device are processed strictly one by one, in order"};
 function qOf(r){return (r&&QPROF[r.p])||"Main"}
 function qRC(r){return r&&r.p==="Refrigerated Delivery Truck"?"Cold chain rule chain":"Root Rule Chain"}
-function qChip(r){var k=qOf(r);return k==="Main"?'<span class="eph-dim eph-q">Main queue</span>':'<span class="eph-qchip" title="'+QTIP[k]+'">'+mi(k==="HighPriority"?"priority_high":"format_list_numbered")+k+' queue</span>'}
+function qChip(r){var k=qOf(r);return k==="Main"?'<span class="eph-q">Main</span>':'<span class="eph-qchip" title="'+QTIP[k]+'">'+mi(k==="HighPriority"?"priority_high":"format_list_numbered")+k+'</span>'}
 function dlgToggle(key,opts,cur){return '<div class="ep-tgl" role="tablist">'+opts.map(function(o){return '<button class="'+(o===cur?'on':'')+'" data-dlgset="'+key+'|'+o+'">'+o+'</button>'}).join("")+'</div>'}
 function dlgField(label,val,suffix,area){return '<label class="ep-ofield'+(area?' area':'')+'"><span class="l">'+label+'</span>'+(area?'<textarea rows="6" spellcheck="false">'+val+'</textarea>':'<input value="'+q(val)+'" spellcheck="false">')+(suffix||'')+'</label>'}
 function dlgCode(cmd){return '<div class="ep-cmd"><pre>'+cmd.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-dlgcopy="'+q(cmd)+'" title="Copy">'+mi("content_copy")+'</button></div>'}
@@ -877,7 +877,7 @@ function blockEnd(h,i){var d=0,re=/<div\b|<\/div>/g,x;re.lastIndex=i;while((x=re
 var overviewHProf=overviewH;overviewH=function(r){var h=overviewHProf(r);if(S.ent!=="device")return h;var k=h.indexOf('<span class="epd-k">Device profile');if(k<0||h.indexOf('<span class="epd-k">Rule chain')>=0)return h;
   var s0=h.lastIndexOf('<div class="epd-row',k),e0=blockEnd(h,s0);if(e0<0)return h;
   var al=r.kind==="energy"||r.kind==="truck"?1:0,cf=r.kind==="air"||r.p==="Smart Thermostats"?1:0;
-  var row='<div class="epd-row epd-hrow"><span class="epd-k">Rule chain<span class="epd-hint">Set by the device profile</span></span><span class="epd-v eph-fromprof"><a class="ep-link">'+qRC(r)+'</a>'+qChip(r)+'</span></div>';
+  var row='<div class="epd-row epd-hrow"><span class="epd-k">Rule chain<span class="epd-hint">Set by the device profile</span></span><span class="epd-v eph-fromprof"><a class="ep-link">'+qRC(r)+'</a></span></div>'+'<div class="epd-row epd-hrow"><span class="epd-k">Queue<span class="epd-hint">Rule engine queue for this device’s messages. Set in the device profile; Main is the default.</span></span><span class="epd-v">'+qChip(r)+'</span></div>';
   return h.slice(0,e0)+row+h.slice(e0)};
 /* tech support #3: `active` is computed by the server — editing it by hand is ignored; warn before editing */
 /* #4: a chart icon next to ⋮ in Latest telemetry builds a chart for that key (today: select rows → Show on widget → pick a bundle) */
@@ -2288,7 +2288,7 @@ var toolbarG0=toolbar;toolbar=function(){toolbarG0.apply(this,arguments);var r=$
   var h=ib("more_vert","Group actions","more");var ad=r.querySelector(".ep-addbtn");if(ad)ad.insertAdjacentHTML("beforebegin",h);else r.insertAdjacentHTML("beforeend",h)};
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-gtb],.ep-addgrp");if(!t)return;ev.stopPropagation();ev.preventDefault();
   if(t.classList.contains("ep-addgrp")){GD.add={step:1,own:OWN(),n:"",desc:"",sw:"Customer",perm:"Read"};dlgGAdd();return}
-  var k=t.getAttribute("data-gtb");if(k==="more"){if($(".ep-gtbm")){closeMenu();return}closeMenu();var gn=S.grp||"All",it=[["settings","Entity group details","det"],["assignment_ind","Share entity group","share"],[gPub(OWN(),S.grp||"")?"reply":"share",gPub(OWN(),S.grp||"")?"Make entity group private":"Make entity group public","pub"],"-"].concat(S.ent==="device"||S.ent==="asset"?[["file_upload","Import "+gEntName(),"imp"]]:[]).concat(S.ent==="device"?[["hub","Add from IoT Hub","hub"]]:[]);
+  var k=t.getAttribute("data-gtb");if(k==="more"){if($(".ep-gtbm")){closeMenu();return}closeMenu();var gn=S.grp||"All",it=[["settings","Entity group details","det"],["assignment_ind","Share entity group","share"],[gPub(OWN(),S.grp||"")?"reply":"share",gPub(OWN(),S.grp||"")?"Make entity group private":"Make entity group public","pub"],];
     var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-gtbm";m.innerHTML='<div class="ep-gtbm-h">'+q(gn)+(OWN()?' · '+q(OWN()):'')+'</div>'+it.map(function(x){return x==="-"?'<div class="tb-hmenu-sep"></div>':'<button data-gtb="'+x[2]+'">'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("");document.body.appendChild(m);
     var rr=t.getBoundingClientRect();m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.right-m.offsetWidth))+"px";return}
   closeMenu();if(k==="share"){dlgGShare(OWN(),S.grp||"");return}if(k==="pub"){dlgGPub(OWN(),S.grp||"",!gPub(OWN(),S.grp||""));return}
@@ -2723,3 +2723,26 @@ dlgGDet=function(o,g,tab){var keep=GD.det&&GD.det.g===g&&GD.det.o===o;GD.det={o:
   var x=$(".ep-gdpanel .ep-dlg-x");if(x)x.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button ep-gddone"'+(ed?'':' disabled')+' data-dlg="gddone" title="Apply changes">'+mi("done")+'</button><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Help">'+mi("help")+'</button>')};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-gdpanel [data-dlg="gded"],.ep-gdpanel [data-dlg="gddone"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
   var k=b.getAttribute("data-dlg");if(k==="gddone"&&b.disabled)return;GD.det.ed=k==="gded"?!GD.det.ed:false;dlgGDet(GD.det.o,GD.det.g,GD.det.tab);if(k==="gddone")dlgToast("Entity group saved")},true);
+
+/* ===== 15.12 · list vs platform (thingsboard.cloud): Add device is a menu; Device filter opens a panel that filters the list ===== */
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".ep-addbtn");if(!t||["device","asset"].indexOf(S.ent)<0)return;ev.stopPropagation();ev.preventDefault();
+  if($(".ep-addm")){closeMenu();return}closeMenu();var dv=S.ent==="device",it=dv?[["insert_drive_file","Add new device"],["science","Add emulator"],["file_upload","Import device"],["hub","Add from IoT Hub"]]:[["insert_drive_file","Add new asset"],["file_upload","Import asset"]];
+  var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-gtbm ep-addm";m.innerHTML=it.map(function(x){return '<button data-addm="'+x[1]+'">'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("");document.body.appendChild(m);
+  var rr=t.getBoundingClientRect();m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.right-m.offsetWidth))+"px"},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-addm]");if(!b)return;ev.stopPropagation();closeMenu();dlgToast("Prototype: "+b.getAttribute("data-addm")+(S.grp?" into “"+S.grp+"”":""))},true);
+var inSelF=inSel;inSel=function(r){if(S.ent==="device"||S.ent==="asset"){if(S.ent==="device"&&S.fstate&&((S.fstate==="Active")!==(r.st!==0)))return false;if(S.fprof&&S.fprofEnt===S.ent&&r.p!==S.fprof)return false}return inSelF(r)};
+function fltOn(){return !!((S.ent==="device"&&S.fstate)||(S.fprof&&S.fprofEnt===S.ent))}
+function fltMark(){var b=$('#epTbLeft button[title$=" filter"]');if(b)b.classList.toggle("ep-flton",fltOn())}
+(function(){var tb=toolbar;toolbar=function(){var x=tb.apply(this,arguments);try{fltMark()}catch(e){}return x}})();
+function fltOpen(a){var old=$(".ep-fltp");if(old){old.remove();return}var dv=S.ent==="device",pr={};E().rows.forEach(function(r){if(r.p)pr[r.p]=1});var cp=S.fprofEnt===S.ent?S.fprof:"",cs=dv?(S.fstate||""):"";
+  var m=document.createElement("div");m.className="ep-fltp";m.innerHTML='<label class="ep-fltr"><span>'+(dv?"Device":"Asset")+' profile</span><select data-fl="prof"><option value="">All</option>'+Object.keys(pr).sort().map(function(x){return '<option'+(x===cp?' selected':'')+'>'+q(x)+'</option>'}).join("")+'</select></label>'+
+    (dv?'<label class="ep-fltr"><span>Device state</span><select data-fl="state">'+["Any","Active","Inactive"].map(function(x){return '<option'+((cs||"Any")===x?' selected':'')+'>'+x+'</option>'}).join("")+'</select></label>':'')+
+    '<div class="ep-fltf"><button class="mdc-button" data-flt="reset"><span class="mdc-button__label">Reset</span></button><span class="flex-1"></span><button class="mdc-button" data-flt="cancel"><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-flt="update" disabled><span class="mdc-button__label">Update</span></button></div>';
+  document.body.appendChild(m);var rr=a.getBoundingClientRect();m.style.top=(rr.bottom+6)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.left))+"px"}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var b=t.closest('#epTbLeft button[title$=" filter"]');
+  if(b&&(S.ent==="device"||S.ent==="asset")){ev.stopPropagation();ev.preventDefault();fltOpen(b);return}
+  var f=t.closest("[data-flt]");if(f){ev.stopPropagation();var k=f.getAttribute("data-flt"),p=$(".ep-fltp");if(k==="update"&&f.disabled)return;
+    if(k==="reset"){S.fprof="";S.fstate=""}else if(k==="update"){var ps=p.querySelector('[data-fl="prof"]'),ss=p.querySelector('[data-fl="state"]');S.fprof=ps.value;S.fprofEnt=S.ent;if(ss)S.fstate=ss.value==="Any"?"":ss.value}
+    if(p)p.remove();if(k!=="cancel"){save();show()}return}
+  var pp=$(".ep-fltp");if(pp&&!t.closest(".ep-fltp"))pp.remove()},true);
+document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest(".ep-fltp")){var u=$('.ep-fltp [data-flt="update"]');if(u)u.disabled=false}},true);

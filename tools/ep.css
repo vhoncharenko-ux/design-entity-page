@@ -3230,3 +3230,27 @@ html body .tb-root .eph-fstrip .eph-fchip+.eph-fchip{margin-left:0!important}
 .ep-gdpanel .ep-gdvc{min-height:0}
 /* 15.12 review: Strip — smaller side paddings */
 html body .tb-root .eph-facts.eph-fstrip{padding-left:16px!important;padding-right:16px!important}
+/* 15.12 platform check: toolbar buttons in tab tables, device filter panel, repository settings */
+.eg-tdbtn{height:32px!important;min-height:32px!important;padding:0 12px 0 10px!important;border:1px solid #00695c!important;border-radius:4px!important;color:#00695c!important;background:#fff!important;font:500 13px/20px Roboto,sans-serif!important;display:inline-flex!important;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.eg-tdbtn .mat-icon,.eg-tdbtn .material-icons{font-size:18px!important;width:18px!important;height:18px!important;color:#00695c!important}
+.eg-tdhead .eg-tdbtn+.eg-tdbtn{margin-left:8px}
+.eg-tdhead .eg-tdsel+.eg-tdbtn{margin-left:12px}
+.ep-fltp{position:fixed;z-index:2147480000;width:360px;background:#fff;border-radius:8px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);padding:16px;display:flex;flex-direction:column;gap:12px;font:400 14px/20px Roboto,sans-serif}
+.ep-fltr{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:12px;border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:8px 8px 8px 12px;color:rgba(0,0,0,.87)}
+.ep-fltr select{height:36px;border:1px solid rgba(0,0,0,.24);border-radius:4px;padding:0 8px;font:400 14px Roboto,sans-serif;background:#fff;min-width:0}
+.ep-fltf{display:flex;align-items:center;gap:8px}
+.ep-fltf .mdc-button{color:#00695c;height:36px;padding:0 12px;border:0;background:none;font:500 14px Roboto,sans-serif;cursor:pointer;border-radius:4px}
+.ep-fltf .ep-dlg-pri{background:#00695c!important;color:#fff!important}.ep-fltf .ep-dlg-pri[disabled]{background:rgba(0,0,0,.12)!important;color:rgba(0,0,0,.38)!important;cursor:default}
+#epTbLeft button.ep-flton{color:#00695c!important;background:rgba(0,105,92,.1)!important;position:relative}
+#epTbLeft button.ep-flton .mat-icon{color:#00695c!important}
+#epTbLeft button.ep-flton::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#00695c;box-shadow:0 0 0 2px #fff}
+.ep-vcset{padding:0!important}
+.ep-vch{display:flex;align-items:center;min-height:56px;padding:0 8px 0 16px}.ep-vch b{font:500 18px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-vcb{display:flex;flex-direction:column;gap:14px;padding:4px 16px 16px;max-width:640px}
+.ep-vcb .ep-ofield{display:block}
+.ep-vccb{display:flex;align-items:center;gap:10px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}.ep-vccb .mat-icon{color:rgba(0,0,0,.54)}
+.ep-vcsub{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);margin-top:4px}
+.ep-vca{display:flex;justify-content:flex-end;gap:8px}
+.ep-vcsave{height:32px;padding:0 16px;border:0;border-radius:4px;background:rgba(0,0,0,.12);color:rgba(0,0,0,.38);font:500 13px Roboto,sans-serif}
+html body .tb-root .eph-q,html body .tb-root .epd-v>.eph-qchip{margin-left:0}
+.eg-tdhead>.flex-1:first-child{display:none}
