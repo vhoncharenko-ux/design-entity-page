@@ -11846,6 +11846,10 @@ html body .tb-root .epd-sec.eph-dsecs{container-type:inline-size;container-name:
   html body .tb-root .epd-v>.eph-rowact{width:36px!important;min-width:36px;height:36px;padding:0!important;gap:0!important;font-size:0!important;justify-content:center}
   html body .tb-root .epd-v>.eph-rowact .mat-icon,html body .tb-root .epd-v>.eph-rowact .material-icons{font-size:20px!important;width:20px!important;height:20px!important}
 }
+/* 15.12 review: Entity group details is a near-full-screen modal with 24px margins (content stays as on the platform) */
+.ep-dlg-bd:has(.ep-gdpanel){justify-content:center!important;align-items:center!important;padding:24px!important;box-sizing:border-box}
+.ep-dlg.ep-gdpanel{width:calc(100vw - 48px)!important;max-width:none!important;height:calc(100vh - 48px)!important;max-height:none!important;border-radius:8px!important;animation:none!important}
+.ep-gdpanel .ep-gdbody{max-width:1200px;width:100%;margin:0 auto;box-sizing:border-box}
 </style>
 </head>
 <body>
