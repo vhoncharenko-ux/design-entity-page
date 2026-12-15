@@ -2504,3 +2504,6 @@ var overviewHTip=overviewH;overviewH=function(r){var h=overviewHTip(r);if(!h)ret
     h=h.replace(re1,'<span class="epd-k">'+k+'<span class="eph-help" tabindex="0" role="img" aria-label="'+t+'" data-tip="'+t+'">');
     h=h.replace(new RegExp('<span class="epd-k">'+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'</span>','g'),'<span class="epd-k">'+k+help+'</span>')});
   return h};
+/* the group titles no longer collapse (they look like plain titles now) */
+document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".eph-tl-sub");if(!s||ev.target.closest("button"))return;ev.stopPropagation();ev.preventDefault()},true);
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{document.querySelectorAll(".eph-tl-sub[title]").forEach(function(n){n.removeAttribute("title")})}catch(e){}return x}})();
