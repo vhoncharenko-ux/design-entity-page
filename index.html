@@ -11707,6 +11707,12 @@ html body .tb-root .eph-qchip{display:inline-flex;align-items:center;gap:4px;hei
 html body .tb-root .eph-qchip .mat-icon{font-size:14px!important;width:14px!important;height:14px!important;color:#b26500!important}
 /* 15.12 review: alarm bars centred vertically in their lane */
 .eph-tl-alarms .pl>em.eph-tl-al{top:50%!important;transform:translateY(-50%)}
+/* 15.12 review: Charts timeline — no highlighted nearest points on hover, lines and areas keep full strength */
+.eph-tl.eph-tl-chart .eph-tl-hov,.eph-tl.eph-tl-chart .pl>i.eph-tl-hov{display:none!important}
+.eph-tl.eph-tl-chart.hovering .eph-tl-lane polyline,.eph-tl.eph-tl-chart.hovering .eph-tl-area,.eph-tl.eph-tl-chart.hovering .eph-tl-lane .pl>i{opacity:1!important}
+/* 15.12 review: one divider under the tabs — no shadow under the tab bar, no extra line under sub-tabs */
+html body .tb-root .ep2-tabbar{box-shadow:none!important}
+html body .tb-root .ep2-subtabs{border-bottom:0!important}
 </style>
 </head>
 <body>
