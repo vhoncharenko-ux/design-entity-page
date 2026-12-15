@@ -2442,3 +2442,21 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 /* show the stored type */
 var overviewHCR=overviewH;overviewH=function(r){var h=overviewHCR(r);if(S.ent!=="device"||!r)return h;return h.replace(/(<div class="epd-row epd-hrow eph-crrow">[\s\S]*?<span class="eph-cnv"><span>)Access token /,"$1"+CREDL[credOf(r)]+" ")};
 var factsHTMLCR=factsHTML;factsHTML=function(r){var h=factsHTMLCR(r);if(S.ent!=="device"||!r)return h;var c=credOf(r);return c==="token"?h:h.replace(/MQTT — access token/,"MQTT — "+{x509:"X.509 certificate",mqtt:"username / password"}[c])};
+/* 14.12 review: two variants in A/B — Header facts (Off / On) and Details (Rows / Sections, the grouped layout from the proposal) */
+if(!S.dvDef){S.dvar="sections";S.hfacts="off";S.dvDef=1}
+var factsHTMLV=factsHTML;factsHTML=function(r){return S.hfacts==="on"?factsHTMLV(r):""};
+hDelMore=function(){return (S.hfacts==="on"?"":hDelMoreCIDBtn())+hDelMoreCID()};
+function hDelMoreCIDBtn(){var nm=E().name||"entity";return '<button class="eph-copyid" title="Copy '+nm.toLowerCase()+' ID" data-copyid>'+mi("content_copy")+'<span>Copy ID</span></button>'}
+var overviewHSec=overviewH;overviewH=function(r){var h=overviewHSec(r);if(S.dvar!=="sections"||!r||["device","asset"].indexOf(S.ent)<0)return h;
+  var i=h.indexOf('<div class="epd-sec">');if(i<0)return h;var e=blockEnd(h,i);if(e<0)return h;var sec=h.slice(i,e);if(sec.indexOf('data-dmode="edit"')<0||/editing/.test(sec))return h;
+  var hd=sec.match(/^<div class="epd-sec"><div class="epd-sech">[\s\S]*?<\/div>/);if(!hd)return h;var rows={};(sec.match(/<div class="epd-row[^"]*">[\s\S]*?<\/div>/g)||[]).forEach(function(x){var k=(x.match(/<span class="epd-k">([^<]*)/)||[])[1];if(k)rows[k.trim()]=x});
+  var row=function(k,v){return '<div class="epd-row"><span class="epd-k">'+k+'</span><span class="epd-v">'+v+'</span></div>'},sub=function(t){return '<div class="eph-dsub">'+t+'</div>'},pick=function(k){var x=rows[k];delete rows[k];return x||""};
+  var nm=E().name||"Entity",desc=(typeof DEMODESC!=="undefined"&&DEMODESC[r.kind])||"—";
+  var out=hd[0].replace(/<span>Details<\/span>/,"<span>General details</span>")+
+    row("Name",q(r.n))+(r.lbl?row("Label",q(r.lbl)):"")+row("Description",q(desc))+pick("Device profile")+pick("Asset profile")+pick("Is gateway")+
+    row("ID",'<span class="eph-idv"><code>'+factId(r)+'</code><button class="eph-rowact" data-copyid title="Copy '+nm.toLowerCase()+' ID">Copy</button></span>')+row("Created",q(r.c||"—"));
+  if(S.ent==="device")out+=sub("Connection")+pick("Connectivity")+pick("Credentials");
+  out+=sub("Organization")+pick("Owner")+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>');
+  if(S.ent==="device")out+=sub("Firmware &amp; software")+row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
+  var rest=Object.keys(rows).map(function(k){return rows[k]}).join("");if(rest)out+=sub("Processing")+rest;
+  return h.slice(0,i)+'<div class="epd-sec eph-dsecs">'+out+'</div>'+h.slice(e)};
