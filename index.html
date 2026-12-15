@@ -14840,6 +14840,20 @@ function factsHTML(r){if(!r||V()!=="h")return "";var f=[],chip=function(t,attr){
 (function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{document.querySelectorAll(".eph-facts").forEach(function(n){n.remove()});
   var r=rec();["#egDrawer header.eph-head",".eg-pagecard header.eph-head"].forEach(function(sel){var hd=document.querySelector(sel);if(!hd||!hd.offsetParent)return;var t=document.createElement("div");t.innerHTML=factsHTML(r);if(t.firstChild)hd.insertAdjacentElement("afterend",t.firstChild)})}catch(e){}return x}})();
 hDelMore=hDelMoreCID; /* the header Copy ID button gives way to the ID chip */
+/* 14.12 review: choosing another credentials type now sticks — Save is enabled once the type or a field changes, and the device shows the new type
+   (Credentials row in Details, Connection chip in the facts block) */
+var CREDL={token:"Access token",x509:"X.509 certificate",mqtt:"MQTT Basic"};
+function credOf(r){return (S.credt||{})[r&&r.n]||"token"}
+var dlgCredSt=dlgCred;dlgCred=function(r){var open=!!$(".ep-dlg-cred");if(!open)DLG.cred=credOf(r);dlgCredSt(r);
+  var sv=$('.ep-dlg-cred [data-dlg="save"]');if(sv)sv.disabled=DLG.cred===credOf(r);
+  $$(".ep-dlg-cred input,.ep-dlg-cred textarea").forEach(function(x){x.setAttribute("data-credf","1")})};
+DLGMAP["manage credentials"]=DLGMAP.credentials=dlgCred;
+document.addEventListener("input",function(ev){var f=ev.target.closest&&ev.target.closest(".ep-dlg-cred [data-credf]");if(!f)return;var sv=$('.ep-dlg-cred [data-dlg="save"]');if(sv)sv.disabled=false},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-cred [data-dlg="save"]');if(!b||b.disabled)return;var r=rec();if(!r)return;
+  var ch=DLG.cred!==credOf(r);S.credt=S.credt||{};S.credt[r.n]=DLG.cred;save();setTimeout(function(){show();dlgToast(ch?"Credentials type changed to "+CREDL[DLG.cred]:"Credentials updated")},0)},true);
+/* show the stored type */
+var overviewHCR=overviewH;overviewH=function(r){var h=overviewHCR(r);if(S.ent!=="device"||!r)return h;return h.replace(/(<div class="epd-row epd-hrow eph-crrow">[\s\S]*?<span class="eph-cnv"><span>)Access token /,"$1"+CREDL[credOf(r)]+" ")};
+var factsHTMLCR=factsHTML;factsHTML=function(r){var h=factsHTMLCR(r);if(S.ent!=="device"||!r)return h;var c=credOf(r);return c==="token"?h:h.replace(/MQTT — access token/,"MQTT — "+{x509:"X.509 certificate",mqtt:"username / password"}[c])};
 
 
 /* ================================================================
