@@ -11450,6 +11450,8 @@ html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html 
 .ep-gfr:has(textarea){align-items:stretch!important}.ep-gfr:has(textarea)>.k{padding-top:0!important}
 /* 14.12 review: rows padding — 20px sides, 12px top */
 .ep-gfr,.ep-gfr.acc{padding:12px 20px 16px!important}
+/* 14.12 fix: the hover code measures the first lane (Connection); in Charts keep it in layout but zero-height, so the hover line works */
+.eph-tl-chart>.eph-tl-conn{display:grid!important;height:0!important;min-height:0!important;max-height:0!important;overflow:hidden!important;visibility:hidden;padding-top:0!important;padding-bottom:0!important;border:0!important;margin:0!important}
 </style>
 </head>
 <body>
