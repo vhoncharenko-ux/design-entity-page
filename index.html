@@ -11747,6 +11747,12 @@ html body .tb-root .eph-enote .epd-v{padding-top:0}
 .ep-dlg-gdet .ep-gdpub .mat-icon{font-size:20px;width:20px;height:20px}
 .ep-dlg-gdet .ep-gdadd{display:flex;justify-content:flex-end;padding-top:12px}
 .ep-dlg-gdet .ep-gdadd .mat-icon{font-size:18px;width:18px;height:18px;margin-right:4px}
+/* 15.12 review: group Settings as in the platform — checkboxes, platform order; tabs stay visible while the body scrolls */
+.ep-dlg-gdet .ep-gdtabs{position:sticky;top:0;z-index:2;background:#fff;flex:none!important}
+.ep-dlg-gdet .ep-gdcb{display:flex;align-items:center;gap:12px;min-height:40px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+.ep-dlg-gdet .ep-gdcb .mat-icon{font-size:24px;width:24px;height:24px;color:#00695c}
+.ep-dlg-gdet .ep-gdcb .mat-icon:not(:is(*)){}
+.ep-dlg-gdet .ep-gdrow{display:flex;gap:16px}.ep-dlg-gdet .ep-gdrow>*{flex:1}
 </style>
 </head>
 <body>
@@ -14844,8 +14850,11 @@ function dlgGDet(o,g,tab){GD.det={o:o,g:g,tab:tab||GD.det&&GD.det.g===g&&GD.det.
     dlgField("Name*",gTitle(o,g))+(S.ent==="device"?dlgField("Assigned firmware","")+dlgField("Assigned software",""):"")+dlgField("Description","","",1).replace('rows="6"','rows="2"')+
     '<div class="ep-gdmeta"><span>Owner</span><b>'+(o?q(o)+' (Customer)':'Tenant')+'</b><span>Visibility</span><b>'+(pub?'Public':'Private')+'</b><span>Shared</span><b>'+(sh?q(sh):'No')+'</b></div>';
   else if(d.tab==="Columns")body=tbl(["Column type","Value","Title","Default sort order","Hide in mobile view"],e.cols.filter(function(c){return c[0]!=="gr"}).map(function(c,i){var key={n:"name",c:"createdTime",st:"active",lbl:"label",p:"type",cust:"ownerName",gw:"gateway"}[c[0]]||c[0];return [c[0]==="st"?"Server attribute":"Entity field",key,"",i===0?"Descending":"None",mi("check_box_outline_blank")]}),"No columns")+'<div class="ep-gdadd"><button class="mdc-button mdc-button--outlined">'+mi("add")+'<span class="mdc-button__label">Add</span></button></div>';
-  else if(d.tab==="Settings")body='<div class="ep-gdset">'+[["Group table title",""],["Enable entities search",1],["Enable entities add",1],["Enable entities delete",1],["Enable entities selection",1],["Enable group transfer actions",1],["Display pagination",1],["Enable credentials management",S.ent==="device"?1:-1]].filter(function(x){return x[1]!==-1}).map(function(x){return x[1]===""?dlgField(x[0],""):'<label class="ep-gdtgl">'+mi(x[1]?"toggle_on":"toggle_off")+'<span>'+x[0]+'</span></label>'}).join("")+
-    gSelectHtml("Open entity details on",["On row click","On details button click","Disabled"],"On row click")+gSelectHtml("Default page size",["10","20","30","50"],"10")+dlgField("Page step increment","10")+dlgField("Number of steps","3")+'</div>';
+  else if(d.tab==="Settings"){var cb=function(l,on){return '<label class="ep-gdcb">'+mi(on?"check_box":"check_box_outline_blank")+'<span>'+l+'</span></label>'};
+    body='<div class="ep-gdset">'+dlgField("Group table title","")+cb("Enable entities search",1)+cb("Enable entities add",1)+cb("Enable entities delete",1)+cb("Enable entities selection",1)+cb("Enable group transfer actions",1)+
+    gSelectHtml("Open entity details on",["On row click","On details button click","Disabled"],"On row click")+cb("Display pagination",1)+
+    '<div class="ep-gdrow">'+dlgField("Page step increment","10")+dlgField("Number of steps","3")+'</div>'+gSelectHtml("Default page size",["10","20","30"],"10")+
+    (S.ent==="device"?cb("Enable credentials management",1):'')+'</div>'}
   else if(d.tab==="Actions")body=tbl(["Action source","Name","Icon","Type"],[],"No actions found");
   else if(d.tab==="Permissions")body=tbl(["Role name","User group name","User group owner"],sh?[[q(sh.split(" · ")[1]||"Read"),"All",q(sh.split(" · ")[0])]]:[],"No group permissions found");
   else if(d.tab==="Attributes")body=tbl(["Last update time","Key","Value"],[],"No attributes found");

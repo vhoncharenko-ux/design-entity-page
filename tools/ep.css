@@ -3168,3 +3168,9 @@ html body .tb-root .eph-enote .epd-v{padding-top:0}
 .ep-dlg-gdet .ep-gdpub .mat-icon{font-size:20px;width:20px;height:20px}
 .ep-dlg-gdet .ep-gdadd{display:flex;justify-content:flex-end;padding-top:12px}
 .ep-dlg-gdet .ep-gdadd .mat-icon{font-size:18px;width:18px;height:18px;margin-right:4px}
+/* 15.12 review: group Settings as in the platform — checkboxes, platform order; tabs stay visible while the body scrolls */
+.ep-dlg-gdet .ep-gdtabs{position:sticky;top:0;z-index:2;background:#fff;flex:none!important}
+.ep-dlg-gdet .ep-gdcb{display:flex;align-items:center;gap:12px;min-height:40px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+.ep-dlg-gdet .ep-gdcb .mat-icon{font-size:24px;width:24px;height:24px;color:#00695c}
+.ep-dlg-gdet .ep-gdcb .mat-icon:not(:is(*)){}
+.ep-dlg-gdet .ep-gdrow{display:flex;gap:16px}.ep-dlg-gdet .ep-gdrow>*{flex:1}
