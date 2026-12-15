@@ -2479,3 +2479,6 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
 var dlgCredTg=dlgCred;dlgCred=function(r){dlgCredTg(r);var g=$(".ep-dlg-cred .ep-tgl");if(!g)return;
   g.outerHTML='<div class="tb-toggle-header ep-credtg" data-seg>'+[].map.call(g.querySelectorAll("button"),function(b){return '<span class="tb-toggle'+(b.classList.contains("on")?' checked':'')+'" data-dlgset="'+b.getAttribute("data-dlgset")+'">'+b.textContent+'</span>'}).join("")+'</div>'};
 DLGMAP["manage credentials"]=DLGMAP.credentials=dlgCred;
+/* 14.12 review: variant — on the full page the Details card can sit on the left */
+if(!S.pside)S.pside="right";
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-pleft",S.pside==="left")}catch(e){}return x}})();

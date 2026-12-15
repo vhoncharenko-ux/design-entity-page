@@ -2962,3 +2962,6 @@ html body .tb-root #egDrawer>header .epd-acts>.eph-copyid{order:-1}
 html body .tb-root :is(#egDrawer,.eg-pagecard) header .eph-hedit{display:none!important}
 html body .tb-root.tb-root :is(#egDrawer,.eg-pagecard)>header .eph-hsub .eph-hedit.eph-hedit.mdc-icon-button,html body .tb-root.ep-new #egDrawer>header .eph-hedit.eph-hedit.eph-hedit{display:none!important}
 .ep-credtg.tb-toggle-header{align-self:flex-start;margin-bottom:4px}
+html body .tb-root.ep-pleft #epPage .eph-pg{grid-template-columns:minmax(360px,440px) minmax(0,1fr)}
+html body .tb-root.ep-pleft #epPage .eph-pg>.eph-side{order:-1}
+html body .tb-root.tb-root #epPage .eph-hedit.eph-hedit.eph-hedit{display:none!important}
