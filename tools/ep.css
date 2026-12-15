@@ -3121,3 +3121,10 @@ html body .tb-root a.ep-link.eph-lkp:hover>.mat-icon,html body .tb-root.ep-lkpil
 html body .tb-root a.ep-link.eph-lkp,html body .tb-root a.ep-link.eph-lkp *,html body .tb-root.ep-lkpill .eph-rtname,html body .tb-root.ep-lkpill .eph-rtname *{transition:none!important;animation:none!important}
 /* 15.12 review: more space between the state and "since …" */
 html body .tb-root :is(.eph-cn-on,.eph-cn-off)+.eph-dim{margin-left:6px}
+html body .tb-root .eph-crrow .eph-cnv>span>.eph-dim{margin-left:6px}
+/* 15.12 review: queue next to the rule chain — Main is quiet text, any other queue is a visible chip */
+html body .tb-root .eph-q{margin-left:6px}
+html body .tb-root .eph-qchip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 6px;margin-left:6px;border-radius:12px;background:#fff4e5;color:#8a4b00;font:500 12px/16px Roboto,sans-serif;white-space:nowrap;cursor:help}
+html body .tb-root .eph-qchip .mat-icon{font-size:14px!important;width:14px!important;height:14px!important;color:#b26500!important}
+/* 15.12 review: alarm bars centred vertically in their lane */
+.eph-tl-alarms .pl>em.eph-tl-al{top:50%!important;transform:translateY(-50%)}

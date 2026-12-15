@@ -802,6 +802,12 @@ function dlgOpen(title,body,foot,cls){dlgClose();var bd=document.createElement("
   bd.innerHTML='<div class="ep-dlg'+(cls?' '+cls:'')+'" role="dialog" aria-label="'+q(title)+'"><div class="ep-dlg-head"><h2>'+title+'</h2><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button ep-dlg-x" data-dlg="close" title="Close">'+mi("close")+'</button></div>'+
     '<div class="ep-dlg-body">'+body+'</div><div class="ep-dlg-foot">'+foot+'</div></div>';document.body.appendChild(bd)}
 function dlgBtn(t,k,primary,dis){return '<button class="mdc-button '+(primary?'mdc-button--unelevated ep-dlg-pri':'ep-dlg-txt')+'"'+(k?' data-dlg="'+k+'"':'')+(dis?' disabled':'')+'><span class="mdc-button__label">'+t+'</span></button>'}
+/* 15.12 review: the rule engine queue comes from the device profile — Main by default; some profiles use HighPriority or SequentialByOriginator */
+var QPROF={"Smart Thermostats":"HighPriority","Refrigerated Delivery Truck":"SequentialByOriginator","Smart Home Energy Hub":"HighPriority"};
+var QTIP={Main:"Default queue for all messages",HighPriority:"Separate queue for urgent messages — processed ahead of the Main queue",SequentialByOriginator:"Messages from one device are processed strictly one by one, in order"};
+function qOf(r){return (r&&QPROF[r.p])||"Main"}
+function qRC(r){return r&&r.p==="Refrigerated Delivery Truck"?"Cold chain rule chain":"Root Rule Chain"}
+function qChip(r){var k=qOf(r);return k==="Main"?'<span class="eph-dim eph-q">Main queue</span>':'<span class="eph-qchip" title="'+QTIP[k]+'">'+mi(k==="HighPriority"?"priority_high":"format_list_numbered")+k+' queue</span>'}
 function dlgToggle(key,opts,cur){return '<div class="ep-tgl" role="tablist">'+opts.map(function(o){return '<button class="'+(o===cur?'on':'')+'" data-dlgset="'+key+'|'+o+'">'+o+'</button>'}).join("")+'</div>'}
 function dlgField(label,val,suffix,area){return '<label class="ep-ofield'+(area?' area':'')+'"><span class="l">'+label+'</span>'+(area?'<textarea rows="6" spellcheck="false">'+val+'</textarea>':'<input value="'+q(val)+'" spellcheck="false">')+(suffix||'')+'</label>'}
 function dlgCode(cmd){return '<div class="ep-cmd"><pre>'+cmd.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</pre><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-dlgcopy="'+q(cmd)+'" title="Copy">'+mi("content_copy")+'</button></div>'}
@@ -871,7 +877,7 @@ function blockEnd(h,i){var d=0,re=/<div\b|<\/div>/g,x;re.lastIndex=i;while((x=re
 var overviewHProf=overviewH;overviewH=function(r){var h=overviewHProf(r);if(S.ent!=="device")return h;var k=h.indexOf('<span class="epd-k">Device profile');if(k<0||h.indexOf('<span class="epd-k">Rule chain')>=0)return h;
   var s0=h.lastIndexOf('<div class="epd-row',k),e0=blockEnd(h,s0);if(e0<0)return h;
   var al=r.kind==="energy"||r.kind==="truck"?1:0,cf=r.kind==="air"||r.p==="Smart Thermostats"?1:0;
-  var row='<div class="epd-row epd-hrow"><span class="epd-k">Rule chain<span class="epd-hint">Set by the device profile</span></span><span class="epd-v eph-fromprof"><a class="ep-link">Root Rule Chain</a> <span class="eph-dim">· Main queue</span></span></div>';
+  var row='<div class="epd-row epd-hrow"><span class="epd-k">Rule chain<span class="epd-hint">Set by the device profile</span></span><span class="epd-v eph-fromprof"><a class="ep-link">'+qRC(r)+'</a>'+qChip(r)+'</span></div>';
   return h.slice(0,e0)+row+h.slice(e0)};
 /* tech support #3: `active` is computed by the server — editing it by hand is ignored; warn before editing */
 /* #4: a chart icon next to ⋮ in Latest telemetry builds a chart for that key (today: select rows → Show on widget → pick a bundle) */
@@ -2603,3 +2609,5 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
     if(k==="conn"){var ct=S.dCredT||credOf(r);S.credt=S.credt||{};S.credt[r.n]=ct;setTimeout(function(){dlgToast("Credentials updated")},50)}
     if(k==="general"){setTimeout(function(){dlgToast("Details saved")},50)}}
   S.dCredT="";S.dGr=null;S.dGrFor="";S.dOwn=""},true);
+/* 15.12 review: no "·" between the credentials type and the transport */
+var overviewHNoDot=overviewH;overviewH=function(r){var h=overviewHNoDot(r);if(!h)return h;return h.replace(/(<div class="epd-row epd-hrow eph-crrow">[\s\S]*?<span class="eph-dim">)·\s*/,'$1')};
