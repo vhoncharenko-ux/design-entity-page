@@ -3228,3 +3228,5 @@ html body .tb-root .eph-fstrip .eph-fchip+.eph-fchip{margin-left:0!important}
 .ep-gdpanel .ep-gdvcb{display:flex;flex-direction:column;gap:14px;padding:4px 16px 16px}
 .ep-gdpanel .ep-gdvca{display:flex;justify-content:flex-end;gap:8px}
 .ep-gdpanel .ep-gdvc{min-height:0}
+/* 15.12 review: Strip — smaller side paddings */
+html body .tb-root .eph-facts.eph-fstrip{padding-left:16px!important;padding-right:16px!important}
