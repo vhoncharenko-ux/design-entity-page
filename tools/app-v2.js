@@ -2493,9 +2493,9 @@ var KTIP={
   "Connectivity":"Whether the device is talking to the platform now. It turns Inactive after 10 min without any data (inactivity timeout).",
   "Credentials":"How the device proves who it is when it connects: access token, X.509 certificate or MQTT username / password. The transport (MQTT, HTTP, CoAP…) comes from the device profile.",
   "Rule chain":"The processing flow for this device’s messages: saves telemetry, raises alarms, forwards data. The queue sets how messages wait for processing. Both come from the device profile.",
-  "Assigned firmware":"The OTA firmware package this device should install. It can be set here or for all devices of the profile.",
-  "Assigned software":"The OTA software package (apps or config on the device) to install. It can be set here or for all devices of the profile.",
-  "Reported firmware":"The version the device itself reports back. If it differs from the assigned one, the update has not finished yet.",
+  "Assigned firmware":"A firmware update planned for this device. The device downloads and installs it over the network — no one needs to touch it. Set it here for this device only, or in the device profile for all its devices.",
+  "Assigned software":"A software update planned for this device: apps or settings that run on it (not the firmware itself). Installed over the network, like firmware.",
+  "Reported firmware":"The firmware version the device says it is running right now. If it is not the planned one, the update has not finished yet.",
   "Owner":"Who owns the device: the tenant or a customer. The owner’s users can see it; changing the owner can change who has access.",
   "Groups":"Entity groups this device is in. Groups are used for sharing, permissions and bulk actions."};
 var overviewHTip=overviewH;overviewH=function(r){var h=overviewHTip(r);if(!h)return h;
