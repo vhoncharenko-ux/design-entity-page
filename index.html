@@ -14803,7 +14803,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   GD.rel=null;dlgClose();save();show();dlgToast((d.dir==="up"?"Parent":"Child")+" “"+d.ent+"” added")},true);
 /* 14.12 review: the header says it is a gateway — a "Gateway" tag next to the state */
 var statusChipGw=statusChip;statusChip=function(r){var h=statusChipGw(r);if(S.ent!=="device"||!r||!r.gw)return h;
-  return h+'<span class="eph-gwchip" title="Gateway: other devices connect through it">'+mi("router")+'Gateway</span>'};
+  return '<span class="eph-gwchip" title="Gateway: other devices connect through it">'+mi("router")+'Gateway</span>'+h}; /* review: gateway first, then the state */
 
 
 /* ================================================================
