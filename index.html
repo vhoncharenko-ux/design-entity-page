@@ -11693,6 +11693,9 @@ html body .ep-dlg .epx-ib.done .mat-icon{color:#00695c!important}
 @media (prefers-reduced-motion:reduce){.ep-dlg-conn .ep-cstate::before{animation:none!important}}
 /* 15.12 review: icon circle inset is equal on the left, top and bottom (28 − 2 border − 22 circle = 2 × 2px) */
 html body .tb-root a.ep-link.eph-lkp,html body .tb-root.ep-lkpill .eph-rtname{padding-left:2px!important;height:28px!important}
+/* 15.12 review: icon circle less accented — lighter tint, hover only deepens the tint (no solid fill) */
+html body .tb-root a.ep-link.eph-lkp>.mat-icon,html body .tb-root.ep-lkpill .eph-rtname>.mat-icon{background:rgba(0,105,92,.08)!important}
+html body .tb-root a.ep-link.eph-lkp:hover>.mat-icon,html body .tb-root.ep-lkpill .eph-rtname:hover>.mat-icon{background:rgba(0,105,92,.16)!important;color:#00695c!important}
 </style>
 </head>
 <body>
