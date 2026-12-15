@@ -11721,6 +11721,13 @@ html body .tb-root .eph-fstrip .eph-fchip{border:0!important;background:none!imp
 html body .tb-root .eph-fstrip .eph-fchip+.eph-fchip::before{content:",\00a0"}
 html body .tb-root .eph-fstrip .eph-fchip a.ep-link{color:#00695c!important}
 html body .tb-root .eph-fstrip .eph-fchip+.eph-fchip{margin-left:-6px}
+/* 15.12 review: Strip is a single line — long values (profile first) truncate with an ellipsis */
+html body .tb-root .eph-facts.eph-fstrip{flex-wrap:nowrap!important;overflow:hidden;white-space:nowrap}
+html body .tb-root .eph-fstrip .eph-fact{flex:0 1 auto;min-width:0;overflow:hidden}
+html body .tb-root .eph-fstrip .eph-fact:first-child{flex-shrink:6}
+html body .tb-root .eph-fstrip .eph-fact>.k{flex:none}
+html body .tb-root .eph-fstrip .eph-fchip{min-width:0;max-width:none!important;overflow:hidden;text-overflow:ellipsis;display:block!important}
+html body .tb-root .eph-fstrip .eph-fchip a.ep-link{display:inline}
 </style>
 </head>
 <body>
