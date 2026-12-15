@@ -11766,6 +11766,47 @@ html body .tb-root .eph-fstrip .eph-fact:has(.eph-fchip+.eph-fchip){flex-directi
 html body .tb-root .eph-fstrip .eph-fact:has(.eph-fchip+.eph-fchip)>.k{flex-basis:100%}
 html body .tb-root .eph-facts.eph-fstrip{padding:10px 24px!important;gap:10px 32px!important}
 html body .tb-root .eph-fstrip .eph-fchip+.eph-fchip{margin-left:0!important}
+/* 15.12 review: Entity group details as the platform's right-side details panel */
+.ep-dlg-bd:has(.ep-gdpanel){justify-content:flex-end!important;align-items:stretch!important;padding:0!important}
+.ep-dlg.ep-gdpanel{width:min(620px,60vw)!important;height:100vh!important;max-height:100vh!important;border-radius:0!important;margin:0!important;position:relative;animation:epGdIn .18s ease-out}
+@keyframes epGdIn{from{transform:translateX(24px);opacity:.6}to{transform:none;opacity:1}}
+.ep-gdpanel .ep-dlg-foot{display:none!important}
+.ep-gdpanel .ep-dlg-head{border-bottom:0!important;min-height:88px;align-items:flex-start;padding-top:16px}
+.ep-gdpanel .ep-gdhd{display:flex;flex-direction:column;font:500 22px/30px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-gdpanel .ep-gdhd small{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);margin-top:2px}
+.ep-gdpanel .ep-gddone[disabled]{opacity:.3}
+.ep-gdpanel .ep-gddone:not([disabled]) .mat-icon{color:#00695c}
+.ep-gdpanel .ep-gdfab{position:absolute;right:20px;top:68px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:#f26a3d;color:#fff;box-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px rgba(0,0,0,.14);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.ep-gdpanel .ep-gdfab:hover{background:#e65a2b}
+.ep-gdpanel .ep-gdfab .mat-icon{color:#fff;font-size:22px;width:22px;height:22px}
+.ep-gdpanel .ep-gdtabs{padding-right:64px}
+.ep-gdpanel .ep-gdacts .mdc-button{height:36px!important;padding:0 12px!important;border-color:#00695c!important;color:#00695c!important}
+.ep-gdpanel .ep-gdcopy{color:rgba(0,0,0,.87)!important;border-color:rgba(0,0,0,.6)!important}
+.ep-gdpanel .ep-gdcopy .mat-icon{color:rgba(0,0,0,.87)}
+.ep-gdpanel .ep-gdpubt{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);padding-left:2px}
+.ep-gdpanel input[disabled],.ep-gdpanel textarea[disabled],.ep-gdpanel select[disabled]{color:rgba(0,0,0,.38)!important;background:transparent!important}
+.ep-gdpanel .ep-ofield:has([disabled]){border-color:rgba(0,0,0,.12)!important}
+.ep-gdpanel .ep-gdcb.dis{color:rgba(0,0,0,.38);cursor:default}.ep-gdpanel .ep-gdcb.dis .mat-icon{color:rgba(0,0,0,.26)}
+.ep-gdpanel .ep-gdcols{border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:8px 12px}
+.ep-gdpanel .ep-gdcolh,.ep-gdpanel .ep-gdcolr{display:grid;grid-template-columns:28px 1fr 1fr 80px 40px;gap:8px;align-items:center}
+.ep-gdpanel .ep-gdcolh{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);padding:6px 0}
+.ep-gdpanel .ep-gdcolr{padding:6px 0}.ep-gdpanel .ep-gdcolr .n{color:rgba(0,0,0,.38);font:400 14px Roboto}
+.ep-gdpanel .ep-gdsel{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 6px 0 12px;border:1px solid rgba(0,0,0,.24);border-radius:4px;font:400 14px Roboto;color:rgba(0,0,0,.87)}
+.ep-gdpanel .ep-gdcols.dis .ep-gdsel{border-color:rgba(0,0,0,.12);color:rgba(0,0,0,.38)}
+.ep-gdpanel .ep-gdcols .mat-icon{color:rgba(0,0,0,.38)}
+.ep-gdpanel .ep-gdcard{border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;flex-direction:column;min-height:420px}
+.ep-gdpanel .ep-gdct{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 8px 0 16px}
+.ep-gdpanel .ep-gdct b{font:500 18px/24px Roboto,sans-serif}
+.ep-gdpanel .ep-gdth{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));padding:0 16px;height:48px;align-items:center;border-bottom:1px solid rgba(0,0,0,.12);font:500 13px Roboto;color:rgba(0,0,0,.6)}
+.ep-gdpanel .ep-gdempty{flex:1;display:flex;align-items:center;justify-content:center;font:400 15px Roboto;color:rgba(0,0,0,.6);min-height:200px}
+.ep-gdpanel .ep-gdpag{display:flex;align-items:center;justify-content:flex-end;gap:14px;height:52px;padding:0 12px;border-top:1px solid rgba(0,0,0,.12);font:400 12px Roboto;color:rgba(0,0,0,.6)}
+.ep-gdpanel .ep-gdpag .mat-icon{color:rgba(0,0,0,.26);font-size:22px;width:22px;height:22px}
+.ep-gdpanel .ep-gdpp{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(0,0,0,.24);border-radius:4px;height:36px;padding:0 4px 0 10px}
+.ep-gdpanel .ep-gdtb{height:32px!important;border-color:#00695c!important;color:#00695c!important;padding:0 12px!important}
+.ep-gdpanel .ep-gdtb .mat-icon{font-size:18px;width:18px;height:18px;margin-right:4px}
+.ep-gdpanel .ep-gdvcb{display:flex;flex-direction:column;gap:14px;padding:4px 16px 16px}
+.ep-gdpanel .ep-gdvca{display:flex;justify-content:flex-end;gap:8px}
+.ep-gdpanel .ep-gdvc{min-height:0}
 </style>
 </head>
 <body>
@@ -15339,6 +15380,40 @@ function owatSync(){var r=rec();if(!r||S.ent!=="device")return;S.owat=S.owat||{}
 document.addEventListener("click",function(ev){if(!(ev.target.closest&&ev.target.closest(".eph-dblk .mdc-switch")))return;setTimeout(function(){$$(".eph-dblk").forEach(function(b){var o=b.querySelector(".eph-owat");if(!o)return;var gw=o.previousElementSibling,s=gw&&gw.querySelector(".mdc-switch");o.style.display=s&&s.getAttribute("aria-checked")==="true"?"":"none"})},0)});
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dmode="save"]');if(!b||b.disabled||S.dBlk!=="general")return;var r=rec(),blk=$(".eph-dblk");if(!r||!blk)return;
   var o=blk.querySelector(".eph-owat .mdc-switch"),gwr=o&&o.closest(".eph-owat").previousElementSibling,g=gwr&&gwr.querySelector(".mdc-switch");if(g)r.gw=g.getAttribute("aria-checked")==="true"?1:0;if(o){S.owat=S.owat||{};S.owat[r.n]=r.gw&&o.getAttribute("aria-checked")==="true"}},true);
+/* 15.12 review: Entity group details matched to thingsboard.cloud — a right-side panel (not a dialog), read-only until the edit FAB,
+   header: name + "Entity group details", done / help / close; each tab looks like the platform's (cards with toolbars and pagination). */
+dlgGDet=function(o,g,tab){var keep=GD.det&&GD.det.g===g&&GD.det.o===o;GD.det={o:o,g:g,tab:tab||keep&&GD.det.tab||"Details",ed:keep&&GD.det.ed||false};var d=GD.det,e=E(),pub=gPub(o,g),all=!g,ed=d.ed,dis=ed?'':' disabled',body='';
+  var tabs='<nav class="ep-gdtabs">'+GTABS.map(function(t){return '<button class="'+(t===d.tab?'on':'')+'" data-dlgset="gdtab|'+t+'">'+t+'</button>'}).join("")+'</nav>';
+  var ib=function(ic,t){return '<button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="'+t+'">'+mi(ic)+'</button>'};
+  var pag='<div class="ep-gdpag"><span>Items per page:</span><span class="ep-gdpp">10'+mi("arrow_drop_down")+'</span><span>1 – 0 of 0</span>'+mi("first_page")+mi("chevron_left")+mi("chevron_right")+mi("last_page")+'</div>';
+  var card=function(title,tools,cols,empty,lead){return '<div class="ep-gdcard"><div class="ep-gdct">'+(lead||'<b>'+title+'</b>')+'<span class="flex-1"></span>'+tools.map(function(x){return ib(x[0],x[1])}).join("")+'</div>'+
+    '<div class="ep-gdth" style="--c:'+cols.length+'">'+cols.map(function(c){return '<span>'+c+'</span>'}).join("")+'</div><div class="ep-gdempty">'+empty+'</div>'+pag+'</div>'};
+  var fld=function(l,v,ta){var h=dlgField(l,v,"",ta?1:0);if(ta)h=h.replace('rows="6"','rows="2"');return ed?h:h.replace(/<(input|textarea)/,'<$1 disabled')};
+  var cb=function(l,on){return '<label class="ep-gdcb'+(ed?'':' dis')+'">'+mi(on?"check_box":"check_box_outline_blank")+'<span>'+l+'</span></label>'};
+  var sel=function(l,opts,cur){var h=gSelectHtml(l,opts,cur);return ed?h:h.replace('<select','<select disabled')};
+  if(d.tab==="Details"){body=(ed?'':'<div class="ep-gdacts">'+[["Open entity group","gdopen"],all?null:["Delete entity group","gddel"],["Share entity group","gdshare"],[pub?"Make entity group private":"Make entity group public","gdpub"]].filter(Boolean).map(function(a){return '<button class="mdc-button mdc-button--outlined" data-dlg="'+a[1]+'"><span class="mdc-button__label">'+a[0]+'</span></button>'}).join("")+
+      '<button class="mdc-button mdc-button--outlined ep-gdcopy" data-dlg="gdcopy">'+mi("content_paste_go")+'<span class="mdc-button__label">Copy entity group Id</span></button></div>')+
+    (pub&&!ed?'<div class="ep-gdpubt">Entity group is public</div>':'')+
+    (all?fld("Name*",gTitle(o,g)).replace(/<input( disabled)?/,'<input readonly disabled'):fld("Name*",gTitle(o,g)))+(S.ent==="device"?fld("Assigned firmware","")+fld("Assigned software",""):"")+fld("Description","",1)}
+  else if(d.tab==="Columns"){var KL={n:"Name",c:"Created time",st:"State",lbl:"Label",p:S.ent==="asset"?"Asset profile":"Device profile",cust:"Customer name",gw:"Is gateway"};
+    body='<div class="ep-gdcols'+(ed?'':' dis')+'"><div class="ep-gdcolh"><span></span><span>Column type</span><span>Value</span><span>Mobile hidden</span><span></span></div>'+
+      e.cols.filter(function(c){return c[0]!=="gr"}).map(function(c,i){return '<div class="ep-gdcolr"><span class="n">'+(i+1)+'.</span><span class="ep-gdsel">'+(c[0]==="st"?"Server attribute":"Entity field")+mi("arrow_drop_down")+'</span><span class="ep-gdsel">'+(KL[c[0]]||c[1])+mi("arrow_drop_down")+'</span><span>'+mi("check_box_outline_blank")+'</span><span>'+ib("more_vert","Column details")+'</span></div>'}).join("")+'</div>'+
+      (ed?'<div class="ep-gdadd"><button class="mdc-button mdc-button--outlined">'+mi("add")+'<span class="mdc-button__label">Add</span></button></div>':'')}
+  else if(d.tab==="Settings")body='<div class="ep-gdset">'+fld("Group table title","")+cb("Enable entities search",1)+cb("Enable entities add",1)+cb("Enable entities delete",1)+cb("Enable entities selection",1)+cb("Enable group transfer actions",1)+
+    sel("Open entity details on",["On row click","On details button click","Disabled"],"On row click")+cb("Display pagination",1)+fld("Page step increment*","10")+fld("Number of steps*","3")+sel("Default page size",["10","20","30"],"10")+(S.ent==="device"?cb("Enable credentials management",1):'')+'</div>';
+  else if(d.tab==="Actions")body=card("Actions",[["more_vert","More"],["add","Add action"],["search","Search"]],["Action source ↑","Name","Icon","Type"],"No actions found");
+  else if(d.tab==="Permissions")body=card("Entity group permissions",[["add","Add"],["search","Search"],["refresh","Refresh"]],["Role name ↑","User group name","User group owner"],"No group permissions found");
+  else if(d.tab==="Attributes")body=card("Server attributes",[["add","Add attribute"],["refresh","Refresh"],["search","Search"]],["Last update time","Key ↑","Value"],"No attributes found");
+  else if(d.tab==="Latest telemetry")body=card("Latest telemetry",[["add","Add telemetry"],["refresh","Refresh"],["search","Search"]],["Last update time","Key ↑","Value"],"No telemetry found");
+  else if(d.tab==="Audit logs")body=card("",[["refresh","Refresh"],["search","Search"]],["Timestamp ↓","User","Type","Status","Details"],"No logs found",'<button class="mdc-button mdc-button--outlined ep-gdtb">'+mi("filter_list")+'<span class="mdc-button__label">Audit log filter</span></button><button class="mdc-button mdc-button--outlined ep-gdtb">'+mi("history")+'<span class="mdc-button__label">last 1 day</span></button>');
+  else body='<div class="ep-gdcard ep-gdvc"><div class="ep-gdct"><b>Repository settings</b><span class="flex-1"></span>'+ib("help","Help")+'</div><div class="ep-gdvcb">'+dlgField("Repository URL*","")+dlgField("Default branch name","main")+
+    '<label class="ep-gdcb">'+mi("check_box_outline_blank")+'<span>Read-only</span></label><label class="ep-gdcb">'+mi("check_box_outline_blank")+'<span>Show merge commits</span></label>'+gSelectHtml("Authentication method*",["Password / access token","Private key"],"Password / access token")+dlgField("Username","")+dlgField("Password / access token","")+
+    '<div class="ep-gdvca"><button class="mdc-button mdc-button--outlined"><span class="mdc-button__label">Check access</span></button><button class="mdc-button mdc-button--unelevated ep-dlg-pri"><span class="mdc-button__label">Save</span></button></div></div></div>';
+  var head='<span class="ep-gdhd">'+q(gTitle(o,g))+'<small>Entity group details</small></span>';
+  dlgOpen(head,tabs+'<div class="ep-gdbody">'+body+'</div><button class="ep-gdfab" data-dlg="gded" title="'+(ed?'Cancel edit':'Edit')+'">'+mi(ed?"close":"edit")+'</button>','',"ep-dlg-gdet ep-gdpanel"+(ed?" ep-gded":""));
+  var x=$(".ep-gdpanel .ep-dlg-x");if(x)x.insertAdjacentHTML("beforebegin",'<button class="mdc-icon-button mat-mdc-icon-button ep-gddone"'+(ed?'':' disabled')+' data-dlg="gddone" title="Apply changes">'+mi("done")+'</button><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Help">'+mi("help")+'</button>')};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-gdpanel [data-dlg="gded"],.ep-gdpanel [data-dlg="gddone"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
+  var k=b.getAttribute("data-dlg");if(k==="gddone"&&b.disabled)return;GD.det.ed=k==="gded"?!GD.det.ed:false;dlgGDet(GD.det.o,GD.det.g,GD.det.tab);if(k==="gddone")dlgToast("Entity group saved")},true);
 
 
 /* ================================================================
