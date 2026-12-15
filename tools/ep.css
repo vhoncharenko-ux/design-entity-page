@@ -3261,3 +3261,9 @@ html body label.eg-search,html body .tb-root label.eg-search,html body label.ep-
 html body label.eg-search>input{padding-left:0!important}
 html body label.ep-tsearch{gap:4px!important}html body label.ep-tsearch>input{padding-left:0!important}
 html body nav.ep-grpnav.ep-tree .ep-tsearch.ep-tsearch{gap:4px!important}
+/* 15.12 review: in a narrow Details column (page aside, small panel) row actions are icon buttons — the name is in the tooltip */
+html body .tb-root .epd-sec.eph-dsecs{container-type:inline-size;container-name:epdsecs}
+@container epdsecs (max-width:560px){
+  html body .tb-root .epd-v>.eph-rowact{width:36px!important;min-width:36px;height:36px;padding:0!important;gap:0!important;font-size:0!important;justify-content:center}
+  html body .tb-root .epd-v>.eph-rowact .mat-icon,html body .tb-root .epd-v>.eph-rowact .material-icons{font-size:20px!important;width:20px!important;height:20px!important}
+}

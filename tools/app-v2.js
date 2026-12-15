@@ -2746,3 +2746,5 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)ret
     if(p)p.remove();if(k!=="cancel"){save();show()}return}
   var pp=$(".ep-fltp");if(pp&&!t.closest(".ep-fltp"))pp.remove()},true);
 document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest(".ep-fltp")){var u=$('.ep-fltp [data-flt="update"]');if(u)u.disabled=false}},true);
+/* 15.12 review: row actions keep their name as a tooltip (they collapse to an icon in a narrow Details column) */
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{$$(".epd-v>.eph-rowact").forEach(function(b){if(!b.getAttribute("title")){var t=(b.lastChild&&b.lastChild.nodeType===3?b.lastChild.textContent:b.textContent).trim();if(t)b.setAttribute("title",t)}})}catch(e){}return x}})();
