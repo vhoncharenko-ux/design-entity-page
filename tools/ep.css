@@ -2999,7 +2999,7 @@ html body .tb-root .eph-rowact .mat-icon,html body .tb-root .eph-rowact .materia
 .ep-accsep{margin:8px 0;background:rgba(0,0,0,.12)}
 .ep-acch{font:500 14px/48px Roboto,sans-serif;padding:0 16px;height:48px}
 .ep-dlg-conn .ep-ctop{gap:16px}
-.ep-dlg-conn .ep-osel{height:40px;min-width:200px;padding:0 36px 0 12px;border:1px solid rgba(0,0,0,.24);border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 8px center;appearance:none;-webkit-appearance:none;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+.ep-dlg-conn .ep-osel{height:40px;width:200px;padding:0 36px 0 12px;border:1px solid rgba(0,0,0,.24);border-radius:4px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 8px center;appearance:none;-webkit-appearance:none;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
 .ep-dlg-conn .ep-osel:focus{outline:none;border:2px solid #00695c;padding-left:11px}
 html body .ep-dlg .epx-var{height:auto!important;max-height:240px}
 html body .ep-dlg .epx-ib[title="Help"]{display:none!important}
@@ -3019,3 +3019,11 @@ html body .tb-root .epd-v>.eph-rowact{width:176px;justify-content:center}
 .eph-rtflow>.eph-rv.eph-rarr::after{display:none!important}
 /* 15.12 review: alarm bars on the timeline are taller */
 .eph-tl-alarms .pl>em.eph-tl-al{top:4px!important;height:20px!important}
+/* 15.12 review: Protocol / Operating system are field labels, not headings like the steps */
+.ep-dlg-conn .ep-ctop .ep-fpanel-t{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-dlg-conn .ep-ctop{gap:12px}
+html body .ep-dlg .epx .x-cm{font-style:normal!important;color:inherit!important} /* shell: "//" in URLs is not a comment */
+/* 15.12 review: State chip in Check connectivity uses the accent (filled) style */
+.ep-dlg-conn .ep-cstate{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px 0 10px;border-radius:14px;background:#198038;color:#fff;font:500 14px/20px Roboto,sans-serif}
+.ep-dlg-conn .ep-cstate::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.ep-dlg-conn .ep-cstate.off{background:#616161;color:#fff}

@@ -2545,7 +2545,7 @@ var dlgConnSel=dlgConn;dlgConn=function(r){epxDlgCss();dlgConnSel(r);var d=$(".e
   var tg=function(g){return '<div class="tb-toggle-header ep-credtg" data-seg>'+[].map.call(g.querySelectorAll("button"),function(b){return '<span class="tb-toggle'+(b.classList.contains("on")?' checked':'')+'" data-dlgset="'+b.getAttribute("data-dlgset")+'">'+b.textContent+'</span>'}).join("")+'</div>'};
   var b=d.querySelector(".ep-dlg-body");if(!b)return;var pg=b.querySelector(":scope>.ep-tgl"),hint=b.querySelector(":scope>.ep-dlg-hint"),os=b.querySelector(":scope>.ep-ostabs");
   var top=document.createElement("div");top.className="ep-fpanel ep-ctop";
-  top.innerHTML=(hint?hint.outerHTML:'')+'<div class="ep-fpanel-row"><div class="ep-fpanel-t">Protocol</div>'+(pg?tg(pg):'')+'</div>'+
+  top.innerHTML=(hint?hint.outerHTML:'')+'<div class="ep-fpanel-row"><div class="ep-fpanel-t">Protocol</div><select class="ep-osel" data-connproto>'+["HTTP","MQTT","CoAP"].map(function(o){return '<option'+(o===DLG.proto?' selected':'')+'>'+o+'</option>'}).join("")+'</select></div>'+
     '<div class="ep-fpanel-row"><div class="ep-fpanel-t">Operating system</div><select class="ep-osel" data-connos>'+["Windows","MacOS","Linux"].map(function(o){return '<option'+(o===DLG.os?' selected':'')+'>'+o+'</option>'}).join("")+'</select></div>';
   [pg,hint,os].forEach(function(e){e&&e.remove()});b.insertBefore(top,b.firstChild);
   d.querySelectorAll(".ep-tgl").forEach(function(g){g.outerHTML=tg(g)});
@@ -2553,3 +2553,6 @@ var dlgConnSel=dlgConn;dlgConn=function(r){epxDlgCss();dlgConnSel(r);var d=$(".e
     var w=document.createElement("div");w.innerHTML=codeBox([0,"Command",cmd.replace(/&quot;/g,'"').replace(/&amp;/g,"&"),["Shell"]],false);c.replaceWith(w.firstChild)})};
 DLGMAP["check connectivity"]=dlgConn;
 document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-connos]");if(!s)return;DLG.os=s.value;dlgConn(rec())});
+/* 15.12 review: protocol is a fairly static choice — a dropdown (like OS), preselected with the device's transport when the dialog opens */
+document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-connproto]");if(!s)return;DLG.proto=s.value;DLG.sec="noSec";dlgConn(rec())});
+DLGMAP["check connectivity"]=function(r){DLG.proto="MQTT";DLG.sec="noSec";dlgConn(r)};
