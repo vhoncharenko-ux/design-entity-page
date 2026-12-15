@@ -2514,3 +2514,11 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 var overviewHRaIc=overviewH;overviewH=function(r){var h=overviewHRaIc(r);if(!h)return h;
   var ic=function(attr){return /data-act="Check connectivity"/.test(attr)?"network_check":/data-act="Manage credentials"/.test(attr)?"security":/data-act="Manage owner and groups"/.test(attr)?"swap_horiz":/data-ota=/.test(attr)?"system_update":/data-editprof/.test(attr)?"open_in_new":/data-copyid/.test(attr)?"content_copy":null};
   return h.replace(/<button class="eph-rowact"([^>]*)>(?!<mat-icon)/g,function(m,attr){var i=ic(attr);return i?'<button class="eph-rowact"'+attr+'>'+mi(i):m})};
+/* 15.12 review: Check connectivity — OS is a dropdown, protocol uses the platform switch, sections split by full-width dividers */
+var dlgConnSel=dlgConn;dlgConn=function(r){dlgConnSel(r);var d=$(".ep-dlg-conn");if(!d)return;
+  d.querySelectorAll(".ep-tgl").forEach(function(g){g.outerHTML='<div class="tb-toggle-header ep-credtg" data-seg>'+[].map.call(g.querySelectorAll("button"),function(b){return '<span class="tb-toggle'+(b.classList.contains("on")?' checked':'')+'" data-dlgset="'+b.getAttribute("data-dlgset")+'">'+b.textContent+'</span>'}).join("")+'</div>'});
+  var os=d.querySelector(".ep-ostabs");if(os)os.outerHTML=gSelectHtml("Operating system",["Windows","MacOS","Linux"],DLG.os,'data-connos');
+  var b=d.querySelector(".ep-dlg-body");if(!b)return;var top=document.createElement("div");top.className="ep-fpanel ep-ctop";
+  [].slice.call(b.children).forEach(function(c){if(!c.classList.contains("ep-fpanel"))top.appendChild(c)});b.insertBefore(top,b.firstChild)};
+DLGMAP["check connectivity"]=dlgConn;
+document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-connos]");if(!s)return;DLG.os=s.value;dlgConn(rec())});

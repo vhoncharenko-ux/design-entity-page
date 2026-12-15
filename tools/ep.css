@@ -2981,3 +2981,12 @@ html body .tb-root .epd-v.eph-fromprof:has(>.eph-rowact){display:flex!important;
 html body .tb-root .epd-sec.eph-dsecs{padding-bottom:0!important}
 html body .tb-root .eph-rowact{gap:6px;padding:0 12px 0 10px}
 html body .tb-root .eph-rowact .mat-icon,html body .tb-root .eph-rowact .material-icons{font-size:18px;width:18px;height:18px;color:inherit}
+/* 15.12 Check connectivity: full-width dividers instead of bordered panels */
+.ep-dlg-conn .ep-dlg-body{padding:0;gap:0}
+.ep-dlg-conn .ep-fpanel{border:0;border-radius:0;border-top:1px solid rgba(0,0,0,.12);padding:16px 24px}
+.ep-dlg-conn .ep-fpanel:first-child{border-top:0;padding-top:20px}
+.ep-dlg-conn .ep-fpanel:last-child{padding-bottom:0}
+.ep-dlg-conn .ep-ctop .ep-gsel{align-self:flex-start;min-width:240px}
+.ep-dlg-conn .ep-credtg.tb-toggle-header{margin-bottom:0}
+.ep-dlg-conn .ep-ftbl{border:0;border-radius:0;margin:0 -24px}
+.ep-dlg-conn .ep-ftbl .h,.ep-dlg-conn .ep-ftbl .r{padding:0 24px}
