@@ -2611,3 +2611,7 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
   S.dCredT="";S.dGr=null;S.dGrFor="";S.dOwn=""},true);
 /* 15.12 review: no "·" between the credentials type and the transport */
 var overviewHNoDot=overviewH;overviewH=function(r){var h=overviewHNoDot(r);if(!h)return h;return h.replace(/(<div class="epd-row epd-hrow eph-crrow">[\s\S]*?<span class="eph-dim">)·\s*/,'$1')};
+/* 15.12 review: Header facts · Strip — one tinted band under the header, plain label/value pairs, no ID (Copy ID stays in the header) */
+if(!S.stripDef){S.hfacts="strip";S.stripDef=1}
+var factsHTMLS=factsHTML;factsHTML=function(r){if(S.hfacts!=="strip")return factsHTMLS(r);var sv=S.hfacts;S.hfacts="on";var h=factsHTMLV(r);S.hfacts=sv;if(!h)return h;
+  return h.replace('<div class="eph-facts">','<div class="eph-facts eph-fstrip">').replace(/<span class="eph-fact"><span class="k">ID<\/span>[\s\S]*?<\/span><\/span>(?=<\/div>$)/,"")};

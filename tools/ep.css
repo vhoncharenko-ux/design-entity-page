@@ -3134,3 +3134,11 @@ html body .tb-root .eph-qchip .mat-icon{font-size:14px!important;width:14px!impo
 /* 15.12 review: one divider under the tabs — no shadow under the tab bar, no extra line under sub-tabs */
 html body .tb-root .ep2-tabbar{box-shadow:none!important}
 html body .tb-root .ep2-subtabs{border-bottom:0!important}
+/* 15.12 review: facts as a strip — full-width tinted band, values as plain text */
+html body .tb-root .eph-facts.eph-fstrip{background:#f5f6f7;border-top:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06);padding:8px 24px!important;gap:6px 24px!important;flex-wrap:wrap;margin:0}
+html body .tb-root .eph-fstrip .eph-fact{display:inline-flex;align-items:center;gap:6px;min-width:0}
+html body .tb-root .eph-fstrip .eph-fact>.k{color:rgba(0,0,0,.54)}
+html body .tb-root .eph-fstrip .eph-fchip{border:0!important;background:none!important;padding:0!important;height:auto!important;border-radius:0;color:rgba(0,0,0,.87);font-size:13px;max-width:260px}
+html body .tb-root .eph-fstrip .eph-fchip+.eph-fchip::before{content:",\00a0"}
+html body .tb-root .eph-fstrip .eph-fchip a.ep-link{color:#00695c!important}
+html body .tb-root .eph-fstrip .eph-fchip+.eph-fchip{margin-left:-6px}
