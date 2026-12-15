@@ -2873,3 +2873,28 @@ html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html 
 .ep-gfr,.ep-gfr.acc{padding:12px 20px 16px!important}
 /* 14.12 fix: the hover code measures the first lane (Connection); in Charts keep it in layout but zero-height, so the hover line works */
 .eph-tl-chart>.eph-tl-conn{display:grid!important;height:0!important;min-height:0!important;max-height:0!important;overflow:hidden!important;visibility:hidden;padding-top:0!important;padding-bottom:0!important;border:0!important;margin:0!important}
+/* Relations "Tables" variant */
+.eph-rtflow{gap:0}
+.eph-rtflow>.eph-rv{height:20px}
+.eph-rtbl{width:100%;max-width:620px;border:1px solid rgba(0,0,0,.12);border-radius:8px;background:#fff;overflow:hidden}
+.eph-rth{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-bottom:1px solid rgba(0,0,0,.08);font:500 14px/20px Roboto,sans-serif}
+.eph-rth>.mat-icon,.eph-rth>.material-icons{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54)}
+.eph-rth .eph-dim{font-weight:400}
+.eph-rtadd{height:32px!important;padding:0 10px 0 6px!important;color:#00695c!important;font:500 14px/20px Roboto,sans-serif!important;display:inline-flex!important;align-items:center;gap:4px;background:none;border:0;border-radius:4px;cursor:pointer}
+.eph-rtadd:hover{background:rgba(0,105,92,.06)}
+.eph-rtadd .mat-icon,.eph-rtadd .material-icons{font-size:18px;width:18px;height:18px}
+.eph-rtbl table{width:100%;border-collapse:collapse;font:400 14px/20px Roboto,sans-serif}
+.eph-rtbl th{text-align:left;font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);padding:8px 14px;border-bottom:1px solid rgba(0,0,0,.08)}
+.eph-rtbl td{padding:6px 14px;border-bottom:1px solid rgba(0,0,0,.06);height:36px}
+.eph-rtbl tr:last-child td{border-bottom:0}
+.eph-rtbl tbody tr:not(.eph-rtempty){cursor:pointer}.eph-rtbl tbody tr:not(.eph-rtempty):hover{background:rgba(0,0,0,.03)}
+.eph-rtname{display:inline-flex;align-items:center;gap:8px}
+.eph-rtname .mat-icon,.eph-rtname .material-icons{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54)}
+.eph-rtbl td.eg-tdact{width:36px;padding:0 6px}
+.eph-rtbl tr .eph-rmore{visibility:hidden}.eph-rtbl tr:hover .eph-rmore{visibility:visible}
+.eph-rtempty td{color:rgba(0,0,0,.38);text-align:center;height:44px}
+.eph-rtbl table{table-layout:fixed}
+.eph-rtbl th:nth-child(1){width:auto}.eph-rtbl th:nth-child(2){width:22%}.eph-rtbl th:nth-child(3){width:26%}.eph-rtbl th:nth-child(4){width:36px}
+.eph-rtbl td,.eph-rtbl td.eph-dim{font:400 14px/20px Roboto,sans-serif!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eph-rtbl td.eph-dim{color:rgba(0,0,0,.6)}
+.eph-rtname{max-width:100%;overflow:hidden}.eph-rtname a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
