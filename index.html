@@ -11505,6 +11505,7 @@ html body .tb-root #egDrawer>header .epd-acts>[title="Close"]{order:9}
 .eph-relprev-t{display:inline-flex;align-items:center;gap:2px;font:500 12px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:0 4px 0 8px}
 .eph-relprev-t .mat-icon,.eph-relprev-t .material-icons{font-size:14px;width:14px;height:14px}
 .ep-gfr .ep-gsel{width:100%;box-sizing:border-box;min-width:0}.ep-gfr .ep-gsel select{min-width:0;width:100%;font-size:14px}
+.eph-rtbl td .eph-rtname{display:flex;align-items:center}
 </style>
 </head>
 <body>
@@ -13289,7 +13290,7 @@ function relTab(r){var up=[],down=[],path=[];
     '<div class="eg-tdfoot">1 – '+rows.length+' of '+rows.length+'</div></div>'}
 /* 14.12 review: "Tables" variant — the same parents → this → children flow, but parents and children are small tables (scales to many relations) */
 function relTables(r,up,down){var IC={Asset:"domain",Device:"devices_other",Customer:"supervisor_account"},me=S.ent==="device"?"This device":"This asset";
-  var tbl=function(dir,ic,ttl,rows,add){var body=rows.length?rows.map(function(x){return '<tr data-rnode="'+x[1]+'|'+x[2]+'"><td><span class="eph-rtname">'+mi(IC[x[1]]||"category")+'<a class="ep-link">'+x[2]+'</a></span></td><td class="eph-dim">'+x[1]+'</td><td><span class="eph-rtype">'+x[0]+'</span></td><td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></td></tr>'}).join(""):'<tr class="eph-rtempty"><td colspan="4">No '+ttl.toLowerCase()+'</td></tr>';
+  var tbl=function(dir,ic,ttl,rows,add){var body=rows.length?rows.map(function(x){return '<tr data-rnode="'+x[1]+'|'+x[2]+'"><td><span class="eph-rtname">'+mi(IC[x[1]]||"category")+'<a class="ep-link">'+x[2]+'</a></span></td><td>'+x[1]+'</td><td>'+x[0]+'</td><td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></td></tr>'}).join(""):'<tr class="eph-rtempty"><td colspan="4">No '+ttl.toLowerCase()+'</td></tr>';
     return '<div class="eph-rtbl"><div class="eph-rth">'+mi(ic)+'<b>'+ttl+'</b><span class="eph-dim">'+rows.length+'</span><span class="flex-1"></span><button class="mdc-button eph-rtadd" data-reladd>'+mi("add")+'<span>'+add+'</span></button></div>'+
       '<div class="eph-rtsc"><table><thead><tr><th>Entity</th><th>Type</th><th>Relation</th><th></th></tr></thead><tbody>'+body+'</tbody></table></div></div>'};
   return '<div class="eph-rflow eph-rtflow">'+tbl("up","north","Parents",up,"Add parent")+'<i class="eph-rv eph-rarr"></i>'+
