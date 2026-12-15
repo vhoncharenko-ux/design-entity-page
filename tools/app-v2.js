@@ -2563,3 +2563,16 @@ var overviewHLk=overviewH;overviewH=function(r){var h=overviewHLk(r);if(!h||S.lk
   return h.replace(/<div class="epd-row[^"]*"><span class="epd-k">([^<]*)[\s\S]*?<\/span><\/div>/g,function(row,k){var ic=LKIC[k.trim()];if(!ic||row.indexOf('class="ep-link"')<0)return row;
     return row.replace(/<span class="eph-dim">,&nbsp;<\/span>/g,"").replace(/<a class="ep-link"([^>]*)>([\s\S]*?)<\/a>/g,'<a class="ep-link eph-lkp"$1>'+mi(ic)+'<span class="t">$2</span></a>')})};
 (function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-lkpill",S.lkchip==="pill")}catch(e){}return x}})();
+/* 15.12 review: Copy ID gives feedback right on the button (check + "Copied") and a snackbar */
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-copyid");if(!b||b.__busy)return;b.__busy=1;var html=b.innerHTML;
+  b.classList.add("done");b.innerHTML=mi("check")+'<span>Copied</span>';setTimeout(function(){b.innerHTML=html;b.classList.remove("done");b.__busy=0},1600)},true);
+/* 15.12 review: Credentials row shows the access token itself with a copy button */
+var overviewHTok=overviewH;overviewH=function(r){var h=overviewHTok(r);if(S.ent!=="device"||!r||credOf(r)!=="token")return h;
+  return h.replace(/(<div class="epd-row epd-hrow eph-crrow">[\s\S]*?<span class="eph-cnv"><span>[\s\S]*?<\/span><\/span>)/,function(m){return m.replace(/<\/span>$/,'')+'<span class="eph-tok"><code>'+dlgTok(r)+'</code><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-act="Copy access token" title="Copy access token">'+mi("content_copy")+'</button></span></span>'})};
+/* 15.12 review: entity pills open the entity — profile → its page, group → the group's list, rule chain → (no page in the prototype) toast */
+function lkOpen(kind,name){if(kind==="Device profile"||kind==="Asset profile"||kind==="Profile"){var ent=S.ent==="asset"||kind==="Asset profile"?"assetProfile":"deviceProfile";if(!ENT[ent]){dlgToast("Open profile “"+name+"”");return}
+    S.ent=ent;var e=E(),i=-1;e.rows.forEach(function(x,j){if(i<0&&x.n===name)i=j});if(i<0){e.rows.push({n:name,c:"2026-06-30 13:47:08",gr:[]});i=e.rows.length-1}S.row=i;S.sub="";if(S.screen==="list")S.screen="panel";save();show();return}
+  if(kind==="Groups"||kind==="Group"){S.screen="list";gSelect("",name);dlgToast("Group “"+name+"”");return}
+  dlgToast("Opens "+kind.toLowerCase()+" “"+name+"” in a new tab")}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a.eph-lkp");if(!a)return;ev.stopPropagation();ev.preventDefault();
+  var row=a.closest(".epd-row"),k=row&&row.querySelector(".epd-k")?row.querySelector(".epd-k").firstChild.textContent.trim():"",n=(a.querySelector(".t")||a).textContent.trim();lkOpen(k,n)},true);

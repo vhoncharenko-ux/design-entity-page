@@ -3054,3 +3054,20 @@ html body .tb-root.ep-lkpill .eph-rtname>.mat-icon,html body .tb-root.ep-lkpill 
 html body .tb-root.ep-lkpill .eph-rtname>a.ep-link{color:rgba(0,0,0,.87)!important;text-decoration:none!important;font:400 13px/20px Roboto,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .tb-root.ep-lkpill .eph-rtname:hover{background:rgba(0,105,92,.06);border-color:#00695c}
 html body .tb-root.ep-lkpill .eph-rtname:hover>*{color:#00695c!important}
+/* 15.12 review: snackbar sits at the top so the preview's bottom toolbar never hides it; Copy ID confirms inline */
+.ep-toast{bottom:auto!important;top:24px;animation:epToastIn .2s ease-out}
+@keyframes epToastIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+html body .tb-root .eph-copyid.done{color:#00695c!important;border-color:#00695c!important}
+html body .tb-root .eph-copyid.done .mat-icon{color:#00695c!important}
+/* 15.12 review: access token under the credentials type */
+html body .tb-root .eph-crrow .eph-cnv{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px}
+html body .tb-root .eph-tok{display:inline-flex;align-items:center;gap:2px;margin-left:-2px}
+html body .tb-root .eph-tok code{font:400 13px/20px "Roboto Mono",monospace;color:rgba(0,0,0,.6);background:rgba(0,0,0,.04);border-radius:4px;padding:0 6px}
+html body .tb-root .eph-tok .eph-ic{width:28px!important;height:28px!important;padding:4px!important}
+html body .tb-root .eph-tok .eph-ic .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;color:rgba(0,0,0,.54)}
+/* 15.12 review: entity pills — icon in a filled teal circle, icon and text green */
+html body .tb-root a.ep-link.eph-lkp,html body .tb-root.ep-lkpill .eph-rtname{padding-left:3px!important;gap:6px!important}
+html body .tb-root a.ep-link.eph-lkp,html body .tb-root a.ep-link.eph-lkp>.t,html body .tb-root.ep-lkpill .eph-rtname>a.ep-link{color:#00695c!important}
+html body .tb-root a.ep-link.eph-lkp>.mat-icon,html body .tb-root.ep-lkpill .eph-rtname>.mat-icon{box-sizing:border-box;width:22px!important;height:22px!important;padding:4px;border-radius:50%;background:rgba(0,105,92,.12);color:#00695c!important;font-size:14px!important;line-height:14px!important;display:inline-flex!important;align-items:center;justify-content:center}
+html body .tb-root a.ep-link.eph-lkp:hover>.mat-icon,html body .tb-root.ep-lkpill .eph-rtname:hover>.mat-icon{background:#00695c;color:#fff!important}
+html body .tb-root .epd-row.eph-crrow .epd-v .eph-cnv.eph-cnv{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px}
