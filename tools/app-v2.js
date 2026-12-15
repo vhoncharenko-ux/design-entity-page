@@ -2459,4 +2459,23 @@ var overviewHSec=overviewH;overviewH=function(r){var h=overviewHSec(r);if(S.dvar
   out+=sub("Organization")+pick("Owner")+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>');
   if(S.ent==="device")out+=sub("Firmware &amp; software")+row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
   var rest=Object.keys(rows).map(function(k){return rows[k]}).join("");if(rest)out+=sub("Processing")+rest;
+  var bal=(out.match(/<div\b/g)||[]).length-(out.match(/<\/div>/g)||[]).length;while(bal-->0)out+='</div>'; /* rows picked by regex can leave a div open — close them so the next section is not nested */
   return h.slice(0,i)+'<div class="epd-sec eph-dsecs">'+out+'</div>'+h.slice(e)};
+/* 14.12 review: actions in Details · Sections — Assign firmware / software (OTA packages), Rule chain → Edit in profile */
+var OTAPK={firmware:["Thermostat FW 1.4.2","Thermostat FW 1.5.0","AM308 FW 2.1"],software:["Gateway agent 3.6.2","Gateway agent 3.7.0"]};
+var overviewHOTA=overviewH;overviewH=function(r){var h=overviewHOTA(r);if(S.ent!=="device"||!r||h.indexOf("eph-dsecs")<0)return h;var o=(S.ota||{})[r.n]||{};
+  ["firmware","software"].forEach(function(k){var lab="Assigned "+k,re=new RegExp('(<span class="epd-k">'+lab+'</span><span class="epd-v">)<span class="eph-dim">None assigned</span>');
+    h=h.replace(re,'$1'+(o[k]?q(o[k]):'<span class="eph-dim">None assigned</span>')+'<button class="eph-rowact" data-ota="'+k+'">'+(o[k]?"Change":"Assign")+'</button>')});
+  h=h.replace(/(<span class="epd-k">Rule chain<span class="epd-hint">Set by the device profile<\/span><\/span><span class="epd-v eph-fromprof">[\s\S]*?)(<\/span><\/div>)/,'$1<button class="eph-rowact" data-editprof>Edit in profile</button>$2');
+  return h};
+function dlgOta(k){var r=rec(),o=((S.ota||{})[r.n]||{})[k]||"";GD.ota={k:k,v:o};
+  dlgOpen("Assign "+k,'<div class="ep-dlg-hint">Packages of this device’s profile. The device gets the update the next time it connects.</div>'+gSelectHtml("OTA package",["None"].concat(OTAPK[k]),o||"None",'data-otasel'),
+    dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Save","otago",1),"ep-dlg-ota")}
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target;if(!t||!t.closest)return;
+  var a=t.closest("[data-ota]");if(a){ev.stopPropagation();ev.preventDefault();dlgOta(a.getAttribute("data-ota"));return}
+  if(t.closest('.ep-dlg-ota [data-dlg="otago"]')){ev.stopPropagation();ev.preventDefault();var r=rec(),s=$(".ep-dlg-ota [data-otasel]"),v=s?s.value:"None";S.ota=S.ota||{};S.ota[r.n]=S.ota[r.n]||{};S.ota[r.n][GD.ota.k]=v==="None"?"":v;save();dlgClose();show();dlgToast(v==="None"?"Package unassigned":"“"+v+"” assigned");return}
+  if(t.closest("[data-editprof]")){ev.stopPropagation();ev.preventDefault();var p=rec().p;S.ent="deviceProfile";var e=E(),i=0;e.rows.forEach(function(x,j){if(x.n===p)i=j});S.row=i;S.sub="";save();show();dlgToast("Rule chain and queue are set in the device profile")}},true);
+/* 14.12 review: the credentials type uses the platform switch (tb-toggle-header), not the segmented buttons */
+var dlgCredTg=dlgCred;dlgCred=function(r){dlgCredTg(r);var g=$(".ep-dlg-cred .ep-tgl");if(!g)return;
+  g.outerHTML='<div class="tb-toggle-header ep-credtg" data-seg>'+[].map.call(g.querySelectorAll("button"),function(b){return '<span class="tb-toggle'+(b.classList.contains("on")?' checked':'')+'" data-dlgset="'+b.getAttribute("data-dlgset")+'">'+b.textContent+'</span>'}).join("")+'</div>'};
+DLGMAP["manage credentials"]=DLGMAP.credentials=dlgCred;

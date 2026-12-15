@@ -2957,3 +2957,8 @@ html body .tb-root .eph-copyid .mat-icon,html body .tb-root .eph-copyid .materia
 /* 14.12 review: row actions (Check connectivity, Manage credentials, Change owner, Copy) are stroked buttons with a grey outline */
 html body .tb-root .eph-rowact{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid rgba(0,0,0,.12)!important;border-radius:4px;background:#fff;font:500 14px/20px Roboto,sans-serif;color:#00695c;white-space:nowrap;flex:none}
 html body .tb-root .eph-rowact:hover{text-decoration:none;background:rgba(0,105,92,.04);border-color:rgba(0,0,0,.24)!important}
+/* 14.12 review: Copy ID first in the header actions; no pencil next to label/description */
+html body .tb-root #egDrawer>header .epd-acts>.eph-copyid{order:-1}
+html body .tb-root :is(#egDrawer,.eg-pagecard) header .eph-hedit{display:none!important}
+html body .tb-root.tb-root :is(#egDrawer,.eg-pagecard)>header .eph-hsub .eph-hedit.eph-hedit.mdc-icon-button,html body .tb-root.ep-new #egDrawer>header .eph-hedit.eph-hedit.eph-hedit{display:none!important}
+.ep-credtg.tb-toggle-header{align-self:flex-start;margin-bottom:4px}
