@@ -3256,3 +3256,8 @@ html body .tb-root .eph-q,html body .tb-root .epd-v>.eph-qchip{margin-left:0}
 .eg-tdhead>.flex-1:first-child{display:none}
 /* 15.12 review: General details header gets the same top padding as the other block headers */
 html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eph-dsecs .epd-sech.epd-sech{padding-top:16px!important;padding-bottom:6px!important}
+/* 15.12 review: search fields — tighter gap between the icon and the text */
+html body label.eg-search,html body .tb-root label.eg-search,html body label.ep-tsearch,html body label.eg-tdsearch{gap:4px!important}
+html body label.eg-search>input{padding-left:0!important}
+html body label.ep-tsearch{gap:4px!important}html body label.ep-tsearch>input{padding-left:0!important}
+html body nav.ep-grpnav.ep-tree .ep-tsearch.ep-tsearch{gap:4px!important}
