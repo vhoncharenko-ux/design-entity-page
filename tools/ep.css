@@ -3149,3 +3149,17 @@ html body .tb-root .eph-fstrip .eph-fact:first-child{flex-shrink:6}
 html body .tb-root .eph-fstrip .eph-fact>.k{flex:none}
 html body .tb-root .eph-fstrip .eph-fchip{min-width:0;max-width:none!important;overflow:hidden;text-overflow:ellipsis;display:block!important}
 html body .tb-root .eph-fstrip .eph-fchip a.ep-link{display:inline}
+/* 15.12 parity pass */
+.ep-dlg-conn .ep-cdoc{display:flex;gap:8px;align-items:flex-start;padding:12px;border-radius:4px;background:#f5f6f7;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.ep-dlg-conn .ep-cdoc .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-erow{display:flex;align-items:center;gap:4px;width:100%}
+html body .tb-root .eph-erow>.epd-in{flex:1!important;height:40px}
+html body .tb-root .eph-gen{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+html body .tb-root .eph-gen:hover{background:rgba(0,0,0,.06)}
+html body .tb-root .eph-gen .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-eerr{font:400 12px/16px Roboto,sans-serif;color:#d12730}
+html body .tb-root .eph-enote{border-top:0!important;padding-top:0!important;min-height:0!important}
+html body .tb-root .eph-enote .epd-v{padding-top:0}
+/* Copy ID and other snackbars: bottom-right as in the platform, above the prototype's floating controls */
+.ep-toast{top:auto!important;bottom:88px!important;left:auto!important;right:24px;transform:none!important;animation:epToastUp .2s ease-out!important}
+@keyframes epToastUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

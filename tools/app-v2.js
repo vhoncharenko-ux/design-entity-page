@@ -2476,10 +2476,10 @@ var overviewHSec=overviewH;overviewH=function(r){if(S.dvar!=="sections"||!r||["d
   if(isG)hdr=hdr.replace(/<span class="flex-1"><\/span>/,'<span class="flex-1"></span><span class="eph-bmode">'+mi("edit")+'Edit mode</span>');
   var out=hdr+blkWrap("general",gen);
   if(S.ent==="device"){var cnV=pick("Connectivity"),crV=pick("Credentials");out+=sub("Connection","conn")+(blk==="conn"?blkWrap("conn",cnV+credEditRow(r)):cnV+crV)}
-  var ownV=pick("Owner");out+=sub("Organization","org")+(blk==="org"?blkWrap("org",orgEditRows(r)):ownV+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>'));
+  var ownV=pick("Owner");if(r.cust)ownV=ownV.replace(/(<span class="epd-v">)[\s\S]*?(<button|<\/span><\/div>$)/,function(m,a,b){return a+'<a class="ep-link">'+q(r.cust)+'</a>'+(b==="<button"?"<button":"</span></div>")});out+=sub("Organization","org")+(blk==="org"?blkWrap("org",orgEditRows(r)):ownV+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>'));
   out=out.replace(/<button class="eph-rowact"[^>]*data-act="(Manage owner and groups|Manage credentials)"[^>]*>[\s\S]*?<\/button>/g,""); /* review: edited inline from the block's Edit */
   var otaS=(S.ota||{})[r.n]||{};
-  if(S.ent==="device"&&(otaS.firmware||otaS.software||r.sw||blk==="fw")){var fw=blk==="fw"?er("Assigned firmware","")+er("Assigned software","")+row("Reported firmware",r.sw?q(r.sw):"—")
+  if(S.ent==="device"){var fw=blk==="fw"?otaEditRows(r)+row("Reported firmware",r.sw?q(r.sw):"—")
       :row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
     out+=sub("Firmware &amp; software","fw")+blkWrap("fw",fw)}
   pick("Assigned firmware");pick("Assigned software");
@@ -2547,22 +2547,22 @@ var overviewHRaIc=overviewH;overviewH=function(r){var h=overviewHRaIc(r);if(!h)r
 function epxDlgCss(){if(window.__epxDlg)return;window.__epxDlg=1;var add=[];
   [].forEach.call(document.styleSheets,function(sh){var rs;try{rs=sh.cssRules}catch(e){return}[].forEach.call(rs||[],function(r){if(r.selectorText&&/\.tb-root \.epx/.test(r.selectorText))add.push(r.cssText.replace(/html body \.tb-root /g,"html body .ep-dlg "))})});
   var st=document.createElement("style");st.textContent=add.join("\n");document.head.appendChild(st)}
-var dlgConnSel=dlgConn;dlgConn=function(r){epxDlgCss();dlgConnSel(r);var d=$(".ep-dlg-conn");if(!d)return;
+var dlgConnSel=dlgConn;dlgConn=function(r){epxDlgCss();var al=connProtos(r);if(al.indexOf(DLG.proto)<0)DLG.proto=al[0];if(DLG.osUi==="Docker"&&DLG.proto!=="MQTT")DLG.osUi="";DLG.os=DLG.osUi==="Docker"?"Linux":(DLG.osUi||DLG.os);dlgConnSel(r);var d=$(".ep-dlg-conn");if(!d)return;
   var tg=function(g){return '<div class="tb-toggle-header ep-credtg" data-seg>'+[].map.call(g.querySelectorAll("button"),function(b){return '<span class="tb-toggle'+(b.classList.contains("on")?' checked':'')+'" data-dlgset="'+b.getAttribute("data-dlgset")+'">'+b.textContent+'</span>'}).join("")+'</div>'};
   var b=d.querySelector(".ep-dlg-body");if(!b)return;var pg=b.querySelector(":scope>.ep-tgl"),hint=b.querySelector(":scope>.ep-dlg-hint"),os=b.querySelector(":scope>.ep-ostabs");
   var top=document.createElement("div");top.className="ep-fpanel ep-ctop";
-  top.innerHTML=(hint?hint.outerHTML:'')+'<div class="ep-cfg">'+gSelectHtml("Protocol",["HTTP","MQTT","CoAP"],DLG.proto,'data-connproto')+gSelectHtml("Operating system",["Windows","MacOS","Linux"],DLG.os,'data-connos')+'</div>';
+  top.innerHTML=(hint?hint.outerHTML:'')+'<div class="ep-cfg">'+(connProtos(r).length>1?gSelectHtml("Protocol",connProtos(r),DLG.proto,'data-connproto'):'')+gSelectHtml("Operating system",["Windows","MacOS","Linux"].concat(DLG.proto==="MQTT"?["Docker"]:[]),DLG.osUi||DLG.os,'data-connos')+'</div>';
   [pg,hint,os].forEach(function(e){e&&e.remove()});b.insertBefore(top,b.firstChild);
   d.querySelectorAll(".ep-tgl").forEach(function(g){g.outerHTML=tg(g)});
-  d.querySelectorAll(".ep-cmd").forEach(function(c){var bt=c.querySelector("[data-dlgcopy]"),cmd=bt?bt.getAttribute("data-dlgcopy"):c.textContent;
+  d.querySelectorAll(".ep-cmd").forEach(function(c){var bt=c.querySelector("[data-dlgcopy]"),cmd=connCmdFix(r,bt?bt.getAttribute("data-dlgcopy"):c.textContent);
     var w=document.createElement("div");w.innerHTML=codeBox([0,"Command",cmd.replace(/&quot;/g,'"').replace(/&amp;/g,"&"),["Shell"]],false);c.replaceWith(w.firstChild)});
   d.querySelectorAll(".ep-fpanel-t").forEach(function(t){var m=t.textContent.match(/^Step (\d+)\.\s*(.*)$/);if(!m)return;t.innerHTML='<span class="ep-sn">'+m[1]+'</span><span>'+m[2]+'</span>';t.closest(".ep-fpanel").classList.add("ep-cstep")});
 };
 DLGMAP["check connectivity"]=dlgConn;
-document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-connos]");if(!s)return;DLG.os=s.value;dlgConn(rec())});
+document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-connos]");if(!s)return;DLG.osUi=s.value;if(s.value!=="Docker")DLG.os=s.value;dlgConn(rec())});
 /* 15.12 review: protocol is a fairly static choice — a dropdown (like OS), preselected with the device's transport when the dialog opens */
 document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-connproto]");if(!s)return;DLG.proto=s.value;DLG.sec="noSec";dlgConn(rec())});
-DLGMAP["check connectivity"]=function(r){DLG.proto="MQTT";DLG.sec="noSec";dlgConn(r)};
+DLGMAP["check connectivity"]=function(r){var al=connProtos(r);DLG.proto=al.indexOf("MQTT")>=0?"MQTT":al[0];DLG.sec="noSec";DLG.osUi=userOS();DLG.os=DLG.osUi;dlgConn(r)};
 /* 15.12 review: links to other entities are outlined pills with the entity's icon (as in Edge management) — A/B: Text / Pills */
 if(!S.lkDef){S.lkchip="pill";S.lkDef=1}
 var LKIC={"Device profile":"memory","Asset profile":"category","Profile":"memory","Groups":"folder","Group":"folder","Rule chain":"account_tree","Default rule chain":"account_tree","Owner":"supervisor_account","Customer":"supervisor_account","Gateway":"router","Edge":"router","Dashboard":"dashboard","Assigned firmware":"system_update","Assigned software":"system_update"};
@@ -2615,3 +2615,74 @@ var overviewHNoDot=overviewH;overviewH=function(r){var h=overviewHNoDot(r);if(!h
 if(!S.stripDef){S.hfacts="strip";S.stripDef=1}
 var factsHTMLS=factsHTML;factsHTML=function(r){if(S.hfacts!=="strip")return factsHTMLS(r);var sv=S.hfacts;S.hfacts="on";var h=factsHTMLV(r);S.hfacts=sv;if(!h)return h;
   return h.replace('<div class="eph-facts">','<div class="eph-facts eph-fstrip">').replace(/<span class="eph-fact"><span class="k">ID<\/span>[\s\S]*?<\/span><\/span>(?=<\/div>$)/,"")};
+
+/* ===== 15.12 · platform parity pass (see claude/gap-device-page-vs-platform-2026-12-15.md) ===== */
+/* Transport comes from the device profile: "default" = HTTP + MQTT + CoAP, the rest are MQTT profiles.
+   Check connectivity offers only what the device can use: MQTT Basic → MQTT only; X.509 → MQTT / CoAP with a documentation note. */
+function devTransport(r){return r&&r.p==="default"?"DEFAULT":"MQTT"}
+function connProtos(r){var c=credOf(r),t=devTransport(r),a=t==="DEFAULT"?["HTTP","MQTT","CoAP"]:["MQTT"];if(c==="mqtt")a=a.filter(function(x){return x==="MQTT"});if(c==="x509")a=a.filter(function(x){return x!=="HTTP"});return a.length?a:["MQTT"]}
+function userOS(){var u=(navigator.userAgent||"")+(navigator.platform||"");return /Win/.test(u)?"Windows":/Mac/.test(u)?"MacOS":"Linux"}
+function mqc(r){S.mqc=S.mqc||{};var t=dlgTok(r);return S.mqc[r.n]||{c:"c-"+t.slice(0,8).toLowerCase(),u:"u-"+t.slice(8,14).toLowerCase(),p:""}}
+var dlgTokBase=dlgTok;dlgTok=function(r){return (S.tok||{})[r&&r.n]||dlgTokBase(r)};
+function connCmdFix(r,cmd){var c=credOf(r);
+  if(c==="mqtt"&&/mosquitto_pub/.test(cmd)){var m=mqc(r);cmd=cmd.replace(/-u "[^"]*"/,(m.c?'-i "'+m.c+'" ':'')+(m.u?'-u "'+m.u+'" ':'')+'-P "'+(m.p||"YOUR_PASSWORD")+'"')}
+  if(DLG.osUi==="Docker"&&/mosquitto_pub/.test(cmd))cmd="docker run --rm -it eclipse-mosquitto "+cmd.replace(/--cafile ca-root\.pem /,"");
+  if(DLG.osUi==="Docker"&&/apt-get install mosquitto-clients/.test(cmd))cmd="docker pull eclipse-mosquitto";
+  return cmd}
+/* X.509: the platform shows documentation instead of a ready command */
+var dlgConnX=dlgConn;dlgConn=function(r){dlgConnX(r);var d=$(".ep-dlg-conn");if(!d||credOf(r)!=="x509")return;var st=d.querySelectorAll(".ep-cstep")[1];if(!st)return;
+  [].slice.call(st.children).slice(1).forEach(function(e){e.remove()});var tgx=st.querySelector(".ep-credtg");if(tgx)tgx.remove();st.insertAdjacentHTML("beforeend",'<div class="ep-cdoc">'+mi("description")+'<span>This device uses an X.509 certificate. Connect over '+(DLG.proto==="CoAP"?"CoAPs":"MQTTs")+' with the device certificate — <a class="ep-link" href="https://thingsboard.io/docs/user-guide/certificates/" target="_blank" rel="noopener">see documentation</a>.</span></div>')};
+DLGMAP["check connectivity"]=(function(f){return function(r){f(r)}})(DLGMAP["check connectivity"]);
+
+/* Firmware & software: always shown (as in the platform form); one place to change it — the block's Edit with packages of the device's profile */
+function otaEditRows(r){var o=(S.ota||{})[r.n]||{},sel=function(k,lab){var cur=(S.dOta&&S.dOta[k]!=null)?S.dOta[k]:(o[k]||"");return '<div class="epd-row"><span class="epd-k">'+lab+'</span><span class="epd-v"><select class="epd-in eph-esel" data-eota="'+k+'">'+['<option value="">None</option>'].concat(OTAPK[k].map(function(x){return '<option'+(x===cur?' selected':'')+'>'+q(x)+'</option>'})).join("")+'</select></span></div>'};
+  return sel("firmware","Assigned firmware")+sel("software","Assigned software")+'<div class="epd-row eph-enote"><span class="epd-k"></span><span class="epd-v"><span class="eph-ehint">'+mi("info")+'Only packages of the “'+q(r.p||"default")+'” profile. The device gets the update the next time it connects.</span></span></div>'}
+document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-eota]");if(!s)return;S.dOta=S.dOta||{};S.dOta[s.getAttribute("data-eota")]=s.value;dEnableSave()},true);
+var menuItemsP=menuItems;menuItems=function(k){var it=menuItemsP(k);return (it||[]).filter(function(x){return !(x&&x.t&&/^Assign (firmware|software)$/.test(x.t))})};
+var overviewHOta2=overviewH;overviewH=function(r){var h=overviewHOta2(r);if(!h)return h;return h.replace(/<button class="eph-rowact"[^>]*data-ota="[^"]*"[^>]*>[\s\S]*?<\/button>/g,"")};
+
+/* Owner and groups: groups belong to the owner — changing the owner empties the groups and offers only the new owner's groups */
+function ownerGroups(o){var c={};E().rows.forEach(function(x){if((o==="Tenant"&&!x.cust)||x.cust===o)(x.gr||[]).forEach(function(g){c[g]=1})});return Object.keys(c).sort()}
+orgEditRows=function(r){var own0=r.cust||"Tenant",own=(S.dOwn&&S.dGrFor===r.n)?S.dOwn:own0,cs=["Tenant"].concat(gCustList());
+  if(S.dGrFor!==r.n){S.dGr=(r.gr||[]).slice();S.dGrFor=r.n}var gr=S.dGr||[],all=ownerGroups(own).filter(function(g){return gr.indexOf(g)<0});
+  return '<div class="epd-row"><span class="epd-k">Owner</span><span class="epd-v"><select class="epd-in eph-esel" data-eown>'+cs.map(function(c){return '<option'+(c===own?' selected':'')+'>'+q(c)+'</option>'}).join("")+'</select></span></div>'+
+    (own!==own0?'<div class="epd-row eph-enote"><span class="epd-k"></span><span class="epd-v"><span class="eph-ehint">'+mi("info")+'Groups belong to the owner. The device leaves the groups of “'+q(own0)+'”.</span></span></div>':'')+
+    '<div class="epd-row"><span class="epd-k">Groups</span><span class="epd-v"><span class="eph-gchips">'+gr.map(function(g){return '<span class="eph-gchip">'+mi("folder")+'<span>'+q(g)+'</span><button type="button" class="eph-gx" data-grm="'+q(g)+'" title="Remove from group">'+mi("close")+'</button></span>'}).join("")+
+    (all.length?'<select class="eph-gadd" data-gadd><option value="">+ Add to group</option>'+all.map(function(g){return '<option>'+q(g)+'</option>'}).join("")+'</select>':'<span class="eph-dim">No other groups of '+q(own)+'</span>')+'</span></span></div>'};
+document.addEventListener("change",function(ev){var o=ev.target.closest&&ev.target.closest("[data-eown]");if(!o)return;S.dGr=[];S.dGrFor=rec().n;S.dOwn=o.value;show();dEnableSave()},true);
+var lkOpenP=lkOpen;lkOpen=function(kind,name){if(kind!=="Owner")return lkOpenP(kind,name);try{if(ENT.customer){S.ent="customer";var e=E(),i=-1;e.rows.forEach(function(x,j){if(i<0&&x.n===name)i=j});if(i<0){e.rows.push({n:name,c:"2026-06-30 13:47:08",gr:[]});i=e.rows.length-1}S.row=i;S.sub="";if(S.screen==="list")S.screen="panel";save();show();return}}catch(e){}dlgToast("Open customer “"+name+"”")};
+
+/* Credentials: Generate for the token and MQTT Basic fields, "Client ID or user name" rule; view shows MQTT authentication with its own copy */
+credEditRow=function(r){var t=S.dCredT||credOf(r),L={token:"Access token",x509:"X.509",mqtt:"MQTT Basic"},m=mqc(r),gen=function(k){return '<button type="button" class="eph-gen" data-gen="'+k+'" title="Generate">'+mi("autorenew")+'</button>'};
+  var f=t==="token"?'<span class="eph-erow"><input class="epd-in" data-ecred="tok" value="'+q((S.dTok!=null?S.dTok:dlgTok(r)))+'">'+gen("tok")+'</span>':
+    t==="x509"?'<textarea class="epd-in eph-eta" data-ecred="pem" placeholder="Certificate in PEM format*"></textarea>':
+    '<span class="eph-ecol"><span class="eph-erow"><input class="epd-in" data-ecred="c" placeholder="Client ID" value="'+q(m.c)+'">'+gen("c")+'</span><span class="eph-erow"><input class="epd-in" data-ecred="u" placeholder="User name" value="'+q(m.u)+'">'+gen("u")+'</span><span class="eph-erow"><input class="epd-in" type="password" data-ecred="p" placeholder="Password" value="'+q(m.p)+'">'+gen("p")+'</span><span class="eph-eerr" hidden>Client ID or user name is required</span></span>';
+  return '<div class="epd-row eph-ecred"><span class="epd-k">Credentials</span><span class="epd-v"><span class="eph-ecol"><span class="tb-toggle-header ep-credtg">'+["token","x509","mqtt"].map(function(k){return '<span class="tb-toggle'+(k===t?' checked':'')+'" data-ecredt="'+k+'">'+L[k]+'</span>'}).join("")+'</span>'+f+
+    '<span class="eph-ehint">'+mi("info")+'Changing credentials disconnects the device until it uses the new ones.</span></span></span></div>'};
+function rnd(n){var a="abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789",o="";for(var i=0;i<n;i++)o+=a[Math.floor(Math.random()*a.length)];return o}
+function credValid(){var c=$('[data-ecred="c"]'),u=$('[data-ecred="u"]');if(!c||!u)return true;var ok=!!(c.value.trim()||u.value.trim()),e=$(".eph-eerr");if(e)e.hidden=ok;$$(".eph-dblk .epd-save").forEach(function(b){if(!ok)b.disabled=true});return ok}
+document.addEventListener("click",function(ev){var g=ev.target.closest&&ev.target.closest("[data-gen]");if(!g)return;ev.stopPropagation();ev.preventDefault();var k=g.getAttribute("data-gen"),i=$('[data-ecred="'+k+'"]');if(!i)return;
+  i.value=k==="tok"?rnd(20):k==="c"?"c-"+rnd(8).toLowerCase():k==="u"?"u-"+rnd(6).toLowerCase():rnd(12);dEnableSave();credValid()},true);
+document.addEventListener("input",function(ev){if(ev.target.closest&&ev.target.closest("[data-ecred]"))setTimeout(credValid,0)},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dmode="save"]');if(!b||b.disabled||S.dBlk!=="conn")return;var r=rec();if(!r)return;
+  var tk=$('[data-ecred="tok"]');if(tk){S.tok=S.tok||{};S.tok[r.n]=tk.value}
+  var c=$('[data-ecred="c"]');if(c){S.mqc=S.mqc||{};S.mqc[r.n]={c:c.value,u:$('[data-ecred="u"]').value,p:$('[data-ecred="p"]').value}}},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dmode="save"]');if(!b||b.disabled||S.dBlk!=="fw")return;var r=rec();if(!r)return;
+  S.ota=S.ota||{};var o=S.ota[r.n]=S.ota[r.n]||{};$$("[data-eota]").forEach(function(s){o[s.getAttribute("data-eota")]=s.value});setTimeout(function(){dlgToast("Firmware and software updated")},50)},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dmode="save"],[data-dmode="cancel"]');if(!b)return;setTimeout(function(){S.dOta=null;S.dTok=null},0)},true);
+var overviewHMq=overviewH;overviewH=function(r){var h=overviewHMq(r);if(S.ent!=="device"||!r||credOf(r)!=="mqtt")return h;var m=mqc(r);
+  return h.replace(/(<div class="epd-row epd-hrow eph-crrow">[\s\S]*?<span class="eph-cnv"><span>[\s\S]*?<\/span><\/span>)/,function(x){return x.replace(/<\/span>$/,'')+'<span class="eph-tok"><code>Client ID '+q(m.c)+' · User '+q(m.u)+'</code><button class="mdc-icon-button mat-mdc-icon-button eph-ic" data-copymqtt title="Copy MQTT authentication">'+mi("content_copy")+'</button></span></span>'})};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-copymqtt]");if(!b)return;ev.stopPropagation();ev.preventDefault();var m=mqc(rec());try{var pr=navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify({clientId:m.c,userName:m.u,password:m.p}));if(pr&&pr.catch)pr.catch(function(){})}catch(e){}dlgToast("MQTT authentication copied to clipboard")},true);
+/* Credentials row: show the transport the profile sets (Default = HTTP, MQTT, CoAP) */
+var overviewHTr=overviewH;overviewH=function(r){var h=overviewHTr(r);if(S.ent!=="device"||!r||r.gw||devTransport(r)!=="DEFAULT")return h;return h.replace(/(<div class="epd-row epd-hrow eph-crrow">[\s\S]*?<span class="eph-dim">)MQTT/,"$1HTTP, MQTT, CoAP")};
+
+/* Is gateway → Overwrite activity time (platform: second toggle shown only for gateways) */
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{owatSync()}catch(e){}return x}})();
+function owatSync(){var r=rec();if(!r||S.ent!=="device")return;S.owat=S.owat||{};
+  $$(".eph-dsecs").forEach(function(sec){if(sec.querySelector(".eph-owat"))return;var gw=[].filter.call(sec.querySelectorAll(".epd-row"),function(x){var k=x.querySelector(".epd-k");return k&&k.firstChild&&k.firstChild.textContent.trim()==="Is gateway"})[0];if(!gw)return;
+    var ed=!!gw.closest(".eph-dblk"),on=!!S.owat[r.n],row=document.createElement("div");row.className="epd-row eph-owat";
+    row.innerHTML='<span class="epd-k">Overwrite activity time<span class="eph-help" tabindex="0" role="img" aria-label="Overwrite activity time" data-tip="When on, the gateway’s activity time is updated by the activity of the devices connected through it.">'+mi("help_outline")+'</span></span><span class="epd-v">'+(ed?swHtml("",on).replace(' dis"','"'):(on?"Yes":"No"))+'</span>';
+    gw.insertAdjacentElement("afterend",row);var isGw=function(){var s=gw.querySelector(".mdc-switch");return s?s.getAttribute("aria-checked")==="true":!!r.gw};row.style.display=isGw()?"":"none"})}
+document.addEventListener("click",function(ev){if(!(ev.target.closest&&ev.target.closest(".eph-dblk .mdc-switch")))return;setTimeout(function(){$$(".eph-dblk").forEach(function(b){var o=b.querySelector(".eph-owat");if(!o)return;var gw=o.previousElementSibling,s=gw&&gw.querySelector(".mdc-switch");o.style.display=s&&s.getAttribute("aria-checked")==="true"?"":"none"})},0)});
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dmode="save"]');if(!b||b.disabled||S.dBlk!=="general")return;var r=rec(),blk=$(".eph-dblk");if(!r||!blk)return;
+  var o=blk.querySelector(".eph-owat .mdc-switch"),gwr=o&&o.closest(".eph-owat").previousElementSibling,g=gwr&&gwr.querySelector(".mdc-switch");if(g)r.gw=g.getAttribute("aria-checked")==="true"?1:0;if(o){S.owat=S.owat||{};S.owat[r.n]=r.gw&&o.getAttribute("aria-checked")==="true"}},true);
