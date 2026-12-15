@@ -3368,3 +3368,19 @@ html body .tb-root .eph-psecs textarea.eph-eta{flex:1;width:100%;box-sizing:bord
 .ep-dlg-pq .ep-pqinfo{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:6px;background:#f5f6f7;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.76);margin-bottom:12px}
 .ep-dlg-pq .ep-pqinfo .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54);flex:none}
 .ep-dlg-pq .ep-pqinfo code{display:block;margin-top:4px;font:400 11px/16px "Roboto Mono",monospace;color:rgba(0,0,0,.54)}
+/* 15.12 · profile page: General details in the left column, everything else on the right; devices as a plain list */
+html body .tb-root #epPage .eph-pg.eph-pgp{grid-template-columns:minmax(340px,420px) minmax(0,1fr)!important}
+html body .tb-root #epPage .eph-pg.eph-pgp>.eph-pgtop{grid-column:1/-1}
+html body .tb-root #epPage .eph-pg.eph-pgp>.eph-pgtop .eph-qacts{padding:0!important;margin:0!important}
+html body .tb-root #epPage .eph-pg.eph-pgp>.eph-side{order:0!important}
+html body .tb-root #epPage .eph-pgp .eph-p2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+html body .tb-root #epPage .eph-pgp .eph-p2>.epd-sec{border:1px solid #e0e0e0!important;box-shadow:none!important;border-radius:12px!important;overflow:hidden;margin:0!important;background:#fff}
+@media (max-width:1180px){html body .tb-root #epPage .eph-pg.eph-pgp{grid-template-columns:1fr!important}html body .tb-root #epPage .eph-pgp .eph-p2{grid-template-columns:1fr}}
+html body .tb-root .eph-pdevs .epd-row.eph-pdev{display:flex!important;align-items:center;gap:12px;min-height:44px;padding-top:6px;padding-bottom:6px}
+html body .tb-root .eph-pdevs .eph-pdev .eph-lkp{min-width:0;max-width:calc(100% - 110px)}
+html body .tb-root .eph-pdevs .eph-pdev .eph-lkp .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .tb-root .eph-pdevs .eph-pcount{margin-left:8px;font:500 12px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);background:rgba(0,0,0,.06);border-radius:10px;padding:0 8px}
+html body .tb-root .eph-pdevs .eph-pdevmore,html body .tb-root .eph-pdevs .eph-pdevnone{display:flex!important;min-height:40px;align-items:center}
+html body .tb-root .eph-facts:empty{display:none!important} /* 15.12 review: nothing to show — no strip */
+html body .tb-root .eph-pdevs .eph-pcount{color:rgba(0,0,0,.6)!important;background:rgba(0,0,0,.06)!important}
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable :is(mat-cell,mat-header-cell).mat-column-st{display:none!important}

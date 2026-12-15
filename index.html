@@ -11947,6 +11947,22 @@ html body .tb-root .eph-psecs textarea.eph-eta{flex:1;width:100%;box-sizing:bord
 .ep-dlg-pq .ep-pqinfo{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:6px;background:#f5f6f7;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.76);margin-bottom:12px}
 .ep-dlg-pq .ep-pqinfo .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54);flex:none}
 .ep-dlg-pq .ep-pqinfo code{display:block;margin-top:4px;font:400 11px/16px "Roboto Mono",monospace;color:rgba(0,0,0,.54)}
+/* 15.12 · profile page: General details in the left column, everything else on the right; devices as a plain list */
+html body .tb-root #epPage .eph-pg.eph-pgp{grid-template-columns:minmax(340px,420px) minmax(0,1fr)!important}
+html body .tb-root #epPage .eph-pg.eph-pgp>.eph-pgtop{grid-column:1/-1}
+html body .tb-root #epPage .eph-pg.eph-pgp>.eph-pgtop .eph-qacts{padding:0!important;margin:0!important}
+html body .tb-root #epPage .eph-pg.eph-pgp>.eph-side{order:0!important}
+html body .tb-root #epPage .eph-pgp .eph-p2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+html body .tb-root #epPage .eph-pgp .eph-p2>.epd-sec{border:1px solid #e0e0e0!important;box-shadow:none!important;border-radius:12px!important;overflow:hidden;margin:0!important;background:#fff}
+@media (max-width:1180px){html body .tb-root #epPage .eph-pg.eph-pgp{grid-template-columns:1fr!important}html body .tb-root #epPage .eph-pgp .eph-p2{grid-template-columns:1fr}}
+html body .tb-root .eph-pdevs .epd-row.eph-pdev{display:flex!important;align-items:center;gap:12px;min-height:44px;padding-top:6px;padding-bottom:6px}
+html body .tb-root .eph-pdevs .eph-pdev .eph-lkp{min-width:0;max-width:calc(100% - 110px)}
+html body .tb-root .eph-pdevs .eph-pdev .eph-lkp .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .tb-root .eph-pdevs .eph-pcount{margin-left:8px;font:500 12px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);background:rgba(0,0,0,.06);border-radius:10px;padding:0 8px}
+html body .tb-root .eph-pdevs .eph-pdevmore,html body .tb-root .eph-pdevs .eph-pdevnone{display:flex!important;min-height:40px;align-items:center}
+html body .tb-root .eph-facts:empty{display:none!important} /* 15.12 review: nothing to show — no strip */
+html body .tb-root .eph-pdevs .eph-pcount{color:rgba(0,0,0,.6)!important;background:rgba(0,0,0,.06)!important}
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable :is(mat-cell,mat-header-cell).mat-column-st{display:none!important}
 </style>
 </head>
 <body>
@@ -15639,8 +15655,8 @@ function pPill(ic,t){return '<a class="ep-link eph-lkp">'+mi(ic)+'<span class="t
 function pDim(t){return '<span class="eph-dim">'+t+'</span>'}
 function pSel(attr,opts,cur){return '<select class="epd-in eph-esel" '+attr+'>'+opts.map(function(o){var v=o[0],l=o[1]||o[0];return '<option value="'+q(v)+'"'+(v===cur?' selected':'')+'>'+q(l)+'</option>'}).join("")+'</select>'}
 function pQueueView(k){var i=qInfo(k);return '<span class="eph-qv"><span class="'+(k==="Main"?"eph-q":"eph-qchip")+'">'+(k==="Main"?"":mi(k==="HighPriority"?"priority_high":k==="LowPriority"?"low_priority":"format_list_numbered"))+k+'</span><small>'+i[2]+'</small></span>'}
-function pQueueEdit(cur,n){return '<div class="eph-qlist" role="radiogroup">'+QS.map(function(x){return '<label class="eph-qopt'+(x[0]===cur?' on':'')+(x[0]==="LowPriority"?' dep':'')+'" data-pq="'+x[0]+'" role="radio" aria-checked="'+(x[0]===cur)+'"><span class="rd"></span><span class="tx"><b>'+x[0]+(x[0]==="Main"?'<em>Default</em>':x[0]==="LowPriority"?'<em class="dep">Deprecated</em>':'')+'</b><span class="d">'+x[2]+'</span><code>'+x[1]+'</code></span></label>'}).join("")+
-  '<div class="eph-qnote">'+mi("devices_other")+'<span>The queue applies to all <b>'+n+'</b> '+(n===1?"device":"devices")+' of this profile.</span></div>'+
+function pQueueEdit(cur,n,ty){ty=ty||"device";return '<div class="eph-qlist" role="radiogroup">'+QS.map(function(x){return '<label class="eph-qopt'+(x[0]===cur?' on':'')+(x[0]==="LowPriority"?' dep':'')+'" data-pq="'+x[0]+'" role="radio" aria-checked="'+(x[0]===cur)+'"><span class="rd"></span><span class="tx"><b>'+x[0]+(x[0]==="Main"?'<em>Default</em>':x[0]==="LowPriority"?'<em class="dep">Deprecated</em>':'')+'</b><span class="d">'+x[2]+'</span><code>'+x[1]+'</code></span></label>'}).join("")+
+  '<div class="eph-qnote">'+mi("devices_other")+'<span>The queue applies to all <b>'+n+'</b> '+ty+(n===1?"":"s")+' of this profile.</span></div>'+
   '<div class="eph-qnote">'+mi("info")+'<span>New queues can’t be created here. A system administrator adds them on the Queues page; a tenant gets its own queues when its tenant profile uses isolated rule engine queues.</span></div></div>'}
 var overviewHProfPg=overviewH;overviewH=function(r){var h=overviewHProfPg(r);if(!h||!r||S.dvar!=="sections"||(S.ent!=="deviceProfile"&&S.ent!=="assetProfile"))return h;
   var dev=S.ent==="deviceProfile",ty=dev?"device":"asset",n=r.n,c=profCfg(n),use=profUse(r),blk=(S.dEdit===0&&/^p(gen|proc|fw|mob)$/.test(S.dBlk||""))?S.dBlk:"";
@@ -15658,16 +15674,30 @@ var overviewHProfPg=overviewH;overviewH=function(r){var h=overviewHProfPg(r);if(
       pRow("Default profile",r.def?'Yes '+pDim("· used for new "+ty+"s with no profile specified"):"No")+pRow(dev?"Device profile image":"Asset profile image",pDim("No image"))+
       pRow(dev?"Devices":"Assets",'<span class="eph-cnv"><span><b>'+use+'</b> '+pDim("use this profile")+'</span></span>'+(use?'<button class="eph-rowact" data-pview title="Show these '+ty+'s in the list">'+mi("filter_list")+'View '+ty+'s</button>':''));
   var proc=blk==="pproc"?pRow("Default rule chain",pSel('data-pe="rc"',[["","Root Rule Chain (tenant root)"]].concat(PRC.map(function(x){return [x]})),rc),"Processes the messages of this profile’s "+ty+"s. Leave the tenant root to use the Root Rule Chain.")+
-      (dev?pRow("Queue",pQueueEdit(S.dPq||qk,use),"","eph-ptop eph-pqrow")+pRow("Default edge rule chain",pSel('data-pe="erc"',[["","None"]].concat(PERC.map(function(x){return [x]})),erc),"Used on edge as rule chain to process incoming data for devices of this device profile"):'')
+      pRow("Queue",pQueueEdit(S.dPq||qk,use,ty),"","eph-ptop eph-pqrow")+pRow("Default edge rule chain",pSel('data-pe="erc"',[["","None"]].concat(PERC.map(function(x){return [x]})),erc),"Used on edge as rule chain to process incoming data for "+ty+"s of this "+ty+" profile")
     :pRow("Default rule chain",rc?pPill("account_tree",rc):pPill("account_tree","Root Rule Chain")+pDim("tenant root, nothing set in the profile"),"Processes the messages of this profile’s "+ty+"s.")+
-      (dev?pRow("Queue",pQueueView(qk),qInfo(qk)[1],"eph-ptop")+pRow("Default edge rule chain",erc?pPill("account_tree",erc):pDim("—"),"Used on edge as rule chain to process incoming data for devices of this device profile"):'');
+      pRow("Queue",pQueueView(qk),qInfo(qk)[1],"eph-ptop")+pRow("Default edge rule chain",erc?pPill("account_tree",erc):pDim("—"),"Used on edge as rule chain to process incoming data for "+ty+"s of this "+ty+" profile");
   var fws=blk==="pfw"?pRow("Assigned firmware",pSel('data-pe="fw"',[["","None"]].concat(OTAPK.firmware.map(function(x){return [x]})),fw),"Choose firmware that will be distributed to the devices")+pRow("Assigned software",pSel('data-pe="sw"',[["","None"]].concat(OTAPK.software.map(function(x){return [x]})),sw),"Choose software that will be distributed to the devices")
     :pRow("Assigned firmware",fw?q(fw):pDim("None assigned"),"Firmware that will be distributed to the devices of this profile")+pRow("Assigned software",sw?q(sw):pDim("None assigned"),"Software that will be distributed to the devices of this profile");
-  var mob=blk==="pmob"?pRow("Mobile dashboard",pSel('data-pe="dash"',[["","None"]].concat(PDASH.map(function(x){return [x]})),dash),"Used by mobile application as a device details dashboard")
-    :pRow("Mobile dashboard",dash?pPill("dashboard",dash):pDim("—"),"Used by mobile application as a device details dashboard");
-  var out=sub("General details","pgen",1)+wrap("pgen",gen)+sub("Processing","pproc")+wrap("pproc",proc)+(dev?sub("Firmware &amp; software","pfw")+wrap("pfw",fws)+sub("Mobile app","pmob")+wrap("pmob",mob):'');
-  var res=h.slice(0,i)+'<div class="epd-sec eph-dsecs eph-psecs'+(blk?' eph-bedit-on':'')+'">'+out+'</div>';
-  return res+(e2>0?h.slice(e,j)+h.slice(e2):h.slice(e))};
+  var mob=blk==="pmob"?pRow("Mobile dashboard",pSel('data-pe="dash"',[["","None"]].concat(PDASH.map(function(x){return [x]})),dash),"Used by mobile application as "+(dev?"a device":"an asset")+" details dashboard")
+    :pRow("Mobile dashboard",dash?pPill("dashboard",dash):pDim("—"),"Used by mobile application as "+(dev?"a device":"an asset")+" details dashboard");
+  /* asset profiles have Queue, edge rule chain and Mobile dashboard too (asset-profile.component); only firmware is device-only */
+  var us=(((dev?ENT.device:ENT.asset)||{}).rows||[]).filter(function(x){return x.p===n}),MAXD=8;
+  var list='<div class="epd-sec eph-row eph-pdevs"><div class="epd-sech"><span>'+(dev?"Devices":"Assets")+' with this profile</span><span class="eph-pcount">'+us.length+'</span><span class="flex-1"></span>'+(us.length?'<button class="mdc-button epd-edit eph-subla" data-pview title="Open the list filtered by this profile"><span class="mdc-button__label">View all</span>'+mi("chevron_right")+'</button>':'')+'</div>'+
+    (us.length?us.slice(0,MAXD).map(function(d){return '<div class="epd-row eph-pdev"><a class="ep-link eph-lkp" data-pdev="'+q(d.n)+'" title="Open '+ty+'">'+mi(dev?"devices_other":"domain")+'<span class="t">'+q(d.n)+'</span></a><span class="flex-1"></span>'+(dev?hSt(d.st!==0):(d.t?'<span class="eph-dim">'+q(d.t)+'</span>':''))+'</div>'}).join("")+(us.length>MAXD?'<div class="epd-row eph-pdevmore"><span class="eph-dim">'+(us.length-MAXD)+' more</span></div>':'')
+      :'<div class="epd-row eph-pdevnone"><span class="eph-dim">No '+ty+'s use this profile yet</span></div>')+'</div>';
+  var cut=function(x,a2){if(a2<0)return x;var b2=blockEnd(x,a2);return b2<0?x:x.slice(0,a2)+x.slice(b2)};
+  if(S.screen==="page"){var qa=h.indexOf('<div class="eph-qacts'),qacts=qa>=0?h.slice(qa,blockEnd(h,qa)):"",C=function(inner){return '<div class="epd-sec eph-dsecs eph-psecs eph-pcard'+(blk?' eph-bedit-on':'')+'">'+inner+'</div>'};
+    return '<div class="eph-pg eph-pgp">'+(qacts?'<div class="eph-pgtop">'+qacts+'</div>':'')+'<aside class="eph-side"><div class="epd-sec eph-dsecs eph-psecs'+(blk?' eph-bedit-on':'')+'">'+sub("General details","pgen",1)+wrap("pgen",gen)+'</div></aside>'+
+      '<div class="eph-main">'+C(sub("Processing","pproc",1)+wrap("pproc",proc))+(dev?'<div class="eph-p2">'+C(sub("Firmware &amp; software","pfw",1)+wrap("pfw",fws))+C(sub("Mobile app","pmob",1)+wrap("pmob",mob))+'</div>':C(sub("Mobile app","pmob",1)+wrap("pmob",mob)))+list+'</div></div>'}
+  var out=sub("General details","pgen",1)+wrap("pgen",gen)+sub("Processing","pproc")+wrap("pproc",proc)+(dev?sub("Firmware &amp; software","pfw")+wrap("pfw",fws):'')+sub("Mobile app","pmob")+wrap("pmob",mob);
+  var tail=e2>0?h.slice(e,j)+h.slice(e2):h.slice(e);
+  var pi=tail.indexOf("eph-pinh");if(pi>=0)tail=cut(tail,tail.lastIndexOf('<div class="epd-sec',pi));
+  var fi;while((fi=tail.indexOf('<div class="epd-sec eph-favcard'))>=0){var t2=cut(tail,fi);if(t2===tail)break;tail=t2} /* 15.12 review: no timeline on a profile — a plain list of its devices */
+  tail=dropSec(tail,"(Devices|Assets) with this profile");
+  return h.slice(0,i)+'<div class="epd-sec eph-dsecs eph-psecs'+(blk?' eph-bedit-on':'')+'">'+out+'</div>'+list+tail};
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("[data-pdev]");if(!a)return;ev.stopPropagation();ev.preventDefault();var n=a.getAttribute("data-pdev"),ent=S.ent==="deviceProfile"?"device":"asset",rows=(ENT[ent]||{}).rows||[],i=-1;rows.forEach(function(x,k){if(i<0&&x.n===n)i=k});if(i<0)return;
+  S.ent=ent;S.row=i;S.sub="";S.gtab="";S.dEdit=false;S.dBlk="";if(S.screen==="list")S.screen="panel";save();show()},true);
 /* queue option, selects, inputs → Save turns on */
 document.addEventListener("click",function(ev){var o=ev.target.closest&&ev.target.closest(".eph-qopt");if(o){ev.stopPropagation();S.dPq=o.getAttribute("data-pq");$$(".eph-qopt").forEach(function(x){var on=x===o;x.classList.toggle("on",on);x.setAttribute("aria-checked",on)});dEnableSave();return}
   var v=ev.target.closest&&ev.target.closest("[data-pview]");if(v){ev.stopPropagation();ev.preventDefault();var n=rec().n,dev=S.ent==="deviceProfile";S.ent=dev?"device":"asset";S.fprof=n;S.fprofEnt=S.ent;S.fstate="";S.grp="";S.own="";S.screen="list";S.dEdit=false;S.dBlk="";save();show();dlgToast("Filtered by profile “"+n+"”");return}
@@ -15683,14 +15713,14 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
   if(b.getAttribute("data-dmode")==="cancel"){S.dPq="";S.dTr=null;S.dProv=null;return}
   if(b.disabled)return;var r=rec(),n=r.n,k=S.dBlk;S.prof=S.prof||{};
   if(k==="ptr"||k==="pprov"){ev.stopImmediatePropagation();ev.preventDefault();profTabApply(r,k);return}
-  if(k==="pproc"&&S.ent==="deviceProfile"){var use=profUse(r),oq=profQ(n),nq=S.dPq||oq,orc=profRC(n),x=$('[data-pe="rc"]'),nrc=x?x.value:orc,chg=[];
+  if(k==="pproc"){var use=profUse(r),tyw=S.ent==="deviceProfile"?"device":"asset",oq=profQ(n),nq=S.dPq||oq,orc=profRC(n),x=$('[data-pe="rc"]'),nrc=x?x.value:orc,chg=[];
     if(nq!==oq)chg.push('queue: <b>'+oq+'</b> → <b>'+nq+'</b>');if(nrc!==orc)chg.push('rule chain: <b>'+q(orc||"Root Rule Chain")+'</b> → <b>'+q(nrc||"Root Rule Chain")+'</b>');
     if(chg.length&&use){ev.stopImmediatePropagation();ev.preventDefault();window.__pq={n:n,erc:($('[data-pe="erc"]')||{}).value,rc:nrc,q:nq};
-      dlgOpen("Change processing for "+use+" "+(use===1?"device":"devices")+"?",'<div class="ep-dlg-x2">All devices of the profile <b>'+q(n)+'</b> are affected:</div><ul class="ep-pqchg">'+chg.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul>'+
+      dlgOpen("Change processing for "+use+" "+tyw+(use===1?"":"s")+"?",'<div class="ep-dlg-x2">All '+tyw+'s of the profile <b>'+q(n)+'</b> are affected:</div><ul class="ep-pqchg">'+chg.map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul>'+
         (nq!==oq?'<div class="ep-pqinfo">'+mi("info")+'<span><b>'+nq+'</b> — '+qInfo(nq)[2]+'<code>'+qInfo(nq)[1]+'</code></span></div>':'')+
-        '<div class="ep-dlg-x2">This is a profile setting — it can’t be different for a single device.</div>',dlgBtn("Cancel","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="pqgo"><span class="mdc-button__label">'+(nq!==oq?"Change queue":"Change rule chain")+'</span></button>',"ep-dlg-small ep-dlg-pq");return}}
+        '<div class="ep-dlg-x2">This is a profile setting — it can’t be different for a single '+tyw+'.</div>',dlgBtn("Cancel","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="pqgo"><span class="mdc-button__label">'+(nq!==oq?"Change queue":"Change rule chain")+'</span></button>',"ep-dlg-small ep-dlg-pq");return}}
   profApply(n,k);setTimeout(function(){dlgToast((S.ent==="deviceProfile"?"Device":"Asset")+" profile saved")},50);S.dPq=""},true);
-document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="pqgo"]');if(!b)return;ev.stopPropagation();ev.preventDefault();var w=window.__pq;if(!w)return;S.prof=S.prof||{};var c=S.prof[w.n]=S.prof[w.n]||{};c.q=w.q;c.rc=w.rc;if(w.erc!=null)c.erc=w.erc;dlgClose();profDone("Processing updated for the profile’s devices")},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="pqgo"]');if(!b)return;ev.stopPropagation();ev.preventDefault();var w=window.__pq;if(!w)return;S.prof=S.prof||{};var c=S.prof[w.n]=S.prof[w.n]||{};c.q=w.q;c.rc=w.rc;if(w.erc!=null)c.erc=w.erc;dlgClose();profDone("Processing updated for the whole profile")},true);
 /* leaving a tab ends any inline edit */
 window.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#egDrawer .mdc-tab,#epPage .mdc-tab,.eg-pagecard .mdc-tab");if(t&&typeof S.dEdit==="number"&&/^p/.test(S.dBlk||"")){S.dEdit=false;S.dBlk="";S.dPq="";S.dTr=null;S.dProv=null}},true);
 
@@ -15723,6 +15753,12 @@ document.addEventListener("change",function(ev){var t=ev.target;if(!t.closest||!
 document.addEventListener("input",function(ev){if(ev.target.closest&&ev.target.closest(".eph-psecs .eph-dblk"))dEnableSave()},true);
 document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".eph-psecs .eph-dblk .eph-pck");if(!c)return;var i=c.querySelector(".mat-icon");if(i){i.textContent=i.textContent.trim()==="check_box"?"check_box_outline_blank":"check_box";dEnableSave()}},true);
 
+/* 15.12 review, global rule: an opened entity takes 2/3 of the work area, the list keeps 1/3 (drag the splitter to change, double-click to return) */
+if(!S.dw23Def){S.splitW=0;S.dw23Def=1}
+/* with the list at 1/3 next to the groups tree the Name column must stay readable: under 344px the State column steps aside */
+(function(){var ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(function(es){var w=es[es.length-1].contentRect.width,rt=document.querySelector(".tb-root");if(rt&&w)rt.classList.toggle("ep-lnarrow",w<344)}):null;
+  if(!ro)return;var sh=show;show=function(){var x=sh.apply(this,arguments);try{ro.disconnect();var t=document.querySelector("#egTable");if(t)ro.observe(t)}catch(e){}return x};try{var t0=document.querySelector("#egTable");if(t0)ro.observe(t0)}catch(e){}})();
+
 
 /* ================================================================
    ROUTING
@@ -15749,10 +15785,11 @@ function fitLayout(){var root=$(".tb-root");if(!root)return;
   var aiEl=$("#epAi");if(aiEl)aiEl.classList.toggle("ep-aipover",over);
   var main=avail-(docked&&!over?(window.aiW?aiW():364):0);
   var grp=hasGroups()&&/^(col|tree)$/.test(S.gview||"col");
-  var need=function(gw,lmin){return 8+(gw?gw+4:0)+lmin+(panel?4+DRAWERMIN:0)+8};
+  var PW23=panel&&!S.splitW?Math.max(DRAWERMIN,Math.floor(main*2/3)):DRAWERMIN; /* 15.12: an opened entity takes 2/3 by default */
+  var need=function(gw,lmin,pw){return 8+(gw?gw+4:0)+lmin+(panel?4+(pw||DRAWERMIN):0)+8};
   var gauto=grp&&need(72,360)>main,flip=gauto!==GAUTO;GAUTO=gauto;
-  var col=grp&&!gauto,auto=col&&!S.gcol&&need(220,LISTMIN)>main;root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",col&&(!!S.gcol||auto));
-  var gw=col?(railOn()?72:220):0,lmin=need(gw,LISTMIN)>main?360:LISTMIN;if(need(gw,lmin)>main)lmin=Math.max(240,Math.floor(lmin-(need(gw,lmin)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin;
+  var col=grp&&!gauto,auto=col&&!S.gcol&&need(220,LISTMIN,(S.gview||"col")==="col"?PW23:0)>main; /* 15.12: with an entity open at 2/3 the groups column folds to the rail (not the tree — it has no rail) */root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",col&&(!!S.gcol||auto));
+  var gw=col?(railOn()?72:220):0,lmin=need(gw,LISTMIN,PW23)>main?360:LISTMIN;if(need(gw,lmin,PW23)>main)lmin=Math.max(240,Math.floor(lmin-(need(gw,lmin,PW23)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin;
   root.classList.toggle("ep-pfull",panel&&need(0,360)>main);
   if(flip&&!fitLayout.busy){fitLayout.busy=1;setTimeout(function(){try{show()}finally{fitLayout.busy=0}},0)}}
 var LISTMIN_EFF=420;
@@ -15770,7 +15807,7 @@ function checkFit(){var sp=$("#epSplitter");if(!sp)return;var tg=fitTarget(),b=$
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-fitbtn");if(!b)return;ev.stopPropagation();ev.preventDefault();var tg=fitTarget();if(!tg)return;S.splitW=tg;save();setDW(tg+"px");setTimeout(function(){fitTabs();checkFit()},480)},true);
 document.addEventListener("pointerdown",function(ev){if(ev.target.closest&&ev.target.closest(".ep-fitbtn"))ev.stopPropagation()},true);
 addEventListener("resize",schedFit);
-window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"100%");else fitLayout();schedFit()};
+window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"66.667%");else fitLayout();schedFit()};
 addEventListener("resize",function(){clearTimeout(window.__epRL);window.__epRL=setTimeout(function(){epRelayout();navAutoLater()},60)});
 /* the widest the docked assistant may get without squeezing the list / panel below their minimums */
 window.epAiMax=function(){return Math.max(320,Math.min(720,Math.round(availW()-minContent())))};
@@ -15803,7 +15840,7 @@ window.epGoList=function(){S.edit="0";go("list")};
   sp.addEventListener("pointerdown",function(ev){var wa=$(".tb-workarea").getBoundingClientRect();st={r:wa.right};sp.setPointerCapture(ev.pointerId);$(".tb-root").classList.add("ep-resizing");ev.preventDefault()});
   sp.addEventListener("pointermove",function(ev){if(!st)return;var wa=$(".tb-workarea").getBoundingClientRect(),w=Math.round(Math.max(DRAWERMIN,Math.min(wa.width-(listLeft()+LISTMIN_EFF+4),st.r-ev.clientX)));S.splitW=w;setDW(w+"px")});
   sp.addEventListener("pointerup",function(){if(!st)return;st=null;$(".tb-root").classList.remove("ep-resizing");save();fitTabs();schedFit()});
-  sp.addEventListener("dblclick",function(){S.splitW=0;save();setDW("100%");setTimeout(fitTabs,400)})})();
+  sp.addEventListener("dblclick",function(){S.splitW=0;save();setDW("66.667%");setTimeout(fitTabs,400)})})();
 
 /* tab strip arrows (mat-tab-header pagination): scroll by 3/4 of the visible width */
 function syncArrows(){$$(".eg-tabsbar").forEach(function(b){var n=b.querySelector("nav"),a=b.querySelectorAll(".eg-tabarrow");if(!n)return;

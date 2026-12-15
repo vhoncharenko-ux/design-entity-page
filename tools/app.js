@@ -297,10 +297,11 @@ function fitLayout(){var root=$(".tb-root");if(!root)return;
   var aiEl=$("#epAi");if(aiEl)aiEl.classList.toggle("ep-aipover",over);
   var main=avail-(docked&&!over?(window.aiW?aiW():364):0);
   var grp=hasGroups()&&/^(col|tree)$/.test(S.gview||"col");
-  var need=function(gw,lmin){return 8+(gw?gw+4:0)+lmin+(panel?4+DRAWERMIN:0)+8};
+  var PW23=panel&&!S.splitW?Math.max(DRAWERMIN,Math.floor(main*2/3)):DRAWERMIN; /* 15.12: an opened entity takes 2/3 by default */
+  var need=function(gw,lmin,pw){return 8+(gw?gw+4:0)+lmin+(panel?4+(pw||DRAWERMIN):0)+8};
   var gauto=grp&&need(72,360)>main,flip=gauto!==GAUTO;GAUTO=gauto;
-  var col=grp&&!gauto,auto=col&&!S.gcol&&need(220,LISTMIN)>main;root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",col&&(!!S.gcol||auto));
-  var gw=col?(railOn()?72:220):0,lmin=need(gw,LISTMIN)>main?360:LISTMIN;if(need(gw,lmin)>main)lmin=Math.max(240,Math.floor(lmin-(need(gw,lmin)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin;
+  var col=grp&&!gauto,auto=col&&!S.gcol&&need(220,LISTMIN,(S.gview||"col")==="col"?PW23:0)>main; /* 15.12: with an entity open at 2/3 the groups column folds to the rail (not the tree — it has no rail) */root.classList.toggle("ep-gauto",auto);root.classList.toggle("ep-gcol",col&&(!!S.gcol||auto));
+  var gw=col?(railOn()?72:220):0,lmin=need(gw,LISTMIN,PW23)>main?360:LISTMIN;if(need(gw,lmin,PW23)>main)lmin=Math.max(240,Math.floor(lmin-(need(gw,lmin,PW23)-main)));root.style.setProperty("--ep-lmin",lmin+"px");LISTMIN_EFF=lmin;
   root.classList.toggle("ep-pfull",panel&&need(0,360)>main);
   if(flip&&!fitLayout.busy){fitLayout.busy=1;setTimeout(function(){try{show()}finally{fitLayout.busy=0}},0)}}
 var LISTMIN_EFF=420;
@@ -318,7 +319,7 @@ function checkFit(){var sp=$("#epSplitter");if(!sp)return;var tg=fitTarget(),b=$
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-fitbtn");if(!b)return;ev.stopPropagation();ev.preventDefault();var tg=fitTarget();if(!tg)return;S.splitW=tg;save();setDW(tg+"px");setTimeout(function(){fitTabs();checkFit()},480)},true);
 document.addEventListener("pointerdown",function(ev){if(ev.target.closest&&ev.target.closest(".ep-fitbtn"))ev.stopPropagation()},true);
 addEventListener("resize",schedFit);
-window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"100%");else fitLayout();schedFit()};
+window.epRelayout=function(){if(S.screen==="panel"&&NEW())setDW(PGLIST()?"calc(100% - 416px)":S.splitW?S.splitW+"px":"66.667%");else fitLayout();schedFit()};
 addEventListener("resize",function(){clearTimeout(window.__epRL);window.__epRL=setTimeout(function(){epRelayout();navAutoLater()},60)});
 /* the widest the docked assistant may get without squeezing the list / panel below their minimums */
 window.epAiMax=function(){return Math.max(320,Math.min(720,Math.round(availW()-minContent())))};
@@ -351,7 +352,7 @@ window.epGoList=function(){S.edit="0";go("list")};
   sp.addEventListener("pointerdown",function(ev){var wa=$(".tb-workarea").getBoundingClientRect();st={r:wa.right};sp.setPointerCapture(ev.pointerId);$(".tb-root").classList.add("ep-resizing");ev.preventDefault()});
   sp.addEventListener("pointermove",function(ev){if(!st)return;var wa=$(".tb-workarea").getBoundingClientRect(),w=Math.round(Math.max(DRAWERMIN,Math.min(wa.width-(listLeft()+LISTMIN_EFF+4),st.r-ev.clientX)));S.splitW=w;setDW(w+"px")});
   sp.addEventListener("pointerup",function(){if(!st)return;st=null;$(".tb-root").classList.remove("ep-resizing");save();fitTabs();schedFit()});
-  sp.addEventListener("dblclick",function(){S.splitW=0;save();setDW("100%");setTimeout(fitTabs,400)})})();
+  sp.addEventListener("dblclick",function(){S.splitW=0;save();setDW("66.667%");setTimeout(fitTabs,400)})})();
 
 /* tab strip arrows (mat-tab-header pagination): scroll by 3/4 of the visible width */
 function syncArrows(){$$(".eg-tabsbar").forEach(function(b){var n=b.querySelector("nav"),a=b.querySelectorAll(".eg-tabarrow");if(!n)return;
