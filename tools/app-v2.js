@@ -2406,3 +2406,6 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   if(k==="close"){GD.rel=null;return}
   if(k!=="reladdgo")return;ev.stopPropagation();ev.preventDefault();var d=GD.rel,r=rec();if(!d.ent)return;S.relx=S.relx||{};var key=S.ent+"|"+r.n;(S.relx[key]=S.relx[key]||[]).push([d.dir,d.type,d.et,d.ent]);
   GD.rel=null;dlgClose();save();show();dlgToast((d.dir==="up"?"Parent":"Child")+" “"+d.ent+"” added")},true);
+/* 14.12 review: the header says it is a gateway — a "Gateway" tag next to the state */
+var statusChipGw=statusChip;statusChip=function(r){var h=statusChipGw(r);if(S.ent!=="device"||!r||!r.gw)return h;
+  return h+'<span class="eph-gwchip" title="Gateway: other devices connect through it">'+mi("router")+'Gateway</span>'};
