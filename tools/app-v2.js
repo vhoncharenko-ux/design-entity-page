@@ -2469,8 +2469,9 @@ var overviewHSec=overviewH;overviewH=function(r){if(S.dvar!=="sections"||!r||["d
   var hdr=hd[0].replace(/<span>Details<\/span>/,"<span>General details</span>").replace(/<button[^>]*data-dmode="edit"[\s\S]*?<\/button>/,blk?'':edb("general"));
   if(isG)hdr=hdr.replace(/<span class="flex-1"><\/span>/,'<span class="flex-1"></span><span class="eph-bmode">'+mi("edit")+'Edit mode</span>');
   var out=hdr+blkWrap("general",gen);
-  if(S.ent==="device")out+=sub("Connection")+pick("Connectivity")+pick("Credentials");
-  out+=sub("Organization",S.ent==="device"?"org":"")+pick("Owner")+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>');
+  if(S.ent==="device"){var cnV=pick("Connectivity"),crV=pick("Credentials");out+=sub("Connection","conn")+(blk==="conn"?blkWrap("conn",cnV+credEditRow(r)):cnV+crV)}
+  var ownV=pick("Owner");out+=sub("Organization","org")+(blk==="org"?blkWrap("org",orgEditRows(r)):ownV+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>'));
+  out=out.replace(/<button class="eph-rowact"[^>]*data-act="(Manage owner and groups|Manage credentials)"[^>]*>[\s\S]*?<\/button>/g,""); /* review: edited inline from the block's Edit */
   var otaS=(S.ota||{})[r.n]||{};
   if(S.ent==="device"&&(otaS.firmware||otaS.software||r.sw||blk==="fw")){var fw=blk==="fw"?er("Assigned firmware","")+er("Assigned software","")+row("Reported firmware",r.sw?q(r.sw):"—")
       :row("Assigned firmware",'<span class="eph-dim">None assigned</span>')+row("Assigned software",'<span class="eph-dim">None assigned</span>')+row("Reported firmware",r.sw?q(r.sw):"—");
@@ -2482,7 +2483,6 @@ var overviewHSec=overviewH;overviewH=function(r){if(S.dvar!=="sections"||!r||["d
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-dblk],[data-dmode]");if(!t)return;
   if(t.hasAttribute("data-dmode")){S.dBlk="";save();return}
   ev.stopPropagation();ev.preventDefault();var k=t.getAttribute("data-dblk");
-  if(k==="org"){var f=DLGMAP["manage owner and groups"];if(f)f(rec());return}
   S.dBlk=k;S.dEdit=0;save();show()},true);
 /* 14.12 review: actions in Details · Sections — Assign firmware / software (OTA packages), Rule chain → Edit in profile */
 var OTAPK={firmware:["Thermostat FW 1.4.2","Thermostat FW 1.5.0","AM308 FW 2.1"],software:["Gateway agent 3.6.2","Gateway agent 3.7.0"]};
@@ -2545,12 +2545,13 @@ var dlgConnSel=dlgConn;dlgConn=function(r){epxDlgCss();dlgConnSel(r);var d=$(".e
   var tg=function(g){return '<div class="tb-toggle-header ep-credtg" data-seg>'+[].map.call(g.querySelectorAll("button"),function(b){return '<span class="tb-toggle'+(b.classList.contains("on")?' checked':'')+'" data-dlgset="'+b.getAttribute("data-dlgset")+'">'+b.textContent+'</span>'}).join("")+'</div>'};
   var b=d.querySelector(".ep-dlg-body");if(!b)return;var pg=b.querySelector(":scope>.ep-tgl"),hint=b.querySelector(":scope>.ep-dlg-hint"),os=b.querySelector(":scope>.ep-ostabs");
   var top=document.createElement("div");top.className="ep-fpanel ep-ctop";
-  top.innerHTML=(hint?hint.outerHTML:'')+'<div class="ep-fpanel-row"><div class="ep-fpanel-t">Protocol</div><select class="ep-osel" data-connproto>'+["HTTP","MQTT","CoAP"].map(function(o){return '<option'+(o===DLG.proto?' selected':'')+'>'+o+'</option>'}).join("")+'</select></div>'+
-    '<div class="ep-fpanel-row"><div class="ep-fpanel-t">Operating system</div><select class="ep-osel" data-connos>'+["Windows","MacOS","Linux"].map(function(o){return '<option'+(o===DLG.os?' selected':'')+'>'+o+'</option>'}).join("")+'</select></div>';
+  top.innerHTML=(hint?hint.outerHTML:'')+'<div class="ep-cfg">'+gSelectHtml("Protocol",["HTTP","MQTT","CoAP"],DLG.proto,'data-connproto')+gSelectHtml("Operating system",["Windows","MacOS","Linux"],DLG.os,'data-connos')+'</div>';
   [pg,hint,os].forEach(function(e){e&&e.remove()});b.insertBefore(top,b.firstChild);
   d.querySelectorAll(".ep-tgl").forEach(function(g){g.outerHTML=tg(g)});
   d.querySelectorAll(".ep-cmd").forEach(function(c){var bt=c.querySelector("[data-dlgcopy]"),cmd=bt?bt.getAttribute("data-dlgcopy"):c.textContent;
-    var w=document.createElement("div");w.innerHTML=codeBox([0,"Command",cmd.replace(/&quot;/g,'"').replace(/&amp;/g,"&"),["Shell"]],false);c.replaceWith(w.firstChild)})};
+    var w=document.createElement("div");w.innerHTML=codeBox([0,"Command",cmd.replace(/&quot;/g,'"').replace(/&amp;/g,"&"),["Shell"]],false);c.replaceWith(w.firstChild)});
+  d.querySelectorAll(".ep-fpanel-t").forEach(function(t){var m=t.textContent.match(/^Step (\d+)\.\s*(.*)$/);if(!m)return;t.innerHTML='<span class="ep-sn">'+m[1]+'</span><span>'+m[2]+'</span>';t.closest(".ep-fpanel").classList.add("ep-cstep")});
+};
 DLGMAP["check connectivity"]=dlgConn;
 document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-connos]");if(!s)return;DLG.os=s.value;dlgConn(rec())});
 /* 15.12 review: protocol is a fairly static choice — a dropdown (like OS), preselected with the device's transport when the dialog opens */
@@ -2576,3 +2577,29 @@ function lkOpen(kind,name){if(kind==="Device profile"||kind==="Asset profile"||k
   dlgToast("Opens "+kind.toLowerCase()+" “"+name+"” in a new tab")}
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a.eph-lkp");if(!a)return;ev.stopPropagation();ev.preventDefault();
   var row=a.closest(".epd-row"),k=row&&row.querySelector(".epd-k")?row.querySelector(".epd-k").firstChild.textContent.trim():"",n=(a.querySelector(".t")||a).textContent.trim();lkOpen(k,n)},true);
+
+/* 15.12 review: Organization and Connection are edited inline from their block's Edit (no Change owner / Manage credentials dialogs) */
+function orgEditRows(r){var own=(S.dOwn&&S.dGrFor===r.n)?S.dOwn:(r.cust||"Tenant"),cs=["Tenant"].concat(gCustList()),gr=(S.dGr&&S.dGrFor===r.n)?S.dGr:(r.gr||[]).slice();S.dGr=gr;S.dGrFor=r.n;
+  var all=groupsOf().map(function(g){return g[0]}).filter(function(g){return gr.indexOf(g)<0});
+  return '<div class="epd-row"><span class="epd-k">Owner</span><span class="epd-v"><select class="epd-in eph-esel" data-eown>'+cs.map(function(c){return '<option'+(c===own?' selected':'')+'>'+q(c)+'</option>'}).join("")+'</select></span></div>'+
+    '<div class="epd-row"><span class="epd-k">Groups</span><span class="epd-v"><span class="eph-gchips">'+gr.map(function(g){return '<span class="eph-gchip">'+mi("folder")+'<span>'+q(g)+'</span><button type="button" class="eph-gx" data-grm="'+q(g)+'" title="Remove from group">'+mi("close")+'</button></span>'}).join("")+
+    (all.length?'<select class="eph-gadd" data-gadd><option value="">+ Add to group</option>'+all.map(function(g){return '<option>'+q(g)+'</option>'}).join("")+'</select>':'')+'</span></span></div>'}
+function credEditRow(r){var t=S.dCredT||credOf(r),tok=dlgTok(r),L={token:"Access token",x509:"X.509",mqtt:"MQTT Basic"};
+  var f=t==="token"?'<input class="epd-in" data-ecred value="'+tok+'">':
+    t==="x509"?'<textarea class="epd-in eph-eta" data-ecred placeholder="-----BEGIN CERTIFICATE-----"></textarea>':
+    '<span class="eph-ecol"><input class="epd-in" data-ecred placeholder="Client ID"><input class="epd-in" placeholder="User name"><input class="epd-in" type="password" placeholder="Password"></span>';
+  return '<div class="epd-row eph-ecred"><span class="epd-k">Credentials</span><span class="epd-v"><span class="eph-ecol"><span class="tb-toggle-header ep-credtg">'+["token","x509","mqtt"].map(function(k){return '<span class="tb-toggle'+(k===t?' checked':'')+'" data-ecredt="'+k+'">'+L[k]+'</span>'}).join("")+'</span>'+f+
+    '<span class="eph-ehint">'+mi("info")+'Changing credentials disconnects the device until it uses the new ones.</span></span></span></div>'}
+function dEnableSave(){$$(".epd-save").forEach(function(b){b.disabled=false;b.classList.remove("mat-mdc-button-disabled")})}
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-ecredt],[data-grm]");if(!t)return;ev.stopPropagation();ev.preventDefault();
+  if(t.hasAttribute("data-ecredt")){S.dCredT=t.getAttribute("data-ecredt");show();dEnableSave();return}
+  var g=t.getAttribute("data-grm");S.dGr=(S.dGr||[]).filter(function(x){return x!==g});show();dEnableSave()},true);
+document.addEventListener("change",function(ev){var o=ev.target.closest&&ev.target.closest("[data-eown]");if(o){S.dOwn=o.value;dEnableSave()}},true);
+document.addEventListener("change",function(ev){var s=ev.target.closest&&ev.target.closest("[data-gadd]");if(!s||!s.value)return;S.dGr=(S.dGr||[]).concat([s.value]);show();dEnableSave()},true);
+/* Save / Cancel: read the block's values before the card re-renders (window capture runs first) */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dmode="save"],[data-dmode="cancel"]');if(!b||!S.dBlk)return;var r=rec(),k=S.dBlk;
+  if(b.getAttribute("data-dmode")==="save"&&!b.disabled&&r){
+    if(k==="org"){var o=$("[data-eown]");if(o)r.cust=o.value==="Tenant"?"":o.value;r.gr=(S.dGr||[]).slice();setTimeout(function(){dlgToast("Owner and groups updated")},50)}
+    if(k==="conn"){var ct=S.dCredT||credOf(r);S.credt=S.credt||{};S.credt[r.n]=ct;setTimeout(function(){dlgToast("Credentials updated")},50)}
+    if(k==="general"){setTimeout(function(){dlgToast("Details saved")},50)}}
+  S.dCredT="";S.dGr=null;S.dGrFor="";S.dOwn=""},true);
