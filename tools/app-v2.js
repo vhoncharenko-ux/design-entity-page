@@ -2504,12 +2504,13 @@ var overviewHTip=overviewH;overviewH=function(r){var h=overviewHTip(r);if(!h)ret
     h=h.replace(re1,'<span class="epd-k">'+k+'<span class="eph-help" tabindex="0" role="img" aria-label="'+t+'" data-tip="'+t+'">');
     h=h.replace(new RegExp('<span class="epd-k">'+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'</span>','g'),'<span class="epd-k">'+k+help+'</span>')});
   return h};
-/* the group titles no longer collapse (they look like plain titles now) */
-document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".eph-tl-sub");if(!s||ev.target.closest("button"))return;ev.stopPropagation();ev.preventDefault()},true);
-(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{document.querySelectorAll(".eph-tl-sub[title]").forEach(function(n){n.removeAttribute("title")})}catch(e){}return x}})();
 /* 14.12 review: Firmware & software is hidden while nothing is assigned or reported; assigning starts from ⋮ */
 var menuItemsOTA=menuItems;menuItems=function(k){var it=menuItemsOTA(k);if(k!=="delH"||S.ent!=="device")return it;var r=rec(),o=(S.ota||{})[r&&r.n]||{};
   if(o.firmware||o.software||(r&&r.sw))return it;var add=[{t:"Assign firmware",ic:"system_update"},{t:"Assign software",ic:"apps"}],i=it.indexOf("-");
   return i>=0?it.slice(0,i).concat(add).concat(it.slice(i)):add.concat(["-"]).concat(it)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".mat-mdc-menu-item");if(!b)return;var t=b.textContent.replace(/^\s*\S+\s/,"").trim();
   var m=/Assign (firmware|software)$/.exec(b.textContent.trim());if(!m)return;ev.stopPropagation();ev.preventDefault();if(typeof closeMenu==="function")closeMenu();dlgOta(m[1])},true);
+/* 14.12 review: icons on the Details row actions */
+var overviewHRaIc=overviewH;overviewH=function(r){var h=overviewHRaIc(r);if(!h)return h;
+  var ic=function(attr){return /data-act="Check connectivity"/.test(attr)?"network_check":/data-act="Manage credentials"/.test(attr)?"security":/data-act="Manage owner and groups"/.test(attr)?"swap_horiz":/data-ota=/.test(attr)?"system_update":/data-editprof/.test(attr)?"open_in_new":/data-copyid/.test(attr)?"content_copy":null};
+  return h.replace(/<button class="eph-rowact"([^>]*)>(?!<mat-icon)/g,function(m,attr){var i=ic(attr);return i?'<button class="eph-rowact"'+attr+'>'+mi(i):m})};
