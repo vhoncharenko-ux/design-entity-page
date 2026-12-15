@@ -885,6 +885,7 @@ var tabDemoRel=tabDemo;tabDemo=function(name,r){var T=name.toLowerCase();
 function relTab(r){var up=[],down=[],path=[];
   if(S.ent==="device"){var lb=r.lbl||"Room 101";path=/^Floor/.test(lb)?["Building A",lb]:["Building A","Floor 2",lb];up=[["Contains","Asset",r.lbl||"Room 101"]];if(r.kind!=="gw")up.push(["Manages","Asset","HVAC line 1"]);if(r.gw)down=[["Created","Device","Thermostat T-101"],["Created","Device","AM308 Room 101"]]}
   else{path=["Building A","Floor 2"];up=[["Contains","Asset","Floor 2"]];down=[["Contains","Device","AM308 Room 101"],["Contains","Device","Thermostat T-101"]]}
+  ((S.relx||{})[S.ent+"|"+r.n]||[]).forEach(function(x){(x[0]==="up"?up:down).push([x[1],x[2],x[3]])}); /* relations added in the prototype */
   var rows=up.map(function(x){return [mi("north")+'Parent',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}).concat(down.map(function(x){return [mi("south")+'Child',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}));
   var tr=rows.map(function(x){return '<tr><td class="eg-tdcb"><span class="eg-tdbox"></span></td>'+x.map(function(c,i){return '<td'+(i===0?' class="eph-rdir"':'')+'>'+c+'</td>'}).join("")+'<td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="More">'+mi("more_vert")+'</button></td></tr>'}).join("");
   var rv=S.relv||"diagram",tg='<div class="tb-toggle-header eph-relv" data-seg>'+[["diagram","Diagram"],["tables","Tables"],["table","List"]].map(function(x){return '<span class="tb-toggle'+(rv===x[0]?' checked':'')+'" data-relv="'+x[0]+'">'+x[1]+'</span>'}).join("")+'</div>';
@@ -922,9 +923,9 @@ function relFlow(r,up,down){var IC={Asset:"domain",Device:"devices_other",Custom
     '<div class="eph-rrow eph-rdown'+(down.length?' hasadd':' empty')+'">'+dns+'</div></div>'}
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var v=t.closest("[data-relv]");if(v){ev.stopPropagation();ev.preventDefault();S.relv=v.getAttribute("data-relv");save();show();return}
-  if(t.closest("[data-reladd]")){ev.stopPropagation();ev.preventDefault();dlgToast("Add relation dialog");return}
+  var ra=t.closest("[data-reladd]");if(ra){ev.stopPropagation();ev.preventDefault();dlgRelAdd(/child/i.test(ra.textContent)?"down":"up");return}
   if(t.closest("[data-rmore]")){ev.stopPropagation();ev.preventDefault();dlgToast("Relation menu: Edit relation, Delete relation");return}
-  var n=t.closest("[data-rnode]");if(n){ev.stopPropagation();ev.preventDefault();var a=n.getAttribute("data-rnode").split("|");dlgToast("Open "+a[0].toLowerCase()+" “"+a[1]+"”")}},true);
+  var n=t.closest("[data-rnode]");if(n){ev.stopPropagation();ev.preventDefault();var a=n.getAttribute("data-rnode").split("|");relOpen(a[0],a[1])}},true);
 function kChart(k,tw){var r=rec(),act=r.st!==0,N={"1 h":60,"24 h":96,"7 d":84}[tw],W=720,H=220,L=40,B=24,h0=0;for(var i=0;i<k.length;i++)h0=(h0*31+k.charCodeAt(i))%9973;
   var pts=[],stop=act?N:Math.round(N*.6);for(i=0;i<stop;i++){var v=.5+.25*Math.sin(i/6+h0)+.12*Math.sin(i/1.7+h0*2)+.05*Math.sin(i*1.3);pts.push([L+i*(W-L-8)/(N-1),10+(1-v)*(H-B-20)])}
   var d=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "),grid="";for(i=0;i<=4;i++){var y=10+i*(H-B-20)/4;grid+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(0,0,0,.08)"/>'}
@@ -2376,3 +2377,32 @@ dlgGAdd=function(){var d=GD.add,e=E(),ownL=d.own?d.own+" (Customer)":"Tenant";d.
     (d.share&&d.perm==="Other"?row("Role*",gSelectHtml("",["Select a role…"].concat(GROLES),d.role||"Select a role…",'data-gf="role"').replace('<span class="l"></span>','')):'')+
     row("Owner",'<span class="ep-gfro">'+q(ownL)+' · '+(e.name||e.title)+' group</span>')+'</div>';
   dlgOpen("Add entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","gadd",1,!ok),"ep-dlg-gadd ep-dlg-gform")};
+/* 14.12 review: the Relations view switch lives in the A/B panel; the tab shows no bar above the diagram */
+if(!S.relv)S.relv="diagram";
+/* 14.12 review: a parent / child in Relations opens that entity (same screen, Relations tab kept so the hierarchy can be walked) */
+function relOpen(type,name){var ent={Device:"device",Asset:"asset"}[type];if(!ent||!ENT[ent]){dlgToast("Open "+type.toLowerCase()+" \u201c"+name+"\u201d");return}
+  S.ent=ent;var e=E(),i=-1;e.rows.forEach(function(r,j){if(i<0&&r.n===name)i=j});
+  if(i<0){e.rows.push(ent==="asset"?{n:name,p:/^Floor|^Building/.test(name)?"Buildings":"Office Rooms",c:"2026-06-30 13:47:08",gr:[],kind:"room"}:{n:name,p:"default",c:"2026-10-30 16:22:41",st:1,gr:[],kind:"thermo"});i=e.rows.length-1}
+  S.row=i;S.sub="";if(S.screen==="list")S.screen="panel";save();show();
+  setTimeout(function(){var t=[].filter.call(document.querySelectorAll("#egDrawer a.mdc-tab,.eg-pagecard a.mdc-tab"),function(x){return x.offsetParent&&x.textContent.trim()==="Relations"})[0];if(t&&!t.classList.contains("mdc-tab--active"))t.click()},0)}
+/* 14.12 review: Add parent / Add child open a dialog (platform "Add relation": direction, relation type, entity type, entity(ies), additional info JSON),
+   with the direction already set by where it was opened and a live preview of the relation. Same row form as Add entity group. */
+var RELTYPES=["Contains","Manages","Uses","Supports","Created"],RELET=["Asset","Device","Entity view","Customer"];
+function relEnts(et){var k={Asset:"asset",Device:"device",Customer:"customer","Entity view":"entityView"}[et],e=k&&ENT[k];return e?e.rows.slice(0,40).map(function(x){return x.n}):[]}
+function dlgRelAdd(dir){var r=rec();GD.rel=GD.rel&&GD.rel.open&&GD.rel.dir===dir?GD.rel:{dir:dir,type:"Contains",et:dir==="up"?"Asset":"Device",ent:"",info:"",open:1};var d=GD.rel;
+  var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'},sel=function(lab,opts,cur,attr){return gSelectHtml("",opts,cur,attr).replace('<span class="l"></span>','')};
+  var me='<b>'+q(r.n)+'</b>',other=d.ent?'<b>'+q(d.ent)+'</b>':'<span class="eph-dim">'+d.et.toLowerCase()+'</span>',arrow='<span class="eph-relprev-t">'+q(d.type)+mi("arrow_forward")+'</span>';
+  var prev='<div class="eph-relprev">'+(dir==="up"?other+arrow+me:me+arrow+other)+'</div>';
+  var body='<div class="ep-gform">'+row("Relation",prev,"eph-relprow")+
+    row("Relation type*",sel("",RELTYPES,d.type,'data-rf="type"'))+
+    row(dir==="up"?"Parent type":"Child type",sel("",RELET,d.et,'data-rf="et"'))+
+    row(dir==="up"?"Parent*":"Child*",sel("",["Select…"].concat(relEnts(d.et)),d.ent||"Select…",'data-rf="ent"'))+
+    row("Additional info",'<textarea class="ep-gfin" data-rf="info" rows="2" placeholder="Optional JSON, e.g. {&quot;zone&quot;: &quot;north&quot;}" spellcheck="false">'+q(d.info||"")+'</textarea>')+'</div>';
+  dlgOpen(dir==="up"?"Add parent":"Add child",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","reladdgo",1,!d.ent),"ep-dlg-gadd ep-dlg-gform ep-dlg-reladd")}
+document.addEventListener("change",function(ev){var f=ev.target.closest&&ev.target.closest(".ep-dlg-reladd [data-rf]");if(!f||!GD.rel)return;ev.stopPropagation();var k=f.getAttribute("data-rf"),d=GD.rel,inf=$('.ep-dlg-reladd [data-rf="info"]');if(inf)d.info=inf.value;
+  if(k==="et"){d.et=f.value;d.ent=""}else if(k==="ent")d.ent=f.value==="Select…"?"":f.value;else if(k==="type")d.type=f.value;if(k!=="info")dlgRelAdd(d.dir)},true);
+document.addEventListener("input",function(ev){var f=ev.target.closest&&ev.target.closest('.ep-dlg-reladd [data-rf="info"]');if(f&&GD.rel)GD.rel.info=f.value},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-reladd [data-dlg]');if(!b||!GD.rel)return;var k=b.getAttribute("data-dlg");
+  if(k==="close"){GD.rel=null;return}
+  if(k!=="reladdgo")return;ev.stopPropagation();ev.preventDefault();var d=GD.rel,r=rec();if(!d.ent)return;S.relx=S.relx||{};var key=S.ent+"|"+r.n;(S.relx[key]=S.relx[key]||[]).push([d.dir,d.type,d.et,d.ent]);
+  GD.rel=null;dlgClose();save();show();dlgToast((d.dir==="up"?"Parent":"Child")+" “"+d.ent+"” added")},true);

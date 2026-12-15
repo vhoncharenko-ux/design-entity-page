@@ -2908,3 +2908,21 @@ html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html 
 .eph-relframe{min-height:0}
 /* 14.12 review: smaller band before General access */
 .ep-gfr.acc{border-top:4px solid #eceeef}
+.eph-relframe>.eg-tdhead{display:none!important}
+.eg-tdhead .eph-relv{display:none!important}
+/* 14.12 review: Relations Tables use the same header/cell style as the tab tables (List) */
+.eph-rtbl th{font:500 14px/22px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;height:56px;padding:0 12px!important;border-bottom:1px solid rgba(0,0,0,.08)}
+.eph-rtbl td{font-size:13px!important;height:52px;padding:0 12px!important}
+.eph-rtbl th:first-child,.eph-rtbl td:first-child{padding-left:16px!important}
+.eph-rtbl td{vertical-align:middle}
+.eph-relframe>.eph-rtflow{padding:12px 8px!important}
+/* 14.12 review: ⋮ sits right before ✕ in the panel header */
+html body .tb-root #egDrawer>header .epd-acts{display:flex}
+html body .tb-root #egDrawer>header .epd-acts>[title="More"]{order:8}
+html body .tb-root #egDrawer>header .epd-acts>[title="Close"]{order:9}
+/* Add parent / child dialog */
+.eph-relprev{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:400 14px/20px Roboto,sans-serif;padding:10px 12px;background:#f5f6f7;border-radius:6px}
+.eph-relprev b{font-weight:500}
+.eph-relprev-t{display:inline-flex;align-items:center;gap:2px;font:500 12px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:0 4px 0 8px}
+.eph-relprev-t .mat-icon,.eph-relprev-t .material-icons{font-size:14px;width:14px;height:14px}
+.ep-gfr .ep-gsel{width:100%;box-sizing:border-box;min-width:0}.ep-gfr .ep-gsel select{min-width:0;width:100%;font-size:14px}
