@@ -12113,8 +12113,6 @@ html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis,html body .tb-root .eph-dw .e
 html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis span:not(.l):not(.r){top:2px!important;bottom:auto!important}
 html body .tb-root .eph-dw .eph-tl-lane>.l{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important}
 html body .tb-root .eph-dw .eph-tl-lane>.l>.lt{flex:1 1 auto!important;width:auto!important;justify-content:flex-start!important}
-/* 16.12 review: the full page Overview is on a white ground (cards keep their outline) */
-html body .tb-root.ep-vh #epPage :is(.ep-body,.ep2-cbody):has(>.eph-pg){background:#fff!important}
 html body .tb-root .epd-v>.eph-q:first-child{margin-left:0}
 /* 16.12 review: device names in "Devices with this profile" read like the other values (400), not like headings */
 html body .tb-root .eph-pdevs .eph-pdev .eph-pdn{font-weight:400!important}
@@ -12168,6 +12166,9 @@ html body .tb-root .eph-facts.eph-fstrip{justify-content:space-between!important
 /* 16.12 review: header +2px at the bottom; less space between the facts strip and the tabs */
 html body .tb-root.ep-vh #egDrawer > header.eph-head,html body .tb-root #egDrawer > header.epd-head.eph-head{padding-bottom:6px!important}
 html body .tb-root .eph-facts.eph-fstrip{margin-bottom:2px!important}
+/* 16.12 review: links in the facts strip are plain black (green only on hover) */
+html body .tb-root .eph-fstrip .eph-fchip a.ep-link,html body .tb-root .eph-fstrip a{color:rgba(0,0,0,.87)!important;text-decoration:none}
+html body .tb-root .eph-fstrip .eph-fchip a.ep-link:hover,html body .tb-root .eph-fstrip a:hover{color:#00695c!important;text-decoration:underline}
 </style>
 </head>
 <body>
