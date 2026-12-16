@@ -3632,3 +3632,27 @@ html body .tb-root.tb-root.tb-root.tb-root:is(.ep-edlk-outline,.ep-edlk-solid) :
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd{background:#fff!important;box-shadow:inset 2px 0 0 #00695c,inset -2px 0 0 #00695c,inset 0 -2px 0 #00695c!important;border-radius:8px!important;overflow:hidden;margin:6px 0!important}
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd::before{border-radius:8px 8px 0 0}
 html body .tb-root.tb-root.tb-root.tb-root:is(.ep-edlk-solid,.ep-edlk-dim) :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd{background:#fff!important;box-shadow:none!important}
+/* 16.12 review: timeline lanes lead to what they show */
+html body .tb-root .eph-tl .eph-tl-lane>.l.eph-tl-go{cursor:pointer;border-radius:4px;outline:0}
+html body .tb-root .eph-tl .eph-tl-lane>.l.eph-tl-go:hover .lt,html body .tb-root .eph-tl .eph-tl-alarms>.l.eph-tl-go:hover{color:#00695c;text-decoration:underline;text-underline-offset:2px}
+html body .tb-root .eph-tl .eph-tl-lane>.l.eph-tl-go:focus-visible{box-shadow:inset 0 0 0 2px #00695c}
+html body .tb-root .eph-tl .eph-tl-alarms .eph-tl-al{cursor:pointer}
+html body .tb-root .eph-tl .eph-tl-alarms .eph-tl-al:hover{filter:brightness(.92);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ep-dlg.ep-dlg-ald{width:min(560px,calc(100vw - 48px))}
+.ep-ald{display:flex;flex-direction:column;gap:14px}
+.ep-ald-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ep-ald-f{display:flex;flex-direction:column;gap:4px}
+.ep-ald-l{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-ald-f .epd-in{height:40px;width:100%;box-sizing:border-box;background:#fafafa}
+.ep-ald-det summary{cursor:pointer;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);padding:4px 0}
+.ep-ald-det pre{margin:8px 0 0;padding:12px;background:#f5f5f5;border-radius:4px;font:400 13px/18px "Roboto Mono",monospace}
+.ep-dlg.ep-dlg-ald .ep-ald-f .epd-in{height:40px!important;min-height:40px!important;padding:0 12px!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:4px!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)}
+/* 16.12 review: Header status = Dot (from the Edge prototype: fx290 — on: steady dot with a halo going out; off: the dot blinks) */
+html body .tb-root.tb-root.tb-root.ep-hst-dot .epd-tline>.status,html body .tb-root.tb-root.tb-root.ep-hst-dot .eph-tline>.status,html body .tb-root.tb-root.tb-root.ep-hst-dot .ep-tt2>.status{position:relative;flex:none;align-self:center;width:10px!important;height:10px!important;min-width:0!important;padding:0!important;margin:0 4px 0 2px!important;border:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;color:transparent!important;overflow:visible!important;background:#d32f2f!important;box-shadow:none!important;animation:epHstBlink 1.4s ease-in-out infinite}
+html body .tb-root.tb-root.tb-root.ep-hst-dot .epd-tline>.status[data-st="ok"],html body .tb-root.tb-root.tb-root.ep-hst-dot .eph-tline>.status[data-st="ok"],html body .tb-root.tb-root.tb-root.ep-hst-dot .ep-tt2>.status[data-st="ok"]{background:#2e7d32!important;animation:none}
+html body .tb-root.tb-root.tb-root.ep-hst-dot :is(.epd-tline,.eph-tline,.ep-tt2)>.status[data-st="ok"]::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:epHstHalo 1.6s ease-out infinite}
+html body .tb-root.tb-root.tb-root.ep-hst-dot :is(.epd-tline,.eph-tline,.ep-tt2)>.status *{display:none!important}
+@keyframes epHstHalo{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.6);opacity:0}}
+@keyframes epHstBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){html body .tb-root.tb-root.tb-root.ep-hst-dot :is(.epd-tline,.eph-tline,.ep-tt2)>.status,html body .tb-root.tb-root.tb-root.ep-hst-dot :is(.epd-tline,.eph-tline,.ep-tt2)>.status::after{animation:none!important}}
+html body .tb-root.tb-root.ep-hst-dot .tb-main-toolbar #egTitle .ep-tt2>.status{width:10px!important;height:10px!important;min-width:0!important;padding:0!important;margin:0 4px 0 6px!important;font-size:0!important;line-height:0!important;vertical-align:middle;border-radius:50%!important}

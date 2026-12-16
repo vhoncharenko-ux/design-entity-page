@@ -3157,8 +3157,9 @@ var credEditRowLab=credEditRow;credEditRow=function(r){var h=credEditRowLab(r);t
   var err=box.querySelector(".eph-eerr");if(err)err.textContent="Client ID and/or User Name are necessary";
   return box.innerHTML}catch(e){return h}};
 /* 16.12 review: the newest designer switches sit at the top of the A/B list (not in the middle); add new keys to the front of PD_NEW */
-var PD_NEW=["edlk","inst","edst","pinl","tlsub"];
+var PD_NEW=["hst","edlk","inst","edst","pinl","tlsub"];
 function pdNewTop(){try{var host=document.querySelector("#pd .pd-left");if(!host)return;
+  if(!host.querySelector('[data-pd="hst"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Entity state next to the name in the header: a chip with the word, or a status dot as in the Edge prototype (Active: steady dot with a pulse ring; Inactive: blinking red dot; the word is in the tooltip)"><span class="k">Header status</span><span class="pd-segs">'+[["chip","Chip"],["dot","Dot"]].map(function(o){return '<button data-pd="hst" data-val="'+o[0]+'" class="'+(S.hst===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');
   if(!host.querySelector('[data-pd="edlk"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="How the block being edited stands out from the rest: Bar + tint (today: green bar on the left, light green ground), Outline (green frame around the block, as a focused card), Solid header (the block header turns solid green, as the platform selection bar), Dim others (the rest of the page fades while one block is edited)"><span class="k">Edit look</span><span class="pd-segs">'+[["bar","Bar + tint"],["outline","Outline"],["solid","Solid header"],["dim","Dim others"]].map(function(o){return '<button data-pd="edlk" data-val="'+o[0]+'" class="'+(S.edlk===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');
   if(!host.querySelector('[data-pd="inst"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="How a field looks while it is edited inline: Outlined (Material outlined, today), Filled (Material filled: grey fill and a line under it), Underline (only a line under the value, no box), Quiet (looks like the value until hover or focus, as Jira, Notion, Airtable)"><span class="k">Input style</span><span class="pd-segs"><button data-pd="inst" data-val="outlined" class="'+(S.inst==="outlined"?"on":"")+'">Outlined</button><button data-pd="inst" data-val="filled" class="'+(S.inst==="filled"?"on":"")+'">Filled</button><button data-pd="inst" data-val="under" class="'+(S.inst==="under"?"on":"")+'">Underline</button><button data-pd="inst" data-val="quiet" class="'+(S.inst==="quiet"?"on":"")+'">Quiet</button></span></div>');var drag=host.querySelector(":scope>.pd-drag"),after=drag;
   PD_NEW.forEach(function(k){var b=host.querySelector('[data-pd="'+k+'"]'),seg=b&&b.closest(".pd-seg");if(!seg||seg.parentElement!==host)return;seg.classList.add("ep-pdnew");
@@ -3184,3 +3185,57 @@ function edlkApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return
     var root=ed.closest("#egDrawer,#epPage"),n=ed;while(n&&n!==root){var par=n.parentElement;if(!par)break;[].forEach.call(par.children,function(c){if(keep.indexOf(c)<0&&!c.contains(ed)&&!c.matches("header,.eph-fstrip,.eph-facts,[role=tablist],.mat-mdc-tab-header,.epd-tabs,.eph-tabs"))c.classList.add("eph-dimx")});
       if(par.matches(".epd-body,.ep-body,.ep2-cbody"))break;n=par}})}catch(e){}}
 var showEdlk=show;show=function(){var r=showEdlk.apply(this,arguments);edlkApply();return r};setTimeout(edlkApply,0);
+/* 16.12 review: Connection & data — go from a lane to what it shows. Alarm lanes / bars open "Alarm details" (fields as in the platform's
+   alarm-details dialog), device / asset lanes open that entity, profile-wide alarm lanes go to the Alarms tab */
+function entOpenByName(n){var hit=null;["device","asset"].forEach(function(ent){if(hit)return;((ENT[ent]||{}).rows||[]).forEach(function(x,k){if(!hit&&x.n===n)hit=[ent,k]})});
+  if(!hit){dlgToast("Opens “"+n+"”");return}S.ent=hit[0];S.row=hit[1];S.sub="";S.gtab="";S.dEdit=false;S.dBlk="";if(S.screen==="list")S.screen="panel";save();show()}
+function msDur(ms){var m=Math.max(1,Math.round(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60,o=[];if(d)o.push(d+(d>1?" days":" day"));if(h)o.push(h+(h>1?" hours":" hour"));if(mm&&!d)o.push(mm+(mm>1?" minutes":" minute"));return o.join(" ")}
+function tsFmt(d){var p=function(v){return String(v).padStart(2,"0")};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())}
+function alDetails(x){var r=E().rows[S.row]||{},sv=ALSEV[x.sev]||ALSEV.warning,W=window.TLWIN||1440,st=tAt(Math.max(-30,x.a),W),act=x.b==null,end=act?NOW:tAt(x.b,W);
+  var fld=function(l,v,style){return '<label class="ep-ald-f"><span class="ep-ald-l">'+l+'</span><input class="epd-in" readonly value="'+q(v)+'"'+(style?' style="'+style+'"':'')+'></label>'};
+  var body='<div class="ep-ald">'+fld("Originator",r.n||"")+fld("Severity",sv[0],"color:"+sv[2]+";font-weight:500")+
+    '<div class="ep-ald-2">'+fld("Start time",tsFmt(st))+fld("Duration",msDur(end-st))+'</div>'+fld("Type",x.n)+fld("Status",act?"Active Unacknowledged":"Cleared Unacknowledged")+
+    '<details class="ep-ald-det"><summary>Details</summary><pre>{}</pre></details></div>';
+  dlgOpen("Alarm details",body,'<span class="flex-1"></span>'+dlgBtn("Acknowledge","alack")+(act?dlgBtn("Clear","alclr",1):""),"ep-dlg-ald")}
+function alParse(l){return (l.getAttribute("data-al")||"").split("|").filter(Boolean).map(function(s){var p=s.split("~");return {a:parseFloat(p[0]),b:p[1]===""?null:parseFloat(p[1]),n:p[2],sev:p[3]}})}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var dlg=t.closest('[data-dlg="alack"],[data-dlg="alclr"]');if(dlg){var ack=dlg.getAttribute("data-dlg")==="alack";dlgClose();dlgToast(ack?"Alarm acknowledged":"Alarm cleared");return}
+  var lane=t.closest(".eph-tl .eph-tl-lane");if(!lane)return;var onL=t.closest(".eph-tl-lane>.l"),bar=t.closest(".eph-tl-al");
+  if(lane.matches(".eph-tl-alarms:not(.eph-tl-fal)")&&(onL||bar)){var A=alParse(lane);if(!A.length)return;var x=A[A.length-1];
+    if(bar){var bs=[].slice.call(lane.querySelectorAll(".eph-tl-al")),i=bs.indexOf(bar);if(i>=0&&A[i])x=A[i]}else{var a=A.filter(function(y){return y.b==null})[0];if(a)x=a}
+    ev.stopPropagation();alDetails(x);return}
+  if(lane.matches(".eph-tl-fal")&&onL){ev.stopPropagation();var tl=lane.closest(".eph-tl"),subs=[].slice.call(tl.querySelectorAll(".eph-tl-sub")),s=subs.filter(function(x){return /Alarms/.test(x.textContent)})[0],va=s&&[].slice.call(s.querySelectorAll("a,button,[role=link],span")).filter(function(e){return /View all/.test(e.textContent)&&e.children.length<3})[0];if(va)va.click();return}
+  if(lane.matches(".eph-tl-dev")&&onL){ev.stopPropagation();var n=(onL.getAttribute("title")||onL.textContent).trim();entOpenByName(n);return}},true);
+document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!==" ")return;var l=ev.target.closest&&ev.target.closest(".eph-tl-lane>.l.eph-tl-go");if(!l||ev.target!==l)return;ev.preventDefault();l.click()},true);
+function tlGoMark(){try{$$(".eph-tl .eph-tl-lane:is(.eph-tl-alarms,.eph-tl-dev)>.l").forEach(function(l){if(l.classList.contains("eph-tl-go"))return;var ln=l.parentElement;l.classList.add("eph-tl-go");l.setAttribute("role","link");l.setAttribute("tabindex","0");
+    l.setAttribute("aria-label",(ln.matches(".eph-tl-fal")?"Open alarms: ":ln.matches(".eph-tl-alarms")?"Open alarm details: ":"Open ")+(l.getAttribute("title")||l.textContent.trim()))})}catch(e){}}
+var showTlGo=show;show=function(){var r=showTlGo.apply(this,arguments);tlGoMark();return r};setTimeout(tlGoMark,0);
+new MutationObserver(function(){tlGoMark()}).observe(document.documentElement,{childList:true,subtree:true});
+
+/* 16.12 review: A/B "Header status" — Chip, or an animated status dot as in the Edge prototype */
+if(!S.hstDef){S.hst="chip";S.hstDef=1}
+function hstApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;rt.classList.toggle("ep-hst-dot",S.hst==="dot");
+  $$(".epd-tline>.status,.eph-tline>.status,.ep-tt2>.status").forEach(function(st){var w=st.textContent.trim();if(w){st.setAttribute("title",w);st.setAttribute("aria-label",w);st.setAttribute("role","img")}})}catch(e){}}
+var showHst=show;show=function(){var r=showHst.apply(this,arguments);hstApply();return r};setTimeout(hstApply,0);
+/* 16.12 review: Delete … — the platform's confirmation (title and text from the locale file, No / Yes). The default profile can't be deleted
+   (platform: deleteEnabled = !profile.default) */
+var DELTXT={device:["device","the device and all related data will become unrecoverable."],asset:["asset","the asset and all related data will become unrecoverable."],
+  deviceProfile:["device profile","the device profile and all related data including associated OTA updates will become unrecoverable."],
+  assetProfile:["asset profile","the asset profile and all related data will become unrecoverable."]};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep2-menu button[data-mi],[data-act^="Delete "]');if(!b||b.closest(".ep-dlg"))return;
+  var lab=b.hasAttribute("data-act")?b.getAttribute("data-act"):((b.querySelector(".mat-mdc-menu-item-text")||b).textContent.trim());var T=DELTXT[S.ent];if(!T||lab!=="Delete "+T[0])return;
+  ev.stopPropagation();ev.preventDefault();try{closeMenu()}catch(e){}var r=rec();if(r&&r.def){dlgToast("The default "+T[0]+" can't be deleted");return}
+  dlgOpen("Are you sure you want to delete the "+T[0]+" '"+q(r.n)+"'?",'<div class="ep-dlg-x2">Be careful, after the confirmation '+T[1]+'</div>',dlgBtn("No","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="delgo"><span class="mdc-button__label">Yes</span></button>',"ep-dlg-small")},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="delgo"]');if(!b)return;ev.stopPropagation();ev.preventDefault();
+  var e=E(),r=rec(),i=e.rows.indexOf(r);dlgClose();if(i>=0)e.rows.splice(i,1);S.row=Math.max(0,Math.min(S.row,e.rows.length-1));S.dEdit=false;S.dBlk="";S.screen="list";save();show()},true);
+/* the default profile: Delete in ⋮ is disabled, as the platform hides it */
+document.addEventListener("click",function(){setTimeout(function(){try{var T=DELTXT[S.ent],r=rec();if(!T||!r||!r.def)return;$$(".ep2-menu button[data-mi]").forEach(function(b){if((b.textContent||"").indexOf("Delete "+T[0])>=0){b.disabled=true;b.title="The default "+T[0]+" can't be deleted";b.style.opacity=".38"}})}catch(e){}},0)},true);
+/* 16.12 review: the facts strip had one item (customer, edge) or none (profiles) — each entity gets its key facts, values taken from the same
+   data as its details (no new fields) */
+var factsHTMLX=factsHTML;factsHTML=function(r){var h=factsHTMLX(r);if(S.hfacts!=="strip"||!r||V()!=="h")return h;var add=[],ch=function(t){return '<span class="eph-fchip">'+t+'</span>'};
+  try{if(S.ent==="deviceProfile"||S.ent==="assetProfile"){var dv=S.ent==="deviceProfile";add.push([dv?"Devices":"Assets",ch(String((((dv?ENT.device:ENT.asset)||{}).rows||[]).filter(function(x){return x.p===r.n}).length))]);if(dv&&r.tt)add.push(["Transport type",ch(q(r.tt))]);
+      add.push(["Queue",ch(q(profQ(r.n)))]);add.push(["Rule chain",ch(q(profRC(r.n)||"Root Rule Chain"))])}
+    else if(S.ent==="customer"){if(r.email)add.push(["Email",ch(q(r.email))]);var loc=[r.city,r.country].filter(Boolean).join(", ");if(loc)add.push(["Location",ch(q(loc))]);if(r.parent)add.push(["Parent customer",ch(q(r.parent))])}
+    else if(S.ent==="edge"){if(r.t)add.push(["Edge type",ch(q(r.t))])}}catch(e){}
+  if(!add.length)return h;var facts=add.map(function(x){return '<span class="eph-fact"><span class="k">'+x[0]+'</span>'+x[1]+'</span>'}).join("");
+  if(!h)return '<div class="eph-facts eph-fstrip">'+facts+'</div>';return h.replace(/<\/div>$/,facts+'</div>')};
