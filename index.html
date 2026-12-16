@@ -12468,6 +12468,40 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eph-attr
 html body .tb-root.tb-root .eph-attrcard.eph-attrin{border-top:0!important}
 html body .tb-root.tb-root .eph-attrcard.eph-attrin{border-bottom:1px solid rgba(0,0,0,.08)!important}
 html body .tb-root.tb-root .eph-attrcard.eph-attrin>.epd-sech{border-top:1px solid rgba(0,0,0,.08)}
+/* 16.12 review: Row values = Under name on a narrow screen — same as desktop: the name column on the left, the chart on the right */
+@container ephcd (max-width: 620px){
+  html body .tb-root.ep-lvleft .eph-tl{padding:0 0 0 16px!important}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis{grid-template-columns:108px minmax(0,1fr)!important}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis>.l{display:block!important;visibility:hidden}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane{grid-template-columns:108px minmax(0,1fr)!important;grid-template-areas:"l p"!important;row-gap:0!important;padding:0!important}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane>.eph-tl-zc,html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis>.eph-tl-zc{margin:0!important}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane>.r{display:none!important}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane .l small{padding-left:0!important}
+  html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:0!important}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:16px!important}
+  html body .tb-root.ep-lvleft .eph-tlnow b.vc{font-size:20px!important;line-height:26px!important}
+  html body .tb-root.ep-lvleft .eph-tl-lane.eph-tl-vleft>.l>.lt{padding-right:22px}
+}
+/* 16.12: narrow panel header — icon and actions on the first row, the name below at full width (it was squeezed to a 50px column) */
+@container epdr (max-width: 520px){
+  html body .tb-root #egDrawer header.epd-head{flex-wrap:wrap!important;row-gap:8px}
+  html body .tb-root #egDrawer header.epd-head>.epd-acts{order:2;margin-left:auto}
+  html body .tb-root #egDrawer header.epd-head>.flex-1{display:none}
+  html body .tb-root #egDrawer header.epd-head>.epd-titles{order:3;flex:1 1 100%!important;max-width:100%!important;min-width:0}
+  html body .tb-root #egDrawer .epd-tline>.epd-title{white-space:normal!important;overflow-wrap:break-word!important}
+}
+@container ephcd (max-width: 620px){
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane.eph-tl-vleft>.l{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;padding:8px 0!important}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane.eph-tl-vleft>.l>.lt{max-width:100%}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane.eph-tl-vleft{margin:0!important}
+}
+@container ephcd (max-width: 620px){
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane.eph-tl-vleft>.l{position:relative!important}
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane.eph-tl-vleft>.l>.eph-rowmore{position:absolute!important;right:2px!important;top:4px!important;transform:none!important;margin:0!important}
+}
+@container ephcd (max-width: 620px){
+  html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane.eph-tl-vleft::after{height:1px!important;top:auto!important;bottom:0!important;background:rgba(0,0,0,.06)!important;left:-16px!important;right:0!important}
+}
 </style>
 </head>
 <body>
