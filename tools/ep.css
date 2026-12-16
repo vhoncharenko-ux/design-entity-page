@@ -3489,3 +3489,14 @@ html body .tb-root .eph-pdevs .eph-pdev:hover>.mat-icon{color:#00695c}
 /* 16.12 review: entity pills are neutral at rest (grey icon on a grey circle, black text) and turn green on hover / focus */
 html body .tb-root a.ep-link.eph-lkp:not(:hover):not(:focus-visible),html body .tb-root a.ep-link.eph-lkp:not(:hover):not(:focus-visible)>.t,html body .tb-root.ep-lkpill .eph-rtname:not(:hover)>a.ep-link{color:rgba(0,0,0,.87)!important}
 html body .tb-root a.ep-link.eph-lkp:not(:hover):not(:focus-visible)>.mat-icon,html body .tb-root.ep-lkpill .eph-rtname:not(:hover)>.mat-icon{background:rgba(0,0,0,.07)!important;color:rgba(0,0,0,.54)!important}
+/* 16.12 review: the "Devices with this profile" header is as tall as any other card header */
+html body .tb-root .eph-pdevs>.epd-sech{padding:16px 16px 6px 20px!important;min-height:40px!important}
+html body .tb-root .tb-main-toolbar #egTitle .cur{display:inline-flex!important;align-items:center;gap:8px;min-width:0}
+html body .tb-root .tb-main-toolbar #egTitle .cur>.ep2-type{flex:none;margin:0!important;font:500 12px/24px Roboto,sans-serif!important;height:24px;padding:0 10px;border-radius:12px;letter-spacing:.25px}
+html body .tb-root .tb-main-toolbar #egTitle .cur>.status{margin-left:0!important;vertical-align:baseline!important;flex:none}
+html body .tb-root .eph-pdevs>.epd-sech{height:50px!important;box-sizing:border-box!important}
+/* gateway mark inside a device pill: a plain icon after the name */
+html body .tb-root .eph-lkgw{display:inline-flex;align-items:center;flex:none;margin-left:-2px}
+html body .tb-root .eph-lkgw .mat-icon{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)!important;background:none!important;padding:0!important;border-radius:0!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-pdevs>.epd-sech.epd-sech{height:50px!important;min-height:0!important;box-sizing:border-box!important;padding:16px 16px 6px 20px!important}
+html body .tb-root .epd-row>.epd-v.eph-vempty,html body .tb-root .epd-row>.epd-v.eph-vempty .eph-dim{color:rgba(0,0,0,.38)!important;font-weight:400!important}

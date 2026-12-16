@@ -889,7 +889,9 @@ var tabDemoRel=tabDemo;tabDemo=function(name,r){var T=name.toLowerCase();
   if(T==="latest telemetry")h=h.replace(/<\/button>([A-Za-z0-9_]+)<\/td>([\s\S]*?)<td class="eg-tdact">/g,function(m,k,mid){return '</button>'+k+'</td>'+mid+'<td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart" data-kchart="'+k+'" title="Show '+k+' on a chart">'+mi("show_chart")+'</button>'});
   return h};
 function relTab(r){var up=[],down=[],path=[];
-  if(S.ent==="device"){var lb=r.lbl||"Room 101";path=/^Floor/.test(lb)?["Building A",lb]:["Building A","Floor 2",lb];up=[["Contains","Asset",r.lbl||"Room 101"]];if(r.kind!=="gw")up.push(["Manages","Asset","HVAC line 1"]);if(r.gw)down=[["Created","Device","Thermostat T-101"],["Created","Device","AM308 Room 101"]]}
+  if(S.ent==="device"){var lb=r.lbl||"Room 101";path=/^Floor/.test(lb)?["Building A",lb]:["Building A","Floor 2",lb];up=[["Contains","Asset",r.lbl||"Room 101"]];if(r.kind!=="gw")up.push(["Manages","Asset","HVAC line 1"]);if(r.gw)down=[["Created","Device","Thermostat T-101"],["Created","Device","AM308 Room 101"]];
+    /* the platform adds a "Created" relation from a gateway to each device it created — the child shows its gateway among the parents */
+    if(!r.gw&&(r.n==="Thermostat T-101"||r.n==="AM308 Room 101"))up.push(["Created","Device","Gateway GW-01"])}
   else{path=["Building A","Floor 2"];up=[["Contains","Asset","Floor 2"]];down=[["Contains","Device","AM308 Room 101"],["Contains","Device","Thermostat T-101"]]}
   ((S.relx||{})[S.ent+"|"+r.n]||[]).forEach(function(x){(x[0]==="up"?up:down).push([x[1],x[2],x[3]])}); /* relations added in the prototype */
   var rows=up.map(function(x){return [mi("north")+'Parent',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}).concat(down.map(function(x){return [mi("south")+'Child',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}));
@@ -2983,11 +2985,13 @@ if(!S.tlsubDef){S.tlsub="grey";S.tlsubDef=1}
 (function(){var ap=function(){try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-tlsub-plain",S.tlsub==="plain")}catch(e){}};var sh=show;show=function(){var x=sh.apply(this,arguments);ap();return x};ap()})();
 /* 16.12 review: a pill that points to a device carries its state as a dot on the icon (filled green = Active, grey ring = Inactive —
    the same convention as the compact list). Only for devices: profiles, groups, customers, rule chains have no state. */
-function lkDots(){try{var st={};(((ENT.device||{}).rows)||[]).forEach(function(x){if(!(x.n in st))st[x.n]=x.st!==0});
+function lkDots(){try{var st={},gw={};(((ENT.device||{}).rows)||[]).forEach(function(x){if(!(x.n in st)){st[x.n]=x.st!==0;gw[x.n]=!!x.gw}});
   $$("a.eph-lkp,.eph-rtname").forEach(function(a){if(a.querySelector(".eph-lkdot"))return;var ic=a.querySelector(".mat-icon");if(!ic)return;
     var tr=a.closest("tr[data-rnode]"),row=a.closest(".epd-row"),k=row&&row.querySelector(".epd-k"),dev=(a.hasAttribute("data-pdev")&&S.ent==="deviceProfile")||(tr&&/^Device\|/.test(tr.getAttribute("data-rnode")||""))||(k&&/^(Gateway|Parent gateway)/.test(k.textContent.trim()));
     if(!dev)return;var t=a.querySelector(".t")||a.querySelector("a.ep-link")||a,n=t.textContent.trim();if(!(n in st))return;
-    var d=document.createElement("i");d.className="eph-lkdot "+(st[n]?"on":"off");d.setAttribute("role","img");d.setAttribute("aria-label",st[n]?"Active":"Inactive");d.title=st[n]?"Active":"Inactive";ic.parentNode.insertBefore(d,ic.nextSibling)})}catch(e){}}
+    var d=document.createElement("i");d.className="eph-lkdot "+(st[n]?"on":"off");d.setAttribute("role","img");d.setAttribute("aria-label",st[n]?"Active":"Inactive");d.title=st[n]?"Active":"Inactive";ic.parentNode.insertBefore(d,ic.nextSibling);
+    /* a gateway keeps its mark after the name, as in the list — a plain icon, no circle */
+    if(gw[n]&&!a.querySelector(".eph-lkgw")){var g=document.createElement("span");g.className="ep-gwtag eph-lkgw";g.title="Gateway: other devices connect through it";g.setAttribute("aria-label","Gateway");g.innerHTML=mi("router");(t===a?a:t.parentNode).insertBefore(g,t===a?null:t.nextSibling)}})}catch(e){}}
 (function(){var sh=show;show=function(){var x=sh.apply(this,arguments);lkDots();return x};lkDots()})();
 /* 16.12 review: on the full page the quick actions (Make default, Export, …) live in the page header, before Copy ID — not in a row of their own above the content */
 function qactsToHeader(){try{var ac=document.querySelector("#epTopA");if(!ac)return;var old=ac.querySelector(".eph-hqacts");if(old)old.remove();if(S.screen!=="page")return;
@@ -3004,3 +3008,10 @@ var qactsToHeaderDef=qactsToHeader;qactsToHeader=function(){qactsToHeaderDef();t
 /* the header actions area is also rewritten by older timers — put the quick actions back whenever they went missing */
 (function(){try{var pend=0,mo=new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;try{var ac=document.querySelector("#epTopA");if(!ac||S.screen!=="page"||ac.querySelector(".eph-hqacts"))return;var qa=document.querySelector("#epPage .eph-qacts");if(qa&&qa.children.length)qactsToHeader()}catch(e){}})});
   var arm=function(){var t=document.querySelector(".tb-main-toolbar");if(t)mo.observe(t,{childList:true,subtree:true})};if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})}catch(e){}})();
+/* 16.12 review: the "Default" chip of a profile sits in the title line, next to the name (as in the panel header) — not after the whole title block */
+var hTopBarDef=hTopBar;hTopBar=function(){hTopBarDef();try{var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var cur=tools.querySelector("#egTitle .cur");if(!cur)return;
+  [].slice.call(cur.querySelectorAll(".ep2-type")).forEach(function(x){x.remove()});if(V()!=="h"||S.screen!=="page")return;var chip=tools.querySelector("#epTopH>.ep2-type");if(chip)cur.appendChild(chip)}catch(e){}};
+/* 16.12 review: an empty value (—, None assigned, No image) is lighter than a real one */
+function vEmptyMark(){try{$$("#egDrawer .epd-row>.epd-v,#epPage .epd-row>.epd-v").forEach(function(v){var t="";[].forEach.call(v.childNodes,function(n){if(n.nodeType===3)t+=n.textContent;else if(n.nodeType===1&&n.tagName!=="BUTTON"&&!n.classList.contains("eph-rowact"))t+=n.textContent});
+  v.classList.toggle("eph-vempty",/^(—|–|-|None assigned|No image|None|No value|Not set)$/.test(t.replace(/\s+/g," ").trim()))})}catch(e){}}
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);vEmptyMark();return x};vEmptyMark()})();
