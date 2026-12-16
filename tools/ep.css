@@ -3880,3 +3880,8 @@ html body .tb-root .eph-attrcard .eph-acard:last-child{border-right:0!important}
 @container ephcd (min-width: 621px){html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub>.eph-subla,html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub .eph-subla{margin-right:0!important;right:auto!important}}
 html body .tb-root .eph-attrcard.eph-attrin{border:0!important;border-top:1px solid rgba(0,0,0,.06)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;background:none!important}
 html body .tb-root .eph-attrcard.eph-attrin>.epd-sech{padding-left:20px!important}
+/* 16.12 review: no empty space under the last timeline row; a divider under the Attributes title */
+html body .tb-root .eph-pinwrap .eph-tl{padding-bottom:0!important}
+html body .tb-root .eph-pinwrap:has(.eph-tl){padding-bottom:0!important}
+html body .tb-root .eph-attrcard>.epd-sech{border-bottom:1px solid rgba(0,0,0,.08)!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eph-attrcard>.epd-sech.epd-sech{border-bottom:1px solid rgba(0,0,0,.08)!important}
