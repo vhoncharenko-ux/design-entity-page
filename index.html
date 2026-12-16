@@ -12319,6 +12319,14 @@ html body .tb-root #egDrawer .epd-body>.eph-pinwrap.eph-pintop{border-top:6px so
 html body .tb-root #egDrawer .epd-body>.eph-attrcard{border-top:6px solid #f5f5f5}
 html body .tb-root .eph-tl-sub .eph-subtg{display:none!important}
 html body .tb-root .eph-tl-sub{cursor:default!important}
+/* 16.12 review: taller telemetry charts; max / min figures sit outside the dashed bounds (above the top one, below the bottom one) */
+html body .tb-root .eph-tl .eph-tl-lane[data-pts]:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet){height:96px!important;min-height:96px!important}
+html body .tb-root .eph-tl .eph-tl-lane[data-pts]:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .eph-tl-zc{height:96px!important}
+html body .tb-root .eph-tl .eph-tl-lane[data-pts]:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .pl{height:64px!important;margin-top:10px!important;top:auto!important;overflow:visible!important}
+html body .tb-root .eph-tl .pl>.eph-tlb{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(0,0,0,.18);pointer-events:none;z-index:0}
+html body .tb-root .eph-tl .pl>.eph-tlb>b{position:absolute;left:0;font:400 10px/12px Roboto,sans-serif;color:rgba(0,0,0,.5);white-space:nowrap;background:none;padding:0}
+html body .tb-root .eph-tl .pl>.eph-tlb.hi>b{bottom:2px;top:auto}
+html body .tb-root .eph-tl .pl>.eph-tlb.lo>b{top:2px;bottom:auto}
 </style>
 </head>
 <body>
@@ -16525,10 +16533,13 @@ document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.t
 var showTlCur=show;show=function(){var r=showTlCur.apply(this,arguments);setTimeout(tlSyncAll,0);return r};setTimeout(tlSyncAll,300);addEventListener("resize",function(){setTimeout(tlSyncAll,50)});
 document.addEventListener("click",function(){setTimeout(tlSyncAll,60)});
 /* 16.12 review: chart bounds — every chart lane shows its max and min (dashed guide + label), as the reference charts do */
-function tlBounds(){try{$$(".eph-tl-lane[data-pts]:not(.eph-tl-alarms)").forEach(function(l){var zc=l.querySelector(":scope>.eph-tl-zc");if(!zc||zc.querySelector(":scope>.eph-tlb"))return;
+function tlBounds(){try{$$(".eph-tl-lane[data-pts]:not(.eph-tl-alarms)").forEach(function(l){var zc=l.querySelector(".eph-tl-zc .pl, :scope>.pl");if(!zc||zc.querySelector(":scope>.eph-tlb"))return;
     var P=(l.getAttribute("data-pts")||"").split("|").map(function(s){var a=s.split("~");return {v:a[1],y:parseFloat(a[3])}}).filter(function(p){return p.v&&!isNaN(p.y)});if(P.length<2)return;
     var hi=P.reduce(function(a,b){return b.y<a.y?b:a}),lo=P.reduce(function(a,b){return b.y>a.y?b:a});if(hi.v===lo.v)return;
-    var mk=function(p,c){return '<span class="eph-tlb '+c+'" style="top:'+p.y+'%"><b>'+q(p.v)+'</b></span>'};zc.insertAdjacentHTML("beforeend",mk(hi,"hi")+mk(lo,"lo"))})}catch(e){}}
+    /* the guides follow the drawn line (its highest and lowest point in the SVG), the labels say the values */
+    var ys=[],vb=null;[].forEach.call(zc.querySelectorAll("svg"),function(sv){var b=sv.viewBox&&sv.viewBox.baseVal;if(b&&b.height)vb=b;[].forEach.call(sv.querySelectorAll("polyline,path"),function(pl){var pts=pl.getAttribute("points");if(!pts)return;pts.trim().split(/\s+/).forEach(function(xy){var y=parseFloat(xy.split(",")[1]);if(!isNaN(y))ys.push(y)})})});
+    var yt=hi.y,yb=lo.y;if(vb&&ys.length){yt=(Math.min.apply(null,ys)-vb.y)/vb.height*100;yb=(Math.max.apply(null,ys)-vb.y)/vb.height*100}
+    var mk=function(v,y,c){return '<span class="eph-tlb '+c+'" style="top:'+y.toFixed(2)+'%"><b>'+q(v)+'</b></span>'};zc.insertAdjacentHTML("beforeend",mk(hi.v,yt,"hi")+mk(lo.v,yb,"lo"))})}catch(e){}}
 var showTlB=show;show=function(){var r=showTlB.apply(this,arguments);setTimeout(tlBounds,0);return r};setTimeout(tlBounds,300);
 new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlBounds,0)}).observe(document.documentElement,{childList:true,subtree:true});
 

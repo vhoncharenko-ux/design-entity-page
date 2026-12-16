@@ -3315,10 +3315,13 @@ document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.t
 var showTlCur=show;show=function(){var r=showTlCur.apply(this,arguments);setTimeout(tlSyncAll,0);return r};setTimeout(tlSyncAll,300);addEventListener("resize",function(){setTimeout(tlSyncAll,50)});
 document.addEventListener("click",function(){setTimeout(tlSyncAll,60)});
 /* 16.12 review: chart bounds — every chart lane shows its max and min (dashed guide + label), as the reference charts do */
-function tlBounds(){try{$$(".eph-tl-lane[data-pts]:not(.eph-tl-alarms)").forEach(function(l){var zc=l.querySelector(":scope>.eph-tl-zc");if(!zc||zc.querySelector(":scope>.eph-tlb"))return;
+function tlBounds(){try{$$(".eph-tl-lane[data-pts]:not(.eph-tl-alarms)").forEach(function(l){var zc=l.querySelector(".eph-tl-zc .pl, :scope>.pl");if(!zc||zc.querySelector(":scope>.eph-tlb"))return;
     var P=(l.getAttribute("data-pts")||"").split("|").map(function(s){var a=s.split("~");return {v:a[1],y:parseFloat(a[3])}}).filter(function(p){return p.v&&!isNaN(p.y)});if(P.length<2)return;
     var hi=P.reduce(function(a,b){return b.y<a.y?b:a}),lo=P.reduce(function(a,b){return b.y>a.y?b:a});if(hi.v===lo.v)return;
-    var mk=function(p,c){return '<span class="eph-tlb '+c+'" style="top:'+p.y+'%"><b>'+q(p.v)+'</b></span>'};zc.insertAdjacentHTML("beforeend",mk(hi,"hi")+mk(lo,"lo"))})}catch(e){}}
+    /* the guides follow the drawn line (its highest and lowest point in the SVG), the labels say the values */
+    var ys=[],vb=null;[].forEach.call(zc.querySelectorAll("svg"),function(sv){var b=sv.viewBox&&sv.viewBox.baseVal;if(b&&b.height)vb=b;[].forEach.call(sv.querySelectorAll("polyline,path"),function(pl){var pts=pl.getAttribute("points");if(!pts)return;pts.trim().split(/\s+/).forEach(function(xy){var y=parseFloat(xy.split(",")[1]);if(!isNaN(y))ys.push(y)})})});
+    var yt=hi.y,yb=lo.y;if(vb&&ys.length){yt=(Math.min.apply(null,ys)-vb.y)/vb.height*100;yb=(Math.max.apply(null,ys)-vb.y)/vb.height*100}
+    var mk=function(v,y,c){return '<span class="eph-tlb '+c+'" style="top:'+y.toFixed(2)+'%"><b>'+q(v)+'</b></span>'};zc.insertAdjacentHTML("beforeend",mk(hi.v,yt,"hi")+mk(lo.v,yb,"lo"))})}catch(e){}}
 var showTlB=show;show=function(){var r=showTlB.apply(this,arguments);setTimeout(tlBounds,0);return r};setTimeout(tlBounds,300);
 new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlBounds,0)}).observe(document.documentElement,{childList:true,subtree:true});
 
