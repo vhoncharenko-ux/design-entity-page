@@ -11952,9 +11952,10 @@ html body .tb-root #epPage .eph-pg.eph-pgp{grid-template-columns:minmax(340px,42
 html body .tb-root #epPage .eph-pg.eph-pgp>.eph-pgtop{grid-column:1/-1}
 html body .tb-root #epPage .eph-pg.eph-pgp>.eph-pgtop .eph-qacts{padding:0!important;margin:0!important}
 html body .tb-root #epPage .eph-pg.eph-pgp>.eph-side{order:0!important}
-html body .tb-root #epPage .eph-pgp .eph-p2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-html body .tb-root #epPage .eph-pgp .eph-p2>.epd-sec{border:1px solid #e0e0e0!important;box-shadow:none!important;border-radius:12px!important;overflow:hidden;margin:0!important;background:#fff}
-@media (max-width:1180px){html body .tb-root #epPage .eph-pg.eph-pgp{grid-template-columns:1fr!important}html body .tb-root #epPage .eph-pgp .eph-p2{grid-template-columns:1fr}}
+html body .tb-root #epPage .eph-p2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+html body .tb-root #epPage .eph-p2.one{grid-template-columns:minmax(0,1fr)}
+html body .tb-root #epPage .eph-p2>.epd-sec{border:1px solid #e0e0e0!important;box-shadow:none!important;border-radius:12px!important;overflow:hidden;margin:0!important;background:#fff}
+@media (max-width:1180px){html body .tb-root #epPage .eph-pg.eph-pgp{grid-template-columns:1fr!important}html body .tb-root #epPage .eph-p2{grid-template-columns:1fr}}
 html body .tb-root .eph-pdevs .epd-row.eph-pdev{display:flex!important;align-items:center;gap:12px;min-height:44px;padding-top:6px;padding-bottom:6px}
 html body .tb-root .eph-pdevs .eph-pdev .eph-lkp{min-width:0;max-width:calc(100% - 110px)}
 html body .tb-root .eph-pdevs .eph-pdev .eph-lkp .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -11973,6 +11974,11 @@ html body .tb-root .tb-main-toolbar .eph-pentic{display:inline-flex!important;wi
 html body .tb-root .tb-main-toolbar:has(.eph-pentic) #egTitle.ep-t2 .ep-bc2{display:none!important}
 html body .tb-root.tb-root .tb-main-toolbar .eph-hedit.eph-hedit.eph-hedit{display:none!important}
 html body .tb-root .tb-main-toolbar:has(.eph-pentic) .eph-psub{margin-top:0}
+/* 16.12 review: 8px between the cards of the wide column (was 16) */
+html body .tb-root #epPage .eph-main{gap:8px!important}
+html body .tb-root #epPage .eph-main .eph-dvw>.epd-sec{border:0!important;box-shadow:none!important;margin:0!important;background:transparent!important;border-radius:0!important}
+/* 16.12 review: 6px between sections on the full entity page (columns and cards alike) */
+html body .tb-root #epPage .eph-pg,html body .tb-root #epPage .eph-main,html body .tb-root #epPage .eph-side,html body .tb-root #epPage .eph-p2,html body .tb-root #epPage .eph-main .eph-grid{gap:6px!important}
 </style>
 </head>
 <body>
@@ -15776,6 +15782,16 @@ var hTopBarSplit=hTopBar;hTopBar=function(){hTopBarSplit();try{var tools=$(".tb-
   var bc=tools.querySelector(".tb-breadcrumb");if(!bc)return;if(!ic){ic=document.createElement("span");ic.className="eph-entic eph-pentic";bc.parentNode.insertBefore(ic,bc)}ic.innerHTML=mi(ENTICON[S.ent]||"widgets");
   var r=rec(),lb=r.lbl||"",ds=entDesc(r),prof=S.ent==="deviceProfile"||S.ent==="assetProfile";if(prof&&S.prof&&S.prof[r.n]&&S.prof[r.n].desc!=null)ds=S.prof[r.n].desc;
   if(lb||ds){var d=document.createElement("span");d.className="eph-hsub eph-psub";d.innerHTML=(lb?'<span class="lb" title="Label">'+q(lb)+'</span>':'')+(ds?'<span class="ds" title="Description">'+q(ds)+'</span>':'');bc.appendChild(d)}}catch(e){}};
+/* 16.12 review: on the full device page the narrow column keeps General details and Organization; Connection, Firmware & software
+   and Processing move to the wide column as cards (Connection above the timeline, the other two side by side under it) */
+var overviewHDevWide=overviewH;overviewH=function(r){var h=overviewHDevWide(r);if(!h||S.ent!=="device"||S.screen!=="page"||S.dvar!=="sections")return h;
+  try{var a=h.indexOf('<aside class="eph-side">');if(a<0)return h;var o=h.indexOf('<div class="epd-sec eph-dsecs',a);if(o<0)return h;var oe=blockEnd(h,o),tag='<div class="epd-sec">',i=h.indexOf(tag,o);if(i<0||i>oe)return h;
+    var ie=blockEnd(h,i),s0=i+tag.length,inner=h.slice(s0,ie-6),parts=inner.split(/(?=<div class="eph-dsub)/),keep=parts[0],mv={},on=h.slice(o,o+90).indexOf("eph-bedit-on")>=0;
+    parts.slice(1).forEach(function(c){var m=/^<div class="eph-dsub[^"]*">[\s\S]*?<span>([^<]*)<\/span>/.exec(c),t=m?m[1].replace(/&amp;/g,"&"):"";if(t==="Connection"||t==="Firmware & software"||t==="Processing")mv[t]=c;else keep+=c});
+    var card=function(c,cls){return c?'<div class="epd-sec eph-dsecs eph-pcard eph-dvw'+(cls?' '+cls:'')+(on?' eph-bedit-on':'')+'"><div class="epd-sec">'+c.replace(/^<div class="eph-dsub/,'<div class="epd-sech eph-dvh')+'</div></div>':''};
+    var ov=h.indexOf('<div class="eph-ov">');if(ov<0||ov>a)return h;var ove=blockEnd(h,ov),two=(mv["Firmware & software"]?1:0)+(mv.Processing?1:0);
+    var p2=two?'<div class="eph-p2'+(two<2?' one':'')+'">'+card(mv["Firmware & software"])+card(mv.Processing)+'</div>':'';
+    return h.slice(0,ov)+card(mv.Connection,"eph-dvconn")+h.slice(ov,ove)+p2+h.slice(ove,s0)+keep+h.slice(ie-6)}catch(e){return h}};
 
 
 /* ================================================================

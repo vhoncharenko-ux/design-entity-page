@@ -2912,3 +2912,13 @@ var hTopBarSplit=hTopBar;hTopBar=function(){hTopBarSplit();try{var tools=$(".tb-
   var bc=tools.querySelector(".tb-breadcrumb");if(!bc)return;if(!ic){ic=document.createElement("span");ic.className="eph-entic eph-pentic";bc.parentNode.insertBefore(ic,bc)}ic.innerHTML=mi(ENTICON[S.ent]||"widgets");
   var r=rec(),lb=r.lbl||"",ds=entDesc(r),prof=S.ent==="deviceProfile"||S.ent==="assetProfile";if(prof&&S.prof&&S.prof[r.n]&&S.prof[r.n].desc!=null)ds=S.prof[r.n].desc;
   if(lb||ds){var d=document.createElement("span");d.className="eph-hsub eph-psub";d.innerHTML=(lb?'<span class="lb" title="Label">'+q(lb)+'</span>':'')+(ds?'<span class="ds" title="Description">'+q(ds)+'</span>':'');bc.appendChild(d)}}catch(e){}};
+/* 16.12 review: on the full device page the narrow column keeps General details and Organization; Connection, Firmware & software
+   and Processing move to the wide column as cards (Connection above the timeline, the other two side by side under it) */
+var overviewHDevWide=overviewH;overviewH=function(r){var h=overviewHDevWide(r);if(!h||S.ent!=="device"||S.screen!=="page"||S.dvar!=="sections")return h;
+  try{var a=h.indexOf('<aside class="eph-side">');if(a<0)return h;var o=h.indexOf('<div class="epd-sec eph-dsecs',a);if(o<0)return h;var oe=blockEnd(h,o),tag='<div class="epd-sec">',i=h.indexOf(tag,o);if(i<0||i>oe)return h;
+    var ie=blockEnd(h,i),s0=i+tag.length,inner=h.slice(s0,ie-6),parts=inner.split(/(?=<div class="eph-dsub)/),keep=parts[0],mv={},on=h.slice(o,o+90).indexOf("eph-bedit-on")>=0;
+    parts.slice(1).forEach(function(c){var m=/^<div class="eph-dsub[^"]*">[\s\S]*?<span>([^<]*)<\/span>/.exec(c),t=m?m[1].replace(/&amp;/g,"&"):"";if(t==="Connection"||t==="Firmware & software"||t==="Processing")mv[t]=c;else keep+=c});
+    var card=function(c,cls){return c?'<div class="epd-sec eph-dsecs eph-pcard eph-dvw'+(cls?' '+cls:'')+(on?' eph-bedit-on':'')+'"><div class="epd-sec">'+c.replace(/^<div class="eph-dsub/,'<div class="epd-sech eph-dvh')+'</div></div>':''};
+    var ov=h.indexOf('<div class="eph-ov">');if(ov<0||ov>a)return h;var ove=blockEnd(h,ov),two=(mv["Firmware & software"]?1:0)+(mv.Processing?1:0);
+    var p2=two?'<div class="eph-p2'+(two<2?' one':'')+'">'+card(mv["Firmware & software"])+card(mv.Processing)+'</div>':'';
+    return h.slice(0,ov)+card(mv.Connection,"eph-dvconn")+h.slice(ov,ove)+p2+h.slice(ove,s0)+keep+h.slice(ie-6)}catch(e){return h}};
