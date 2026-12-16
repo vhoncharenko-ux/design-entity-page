@@ -3463,6 +3463,27 @@ var showAU=show;show=function(){var r=showAU.apply(this,arguments);attrUnderAlar
   var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;keep()})}).observe(document.documentElement,{childList:true,subtree:true});
   var showKA=show;show=function(){var r=showKA.apply(this,arguments);keep();return r}})();
 /* 16.12 review: the time axis sits under the Telemetry title, right above the first chart */
-function tlAxisUnder(){try{$$(".eph-tl").forEach(function(tl){var ax=tl.querySelector(":scope>.eph-tl-axis"),sub=tl.querySelector(":scope>.eph-tl-sub");if(!ax||!sub)return;if(ax.previousElementSibling!==sub)sub.insertAdjacentElement("afterend",ax);tl.classList.add("eph-tl-axu")})}catch(e){}}
+function tlAxisUnder(){try{$$(".eph-tl").forEach(function(tl){var ax=tl.querySelector(":scope>.eph-tl-axis"),sub=tl.querySelector(":scope>.eph-tl-sub");if(!ax||!sub)return;if(ax.previousElementSibling!==sub)sub.insertAdjacentElement("afterend",ax);tl.classList.add("eph-tl-axu");
+    /* 16.12 review (2): the Telemetry title goes into the axis row (left column), its own row and View all go away */
+    var l=ax.querySelector(":scope>.l");if(l&&!l.querySelector(".eph-axttl")){var nm=(sub.dataset.tlg||((sub.querySelector(":scope>span")||sub).textContent.replace(/expand_more|timeline/g,""))).trim()||"Telemetry";l.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(nm)+'</i>'+q(nm)+'</span>'}sub.classList.add("eph-sub-merged")})}catch(e){}}
 var showAxU=show;show=function(){var r=showAxU.apply(this,arguments);tlAxisUnder();return r};setTimeout(tlAxisUnder,0);
 (function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector(".eph-tl:not(.eph-tl-axu)>.eph-tl-axis, .eph-tl>.eph-tl-axis:first-child"))tlAxisUnder()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* 16.12 review: attribute cells get Edit value and Copy value buttons next to ⋮ (icon buttons in the header style: square, rounded, grey on hover).
+   Edit opens the platform's attribute value panel (Value, Cancel / Update) */
+var attrValueOv=attrValue;attrValue=function(r,k){var a=attrValueOv(r,k),o=(S.attrOv||{})[(r&&r.n)+"|"+k];return o!=null?[a[0],o,0]:a};
+function attrCellBtns(){try{$$(".eph-attrcard .eph-acard").forEach(function(a){var t=a.querySelector(".t");if(!t||t.querySelector(".eph-acbtn"))return;var mb=t.querySelector(".eph-rowmore"),k=(t.querySelector("span[title]")||{}).getAttribute?t.querySelector("span[title]").getAttribute("title"):"";
+    var h='<span class="eph-acbtns"><button class="eph-acbtn" data-acedit="'+q(k)+'" title="Edit value" aria-label="Edit value">'+mi("edit")+'</button><button class="eph-acbtn" data-accopy="'+q(k)+'" title="Copy value" aria-label="Copy value">'+mi("content_copy")+'</button></span>';
+    if(mb){mb.classList.add("eph-acbtn");mb.insertAdjacentHTML("beforebegin",h);t.querySelector(".eph-acbtns").appendChild(mb)}else t.insertAdjacentHTML("beforeend",h)})}catch(e){}}
+var showACB=show;show=function(){var r=showACB.apply(this,arguments);attrCellBtns();return r};setTimeout(attrCellBtns,0);
+new MutationObserver(function(){if(document.querySelector(".eph-attrcard .eph-acard .t:not(:has(.eph-acbtn))"))attrCellBtns()}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var cp=t.closest("[data-accopy]");if(cp){ev.stopPropagation();ev.preventDefault();var v=(cp.closest(".eph-acard").querySelector(".v")||{}).textContent||"";v=v.trim();try{navigator.clipboard&&navigator.clipboard.writeText(v).catch(function(){})}catch(e){}dlgToast("Value copied: "+v);return}
+  var ed=t.closest("[data-acedit]");if(ed){ev.stopPropagation();ev.preventDefault();$$(".eph-acpop").forEach(function(x){x.remove()});var k=ed.getAttribute("data-acedit"),r=rec(),v=attrValue(r,k)[1];v=v==null?"":String(v);
+    var rc=ed.getBoundingClientRect(),pp=document.createElement("div");pp.className="eph-acpop";pp.setAttribute("role","dialog");pp.setAttribute("aria-label","Edit attribute value");
+    pp.innerHTML='<label class="eph-acpl">Value<input class="epd-in" data-acv value="'+q(v)+'"></label><span class="eph-acpe" hidden>Attribute value is required.</span><div class="eph-acpf"><button class="mdc-button ep-dlg-txt" data-acx>Cancel</button><button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-acup="'+q(k)+'">Update</button></div>';
+    document.body.appendChild(pp);pp.style.top=(rc.bottom+6)+"px";pp.style.left=Math.max(8,Math.min(innerWidth-pp.offsetWidth-8,rc.right-pp.offsetWidth))+"px";var i=pp.querySelector("input");i.focus();i.select();return}
+  if(t.closest("[data-acx]")){$$(".eph-acpop").forEach(function(x){x.remove()});return}
+  var up=t.closest("[data-acup]");if(up){var pp2=up.closest(".eph-acpop"),val=pp2.querySelector("[data-acv]").value.trim();if(!val){pp2.querySelector(".eph-acpe").hidden=false;return}var k2=up.getAttribute("data-acup"),r2=rec();
+    S.attrOv=S.attrOv||{};S.attrOv[r2.n+"|"+k2]=val;pp2.remove();save();show();dlgToast("“"+k2+"” updated");return}
+  if(!t.closest(".eph-acpop"))$$(".eph-acpop").forEach(function(x){x.remove()})},true);
+document.addEventListener("keydown",function(ev){var pp=ev.target.closest&&ev.target.closest(".eph-acpop");if(!pp)return;if(ev.key==="Escape"){pp.remove()}else if(ev.key==="Enter"){pp.querySelector("[data-acup]").click()}},true);
