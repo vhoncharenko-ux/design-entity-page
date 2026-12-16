@@ -3858,5 +3858,22 @@ html body .tb-root .eph-tl .pl>.eph-tlb.lo{display:none!important}
 html body .tb-root .eph-pinwrap,html body .tb-root #egDrawer .tb-details-body{overflow-x:clip!important}
 html body .tb-root.ep-lnarrow #egTable{overflow-x:hidden!important}
 html body .tb-root.ep-lnarrow #egTable .mat-mdc-table,html body .tb-root.ep-lnarrow #egTable mat-table{min-width:0!important;width:100%!important}
-/* 16.12 review: no max marker either */
-html body .tb-root .eph-tl .pl>.eph-tlb{display:none!important}
+/* Attributes block in the Telemetry style */
+html body .tb-root .eph-attrcard>.epd-sech{min-height:48px;padding:14px 16px 10px 20px!important;font:500 13px/18px Roboto,sans-serif!important;text-transform:uppercase;letter-spacing:.4px;color:rgba(0,0,0,.76)!important;border-bottom:1px solid rgba(0,0,0,.06)}
+html body .tb-root .eph-attrcard>.epd-sech>span:first-child{display:inline-flex;align-items:center;gap:8px;font:inherit!important}
+html body .tb-root .eph-attrcard>.epd-sech .eph-subic{display:inline-flex;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-attrcard>.epd-sech .eph-subic svg,html body .tb-root .eph-attrcard>.epd-sech .eph-subic .mat-icon{width:20px;height:20px;font-size:20px}
+html body .tb-root .eph-attrcard{padding-bottom:0!important}
+html body .tb-root .eph-attrcard .eph-acards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0!important;padding:0!important;margin:0!important}
+html body .tb-root .eph-attrcard .eph-acard{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:12px 20px!important;border-right:1px solid rgba(0,0,0,.06)!important;border-bottom:1px solid rgba(0,0,0,.06)!important;min-height:0!important;gap:0!important}
+html body .tb-root .eph-attrcard .eph-acard .t{font:500 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important;min-height:20px}
+html body .tb-root .eph-attrcard .eph-acard .v{font:400 24px/30px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;display:flex;align-items:baseline;gap:3px}
+html body .tb-root .eph-attrcard .eph-acard .v .u{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-attrcard .eph-acard .s{font:400 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important}
+
+/* 16.12 review: the time badge over the axis is gone (the plaques say the time); the max marker stays */
+html body .tb-root .eph-tl .eph-tl-axis .cur{opacity:0!important;pointer-events:none}
+/* attributes: one horizontal row — a single attribute takes the whole width, several share it equally */
+html body .tb-root .eph-attrcard .eph-acards{display:flex!important;flex-wrap:wrap}
+html body .tb-root .eph-attrcard .eph-acard{flex:1 1 180px;min-width:180px;border-bottom:0!important}
+html body .tb-root .eph-attrcard .eph-acard:last-child{border-right:0!important}

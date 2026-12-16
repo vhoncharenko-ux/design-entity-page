@@ -3442,3 +3442,8 @@ document.addEventListener("click",function(ev){var l=ev.target.closest&&ev.targe
   S.alHl=name;S.gtab="Alarms";S.sub="";save();show();setTimeout(alHighlight,50)},true);
 function alHighlight(){try{var n=S.alHl;if(!n)return;S.alHl="";save();var rows=[].filter.call(document.querySelectorAll("#egDrawer tbody tr,#epPage tbody tr"),function(r){return r.offsetParent&&[].some.call(r.cells||[],function(c){return c.textContent.trim()===n})});var r=rows[0];if(!r)return;
   r.classList.remove("ep-rowhl");void r.offsetWidth;r.classList.add("ep-rowhl");r.scrollIntoView({block:"center"})}catch(e){}}
+/* 16.12 review: the Attributes block looks like the Telemetry group — an uppercase group title with its icon, then the keys in the
+   same format as the telemetry rows (name · value in the value-card format · updated), separated by thin lines instead of cards */
+function attrBlockStyle(){try{$$(".eph-attrcard").forEach(function(c){var h=c.querySelector(".epd-sech>span:first-child");if(h&&!h.querySelector(".eph-subic")){var i=document.createElement("i");i.className="eph-subic";i.innerHTML=(typeof ICON_ATTR!=="undefined"?ICON_ATTR:mi("label"));h.insertBefore(i,h.firstChild)}
+    c.querySelectorAll(".eph-acard").forEach(function(a){if(a.dataset.vcfmt)return;a.dataset.vcfmt=1;var v=a.querySelector(".v");if(!v)return;var t=v.textContent.trim(),mm=/^(-?[\d.,]+)\s*([^\d\s].*)$/.exec(t);if(mm)v.innerHTML='<span class="n">'+q(mm[1])+'</span><span class="u">'+q(mm[2])+'</span>'})})}catch(e){}}
+var showAB=show;show=function(){var r=showAB.apply(this,arguments);attrBlockStyle();return r};setTimeout(attrBlockStyle,0);
