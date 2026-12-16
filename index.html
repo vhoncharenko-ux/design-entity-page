@@ -12157,6 +12157,12 @@ html body .tb-root.ep-edst-field.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec
 html body .tb-root .eph-gwchip{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
 html body .tb-root .eph-crrow .epd-v>.eph-rowact[data-mcred]{margin-left:auto}
 html body .tb-root .eph-crrow .epd-v:has(>[data-mcred]){display:flex!important;align-items:center;flex-wrap:wrap;gap:6px}
+html body .tb-root .eph-efield{display:flex;flex-direction:column;gap:4px;min-width:0;width:100%}
+html body .tb-root .eph-elab{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);letter-spacing:.2px}
+html body .tb-root .eph-enote2{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* 16.12 review: facts strip is an inset rounded card without strokes; a little air under the title line */
+html body .tb-root .eph-facts.eph-fstrip{border:0!important;border-radius:8px;margin:0 16px 10px!important}
+html body .tb-root #egDrawer .epd-head .epd-tline{padding-bottom:4px}
 </style>
 </head>
 <body>
@@ -16185,7 +16191,7 @@ var overviewHOP=overviewH;overviewH=function(r){var h=overviewHOP(r);if(!h||S.en
     [].forEach.call(box.querySelectorAll(".eph-dsub,.epd-sech"),function(hd){var sp=hd.querySelector("span");if(!sp||sp.textContent.trim()!=="Processing"||hd.querySelector("[data-openprof]"))return;
       if(!hd.querySelector(".flex-1")){var f=document.createElement("span");f.className="flex-1";hd.appendChild(f)}
       var b=document.createElement("button");b.className="mdc-button epd-edit eph-bedit eph-openprof";b.setAttribute("data-openprof","");b.title="Rule chain and queue are set in the device profile";
-      b.innerHTML=mi("open_in_new")+'<span class="mdc-button__label">Open profile</span>';hd.appendChild(b)});
+      b.innerHTML=mi("open_in_new")+'<span class="mdc-button__label">Edit</span>';hd.appendChild(b)});
     return box.innerHTML}catch(x){return h}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-openprof]");if(!b)return;ev.preventDefault();ev.stopPropagation();
   var p=rec().p;S.ent="deviceProfile";var e=E(),i=0;e.rows.forEach(function(x,j){if(x.n===p)i=j});S.row=i;S.sub="";S.gtab="";S.dBlk="";S.dEdit=false;S.dField="";save();show()},true);
@@ -16196,6 +16202,14 @@ var overviewHMC=overviewH;overviewH=function(r){var h=overviewHMC(r);if(!h||S.en
       var b=document.createElement("button");b.className="eph-rowact";b.setAttribute("data-mcred","");b.title="Change how the device authenticates";b.innerHTML=mi("security")+"Manage credentials";v.appendChild(b)});
     return box.innerHTML}catch(x){return h}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-mcred]");if(!b)return;ev.preventDefault();ev.stopPropagation();S.dBlk="conn";S.dEdit=0;S.dField="";save();show()},true);
+/* 16.12 review: every credentials field has a visible label (placeholders alone were unclear); Generate buttons say what they generate */
+var credEditRowLab=credEditRow;credEditRow=function(r){var h=credEditRowLab(r);try{var box=document.createElement("div");box.innerHTML=h;
+  var LAB={tok:"Access token",c:"Client ID",u:"User Name",p:"Password",pem:"Certificate in PEM format"};
+  [].forEach.call(box.querySelectorAll("[data-ecred]"),function(i){var k=i.getAttribute("data-ecred"),t=LAB[k];if(!t)return;var host=i.closest(".eph-erow")||i,f=document.createElement("span");f.className="eph-efield";
+    var l=document.createElement("label");l.className="eph-elab";l.textContent=t+(k==="tok"||k==="pem"?" *":"");var id="ecred-"+k;i.id=id;l.setAttribute("for",id);i.removeAttribute("placeholder");
+    host.parentNode.insertBefore(f,host);f.appendChild(l);f.appendChild(host);var g=host.querySelector("[data-gen]");if(g){g.title="Generate "+t;g.setAttribute("aria-label",g.title)}});
+  var err=box.querySelector(".eph-eerr");if(err)err.textContent="Client ID and/or User Name are necessary";
+  return box.innerHTML}catch(e){return h}};
 
 
 /* ================================================================

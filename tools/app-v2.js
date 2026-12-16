@@ -3137,7 +3137,7 @@ var overviewHOP=overviewH;overviewH=function(r){var h=overviewHOP(r);if(!h||S.en
     [].forEach.call(box.querySelectorAll(".eph-dsub,.epd-sech"),function(hd){var sp=hd.querySelector("span");if(!sp||sp.textContent.trim()!=="Processing"||hd.querySelector("[data-openprof]"))return;
       if(!hd.querySelector(".flex-1")){var f=document.createElement("span");f.className="flex-1";hd.appendChild(f)}
       var b=document.createElement("button");b.className="mdc-button epd-edit eph-bedit eph-openprof";b.setAttribute("data-openprof","");b.title="Rule chain and queue are set in the device profile";
-      b.innerHTML=mi("open_in_new")+'<span class="mdc-button__label">Open profile</span>';hd.appendChild(b)});
+      b.innerHTML=mi("open_in_new")+'<span class="mdc-button__label">Edit</span>';hd.appendChild(b)});
     return box.innerHTML}catch(x){return h}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-openprof]");if(!b)return;ev.preventDefault();ev.stopPropagation();
   var p=rec().p;S.ent="deviceProfile";var e=E(),i=0;e.rows.forEach(function(x,j){if(x.n===p)i=j});S.row=i;S.sub="";S.gtab="";S.dBlk="";S.dEdit=false;S.dField="";save();show()},true);
@@ -3148,3 +3148,11 @@ var overviewHMC=overviewH;overviewH=function(r){var h=overviewHMC(r);if(!h||S.en
       var b=document.createElement("button");b.className="eph-rowact";b.setAttribute("data-mcred","");b.title="Change how the device authenticates";b.innerHTML=mi("security")+"Manage credentials";v.appendChild(b)});
     return box.innerHTML}catch(x){return h}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-mcred]");if(!b)return;ev.preventDefault();ev.stopPropagation();S.dBlk="conn";S.dEdit=0;S.dField="";save();show()},true);
+/* 16.12 review: every credentials field has a visible label (placeholders alone were unclear); Generate buttons say what they generate */
+var credEditRowLab=credEditRow;credEditRow=function(r){var h=credEditRowLab(r);try{var box=document.createElement("div");box.innerHTML=h;
+  var LAB={tok:"Access token",c:"Client ID",u:"User Name",p:"Password",pem:"Certificate in PEM format"};
+  [].forEach.call(box.querySelectorAll("[data-ecred]"),function(i){var k=i.getAttribute("data-ecred"),t=LAB[k];if(!t)return;var host=i.closest(".eph-erow")||i,f=document.createElement("span");f.className="eph-efield";
+    var l=document.createElement("label");l.className="eph-elab";l.textContent=t+(k==="tok"||k==="pem"?" *":"");var id="ecred-"+k;i.id=id;l.setAttribute("for",id);i.removeAttribute("placeholder");
+    host.parentNode.insertBefore(f,host);f.appendChild(l);f.appendChild(host);var g=host.querySelector("[data-gen]");if(g){g.title="Generate "+t;g.setAttribute("aria-label",g.title)}});
+  var err=box.querySelector(".eph-eerr");if(err)err.textContent="Client ID and/or User Name are necessary";
+  return box.innerHTML}catch(e){return h}};

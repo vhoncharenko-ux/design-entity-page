@@ -3578,3 +3578,9 @@ html body .tb-root.ep-edst-field.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec
 html body .tb-root .eph-gwchip{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
 html body .tb-root .eph-crrow .epd-v>.eph-rowact[data-mcred]{margin-left:auto}
 html body .tb-root .eph-crrow .epd-v:has(>[data-mcred]){display:flex!important;align-items:center;flex-wrap:wrap;gap:6px}
+html body .tb-root .eph-efield{display:flex;flex-direction:column;gap:4px;min-width:0;width:100%}
+html body .tb-root .eph-elab{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);letter-spacing:.2px}
+html body .tb-root .eph-enote2{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* 16.12 review: facts strip is an inset rounded card without strokes; a little air under the title line */
+html body .tb-root .eph-facts.eph-fstrip{border:0!important;border-radius:8px;margin:0 16px 10px!important}
+html body .tb-root #egDrawer .epd-head .epd-tline{padding-bottom:4px}
