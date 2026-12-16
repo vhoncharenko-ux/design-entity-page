@@ -3290,3 +3290,12 @@ if(!S.def1612c){S.pinl="dash";S.def1612c=1}
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;
   if(!tl.querySelector(".eph-tl-cursor")){var c=document.createElement("i");c.className="eph-tl-cursor";tl.appendChild(c)}
   var ax=tl.querySelector(".eph-tl-axis");if(ax&&!ax.querySelector(".cur")){var s=document.createElement("span");s.className="cur";(ax.querySelector(".pl")||ax).appendChild(s)}},true);
+/* 16.12 review: Connection & data stays a timeline (lanes drawn as charts), not the dashboard grid */
+if(!S.def1612d){S.pinl="lanes";S.tlm="chart";S.def1612d=1}
+/* 16.12 review: Last activity / Last telemetry leave the "Connection & data" title and become facts in the strip under the header */
+function healthToStrip(){try{if(S.hfacts!=="strip")return;["#egDrawer","#epPage",".eg-pagecard"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;
+    var hl=root.querySelector(".eph-pinwrap .eph-health"),strip=document.querySelector(sc==="#epPage"?".eg-pagecard .eph-fstrip,#epPage .eph-fstrip":sc+" .eph-fstrip");if(!hl||!strip||strip.querySelector(".eph-fhealth"))return;
+    [].forEach.call(hl.querySelectorAll(":scope>span"),function(s){var b=s.querySelector("b");if(!b)return;var k=s.textContent.replace(b.textContent,"").replace(/sensors|timeline/g,"").trim();if(!/^Last (activity|telemetry)$/.test(k))return;
+      var f=document.createElement("span");f.className="eph-fact eph-fhealth";f.innerHTML='<span class="k">'+k+'</span><span class="eph-fchip'+(b.classList.contains("warn")?' eph-fwarn':'')+'">'+b.textContent+'</span>';strip.appendChild(f)});
+    hl.classList.add("eph-hmoved")})}catch(e){}}
+var showHealth=show;show=function(){var r=showHealth.apply(this,arguments);healthToStrip();return r};setTimeout(healthToStrip,0);

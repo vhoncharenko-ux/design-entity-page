@@ -3708,3 +3708,12 @@ html body .tb-root .eph-gwchip{height:auto!important;font-size:0!important;gap:0
 html body .tb-root .eph-gwchip .mat-icon,html body .tb-root .eph-gwchip .material-icons{font-size:22px!important;width:22px!important;height:22px!important;line-height:22px!important;color:rgba(0,0,0,.6)!important}
 /* 16.12 review: no counters in the groups hierarchy */
 html body nav.ep-grpnav a.ep-gitem.ep-gitem.ep-gitem>:is(.ep-gcnt,.n),html body nav.ep-grpnav.ep-tree a.ep-titem.active.active:not(:hover)>:is(.ep-gcnt,.n){display:none!important}
+html body .tb-root .eph-health.eph-hmoved>span:not(.eph-hwarn),html body .tb-root .eph-health.eph-hmoved>.sep{display:none!important}
+html body .tb-root .eph-fstrip .eph-fwarn{color:#d32f2f!important}
+/* dashboard widgets: the page-wide "now" line does not belong inside a widget */
+html body .tb-root .eph-dw-tl .eph-tl-now,html body .tb-root .eph-dw-tl>.eph-tl-nowl{display:none!important}
+/* 16.12 review: narrow (collapsed) list — the state dot sits at the end of the row, after the name */
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row .mat-column-n .ep-clip::before{content:none!important}
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status) .mat-column-n{position:relative;padding-right:24px!important}
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status) .mat-column-n::after{content:"";position:absolute;right:8px;top:50%;margin-top:-4px;box-sizing:border-box;width:8px;height:8px;border-radius:50%;background:rgb(25,128,56)}
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status[data-st="off"]) .mat-column-n::after{background:transparent;border:1.5px solid rgba(0,0,0,.38)}
