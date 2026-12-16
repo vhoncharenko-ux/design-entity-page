@@ -3700,3 +3700,11 @@ html body .tb-root.tb-root.ep-hst-dot .tb-main-toolbar #egTitle .ep-tt2>.status{
 .ep-dlg.ep-dlg-small .ep-dlg-body{padding-top:8px}
 html body .ep-gprev .mat-icon,html body .tb-root .ep-gprev .mat-icon{font-size:var(--gi,24px)!important;width:var(--gi,24px)!important;height:var(--gi,24px)!important;line-height:var(--gi,24px)!important}
 html body .tb-root .ep-pimgl .epd-in{height:40px!important;padding:0 12px!important}
+/* Outline also for blocks whose header is inside the edited block (Details in the Rows variant) */
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage,.eg-pagecard) .epd-sec.editing:has(>.epd-sech){box-shadow:inset 0 0 0 2px #00695c!important;border-radius:8px!important;overflow:hidden;background:#fff!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage,.eg-pagecard) .epd-sec.editing>.epd-sech{border-radius:0!important}
+/* 16.12 review: gateway mark in the header — icon only, larger; "Gateway" in the tooltip */
+html body .tb-root .eph-gwchip{height:auto!important;font-size:0!important;gap:0!important}
+html body .tb-root .eph-gwchip .mat-icon,html body .tb-root .eph-gwchip .material-icons{font-size:22px!important;width:22px!important;height:22px!important;line-height:22px!important;color:rgba(0,0,0,.6)!important}
+/* 16.12 review: no counters in the groups hierarchy */
+html body nav.ep-grpnav a.ep-gitem.ep-gitem.ep-gitem>:is(.ep-gcnt,.n),html body nav.ep-grpnav.ep-tree a.ep-titem.active.active:not(:hover)>:is(.ep-gcnt,.n){display:none!important}

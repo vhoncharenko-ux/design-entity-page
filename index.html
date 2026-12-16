@@ -12279,6 +12279,14 @@ html body .tb-root.tb-root.ep-hst-dot .tb-main-toolbar #egTitle .ep-tt2>.status{
 .ep-dlg.ep-dlg-small .ep-dlg-body{padding-top:8px}
 html body .ep-gprev .mat-icon,html body .tb-root .ep-gprev .mat-icon{font-size:var(--gi,24px)!important;width:var(--gi,24px)!important;height:var(--gi,24px)!important;line-height:var(--gi,24px)!important}
 html body .tb-root .ep-pimgl .epd-in{height:40px!important;padding:0 12px!important}
+/* Outline also for blocks whose header is inside the edited block (Details in the Rows variant) */
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage,.eg-pagecard) .epd-sec.editing:has(>.epd-sech){box-shadow:inset 0 0 0 2px #00695c!important;border-radius:8px!important;overflow:hidden;background:#fff!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage,.eg-pagecard) .epd-sec.editing>.epd-sech{border-radius:0!important}
+/* 16.12 review: gateway mark in the header — icon only, larger; "Gateway" in the tooltip */
+html body .tb-root .eph-gwchip{height:auto!important;font-size:0!important;gap:0!important}
+html body .tb-root .eph-gwchip .mat-icon,html body .tb-root .eph-gwchip .material-icons{font-size:22px!important;width:22px!important;height:22px!important;line-height:22px!important;color:rgba(0,0,0,.6)!important}
+/* 16.12 review: no counters in the groups hierarchy */
+html body nav.ep-grpnav a.ep-gitem.ep-gitem.ep-gitem>:is(.ep-gcnt,.n),html body nav.ep-grpnav.ep-tree a.ep-titem.active.active:not(:hover)>:is(.ep-gcnt,.n){display:none!important}
 </style>
 </head>
 <body>
@@ -15589,7 +15597,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   GD.rel=null;dlgClose();save();show();dlgToast((d.dir==="up"?"Parent":"Child")+" “"+d.ent+"” added")},true);
 /* 14.12 review: the header says it is a gateway — a "Gateway" tag next to the state */
 var statusChipGw=statusChip;statusChip=function(r){var h=statusChipGw(r);if(S.ent!=="device"||!r||!r.gw)return h;
-  return '<span class="eph-gwchip" title="Gateway: other devices connect through it">'+mi("router")+'Gateway</span>'+h}; /* review: gateway first, then the state */
+  return '<span class="eph-gwchip" title="Gateway: other devices connect through it" role="img" aria-label="Gateway">'+mi("router")+'</span>'+h}; /* review: gateway first, then the state */
 /* 14.12 review: Copy <entity> ID moves from ⋮ into the header as an icon button (before ⋮) */
 var menuItemsNoCID=menuItems;menuItems=function(k){var it=menuItemsNoCID(k);if(k!=="delH")return it;it=it.filter(function(x){return !(x&&x.ic==="content_copy"&&/ ID$/.test(x.t))});
   while(it.length&&it[0]==="-")it.shift();while(it.length&&it[it.length-1]==="-")it.pop();return it.filter(function(x,i){return !(x==="-"&&it[i-1]==="-")})};
@@ -16314,7 +16322,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 /* 16.12 review: the credentials keep their own action — "Manage credentials" on the Credentials row (as Check connectivity on its row);
    it edits only the credentials, in place */
 var overviewHMC=overviewH;overviewH=function(r){var h=overviewHMC(r);if(!h||S.ent!=="device"||!r)return h;if(S.dEdit===0&&S.dBlk)return h;
-  try{var box=document.createElement("div");box.innerHTML=h;[].forEach.call(box.querySelectorAll(".eph-crrow"),function(row){if(row.closest(".editing")||row.querySelector("[data-mcred]"))return;var v=row.querySelector(".epd-v");if(!v)return;
+  try{var box=document.createElement("div");box.innerHTML=h;[].forEach.call(box.querySelectorAll(".eph-crrow"),function(row){if(row.closest(".editing")||row.querySelector('[data-mcred],[data-act="Manage credentials"]'))return;var v=row.querySelector(".epd-v");if(!v)return;
       var b=document.createElement("button");b.className="eph-rowact";b.setAttribute("data-mcred","");b.title="Change how the device authenticates";b.innerHTML=mi("security")+"Manage credentials";v.appendChild(b)});
     return box.innerHTML}catch(x){return h}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-mcred]");if(!b)return;ev.preventDefault();ev.stopPropagation();S.dBlk="conn";S.dEdit=0;S.dField="";save();show()},true);
@@ -16343,13 +16351,14 @@ function instApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return
 var showInst=show;show=function(){var r=showInst.apply(this,arguments);instApply();return r};setTimeout(instApply,0);
 /* 16.12 review: split view — the charts (Connection & data) come first on the Overview, details below */
 function drawerChartsTop(){try{var body=document.querySelector("#egDrawer .epd-body");if(!body)return;var pin=body.querySelector(":scope>.eph-pinwrap"),d=body.querySelector(":scope>.eph-dsecs");
-  if(pin&&d&&(d.compareDocumentPosition(pin)&Node.DOCUMENT_POSITION_FOLLOWING)){body.insertBefore(pin,d);pin.classList.add("eph-pintop")}}catch(e){}}
+  if(pin&&d&&(d.compareDocumentPosition(pin)&Node.DOCUMENT_POSITION_FOLLOWING)){body.insertBefore(pin,d);pin.classList.add("eph-pintop")}
+  var g=body.querySelector(":scope>.eph-dwgrid");if(pin&&g&&d&&(d.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING))pin.insertAdjacentElement("afterend",g)}catch(e){}}
 var showChartsTop=show;show=function(){var r=showChartsTop.apply(this,arguments);drawerChartsTop();return r};setTimeout(drawerChartsTop,0);
 
 /* 16.12 review: A/B "Edit look" — how the block in edit is signalled (Bar + tint / Outline / Solid header / Dim others) */
 if(!S.edlkDef){S.edlk="bar";S.edlkDef=1}
 function edlkApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;
-  [].forEach.call(document.querySelectorAll("#egDrawer .epd-sec.editing,#epPage .epd-sec.editing"),function(ed){var h=ed.previousElementSibling;while(h&&!h.matches(".eph-dsub,.epd-sech"))h=h.previousElementSibling;ed.classList.toggle("eph-nohd",!(h&&h.querySelector(".eph-bmode"))&&!ed.querySelector(":scope>.epd-sech .eph-bmode,:scope>.eph-dsub .eph-bmode"))});["outline","solid","dim"].forEach(function(v){rt.classList.toggle("ep-edlk-"+v,S.edlk===v)});
+  [].forEach.call(document.querySelectorAll("#egDrawer .epd-sec.editing,#epPage .epd-sec.editing"),function(ed){var h=ed.previousElementSibling;while(h&&!h.matches(".eph-dsub,.epd-sech"))h=h.previousElementSibling;ed.classList.toggle("eph-nohd",!(h&&h.querySelector(".eph-bmode"))&&!ed.querySelector(":scope>.epd-sech,:scope>.eph-dsub"))});["outline","solid","dim"].forEach(function(v){rt.classList.toggle("ep-edlk-"+v,S.edlk===v)});
   $$(".eph-dimx").forEach(function(e){e.classList.remove("eph-dimx")});if(S.edlk!=="dim")return;
   [].forEach.call(document.querySelectorAll("#egDrawer .epd-sec.editing,#epPage .epd-sec.editing"),function(ed){var keep=[ed],h=ed.previousElementSibling;while(h&&!(h.matches(".eph-dsub,.epd-sech")&&h.querySelector(".eph-bmode")))h=h.previousElementSibling;if(h)keep.push(h);
     var root=ed.closest("#egDrawer,#epPage"),n=ed;while(n&&n!==root){var par=n.parentElement;if(!par)break;[].forEach.call(par.children,function(c){if(keep.indexOf(c)<0&&!c.contains(ed)&&!c.matches("header,.eph-fstrip,.eph-facts,[role=tablist],.mat-mdc-tab-header,.epd-tabs,.eph-tabs"))c.classList.add("eph-dimx")});
@@ -16403,7 +16412,7 @@ document.addEventListener("click",function(){setTimeout(function(){try{var T=DEL
 /* 16.12 review: the facts strip had one item (customer, edge) or none (profiles) — each entity gets its key facts, values taken from the same
    data as its details (no new fields) */
 var factsHTMLX=factsHTML;factsHTML=function(r){var h=factsHTMLX(r);if(S.hfacts!=="strip"||!r||V()!=="h")return h;var add=[],ch=function(t){return '<span class="eph-fchip">'+t+'</span>'};
-  try{if(S.ent==="deviceProfile"||S.ent==="assetProfile"){var dv=S.ent==="deviceProfile";add.push([dv?"Devices":"Assets",ch(String((((dv?ENT.device:ENT.asset)||{}).rows||[]).filter(function(x){return x.p===r.n}).length))]);if(dv&&r.tt)add.push(["Transport type",ch(q(r.tt))]);
+  try{if(S.ent==="deviceProfile"||S.ent==="assetProfile"){var dv=S.ent==="deviceProfile";/* 16.12 review: no device / asset count here — the list "Devices with this profile" has it */if(dv&&r.tt)add.push(["Transport type",ch(q(r.tt))]);
       add.push(["Queue",ch(q(profQ(r.n)))]);add.push(["Rule chain",ch(q(profRC(r.n)||"Root Rule Chain"))])}
     else if(S.ent==="customer"){if(r.email)add.push(["Email",ch(q(r.email))]);var loc=[r.city,r.country].filter(Boolean).join(", ");if(loc)add.push(["Location",ch(q(loc))]);if(r.parent)add.push(["Parent customer",ch(q(r.parent))])}
     else if(S.ent==="edge"){if(r.t)add.push(["Edge type",ch(q(r.t))])}}catch(e){}
@@ -16447,6 +16456,18 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)ret
   var s=t.closest(".ep-dlg-gal [data-gsel]");if(s){ev.stopPropagation();S.pimgD={t:"res",n:s.getAttribute("data-gsel")};dlgClose();pimgRender();dEnableSave()}},true);
 document.addEventListener("input",function(ev){var t=ev.target;if(t.classList&&t.classList.contains("ep-galq")){S.galQ=t.value;galRe()}else if(t.matches&&t.matches('[data-pimg="link"]')){S.pimgD={t:"ext",l:t.value};var h=$('[data-pe="img"]');if(h)h.value=JSON.stringify(S.pimgD);dEnableSave()}},true);
 document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!==" ")return;var c=ev.target.closest&&ev.target.closest(".ep-dlg-gal .ep-galcard,.ep-dlg-gal tr[data-gsel],.ep-dlg-gal [data-gal=sys]");if(!c||ev.target!==c)return;ev.preventDefault();c.click()},true);
+
+/* 16.12 review: defaults — Header status: Dot; Edit look: Outline (green header + frame) */
+if(!S.def1612){S.hst="dot";S.edlk="outline";S.def1612=1}
+/* 16.12 review: defaults from the designer panel — Timeline: Charts, Details: Sections, Page details: Left, Entity links: Pills, Header facts: Strip;
+   Relations shows its current choice (Diagram) when nothing was picked yet */
+if(!S.def1612b){S.tlm="chart";S.dvar="sections";S.pside="left";S.lkchip="pill";S.hfacts="strip";if(!S.relv)S.relv="diagram";S.def1612b=1}
+/* 16.12 review: Connection & data defaults to the Dashboard layout (charts as widgets) */
+if(!S.def1612c){S.pinl="dash";S.def1612c=1}
+/* 16.12: dashboard widgets (now the default layout) lacked the hover cursor / axis marker the timeline hover code expects — add them before it runs */
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(!tl)return;
+  if(!tl.querySelector(".eph-tl-cursor")){var c=document.createElement("i");c.className="eph-tl-cursor";tl.appendChild(c)}
+  var ax=tl.querySelector(".eph-tl-axis");if(ax&&!ax.querySelector(".cur")){var s=document.createElement("span");s.className="cur";(ax.querySelector(".pl")||ax).appendChild(s)}},true);
 
 
 /* ================================================================
