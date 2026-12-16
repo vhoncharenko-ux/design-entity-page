@@ -16247,6 +16247,10 @@ setTimeout(pdNewTop,0);document.addEventListener("DOMContentLoaded",pdNewTop);
 if(!S.instDef){S.inst="outlined";S.instDef=1}
 function instApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;["filled","under","quiet"].forEach(function(v){rt.classList.toggle("ep-inst-"+v,S.inst===v)})}catch(e){}}
 var showInst=show;show=function(){var r=showInst.apply(this,arguments);instApply();return r};setTimeout(instApply,0);
+/* 16.12 review: split view — the charts (Connection & data) come first on the Overview, details below */
+function drawerChartsTop(){try{var body=document.querySelector("#egDrawer .epd-body");if(!body)return;var pin=body.querySelector(":scope>.eph-pinwrap"),d=body.querySelector(":scope>.eph-dsecs");
+  if(pin&&d&&(d.compareDocumentPosition(pin)&Node.DOCUMENT_POSITION_FOLLOWING)){body.insertBefore(pin,d);pin.classList.add("eph-pintop")}}catch(e){}}
+var showChartsTop=show;show=function(){var r=showChartsTop.apply(this,arguments);drawerChartsTop();return r};setTimeout(drawerChartsTop,0);
 
 
 /* ================================================================
