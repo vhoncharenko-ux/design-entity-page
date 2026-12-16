@@ -3156,3 +3156,16 @@ var credEditRowLab=credEditRow;credEditRow=function(r){var h=credEditRowLab(r);t
     host.parentNode.insertBefore(f,host);f.appendChild(l);f.appendChild(host);var g=host.querySelector("[data-gen]");if(g){g.title="Generate "+t;g.setAttribute("aria-label",g.title)}});
   var err=box.querySelector(".eph-eerr");if(err)err.textContent="Client ID and/or User Name are necessary";
   return box.innerHTML}catch(e){return h}};
+/* 16.12 review: the newest designer switches sit at the top of the A/B list (not in the middle); add new keys to the front of PD_NEW */
+var PD_NEW=["inst","edst","pinl","tlsub"];
+function pdNewTop(){try{var host=document.querySelector("#pd .pd-left");if(!host)return;
+  if(!host.querySelector('[data-pd="inst"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="How a field looks while it is edited inline: Outlined (Material outlined, today), Filled (Material filled: grey fill and a line under it), Underline (only a line under the value, no box), Quiet (looks like the value until hover or focus, as Jira, Notion, Airtable)"><span class="k">Input style</span><span class="pd-segs"><button data-pd="inst" data-val="outlined" class="'+(S.inst==="outlined"?"on":"")+'">Outlined</button><button data-pd="inst" data-val="filled" class="'+(S.inst==="filled"?"on":"")+'">Filled</button><button data-pd="inst" data-val="under" class="'+(S.inst==="under"?"on":"")+'">Underline</button><button data-pd="inst" data-val="quiet" class="'+(S.inst==="quiet"?"on":"")+'">Quiet</button></span></div>');var drag=host.querySelector(":scope>.pd-drag"),after=drag;
+  PD_NEW.forEach(function(k){var b=host.querySelector('[data-pd="'+k+'"]'),seg=b&&b.closest(".pd-seg");if(!seg||seg.parentElement!==host)return;seg.classList.add("ep-pdnew");
+    if(after){if(after.nextElementSibling!==seg)after.insertAdjacentElement("afterend",seg)}else host.insertBefore(seg,host.firstChild);after=seg})}catch(e){}}
+var showPdNew=show;show=function(){var r=showPdNew.apply(this,arguments);pdNewTop();return r};
+setTimeout(pdNewTop,0);document.addEventListener("DOMContentLoaded",pdNewTop);
+
+/* 16.12 review: A/B "Input style" — how inline edit fields look (Outlined / Filled / Underline / Quiet) */
+if(!S.instDef){S.inst="outlined";S.instDef=1}
+function instApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;["filled","under","quiet"].forEach(function(v){rt.classList.toggle("ep-inst-"+v,S.inst===v)})}catch(e){}}
+var showInst=show;show=function(){var r=showInst.apply(this,arguments);instApply();return r};setTimeout(instApply,0);

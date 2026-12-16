@@ -3590,3 +3590,21 @@ html body .tb-root .eph-facts.eph-fstrip{margin-bottom:2px!important}
 /* 16.12 review: links in the facts strip are plain black (green only on hover) */
 html body .tb-root .eph-fstrip .eph-fchip a.ep-link,html body .tb-root .eph-fstrip a{color:rgba(0,0,0,.87)!important;text-decoration:none}
 html body .tb-root .eph-fstrip .eph-fchip a.ep-link:hover,html body .tb-root .eph-fstrip a:hover{color:#00695c!important;text-decoration:underline}
+#pd .pd-left>.ep-pdnew>.k::after{content:"new";margin-left:6px;font:500 10px/14px Roboto,sans-serif;color:#00695c;background:rgba(0,105,92,.1);border-radius:4px;padding:0 4px;vertical-align:1px}
+#pd .pd-left>.ep-pdnew:last-of-type{}
+/* 16.12 review: Input style variants for inline edit (scope: fields of a block in edit and a single field in Field edit style) */
+html body .tb-root[class*="ep-inst-"] :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield){transition:background .12s,border-color .12s,box-shadow .12s}
+/* Filled — Material filled text field */
+html body .tb-root.ep-inst-filled :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield){background:#eef1f3!important;border:0!important;border-bottom:1px solid rgba(0,0,0,.42)!important;border-radius:4px 4px 0 0!important;box-shadow:none!important;padding-left:12px!important}
+html body .tb-root.ep-inst-filled :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield):hover{background:#e4e8eb!important}
+html body .tb-root.ep-inst-filled :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in:focus,.ep-msel:focus,.ep-msel.open,.eph-gfield:focus-within){background:#e4e8eb!important;border-bottom:2px solid #00695c!important}
+/* Underline — only a line under the value */
+html body .tb-root.ep-inst-under :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield){background:transparent!important;border:0!important;border-bottom:1px solid rgba(0,0,0,.38)!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important}
+html body .tb-root.ep-inst-under :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield):hover{border-bottom-color:rgba(0,0,0,.87)!important}
+html body .tb-root.ep-inst-under :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in:focus,.ep-msel:focus,.ep-msel.open,.eph-gfield:focus-within){border-bottom:2px solid #00695c!important}
+/* Quiet — reads as the value until hover / focus (Jira, Notion, Airtable) */
+html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield){background:transparent!important;border:1px solid transparent!important;border-radius:6px!important;box-shadow:none!important;padding-left:8px!important}
+html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield):hover{background:rgba(0,0,0,.05)!important}
+html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in:focus,.ep-msel:focus,.ep-msel.open,.eph-gfield:focus-within){background:#fff!important;border:2px solid #00695c!important;padding-left:7px!important}
+html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) .ep-msel:not(:hover):not(:focus):not(.open) .mat-icon{opacity:.45}
+html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield){margin-left:-9px!important;width:calc(100% + 9px)!important}
