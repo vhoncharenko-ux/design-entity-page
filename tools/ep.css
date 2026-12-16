@@ -3586,3 +3586,6 @@ html body .tb-root .eph-facts.eph-fstrip{border:0!important;border-radius:8px;ma
 html body .tb-root #egDrawer .epd-head .epd-tline{padding-bottom:4px}
 /* 16.12 review: facts strip — items spread across the width (space between, as Figma auto gap) */
 html body .tb-root .eph-facts.eph-fstrip{justify-content:space-between!important}
+/* 16.12 review: header +2px at the bottom; less space between the facts strip and the tabs */
+html body .tb-root.ep-vh #egDrawer > header.eph-head,html body .tb-root #egDrawer > header.epd-head.eph-head{padding-bottom:6px!important}
+html body .tb-root .eph-facts.eph-fstrip{margin-bottom:2px!important}
