@@ -2818,9 +2818,9 @@ var overviewHProfPg=overviewH;overviewH=function(r){var h=overviewHProfPg(r);if(
   var desc=c.desc!=null?c.desc:(r.desc||""),rc=profRC(n),qk=profQ(n),erc=c.erc||"",fw=c.fw||"",sw=c.sw||"",dash=c.dash||"";
   var gen=blk==="pgen"?pRow('Name<b>*</b>','<input class="epd-in" data-pe="name" value="'+q(n)+'">')+pRow("Description",'<textarea class="epd-in eph-eta" data-pe="desc" placeholder="Description">'+q(desc)+'</textarea>',"","eph-ptop")+
       pRow(dev?"Device profile image":"Asset profile image",'<span class="eph-pimg">'+mi("image")+'<span>No image selected</span></span><button type="button" class="eph-rowact eph-pimgb">'+mi("photo_library")+'Browse from gallery</button><button type="button" class="eph-rowact eph-pimgb">'+mi("link")+'Set link</button>',"","eph-pimgrow")
+    /* 16.12 review: no "Default profile" row (the header chip says it), no empty image row, no device count (the list below has it) */
     :pRow("Name",q(n))+pRow("Description",desc?q(desc):pDim("—"))+(dev?pRow("Profile type","Default")+pRow("Transport type",(r.tt||"Default"),r.tt==="MQTT"?"Enables advanced MQTT transport settings. Change it in the Transport configuration tab.":"Supports basic MQTT, HTTP and CoAP transport. Change it in the Transport configuration tab."):"")+
-      pRow("Default profile",r.def?'Yes '+pDim("· used for new "+ty+"s with no profile specified"):"No")+pRow(dev?"Device profile image":"Asset profile image",pDim("No image"))+
-      pRow(dev?"Devices":"Assets",'<span class="eph-cnv"><span><b>'+use+'</b> '+pDim("use this profile")+'</span></span>'+(use?'<button class="eph-rowact" data-pview title="Show these '+ty+'s in the list">'+mi("filter_list")+'View '+ty+'s</button>':''));
+      (c.img?pRow(dev?"Device profile image":"Asset profile image",q(c.img)):'');
   var proc=blk==="pproc"?pRow("Default rule chain",pSel('data-pe="rc"',[["","Root Rule Chain (tenant root)"]].concat(PRC.map(function(x){return [x]})),rc),"Processes the messages of this profile’s "+ty+"s. Leave the tenant root to use the Root Rule Chain.")+
       pRow("Queue",pQueueEdit(S.dPq||qk,use,ty),"","eph-ptop eph-pqrow")+pRow("Default edge rule chain",pSel('data-pe="erc"',[["","None"]].concat(PERC.map(function(x){return [x]})),erc),"Used on edge as rule chain to process incoming data for "+ty+"s of this "+ty+" profile")
     :pRow("Default rule chain",rc?pPill("account_tree",rc):pPill("account_tree","Root Rule Chain")+pDim("tenant root, nothing set in the profile"),"Processes the messages of this profile’s "+ty+"s.")+
@@ -3015,3 +3015,20 @@ var hTopBarDef=hTopBar;hTopBar=function(){hTopBarDef();try{var tools=$(".tb-main
 function vEmptyMark(){try{$$("#egDrawer .epd-row>.epd-v,#epPage .epd-row>.epd-v").forEach(function(v){var t="";[].forEach.call(v.childNodes,function(n){if(n.nodeType===3)t+=n.textContent;else if(n.nodeType===1&&n.tagName!=="BUTTON"&&!n.classList.contains("eph-rowact"))t+=n.textContent});
   v.classList.toggle("eph-vempty",/^(—|–|-|None assigned|No image|None|No value|Not set)$/.test(t.replace(/\s+/g," ").trim()))})}catch(e){}}
 (function(){var sh=show;show=function(){var x=sh.apply(this,arguments);vEmptyMark();return x};vEmptyMark()})();
+/* 16.12 review: A/B "Data layout: Dashboard" — Connection stays on top (banner, connection and alarm lanes on the shared axis);
+   every pinned telemetry key leaves the timeline and becomes its own chart widget, attributes become value tiles — one fixed grid, like a dashboard */
+if(!S.pinlDef){S.pinl="lanes";S.pinlDef=1}
+function dashTransform(h){try{var m=/<div class="epd-sec[^"]*eph-favcard[^"]*"/.exec(h);if(!m)return h;var a=m.index,e=blockEnd(h,a);if(e<0)return h;
+  var box=document.createElement("div");box.innerHTML=h.slice(a,e);var fav=box.firstElementChild,tl=fav&&fav.querySelector(".eph-tl");if(!tl)return h;
+  var sub=[].filter.call(tl.querySelectorAll(".eph-tl-sub"),function(s){return /Telemetry/.test(s.textContent)})[0];if(!sub)return h;
+  var lanes=[],rm=[sub],n=sub.nextElementSibling;
+  while(n&&!n.classList.contains("eph-tl-sub")&&!n.classList.contains("eph-tl-cursor")&&!n.classList.contains("eph-tl-nav")){
+    if(n.classList.contains("eph-tl-body")){[].forEach.call(n.querySelectorAll(".eph-tl-lane"),function(l){lanes.push(l)});rm.push(n)}else if(n.classList.contains("eph-tl-lane")){lanes.push(n);rm.push(n)}else if(n.classList.contains("eph-tl-offc"))rm.push(n);n=n.nextElementSibling}
+  if(!lanes.length)return h;var ax=tl.querySelector(".eph-tl-axis"),st=tl.getAttribute("style")||"",za=tl.getAttribute("data-za")||"0",zb=tl.getAttribute("data-zb")||"1";
+  var W=lanes.map(function(l){return '<div class="epd-sec eph-card eph-dw"><div class="eph-tl eph-tl-chart eph-dw-tl" style="'+q(st)+'" data-za="'+za+'" data-zb="'+zb+'">'+l.outerHTML+(ax?ax.outerHTML:"")+'</div></div>'}).join("");
+  rm.forEach(function(x){x.remove()});fav.classList.add("eph-dw-top");
+  var rest=h.slice(e),at=rest.search(/<div class="epd-sec[^"]*eph-attrcard[^"]*"/),A="";
+  if(at>=0){var ae=blockEnd(rest,at),b2=document.createElement("div");b2.innerHTML=rest.slice(at,ae);[].forEach.call(b2.querySelectorAll(".eph-acard"),function(c){c.classList.add("eph-dw-attr");A+='<div class="epd-sec eph-card eph-dw eph-dw-a">'+c.outerHTML+'</div>'});rest=rest.slice(0,at)+rest.slice(ae)}
+  return h.slice(0,a)+fav.outerHTML+'<div class="eph-dwgrid">'+W+A+'</div>'+rest}catch(x){return h}}
+var overviewHDash=overviewH;overviewH=function(r){var h=overviewHDash(r);if(!h||S.pinl!=="dash"||(S.pinv||"plain")!=="timeline"||isProfEnt())return h;return dashTransform(h)};
+(function(){var ap=function(){try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-pinl-dash",S.pinl==="dash")}catch(e){}};var sh=show;show=function(){var x=sh.apply(this,arguments);ap();return x};ap()})();

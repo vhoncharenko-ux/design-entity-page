@@ -3500,3 +3500,37 @@ html body .tb-root .eph-lkgw{display:inline-flex;align-items:center;flex:none;ma
 html body .tb-root .eph-lkgw .mat-icon{width:16px!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)!important;background:none!important;padding:0!important;border-radius:0!important}
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-pdevs>.epd-sech.epd-sech{height:50px!important;min-height:0!important;box-sizing:border-box!important;padding:16px 16px 6px 20px!important}
 html body .tb-root .epd-row>.epd-v.eph-vempty,html body .tb-root .epd-row>.epd-v.eph-vempty .eph-dim{color:rgba(0,0,0,.38)!important;font-weight:400!important}
+/* 16.12 review: Data layout · Dashboard — chart widgets in a fixed grid under the Connection card */
+html body .tb-root .eph-dwgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+html body .tb-root #egDrawer .eph-dwgrid{padding:6px 8px 8px;background:transparent}
+@media (max-width:1280px){html body .tb-root .eph-dwgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){html body .tb-root .eph-dwgrid{grid-template-columns:minmax(0,1fr)}}
+html body .tb-root .eph-dwgrid>.eph-dw{margin:0!important;padding:0!important;background:#fff!important;border:1px solid #e0e0e0!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+html body .tb-root .eph-dw .eph-dw-tl{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "val val" "chart chart" "axis axis";row-gap:2px;padding:12px 16px 8px!important;margin:0!important;position:relative;flex:1;border:0!important;background:none!important}
+html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-lane{display:contents!important}
+html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-lane::before,html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-lane::after{display:none!important}
+html body .tb-root .eph-dw .eph-tl-lane>.l{grid-area:name;display:flex!important;align-items:center;gap:6px;width:auto!important;max-width:none!important;min-width:0;padding:0!important;font:500 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important;position:static!important;background:none!important;border:0!important}
+html body .tb-root .eph-dw .eph-tl-lane>.l .lt{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+html body .tb-root .eph-dw .eph-tl-lane>.l>small{display:none!important}
+html body .tb-root .eph-dw .eph-tl-lane>.l .eph-rowmore{margin:-4px -8px -4px auto!important;opacity:0}
+html body .tb-root .eph-dw:hover .eph-rowmore,html body .tb-root .eph-dw .eph-rowmore:focus-visible{opacity:1}
+html body .tb-root .eph-dw .eph-tl-lane>.r{grid-area:val;display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:8px;width:auto!important;min-width:0;padding:0!important;text-align:left!important;position:static!important;background:none!important;border:0!important}
+html body .tb-root .eph-dw .eph-tl-lane>.r b{font:400 26px/34px Roboto,sans-serif!important;color:rgba(0,0,0,.87)}
+html body .tb-root .eph-dw .eph-tl-lane>.r small{font:400 12px/16px Roboto,sans-serif!important}
+html body .tb-root .eph-dw .eph-tl-lane>.eph-tl-zc{grid-area:chart;height:104px!important;min-height:104px;margin-top:6px;position:relative;overflow:hidden;width:auto!important}
+html body .tb-root .eph-dw .eph-tl-lane>.eph-tl-zc>.pl{height:100%!important}
+html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis{grid-area:axis;display:block!important;position:static!important;height:18px!important;min-height:0!important;padding:0!important;margin:2px 0 0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis::after,html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis::before{display:none!important}
+html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis>.l,html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis>.r{display:none!important}
+html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis>.eph-tl-zc{position:relative;height:18px;overflow:hidden;width:auto!important}
+html body .tb-root .eph-dwgrid>.eph-dw-a{justify-content:center}
+html body .tb-root .eph-dwgrid>.eph-dw-a>.eph-acard{border:0!important;border-radius:0!important;padding:12px 16px!important;background:none!important;flex:1;justify-content:center}
+html body .tb-root .eph-dwgrid>.eph-dw-a>.eph-acard .t{font:500 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)}
+html body .tb-root .eph-dwgrid>.eph-dw-a>.eph-acard .v.sm{font:400 26px/34px Roboto,sans-serif!important}
+/* Dashboard widgets: name left, axis labels not clipped */
+html body .tb-root .eph-dw .eph-tl-lane>.l,html body .tb-root .eph-dw .eph-tl-lane>.l .lt{justify-content:flex-start!important;text-align:left!important}
+html body .tb-root .eph-dw .eph-dw-tl{padding-bottom:12px!important}
+html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis,html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis>.eph-tl-zc{height:20px!important;overflow:visible!important}
+html body .tb-root .eph-dw .eph-dw-tl>.eph-tl-axis span:not(.l):not(.r){top:2px!important;bottom:auto!important}
+html body .tb-root .eph-dw .eph-tl-lane>.l{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important}
+html body .tb-root .eph-dw .eph-tl-lane>.l>.lt{flex:1 1 auto!important;width:auto!important;justify-content:flex-start!important}
