@@ -3858,3 +3858,5 @@ html body .tb-root .eph-tl .pl>.eph-tlb.lo{display:none!important}
 html body .tb-root .eph-pinwrap,html body .tb-root #egDrawer .tb-details-body{overflow-x:clip!important}
 html body .tb-root.ep-lnarrow #egTable{overflow-x:hidden!important}
 html body .tb-root.ep-lnarrow #egTable .mat-mdc-table,html body .tb-root.ep-lnarrow #egTable mat-table{min-width:0!important;width:100%!important}
+/* 16.12 review: no max marker either */
+html body .tb-root .eph-tl .pl>.eph-tlb{display:none!important}
