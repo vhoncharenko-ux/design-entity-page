@@ -16066,6 +16066,12 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
   var tg=blk.querySelector(".tb-toggle.checked[data-ecredt]");if(tg){S.credt=S.credt||{};S.credt[r.n]=tg.getAttribute("data-ecredt")}
   var tk=blk.querySelector('[data-ecred="tok"]');if(tk){S.tok=S.tok||{};S.tok[r.n]=tk.value}
   var c=blk.querySelector('[data-ecred="c"]');if(c){S.mqc=S.mqc||{};S.mqc[r.n]={c:c.value,u:(blk.querySelector('[data-ecred="u"]')||{}).value,p:(blk.querySelector('[data-ecred="p"]')||{}).value}}},true);
+/* 16.12 review: Processing reads in the order a message goes — it waits in the queue first, then the rule chain processes it */
+var overviewHQF=overviewH;overviewH=function(r){var h=overviewHQF(r);if(!h||h.indexOf('<span class="epd-k">Queue')<0)return h;
+  try{var box=document.createElement("div");box.innerHTML=h;var key=function(row){var k=row.querySelector(".epd-k");return k?((k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent)||"").trim():""};
+    [].forEach.call(box.querySelectorAll(".epd-row"),function(qr){if(key(qr)!=="Queue")return;var p=qr.previousElementSibling;while(p&&p.classList.contains("epd-row")&&!/^(Rule chain|Default rule chain)$/.test(key(p)))p=p.previousElementSibling;
+      if(p&&p.classList.contains("epd-row")&&/^(Rule chain|Default rule chain)$/.test(key(p)))p.parentNode.insertBefore(qr,p)});
+    return box.innerHTML}catch(x){return h}};
 
 
 /* ================================================================
