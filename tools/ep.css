@@ -3748,3 +3748,24 @@ html body .tb-root .eph-tl .pl>.eph-tlb{position:absolute;left:0;right:0;height:
 html body .tb-root .eph-tl .pl>.eph-tlb>b{position:absolute;left:0;font:400 10px/12px Roboto,sans-serif;color:rgba(0,0,0,.5);white-space:nowrap;background:none;padding:0}
 html body .tb-root .eph-tl .pl>.eph-tlb.hi>b{bottom:2px;top:auto}
 html body .tb-root .eph-tl .pl>.eph-tlb.lo>b{top:2px;bottom:auto}
+/* value under the key name; the right column of telemetry lanes is empty (the plaque carries the hovered value) */
+html body .tb-root .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden}
+html body .tb-root .eph-tl-lane.eph-tl-vleft>.l{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;position:relative}
+html body .tb-root .eph-tlnow{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+html body .tb-root .eph-tlnow b{font:500 16px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .tb-root .eph-tlnow small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-tlnow small.warn{color:#e65100}
+html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.eph-rowmore{position:absolute;right:4px;top:50%;transform:translateY(-50%)}
+/* plaque as in the Edge charts */
+html body .tb-root .eph-tlplq{position:absolute;z-index:5;pointer-events:none;display:none;background:rgba(66,66,66,.92);color:#fff;border-radius:6px;padding:6px 10px;font:500 12px/18px Roboto,sans-serif;white-space:nowrap}
+html body .tb-root .eph-tlplq .tt{color:rgba(255,255,255,.7);font-weight:400}
+html body .tb-root .eph-tlplq div{display:flex;align-items:center;gap:6px}
+html body .tb-root .eph-tlplq i{width:12px;height:3px;border-radius:1px;background:#4db6ac;display:inline-block}
+html body .tb-root .eph-tlplq b{margin-left:auto;padding-left:12px;font-weight:500;font-variant-numeric:tabular-nums}
+html body .tb-root .eph-tl .eph-tl-lane .pl>.eph-tl-tip{display:none!important}
+/* no data in the window: the lane keeps the compact height */
+html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet){height:64px!important;min-height:64px!important}
+html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .eph-tl-zc{height:64px!important}
+html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .pl{height:40px!important;margin-top:0!important}
+html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.eph-rowmore{top:6px!important;transform:none!important}
+html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.lt{padding-right:28px;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}

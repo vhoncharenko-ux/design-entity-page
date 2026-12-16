@@ -3356,3 +3356,23 @@ window.__epAncKey=window.__epKeepKey=S.ent+"|"+S.row+"|"+S.screen;
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-dblk],[data-dmode],[data-mcred],.eph-fpen,.eph-fbtn");if(!b){window.__epClickHdr=null;return}
   var sec=b.closest(".epd-sech,.eph-dsub");if(!sec){var ed=b.closest(".epd-sec");var p=ed;while(p&&!sec){var h=p.previousElementSibling;while(h&&!h.matches(".epd-sech,.eph-dsub"))h=h.previousElementSibling;sec=h||(p.querySelector(":scope>.epd-sech"));p=p.parentElement&&p.parentElement.closest(".epd-sec")}}
   window.__epClickHdr=sec||null},true);
+/* 16.12 review: telemetry lanes — the latest value and its time move under the key name (they stay the latest value);
+   hovering a chart shows the value at that moment on a plaque next to the cursor, as the Edge charts do */
+function tlValLeft(){try{$$(".eph-tl .eph-tl-lane[data-pts]:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet)").forEach(function(l){var lab=l.querySelector(":scope>.l"),b=l.querySelector(":scope>.r b"),sm=l.querySelector(":scope>.r small");if(!lab||!b)return;
+    var v=b.getAttribute("data-cv")!=null?b.getAttribute("data-cv"):b.textContent,ago=sm?(sm.getAttribute("data-cv")!=null?sm.getAttribute("data-cv"):sm.textContent):"",warn=sm&&/warn|late|off|stale/.test(sm.className||"")||(b.className||"").indexOf("warn")>=0;
+    var n=lab.querySelector(".eph-tlnow");if(!n){n=document.createElement("span");n.className="eph-tlnow";var lt=lab.querySelector(".lt");(lt||lab.firstChild)?(lt||lab.firstChild).insertAdjacentElement("afterend",n):lab.appendChild(n)}
+    var h='<b>'+q(v)+'</b><small'+(warn?' class="warn"':'')+'>'+q(ago)+'</small>';if(n.innerHTML!==h)n.innerHTML=h;l.classList.add("eph-tl-vleft")})}catch(e){}}
+var showTlV=show;show=function(){var r=showTlV.apply(this,arguments);tlValLeft();setTimeout(tlValLeft,0);return r};setTimeout(tlValLeft,300);
+new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane,.eph-pinwrap")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlValLeft,0)}).observe(document.documentElement,{childList:true,subtree:true});
+function tlPlaques(tl,cx){try{[].forEach.call(tl.querySelectorAll(".eph-tl-lane.eph-tl-vleft"),function(l){var pl=l.querySelector(".pl"),hov=pl&&pl.querySelector(".eph-tl-hov"),tip=pl&&pl.querySelector(".eph-tl-tip");if(!pl)return;
+    var pq=pl.querySelector(":scope>.eph-tlplq");if(!pq){pq=document.createElement("div");pq.className="eph-tlplq";pl.appendChild(pq)}
+    var on=hov&&hov.style.display==="block";if(!on){pq.style.display="none";return}
+    var b=l.querySelector(":scope>.r b"),t=tip?tip.textContent:"",tm=(t.split(" – ")[1]||"").replace(/\s*\(.*\)\s*$/,"").trim(),key=(l.querySelector(".l")||{}).getAttribute?l.querySelector(".l").getAttribute("title"):"";
+    pq.innerHTML='<div class="tt">'+q(tm)+'</div><div><i></i>'+q(key)+':<b>'+q(b?b.textContent:"")+'</b></div>';pq.style.display="block";
+    var W=pl.clientWidth,H=pl.clientHeight,x=cx!=null?cx-pl.getBoundingClientRect().left:parseFloat(hov.style.left)/100*W,y=parseFloat(hov.style.top)/100*H,left=x+12;if(left+pq.offsetWidth>W)left=x-12-pq.offsetWidth;
+    pq.style.left=Math.max(0,left)+"px";pq.style.top=Math.max(-8,Math.min(H-pq.offsetHeight+8,y-pq.offsetHeight/2))+"px"})}catch(e){}}
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tlPlaques(tl,ev.clientX)});
+document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))setTimeout(function(){tl.querySelectorAll(".eph-tlplq").forEach(function(p){p.style.display="none"})},0)});
+/* lanes with no data in the window keep the old height */
+function tlNoDataH(){try{$$(".eph-tl .eph-tl-lane.eph-tl-vleft").forEach(function(l){l.classList.toggle("eph-tl-nod",!l.querySelector(".eph-tlb"))})}catch(e){}}
+var showNoD=show;show=function(){var r=showNoD.apply(this,arguments);setTimeout(tlNoDataH,20);return r};setTimeout(tlNoDataH,400);
