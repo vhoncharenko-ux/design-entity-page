@@ -3130,3 +3130,14 @@ function connDlgTidy(){try{var dl=document.querySelector(".ep-dlg.ep-dlg-conn")|
 (function(){var mo=new MutationObserver(function(){connDlgTidy()});mo.observe(document.body,{childList:true})})();
 document.addEventListener("click",function(){setTimeout(connDlgTidy,0)},false);
 document.addEventListener("change",function(){setTimeout(connDlgTidy,0)},false);
+/* 16.12 review: device Processing — no "Edit in profile" on the row; the block header has an "Open profile" button where other blocks have Edit,
+   and it just opens the profile (no edit mode) */
+var overviewHOP=overviewH;overviewH=function(r){var h=overviewHOP(r);if(!h||S.ent!=="device"||!r)return h;
+  try{var box=document.createElement("div");box.innerHTML=h;[].forEach.call(box.querySelectorAll("[data-editprof]"),function(b){b.remove()});
+    [].forEach.call(box.querySelectorAll(".eph-dsub,.epd-sech"),function(hd){var sp=hd.querySelector("span");if(!sp||sp.textContent.trim()!=="Processing"||hd.querySelector("[data-openprof]"))return;
+      if(!hd.querySelector(".flex-1")){var f=document.createElement("span");f.className="flex-1";hd.appendChild(f)}
+      var b=document.createElement("button");b.className="mdc-button epd-edit eph-bedit eph-openprof";b.setAttribute("data-openprof","");b.title="Rule chain and queue are set in the device profile";
+      b.innerHTML=mi("open_in_new")+'<span class="mdc-button__label">Open profile</span>';hd.appendChild(b)});
+    return box.innerHTML}catch(x){return h}};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-openprof]");if(!b)return;ev.preventDefault();ev.stopPropagation();
+  var p=rec().p;S.ent="deviceProfile";var e=E(),i=0;e.rows.forEach(function(x,j){if(x.n===p)i=j});S.row=i;S.sub="";S.gtab="";S.dBlk="";S.dEdit=false;S.dField="";save();show()},true);
