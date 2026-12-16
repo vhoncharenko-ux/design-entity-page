@@ -3301,3 +3301,13 @@ function healthToStrip(){try{if(S.hfacts!=="strip")return;["#egDrawer","#epPage"
 var showHealth=show;show=function(){var r=showHealth.apply(this,arguments);healthToStrip();return r};setTimeout(healthToStrip,0);
 /* 16.12 review: Timeline groups default — Plain */
 if(!S.def1612e){S.tlsub="plain";S.def1612e=1}
+/* 16.12 review: the timeline cursor is no longer one line through the whole card (headers, gaps, value column) — each chart gets its own
+   synchronized line at the same moment (rests at "now", follows the pointer) */
+function tlSyncCur(tl){try{var cur=tl.querySelector(":scope>.eph-tl-cursor");if(!cur)return;var cs=getComputedStyle(cur),hid=cs.display==="none",x=cur.getBoundingClientRect().left+cur.getBoundingClientRect().width/2;
+  [].forEach.call(tl.querySelectorAll(".eph-tl-lane>.eph-tl-zc,.eph-tl-lane>.pl"),function(pl){var l=pl.querySelector(":scope>i.eph-plcur");if(!l){l=document.createElement("i");l.className="eph-plcur";pl.appendChild(l)}
+    var r=pl.getBoundingClientRect(),d=x-r.left,on=!hid&&r.width>0&&d>=-1&&d<=r.width+1&&!pl.closest(".eph-tl-hid");l.style.display=on?"block":"none";if(on)l.style.left=Math.max(0,Math.min(r.width,d))+"px"})}catch(e){}}
+function tlSyncAll(){$$(".eph-tl").forEach(tlSyncCur)}
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tlSyncCur(tl)});
+document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))setTimeout(function(){tlSyncCur(tl)},0)});
+var showTlCur=show;show=function(){var r=showTlCur.apply(this,arguments);setTimeout(tlSyncAll,0);return r};setTimeout(tlSyncAll,300);addEventListener("resize",function(){setTimeout(tlSyncAll,50)});
+document.addEventListener("click",function(){setTimeout(tlSyncAll,60)});

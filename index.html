@@ -12298,6 +12298,12 @@ html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-col
 html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status[data-st="off"]) .mat-column-n::after{background:transparent;border:1.5px solid rgba(0,0,0,.38)}
 /* the "new" mark is readable on the dark designer panel */
 #pd .pd-left>.ep-pdnew>.k::after{color:#80cbc4!important;background:rgba(128,203,196,.16)!important}
+/* 16.12 review: per-chart cursor lines instead of one line through the card */
+html body .tb-root .eph-tl>.eph-tl-cursor{opacity:0!important}
+html body .tb-root .eph-tl-lane>.pl{position:relative}
+html body .tb-root .eph-tl-lane>.pl>i.eph-plcur{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:#c62828;pointer-events:none;z-index:1}
+html body .tb-root .eph-tl-lane>.eph-tl-zc{position:relative}
+html body .tb-root .eph-tl-lane>.eph-tl-zc>i.eph-plcur{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:#c62828;pointer-events:none;z-index:2}
 </style>
 </head>
 <body>
@@ -16490,6 +16496,16 @@ function healthToStrip(){try{if(S.hfacts!=="strip")return;["#egDrawer","#epPage"
 var showHealth=show;show=function(){var r=showHealth.apply(this,arguments);healthToStrip();return r};setTimeout(healthToStrip,0);
 /* 16.12 review: Timeline groups default — Plain */
 if(!S.def1612e){S.tlsub="plain";S.def1612e=1}
+/* 16.12 review: the timeline cursor is no longer one line through the whole card (headers, gaps, value column) — each chart gets its own
+   synchronized line at the same moment (rests at "now", follows the pointer) */
+function tlSyncCur(tl){try{var cur=tl.querySelector(":scope>.eph-tl-cursor");if(!cur)return;var cs=getComputedStyle(cur),hid=cs.display==="none",x=cur.getBoundingClientRect().left+cur.getBoundingClientRect().width/2;
+  [].forEach.call(tl.querySelectorAll(".eph-tl-lane>.eph-tl-zc,.eph-tl-lane>.pl"),function(pl){var l=pl.querySelector(":scope>i.eph-plcur");if(!l){l=document.createElement("i");l.className="eph-plcur";pl.appendChild(l)}
+    var r=pl.getBoundingClientRect(),d=x-r.left,on=!hid&&r.width>0&&d>=-1&&d<=r.width+1&&!pl.closest(".eph-tl-hid");l.style.display=on?"block":"none";if(on)l.style.left=Math.max(0,Math.min(r.width,d))+"px"})}catch(e){}}
+function tlSyncAll(){$$(".eph-tl").forEach(tlSyncCur)}
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tlSyncCur(tl)});
+document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))setTimeout(function(){tlSyncCur(tl)},0)});
+var showTlCur=show;show=function(){var r=showTlCur.apply(this,arguments);setTimeout(tlSyncAll,0);return r};setTimeout(tlSyncAll,300);addEventListener("resize",function(){setTimeout(tlSyncAll,50)});
+document.addEventListener("click",function(){setTimeout(tlSyncAll,60)});
 
 
 /* ================================================================

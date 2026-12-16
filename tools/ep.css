@@ -3719,3 +3719,9 @@ html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-col
 html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status[data-st="off"]) .mat-column-n::after{background:transparent;border:1.5px solid rgba(0,0,0,.38)}
 /* the "new" mark is readable on the dark designer panel */
 #pd .pd-left>.ep-pdnew>.k::after{color:#80cbc4!important;background:rgba(128,203,196,.16)!important}
+/* 16.12 review: per-chart cursor lines instead of one line through the card */
+html body .tb-root .eph-tl>.eph-tl-cursor{opacity:0!important}
+html body .tb-root .eph-tl-lane>.pl{position:relative}
+html body .tb-root .eph-tl-lane>.pl>i.eph-plcur{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:#c62828;pointer-events:none;z-index:1}
+html body .tb-root .eph-tl-lane>.eph-tl-zc{position:relative}
+html body .tb-root .eph-tl-lane>.eph-tl-zc>i.eph-plcur{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:#c62828;pointer-events:none;z-index:2}
