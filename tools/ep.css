@@ -3749,7 +3749,7 @@ html body .tb-root .eph-tl .pl>.eph-tlb>b{position:absolute;left:0;font:400 10px
 html body .tb-root .eph-tl .pl>.eph-tlb.hi>b{bottom:2px;top:auto}
 html body .tb-root .eph-tl .pl>.eph-tlb.lo>b{top:2px;bottom:auto}
 /* value under the key name; the right column of telemetry lanes is empty (the plaque carries the hovered value) */
-html body .tb-root .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden}
+
 html body .tb-root .eph-tl-lane.eph-tl-vleft>.l{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;position:relative}
 html body .tb-root .eph-tlnow{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 html body .tb-root .eph-tlnow b{font:500 16px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
@@ -3762,10 +3762,71 @@ html body .tb-root .eph-tlplq .tt{color:rgba(255,255,255,.7);font-weight:400}
 html body .tb-root .eph-tlplq div{display:flex;align-items:center;gap:6px}
 html body .tb-root .eph-tlplq i{width:12px;height:3px;border-radius:1px;background:#4db6ac;display:inline-block}
 html body .tb-root .eph-tlplq b{margin-left:auto;padding-left:12px;font-weight:500;font-variant-numeric:tabular-nums}
-html body .tb-root .eph-tl .eph-tl-lane .pl>.eph-tl-tip{display:none!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane .pl>.eph-tl-tip{display:none!important}
 /* no data in the window: the lane keeps the compact height */
 html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet){height:64px!important;min-height:64px!important}
 html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .eph-tl-zc{height:64px!important}
 html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .pl{height:40px!important;margin-top:0!important}
 html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.eph-rowmore{top:6px!important;transform:none!important}
 html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.lt{padding-right:28px;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+
+/* Row values = Under name: no right column at all — the charts get its width (wide layouts; narrow ones keep their own layout) */
+@container ephcd (min-width: 621px){
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis,html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane{grid-template-columns:150px minmax(0,1fr) 0px!important}
+html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:32px!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:32px!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:12px!important}
+}
+html body .tb-root.ep-lvleft .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden;overflow:hidden;min-width:0}
+html body .tb-root .eph-tlnow b.v-al{color:var(--c,#e65100)}
+html body .tb-root .eph-tlnow b.v-none{color:rgba(0,0,0,.54);font-weight:500}
+html body .tb-root .eph-tlnow b.v-ok{color:#2e7d32}html body .tb-root .eph-tlnow b.v-off{color:#d32f2f}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .eph-tlnow b{font-size:14px;line-height:20px}
+html body .tb-root .eph-tlplq i.al{background:#ef6c00}
+/* Show on widget — widget mode of the telemetry / attributes table (platform attribute-table "widget" mode) */
+.eg-tdframe.ep-wmode{position:relative}
+.eg-tdframe.ep-wmode>:not(.ep-wm){display:none!important}
+.ep-wm{display:flex;flex-direction:column;min-height:480px;border-radius:inherit;overflow:hidden}
+.ep-wmbar{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 8px 0 16px;background:#305680;background:var(--mat-sys-primary,#00695c);color:#fff}
+.tb-root .ep-wmbar{background:#2c6e5f}
+.ep-wmcur{font:400 14px/20px Roboto,sans-serif;color:rgba(255,255,255,.8);white-space:nowrap}
+.ep-wmsel{flex:0 1 260px;min-width:160px;display:flex;align-items:center;gap:6px;height:40px;margin-left:12px;padding:0 6px 0 12px;border:0;border-radius:4px;background:rgba(255,255,255,.14);color:#fff;font:400 16px/24px Roboto,sans-serif;cursor:pointer;text-align:left}
+.ep-wmsel .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ep-wmsel .ph{color:rgba(255,255,255,.7)}
+.ep-wmsel .sys{font-size:11px;color:rgba(255,255,255,.75)}
+.ep-wmadd.mdc-button{background:#ff6d3a!important;color:#fff!important;height:32px;border-radius:4px;padding:0 12px;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ep-wmx{color:#fff!important}
+.ep-wmempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:400 24px/32px Roboto,sans-serif;color:rgba(0,0,0,.6);background:#b9f6e5}
+.ep-wmempty small{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-wmcar{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:24px 56px 40px;background:#b9f6e5}
+.ep-wmcard{width:min(420px,100%);background:#fff;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ep-wmct{display:flex;flex-direction:column;gap:2px}.ep-wmct>span{font:500 14px/20px Roboto,sans-serif}
+.ep-wmct small{display:flex;align-items:center;gap:4px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-wmct small .mat-icon{font-size:14px!important;width:14px!important;height:14px!important}
+.ep-wmpv{min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}.ep-wmpv>*{width:100%}
+.ep-wmnav{position:absolute;top:50%;transform:translateY(-50%)}.ep-wmnav.l{left:8px}.ep-wmnav.r{right:8px}
+.ep-wmdots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.ep-wmdots i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.4);cursor:pointer}.ep-wmdots i.on{background:#000}
+.ep-wmmenu{position:fixed;z-index:1000;max-height:320px;overflow:auto;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);padding:6px 0}
+.ep-wmmenu .o{display:flex;align-items:center;gap:8px;padding:0 16px;height:44px;cursor:pointer;font:400 14px/20px Roboto,sans-serif}
+.ep-wmmenu .o span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ep-wmmenu .o small{font-size:11px;color:rgba(0,0,0,.54)}
+.ep-wmmenu .o:hover{background:rgba(0,0,0,.04)}.ep-wmmenu .o.on{background:rgba(0,105,92,.08);color:#00695c}
+.ep-wmdn{display:flex;align-items:center;gap:16px}.ep-wmdn svg{width:120px;height:120px;flex:none}
+.ep-wmdn .leg{display:flex;flex-direction:column;gap:4px;font:400 12px/16px Roboto,sans-serif}.ep-wmdn .leg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.ep-wmdn em{font-style:normal;font-weight:500;margin-left:4px}
+.ep-wmbars{display:flex;align-items:flex-end;justify-content:center;gap:24px;height:150px}
+.ep-wmbars .b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:64px;gap:4px;font:400 11px/14px Roboto,sans-serif}
+.ep-wmbars .b i{width:100%;border-radius:2px 2px 0 0;min-height:2px}.ep-wmbars .v{font-weight:500}
+.ep-wmtbl{width:100%;border-collapse:collapse;font:400 12px/16px Roboto,sans-serif}.ep-wmtbl th{text-align:left;color:rgba(0,0,0,.54);font-weight:500;padding:6px;border-bottom:1px solid rgba(0,0,0,.12)}.ep-wmtbl td{padding:6px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ep-dlg.ep-dlg-awd{width:min(640px,calc(100vw - 48px))}
+.ep-awd{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ep-awdo{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;row-gap:6px;cursor:pointer}
+.ep-awdo>span{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-awdo>input[type=radio]{grid-row:span 2;accent-color:#00695c;width:18px;height:18px}
+.ep-awdo>.epd-in{height:40px;box-sizing:border-box}
+.ep-awdc{display:flex;align-items:center;gap:10px;font:400 14px/20px Roboto,sans-serif;margin-top:8px}.ep-awdc input{accent-color:#00695c;width:18px;height:18px}
+.ep-wmvc{display:flex;flex-direction:column;gap:6px;padding:4px 2px}
+.ep-wmvc .h{display:flex;align-items:center;gap:6px;font:500 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-wmvc .h .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:#00695c}
+.ep-wmvc .row{display:flex;align-items:center;gap:16px}.ep-wmvc .v{font:500 32px/40px Roboto,sans-serif;white-space:nowrap}
+.ep-wmvc .sp{flex:1}.ep-wmvc .sp svg{width:100%;height:56px}
+.ep-wmvc .t{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-wm .eph-wstate{padding:40px 8px 0;width:100%}.ep-wm .eph-wstate .bar{position:relative;height:28px;border-radius:4px;overflow:hidden}.ep-wm .eph-wstate .bar i{position:absolute;top:0;bottom:0}
+.ep-wm .eph-wstate .leg{display:flex;gap:16px;margin-top:10px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-wm .eph-wstate .leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ep-wmvc .sp svg.ep-wmsp{width:100%;height:56px;display:block}
+.ep-wmsp *{vector-effect:non-scaling-stroke;stroke-width:2px}

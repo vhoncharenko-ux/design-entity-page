@@ -12328,7 +12328,7 @@ html body .tb-root .eph-tl .pl>.eph-tlb>b{position:absolute;left:0;font:400 10px
 html body .tb-root .eph-tl .pl>.eph-tlb.hi>b{bottom:2px;top:auto}
 html body .tb-root .eph-tl .pl>.eph-tlb.lo>b{top:2px;bottom:auto}
 /* value under the key name; the right column of telemetry lanes is empty (the plaque carries the hovered value) */
-html body .tb-root .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden}
+
 html body .tb-root .eph-tl-lane.eph-tl-vleft>.l{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;position:relative}
 html body .tb-root .eph-tlnow{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 html body .tb-root .eph-tlnow b{font:500 16px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
@@ -12341,13 +12341,74 @@ html body .tb-root .eph-tlplq .tt{color:rgba(255,255,255,.7);font-weight:400}
 html body .tb-root .eph-tlplq div{display:flex;align-items:center;gap:6px}
 html body .tb-root .eph-tlplq i{width:12px;height:3px;border-radius:1px;background:#4db6ac;display:inline-block}
 html body .tb-root .eph-tlplq b{margin-left:auto;padding-left:12px;font-weight:500;font-variant-numeric:tabular-nums}
-html body .tb-root .eph-tl .eph-tl-lane .pl>.eph-tl-tip{display:none!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane .pl>.eph-tl-tip{display:none!important}
 /* no data in the window: the lane keeps the compact height */
 html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet){height:64px!important;min-height:64px!important}
 html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .eph-tl-zc{height:64px!important}
 html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .pl{height:40px!important;margin-top:0!important}
 html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.eph-rowmore{top:6px!important;transform:none!important}
 html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.lt{padding-right:28px;max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
+
+/* Row values = Under name: no right column at all — the charts get its width (wide layouts; narrow ones keep their own layout) */
+@container ephcd (min-width: 621px){
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis,html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane{grid-template-columns:150px minmax(0,1fr) 0px!important}
+html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:32px!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:32px!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:12px!important}
+}
+html body .tb-root.ep-lvleft .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden;overflow:hidden;min-width:0}
+html body .tb-root .eph-tlnow b.v-al{color:var(--c,#e65100)}
+html body .tb-root .eph-tlnow b.v-none{color:rgba(0,0,0,.54);font-weight:500}
+html body .tb-root .eph-tlnow b.v-ok{color:#2e7d32}html body .tb-root .eph-tlnow b.v-off{color:#d32f2f}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .eph-tlnow b{font-size:14px;line-height:20px}
+html body .tb-root .eph-tlplq i.al{background:#ef6c00}
+/* Show on widget — widget mode of the telemetry / attributes table (platform attribute-table "widget" mode) */
+.eg-tdframe.ep-wmode{position:relative}
+.eg-tdframe.ep-wmode>:not(.ep-wm){display:none!important}
+.ep-wm{display:flex;flex-direction:column;min-height:480px;border-radius:inherit;overflow:hidden}
+.ep-wmbar{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 8px 0 16px;background:#305680;background:var(--mat-sys-primary,#00695c);color:#fff}
+.tb-root .ep-wmbar{background:#2c6e5f}
+.ep-wmcur{font:400 14px/20px Roboto,sans-serif;color:rgba(255,255,255,.8);white-space:nowrap}
+.ep-wmsel{flex:0 1 260px;min-width:160px;display:flex;align-items:center;gap:6px;height:40px;margin-left:12px;padding:0 6px 0 12px;border:0;border-radius:4px;background:rgba(255,255,255,.14);color:#fff;font:400 16px/24px Roboto,sans-serif;cursor:pointer;text-align:left}
+.ep-wmsel .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ep-wmsel .ph{color:rgba(255,255,255,.7)}
+.ep-wmsel .sys{font-size:11px;color:rgba(255,255,255,.75)}
+.ep-wmadd.mdc-button{background:#ff6d3a!important;color:#fff!important;height:32px;border-radius:4px;padding:0 12px;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ep-wmx{color:#fff!important}
+.ep-wmempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:400 24px/32px Roboto,sans-serif;color:rgba(0,0,0,.6);background:#b9f6e5}
+.ep-wmempty small{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-wmcar{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:24px 56px 40px;background:#b9f6e5}
+.ep-wmcard{width:min(420px,100%);background:#fff;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ep-wmct{display:flex;flex-direction:column;gap:2px}.ep-wmct>span{font:500 14px/20px Roboto,sans-serif}
+.ep-wmct small{display:flex;align-items:center;gap:4px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-wmct small .mat-icon{font-size:14px!important;width:14px!important;height:14px!important}
+.ep-wmpv{min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}.ep-wmpv>*{width:100%}
+.ep-wmnav{position:absolute;top:50%;transform:translateY(-50%)}.ep-wmnav.l{left:8px}.ep-wmnav.r{right:8px}
+.ep-wmdots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.ep-wmdots i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.4);cursor:pointer}.ep-wmdots i.on{background:#000}
+.ep-wmmenu{position:fixed;z-index:1000;max-height:320px;overflow:auto;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);padding:6px 0}
+.ep-wmmenu .o{display:flex;align-items:center;gap:8px;padding:0 16px;height:44px;cursor:pointer;font:400 14px/20px Roboto,sans-serif}
+.ep-wmmenu .o span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ep-wmmenu .o small{font-size:11px;color:rgba(0,0,0,.54)}
+.ep-wmmenu .o:hover{background:rgba(0,0,0,.04)}.ep-wmmenu .o.on{background:rgba(0,105,92,.08);color:#00695c}
+.ep-wmdn{display:flex;align-items:center;gap:16px}.ep-wmdn svg{width:120px;height:120px;flex:none}
+.ep-wmdn .leg{display:flex;flex-direction:column;gap:4px;font:400 12px/16px Roboto,sans-serif}.ep-wmdn .leg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.ep-wmdn em{font-style:normal;font-weight:500;margin-left:4px}
+.ep-wmbars{display:flex;align-items:flex-end;justify-content:center;gap:24px;height:150px}
+.ep-wmbars .b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;width:64px;gap:4px;font:400 11px/14px Roboto,sans-serif}
+.ep-wmbars .b i{width:100%;border-radius:2px 2px 0 0;min-height:2px}.ep-wmbars .v{font-weight:500}
+.ep-wmtbl{width:100%;border-collapse:collapse;font:400 12px/16px Roboto,sans-serif}.ep-wmtbl th{text-align:left;color:rgba(0,0,0,.54);font-weight:500;padding:6px;border-bottom:1px solid rgba(0,0,0,.12)}.ep-wmtbl td{padding:6px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ep-dlg.ep-dlg-awd{width:min(640px,calc(100vw - 48px))}
+.ep-awd{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ep-awdo{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;row-gap:6px;cursor:pointer}
+.ep-awdo>span{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-awdo>input[type=radio]{grid-row:span 2;accent-color:#00695c;width:18px;height:18px}
+.ep-awdo>.epd-in{height:40px;box-sizing:border-box}
+.ep-awdc{display:flex;align-items:center;gap:10px;font:400 14px/20px Roboto,sans-serif;margin-top:8px}.ep-awdc input{accent-color:#00695c;width:18px;height:18px}
+.ep-wmvc{display:flex;flex-direction:column;gap:6px;padding:4px 2px}
+.ep-wmvc .h{display:flex;align-items:center;gap:6px;font:500 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-wmvc .h .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:#00695c}
+.ep-wmvc .row{display:flex;align-items:center;gap:16px}.ep-wmvc .v{font:500 32px/40px Roboto,sans-serif;white-space:nowrap}
+.ep-wmvc .sp{flex:1}.ep-wmvc .sp svg{width:100%;height:56px}
+.ep-wmvc .t{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-wm .eph-wstate{padding:40px 8px 0;width:100%}.ep-wm .eph-wstate .bar{position:relative;height:28px;border-radius:4px;overflow:hidden}.ep-wm .eph-wstate .bar i{position:absolute;top:0;bottom:0}
+.ep-wm .eph-wstate .leg{display:flex;gap:16px;margin-top:10px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-wm .eph-wstate .leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ep-wmvc .sp svg.ep-wmsp{width:100%;height:56px;display:block}
+.ep-wmsp *{vector-effect:non-scaling-stroke;stroke-width:2px}
 </style>
 </head>
 <body>
@@ -16396,8 +16457,9 @@ var credEditRowLab=credEditRow;credEditRow=function(r){var h=credEditRowLab(r);t
   var err=box.querySelector(".eph-eerr");if(err)err.textContent="Client ID and/or User Name are necessary";
   return box.innerHTML}catch(e){return h}};
 /* 16.12 review: the newest designer switches sit at the top of the A/B list (not in the middle); add new keys to the front of PD_NEW */
-var PD_NEW=["hst","edlk","inst","edst","pinl","tlsub"];
+var PD_NEW=["lval","hst","edlk","inst","edst","pinl","tlsub"];
 function pdNewTop(){try{var host=document.querySelector("#pd .pd-left");if(!host)return;
+  if(!host.querySelector('[data-pd="lval"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Connection &amp; data: the latest value / state of each row in a column on the right, or under the row name with the moment under the cursor on plaques over the charts (as the Edge charts)"><span class="k">Row values</span><span class="pd-segs">'+[["right","Right column"],["name","Under name"]].map(function(o){return '<button data-pd="lval" data-val="'+o[0]+'" class="'+((S.lval||"name")===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');
   if(!host.querySelector('[data-pd="hst"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Entity state next to the name in the header: a chip with the word, or a status dot as in the Edge prototype (Active: steady dot with a pulse ring; Inactive: blinking red dot; the word is in the tooltip)"><span class="k">Header status</span><span class="pd-segs">'+[["chip","Chip"],["dot","Dot"]].map(function(o){return '<button data-pd="hst" data-val="'+o[0]+'" class="'+(S.hst===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');
   if(!host.querySelector('[data-pd="edlk"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="How the block being edited stands out from the rest: Bar + tint (today: green bar on the left, light green ground), Outline (green frame around the block, as a focused card), Solid header (the block header turns solid green, as the platform selection bar), Dim others (the rest of the page fades while one block is edited)"><span class="k">Edit look</span><span class="pd-segs">'+[["bar","Bar + tint"],["outline","Outline"],["solid","Solid header"],["dim","Dim others"]].map(function(o){return '<button data-pd="edlk" data-val="'+o[0]+'" class="'+(S.edlk===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');
   if(!host.querySelector('[data-pd="inst"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="How a field looks while it is edited inline: Outlined (Material outlined, today), Filled (Material filled: grey fill and a line under it), Underline (only a line under the value, no box), Quiet (looks like the value until hover or focus, as Jira, Notion, Airtable)"><span class="k">Input style</span><span class="pd-segs"><button data-pd="inst" data-val="outlined" class="'+(S.inst==="outlined"?"on":"")+'">Outlined</button><button data-pd="inst" data-val="filled" class="'+(S.inst==="filled"?"on":"")+'">Filled</button><button data-pd="inst" data-val="under" class="'+(S.inst==="under"?"on":"")+'">Underline</button><button data-pd="inst" data-val="quiet" class="'+(S.inst==="quiet"?"on":"")+'">Quiet</button></span></div>');var drag=host.querySelector(":scope>.pd-drag"),after=drag;
@@ -16597,24 +16659,78 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
   window.__epClickHdr=sec||null},true);
 /* 16.12 review: telemetry lanes — the latest value and its time move under the key name (they stay the latest value);
    hovering a chart shows the value at that moment on a plaque next to the cursor, as the Edge charts do */
-function tlValLeft(){try{$$(".eph-tl .eph-tl-lane[data-pts]:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet)").forEach(function(l){var lab=l.querySelector(":scope>.l"),b=l.querySelector(":scope>.r b"),sm=l.querySelector(":scope>.r small");if(!lab||!b)return;
-    var v=b.getAttribute("data-cv")!=null?b.getAttribute("data-cv"):b.textContent,ago=sm?(sm.getAttribute("data-cv")!=null?sm.getAttribute("data-cv"):sm.textContent):"",warn=sm&&/warn|late|off|stale/.test(sm.className||"")||(b.className||"").indexOf("warn")>=0;
-    var n=lab.querySelector(".eph-tlnow");if(!n){n=document.createElement("span");n.className="eph-tlnow";var lt=lab.querySelector(".lt");(lt||lab.firstChild)?(lt||lab.firstChild).insertAdjacentElement("afterend",n):lab.appendChild(n)}
-    var h='<b>'+q(v)+'</b><small'+(warn?' class="warn"':'')+'>'+q(ago)+'</small>';if(n.innerHTML!==h)n.innerHTML=h;l.classList.add("eph-tl-vleft")})}catch(e){}}
+function tlValLeft(){try{var on=S.lval!=="right";var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-lvleft",on);
+  $$(".eph-tl .eph-tl-lane").forEach(function(l){var lab=l.querySelector(":scope>.l"),b=l.querySelector(":scope>.r b"),sm=l.querySelector(":scope>.r small"),n=lab&&lab.querySelector(":scope>.eph-tlnow");
+    if(!on){if(n)n.remove();l.classList.remove("eph-tl-vleft");return}if(!lab||!b)return;
+    var v=b.getAttribute("data-cv")!=null?(function(){var t=document.createElement("div");t.innerHTML=b.getAttribute("data-cv");return t.textContent})():b.textContent,ago=sm?(sm.getAttribute("data-cv")!=null?(function(){var t=document.createElement("div");t.innerHTML=sm.getAttribute("data-cv");return t.textContent})():sm.textContent):"",
+        warn=sm&&/warn|late|off|stale/.test(sm.getAttribute("data-cc")!=null?sm.getAttribute("data-cc"):(sm.className||""))||(b.className||"").indexOf("warn")>=0,col=b.style.getPropertyValue("--c"),bc=(b.className||"").replace(/\b(ok|off|al|none)\b/g,function(m){return "v-"+m});
+    if(!n){n=document.createElement("span");n.className="eph-tlnow";var lt=lab.querySelector(":scope>.lt");if(lt)lt.insertAdjacentElement("afterend",n);else{var sm0=lab.querySelector(":scope>small");if(sm0)lab.insertBefore(n,sm0);else lab.appendChild(n)}}
+    var h='<b class="'+bc+'"'+(col?' style="--c:'+col+'"':'')+'>'+q(v)+'</b><small'+(warn?' class="warn"':'')+'>'+q(ago)+'</small>';if(n.getAttribute("data-h")!==h){n.innerHTML=h;n.setAttribute("data-h",h)}l.classList.add("eph-tl-vleft")})}catch(e){}}
 var showTlV=show;show=function(){var r=showTlV.apply(this,arguments);tlValLeft();setTimeout(tlValLeft,0);return r};setTimeout(tlValLeft,300);
 new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane,.eph-pinwrap")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlValLeft,0)}).observe(document.documentElement,{childList:true,subtree:true});
-function tlPlaques(tl,cx){try{[].forEach.call(tl.querySelectorAll(".eph-tl-lane.eph-tl-vleft"),function(l){var pl=l.querySelector(".pl"),hov=pl&&pl.querySelector(".eph-tl-hov"),tip=pl&&pl.querySelector(".eph-tl-tip");if(!pl)return;
+function tlPlaques(tl,cx){try{if(S.lval==="right")return;var axc=tl.querySelector(".eph-tl-axis .cur"),axt=axc&&axc.style.display!=="none"?axc.textContent.trim():"";
+  [].forEach.call(tl.querySelectorAll(".eph-tl-lane.eph-tl-vleft"),function(l){var zc=l.querySelector(":scope>.eph-tl-zc")||l.querySelector(":scope>.pl"),pl=l.querySelector(".pl")||zc,hov=pl&&pl.querySelector(".eph-tl-hov"),tip=pl&&pl.querySelector(".eph-tl-tip"),pc=zc&&zc.querySelector(":scope>i.eph-plcur");if(!pl)return;
     var pq=pl.querySelector(":scope>.eph-tlplq");if(!pq){pq=document.createElement("div");pq.className="eph-tlplq";pl.appendChild(pq)}
-    var on=hov&&hov.style.display==="block";if(!on){pq.style.display="none";return}
-    var b=l.querySelector(":scope>.r b"),t=tip?tip.textContent:"",tm=(t.split(" – ")[1]||"").replace(/\s*\(.*\)\s*$/,"").trim(),key=(l.querySelector(".l")||{}).getAttribute?l.querySelector(".l").getAttribute("title"):"";
-    pq.innerHTML='<div class="tt">'+q(tm)+'</div><div><i></i>'+q(key)+':<b>'+q(b?b.textContent:"")+'</b></div>';pq.style.display="block";
-    var W=pl.clientWidth,H=pl.clientHeight,x=cx!=null?cx-pl.getBoundingClientRect().left:parseFloat(hov.style.left)/100*W,y=parseFloat(hov.style.top)/100*H,left=x+12;if(left+pq.offsetWidth>W)left=x-12-pq.offsetWidth;
-    pq.style.left=Math.max(0,left)+"px";pq.style.top=Math.max(-8,Math.min(H-pq.offsetHeight+8,y-pq.offsetHeight/2))+"px"})}catch(e){}}
+    var on=hov?hov.style.display==="block":(pc&&pc.style.display==="block"&&!!axt);if(!on||cx==null){pq.style.display="none";return}
+    var b=l.querySelector(":scope>.r b"),t=tip?tip.textContent:"",tm=(t.split(" – ")[1]||"").replace(/\s*\(.*\)\s*$/,"").trim()||axt,key=l.querySelector(".l").getAttribute("title")||((l.querySelector(".l .lt")||l.querySelector(".l")).textContent.trim());
+    pq.innerHTML='<div class="tt">'+q(tm)+'</div><div><i'+(l.classList.contains("eph-tl-alarms")?' class="al"':'')+'></i>'+q(key)+':<b>'+q(b?b.textContent:"")+'</b></div>';pq.style.display="block";
+    var W=pl.clientWidth,H=pl.clientHeight,x=cx-pl.getBoundingClientRect().left,y=hov?parseFloat(hov.style.top)/100*H:H/2,left=x+12;if(left+pq.offsetWidth>W)left=x-12-pq.offsetWidth;
+    pq.style.left=Math.max(0,left)+"px";pq.style.top=(hov?Math.max(-8,Math.min(H-pq.offsetHeight+8,y-pq.offsetHeight/2)):(H-pq.offsetHeight)/2)+"px"})}catch(e){}}
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tlPlaques(tl,ev.clientX)});
 document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))setTimeout(function(){tl.querySelectorAll(".eph-tlplq").forEach(function(p){p.style.display="none"})},0)});
 /* lanes with no data in the window keep the old height */
-function tlNoDataH(){try{$$(".eph-tl .eph-tl-lane.eph-tl-vleft").forEach(function(l){l.classList.toggle("eph-tl-nod",!l.querySelector(".eph-tlb"))})}catch(e){}}
+function tlNoDataH(){try{$$(".eph-tl .eph-tl-lane.eph-tl-vleft[data-pts]:not(.eph-tl-alarms)").forEach(function(l){l.classList.toggle("eph-tl-nod",!l.querySelector(".eph-tlb"))})}catch(e){}}
 var showNoD=show;show=function(){var r=showNoD.apply(this,arguments);setTimeout(tlNoDataH,20);return r};setTimeout(tlNoDataH,400);
+
+if(!S.lvalDef){S.lval="name";S.lvalDef=1}
+/* 16.12 review: "Show on widget" as on the platform (checked on thingsboard.cloud): not a dialog — the Latest telemetry / Attributes table turns into
+   widget mode: a toolbar "Current bundle" + widgets bundle select (System bundles), "Add to dashboard" (opens "Add widget to dashboard": Select existing
+   dashboard / Create new dashboard, Open dashboard, Cancel / Add) and close; below, a carousel of the bundle's widgets showing all selected keys
+   (prev / next arrows, dots). Widget lists are modelled for Charts (the 14 widgets of the live bundle) and Tables (Time series table). */
+var WMB=["Advanced analytics bundle","Alarm widgets","Analogue gauges","Buttons","Cards","Charts","Control widgets","Count widgets","Date","Device Emulator","Digital gauges","Edge widgets","Entity admin widgets","Entity widgets","Files","Gateway widgets","General high-performance SCADA symbols","GPIO widgets","High-performance SCADA energy system","High-performance SCADA fluid system","High-performance SCADA oil & gas","Home page widgets","HTML widgets","Input widgets","Liquid level","Maps","Navigation widgets","SCADA symbols","Scheduling","Status indicators","Tables","Traditional SCADA fluid system"];
+var WMW={Charts:["Value and chart card","Time series chart","State chart","Range chart","Point chart","Line chart","Bar chart with labels","Bar chart","Radar","Polar area","Pie","Horizontal doughnut","Doughnut","Bars"],Tables:["Time series table"]};
+var WMTS={"Time series chart":1,"State chart":1,"Range chart":1,"Point chart":1,"Line chart":1,"Bar chart":1,"Time series table":1};
+function wmDonut(keys,r,hole){var V=keys.map(function(k){return Math.abs(wNum(telValue(r,k))||1)}),T=V.reduce(function(a,b){return a+b},0)||1,a0=-Math.PI/2,C=["#00695c","#4db6ac","#ffa726","#7e57c2","#29b6f6"],out="";
+  V.forEach(function(v,i){var a1=a0+v/T*Math.PI*2,lg=a1-a0>Math.PI?1:0,p=function(a,R){return (60+R*Math.cos(a)).toFixed(1)+","+(60+R*Math.sin(a)).toFixed(1)};
+    out+=keys.length===1?'<circle cx="60" cy="60" r="'+(hole?38:46)+'" fill="none" stroke="'+C[0]+'" stroke-width="'+(hole?16:92)+'"/>':'<path d="M'+p(a0,50)+' A50,50 0 '+lg+' 1 '+p(a1,50)+(hole?' L'+p(a1,30)+' A30,30 0 '+lg+' 0 '+p(a0,30)+' Z':' L60,60 Z')+'" fill="'+C[i%5]+'"/>';a0=a1});
+  return '<div class="ep-wmdn"><svg viewBox="0 0 120 120">'+out+'</svg><div class="leg">'+keys.map(function(k,i){return '<span><b style="background:'+C[i%5]+'"></b>'+q(k)+' <em>'+q(telValue(r,k)==null?"—":telValue(r,k))+'</em></span>'}).join("")+'</div></div>'}
+function wmBars(keys,r){var V=keys.map(function(k){return wNum(telValue(r,k))||0}),mx=Math.max.apply(null,V.map(Math.abs))||1,C=["#42a5f5","#66bb6a","#ffa726","#7e57c2"];
+  return '<div class="ep-wmbars">'+keys.map(function(k,i){return '<div class="b"><span class="v">'+q(String(telValue(r,k)))+'</span><i style="height:'+(Math.abs(V[i])/mx*100).toFixed(0)+'%;background:'+C[i%4]+'"></i><span class="k">'+q(k)+'</span></div>'}).join("")+'</div>'}
+function wmTable(keys,r){return '<table class="ep-wmtbl"><thead><tr><th>Timestamp ↓</th>'+keys.map(function(k){return '<th>'+q(k)+'</th>'}).join("")+'</tr></thead><tbody>'+[0,1,2,3].map(function(i){var d=new Date(NOW.getTime()-(i*7+2)*60000);return '<tr><td>'+tsFmt(d)+'</td>'+keys.map(function(k){var v=wNum(telValue(r,k));return '<td>'+(v==null?q(telValue(r,k)||"—"):(v*(1-i*.01)).toFixed(String(v).indexOf(".")>=0?1:0))+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'}
+function wmPreview(w,keys,r){var k=keys[0];if(w==="Value and chart card"){var v=telValue(r,k);return '<div class="ep-wmvc"><div class="h">'+mi("timeline")+q(k)+'</div><div class="row"><div class="v">'+q(withUnit(r,k,v)||v||"—")+'</div><div class="sp">'+favSpark(k,r.st!==0).replace(/<svg class="eg-spark eph-spark" width="(\d+)" height="(\d+)"/,'<svg class="ep-wmsp" viewBox="0 0 $1 $2" preserveAspectRatio="none"')+'</div></div><div class="t">'+(r.st!==0?"Updated 2 min ago":"3 days ago")+'</div></div>'}if(/^(Time series chart|Line chart|Point chart|Range chart)$/.test(w))return kChart(k,"24h");if(w==="State chart")return wState(k,r);
+  if(w==="Bar chart"||w==="Bar chart with labels")return wBars(kChart(k,"24h"));if(w==="Bars")return wmBars(keys,r);if(w==="Time series table")return wmTable(keys,r);return wmDonut(keys,r,w!=="Pie"&&w!=="Polar area"&&w!=="Radar")}
+function wmHTML(){var r=rec(),W=S.wm||{},keys=W.keys||[],B=S.wbundle&&WMB.indexOf(S.wbundle)>=0?S.wbundle:null,L=B?(WMW[B]||[]):[],i=Math.max(0,Math.min(L.length-1,W.i||0)),w=L[i];
+  var bar='<div class="ep-wmbar"><span class="ep-wmcur">Current bundle</span><button class="ep-wmsel" data-wm="bundle" aria-haspopup="listbox"><span class="t">'+(B?q(B):'<span class="ph">Widgets bundle</span>')+'</span>'+(B?'<span class="sys">System</span>':'')+mi("arrow_drop_down")+'</button><span class="flex-1"></span>'+
+    (L.length?'<button class="mdc-button ep-wmadd" data-wm="add">'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>':'')+'<button class="mdc-icon-button mat-mdc-icon-button ep-wmx" data-wm="close" title="Close">'+mi("close")+'</button></div>';
+  var body=!B?'<div class="ep-wmempty">Select widgets bundle</div>':!WMW[B]?'<div class="ep-wmempty">Widgets bundle “'+q(B)+'”<small>Its widgets are not modelled in this prototype — Charts and Tables are</small></div>':
+    '<div class="ep-wmcar">'+(i>0?'<button class="mdc-icon-button mat-mdc-icon-button ep-wmnav l" data-wm="prev" title="Previous widget">'+mi("keyboard_arrow_left")+'</button>':'')+
+    '<div class="ep-wmcard"><div class="ep-wmct"><span>'+q(w)+'</span>'+(WMTS[w]?'<small>'+mi("schedule")+'Realtime - last 1 hour</small>':'')+'</div><div class="ep-wmpv">'+wmPreview(w,keys,r)+'</div></div>'+
+    (i<L.length-1?'<button class="mdc-icon-button mat-mdc-icon-button ep-wmnav r" data-wm="next" title="Next widget">'+mi("keyboard_arrow_right")+'</button>':'')+
+    '<div class="ep-wmdots">'+L.map(function(x,j){return '<i class="'+(j===i?'on':'')+'" data-wm="dot" data-wi="'+j+'"></i>'}).join("")+'</div></div>';
+  return '<div class="ep-wm">'+bar+body+'</div>'}
+function wmRender(){try{$$(".ep-wm").forEach(function(x){x.remove()});$$(".eg-tdframe.ep-wmode").forEach(function(f){f.classList.remove("ep-wmode")});if(!S.wm)return;
+  var fr=[].filter.call(document.querySelectorAll(".eg-tdframe"),function(f){return f.offsetParent&&f.querySelector(".eg-tdsearch input")})[0];if(!fr)return;fr.classList.add("ep-wmode");fr.insertAdjacentHTML("beforeend",wmHTML())}catch(e){}}
+var showWM=show;show=function(){var r=showWM.apply(this,arguments);wmRender();return r};
+function wmOpen(keys){S.wm={keys:keys,i:0};var fr=[].filter.call(document.querySelectorAll(".eg-tdframe"),function(f){return f.offsetParent})[0];
+  if(!fr){S.gtab="Latest telemetry";S.sub="";save();show()}else{save();wmRender()}}
+dlgKChart=function(k){wmOpen([k])};
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var sb=t.closest(".ep-tdselbar .ep-selbtn:not(.ep-favsel):not(.ep-selai)");if(sb&&/Show on widget/.test(sb.textContent)){ev.stopPropagation();ev.preventDefault();var fr=sb.closest(".eg-tdframe"),ks=[];
+    fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(s){ks.push(s.getAttribute("data-fav").split("|").slice(1).join("|"))});if(!ks.length)fr.querySelectorAll("tbody tr.ep-tdchk td:nth-child(3)").forEach(function(td){ks.push(td.textContent.trim())});wmOpen(ks);return}
+  var m=t.closest(".ep-wmmenu [data-wb]");if(m){ev.stopPropagation();S.wbundle=m.getAttribute("data-wb");if(S.wm)S.wm.i=0;$$(".ep-wmmenu").forEach(function(x){x.remove()});save();wmRender();return}
+  if(!t.closest(".ep-wmmenu"))$$(".ep-wmmenu").forEach(function(x){x.remove()});
+  var b=t.closest(".ep-wm [data-wm]");if(!b)return;ev.stopPropagation();ev.preventDefault();var a=b.getAttribute("data-wm");
+  if(a==="close"){S.wm=null;save();wmRender();return}if(a==="prev"||a==="next"){S.wm.i=(S.wm.i||0)+(a==="next"?1:-1);save();wmRender();return}if(a==="dot"){S.wm.i=+b.getAttribute("data-wi");save();wmRender();return}
+  if(a==="bundle"){var rc=b.getBoundingClientRect(),mn=document.createElement("div");mn.className="ep-wmmenu";mn.setAttribute("role","listbox");mn.innerHTML=WMB.map(function(n){return '<div class="o'+(n===S.wbundle?' on':'')+'" data-wb="'+q(n)+'" role="option"><span>'+q(n)+'</span><small>System</small></div>'}).join("");
+    mn.style.left=rc.left+"px";mn.style.top=(rc.bottom+2)+"px";mn.style.width=Math.max(260,rc.width)+"px";document.body.appendChild(mn);var on=mn.querySelector(".on");if(on)on.scrollIntoView({block:"nearest"});return}
+  if(a==="add"){dlgOpen("Add widget to dashboard",'<div class="ep-awd"><label class="ep-awdo"><input type="radio" name="awd" value="0" checked><span>Select existing dashboard</span><input class="epd-in" data-awd="dash" placeholder="Dashboard*" list="ep-awdl"><datalist id="ep-awdl"><option>Smart home overview</option><option>Energy monitoring</option><option>Cold chain</option></datalist></label>'+
+    '<label class="ep-awdo"><input type="radio" name="awd" value="1"><span>Create new dashboard</span><input class="epd-in" data-awd="new" placeholder="New dashboard title" disabled></label></div><label class="ep-awdc"><input type="checkbox" data-awd="open"> Open dashboard</label>',dlgBtn("Cancel","close")+dlgBtn("Add","awdadd",1,1),"ep-dlg-awd")}},true);
+function awdValid(){var d=$(".ep-dlg-awd");if(!d)return;var nw=d.querySelector('input[name=awd][value="1"]').checked,de=d.querySelector('[data-awd="dash"]'),ne=d.querySelector('[data-awd="new"]');de.disabled=nw;ne.disabled=!nw;
+  var ok=nw?!!ne.value.trim():!!de.value.trim(),b=d.querySelector('[data-dlg="awdadd"]');if(b)b.disabled=!ok}
+document.addEventListener("input",function(ev){if(ev.target.closest&&ev.target.closest(".ep-dlg-awd"))awdValid()},true);
+document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest(".ep-dlg-awd"))awdValid()},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="awdadd"]');if(!b||b.disabled)return;ev.stopPropagation();var d=$(".ep-dlg-awd"),nw=d.querySelector('input[name=awd][value="1"]').checked,n=(nw?d.querySelector('[data-awd="new"]'):d.querySelector('[data-awd="dash"]')).value.trim(),op=d.querySelector('[data-awd="open"]').checked;
+  dlgClose();dlgToast((nw?"Dashboard “"+n+"” created, widget added":"Widget added to dashboard “"+n+"”")+(op?" — opening the dashboard":""))},true);
 
 
 /* ================================================================
