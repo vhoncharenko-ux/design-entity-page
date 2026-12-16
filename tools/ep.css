@@ -3405,3 +3405,5 @@ html body .tb-root #epPage .eph-pg,html body .tb-root #epPage .eph-p2,html body 
 /* 16.12 review: side-by-side cards fill the row height — no empty space under the shorter one */
 html body .tb-root #epPage .eph-p2{align-items:stretch!important}
 html body .tb-root #epPage .eph-p2>.epd-sec{height:auto!important;align-self:stretch!important;box-sizing:border-box}
+/* 16.12 review: the wider horizontal gap is only between the two page columns; cards inside a column keep 6px both ways */
+html body .tb-root #epPage .eph-p2,html body .tb-root #epPage .eph-main .eph-grid{column-gap:6px!important}
