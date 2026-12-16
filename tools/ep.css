@@ -3772,10 +3772,14 @@ html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.lt{padding-right:28px;max-width
 
 /* Row values = Under name: no right column at all — the charts get its width (wide layouts; narrow ones keep their own layout) */
 @container ephcd (min-width: 621px){
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis,html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane{grid-template-columns:150px minmax(0,1fr) 0px!important}
-html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:32px!important}
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:32px!important}
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:12px!important}
+html body .tb-root.ep-lvleft .eph-tl{padding-right:0!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis,html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane{grid-template-columns:150px minmax(0,1fr)!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis>:nth-child(n+3),html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane>.r{display:none!important}
+html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:0!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:0!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:0!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:16px}
+}
 }
 html body .tb-root.ep-lvleft .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden;overflow:hidden;min-width:0}
 html body .tb-root .eph-tlnow b.v-al{color:var(--c,#e65100)}
@@ -3830,3 +3834,16 @@ html body .tb-root .eph-tlplq i.al{background:#ef6c00}
 .ep-wm .eph-wstate .leg{display:flex;gap:16px;margin-top:10px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-wm .eph-wstate .leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .ep-wmvc .sp svg.ep-wmsp{width:100%;height:56px;display:block}
 .ep-wmsp *{vector-effect:non-scaling-stroke;stroke-width:2px}
+
+/* alarm rows (Under name): the severity is a pill next to the name */
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt{display:flex;align-items:center;gap:8px;min-width:0}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;font:500 11px/20px Roboto,sans-serif;background:color-mix(in srgb,currentColor 12%,transparent)}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft>.l{cursor:pointer}
+/* the alarm reached from the Overview flashes in the Alarms table */
+@keyframes epRowHl{0%,60%{background:rgba(0,105,92,.16)}100%{background:transparent}}
+html body .tb-root tr.ep-rowhl>td{animation:epRowHl 2.6s ease-out 1}
+@media (prefers-reduced-motion:reduce){html body .tb-root tr.ep-rowhl>td{animation:none;background:rgba(0,105,92,.1)}}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip.eg-td-warning{background:#fff4d6!important;color:#8a6500!important}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip.eg-td-minor{background:#fff3cd!important;color:#9a6400!important}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip.eg-td-major{background:#ffe9d6!important;color:#c43e00!important}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip.eg-td-critical{background:#ffe3e3!important;color:#b71c1c!important}

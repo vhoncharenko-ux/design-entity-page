@@ -12351,10 +12351,14 @@ html body .tb-root .eph-tl-lane.eph-tl-vleft>.l>.lt{padding-right:28px;max-width
 
 /* Row values = Under name: no right column at all — the charts get its width (wide layouts; narrow ones keep their own layout) */
 @container ephcd (min-width: 621px){
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis,html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane{grid-template-columns:150px minmax(0,1fr) 0px!important}
-html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:32px!important}
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:32px!important}
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:12px!important}
+html body .tb-root.ep-lvleft .eph-tl{padding-right:0!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis,html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane{grid-template-columns:150px minmax(0,1fr)!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis>:nth-child(n+3),html body .tb-root.ep-lvleft .eph-tl .eph-tl-lane>.r{display:none!important}
+html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:0!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:0!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:0!important}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:16px}
+}
 }
 html body .tb-root.ep-lvleft .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden;overflow:hidden;min-width:0}
 html body .tb-root .eph-tlnow b.v-al{color:var(--c,#e65100)}
@@ -12409,6 +12413,19 @@ html body .tb-root .eph-tlplq i.al{background:#ef6c00}
 .ep-wm .eph-wstate .leg{display:flex;gap:16px;margin-top:10px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}.ep-wm .eph-wstate .leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .ep-wmvc .sp svg.ep-wmsp{width:100%;height:56px;display:block}
 .ep-wmsp *{vector-effect:non-scaling-stroke;stroke-width:2px}
+
+/* alarm rows (Under name): the severity is a pill next to the name */
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt{display:flex;align-items:center;gap:8px;min-width:0}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;font:500 11px/20px Roboto,sans-serif;background:color-mix(in srgb,currentColor 12%,transparent)}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft>.l{cursor:pointer}
+/* the alarm reached from the Overview flashes in the Alarms table */
+@keyframes epRowHl{0%,60%{background:rgba(0,105,92,.16)}100%{background:transparent}}
+html body .tb-root tr.ep-rowhl>td{animation:epRowHl 2.6s ease-out 1}
+@media (prefers-reduced-motion:reduce){html body .tb-root tr.ep-rowhl>td{animation:none;background:rgba(0,105,92,.1)}}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip.eg-td-warning{background:#fff4d6!important;color:#8a6500!important}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip.eg-td-minor{background:#fff3cd!important;color:#9a6400!important}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip.eg-td-major{background:#ffe9d6!important;color:#c43e00!important}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip.eg-td-critical{background:#ffe3e3!important;color:#b71c1c!important}
 </style>
 </head>
 <body>
@@ -16505,7 +16522,7 @@ function alParse(l){return (l.getAttribute("data-al")||"").split("|").filter(Boo
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var dlg=t.closest('[data-dlg="alack"],[data-dlg="alclr"]');if(dlg){var ack=dlg.getAttribute("data-dlg")==="alack";dlgClose();dlgToast(ack?"Alarm acknowledged":"Alarm cleared");return}
   var lane=t.closest(".eph-tl .eph-tl-lane");if(!lane)return;var onL=t.closest(".eph-tl-lane>.l"),bar=t.closest(".eph-tl-al");
-  if(lane.matches(".eph-tl-alarms:not(.eph-tl-fal)")&&(onL||bar)){var A=alParse(lane);if(!A.length)return;var x=A[A.length-1];
+  if(lane.matches(".eph-tl-alarms:not(.eph-tl-fal)")&&bar){var A=alParse(lane);if(!A.length)return;var x=A[A.length-1];
     if(bar){var bs=[].slice.call(lane.querySelectorAll(".eph-tl-al")),i=bs.indexOf(bar);if(i>=0&&A[i])x=A[i]}else{var a=A.filter(function(y){return y.b==null})[0];if(a)x=a}
     ev.stopPropagation();alDetails(x);return}
   if(lane.matches(".eph-tl-fal")&&onL){ev.stopPropagation();var tl=lane.closest(".eph-tl"),subs=[].slice.call(tl.querySelectorAll(".eph-tl-sub")),s=subs.filter(function(x){return /Alarms/.test(x.textContent)})[0],va=s&&[].slice.call(s.querySelectorAll("a,button,[role=link],span")).filter(function(e){return /View all/.test(e.textContent)&&e.children.length<3})[0];if(va)va.click();return}
@@ -16665,7 +16682,8 @@ function tlValLeft(){try{var on=S.lval!=="right";var rt=document.querySelector("
     var v=b.getAttribute("data-cv")!=null?(function(){var t=document.createElement("div");t.innerHTML=b.getAttribute("data-cv");return t.textContent})():b.textContent,ago=sm?(sm.getAttribute("data-cv")!=null?(function(){var t=document.createElement("div");t.innerHTML=sm.getAttribute("data-cv");return t.textContent})():sm.textContent):"",
         warn=sm&&/warn|late|off|stale/.test(sm.getAttribute("data-cc")!=null?sm.getAttribute("data-cc"):(sm.className||""))||(b.className||"").indexOf("warn")>=0,col=b.style.getPropertyValue("--c"),bc=(b.className||"").replace(/\b(ok|off|al|none)\b/g,function(m){return "v-"+m});
     if(!n){n=document.createElement("span");n.className="eph-tlnow";var lt=lab.querySelector(":scope>.lt");if(lt)lt.insertAdjacentElement("afterend",n);else{var sm0=lab.querySelector(":scope>small");if(sm0)lab.insertBefore(n,sm0);else lab.appendChild(n)}}
-    var h='<b class="'+bc+'"'+(col?' style="--c:'+col+'"':'')+'>'+q(v)+'</b><small'+(warn?' class="warn"':'')+'>'+q(ago)+'</small>';if(n.getAttribute("data-h")!==h){n.innerHTML=h;n.setAttribute("data-h",h)}l.classList.add("eph-tl-vleft")})}catch(e){}}
+    var h='<b class="'+bc+'"'+(col?' style="--c:'+col+'"':'')+'>'+q(v)+'</b><small'+(warn?' class="warn"':'')+'>'+q(ago)+'</small>';if(n.getAttribute("data-h")!==h){n.innerHTML=h;n.setAttribute("data-h",h)}l.classList.add("eph-tl-vleft");
+    if(l.classList.contains("eph-tl-alarms")){var chip=lab.querySelector(":scope>small>.eg-tdchip"),lt2=lab.querySelector(":scope>.lt");if(chip&&lt2){var sm1=chip.parentElement;lt2.appendChild(chip);if(!sm1.textContent.trim())sm1.remove()}}})}catch(e){}}
 var showTlV=show;show=function(){var r=showTlV.apply(this,arguments);tlValLeft();setTimeout(tlValLeft,0);return r};setTimeout(tlValLeft,300);
 new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane,.eph-pinwrap")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlValLeft,0)}).observe(document.documentElement,{childList:true,subtree:true});
 function tlPlaques(tl,cx){try{if(S.lval==="right")return;var axc=tl.querySelector(".eph-tl-axis .cur"),axt=axc&&axc.style.display!=="none"?axc.textContent.trim():"";
@@ -16731,6 +16749,13 @@ document.addEventListener("input",function(ev){if(ev.target.closest&&ev.target.c
 document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest(".ep-dlg-awd"))awdValid()},true);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="awdadd"]');if(!b||b.disabled)return;ev.stopPropagation();var d=$(".ep-dlg-awd"),nw=d.querySelector('input[name=awd][value="1"]').checked,n=(nw?d.querySelector('[data-awd="new"]'):d.querySelector('[data-awd="dash"]')).value.trim(),op=d.querySelector('[data-awd="open"]').checked;
   dlgClose();dlgToast((nw?"Dashboard “"+n+"” created, widget added":"Widget added to dashboard “"+n+"”")+(op?" — opening the dashboard":""))},true);
+
+/* 16.12 review: an alarm row's name leads to that alarm in the Alarms tab (the latest one of that type is highlighted); a bar still opens its details */
+document.addEventListener("click",function(ev){var l=ev.target.closest&&ev.target.closest(".eph-tl .eph-tl-alarms:not(.eph-tl-fal)>.l");if(!l||ev.target.closest(".eph-rowmore"))return;ev.stopPropagation();ev.preventDefault();
+  var lt=l.querySelector(".lt"),ty=(lt?lt.childNodes:[]),name="";[].forEach.call(ty,function(n){if(n.nodeType===3)name+=n.textContent});name=(name||l.getAttribute("title")||"").trim();
+  S.alHl=name;S.gtab="Alarms";S.sub="";save();show();setTimeout(alHighlight,50)},true);
+function alHighlight(){try{var n=S.alHl;if(!n)return;S.alHl="";save();var rows=[].filter.call(document.querySelectorAll("#egDrawer tbody tr,#epPage tbody tr"),function(r){return r.offsetParent&&[].some.call(r.cells||[],function(c){return c.textContent.trim()===n})});var r=rows[0];if(!r)return;
+  r.classList.remove("ep-rowhl");void r.offsetWidth;r.classList.add("ep-rowhl");r.scrollIntoView({block:"center"})}catch(e){}}
 
 
 /* ================================================================
