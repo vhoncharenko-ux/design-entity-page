@@ -2904,3 +2904,11 @@ if(!S.dw23Def){S.splitW=0;S.dw23Def=1}
 /* with the list at 1/3 next to the groups tree the Name column must stay readable: under 344px the State column steps aside */
 (function(){var ro=typeof ResizeObserver!=="undefined"?new ResizeObserver(function(es){var w=es[es.length-1].contentRect.width,rt=document.querySelector(".tb-root");if(rt&&w)rt.classList.toggle("ep-lnarrow",w<344)}):null;
   if(!ro)return;var sh=show;show=function(){var x=sh.apply(this,arguments);try{ro.disconnect();var t=document.querySelector("#egTable");if(t)ro.observe(t)}catch(e){}return x};try{var t0=document.querySelector("#egTable");if(t0)ro.observe(t0)}catch(e){}})();
+/* 16.12 review: the full page header mirrors the split-screen (panel) header — entity icon, name + state, label / description line;
+   no breadcrumbs row and no pencil. The line under the name is rebuilt on every render (it used to keep the previous entity's text). */
+var hTopBarSplit=hTopBar;hTopBar=function(){hTopBarSplit();try{var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var on=V()==="h"&&S.screen==="page";
+  $$(".eph-psub",tools).forEach(function(x){x.remove()});var ic=tools.querySelector(".eph-pentic");
+  if(!on){if(ic)ic.remove();return}
+  var bc=tools.querySelector(".tb-breadcrumb");if(!bc)return;if(!ic){ic=document.createElement("span");ic.className="eph-entic eph-pentic";bc.parentNode.insertBefore(ic,bc)}ic.innerHTML=mi(ENTICON[S.ent]||"widgets");
+  var r=rec(),lb=r.lbl||"",ds=entDesc(r),prof=S.ent==="deviceProfile"||S.ent==="assetProfile";if(prof&&S.prof&&S.prof[r.n]&&S.prof[r.n].desc!=null)ds=S.prof[r.n].desc;
+  if(lb||ds){var d=document.createElement("span");d.className="eph-hsub eph-psub";d.innerHTML=(lb?'<span class="lb" title="Label">'+q(lb)+'</span>':'')+(ds?'<span class="ds" title="Description">'+q(ds)+'</span>':'');bc.appendChild(d)}}catch(e){}};

@@ -3384,3 +3384,13 @@ html body .tb-root .eph-pdevs .eph-pdevmore,html body .tb-root .eph-pdevs .eph-p
 html body .tb-root .eph-facts:empty{display:none!important} /* 15.12 review: nothing to show — no strip */
 html body .tb-root .eph-pdevs .eph-pcount{color:rgba(0,0,0,.6)!important;background:rgba(0,0,0,.06)!important}
 html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable :is(mat-cell,mat-header-cell).mat-column-st{display:none!important}
+/* 16.12 review, global rule: on the full entity page the details column takes 1/3 and the main column 2/3 */
+@media (min-width:1181px){
+html body .tb-root #epPage .eph-pg{grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important}
+html body .tb-root.ep-pleft #epPage .eph-pg,html body .tb-root #epPage .eph-pg.eph-pgp{grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important}
+}
+/* 16.12 review: full page header like the split-screen header */
+html body .tb-root .tb-main-toolbar .eph-pentic{display:inline-flex!important;width:40px;height:40px;border-radius:8px;margin:0 12px 0 4px}
+html body .tb-root .tb-main-toolbar:has(.eph-pentic) #egTitle.ep-t2 .ep-bc2{display:none!important}
+html body .tb-root.tb-root .tb-main-toolbar .eph-hedit.eph-hedit.eph-hedit{display:none!important}
+html body .tb-root .tb-main-toolbar:has(.eph-pentic) .eph-psub{margin-top:0}
