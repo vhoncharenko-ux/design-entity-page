@@ -3725,3 +3725,18 @@ html body .tb-root .eph-tl-lane>.pl{position:relative}
 html body .tb-root .eph-tl-lane>.pl>i.eph-plcur{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:#c62828;pointer-events:none;z-index:1}
 html body .tb-root .eph-tl-lane>.eph-tl-zc{position:relative}
 html body .tb-root .eph-tl-lane>.eph-tl-zc>i.eph-plcur{position:absolute;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:#c62828;pointer-events:none;z-index:2}
+/* chart bounds: dashed guide at the max and the min, value label at the left of the plot */
+html body .tb-root .eph-tl-zc>.eph-tlb{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(0,0,0,.16);pointer-events:none;z-index:0}
+html body .tb-root .eph-tl-zc>.eph-tlb>b{position:absolute;left:2px;font:400 10px/12px Roboto,sans-serif;color:rgba(0,0,0,.5);background:rgba(255,255,255,.85);padding:0 3px;border-radius:2px;white-space:nowrap}
+html body .tb-root .eph-tl-zc>.eph-tlb.hi>b{top:1px}
+html body .tb-root .eph-tl-zc>.eph-tlb.lo>b{bottom:1px}
+/* 16.12 review: a long name stays on one line with the state next to it */
+html body .tb-root :is(#egDrawer .epd-tline,.ep-tt2){flex-wrap:nowrap!important;min-width:0}
+html body .tb-root #egDrawer .epd-tline>.epd-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .tb-root #egDrawer .epd-tline>:not(.epd-title){flex:none}
+/* 16.12 review: Connection & data header is 50px high; a section divider before it (it opens the Overview in the panel) */
+html body .tb-root #egDrawer .eph-pinwrap .eph-pinh{height:50px!important;min-height:50px!important;padding:0 16px 0 20px!important;align-items:center!important;box-sizing:border-box;flex-wrap:nowrap!important}
+html body .tb-root #egDrawer .epd-body>.eph-pinwrap.eph-pintop{border-top:6px solid #f5f5f5!important}
+html body .tb-root #egDrawer .epd-body>.eph-attrcard{border-top:6px solid #f5f5f5}
+html body .tb-root .eph-tl-sub .eph-subtg{display:none!important}
+html body .tb-root .eph-tl-sub{cursor:default!important}
