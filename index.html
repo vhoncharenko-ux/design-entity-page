@@ -12206,6 +12206,11 @@ html body .tb-root.ep-edlk-dim .eph-dimx{opacity:.38;pointer-events:none;transit
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*){background:#00695c!important;color:#fff!important;box-shadow:none!important;border-radius:8px 8px 0 0}
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode) :is(span,.mat-icon,.material-icons,.eph-bmode){color:#fff!important}
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*)>span:first-of-type{color:#fff!important}
+/* 16.12 review: Edit look for a block in edit that has no header of its own (e.g. Manage credentials inside General details) */
+html body .tb-root.tb-root.tb-root.tb-root:is(.ep-edlk-outline,.ep-edlk-solid) :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd::before{content:"Edit mode";display:flex;align-items:center;justify-content:flex-end;gap:6px;height:32px;padding:0 16px 0 34px;background:#00695c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") calc(100% - 92px) center/14px no-repeat;color:#fff;font:500 13px/20px Roboto,sans-serif;box-sizing:border-box}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd{background:#fff!important;box-shadow:inset 2px 0 0 #00695c,inset -2px 0 0 #00695c,inset 0 -2px 0 #00695c!important;border-radius:8px!important;overflow:hidden;margin:6px 0!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd::before{border-radius:8px 8px 0 0}
+html body .tb-root.tb-root.tb-root.tb-root:is(.ep-edlk-solid,.ep-edlk-dim) :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd{background:#fff!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -16274,7 +16279,8 @@ var showChartsTop=show;show=function(){var r=showChartsTop.apply(this,arguments)
 
 /* 16.12 review: A/B "Edit look" — how the block in edit is signalled (Bar + tint / Outline / Solid header / Dim others) */
 if(!S.edlkDef){S.edlk="bar";S.edlkDef=1}
-function edlkApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;["outline","solid","dim"].forEach(function(v){rt.classList.toggle("ep-edlk-"+v,S.edlk===v)});
+function edlkApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;
+  [].forEach.call(document.querySelectorAll("#egDrawer .epd-sec.editing,#epPage .epd-sec.editing"),function(ed){var h=ed.previousElementSibling;while(h&&!h.matches(".eph-dsub,.epd-sech"))h=h.previousElementSibling;ed.classList.toggle("eph-nohd",!(h&&h.querySelector(".eph-bmode"))&&!ed.querySelector(":scope>.epd-sech .eph-bmode,:scope>.eph-dsub .eph-bmode"))});["outline","solid","dim"].forEach(function(v){rt.classList.toggle("ep-edlk-"+v,S.edlk===v)});
   $$(".eph-dimx").forEach(function(e){e.classList.remove("eph-dimx")});if(S.edlk!=="dim")return;
   [].forEach.call(document.querySelectorAll("#egDrawer .epd-sec.editing,#epPage .epd-sec.editing"),function(ed){var keep=[ed],h=ed.previousElementSibling;while(h&&!(h.matches(".eph-dsub,.epd-sech")&&h.querySelector(".eph-bmode")))h=h.previousElementSibling;if(h)keep.push(h);
     var root=ed.closest("#egDrawer,#epPage"),n=ed;while(n&&n!==root){var par=n.parentElement;if(!par)break;[].forEach.call(par.children,function(c){if(keep.indexOf(c)<0&&!c.contains(ed)&&!c.matches("header,.eph-fstrip,.eph-facts,[role=tablist],.mat-mdc-tab-header,.epd-tabs,.eph-tabs"))c.classList.add("eph-dimx")});

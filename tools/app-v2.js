@@ -3177,7 +3177,8 @@ var showChartsTop=show;show=function(){var r=showChartsTop.apply(this,arguments)
 
 /* 16.12 review: A/B "Edit look" — how the block in edit is signalled (Bar + tint / Outline / Solid header / Dim others) */
 if(!S.edlkDef){S.edlk="bar";S.edlkDef=1}
-function edlkApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;["outline","solid","dim"].forEach(function(v){rt.classList.toggle("ep-edlk-"+v,S.edlk===v)});
+function edlkApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;
+  [].forEach.call(document.querySelectorAll("#egDrawer .epd-sec.editing,#epPage .epd-sec.editing"),function(ed){var h=ed.previousElementSibling;while(h&&!h.matches(".eph-dsub,.epd-sech"))h=h.previousElementSibling;ed.classList.toggle("eph-nohd",!(h&&h.querySelector(".eph-bmode"))&&!ed.querySelector(":scope>.epd-sech .eph-bmode,:scope>.eph-dsub .eph-bmode"))});["outline","solid","dim"].forEach(function(v){rt.classList.toggle("ep-edlk-"+v,S.edlk===v)});
   $$(".eph-dimx").forEach(function(e){e.classList.remove("eph-dimx")});if(S.edlk!=="dim")return;
   [].forEach.call(document.querySelectorAll("#egDrawer .epd-sec.editing,#epPage .epd-sec.editing"),function(ed){var keep=[ed],h=ed.previousElementSibling;while(h&&!(h.matches(".eph-dsub,.epd-sech")&&h.querySelector(".eph-bmode")))h=h.previousElementSibling;if(h)keep.push(h);
     var root=ed.closest("#egDrawer,#epPage"),n=ed;while(n&&n!==root){var par=n.parentElement;if(!par)break;[].forEach.call(par.children,function(c){if(keep.indexOf(c)<0&&!c.contains(ed)&&!c.matches("header,.eph-fstrip,.eph-facts,[role=tablist],.mat-mdc-tab-header,.epd-tabs,.eph-tabs"))c.classList.add("eph-dimx")});
