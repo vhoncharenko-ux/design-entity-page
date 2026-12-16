@@ -3462,3 +3462,7 @@ var showAU=show;show=function(){var r=showAU.apply(this,arguments);attrUnderAlar
     if(ac){C[k]=ac.outerHTML;return}if(tl&&C[k]){var t=document.createElement("div");t.innerHTML=C[k];var n=t.firstElementChild;tl.insertAdjacentElement("beforebegin",n);try{attrBlockStyle()}catch(e){}}})}catch(e){}};
   var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;keep()})}).observe(document.documentElement,{childList:true,subtree:true});
   var showKA=show;show=function(){var r=showKA.apply(this,arguments);keep();return r}})();
+/* 16.12 review: the time axis sits under the Telemetry title, right above the first chart */
+function tlAxisUnder(){try{$$(".eph-tl").forEach(function(tl){var ax=tl.querySelector(":scope>.eph-tl-axis"),sub=tl.querySelector(":scope>.eph-tl-sub");if(!ax||!sub)return;if(ax.previousElementSibling!==sub)sub.insertAdjacentElement("afterend",ax);tl.classList.add("eph-tl-axu")})}catch(e){}}
+var showAxU=show;show=function(){var r=showAxU.apply(this,arguments);tlAxisUnder();return r};setTimeout(tlAxisUnder,0);
+(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector(".eph-tl:not(.eph-tl-axu)>.eph-tl-axis, .eph-tl>.eph-tl-axis:first-child"))tlAxisUnder()})}).observe(document.documentElement,{childList:true,subtree:true})})();

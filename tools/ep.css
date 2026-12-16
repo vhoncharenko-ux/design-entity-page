@@ -3888,7 +3888,7 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eph-attr
 /* 16.12 review: the last timeline row already draws the line above Attributes */
 html body .tb-root.tb-root .eph-attrcard.eph-attrin{border-top:0!important}
 html body .tb-root.tb-root .eph-attrcard.eph-attrin{border-bottom:1px solid rgba(0,0,0,.08)!important}
-html body .tb-root.tb-root .eph-attrcard.eph-attrin>.epd-sech{border-top:1px solid rgba(0,0,0,.08)}
+html body .tb-root.tb-root .eph-attrcard.eph-attrin>.epd-sech{border-top:0}
 /* 16.12 review: Row values = Under name on a narrow screen — same as desktop: the name column on the left, the chart on the right */
 @container ephcd (max-width: 620px){
   html body .tb-root.ep-lvleft .eph-tl{padding:0 0 0 16px!important}
