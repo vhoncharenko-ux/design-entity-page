@@ -3584,3 +3584,5 @@ html body .tb-root .eph-enote2{font:400 12px/16px Roboto,sans-serif;color:rgba(0
 /* 16.12 review: facts strip is an inset rounded card without strokes; a little air under the title line */
 html body .tb-root .eph-facts.eph-fstrip{border:0!important;border-radius:8px;margin:0 16px 10px!important}
 html body .tb-root #egDrawer .epd-head .epd-tline{padding-bottom:4px}
+/* 16.12 review: facts strip — items spread across the width (space between, as Figma auto gap) */
+html body .tb-root .eph-facts.eph-fstrip{justify-content:space-between!important}
