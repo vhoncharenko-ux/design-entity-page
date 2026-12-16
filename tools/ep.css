@@ -3576,3 +3576,5 @@ html body .tb-root.ep-edst-field.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec
 .ep-dlg-conn .ep-cfg.ep-cfg-row .ep-gsel>select:focus-visible{border:2px solid #00695c!important;padding-left:11px}
 /* 16.12 review: the Gateway mark in the header has no outline — icon and word only */
 html body .tb-root .eph-gwchip{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+html body .tb-root .eph-crrow .epd-v>.eph-rowact[data-mcred]{margin-left:auto}
+html body .tb-root .eph-crrow .epd-v:has(>[data-mcred]){display:flex!important;align-items:center;flex-wrap:wrap;gap:6px}

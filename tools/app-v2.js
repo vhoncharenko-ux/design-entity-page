@@ -3048,7 +3048,7 @@ var overviewHGen=overviewH;overviewH=function(r){var h=overviewHGen(r);if(!h||!r
     [].forEach.call(box.querySelectorAll(".eph-dsecs .epd-row"),function(row){if(row.closest(".editing"))return;var k=row.querySelector(".epd-k");if(!k)return;var t=(k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent).trim();
       if(/^(Name|Label|Description)$/.test(t))row.remove()});
     if(S.ent==="device"&&S.screen!=="page"){var cs=[].filter.call(sec.querySelectorAll(".eph-dsub"),function(d){return /^Connection$/.test((d.querySelector("span")||{}).textContent||"")})[0];
-      var gen=S.dEdit===0&&S.dBlk==="general";if(cs&&!(S.dEdit===0&&S.dBlk==="conn")){cs.remove();
+      var gen=S.dEdit===0&&S.dBlk==="general";if(cs){cs.remove();
         if(gen){var ed=sec.querySelector(".epd-sec.editing"),ft=ed&&ed.querySelector(".epd-sfoot"),cn=sec.querySelector(".eph-cnrow"),cr=sec.querySelector(".eph-crrow");
           if(ft){if(cn)ed.insertBefore(cn,ft);if(cr)cr.remove();var t=document.createElement("div");t.innerHTML=credEditRow(r);while(t.firstChild)ed.insertBefore(t.firstChild,ft)}}}}
     return box.innerHTML}catch(x){return h}};
@@ -3141,3 +3141,10 @@ var overviewHOP=overviewH;overviewH=function(r){var h=overviewHOP(r);if(!h||S.en
     return box.innerHTML}catch(x){return h}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-openprof]");if(!b)return;ev.preventDefault();ev.stopPropagation();
   var p=rec().p;S.ent="deviceProfile";var e=E(),i=0;e.rows.forEach(function(x,j){if(x.n===p)i=j});S.row=i;S.sub="";S.gtab="";S.dBlk="";S.dEdit=false;S.dField="";save();show()},true);
+/* 16.12 review: the credentials keep their own action — "Manage credentials" on the Credentials row (as Check connectivity on its row);
+   it edits only the credentials, in place */
+var overviewHMC=overviewH;overviewH=function(r){var h=overviewHMC(r);if(!h||S.ent!=="device"||!r)return h;if(S.dEdit===0&&S.dBlk)return h;
+  try{var box=document.createElement("div");box.innerHTML=h;[].forEach.call(box.querySelectorAll(".eph-crrow"),function(row){if(row.closest(".editing")||row.querySelector("[data-mcred]"))return;var v=row.querySelector(".epd-v");if(!v)return;
+      var b=document.createElement("button");b.className="eph-rowact";b.setAttribute("data-mcred","");b.title="Change how the device authenticates";b.innerHTML=mi("security")+"Manage credentials";v.appendChild(b)});
+    return box.innerHTML}catch(x){return h}};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-mcred]");if(!b)return;ev.preventDefault();ev.stopPropagation();S.dBlk="conn";S.dEdit=0;S.dField="";save();show()},true);
