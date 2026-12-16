@@ -12296,6 +12296,8 @@ html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row .mat-column-
 html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status) .mat-column-n{position:relative;padding-right:24px!important}
 html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status) .mat-column-n::after{content:"";position:absolute;right:8px;top:50%;margin-top:-4px;box-sizing:border-box;width:8px;height:8px;border-radius:50%;background:rgb(25,128,56)}
 html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status[data-st="off"]) .mat-column-n::after{background:transparent;border:1.5px solid rgba(0,0,0,.38)}
+/* the "new" mark is readable on the dark designer panel */
+#pd .pd-left>.ep-pdnew>.k::after{color:#80cbc4!important;background:rgba(128,203,196,.16)!important}
 </style>
 </head>
 <body>
@@ -16486,6 +16488,8 @@ function healthToStrip(){try{if(S.hfacts!=="strip")return;["#egDrawer","#epPage"
       var f=document.createElement("span");f.className="eph-fact eph-fhealth";f.innerHTML='<span class="k">'+k+'</span><span class="eph-fchip'+(b.classList.contains("warn")?' eph-fwarn':'')+'">'+b.textContent+'</span>';strip.appendChild(f)});
     hl.classList.add("eph-hmoved")})}catch(e){}}
 var showHealth=show;show=function(){var r=showHealth.apply(this,arguments);healthToStrip();return r};setTimeout(healthToStrip,0);
+/* 16.12 review: Timeline groups default — Plain */
+if(!S.def1612e){S.tlsub="plain";S.def1612e=1}
 
 
 /* ================================================================

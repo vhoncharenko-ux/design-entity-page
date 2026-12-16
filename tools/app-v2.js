@@ -3299,3 +3299,5 @@ function healthToStrip(){try{if(S.hfacts!=="strip")return;["#egDrawer","#epPage"
       var f=document.createElement("span");f.className="eph-fact eph-fhealth";f.innerHTML='<span class="k">'+k+'</span><span class="eph-fchip'+(b.classList.contains("warn")?' eph-fwarn':'')+'">'+b.textContent+'</span>';strip.appendChild(f)});
     hl.classList.add("eph-hmoved")})}catch(e){}}
 var showHealth=show;show=function(){var r=showHealth.apply(this,arguments);healthToStrip();return r};setTimeout(healthToStrip,0);
+/* 16.12 review: Timeline groups default — Plain */
+if(!S.def1612e){S.tlsub="plain";S.def1612e=1}
