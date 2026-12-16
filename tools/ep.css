@@ -3468,3 +3468,24 @@ html body .tb-root .eph-tl-nav{display:none!important}
 html body .tb-root #epPage .eph-ov{display:flex!important;flex-direction:column;gap:6px}
 /* 16.12 review: A/B "Timeline groups: Plain" — no grey ground under the group rows */
 html body .tb-root.ep-tlsub-plain .eph-tl .eph-tl-sub::before{background:#fff!important}
+/* 16.12 review: state dot on a device pill */
+html body .tb-root .eph-lkdot{flex:none;align-self:flex-end;box-sizing:border-box;width:9px;height:9px;border-radius:50%;margin:0 0 2px -14px;background:#198038;box-shadow:0 0 0 1.5px #fff;position:relative;z-index:1;font-style:normal}
+html body .tb-root .eph-lkdot.off{background:#fff;border:1.5px solid rgba(0,0,0,.5)}
+/* narrow list next to an opened entity: the hidden State column leaves the same dot before the name */
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status) .mat-column-n .ep-clip::before{content:"";display:inline-block;flex:none;box-sizing:border-box;width:8px;height:8px;margin:0 8px 1px 0;border-radius:50%;vertical-align:middle;background:rgb(25,128,56)}
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status[data-st="off"]) .mat-column-n .ep-clip::before{background:transparent;border:1.5px solid rgba(0,0,0,.38)}
+/* 16.12 review: quick actions in the page header */
+html body .tb-root #epTopA{display:flex;align-items:center;gap:4px}
+html body .tb-root #epTopA .eph-hqacts{display:inline-flex;align-items:center;gap:8px;margin-right:8px}
+html body .tb-root #epTopA .eph-hqacts .epe-btn{height:36px!important;white-space:nowrap}
+@media (max-width:1100px){html body .tb-root #epTopA .eph-hqacts{display:none}}
+/* 16.12 review: "Devices with this profile" — the whole row opens the device; no pill */
+html body .tb-root .eph-pdevs .epd-row.eph-pdev{cursor:pointer;outline:0;transition:background-color .12s}
+html body .tb-root .eph-pdevs .epd-row.eph-pdev:hover{background:rgba(0,0,0,.04)!important}
+html body .tb-root .eph-pdevs .epd-row.eph-pdev:focus-visible{background:rgba(0,105,92,.08)!important;box-shadow:inset 0 0 0 2px #00695c!important}
+html body .tb-root .eph-pdevs .eph-pdev .eph-pdn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .tb-root .eph-pdevs .eph-pdev>.mat-icon{flex:none;width:20px;height:20px;font-size:20px;line-height:20px;color:rgba(0,0,0,.38);margin-right:-4px}
+html body .tb-root .eph-pdevs .eph-pdev:hover>.mat-icon{color:#00695c}
+/* 16.12 review: entity pills are neutral at rest (grey icon on a grey circle, black text) and turn green on hover / focus */
+html body .tb-root a.ep-link.eph-lkp:not(:hover):not(:focus-visible),html body .tb-root a.ep-link.eph-lkp:not(:hover):not(:focus-visible)>.t,html body .tb-root.ep-lkpill .eph-rtname:not(:hover)>a.ep-link{color:rgba(0,0,0,.87)!important}
+html body .tb-root a.ep-link.eph-lkp:not(:hover):not(:focus-visible)>.mat-icon,html body .tb-root.ep-lkpill .eph-rtname:not(:hover)>.mat-icon{background:rgba(0,0,0,.07)!important;color:rgba(0,0,0,.54)!important}
