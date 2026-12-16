@@ -3456,3 +3456,15 @@ html body .tb-root[data-ent="device"] .tb-main-toolbar #egTitle .cur .status[dat
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec .epd-row.epd-row.epd-row:has(+ .epd-row.eph-enote){box-shadow:none!important;border-bottom:0!important}
 .eph-tl .eph-tl-acards{padding:10px 0 12px!important}
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec .epd-sech.epd-sech:has(.eph-bmode){box-shadow:inset 3px 0 0 #00695c!important;background:rgba(0,105,92,.07)!important}
+/* 16.12 review (2): attributes live in their own card (value cards); the timeline has no Time range navigator */
+html body .tb-root .eph-attrcard .eph-acards{padding:4px 20px 16px!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:8px!important;margin:0!important}
+html body .tb-root .eph-acard{min-height:0!important;padding:10px 12px!important}
+html body .tb-root .eph-acard .t{min-height:20px}
+html body .tb-root .eph-acard .t .eph-rowmore{flex:none;width:24px!important;height:24px!important;padding:0!important;margin:-2px -6px -2px 0!important;opacity:0}
+html body .tb-root .eph-acard:hover .t .eph-rowmore,html body .tb-root .eph-acard .t .eph-rowmore:focus-visible{opacity:1}
+html body .tb-root .eph-acard .t .eph-rowmore .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important}
+html body .tb-root .eph-acard .v.sm{font-size:18px!important;line-height:26px!important}
+html body .tb-root .eph-tl-nav{display:none!important}
+html body .tb-root #epPage .eph-ov{display:flex!important;flex-direction:column;gap:6px}
+/* 16.12 review: A/B "Timeline groups: Plain" — no grey ground under the group rows */
+html body .tb-root.ep-tlsub-plain .eph-tl .eph-tl-sub::before{background:#fff!important}

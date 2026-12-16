@@ -2924,12 +2924,15 @@ var overviewHDevWide=overviewH;overviewH=function(r){var h=overviewHDevWide(r);i
     return h.slice(0,ov)+card(mv.Connection,"eph-dvconn")+p2+h.slice(ov,s0)+keep+h.slice(ie-6)}catch(e){return h}}; /* 16.12: the two cards sit above the timeline */
 /* 16.12 review: pinned attributes in the timeline card are value cards (an attribute has no history to draw on a lane) */
 function attrCard(html){var d=document.createElement("div");d.innerHTML=html;var l=d.querySelector(".l"),k=l?l.getAttribute("title")||"":"",mb=d.querySelector(".eph-rowmore"),b=d.querySelector(".r b"),sm=d.querySelector(".r small");
-  return '<div class="eph-vc eph-vca eph-tl-acard"><div class="t"><span title="'+q(k)+'">'+q(k)+'</span>'+(mb?mb.outerHTML:'')+'</div><div class="v sm" title="'+q(b?b.textContent:"")+'">'+(b?b.innerHTML:"—")+'</div><div class="s">'+(sm?sm.innerHTML.replace(/^updated/,"Updated"):"")+'</div></div>'}
+  return '<div class="eph-vc eph-vca eph-acard"><div class="t"><span title="'+q(k)+'">'+q(k)+'</span>'+(mb?mb.outerHTML:'')+'</div><div class="v sm" title="'+q(b?b.textContent:"")+'">'+(b?b.innerHTML:"—")+'</div><div class="s">'+(sm?sm.innerHTML.replace(/^updated/,"Updated"):"")+'</div></div>'}
 var overviewHAC=overviewH;overviewH=function(r){var h=overviewHAC(r);if(!h||h.indexOf('eph-tl-lane eph-tl-attr')<0)return h;
-  try{var tag='<div class="eph-tl-lane eph-tl-attr',out="",i=0,a;
-    while((a=h.indexOf(tag,i))>=0){var cards="",e=a;while(h.substr(e,tag.length)===tag){var e2=blockEnd(h,e);if(e2<=e)break;cards+=attrCard(h.slice(e,e2));e=e2}
-      if(e===a)break;out+=h.slice(i,a)+'<div class="eph-vcgrid eph-vcgrid-a eph-tl-acards">'+cards+'</div>';i=e}
-    return out+h.slice(i)}catch(x){return h}};
+  /* 16.12 review (2): attributes are not part of the timeline at all — the group leaves it and becomes its own card of value cards right under the timeline card */
+  try{var tag='<div class="eph-tl-lane eph-tl-attr',cards="",first=h.indexOf(tag),a;
+    while((a=h.indexOf(tag))>=0){var e=blockEnd(h,a);if(e<=a)break;cards+=attrCard(h.slice(a,e));
+      var sb=h.lastIndexOf('<div class="eph-tl-sub"',a);if(sb>=0&&blockEnd(h,sb)===a&&/Attributes/.test(h.slice(sb,a))){h=h.slice(0,sb)+h.slice(e)}else h=h.slice(0,a)+h.slice(e)}
+    if(!cards)return h;var fc=Math.max(h.lastIndexOf('<div class="epd-sec ',Math.min(first,h.length-1)),h.lastIndexOf('<div class="epd-sec"',Math.min(first,h.length-1)));if(fc<0)return h;var fe=blockEnd(h,fc);if(fe<0)return h;
+    var card='<div class="epd-sec '+(S.screen==="page"?"eph-card":"eph-row")+' eph-attrcard"><div class="epd-sech"><span>Attributes</span><span class="flex-1"></span><button class="mdc-button epd-edit eph-subla" data-gtab="Attributes" title="Open the Attributes tab"><span class="mdc-button__label">View all</span>'+mi("chevron_right")+'</button></div><div class="eph-vcgrid eph-vcgrid-a eph-acards">'+cards+'</div></div>';
+    return h.slice(0,fe)+card+h.slice(fe)}catch(x){return h}};
 var tlGroupsApplyAC=tlGroupsApply;tlGroupsApply=function(root){tlGroupsApplyAC(root);(root||document).querySelectorAll(".eph-tl-acards").forEach(function(g){var p=g.previousElementSibling;g.classList.toggle("eph-tl-hid",!!(p&&p.classList.contains("eph-tl-sub")&&p.classList.contains("col")))})};
 
 /* 16.12 review: dropdowns of the inline edit are Material selects (outlined trigger + menu panel), not the browser's list.
@@ -2975,3 +2978,6 @@ document.addEventListener("keydown",function(ev){var inp=ev.target.closest&&ev.t
   else if(ev.key==="Enter"&&MSEL){ev.preventDefault();var o=MSEL.p.querySelector(".ep-mselo");if(o)o.click()}},true);
 /* the root knows which entity is open (styles that depend on it, e.g. the filled Inactive chip of a device) */
 (function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt)rt.setAttribute("data-ent",S.ent||"")}catch(e){}return x};try{var rt=document.querySelector(".tb-root");if(rt)rt.setAttribute("data-ent",S.ent||"")}catch(e){}})();
+/* 16.12 review: A/B — timeline group rows (Telemetry, Alarms) on a grey ground (default) or plain */
+if(!S.tlsubDef){S.tlsub="grey";S.tlsubDef=1}
+(function(){var ap=function(){try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-tlsub-plain",S.tlsub==="plain")}catch(e){}};var sh=show;show=function(){var x=sh.apply(this,arguments);ap();return x};ap()})();
