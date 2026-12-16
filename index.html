@@ -12357,7 +12357,7 @@ html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis>:nth-child(n+3),html body .tb-
 html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:0!important}
 html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:0!important}
 html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:0!important}
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:4px}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:16px!important}
 }
 }
 html body .tb-root.ep-lvleft .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden;overflow:hidden;min-width:0}
@@ -12456,6 +12456,9 @@ html body .tb-root .eph-tl .eph-tl-axis .cur{opacity:0!important;pointer-events:
 html body .tb-root .eph-attrcard .eph-acards{display:flex!important;flex-wrap:wrap}
 html body .tb-root .eph-attrcard .eph-acard{flex:1 1 180px;min-width:180px;border-bottom:0!important}
 html body .tb-root .eph-attrcard .eph-acard:last-child{border-right:0!important}
+@container ephcd (min-width: 621px){html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub>.eph-subla,html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub .eph-subla{margin-right:0!important;right:auto!important}}
+html body .tb-root .eph-attrcard.eph-attrin{border:0!important;border-top:1px solid rgba(0,0,0,.06)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;background:none!important}
+html body .tb-root .eph-attrcard.eph-attrin>.epd-sech{padding-left:20px!important}
 </style>
 </head>
 <body>
@@ -16794,6 +16797,15 @@ function alHighlight(){try{var n=S.alHl;if(!n)return;S.alHl="";save();var rows=[
 function attrBlockStyle(){try{$$(".eph-attrcard").forEach(function(c){var h=c.querySelector(".epd-sech>span:first-child");if(h&&!h.querySelector(".eph-subic")){var i=document.createElement("i");i.className="eph-subic";i.innerHTML=(typeof ICON_ATTR!=="undefined"?ICON_ATTR:mi("label"));h.insertBefore(i,h.firstChild)}
     c.querySelectorAll(".eph-acard").forEach(function(a){if(a.dataset.vcfmt)return;a.dataset.vcfmt=1;var v=a.querySelector(".v");if(!v)return;var t=v.textContent.trim(),mm=/^(-?[\d.,]+)\s*([^\d\s].*)$/.exec(t);if(mm)v.innerHTML='<span class="n">'+q(mm[1])+'</span><span class="u">'+q(mm[2])+'</span>'})})}catch(e){}}
 var showAB=show;show=function(){var r=showAB.apply(this,arguments);attrBlockStyle();return r};setTimeout(attrBlockStyle,0);
+/* 16.12 fix: changing the time range rebuilt the timeline with the attribute rows inside it again — attributes live only in their own block */
+function tlNoAttr(){try{$$(".eph-tl").forEach(function(tl){if(!tl.querySelector(".eph-tl-attr"))return;tl.querySelectorAll(".eph-tl-lane.eph-tl-attr").forEach(function(l){l.remove()});
+  tl.querySelectorAll(".eph-tl-sub").forEach(function(s){if(/^\s*Attributes/.test(s.dataset.tlg||s.textContent.replace(/expand_more|View all|chevron_right/g,"")))s.remove()})})}catch(e){}}
+var showNA=show;show=function(){var r=showNA.apply(this,arguments);tlNoAttr();return r};
+new MutationObserver(function(){if(document.querySelector(".eph-tl .eph-tl-attr"))tlNoAttr()}).observe(document.documentElement,{childList:true,subtree:true});
+/* 16.12 review: Attributes sit under Alarms, inside the Connection & data card (after the timeline) */
+function attrUnderAlarms(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;var ac=root.querySelector(".eph-attrcard"),tl=root.querySelector(".eph-pinwrap .eph-tl");if(!ac||!tl)return;
+  if(!ac.closest(".eph-pinwrap")){var after=tl;while(after.nextElementSibling&&after.nextElementSibling.matches(".eph-tl-nav,.eph-tl-more"))after=after.nextElementSibling;after.insertAdjacentElement("afterend",ac)}ac.classList.add("eph-attrin")})}catch(e){}}
+var showAU=show;show=function(){var r=showAU.apply(this,arguments);attrUnderAlarms();return r};setTimeout(attrUnderAlarms,0);
 
 
 /* ================================================================

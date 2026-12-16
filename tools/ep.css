@@ -3778,7 +3778,7 @@ html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis>:nth-child(n+3),html body .tb-
 html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:0!important}
 html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:0!important}
 html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:0!important}
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:4px}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:16px!important}
 }
 }
 html body .tb-root.ep-lvleft .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden;overflow:hidden;min-width:0}
@@ -3877,3 +3877,6 @@ html body .tb-root .eph-tl .eph-tl-axis .cur{opacity:0!important;pointer-events:
 html body .tb-root .eph-attrcard .eph-acards{display:flex!important;flex-wrap:wrap}
 html body .tb-root .eph-attrcard .eph-acard{flex:1 1 180px;min-width:180px;border-bottom:0!important}
 html body .tb-root .eph-attrcard .eph-acard:last-child{border-right:0!important}
+@container ephcd (min-width: 621px){html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub>.eph-subla,html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub .eph-subla{margin-right:0!important;right:auto!important}}
+html body .tb-root .eph-attrcard.eph-attrin{border:0!important;border-top:1px solid rgba(0,0,0,.06)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;background:none!important}
+html body .tb-root .eph-attrcard.eph-attrin>.epd-sech{padding-left:20px!important}
