@@ -3063,3 +3063,70 @@ var overviewHQF=overviewH;overviewH=function(r){var h=overviewHQF(r);if(!h||h.in
     [].forEach.call(box.querySelectorAll(".epd-row"),function(qr){if(key(qr)!=="Queue")return;var p=qr.previousElementSibling;while(p&&p.classList.contains("epd-row")&&!/^(Rule chain|Default rule chain)$/.test(key(p)))p=p.previousElementSibling;
       if(p&&p.classList.contains("epd-row")&&/^(Rule chain|Default rule chain)$/.test(key(p)))p.parentNode.insertBefore(qr,p)});
     return box.innerHTML}catch(x){return h}};
+/* 16.12 review: Processing matters more than Organization — the device blocks go General details → Processing → Firmware & software → Organization */
+var overviewHOrd=overviewH;overviewH=function(r){var h=overviewHOrd(r);if(!h||S.ent!=="device"||h.indexOf("eph-dsecs")<0)return h;
+  try{var box=document.createElement("div"),ORD=["Processing","Firmware & software","Organization"];box.innerHTML=h;
+    [].forEach.call(box.querySelectorAll(".eph-dsecs>.epd-sec"),function(sec){var subs=[].filter.call(sec.children,function(c){return c.classList.contains("eph-dsub")});if(subs.length<2)return;
+      var groups={},order=[];subs.forEach(function(s){var t=((s.querySelector("span")||{}).textContent||"").trim(),nodes=[s],n=s.nextElementSibling;while(n&&!n.classList.contains("eph-dsub")){nodes.push(n);n=n.nextElementSibling}groups[t]=nodes;order.push(t)});
+      var tail=[];var last=groups[order[order.length-1]];
+      order.sort(function(a,b){var ia=ORD.indexOf(a),ib=ORD.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
+      order.forEach(function(t){groups[t].forEach(function(n){sec.appendChild(n)})})});
+    /* full page: the two cards side by side — Processing first */
+    [].forEach.call(box.querySelectorAll("#epPage .eph-p2, .eph-p2"),function(p2){var cs=[].slice.call(p2.children),pi=cs.findIndex(function(c){return /^\s*Processing/.test((c.querySelector(".epd-sech")||{}).textContent||"")});if(pi>0)p2.insertBefore(cs[pi],cs[0])});
+    return box.innerHTML}catch(x){return h}};
+/* 16.12 review: Credentials row was busy — the type, then the token itself; no transport word (the header facts and the profile carry it), no grey code box */
+var overviewHCred=overviewH;overviewH=function(r){var h=overviewHCred(r);if(!h||S.ent!=="device")return h;
+  return h.replace(/(<div class="epd-row epd-hrow eph-crrow">[\s\S]*?<span class="eph-cnv"><span>[^<]*?)\s*<span class="eph-dim">(?:MQTT|HTTP, MQTT, CoAP|MQTT · gateway API)<\/span>/,'$1')};
+/* 16.12 review: "Reported firmware" is what the device itself says it runs (client attribute current_fw_version) — demo data has a value for each
+   device that reported one; a device that never reported has no row */
+function repFw(r){if(r.sw)return r.sw;var n=r.n||"";if(r.st===0&&/hub-00[12]$/.test(n))return "";if(/^CO2/.test(n))return "1.2.0";if(/^Thermostat/.test(n))return "1.4.2";if(/^AM308/.test(n))return "2.0.9";if(/^Gateway/.test(n))return "3.6.2";if(/hub/.test(n))return "0.9.4";return ""}
+var overviewHRF=overviewH;overviewH=function(r){var h=overviewHRF(r);if(!h||S.ent!=="device"||!r||h.indexOf('<span class="epd-k">Reported firmware')<0)return h;var v=repFw(r);
+  try{var box=document.createElement("div");box.innerHTML=h;[].forEach.call(box.querySelectorAll(".epd-row"),function(row){var k=row.querySelector(".epd-k");if(!k||!/^Reported firmware/.test(k.textContent))return;
+    if(!v){row.remove();return}var vv=row.querySelector(".epd-v");if(vv){vv.textContent=v;vv.classList.remove("eph-vempty")}});return box.innerHTML}catch(x){return h}};
+/* 16.12 review: A/B "Edit style" — three ways to edit a Details block (research: PatternFly, SAP Fiori, Jira / Salesforce Lightning)
+   block — Edit in the block header, Save / Cancel under the fields (as before)
+   hdr   — Save / Cancel take the place of Edit in the block header; no footer
+   field — a pencil on each editable row; only that row turns into a field, ✓ / ✕ next to it; Enter saves, Esc cancels */
+if(!S.edstDef){S.edst="block";S.edstDef=1}
+var FNOEDIT=/^(Connectivity|Reported firmware|Profile type|Transport type|Created|Devices)$/;
+function rowKey(row){var k=row.querySelector(".epd-k");if(!k)return"";var t=k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent;return (t||"").replace(/\*/g,"").trim()}
+var FSNAP={};
+function edStyleApply(){try{var rt=document.querySelector(".tb-root");if(rt){rt.classList.toggle("ep-edst-hdr",S.edst==="hdr");rt.classList.toggle("ep-edst-field",S.edst==="field")}
+  var roots=$$("#egDrawer,#epPage");
+  /* Header style: move Cancel / Save into the header of the block in edit */
+  if(S.edst==="hdr"||S.edst==="field")roots.forEach(function(root){$$(".epd-sec.editing",root).forEach(function(ed){var ft=ed.querySelector(".epd-sfoot");if(!ft||ft.__moved)return;
+      if(S.edst==="hdr"){var hd=null,p=ed.previousElementSibling;while(p&&!hd){if(p.classList.contains("eph-dsub")||p.classList.contains("epd-sech"))hd=p;p=p.previousElementSibling}
+        if(!hd){var par=ed.parentElement;hd=par&&[].filter.call(par.children,function(c){return c.classList.contains("epd-sech")&&c.querySelector(".eph-bmode")})[0]}
+        if(!hd)hd=(ed.closest(".epd-sec:not(.editing)")||document).querySelector(".epd-sech:has(.eph-bmode),.eph-dsub:has(.eph-bmode)");
+        if(!hd)return;var bm=hd.querySelector(".eph-bmode");var w=document.createElement("span");w.className="eph-hacts";while(ft.firstChild)w.appendChild(ft.firstChild);if(bm)bm.replaceWith(w);else hd.appendChild(w);ft.__moved=1;ft.remove()}})});
+  /* Field style: pencils on rows; in edit, only the chosen row is a field */
+  if(S.edst!=="field")return;
+  if(S.dEdit===0&&S.dField){roots.forEach(function(root){$$(".epd-sec.editing",root).forEach(function(ed){var tgt=null,rows=[].filter.call(ed.children,function(c){return c.classList.contains("epd-row")});
+      rows.forEach(function(row){var k=rowKey(row);if(k===S.dField){tgt=row;return}if(row.classList.contains("eph-enote")&&tgt&&row.previousElementSibling===tgt)return;
+        var snap=FSNAP[k];if(snap){var t=document.createElement("div");t.innerHTML=snap;var v=t.firstElementChild;v.classList.add("eph-fview");row.replaceWith(v)}else row.style.display="none"});
+      ed.classList.add("eph-fedit");var ft=ed.querySelector(".epd-sfoot");if(tgt&&ft){var a=document.createElement("span");a.className="eph-facts";
+        [].slice.call(ft.querySelectorAll("button")).reverse().forEach(function(b){var save=b.getAttribute("data-dmode")==="save";b.className="mdc-icon-button mat-mdc-icon-button eph-fbtn"+(save?" epd-save eph-fsave":"");b.title=save?"Save (Enter)":"Cancel (Esc)";b.innerHTML=mi(save?"check":"close");a.appendChild(b)});
+        ft.remove();var v=tgt.querySelector(".epd-v")||tgt;v.appendChild(a);var f=tgt.querySelector("input:not([type=hidden]),textarea,.ep-msel,.eph-ginp,.mdc-switch,.tb-toggle");if(f)try{f.focus()}catch(e){}}
+      var hd=ed.previousElementSibling;$$(".eph-bmode",ed.parentElement).forEach(function(b){b.style.display="none"})})});return}
+  roots.forEach(function(root){$$("[data-dblk]",root).forEach(function(btn){var key=btn.getAttribute("data-dblk"),hd=btn.closest(".eph-dsub,.epd-sech");if(!hd)return;var n=hd.nextElementSibling;
+    while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){if(n.classList.contains("epd-row")&&!n.querySelector(".eph-fpen")){var k=rowKey(n);
+        if(k&&!FNOEDIT.test(k)&&!(S.ent==="device"&&/^(Rule chain|Queue)$/.test(k))&&!n.classList.contains("eph-enote")){var pb=document.createElement("button");pb.type="button";pb.className="mdc-icon-button mat-mdc-icon-button eph-fpen";pb.title="Edit "+k;pb.setAttribute("aria-label","Edit "+k);pb.setAttribute("data-fblk",key);pb.setAttribute("data-ffield",k);pb.innerHTML=mi("edit");(n.querySelector(".epd-v")||n).appendChild(pb)}}
+      n=n.nextElementSibling}})})}catch(e){}}
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);edStyleApply();return x};edStyleApply()})();
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-fpen");if(!b)return;ev.preventDefault();ev.stopPropagation();var key=b.getAttribute("data-fblk");FSNAP={};
+  var hd=null;$$('[data-dblk="'+key+'"]').forEach(function(x){if(!hd)hd=x.closest(".eph-dsub,.epd-sech")});var n=hd&&hd.nextElementSibling;
+  while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){if(n.classList.contains("epd-row")){var c=n.cloneNode(true);[].forEach.call(c.querySelectorAll(".eph-fpen"),function(x){x.remove()});FSNAP[rowKey(n)]=c.outerHTML}n=n.nextElementSibling}
+  S.dField=b.getAttribute("data-ffield");S.dBlk=key;S.dEdit=0;save();show()},true);
+document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest('[data-dmode],[data-dblk]'))setTimeout(function(){if(!(S.dEdit===0&&S.dBlk))S.dField=""},0);if(ev.target.closest&&ev.target.closest('[data-dblk]'))S.dField=""},true);
+document.addEventListener("keydown",function(ev){if(S.edst!=="field"||!S.dField)return;var ed=ev.target.closest&&ev.target.closest(".eph-fedit");if(!ed)return;
+  if(ev.key==="Escape"&&!MSEL){ev.preventDefault();var c=ed.querySelector('[data-dmode="cancel"]');if(c)c.click()}
+  else if(ev.key==="Enter"&&ev.target.tagName==="INPUT"&&!ev.target.classList.contains("eph-ginp")&&!MSEL){ev.preventDefault();var s2=ed.querySelector('[data-dmode="save"]');if(s2){s2.disabled=false;s2.click()}}},true);
+/* 16.12 review: Check connectivity — the device state sits at the top next to the title; Protocol and Operating system are one horizontal line
+   (label beside each field), the state row leaves the bottom panel (Latest telemetry stays) */
+function connDlgTidy(){try{var dl=document.querySelector(".ep-dlg.ep-dlg-conn")||[].filter.call(document.querySelectorAll(".ep-dlg"),function(d){return /Check connectivity/.test((d.querySelector(".ep-dlg-head h2")||{}).textContent||"")})[0];if(!dl||dl.__tidy)return;dl.__tidy=1;dl.classList.add("ep-dlg-conn");
+  var st=dl.querySelector(".ep-cstate"),row=st&&st.closest(".ep-fpanel-row"),h2=dl.querySelector(".ep-dlg-head h2");
+  if(st&&h2){var c=st.cloneNode(true);c.classList.add("ep-cstate-h");h2.insertAdjacentElement("afterend",c);if(row)row.remove()}
+  var cfg=dl.querySelector(".ep-cfg");if(cfg)cfg.classList.add("ep-cfg-row")}catch(e){}}
+(function(){var mo=new MutationObserver(function(){connDlgTidy()});mo.observe(document.body,{childList:true})})();
+document.addEventListener("click",function(){setTimeout(connDlgTidy,0)},false);
+document.addEventListener("change",function(){setTimeout(connDlgTidy,0)},false);

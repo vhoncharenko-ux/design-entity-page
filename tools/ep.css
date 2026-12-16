@@ -3539,3 +3539,38 @@ html body .tb-root.ep-vh #epPage :is(.ep-body,.ep2-cbody):has(>.eph-pg){backgrou
 html body .tb-root .epd-v>.eph-q:first-child{margin-left:0}
 /* 16.12 review: device names in "Devices with this profile" read like the other values (400), not like headings */
 html body .tb-root .eph-pdevs .eph-pdev .eph-pdn{font-weight:400!important}
+html body .tb-root .eph-crrow .eph-tok{display:inline-flex;align-items:center;gap:2px;margin-left:12px}
+html body .tb-root .eph-crrow .eph-tok code{background:none!important;padding:0!important;border:0!important;font:400 13px/20px "Roboto Mono",monospace!important;color:rgba(0,0,0,.6)!important;letter-spacing:0}
+html body .tb-root .eph-crrow .eph-tok .eph-ic{width:28px!important;height:28px!important;padding:4px!important;opacity:.7}
+html body .tb-root .eph-crrow .eph-tok .eph-ic .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important}
+html body .tb-root .eph-crrow:hover .eph-tok .eph-ic{opacity:1}
+/* 16.12 review: Edit style A/B */
+html body .tb-root .eph-hacts{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+html body .tb-root .eph-hacts .mdc-button{height:32px!important}
+/* Field: pencil on hover / focus; the field in edit carries ✓ / ✕ */
+html body .tb-root .eph-fpen{flex:none;width:28px!important;height:28px!important;padding:4px!important;margin:-4px -6px -4px auto!important;opacity:0;transition:opacity .12s}
+html body .tb-root .eph-fpen .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)}
+html body .tb-root .epd-row:hover>.epd-v>.eph-fpen,html body .tb-root .eph-fpen:focus-visible{opacity:1}
+html body .tb-root .epd-row:has(>.epd-v>.eph-fpen):hover{background:rgba(0,0,0,.025)}
+html body .tb-root .epd-v:has(>.eph-fpen){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html body .tb-root .epd-sec.editing.eph-fedit{background:none!important;box-shadow:none!important;border-radius:0!important}
+html body .tb-root .epd-sec.editing.eph-fedit>.epd-row:not(.eph-fview){background:rgba(0,105,92,.05)!important;box-shadow:inset 3px 0 0 #00695c!important}
+html body .tb-root .epd-sec.editing.eph-fedit>.epd-row.eph-fview{background:none!important}
+html body .tb-root .eph-facts{display:inline-flex;align-items:center;gap:2px;flex:none;margin-left:4px}
+html body .tb-root .eph-fbtn{width:32px!important;height:32px!important;padding:4px!important;border:1px solid rgba(0,0,0,.16)!important;border-radius:4px!important;background:#fff!important}
+html body .tb-root .eph-fbtn .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:rgba(0,0,0,.6)}
+html body .tb-root .eph-fbtn.eph-fsave .mat-icon{color:#00695c}
+html body .tb-root .eph-fbtn:disabled{opacity:.45}
+html body .tb-root.ep-edst-field :is(.epd-sech,.eph-dsub):has(.eph-bmode){background:none!important;box-shadow:none!important;color:inherit!important}
+html body .tb-root.ep-edst-field :is(.epd-sech,.eph-dsub):has(.eph-bmode)>span:first-of-type{color:inherit!important}
+html body .tb-root.ep-edst-field.tb-root :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub).eph-x:has(.eph-bmode),html body .tb-root.ep-edst-field.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):has(.eph-bmode){background:none!important;box-shadow:none!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root.ep-edst-field.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):has(.eph-bmode)>span:first-of-type{color:rgba(0,0,0,.87)!important}
+/* 16.12 review: Check connectivity — state in the title line; one horizontal settings line */
+.ep-dlg-conn .ep-dlg-head{display:flex;align-items:center;gap:10px}
+.ep-dlg-conn .ep-dlg-head .ep-cstate-h{margin:0;flex:none}
+.ep-dlg-conn .ep-cfg.ep-cfg-row{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:24px;margin-top:8px}
+.ep-dlg-conn .ep-cfg.ep-cfg-row .ep-gsel{flex:0 1 auto!important;display:flex!important;align-items:center;gap:10px;border:0!important;padding:0!important;margin:0!important;height:auto!important;min-width:0;background:none!important;box-shadow:none!important}
+.ep-dlg-conn .ep-cfg.ep-cfg-row .ep-gsel>.l{position:static!important;transform:none!important;background:none!important;padding:0!important;font:500 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important;white-space:nowrap;margin:0!important}
+.ep-dlg-conn .ep-cfg.ep-cfg-row .ep-gsel>select{flex:none;width:auto;min-width:140px;height:36px!important;padding:0 32px 0 12px;border:1px solid rgba(0,0,0,.38)!important;border-radius:4px;font:400 14px/20px Roboto,sans-serif!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 6px center!important;appearance:none;-webkit-appearance:none;cursor:pointer;outline:0}
+.ep-dlg-conn .ep-cfg.ep-cfg-row .ep-gsel>select:hover{border-color:rgba(0,0,0,.87)!important}
+.ep-dlg-conn .ep-cfg.ep-cfg-row .ep-gsel>select:focus-visible{border:2px solid #00695c!important;padding-left:11px}
