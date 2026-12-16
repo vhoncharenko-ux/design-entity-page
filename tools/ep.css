@@ -3608,3 +3608,18 @@ html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-scr
 html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in:focus,.ep-msel:focus,.ep-msel.open,.eph-gfield:focus-within){background:#fff!important;border:2px solid #00695c!important;padding-left:7px!important}
 html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) .ep-msel:not(:hover):not(:focus):not(.open) .mat-icon{opacity:.45}
 html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield){margin-left:-9px!important;width:calc(100% + 9px)!important}
+/* 16.12 review: Edit look variants. H = block header in edit, B = block body in edit */
+/* Outline — a green frame around header + body, no tint, no bar */
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*){background:#fff!important;color:rgba(0,0,0,.87)!important;box-shadow:inset 2px 0 0 #00695c,inset -2px 0 0 #00695c,inset 0 2px 0 #00695c!important;border-radius:8px 8px 0 0}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*)>span:first-of-type{color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) .epd-sec.editing.eph-dblk{background:#fff!important;box-shadow:inset 2px 0 0 #00695c,inset -2px 0 0 #00695c,inset 0 -2px 0 #00695c!important;border-radius:0 0 8px 8px}
+/* Solid header — the header turns solid green with white text (as the platform selection bar); body stays white */
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-solid :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode){background:#00695c!important;color:#fff!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-solid :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode) :is(span,.mat-icon,.material-icons,.eph-bmode){color:#fff!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-solid :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode) .mdc-button{color:#fff!important;border-color:rgba(255,255,255,.7)!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-solid :is(#egDrawer,#epPage) .epd-sec.editing.eph-dblk{background:#fff!important;box-shadow:none!important}
+/* Dim others — no tint; everything else on the tab fades and can't be clicked until Save / Cancel */
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-dim :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode){background:#fff!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-dim :is(#egDrawer,#epPage) .epd-sec.editing.eph-dblk{background:#fff!important;box-shadow:none!important}
+html body .tb-root.ep-edlk-dim .eph-dimx{opacity:.38;pointer-events:none;transition:opacity .2s}
+@media (prefers-reduced-motion:reduce){html body .tb-root.ep-edlk-dim .eph-dimx{transition:none}}

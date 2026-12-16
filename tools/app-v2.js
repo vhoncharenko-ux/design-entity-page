@@ -3157,8 +3157,9 @@ var credEditRowLab=credEditRow;credEditRow=function(r){var h=credEditRowLab(r);t
   var err=box.querySelector(".eph-eerr");if(err)err.textContent="Client ID and/or User Name are necessary";
   return box.innerHTML}catch(e){return h}};
 /* 16.12 review: the newest designer switches sit at the top of the A/B list (not in the middle); add new keys to the front of PD_NEW */
-var PD_NEW=["inst","edst","pinl","tlsub"];
+var PD_NEW=["edlk","inst","edst","pinl","tlsub"];
 function pdNewTop(){try{var host=document.querySelector("#pd .pd-left");if(!host)return;
+  if(!host.querySelector('[data-pd="edlk"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="How the block being edited stands out from the rest: Bar + tint (today: green bar on the left, light green ground), Outline (green frame around the block, as a focused card), Solid header (the block header turns solid green, as the platform selection bar), Dim others (the rest of the page fades while one block is edited)"><span class="k">Edit look</span><span class="pd-segs">'+[["bar","Bar + tint"],["outline","Outline"],["solid","Solid header"],["dim","Dim others"]].map(function(o){return '<button data-pd="edlk" data-val="'+o[0]+'" class="'+(S.edlk===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');
   if(!host.querySelector('[data-pd="inst"]'))host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="How a field looks while it is edited inline: Outlined (Material outlined, today), Filled (Material filled: grey fill and a line under it), Underline (only a line under the value, no box), Quiet (looks like the value until hover or focus, as Jira, Notion, Airtable)"><span class="k">Input style</span><span class="pd-segs"><button data-pd="inst" data-val="outlined" class="'+(S.inst==="outlined"?"on":"")+'">Outlined</button><button data-pd="inst" data-val="filled" class="'+(S.inst==="filled"?"on":"")+'">Filled</button><button data-pd="inst" data-val="under" class="'+(S.inst==="under"?"on":"")+'">Underline</button><button data-pd="inst" data-val="quiet" class="'+(S.inst==="quiet"?"on":"")+'">Quiet</button></span></div>');var drag=host.querySelector(":scope>.pd-drag"),after=drag;
   PD_NEW.forEach(function(k){var b=host.querySelector('[data-pd="'+k+'"]'),seg=b&&b.closest(".pd-seg");if(!seg||seg.parentElement!==host)return;seg.classList.add("ep-pdnew");
     if(after){if(after.nextElementSibling!==seg)after.insertAdjacentElement("afterend",seg)}else host.insertBefore(seg,host.firstChild);after=seg})}catch(e){}}
@@ -3173,3 +3174,12 @@ var showInst=show;show=function(){var r=showInst.apply(this,arguments);instApply
 function drawerChartsTop(){try{var body=document.querySelector("#egDrawer .epd-body");if(!body)return;var pin=body.querySelector(":scope>.eph-pinwrap"),d=body.querySelector(":scope>.eph-dsecs");
   if(pin&&d&&(d.compareDocumentPosition(pin)&Node.DOCUMENT_POSITION_FOLLOWING)){body.insertBefore(pin,d);pin.classList.add("eph-pintop")}}catch(e){}}
 var showChartsTop=show;show=function(){var r=showChartsTop.apply(this,arguments);drawerChartsTop();return r};setTimeout(drawerChartsTop,0);
+
+/* 16.12 review: A/B "Edit look" — how the block in edit is signalled (Bar + tint / Outline / Solid header / Dim others) */
+if(!S.edlkDef){S.edlk="bar";S.edlkDef=1}
+function edlkApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;["outline","solid","dim"].forEach(function(v){rt.classList.toggle("ep-edlk-"+v,S.edlk===v)});
+  $$(".eph-dimx").forEach(function(e){e.classList.remove("eph-dimx")});if(S.edlk!=="dim")return;
+  [].forEach.call(document.querySelectorAll("#egDrawer .epd-sec.editing,#epPage .epd-sec.editing"),function(ed){var keep=[ed],h=ed.previousElementSibling;while(h&&!(h.matches(".eph-dsub,.epd-sech")&&h.querySelector(".eph-bmode")))h=h.previousElementSibling;if(h)keep.push(h);
+    var root=ed.closest("#egDrawer,#epPage"),n=ed;while(n&&n!==root){var par=n.parentElement;if(!par)break;[].forEach.call(par.children,function(c){if(keep.indexOf(c)<0&&!c.contains(ed)&&!c.matches("header,.eph-fstrip,.eph-facts,[role=tablist],.mat-mdc-tab-header,.epd-tabs,.eph-tabs"))c.classList.add("eph-dimx")});
+      if(par.matches(".epd-body,.ep-body,.ep2-cbody"))break;n=par}})}catch(e){}}
+var showEdlk=show;show=function(){var r=showEdlk.apply(this,arguments);edlkApply();return r};setTimeout(edlkApply,0);
