@@ -2805,7 +2805,7 @@ function pSel(attr,opts,cur){return '<select class="epd-in eph-esel" '+attr+'>'+
 function pQueueView(k){var i=qInfo(k);return '<span class="eph-qv"><span class="'+(k==="Main"?"eph-q":"eph-qchip")+'">'+(k==="Main"?"":mi(k==="HighPriority"?"priority_high":k==="LowPriority"?"low_priority":"format_list_numbered"))+k+'</span></span>'} /* 16.12 review: view mode shows only the queue, as the platform does; the plain-language notes stay in edit mode, where a queue is chosen */
 function pQueueEdit(cur,n,ty){ty=ty||"device";return '<div class="eph-qlist" role="radiogroup">'+QS.map(function(x){return '<label class="eph-qopt'+(x[0]===cur?' on':'')+(x[0]==="LowPriority"?' dep':'')+'" data-pq="'+x[0]+'" role="radio" aria-checked="'+(x[0]===cur)+'"><span class="rd"></span><span class="tx"><b>'+x[0]+(x[0]==="Main"?'<em>Default</em>':x[0]==="LowPriority"?'<em class="dep">Deprecated</em>':'')+'</b><span class="d">'+x[2]+'</span><code>'+x[1]+'</code></span></label>'}).join("")+
   '<div class="eph-qnote">'+mi("devices_other")+'<span>The queue applies to all <b>'+n+'</b> '+ty+(n===1?"":"s")+' of this profile.</span></div>'+
-  '<div class="eph-qnote">'+mi("info")+'<span>New queues can’t be created here. A system administrator adds them on the Queues page; a tenant gets its own queues when its tenant profile uses isolated rule engine queues.</span></div></div>'}
+  '<div class="eph-qnote">'+mi("info")+'<span>New queues can’t be created here. A system administrator adds them in Settings → Queues; a tenant gets its own queues when its tenant profile uses isolated rule engine queues.</span></div></div>'}
 var overviewHProfPg=overviewH;overviewH=function(r){var h=overviewHProfPg(r);if(!h||!r||S.dvar!=="sections"||(S.ent!=="deviceProfile"&&S.ent!=="assetProfile"))return h;
   var dev=S.ent==="deviceProfile",ty=dev?"device":"asset",n=r.n,c=profCfg(n),use=profUse(r),blk=(S.dEdit===0&&/^p(gen|proc|fw|mob)$/.test(S.dBlk||""))?S.dBlk:"";
   var i=h.search(/<div class="epd-sec(?: editing)?">/);if(i<0)return h;var e=blockEnd(h,i);if(e<0)return h;
@@ -3032,3 +3032,12 @@ function dashTransform(h){try{var m=/<div class="epd-sec[^"]*eph-favcard[^"]*"/.
   return h.slice(0,a)+fav.outerHTML+'<div class="eph-dwgrid">'+W+A+'</div>'+rest}catch(x){return h}}
 var overviewHDash=overviewH;overviewH=function(r){var h=overviewHDash(r);if(!h||S.pinl!=="dash"||(S.pinv||"plain")!=="timeline"||isProfEnt())return h;return dashTransform(h)};
 (function(){var ap=function(){try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-pinl-dash",S.pinl==="dash")}catch(e){}};var sh=show;show=function(){var x=sh.apply(this,arguments);ap();return x};ap()})();
+/* 16.12 review: a queue is a setting, not a state — plain text, never a coloured chip; the tooltip says what a queue is in plain words */
+var QHELP_DEV="The rule engine queue that holds this device’s messages before they are processed. It decides the order of processing and whether a message that fails is tried again. It comes from the device profile; Main is the default.";
+var QHELP_PROF=function(ty){return "The rule engine queue that holds the messages of this profile’s "+ty+"s before they are processed. It decides the order of processing and whether a message that fails is tried again. Main is the default; other queues are added by a system administrator."};
+qChip=function(r){return '<span class="eph-q">'+q(qOf(r))+'</span>'};
+pQueueView=function(k){return '<span class="eph-q">'+q(k)+'</span>'};
+var overviewHQH=overviewH;overviewH=function(r){var h=overviewHQH(r);if(!h)return h;
+  if(S.ent==="device")h=h.replace(/(<span class="epd-k">Queue)<span class="epd-hint">[^<]*<\/span>/,'$1<span class="epd-hint">'+QHELP_DEV+'</span>').replace(/(<span class="epd-k">Queue)(<span class="eph-help"[^>]*data-tip=")[^"]*(")/,function(m,a,b,c){return a+b.replace(/aria-label="[^"]*"/,'aria-label="'+q(QHELP_DEV)+'"')+q(QHELP_DEV)+c});
+  if(S.ent==="deviceProfile"||S.ent==="assetProfile"){var t=QHELP_PROF(S.ent==="deviceProfile"?"device":"asset");h=h.replace(/(<span class="epd-k">Queue)<span class="eph-help" tabindex="0" role="img" aria-label="[^"]*" data-tip="[^"]*">/,'$1<span class="eph-help" tabindex="0" role="img" aria-label="'+q(t)+'" data-tip="'+q(t)+'">')}
+  return h};

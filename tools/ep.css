@@ -3536,3 +3536,4 @@ html body .tb-root .eph-dw .eph-tl-lane>.l{flex-direction:row!important;align-it
 html body .tb-root .eph-dw .eph-tl-lane>.l>.lt{flex:1 1 auto!important;width:auto!important;justify-content:flex-start!important}
 /* 16.12 review: the full page Overview is on a white ground (cards keep their outline) */
 html body .tb-root.ep-vh #epPage :is(.ep-body,.ep2-cbody):has(>.eph-pg){background:#fff!important}
+html body .tb-root .epd-v>.eph-q:first-child{margin-left:0}
