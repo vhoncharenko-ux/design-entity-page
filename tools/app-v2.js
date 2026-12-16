@@ -2913,7 +2913,7 @@ var hTopBarSplit=hTopBar;hTopBar=function(){hTopBarSplit();try{var tools=$(".tb-
   var r=rec(),lb=r.lbl||"",ds=entDesc(r),prof=S.ent==="deviceProfile"||S.ent==="assetProfile";if(prof&&S.prof&&S.prof[r.n]&&S.prof[r.n].desc!=null)ds=S.prof[r.n].desc;
   if(lb||ds){var d=document.createElement("span");d.className="eph-hsub eph-psub";d.innerHTML=(lb?'<span class="lb" title="Label">'+q(lb)+'</span>':'')+(ds?'<span class="ds" title="Description">'+q(ds)+'</span>':'');bc.appendChild(d)}}catch(e){}};
 /* 16.12 review: on the full device page the narrow column keeps General details and Organization; Connection, Firmware & software
-   and Processing move to the wide column as cards (Connection above the timeline, the other two side by side under it) */
+   and Processing move to the wide column as cards above the timeline (the last two side by side) */
 var overviewHDevWide=overviewH;overviewH=function(r){var h=overviewHDevWide(r);if(!h||S.ent!=="device"||S.screen!=="page"||S.dvar!=="sections")return h;
   try{var a=h.indexOf('<aside class="eph-side">');if(a<0)return h;var o=h.indexOf('<div class="epd-sec eph-dsecs',a);if(o<0)return h;var oe=blockEnd(h,o),tag='<div class="epd-sec">',i=h.indexOf(tag,o);if(i<0||i>oe)return h;
     var ie=blockEnd(h,i),s0=i+tag.length,inner=h.slice(s0,ie-6),parts=inner.split(/(?=<div class="eph-dsub)/),keep=parts[0],mv={},on=h.slice(o,o+90).indexOf("eph-bedit-on")>=0;
@@ -2921,4 +2921,57 @@ var overviewHDevWide=overviewH;overviewH=function(r){var h=overviewHDevWide(r);i
     var card=function(c,cls){return c?'<div class="epd-sec eph-dsecs eph-pcard eph-dvw'+(cls?' '+cls:'')+(on?' eph-bedit-on':'')+'"><div class="epd-sec">'+c.replace(/^<div class="eph-dsub/,'<div class="epd-sech eph-dvh')+'</div></div>':''};
     var ov=h.indexOf('<div class="eph-ov">');if(ov<0||ov>a)return h;var ove=blockEnd(h,ov),two=(mv["Firmware & software"]?1:0)+(mv.Processing?1:0);
     var p2=two?'<div class="eph-p2'+(two<2?' one':'')+'">'+card(mv["Firmware & software"])+card(mv.Processing)+'</div>':'';
-    return h.slice(0,ov)+card(mv.Connection,"eph-dvconn")+h.slice(ov,ove)+p2+h.slice(ove,s0)+keep+h.slice(ie-6)}catch(e){return h}};
+    return h.slice(0,ov)+card(mv.Connection,"eph-dvconn")+p2+h.slice(ov,s0)+keep+h.slice(ie-6)}catch(e){return h}}; /* 16.12: the two cards sit above the timeline */
+/* 16.12 review: pinned attributes in the timeline card are value cards (an attribute has no history to draw on a lane) */
+function attrCard(html){var d=document.createElement("div");d.innerHTML=html;var l=d.querySelector(".l"),k=l?l.getAttribute("title")||"":"",mb=d.querySelector(".eph-rowmore"),b=d.querySelector(".r b"),sm=d.querySelector(".r small");
+  return '<div class="eph-vc eph-vca eph-tl-acard"><div class="t"><span title="'+q(k)+'">'+q(k)+'</span>'+(mb?mb.outerHTML:'')+'</div><div class="v sm" title="'+q(b?b.textContent:"")+'">'+(b?b.innerHTML:"—")+'</div><div class="s">'+(sm?sm.innerHTML.replace(/^updated/,"Updated"):"")+'</div></div>'}
+var overviewHAC=overviewH;overviewH=function(r){var h=overviewHAC(r);if(!h||h.indexOf('eph-tl-lane eph-tl-attr')<0)return h;
+  try{var tag='<div class="eph-tl-lane eph-tl-attr',out="",i=0,a;
+    while((a=h.indexOf(tag,i))>=0){var cards="",e=a;while(h.substr(e,tag.length)===tag){var e2=blockEnd(h,e);if(e2<=e)break;cards+=attrCard(h.slice(e,e2));e=e2}
+      if(e===a)break;out+=h.slice(i,a)+'<div class="eph-vcgrid eph-vcgrid-a eph-tl-acards">'+cards+'</div>';i=e}
+    return out+h.slice(i)}catch(x){return h}};
+var tlGroupsApplyAC=tlGroupsApply;tlGroupsApply=function(root){tlGroupsApplyAC(root);(root||document).querySelectorAll(".eph-tl-acards").forEach(function(g){var p=g.previousElementSibling;g.classList.toggle("eph-tl-hid",!!(p&&p.classList.contains("eph-tl-sub")&&p.classList.contains("col")))})};
+
+/* 16.12 review: dropdowns of the inline edit are Material selects (outlined trigger + menu panel), not the browser's list.
+   The native <select> stays in the DOM (hidden) and keeps its value and change event, so the edit logic does not change. */
+var MSEL=null;
+function mselClose(){if(!MSEL)return;try{MSEL.p.remove();if(MSEL.b&&MSEL.b.isConnected)MSEL.b.setAttribute("aria-expanded","false")}catch(e){}MSEL=null}
+function mselPlace(p,anchor){var r=anchor.getBoundingClientRect(),vh=innerHeight,h=Math.min(p.scrollHeight,280),below=vh-r.bottom-8,up=below<Math.min(h,160)&&r.top>below;
+  p.style.left=Math.round(r.left)+"px";p.style.minWidth=Math.round(r.width)+"px";p.style.maxHeight=Math.max(120,Math.min(280,(up?r.top:below)-8))+"px";
+  if(up){p.style.bottom=Math.round(vh-r.top+4)+"px";p.style.top="auto"}else{p.style.top=Math.round(r.bottom+4)+"px";p.style.bottom="auto"}}
+function mselOpen(b,items,cur,pick){mselClose();var p=document.createElement("div");p.className="ep-mselp";p.setAttribute("role","listbox");
+  if(!items.length){p.innerHTML='<div class="ep-msele">No matches</div>'}
+  items.forEach(function(it){var o=document.createElement("button");o.type="button";o.className="ep-mselo"+(it.v===cur?" sel":"");o.setAttribute("role","option");o.setAttribute("aria-selected",it.v===cur);o.textContent=it.t;o.addEventListener("click",function(ev){ev.stopPropagation();ev.preventDefault();pick(it.v)});p.appendChild(o)});
+  document.body.appendChild(p);mselPlace(p,b);MSEL={p:p,b:b};b.setAttribute("aria-expanded","true");var s=p.querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"});return p}
+function mselEnhance(){$$("#egDrawer .epd-sec.editing select,#epPage .epd-sec.editing select").forEach(function(s){if(s.__m||s.hasAttribute("data-gaddsel"))return;s.__m=1;s.classList.add("ep-msel-n");s.tabIndex=-1;
+  var b=document.createElement("button"),o=s.options[s.selectedIndex];b.type="button";b.className="ep-msel";b.setAttribute("aria-haspopup","listbox");b.setAttribute("aria-expanded","false");b.innerHTML='<span class="v"></span>'+mi("arrow_drop_down");
+  b.querySelector(".v").textContent=o?o.textContent:"";b.__s=s;s.parentNode.insertBefore(b,s.nextSibling)})}
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{mselClose();mselEnhance()}catch(e){}return x};try{mselEnhance()}catch(e){}})();
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-msel");if(!b||!b.__s)return;ev.preventDefault();ev.stopPropagation();if(MSEL&&MSEL.b===b){mselClose();return}
+  var s=b.__s,items=[].map.call(s.options,function(o){return {v:o.value,t:o.textContent}});
+  mselOpen(b,items,s.value,function(v){s.value=v;var o=s.options[s.selectedIndex];b.querySelector(".v").textContent=o?o.textContent:"";mselClose();try{b.focus()}catch(e){}s.dispatchEvent(new Event("change",{bubbles:true}))});
+  var f=MSEL.p.querySelector(".sel")||MSEL.p.querySelector(".ep-mselo");if(f)f.focus()},true);
+document.addEventListener("mousedown",function(ev){if(!MSEL)return;var t=ev.target;if(MSEL.p.contains(t)||(t.closest&&(t.closest(".ep-msel")===MSEL.b||t.closest(".eph-gfield")===MSEL.b)))return;mselClose()},true);
+document.addEventListener("keydown",function(ev){if(!MSEL)return;var os=[].slice.call(MSEL.p.querySelectorAll(".ep-mselo")),i=os.indexOf(document.activeElement);
+  if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();var b=MSEL.b,inp=b.querySelector&&b.querySelector(".eph-ginp");mselClose();try{(inp||b).focus()}catch(e){}return}
+  if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){if(!os.length)return;ev.preventDefault();os[(i<0?(ev.key==="ArrowDown"?0:os.length-1):(i+(ev.key==="ArrowDown"?1:os.length-1))%os.length)].focus()}
+  else if(ev.key==="Tab")mselClose()},true);
+addEventListener("resize",mselClose);document.addEventListener("scroll",function(ev){if(MSEL&&!MSEL.p.contains(ev.target))mselClose()},true);
+
+/* 16.12 review: Groups edit is one chips input — the chips sit inside the field, typing filters the owner's groups;
+   the note about leaving groups belongs to the Owner row (no divider above it) */
+var orgEditRowsGF=orgEditRows;orgEditRows=function(r){var h=orgEditRowsGF(r),own=(S.dOwn&&S.dGrFor===r.n)?S.dOwn:(r.cust||"Tenant"),gr=S.dGr||[],all=ownerGroups(own).filter(function(g){return gr.indexOf(g)<0});
+  var chips=gr.map(function(g){return '<span class="eph-gchip">'+mi("folder")+'<span>'+q(g)+'</span><button type="button" class="eph-gx" data-grm="'+q(g)+'" title="Remove from group">'+mi("close")+'</button></span>'}).join("");
+  var field='<span class="eph-gfield" data-gfield>'+chips+(all.length?'<input class="eph-ginp" data-ginp autocomplete="off" aria-label="Add to group" placeholder="'+(gr.length?"Add group":"Add to group")+'"><select class="ep-msel-n" data-gaddsel tabindex="-1" aria-hidden="true"><option value=""></option>'+all.map(function(g){return '<option>'+q(g)+'</option>'}).join("")+'</select>':(gr.length?'':'<span class="eph-dim">No groups of '+q(own)+'</span>'))+'</span>';
+  var i=h.indexOf('<span class="eph-gchips">');if(i<0)return h;var e=blockEnd2(h,i,"span");return e<0?h:h.slice(0,i)+field+h.slice(e)};
+function blockEnd2(h,i,tag){var re=new RegExp("<(/?)"+tag+"\\b[^>]*>","g"),d=0,m;re.lastIndex=i;while((m=re.exec(h))){if(!m[1])d++;else{d--;if(!d)return m.index+m[0].length}}return -1}
+function gfOpen(inp){var f=inp.closest(".eph-gfield"),s=f&&f.querySelector("[data-gaddsel]");if(!s)return;var qv=inp.value.trim().toLowerCase(),items=[].map.call(s.options,function(o){return {v:o.value,t:o.textContent}}).filter(function(o){return o.v&&(!qv||o.t.toLowerCase().indexOf(qv)>=0)});
+  mselOpen(f,items,null,function(v){mselClose();s.value=v;s.dispatchEvent(new Event("change",{bubbles:true}));setTimeout(function(){var n=document.querySelector("#epPage [data-ginp],#egDrawer [data-ginp]");if(n)n.focus()},0)})}
+document.addEventListener("click",function(ev){var f=ev.target.closest&&ev.target.closest(".eph-gfield");if(!f||ev.target.closest(".eph-gx"))return;var inp=f.querySelector(".eph-ginp");if(!inp)return;if(ev.target!==inp)inp.focus();if(MSEL&&MSEL.b===f)return;gfOpen(inp)},true);
+document.addEventListener("input",function(ev){var inp=ev.target.closest&&ev.target.closest(".eph-ginp");if(inp)gfOpen(inp)},true);
+document.addEventListener("keydown",function(ev){var inp=ev.target.closest&&ev.target.closest(".eph-ginp");if(!inp)return;
+  if(ev.key==="Backspace"&&!inp.value){var xs=inp.closest(".eph-gfield").querySelectorAll(".eph-gx");if(xs.length){ev.preventDefault();mselClose();xs[xs.length-1].click();setTimeout(function(){var n=document.querySelector("#epPage [data-ginp],#egDrawer [data-ginp]");if(n)n.focus()},0)}}
+  else if(ev.key==="ArrowDown"&&!MSEL){ev.preventDefault();gfOpen(inp)}
+  else if(ev.key==="Enter"&&MSEL){ev.preventDefault();var o=MSEL.p.querySelector(".ep-mselo");if(o)o.click()}},true);
+/* the root knows which entity is open (styles that depend on it, e.g. the filled Inactive chip of a device) */
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{var rt=document.querySelector(".tb-root");if(rt)rt.setAttribute("data-ent",S.ent||"")}catch(e){}return x};try{var rt=document.querySelector(".tb-root");if(rt)rt.setAttribute("data-ent",S.ent||"")}catch(e){}})();

@@ -3407,3 +3407,52 @@ html body .tb-root #epPage .eph-p2{align-items:stretch!important}
 html body .tb-root #epPage .eph-p2>.epd-sec{height:auto!important;align-self:stretch!important;box-sizing:border-box}
 /* 16.12 review: the wider horizontal gap is only between the two page columns; cards inside a column keep 6px both ways */
 html body .tb-root #epPage .eph-p2,html body .tb-root #epPage .eph-main .eph-grid{column-gap:6px!important}
+/* 16.12 review: attribute value cards inside the timeline card */
+.eph-tl .eph-tl-acards{position:relative;z-index:3;background:#fff;padding:10px 20px 12px!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:8px!important;margin:0!important}
+.eph-tl .eph-tl-acards.eph-tl-hid{display:none!important}
+.eph-tl .eph-tl-acard{min-height:0!important;padding:10px 12px!important}
+.eph-tl .eph-tl-acard .t{min-height:20px}
+.eph-tl .eph-tl-acard .t .eph-rowmore{flex:none;width:24px!important;height:24px!important;padding:0!important;margin:-2px -6px -2px 0!important;opacity:0}
+.eph-tl .eph-tl-acard:hover .t .eph-rowmore,.eph-tl .eph-tl-acard .t .eph-rowmore:focus-visible{opacity:1}
+.eph-tl .eph-tl-acard .t .eph-rowmore .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important}
+html body .eph-tl .eph-tl-acard .v.sm{font-size:18px!important;line-height:26px!important}
+/* 16.12 review: Material select for the inline edit */
+.ep-msel-n{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;border:0!important;margin:-1px!important;overflow:hidden;clip:rect(0 0 0 0)}
+html body .tb-root .ep-msel{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:40px;box-sizing:border-box;padding:0 4px 0 12px;border:1px solid rgba(0,0,0,.38);border-radius:4px;background:#fff;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);text-align:left;cursor:pointer;outline:0}
+html body .tb-root .ep-msel:hover{border-color:rgba(0,0,0,.87)}
+html body .tb-root .ep-msel:focus-visible,html body .tb-root .ep-msel[aria-expanded="true"]{border:2px solid #00695c;padding:0 3px 0 11px}
+html body .tb-root .ep-msel .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .tb-root .ep-msel .mat-icon{flex:none;width:24px;height:24px;font-size:24px;line-height:24px;color:rgba(0,0,0,.54);transition:transform .15s}
+html body .tb-root .ep-msel[aria-expanded="true"] .mat-icon{transform:rotate(180deg);color:#00695c}
+.ep-mselp{position:fixed;z-index:100000;box-sizing:border-box;padding:8px 0;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);overflow:auto;max-width:min(480px,calc(100vw - 16px));animation:epMselIn .12s cubic-bezier(0,0,.2,1)}
+@keyframes epMselIn{from{opacity:0;transform:scaleY(.92)}to{opacity:1;transform:none}}
+.ep-mselp{transform-origin:top center}
+.ep-mselo{display:flex;align-items:center;width:100%;min-height:40px;box-sizing:border-box;padding:8px 16px;border:0;background:none;font:400 14px/20px Roboto,sans-serif;letter-spacing:.2px;color:rgba(0,0,0,.87);text-align:left;cursor:pointer;outline:0;white-space:normal}
+.ep-mselo:hover{background:rgba(0,0,0,.04)}
+.ep-mselo:focus-visible{background:rgba(0,0,0,.08)}
+.ep-mselo.sel{color:#00695c;background:rgba(0,105,92,.08);font-weight:500}
+.ep-msele{padding:10px 16px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+@media (prefers-reduced-motion:reduce){.ep-mselp{animation:none}.ep-msel .mat-icon{transition:none!important}}
+/* Groups: chips inside one field */
+html body .tb-root .eph-gfield{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:40px;box-sizing:border-box;padding:5px 8px;border:1px solid rgba(0,0,0,.38);border-radius:4px;background:#fff;cursor:text;position:relative}
+html body .tb-root .eph-gfield:hover{border-color:rgba(0,0,0,.87)}
+html body .tb-root .eph-gfield:focus-within{border:2px solid #00695c;padding:4px 7px}
+html body .tb-root .eph-gfield .eph-ginp{flex:1 1 96px;min-width:96px;height:28px!important;border:0!important;outline:0!important;background:none!important;padding:0 4px!important;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);box-shadow:none!important;border-radius:0!important}
+html body .tb-root .eph-gfield .eph-ginp::placeholder{color:rgba(0,0,0,.45)}
+html body .tb-root .eph-gfield .eph-dim{padding:0 4px;font-size:14px}
+/* the note under Owner belongs to the Owner row: no divider between them */
+html body .tb-root .epd-row:has(+ .epd-row.eph-enote){border-bottom:0!important;box-shadow:none!important}
+html body .tb-root .epd-row:has(+ .epd-row.eph-enote)::after,html body .tb-root .epd-row.eph-enote::before{display:none!important}
+html body .tb-root .epd-row.eph-enote{border-top:0!important;box-shadow:none!important;padding-top:0!important;margin-top:-4px}
+/* 16.12 review: in edit mode the block header joins the edit surface — same green bar, tinted ground, green title */
+html body .tb-root :is(.epd-sech,.eph-dsub):has(.eph-bmode){background:rgba(0,105,92,.07)!important;box-shadow:inset 3px 0 0 #00695c!important;color:#00695c!important}
+html body .tb-root :is(.epd-sech,.eph-dsub):has(.eph-bmode)>span:first-of-type,html body .tb-root :is(.epd-sech,.eph-dsub):has(.eph-bmode)>.mat-icon{color:#00695c!important}
+/* Connectivity value as a status chip (the platform's state colours: green / red on a light ground) */
+html body .tb-root .eph-cnv b:is(.eph-cn-on,.eph-cn-off){display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font:500 12px/24px Roboto,sans-serif;letter-spacing:.25px;vertical-align:middle;margin-right:4px}
+html body .tb-root .eph-cnv b.eph-cn-on{color:#198038!important;background:rgba(25,128,56,.08)}
+html body .tb-root .eph-cnv b.eph-cn-off{color:#d12730!important;background:rgba(209,39,48,.08)}
+/* Inactive in the entity header is as loud as Active: filled */
+html body .tb-root[data-ent="device"] .tb-main-toolbar #egTitle .cur .status[data-st="off"],html body .tb-root[data-ent="device"] .eph-head .status[data-st="off"]{background:#d12730!important;color:#fff!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec .epd-row.epd-row.epd-row:has(+ .epd-row.eph-enote){box-shadow:none!important;border-bottom:0!important}
+.eph-tl .eph-tl-acards{padding:10px 0 12px!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec .epd-sech.epd-sech:has(.eph-bmode){box-shadow:inset 3px 0 0 #00695c!important;background:rgba(0,105,92,.07)!important}
