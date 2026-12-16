@@ -16550,6 +16550,30 @@ new MutationObserver(function(){detailsTitle()}).observe(document.documentElemen
 /* 16.12 review: timeline groups (Telemetry, Alarms, …) no longer collapse — no chevron, no toggle, always open */
 var tlGroupsApplyNC=tlGroupsApply;tlGroupsApply=function(root){S.tlcol={};tlGroupsApplyNC(root);try{(root||document).querySelectorAll(".eph-tl-sub").forEach(function(s){s.removeAttribute("title")})}catch(e){}};
 if(S.tlcol&&Object.keys(S.tlcol).length){S.tlcol={}}
+/* 16.12 review: switching a block to edit (or Save / Cancel) re-renders the panel — keep the scroll position instead of jumping to the top,
+   and keep the edited block in view */
+(function(){var showKeep=show;show=function(){var key=S.ent+"|"+S.row+"|"+S.screen,saved=[];
+  try{["#egDrawer","#epPage",".eg-pagecard"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;[root].concat([].slice.call(root.querySelectorAll("*"))).forEach(function(e){if(e.scrollTop>0){var cls=(e.className&&e.className.baseVal==null?String(e.className):"").split(/\s+/).filter(Boolean)[0]||"";saved.push([sc,e.id?"#"+e.id:(cls?"."+cls:""),e.scrollTop])}})})}catch(x){}
+  var r=showKeep.apply(this,arguments);
+  try{if(window.__epKeepKey===key)saved.forEach(function(s){var root=document.querySelector(s[0]);if(!root)return;var el=s[1]?(root.matches(s[1])?root:root.querySelector(s[1])):root;if(el)el.scrollTop=s[2]});
+    window.__epKeepKey=key;var ed=document.querySelector("#egDrawer .editing,#epPage .editing");if(ed&&S.dBlk){var rc=ed.getBoundingClientRect();if(rc.top<0||rc.top>innerHeight-80)ed.scrollIntoView({block:"nearest"})}}catch(x){}
+  return r}})();
+/* the panel content can shift after a re-render (rows and cards added afterwards) — keep the block that was at the top of the view at the same place */
+(function(){function scroller(){var d=document.querySelector("#egDrawer .tb-details-body");if(d&&d.offsetParent&&d.scrollHeight>d.clientHeight)return d;var all=[].slice.call(document.querySelectorAll("#epPage *, .eg-pagecard *")).filter(function(e){return e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&e.offsetParent});return all[0]||null}
+  function sig(e){var row=e.matches(".epd-row"),h=row?e.querySelector(".epd-k"):e.querySelector(":scope>span");return (row?"row:":e.matches(".eph-tl-lane")?"lane:":"hdr:")+((h||e).textContent.replace(/help_outline/g,"").trim().slice(0,40))}
+  var ASEL=".eph-dsub,.epd-sech,.eph-pinh,.epd-row:not(.editing .epd-row),.eph-tl-lane,.eph-tl-sub";
+  function anchor(sc){var top=sc.getBoundingClientRect().top,clk=window.__epClickHdr,best=null;if(clk&&clk.isConnected&&sc.contains(clk)){var rc=clk.getBoundingClientRect();return [sig(clk),rc.top-top]}
+    [].forEach.call(sc.querySelectorAll(ASEL),function(e){var r=e.getBoundingClientRect();if(!best&&r.top>=top-1&&r.height>0)best=[sig(e),r.top-top]});return best}
+  function restore(sc,a){if(!a)return;var top=sc.getBoundingClientRect().top,el=[].filter.call(sc.querySelectorAll(ASEL.replace(":not(.editing .epd-row)","")),function(e){return sig(e)===a[0]})[0];if(!el)return;var d=el.getBoundingClientRect().top-top-a[1];if(Math.abs(d)>1)sc.scrollTop+=d}
+  var showAnc=show;show=function(){var key=S.ent+"|"+S.row+"|"+S.screen,sc0=scroller(),a=sc0&&sc0.scrollTop>0?anchor(sc0):null,same=window.__epAncKey===key;var r=showAnc.apply(this,arguments);window.__epAncKey=key;
+    window.__epAncDbg=[same,a];window.__epClickHdr=null;if(same&&a){var go=function(){var sc=scroller();if(sc)restore(sc,a)};go();requestAnimationFrame(go);setTimeout(go,60);setTimeout(go,250)}
+    return r}})();
+window.__epAncKey=window.__epKeepKey=S.ent+"|"+S.row+"|"+S.screen;
+
+/* the header of the block whose Edit / Save / Cancel was clicked is the anchor that stays in place */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-dblk],[data-dmode],[data-mcred],.eph-fpen,.eph-fbtn");if(!b){window.__epClickHdr=null;return}
+  var sec=b.closest(".epd-sech,.eph-dsub");if(!sec){var ed=b.closest(".epd-sec");var p=ed;while(p&&!sec){var h=p.previousElementSibling;while(h&&!h.matches(".epd-sech,.eph-dsub"))h=h.previousElementSibling;sec=h||(p.querySelector(":scope>.epd-sech"));p=p.parentElement&&p.parentElement.closest(".epd-sec")}}
+  window.__epClickHdr=sec||null},true);
 
 
 /* ================================================================
