@@ -3623,3 +3623,7 @@ html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-dim :is(#egDrawer,#epPage) :i
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-dim :is(#egDrawer,#epPage) .epd-sec.editing.eph-dblk{background:#fff!important;box-shadow:none!important}
 html body .tb-root.ep-edlk-dim .eph-dimx{opacity:.38;pointer-events:none;transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){html body .tb-root.ep-edlk-dim .eph-dimx{transition:none}}
+/* 16.12 review: Outline — the header inside the frame is solid green too */
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*){background:#00695c!important;color:#fff!important;box-shadow:none!important;border-radius:8px 8px 0 0}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode) :is(span,.mat-icon,.material-icons,.eph-bmode){color:#fff!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*)>span:first-of-type{color:#fff!important}
