@@ -3400,3 +3400,8 @@ html body .tb-root #epPage .eph-main{gap:8px!important}
 html body .tb-root #epPage .eph-main .eph-dvw>.epd-sec{border:0!important;box-shadow:none!important;margin:0!important;background:transparent!important;border-radius:0!important}
 /* 16.12 review: 6px between sections on the full entity page (columns and cards alike) */
 html body .tb-root #epPage .eph-pg,html body .tb-root #epPage .eph-main,html body .tb-root #epPage .eph-side,html body .tb-root #epPage .eph-p2,html body .tb-root #epPage .eph-main .eph-grid{gap:6px!important}
+/* 16.12 review: horizontally the sections stand further apart — 16px between columns and side-by-side cards; 6px stays vertically */
+html body .tb-root #epPage .eph-pg,html body .tb-root #epPage .eph-p2,html body .tb-root #epPage .eph-main .eph-grid{column-gap:16px!important;row-gap:6px!important}
+/* 16.12 review: side-by-side cards fill the row height — no empty space under the shorter one */
+html body .tb-root #epPage .eph-p2{align-items:stretch!important}
+html body .tb-root #epPage .eph-p2>.epd-sec{height:auto!important;align-self:stretch!important;box-sizing:border-box}
