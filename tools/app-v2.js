@@ -3041,3 +3041,19 @@ var overviewHQH=overviewH;overviewH=function(r){var h=overviewHQH(r);if(!h)retur
   if(S.ent==="device")h=h.replace(/(<span class="epd-k">Queue)<span class="epd-hint">[^<]*<\/span>/,'$1<span class="epd-hint">'+QHELP_DEV+'</span>').replace(/(<span class="epd-k">Queue)(<span class="eph-help"[^>]*data-tip=")[^"]*(")/,function(m,a,b,c){return a+b.replace(/aria-label="[^"]*"/,'aria-label="'+q(QHELP_DEV)+'"')+q(QHELP_DEV)+c});
   if(S.ent==="deviceProfile"||S.ent==="assetProfile"){var t=QHELP_PROF(S.ent==="deviceProfile"?"device":"asset");h=h.replace(/(<span class="epd-k">Queue)<span class="eph-help" tabindex="0" role="img" aria-label="[^"]*" data-tip="[^"]*">/,'$1<span class="eph-help" tabindex="0" role="img" aria-label="'+q(t)+'" data-tip="'+q(t)+'">')}
   return h};
+/* 16.12 review: the header already shows the name, label and description — General details lists them only in edit mode.
+   In the panel (split screen) Connection is part of General details: no own header; General's Edit also edits the credentials. */
+var overviewHGen=overviewH;overviewH=function(r){var h=overviewHGen(r);if(!h||!r||S.dvar!=="sections"||["device","asset","deviceProfile","assetProfile"].indexOf(S.ent)<0||h.indexOf("eph-dsecs")<0)return h;
+  try{var box=document.createElement("div");box.innerHTML=h;var sec=box.querySelector(".eph-dsecs");if(!sec)return h;
+    [].forEach.call(box.querySelectorAll(".eph-dsecs .epd-row"),function(row){if(row.closest(".editing"))return;var k=row.querySelector(".epd-k");if(!k)return;var t=(k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent).trim();
+      if(/^(Name|Label|Description)$/.test(t))row.remove()});
+    if(S.ent==="device"&&S.screen!=="page"){var cs=[].filter.call(sec.querySelectorAll(".eph-dsub"),function(d){return /^Connection$/.test((d.querySelector("span")||{}).textContent||"")})[0];
+      var gen=S.dEdit===0&&S.dBlk==="general";if(cs&&!(S.dEdit===0&&S.dBlk==="conn")){cs.remove();
+        if(gen){var ed=sec.querySelector(".epd-sec.editing"),ft=ed&&ed.querySelector(".epd-sfoot"),cn=sec.querySelector(".eph-cnrow"),cr=sec.querySelector(".eph-crrow");
+          if(ft){if(cn)ed.insertBefore(cn,ft);if(cr)cr.remove();var t=document.createElement("div");t.innerHTML=credEditRow(r);while(t.firstChild)ed.insertBefore(t.firstChild,ft)}}}}
+    return box.innerHTML}catch(x){return h}};
+/* saving General in the panel also saves the credentials (read from the form before the block re-renders) */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dmode="save"]');if(!b||b.disabled||S.dBlk!=="general"||S.ent!=="device"||S.screen==="page")return;var r=rec();if(!r)return;var blk=b.closest(".epd-sec.editing");if(!blk||!blk.querySelector(".eph-ecred"))return;
+  var tg=blk.querySelector(".tb-toggle.checked[data-ecredt]");if(tg){S.credt=S.credt||{};S.credt[r.n]=tg.getAttribute("data-ecredt")}
+  var tk=blk.querySelector('[data-ecred="tok"]');if(tk){S.tok=S.tok||{};S.tok[r.n]=tk.value}
+  var c=blk.querySelector('[data-ecred="c"]');if(c){S.mqc=S.mqc||{};S.mqc[r.n]={c:c.value,u:(blk.querySelector('[data-ecred="u"]')||{}).value,p:(blk.querySelector('[data-ecred="p"]')||{}).value}}},true);
