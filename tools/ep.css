@@ -3778,7 +3778,7 @@ html body .tb-root.ep-lvleft .eph-tl .eph-tl-axis>:nth-child(n+3),html body .tb-
 html body .tb-root.ep-lvleft .eph-tl>.eph-tl-cursor{right:0!important}
 html body .tb-root.ep-lvleft .eph-tl .eph-tl-gridc{right:0!important}
 html body .tb-root.ep-lvleft .eph-tl .eph-tl-offc{right:0!important}
-html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:16px}
+html body .tb-root.ep-lvleft .eph-tl .eph-tl-sub{padding-right:4px}
 }
 }
 html body .tb-root.ep-lvleft .eph-tl-lane.eph-tl-vleft>.r{visibility:hidden;overflow:hidden;min-width:0}
@@ -3852,3 +3852,9 @@ html body .tb-root .eph-tlnow.eph-tlnow-vc{flex-direction:column;align-items:fle
 html body .tb-root .eph-tlnow b.vc{font:400 24px/30px Roboto,sans-serif;color:rgba(0,0,0,.87);display:flex;align-items:baseline;gap:3px;max-width:100%;overflow:hidden}
 html body .tb-root .eph-tlnow b.vc .u{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 html body .tb-root .eph-tl-lane.eph-tl-vleft>.l{gap:0!important}
+/* 16.12 review: only the maximum is marked — the axis starts at 0 */
+html body .tb-root .eph-tl .pl>.eph-tlb.lo{display:none!important}
+/* no horizontal scroll from the edge-to-edge timeline (row lines and the View all buttons reach past the card) */
+html body .tb-root .eph-pinwrap,html body .tb-root #egDrawer .tb-details-body{overflow-x:clip!important}
+html body .tb-root.ep-lnarrow #egTable{overflow-x:hidden!important}
+html body .tb-root.ep-lnarrow #egTable .mat-mdc-table,html body .tb-root.ep-lnarrow #egTable mat-table{min-width:0!important;width:100%!important}

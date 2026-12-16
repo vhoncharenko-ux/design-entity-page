@@ -1282,6 +1282,7 @@ tlLane=function(r,k){var a=arrivalOf(r,k),v=telValue(r,k),num=v!=null&&!isNaN(pa
   var pts=[];if(a.iv||!bool&&!(!a.iv&&keyRhythm(k).iv===0)){M.forEach(function(f){pts.push([f,num?valAt(f):null])})}
   var step=keyRhythm(k).iv===0;if(step){var cur=bool?(String(v)==="true"):base;var hist=[];for(i=M.length-1;i>=0;i--){hist.unshift([M[i],cur]);cur=bool?!cur:+(cur+(i%2?.5:-.5)).toFixed(1)}pts=[[0,cur]].concat(hist)}
   var nums=pts.map(function(p){return p[1]===true?1:p[1]===false?0:p[1]}).filter(function(x){return x!=null}),mn=Math.min.apply(null,nums),mx=Math.max.apply(null,nums);if(!(mx>mn)){mx=mn+1;mn=mn-1}
+  /* 16.12 review: the value axis starts at 0 */if(!bool&&mn>0)mn=0;if(!(mx>mn))mx=mn+1;
   var Y=function(x){x=x===true?1:x===false?0:x;return x==null?14:4+(1-(x-mn)/(mx-mn))*20},X=function(f){return f*100},path="",dots="",seg=[],gapLim=a.iv?a.iv*2.5/1440:(keyRhythm(k).iv===-1?120/1440:2);
   pts.forEach(function(p,i){var pr=pts[i-1];if(pr&&!step&&p[0]-pr[0]>gapLim){if(seg.length>1)path+='<polyline points="'+seg.join(" ")+'"/>';seg=[]}
     if(step&&seg.length){seg.push(X(p[0]).toFixed(2)+","+seg[seg.length-1].split(",")[1])}seg.push(X(p[0]).toFixed(2)+","+Y(p[1]).toFixed(1));
@@ -1829,7 +1830,7 @@ function fleetSlots(){var W=window.TLWIN||1440,N=W<=60?12:W<=360?24:W<=1440?48:8
 function fleetFmt(F,v){return v+" / "+F.M}
 /* a step line, the top of the plot = every device of the profile */
 function fleetLane(cls,label,ic,sub,F,valAt,fmt,right){var T=fleetSlots(),V=[],i;for(i=0;i<T.N;i++)V.push(valAt((1-(i+1)/T.N)*T.W));
-  var lo=Math.min.apply(null,V),hi=F.M;lo=Math.max(0,lo-Math.max(1,Math.round((hi-lo)*.25)));if(hi<=lo)lo=hi-1;
+  var lo=0,hi=F.M;if(hi<=lo)hi=lo+1;
   var Y=function(v){return 4+(1-(v-lo)/(hi-lo))*20},seg=[],pts=[];
   V.forEach(function(v,i){var x0=i/T.N*100,x1=(i+1)/T.N*100;if(i&&V[i-1]!==v)seg.push(x0.toFixed(2)+","+Y(V[i-1]).toFixed(1));seg.push(x0.toFixed(2)+","+Y(v).toFixed(1));if(i===T.N-1)seg.push(x1.toFixed(2)+","+Y(v).toFixed(1));
     if(!i||V[i-1]!==v)pts.push((i/T.N).toFixed(5)+"~"+fmt(v)+"~"+x0.toFixed(2)+"~"+(Y(v)/28*100).toFixed(1))});
