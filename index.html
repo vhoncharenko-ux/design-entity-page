@@ -12466,6 +12466,8 @@ html body .tb-root .eph-attrcard>.epd-sech{border-bottom:1px solid rgba(0,0,0,.0
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eph-attrcard>.epd-sech.epd-sech{border-bottom:1px solid rgba(0,0,0,.08)!important}
 /* 16.12 review: the last timeline row already draws the line above Attributes */
 html body .tb-root.tb-root .eph-attrcard.eph-attrin{border-top:0!important}
+html body .tb-root.tb-root .eph-attrcard.eph-attrin{border-bottom:1px solid rgba(0,0,0,.08)!important}
+html body .tb-root.tb-root .eph-attrcard.eph-attrin>.epd-sech{border-top:1px solid rgba(0,0,0,.08)}
 </style>
 </head>
 <body>
@@ -16723,7 +16725,7 @@ function tlValLeft(){try{var on=S.lval!=="right";var rt=document.querySelector("
     var v=b.getAttribute("data-cv")!=null?(function(){var t=document.createElement("div");t.innerHTML=b.getAttribute("data-cv");return t.textContent})():b.textContent,ago=sm?(sm.getAttribute("data-cv")!=null?(function(){var t=document.createElement("div");t.innerHTML=sm.getAttribute("data-cv");return t.textContent})():sm.textContent):"",
         warn=sm&&/warn|late|off|stale/.test(sm.getAttribute("data-cc")!=null?sm.getAttribute("data-cc"):(sm.className||""))||(b.className||"").indexOf("warn")>=0,col=b.style.getPropertyValue("--c"),bc=(b.className||"").replace(/\b(ok|off|al|none)\b/g,function(m){return "v-"+m});
     if(!n){n=document.createElement("span");n.className="eph-tlnow";var lt=lab.querySelector(":scope>.lt");if(lt)lt.insertAdjacentElement("afterend",n);else{var sm0=lab.querySelector(":scope>small");if(sm0)lab.insertBefore(n,sm0);else lab.appendChild(n)}}
-    var tel=!l.classList.contains("eph-tl-alarms")&&!l.classList.contains("eph-tl-conn"),mm=tel&&/^(-?[\d.,]+)\s*(.*)$/.exec(String(v).trim());
+    var tel=!l.classList.contains("eph-tl-alarms")&&!l.classList.contains("eph-tl-conn"),mm=tel&&/^(-?\d[\d,]*(?:\.\d+)?)\s*([^\d\s.,].*)?$/.exec(String(v).trim());
     var vh=mm?'<span class="n">'+q(mm[1])+'</span>'+(mm[2]?'<span class="u">'+q(mm[2])+'</span>':''):q(v);
     var h='<b class="'+bc+(tel?' vc':'')+'"'+(col?' style="--c:'+col+'"':'')+'>'+vh+'</b><small'+(warn?' class="warn"':'')+'>'+q(ago)+'</small>';if(tel)n.classList.add("eph-tlnow-vc");if(n.getAttribute("data-h")!==h){n.innerHTML=h;n.setAttribute("data-h",h)}l.classList.add("eph-tl-vleft");
     if(l.classList.contains("eph-tl-alarms")){var chip=lab.querySelector(":scope>small>.eg-tdchip"),lt2=lab.querySelector(":scope>.lt");if(chip&&lt2){var sm1=chip.parentElement;lt2.appendChild(chip);if(!sm1.textContent.trim())sm1.remove()}}})}catch(e){}}
@@ -16802,7 +16804,7 @@ function alHighlight(){try{var n=S.alHl;if(!n)return;S.alHl="";save();var rows=[
 /* 16.12 review: the Attributes block looks like the Telemetry group — an uppercase group title with its icon, then the keys in the
    same format as the telemetry rows (name · value in the value-card format · updated), separated by thin lines instead of cards */
 function attrBlockStyle(){try{$$(".eph-attrcard").forEach(function(c){var h=c.querySelector(".epd-sech>span:first-child");if(h&&!h.querySelector(".eph-subic")){var i=document.createElement("i");i.className="eph-subic";i.innerHTML=(typeof ICON_ATTR!=="undefined"?ICON_ATTR:mi("label"));h.insertBefore(i,h.firstChild)}
-    c.querySelectorAll(".eph-acard").forEach(function(a){if(a.dataset.vcfmt)return;a.dataset.vcfmt=1;var v=a.querySelector(".v");if(!v)return;var t=v.textContent.trim(),mm=/^(-?[\d.,]+)\s*([^\d\s].*)$/.exec(t);if(mm)v.innerHTML='<span class="n">'+q(mm[1])+'</span><span class="u">'+q(mm[2])+'</span>'})})}catch(e){}}
+    c.querySelectorAll(".eph-acard").forEach(function(a){if(a.dataset.vcfmt)return;a.dataset.vcfmt=1;var v=a.querySelector(".v");if(!v)return;var t=v.textContent.trim(),mm=/^(-?\d[\d,]*(?:\.\d+)?)\s*([^\d\s.,].*)$/.exec(t);if(mm)v.innerHTML='<span class="n">'+q(mm[1])+'</span><span class="u">'+q(mm[2])+'</span>'})})}catch(e){}}
 var showAB=show;show=function(){var r=showAB.apply(this,arguments);attrBlockStyle();return r};setTimeout(attrBlockStyle,0);
 /* 16.12 fix: changing the time range rebuilt the timeline with the attribute rows inside it again — attributes live only in their own block */
 function tlNoAttr(){try{$$(".eph-tl").forEach(function(tl){if(!tl.querySelector(".eph-tl-attr"))return;tl.querySelectorAll(".eph-tl-lane.eph-tl-attr").forEach(function(l){l.remove()});
@@ -16811,8 +16813,14 @@ var showNA=show;show=function(){var r=showNA.apply(this,arguments);tlNoAttr();re
 new MutationObserver(function(){if(document.querySelector(".eph-tl .eph-tl-attr"))tlNoAttr()}).observe(document.documentElement,{childList:true,subtree:true});
 /* 16.12 review: Attributes sit under Alarms, inside the Connection & data card (after the timeline) */
 function attrUnderAlarms(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;var ac=root.querySelector(".eph-attrcard"),tl=root.querySelector(".eph-pinwrap .eph-tl");if(!ac||!tl)return;
-  if(!ac.closest(".eph-pinwrap")){var after=tl;while(after.nextElementSibling&&after.nextElementSibling.matches(".eph-tl-nav,.eph-tl-more"))after=after.nextElementSibling;after.insertAdjacentElement("afterend",ac)}ac.classList.add("eph-attrin")})}catch(e){}}
+  /* 16.12 review (2): above Telemetry — right before the timeline */
+  if(ac.nextElementSibling!==tl)tl.insertAdjacentElement("beforebegin",ac);ac.classList.add("eph-attrin")})}catch(e){}}
 var showAU=show;show=function(){var r=showAU.apply(this,arguments);attrUnderAlarms();return r};setTimeout(attrUnderAlarms,0);
+/* the time range switch rebuilds the Connection & data card — put the Attributes block back above the timeline */
+(function(){var C={};var keep=function(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;var k=sc+"|"+S.ent+"|"+S.row,ac=root.querySelector(".eph-attrcard"),tl=root.querySelector(".eph-pinwrap .eph-tl");
+    if(ac){C[k]=ac.outerHTML;return}if(tl&&C[k]){var t=document.createElement("div");t.innerHTML=C[k];var n=t.firstElementChild;tl.insertAdjacentElement("beforebegin",n);try{attrBlockStyle()}catch(e){}}})}catch(e){}};
+  var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;keep()})}).observe(document.documentElement,{childList:true,subtree:true});
+  var showKA=show;show=function(){var r=showKA.apply(this,arguments);keep();return r}})();
 
 
 /* ================================================================
