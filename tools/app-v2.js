@@ -3664,12 +3664,13 @@ function awSteps(st,cur,o){o=o||{};return '<div class="ep-awst'+(o.bottom?" bott
 function awB(t,k,v,dis,ic){return '<button type="button" class="mdc-button ep-awb '+v+'" data-aw="'+k+'"'+(dis?" disabled":"")+'>'+(ic?mi(ic):"")+'<span class="mdc-button__label">'+t+'</span></button>'}
 function awFoot2(labels){var s=AW.step,last=labels.length-1,l=AW.loading;
   return '<div class="ep-aw-row">'+(s>0?awB("Back","back","str",l):"")+'<span class="flex-1"></span>'+(s<last?awB("Next: "+labels[s+1],"next","strp",l):"")+'</div><div class="ep-aw-div"></div><div class="ep-aw-row"><span class="flex-1"></span>'+awB("Cancel","cancel","txt",l)+awB("Add","add","pri",l)+'</div>'}
+function awLbl(l){return /\*$/.test(l)?l.replace(/\*$/,"")+'<b class="eph-req" aria-hidden="true">*</b>':l}
 function awSub(key,hint){var er=AW.err[key];return '<div class="ep-awsub" id="awe-'+key+'">'+(er?'<span class="e" role="alert">'+er+'</span>':(hint?'<span class="h">'+hint+'</span>':''))+'</div>'}
 function awF(key,label,o){o=o||{};var v=AW.f[key]==null?"":AW.f[key],er=AW.err[key],at=' data-awf="'+key+'" spellcheck="false" autocomplete="off" aria-describedby="awe-'+key+'"'+(er?' aria-invalid="true"':'')+(/\*$/.test(label)?' aria-required="true"':'');
-  return '<div class="ep-awf'+(er?" err":"")+(v===""?" empty":"")+(o.cls?" "+o.cls:"")+'" data-awfw="'+key+'" data-hint="'+q(awEsc(o.hint||""))+'"><label class="ep-ofield'+(o.area?" area":"")+'"><span class="l">'+label+'</span>'+
-    (o.area?'<textarea rows="'+(o.rows||1)+'"'+at+'>'+awEsc(v)+'</textarea>':'<input'+at+' value="'+awEsc(v)+'"'+(o.type?' type="'+o.type+'"':'')+(o.ro?" readonly":"")+'>')+(o.suffix||'')+'</label>'+awSub(key,o.hint)+'</div>'}
-function awSel(key,label,opts,o){o=o||{};var cur=AW.f[key];return '<div class="ep-awf'+(o.cls?" "+o.cls:"")+'"><label class="ep-ofield ep-gsel">'+(o.nolabel?'':'<span class="l">'+label+'</span>')+'<select data-aws="'+key+'"'+(o.nolabel?' aria-label="'+label+'"':'')+(/\*$/.test(label)?' aria-required="true"':'')+'>'+
-  opts.map(function(x){var v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return '<option value="'+awEsc(v)+'"'+(v===cur?" selected":"")+'>'+awEsc(t)+'</option>'}).join("")+'</select></label><div class="ep-awsub">'+(o.hint?'<span class="h">'+o.hint+'</span>':'')+'</div></div>'}
+  return '<div class="ep-awf'+(er?" err":"")+(v===""?" empty":"")+(o.cls?" "+o.cls:"")+'" data-awfw="'+key+'" data-hint="'+q(awEsc(o.hint||""))+'"><label class="ep-ofield'+(o.area?" area":"")+'"><span class="l">'+awLbl(label)+'</span>'+
+    (o.area?'<textarea rows="'+(o.rows||1)+'"'+at+' placeholder="'+label.replace(/\*$/,"")+'">'+awEsc(v)+'</textarea>':'<input'+at+' placeholder="'+label.replace(/\*$/,"")+'" value="'+awEsc(v)+'"'+(o.type?' type="'+o.type+'"':'')+(o.ro?" readonly":"")+'>')+(o.suffix||'')+'</label>'+awSub(key,o.hint)+'</div>'}
+function awSel(key,label,opts,o){o=o||{};var cur=AW.f[key];return '<div class="ep-awf'+(o.cls?" "+o.cls:"")+'"><label class="ep-ofield ep-gsel">'+(o.nolabel?'':'<span class="l">'+awLbl(label)+'</span>')+'<select data-aws="'+key+'"'+(o.nolabel?' aria-label="'+label+'"':'')+(/\*$/.test(label)?' aria-required="true"':'')+'>'+
+  opts.map(function(x){var v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return '<option value="'+awEsc(v)+'"'+(v===cur?" selected":"")+'>'+(t===""?"—":awEsc(t))+'</option>'}).join("")+'</select></label><div class="ep-awsub">'+(o.hint?'<span class="h">'+o.hint+'</span>':'')+'</div></div>'}
 function awCb(key,label,hint){return '<label class="ep-awcb"><input type="checkbox" data-awc="'+key+'"'+(AW.f[key]?" checked":"")+'><span>'+label+(hint?'<small>'+hint+'</small>':'')+'</span></label>'}
 function awIc(k,key,icon,title,cls){return '<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic ep-awic '+(cls||"")+'" data-aw="'+k+'" data-awk="'+key+'" title="'+title+'" aria-label="'+title+'">'+mi(icon)+'</button>'}
 function awGenCopy(key,gen,copy){return awIc("gen",key,"autorenew",gen,"if-empty")+awIc("copy",key,"content_copy",copy,"if-val")}
@@ -3704,10 +3705,10 @@ function awChips(){var f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(func
     '<input data-awgrp list="epAwGrp" placeholder="Entity group list" autocomplete="off" aria-label="Groups"></span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
 function awDev(){var f=AW.f,lw=awIsLw(),h="";
   if(AW.step===0)h=awF("name","Name*")+awF("label","Label")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+
-    '<div class="ep-awtg">'+epSwitch(f.gw,'data-awc="gw"',"Is gateway")+'</div>'+
+    '<div class="ep-awtrow"><span class="l" id="awGwL">Is gateway</span>'+epSwitch(f.gw,'data-awc="gw"',"").replace('role="switch"','role="switch" aria-labelledby="awGwL"')+'</div>'+
     '<div class="ep-awpanel"><div class="ep-awpanel-t">Owner and groups</div>'+awSel("owner","Owner*",["Tenant"].concat(gCustList()))+awChips()+'</div>'+awF("desc","Description",{area:1});
-  else if(lw)h='<div class="ep-dlg-sub">Client Security Config</div>'+awF("ep","Endpoint Client Name*")+awSel("lwmode","Security config mode",["No Security"]);
-  else{h='<div class="ep-dlg-sub">Credentials type</div>'+awTgl("cred",[["token","Access token"],["x509","X.509"],["mqtt","MQTT Basic"]]);
+  else if(lw)h='<div class="ep-awgt">Client Security Config</div>'+awF("ep","Endpoint Client Name*")+awSel("lwmode","Security config mode",["No Security"]);
+  else{h='<div class="ep-awtrow"><span class="l">Credentials type</span>'+awTgl("cred",[["token","Access token"],["x509","X.509"],["mqtt","MQTT Basic"]])+'</div>';
     if(f.cred==="token")h+=awF("token","Access token*",{suffix:awGenCopy("token","Generate","Copy access token")});
     if(f.cred==="x509")h+=awF("pem","Certificate in PEM format*",{area:1,rows:15});
     if(f.cred==="mqtt")h+=awF("cid","Client ID",{suffix:awGenCopy("cid","Generate Client ID","Copy Client ID")})+awF("user","User Name",{suffix:awGenCopy("user","Generate User name","Copy User Name")})+
@@ -3739,11 +3740,11 @@ function awProfKeys(step){var f=AW.f;if(step===0)return ["name"];if(step===1)ret
 function awProf(){var f=AW.f,h="",L=["Device profile details","Transport configuration","Device provisioning"];
   if(AW.step===0)h=awF("name","Name*")+awSel("rc","Default rule chain",["","Root Rule Chain"])+awSel("dash","Mobile dashboard",[""],{hint:"Used by mobile application as a device details dashboard"})+awSel("queue","Queue",["","Main","HighPriority","SequentialByOriginator"])+
     awSel("edgerc","Default edge rule chain",["","Edge Root Rule Chain"],{hint:"Used on edge as rule chain to process incoming data for devices of this device profile"})+
-    '<div class="ep-awimg"><div class="t">Device profile image</div><div class="r"><span class="eph-pimg">'+mi("image")+'<span>No image selected</span></span>'+awB("Browse from gallery","pimg","txtp",0,"photo_library")+awB("Set link","pimg","txtp",0,"link")+'</div></div>'+awF("desc","Description",{area:1});
+    '<div class="ep-awimg ep-awtrow"><span class="l">Device profile image</span><div class="r"><span class="eph-pimg">'+mi("image")+'<span>No image selected</span></span>'+awB("Browse from gallery","pimg","txtp",0,"photo_library")+awB("Set link","pimg","txtp",0,"link")+'</div></div>'+awF("desc","Description",{area:1});
   else if(AW.step===1){var tt=AWTT.filter(function(x){return x[0]===f.tt})[0];h=awSel("tt","Transport type*",AWTT.map(function(x){return [x[0],x[1]]}),{hint:tt[2]});
     if(f.tt==="MQTT")h+=awCb("spark","MQTT Sparkplug B Edge of Network (EoN) node.")+'<div class="ep-awpanel"><div class="ep-awpanel-t">MQTT device topic filters</div>'+awF("tele","Telemetry topic filter*")+awF("attrp","Attributes publish topic filter*")+awF("attrs","Attributes subscribe topic filter*")+
       '<div class="ep-awnote">Single <code>[+]</code> and multi-level <code>[#]</code> wildcards supported.<br><code>[+]</code> is suitable for any topic filter level. Ex.: <b>v1/devices/+/telemetry</b> or <b>+/devices/+/attributes</b>.<br><code>[#]</code> can replace the topic filter itself and must be the last symbol of the topic. Ex.: <b>#</b> or <b>v1/devices/me/#</b>.</div></div>'+
-      '<div class="ep-awpanel"><div class="ep-awpanel-t">MQTT device payload</div>'+awSel("mqttpl","MQTT device payload",["JSON"],{nolabel:1})+'</div>'+
+      awSel("mqttpl","MQTT device payload",["JSON"])+
       awCb("puback","Send PUBACK on PUBLISH message validation failure","By default, the platform will close the MQTT session on message validation failure. When enabled, the platform will send publish acknowledgment instead of closing the session.");
     if(f.tt==="COAP")h+=awSel("coapt","CoAP device type*",["Default","Efento NB-IoT"])+(f.coapt==="Default"?awSel("coappl","CoAP device payload",["JSON","Protobuf"]):"")+awSel("psm","Power Saving Mode",["Power Saving Mode (PSM)","Discontinuous Reception (DRX)","Extended Discontinuous Reception (eDRX)"]);
     if(f.tt==="SNMP")h+='<div class="ep-awrow2">'+awF("snmpto","Timeout, ms*",{type:"number"})+awF("snmpre","Retries*",{type:"number"})+'</div><div class="ep-awpanel"><div class="ep-awpanel-t">Communication configs</div><div class="ep-awrow2">'+
@@ -3771,7 +3772,7 @@ function awImpRun(){var e=ENT.device,base=e.__base||e.rows,cols=AW.f.cols,ix=fun
     var row={n:n,p:ti>=0&&awProfOf(r[ti])?r[ti]:"default",c:awNow(),st:0,gr:S.grp?[S.grp]:[],gw:0};if(li>=0)row.lbl=r[li];awAddRow("device",row);res.created++});
   AW.res=res;save()}
 function awImp(){var s=AW.step,f=AW.f,L=["Select a file","Import configuration","Select columns type","Creating new entities","Done"],c="";
-  if(s===0)c='<div class="ep-awfile'+(f.file?" has":"")+'"><div class="t"><span>Device file*</span>'+(f.file?awIc("fileclear","file","close","Clear"):"")+'</div><div class="drop" data-aw="file" title="Prototype: picks the sample file devices.csv">'+
+  if(s===0)c='<div class="ep-awfile'+(f.file?" has":"")+'"><div class="t"><span>Device file<b class="eph-req" aria-hidden="true">*</b></span>'+(f.file?awIc("fileclear","file","close","Clear"):"")+'</div><div class="drop" data-aw="file" title="Prototype: picks the sample file devices.csv">'+
       (f.file?'<span class="fname">'+mi("insert_drive_file")+f.file+'</span>':'<span>Drag and drop a CSV file or</span>'+awB("Browse file","file","txtp"))+'</div><div class="fn">'+(f.file?f.file:"No file selected")+'</div></div>'+
       '<div class="ep-awvb"><span class="flex-1"></span>'+awB("Cancel","cancel","txt")+awB("Continue","next","pri",!f.file)+'</div>';
   if(s===1)c=awSel("delim","CSV delimiter*",[[",",","],[";",";"],["|","|"],["\t","Tab"]])+'<div class="ep-awcbs">'+awCb("isHeader","First line contains column names")+awCb("isUpdate","Update attributes/telemetry")+'</div>'+
@@ -3823,7 +3824,7 @@ function awConnRun(){AW.prov="run";awRender();setTimeout(function(){if(!AW||AW.k
 function awConn(){var s=AW.step,f=AW.f,it=AW.item,L=["Prerequisites","Configuration","Provisioning","Run Script & Verify"],h="",foot="",dir="tb-"+it.n.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-board";
   if(s===0){h='<h3>Prerequisites</h3><p>Before you begin, make sure you have the following:</p><ul>'+AWPI.pre.map(function(x){return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'}).join("")+'</ul><h3>Install Python 3.10+ (if needed)</h3><p>If your OS ships with an older Python, install a newer version:</p>'+awCode(AWPI.py)+
       '<h3>Install Required Libraries</h3><p>Install the ThingsBoard MQTT client and Adafruit Blinka libraries:</p>'+awCode(AWPI.lib);foot=awB("Cancel","cancel","txt")+awB("Next: Configuration","next","strp")}
-  if(s===1){h='<div class="ep-awcfg">'+awF("dname","Device Name",{hint:"Name for the device in ThingsBoard"})+'<div class="ep-dlg-sub">ThingsBoard connection</div>'+awF("host","MQTT host",{ro:1,hint:"Set by the platform. The device connects to this host."})+'</div>';
+  if(s===1){h='<div class="ep-awcfg">'+awF("dname","Device Name",{hint:"Name for the device in ThingsBoard"})+'<div class="ep-awpanel"><div class="ep-awpanel-t">ThingsBoard connection</div>'+awF("host","MQTT host",{ro:1,hint:"Set by the platform. The device connects to this host."})+'</div></div>';
     foot=awB("Back","back","txt")+'<span class="flex-1"></span>'+awB("Cancel","cancel","txt")+awB("Next: Provisioning","next","strp")}
   if(s===2){var run=AW.prov==="run",P=run?[["Device Profile",it.n,"In progress"],["Device",f.dname.trim()||it.n,"In progress"],["Dashboard",it.n+" Monitor","In progress"]]:(AW.plist||[]);
     h='<ul class="ep-awprov" aria-live="polite">'+P.map(function(p){var st=p[2],cl=st==="Failed"?"fail":st==="In progress"?"run":st==="Unchanged"?"same":"ok";
@@ -3892,3 +3893,15 @@ function awEntry(a){var f={"Add new device":awDevOpen,"Import device":awImpOpen,
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".ep-addbtn");if(!t||S.ent!=="deviceProfile")return;ev.stopPropagation();ev.preventDefault();if($(".ep-addm")){closeMenu();return}closeMenu();
   var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-gtbm ep-addm";m.setAttribute("role","menu");m.innerHTML=[["insert_drive_file","Create new device profile"],["file_upload","Import device profile"]].map(function(x){return '<button role="menuitem" data-addm="'+x[1]+'">'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("");document.body.appendChild(m);
   var rr=t.getBoundingClientRect();m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.right-m.offsetWidth))+"px";var fb=m.querySelector("button");if(fb)fb.focus()},true);
+
+/* ===================== 17.12 — A/B variants are closed =====================
+   Every design switch is locked to the value that was the default on 17.12; the prototype moves on from this single state.
+   The version with all switches is kept on the branch backup/ab-variants-2026-12-17 and as archive/ab-variants-2026-12-17.html.
+   Still switchable in the panel: Screen, Mode, entity, data set (normal / stress) and Add result — they are states, not design variants.
+   The code of the other variants is still in place (not reachable); remove it step by step, see the code review notes in the project doc. */
+var FROZEN={a1:"split",dsec:"wide",lval:"name",hst:"dot",edlk:"outline",inst:"outlined",edst:"field",pinl:"lanes",tlsub:"plain",ver:"h",pver:"h",preset:"3",layout:"cards",body:"cards",pstyle:"card",rad:"12",btn:"8",
+  gview:"tree",mng:"menu",actpos:"ov",pinv:"timeline",tlm:"chart",dvar:"sections",pside:"left",lkchip:"pill",hfacts:"strip",relv:"diagram",tlreal:"demo",dtw:"lbl",hstrip:"card"};
+function frzApply(){var ch=0;for(var k in FROZEN)if(S[k]!==FROZEN[k]){S[k]=FROZEN[k];ch=1}return ch}
+function frzPanel(){try{$$("#pd .pd-seg").forEach(function(seg){var b=seg.querySelector("[data-pd]");if(b&&FROZEN.hasOwnProperty(b.getAttribute("data-pd")))seg.classList.add("ep-frz")});$$("#pd .ep-preset").forEach(function(x){x.classList.add("ep-frz")})}catch(e){}}
+if(frzApply())save();
+var showFRZ=show;show=function(){frzApply();var r=showFRZ.apply(this,arguments);frzPanel();return r};setTimeout(function(){frzPanel()},0);setTimeout(function(){frzPanel()},400);

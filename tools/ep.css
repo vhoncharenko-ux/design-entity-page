@@ -4387,3 +4387,59 @@ html body .tb-root.tb-root .eph-crrow .eph-cnv .eph-tok>button{flex:none;margin:
 .ep-aw .ep-tgl button{white-space:nowrap;padding:0 6px;min-width:0}
 @media (max-width:640px){.ep-awst.bottom .st{padding:16px 2px 12px}.ep-awst.bottom .lb,.ep-awst.bottom .st.on .lb{font-size:12px;line-height:16px;white-space:normal}}
 @media (max-width:420px){.ep-aw .ep-tgl button{font-size:13px}.ep-aw-body{padding-left:16px;padding-right:16px}.ep-aw-hub .ep-aw-body{padding:16px 16px 12px}.ep-aw-conn .ep-aw-body{padding:0 16px 16px}.ep-aw-imp .ep-aw-body{padding:0 16px 8px}}
+#pd .ep-frz{display:none!important}
+
+/* ===== 17.12 — dialogs speak the prototype's language (as Details edit and Check connectivity): a row = title on the left + control on the right,
+   no boxed wrappers, groups split by the wide 6px divider with a 16px title, thin full-width lines under headers ===== */
+.ep-dlg .ep-dlg-body .ep-ofield:not(.ep-gfr *):not(.ep-cfg-row *):not(.ep-vcb *),.ep-aw .ep-ofield{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;column-gap:16px;border:0!important;border-radius:0;padding:6px 0!important;min-height:48px;margin:-6px 0;box-sizing:border-box;position:static}
+.ep-aw .ep-ofield{margin:0}
+.ep-dlg .ep-dlg-body .ep-ofield:not(.ep-gfr *):not(.ep-cfg-row *):not(.ep-vcb *)>.l,.ep-aw .ep-ofield>.l{position:static;top:auto;left:auto;padding:0;background:none;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);grid-column:1}
+.ep-dlg .ep-ofield>.l .eph-req,.ep-awtrow>.l .eph-req,.ep-awfile .eph-req{color:#d12730;font-weight:500;padding:0 2px}
+.ep-dlg .ep-dlg-body .ep-ofield:not(.ep-gfr *):not(.ep-cfg-row *):not(.ep-vcb *)>:is(input,textarea,select,.cs),.ep-aw .ep-ofield>:is(input,textarea,select,.cs){grid-column:2;box-sizing:border-box;min-height:40px;height:40px;border:1px solid rgba(0,0,0,.38);border-radius:4px;padding:0 12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);background:#fff;min-width:0;width:100%;outline:0}
+.ep-dlg .ep-dlg-body .ep-ofield>textarea,.ep-aw .ep-ofield>textarea{height:auto;padding:9px 12px;line-height:20px;resize:vertical;font:400 14px/20px Roboto,sans-serif}
+.ep-dlg .ep-dlg-body .ep-ofield>.cs,.ep-aw .ep-ofield>.cs{height:auto;padding:3px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ep-dlg .ep-ofield>.cs input{border:0;outline:0;height:30px;min-width:120px;flex:1;font:400 14px/20px Roboto,sans-serif;background:none;padding:0 4px}
+.ep-dlg .ep-ofield .ep-chip{height:28px;line-height:28px;font-size:13px}
+.ep-dlg .ep-dlg-body .ep-ofield>select,.ep-aw .ep-ofield>select{appearance:none;-webkit-appearance:none;padding-right:36px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 8px center;text-overflow:ellipsis}
+.ep-dlg .ep-dlg-body .ep-ofield>:is(input,textarea,select):hover,.ep-aw .ep-ofield>:is(input,textarea,select):hover{border-color:rgba(0,0,0,.87)}
+.ep-dlg .ep-dlg-body .ep-ofield>:is(input,textarea,select):focus,.ep-aw .ep-ofield>:is(input,textarea,select):focus,.ep-dlg .ep-ofield>.cs:focus-within{border:2px solid #00695c!important;padding-left:11px}
+.ep-dlg .ep-ofield>textarea:focus{padding-top:8px}
+.ep-dlg .ep-ofield>:is(input,textarea)::placeholder{color:rgba(0,0,0,.38)}
+.ep-dlg .ep-ofield>input[readonly]{background:#fafafa;color:rgba(0,0,0,.6)}
+.ep-dlg .ep-ofield>:is(input,textarea,select):disabled{background:#fafafa;color:rgba(0,0,0,.38);border-color:rgba(0,0,0,.12)}
+.ep-dlg .ep-ofield:focus-within{padding-left:0!important}
+.ep-dlg .ep-ofield.area{align-items:start}.ep-dlg .ep-ofield.area>.l{padding-top:10px}
+.ep-dlg .ep-ofield>.eph-ic,.ep-dlg .ep-ofield>button{grid-column:auto}
+.ep-dlg .ep-ofield:not(:has(>.eph-ic:not([style*="none"]),>button,>.mat-icon)){grid-template-columns:200px minmax(0,1fr)}
+.ep-awf.err .ep-ofield>:is(input,textarea,select){border-color:#d12730!important}.ep-awf.err .ep-ofield>.l{color:rgba(0,0,0,.54)}
+/* wizard body: rows edge to edge, groups by the wide divider */
+.ep-aw .ep-aw-body,.ep-aw-conn .ep-aw-body,.ep-aw-imp .ep-aw-body{padding:8px 20px 20px}
+.ep-aw-hub .ep-aw-body{padding:20px 20px 16px}.ep-aw-conn .ep-aw-body{padding-top:0}.ep-aw-imp .ep-aw-body{padding-top:0;padding-bottom:8px}
+.ep-aw .ep-dlg-head{padding-left:20px}
+.ep-aw .ep-awst{border-bottom:1px solid rgba(0,0,0,.12)}.ep-aw .ep-awst:not(.bottom) .st:first-child{padding-left:20px}
+.ep-awfs{gap:0}
+.ep-awsub{min-height:0;padding:0 0 6px;margin:-2px 0 0 216px;font:400 12px/16px Roboto,sans-serif}.ep-awsub:empty{display:none}
+.ep-awtrow{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;column-gap:16px;min-height:48px;padding:6px 0;box-sizing:border-box}
+.ep-awtrow>.l{font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-aw .ep-awtrow .ep-tgl{margin:0}.ep-awtrow .ep-dlgsw .mdc-label:empty{display:none}
+.ep-awpanel{border:0;border-radius:0;border-top:6px solid #f5f5f5;border-bottom:6px solid #f5f5f5;margin:8px -20px;padding:0 20px 8px;gap:0}
+.ep-awpanel+.ep-awpanel{border-top:0;margin-top:-8px}.ep-awpanel:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.ep-awpanel-t,.ep-awgt{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);padding:14px 0 6px}
+.ep-awpanel .ep-awnote{margin:4px 0 8px}.ep-awnote{margin:0 0 8px 216px}
+.ep-awcb{margin:10px 0}.ep-awcbs{margin:8px 0}
+.ep-awimg{margin:0}.ep-awimg .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep-awrow2,.ep-awrow3{display:block}
+.ep-awbtns{margin:4px 0 8px 216px}
+.ep-awtabs{margin:8px -20px 8px;padding:0 20px}
+.ep-aw-foot .ep-aw-row{padding:8px 20px}.ep-aw-foot{border-top:1px solid rgba(0,0,0,.12)}.ep-aw-hub .ep-aw-foot,.ep-aw-conn .ep-aw-foot{border-top:1px solid rgba(0,0,0,.12)}
+.ep-awcfg{padding-top:8px;gap:0}
+.ep-awfile{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:16px;align-items:start;padding:6px 0}
+.ep-awfile .t{font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);min-height:40px;grid-row:1 / span 2}.ep-awfile .drop,.ep-awfile .fn{grid-column:2}
+@media (max-width:600px){.ep-dlg .ep-dlg-body .ep-ofield:not(.ep-gfr *):not(.ep-cfg-row *):not(.ep-vcb *),.ep-aw .ep-ofield,.ep-awtrow,.ep-awfile{grid-template-columns:minmax(0,1fr) auto!important;row-gap:4px}
+  .ep-dlg .ep-ofield>.l,.ep-awtrow>.l,.ep-awfile .t{grid-column:1 / -1!important;min-height:0}.ep-dlg .ep-ofield>:is(input,textarea,select,.cs){grid-column:1!important}.ep-awfile .drop,.ep-awfile .fn{grid-column:1 / -1}
+  .ep-awsub,.ep-awnote,.ep-awbtns{margin-left:0}.ep-aw .ep-aw-body{padding-left:16px;padding-right:16px}.ep-awpanel{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+.ep-dlg .ep-dlg-body .ep-ofield:not(.ep-gfr *):not(.ep-cfg-row *):not(.ep-vcb *),.ep-aw .ep-ofield{grid-template-columns:216px minmax(0,1fr) auto auto auto!important;column-gap:0}
+.ep-dlg .ep-ofield>.l{padding-right:16px!important;box-sizing:border-box}
+.ep-dlg .ep-ofield>.eph-ic,.ep-dlg .ep-ofield>button,.ep-dlg .ep-ofield>.mat-icon{margin-left:4px}
+.ep-dlg .ep-dlg-body .ep-ofield>select,.ep-aw .ep-ofield>select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 8px center!important}
+@media (max-width:600px){.ep-dlg .ep-dlg-body .ep-ofield:not(.ep-gfr *):not(.ep-cfg-row *):not(.ep-vcb *),.ep-aw .ep-ofield{grid-template-columns:minmax(0,1fr) auto auto auto!important}}
