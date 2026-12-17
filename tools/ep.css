@@ -4037,3 +4037,24 @@ html body .tb-root.tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tlx>.eph-
 /* 17.12: attribute cells — right padding 16; split row — more room between the value and ⋮ */
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-attrcard .eph-acards>.eph-acard{padding-right:16px!important}
 html body .tb-root.ep-a1split .eph-acards>.eph-acard:only-child{column-gap:24px!important}
+/* 17.12: the connection message title reads as a section title (16/24 medium) */
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-cban{padding:16px 16px 16px 20px!important;gap:8px!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-cban .eph-cban-t>b{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-cban .eph-cban-t>b *{font-weight:400;font-size:13px;color:rgba(0,0,0,.6)}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-cban .eph-cban-ic{display:inline-flex;align-items:center;height:24px;flex:none}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-cban .eph-cban-s{font-size:13px}
+/* 17.12: pin icons instead of stars */
+html body .tb-root .ep-pinic{display:inline-flex!important;align-items:center;justify-content:center}
+html body .tb-root .ep-pinic svg{display:block;width:100%;height:100%}
+html body .tb-root .eph-star.on,html body .tb-root .eph-star.on .mat-icon{color:#00695c!important}
+html body .tb-root .eph-pinwrap .eph-star:hover,html body .tb-root .eph-star:hover .mat-icon{color:#00695c!important}
+/* 17.12: Wide dividers on the full page (large screens) — the sections are separate cards (the card gap is the divider), not one card with nested frames */
+html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap{background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important}
+html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap .eph-cban{border-radius:12px!important;margin:0 0 8px!important}
+html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap .eph-cban+.eph-cban{border-top:0!important}
+html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap .eph-attrcard.eph-attrin{background:#fff!important;border:1px solid #e0e0e0!important;border-radius:12px!important;margin:0 0 8px!important;overflow:clip}
+html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap .eph-pinh{background:#fff!important;border:1px solid #e0e0e0!important;border-bottom:0!important;border-radius:12px 12px 0 0!important}
+html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap .eph-tl:not(.eph-tlx){background:#fff!important;border:1px solid #e0e0e0!important;border-top:0!important;border-radius:0 0 12px 12px!important;overflow:clip}
+html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap .eph-tl.eph-tlx{background:#fff!important;border:1px solid #e0e0e0!important;border-radius:12px!important;margin-top:8px!important;overflow:clip}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt{gap:6px!important}
+html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip{padding:0 6px!important}

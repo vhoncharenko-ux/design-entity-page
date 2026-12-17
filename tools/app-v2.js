@@ -3559,3 +3559,11 @@ function tlPartner(tl){if(!tl)return null;if(tl.classList.contains("eph-tlx")){v
     var r=zc.getBoundingClientRect();busy=1;try{zc.dispatchEvent(new MouseEvent("mousemove",{bubbles:true,clientX:ev.clientX,clientY:r.top+r.height/2,view:window}))}catch(e){}busy=0});
   document.addEventListener("mouseout",function(ev){if(busy)return;var tl=ev.target.closest&&ev.target.closest(".eph-tl"),p=tlPartner(tl);if(!p||tl.contains(ev.relatedTarget))return;if(ev.relatedTarget&&p.contains(ev.relatedTarget))return;
     var zc=p.querySelector(".eph-tl-lane>.eph-tl-zc")||p;busy=1;try{zc.dispatchEvent(new MouseEvent("mouseout",{bubbles:true,relatedTarget:null,view:window}))}catch(e){}busy=0})})();
+/* 17.12 review: pinning to Overview uses a pin, not a star — pin (pinned), pin outline (pin), crossed-out pin (unpin) */
+var PINP={star:"M16,12V4H17V2H7V4H8V12L6,14V16H11.2V22H12.8V16H18V14L16,12Z",
+  star_border:"M16,12V4H17V2H7V4H8V12L6,14V16H11.2V22H12.8V16H18V14L16,12M8.8,14L10,12.8V4H14V12.8L15.2,14H8.8Z",
+  star_off:"M8,6.2V4H7V2H17V4H16V12L18,14V16H17.8L14,12.2V4H10V8.2L8,6.2M20,20.7L18.7,22L12.8,16.1V22H11.2V16H6V14L8,12V11.3L2,5.3L3.3,4L20,20.7M8.8,14H10.6L9.7,13.1L8.8,14Z"};
+function pinSvg(n){return '<mat-icon class="mat-icon notranslate mat-icon-no-color ep-pinic" data-pinic="'+n+'"><svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%" aria-hidden="true"><path d="'+PINP[n]+'"></path></svg></mat-icon>'}
+var miPin=mi;mi=function(n){return PINP[n]?pinSvg(n):miPin.apply(this,arguments)};
+var iconPin=icon;icon=function(n){return PINP[n]?pinSvg(n):iconPin.apply(this,arguments)};
+var menuHtmlPin=menuHtml;menuHtml=function(items){return menuHtmlPin((items||[]).map(function(it){if(it&&it.t&&/^Unpin\b/.test(it.t))return Object.assign({},it,{ic:"star_off"});if(it&&it.t&&/^Pin\b/.test(it.t))return Object.assign({},it,{ic:"star_border"});return it}))};
