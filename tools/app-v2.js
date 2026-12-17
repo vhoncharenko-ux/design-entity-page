@@ -3659,11 +3659,12 @@ function awShell(o){dlgClose();var bd=document.createElement("div");bd.className
     '<div class="ep-aw-prog'+(o.loading?" on":"")+'"'+(o.loading?' role="progressbar" aria-label="Loading"':' aria-hidden="true"')+'><i></i></div>'+(o.top||"")+
     '<div class="ep-aw-body"><fieldset class="ep-awfs"'+(o.loading?" disabled":"")+'>'+o.body+'</fieldset></div>'+(o.foot?'<div class="ep-aw-foot">'+o.foot+'</div>':'')+'</div>';
   document.body.appendChild(bd)}
-function awSteps(st,cur,o){o=o||{};return '<div class="ep-awst'+(o.bottom?" bottom":"")+'">'+st.map(function(s,i){var on=i===cur,done=!on&&(o.done?o.done(i):!!AW.seen[i]);
-  return (i?'<i class="ln"></i>':'')+'<button type="button" class="st'+(on?" on":"")+(done?" done":"")+'" data-awstep="'+i+'"'+(on?' aria-current="step"':'')+(o.lock||AW.loading?" disabled":"")+'><span class="ic">'+(done?mi(o.icon||"check"):(i+1))+'</span><span class="lb">'+s[0]+(s[1]?'<small>Optional</small>':'')+'</span></button>'}).join("")+'</div>'}
+function awSteps(st,cur,o){o=o||{};return '<div class="ep-awst">'+st.map(function(s,i){var on=i===cur,done=!on&&(o.done?o.done(i):!!AW.seen[i]);
+  return '<button type="button" class="st'+(on?" on":"")+(done?" done":"")+'" data-awstep="'+i+'"'+(on?' aria-current="step"':'')+(o.lock||AW.loading?" disabled":"")+'><span class="ic">'+(done?mi(o.icon||"check"):(i+1))+'</span><span class="lb">'+s[0]+(s[1]?'<small>Optional</small>':'')+'</span></button>'}).join("")+'</div>'}
 function awB(t,k,v,dis,ic){return '<button type="button" class="mdc-button ep-awb '+v+'" data-aw="'+k+'"'+(dis?" disabled":"")+'>'+(ic?mi(ic):"")+'<span class="mdc-button__label">'+t+'</span></button>'}
 function awFoot2(labels){var s=AW.step,last=labels.length-1,l=AW.loading;
-  return '<div class="ep-aw-row">'+(s>0?awB("Back","back","str",l):"")+'<span class="flex-1"></span>'+(s<last?awB("Next: "+labels[s+1],"next","strp",l):"")+'</div><div class="ep-aw-div"></div><div class="ep-aw-row"><span class="flex-1"></span>'+awB("Cancel","cancel","txt",l)+awB("Add","add","pri",l)+'</div>'}
+  /* 17.12 review: one footer row — Back on the left; Cancel, Next and Add on the right */
+  return '<div class="ep-aw-row">'+(s>0?awB("Back","back","str",l):"")+'<span class="flex-1"></span>'+awB("Cancel","cancel","txt",l)+(s<last?awB("Next: "+labels[s+1],"next","strp",l):"")+awB("Add","add","pri",l)+'</div>'}
 function awLbl(l){return /\*$/.test(l)?l.replace(/\*$/,"")+'<b class="eph-req" aria-hidden="true">*</b>':l}
 function awSub(key,hint){var er=AW.err[key];return '<div class="ep-awsub" id="awe-'+key+'">'+(er?'<span class="e" role="alert">'+er+'</span>':(hint?'<span class="h">'+hint+'</span>':''))+'</div>'}
 function awF(key,label,o){o=o||{};var v=AW.f[key]==null?"":AW.f[key],er=AW.err[key],at=' data-awf="'+key+'" spellcheck="false" autocomplete="off" aria-describedby="awe-'+key+'"'+(er?' aria-invalid="true"':'')+(/\*$/.test(label)?' aria-required="true"':'');
@@ -3674,7 +3675,8 @@ function awSel(key,label,opts,o){o=o||{};var cur=AW.f[key];return '<div class="e
 function awCb(key,label,hint){return '<label class="ep-awcb"><input type="checkbox" data-awc="'+key+'"'+(AW.f[key]?" checked":"")+'><span>'+label+(hint?'<small>'+hint+'</small>':'')+'</span></label>'}
 function awIc(k,key,icon,title,cls){return '<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic ep-awic '+(cls||"")+'" data-aw="'+k+'" data-awk="'+key+'" title="'+title+'" aria-label="'+title+'">'+mi(icon)+'</button>'}
 function awGenCopy(key,gen,copy){return awIc("gen",key,"autorenew",gen,"if-empty")+awIc("copy",key,"content_copy",copy,"if-val")}
-function awTgl(key,opts){return '<div class="ep-tgl" role="tablist">'+opts.map(function(o){return '<button type="button" role="tab" aria-selected="'+(AW.f[key]===o[0])+'" class="'+(AW.f[key]===o[0]?"on":"")+'" data-awset="'+key+'|'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'}
+/* the prototype's own switcher (tb-toggle-header, as in Details › Credentials and Check connectivity), not a separate segmented control */
+function awTgl(key,opts){return '<div class="tb-toggle-header ep-credtg ep-awtg2" data-seg role="tablist">'+opts.map(function(o){return '<button type="button" role="tab" aria-selected="'+(AW.f[key]===o[0])+'" class="tb-toggle'+(AW.f[key]===o[0]?" checked":"")+'" data-awset="'+key+'|'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'}
 var AWMSG={name:["Name is required.","Name should be less than 256"],label:["","Label should be less than 256"],token:["Access token is required.","Access token length must be from 1 to 32 characters."],pem:["Certificate is required."],ep:["Endpoint Client Name is required."],
   pkey:["Provision device key is required."],psecret:["Provision device secret is required."],xpem:["Certificate is required."],tele:["Telemetry topic filter is required."],attrp:["Attributes publish topic filter is required."],attrs:["Attributes subscribe topic is required"],
   snmpto:["Timeout is required."],snmpre:["Retries is required."],snmpfq:["Querying frequency is required."],snmpkey:["Data key is required."],snmpoid:["OID is required."]};
@@ -3905,3 +3907,12 @@ function frzApply(){var ch=0;for(var k in FROZEN)if(S[k]!==FROZEN[k]){S[k]=FROZE
 function frzPanel(){try{$$("#pd .pd-seg").forEach(function(seg){var b=seg.querySelector("[data-pd]");if(b&&FROZEN.hasOwnProperty(b.getAttribute("data-pd")))seg.classList.add("ep-frz")});$$("#pd .ep-preset").forEach(function(x){x.classList.add("ep-frz")})}catch(e){}}
 if(frzApply())save();
 var showFRZ=show;show=function(){frzApply();var r=showFRZ.apply(this,arguments);frzPanel();return r};setTimeout(function(){frzPanel()},0);setTimeout(function(){frzPanel()},400);
+
+/* 17.12 review: the groups tree can be collapsed to a narrow rail (the list gets its width); the rail shows the current group and expands on click */
+function gtcApply(){try{var rt=$(".tb-root"),nav=$("#epGrpNav.ep-tree");if(!rt)return;var on=!!S.gtc&&!!nav;rt.classList.toggle("ep-gtc",on);if(!nav)return;
+  var ttl=nav.querySelector(".ep-gtitle");if(ttl&&!ttl.querySelector("[data-gtc]"))ttl.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtcbtn" data-gtc title="Collapse groups" aria-label="Collapse groups">'+mi("first_page")+'</button>');
+  var rail=nav.querySelector(".ep-gtcrail");if(on){var cur=S.grp||("All "+(E().title||"entities").toLowerCase()),h='<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-gtc title="Expand groups" aria-label="Expand groups">'+mi("last_page")+'</button><button type="button" class="ep-gtccur" data-gtc title="'+q(cur)+' — expand groups">'+mi(S.grp?"folder":"folder_copy")+'<span>'+q(cur)+'</span></button>';
+    if(!rail){rail=document.createElement("div");rail.className="ep-gtcrail";nav.appendChild(rail)}if(rail.__h!==h){rail.innerHTML=h;rail.__h=h}}else if(rail)rail.remove()}catch(e){}}
+var showGTC=show;show=function(){var r=showGTC.apply(this,arguments);gtcApply();return r};setTimeout(gtcApply,0);
+(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;var n=$("#epGrpNav.ep-tree");if(n&&(!n.querySelector(".ep-gtitle [data-gtc]")||(S.gtc&&!n.querySelector(".ep-gtcrail"))))gtcApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-gtc]");if(!t)return;ev.stopPropagation();ev.preventDefault();S.gtc=S.gtc?0:1;save();show();var f=$(S.gtc?"#epGrpNav .ep-gtcrail [data-gtc]":"#epGrpNav .ep-gtitle [data-gtc]");if(f)f.focus()},true);

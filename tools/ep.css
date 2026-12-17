@@ -4443,3 +4443,48 @@ html body .tb-root.tb-root .eph-crrow .eph-cnv .eph-tok>button{flex:none;margin:
 .ep-dlg .ep-ofield>.eph-ic,.ep-dlg .ep-ofield>button,.ep-dlg .ep-ofield>.mat-icon{margin-left:4px}
 .ep-dlg .ep-dlg-body .ep-ofield>select,.ep-aw .ep-ofield>select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 8px center!important}
 @media (max-width:600px){.ep-dlg .ep-dlg-body .ep-ofield:not(.ep-gfr *):not(.ep-cfg-row *):not(.ep-vcb *),.ep-aw .ep-ofield{grid-template-columns:minmax(0,1fr) auto auto auto!important}}
+
+/* ===== 17.12 review (2): modals rounded like the cards, buttons as on the entity page (28px, radius 8), compact stepper, one footer row ===== */
+.ep-dlg{border-radius:12px!important;overflow:hidden}
+.ep-dlg .mdc-button{height:28px!important;min-height:28px;border-radius:8px!important;padding:0 12px!important;font:500 13px/28px Roboto,sans-serif!important;letter-spacing:.25px}
+.ep-dlg .mdc-button.ep-dlg-txt,.ep-dlg .ep-awb.txt,.ep-dlg .ep-awb.str,.ep-dlg .ep-awb.strp{background:#fff!important;border:1px solid rgba(0,0,0,.16)!important;color:#00695c!important;padding:0 11px!important}
+.ep-dlg .mdc-button.ep-dlg-txt:hover,.ep-dlg .ep-awb:is(.txt,.str,.strp):not([disabled]):hover{background:rgba(0,105,92,.06)!important}
+.ep-dlg .ep-awb.txtp{border:0!important;background:none!important;padding:0 8px!important}
+.ep-dlg .mdc-button[disabled]{border-color:rgba(0,0,0,.08)!important}
+.ep-dlg .ep-awb:is(.txt,.str,.strp)[disabled]{background:#fff!important;color:rgba(0,0,0,.38)!important}
+.ep-dlg .mdc-button .mat-icon,.ep-dlg .mdc-button .material-icons{font-size:16px!important;width:16px!important;height:16px!important}
+.ep-dlg-foot{padding:12px 20px!important}.ep-aw-foot .ep-aw-row{padding:12px 20px;min-height:0}
+.ep-hub-add{height:28px;padding:0 12px;border-radius:8px;font:500 13px/26px Roboto,sans-serif;border-color:rgba(0,0,0,.16)}
+/* stepper: steps sit together on the left, no connector line and no divider under them */
+.ep-aw .ep-awst{border-bottom:0;min-height:0;padding:12px 12px 4px;gap:4px;flex-wrap:wrap;align-items:center}
+.ep-aw .ep-awst .st,.ep-aw .ep-awst:not(.bottom) .st:first-child{height:40px;padding:0 12px 0 8px;border-radius:8px;gap:8px}
+.ep-aw .ep-awst .st.on .lb{font-size:14px;font-weight:500}
+.ep-aw .ep-awst .lb{line-height:20px}.ep-aw .ep-awst .lb small{display:inline;margin-left:6px;font:400 12px/20px Roboto,sans-serif}
+.ep-aw .ep-awst .st+.st::before{content:"";width:16px;height:1px;background:rgba(0,0,0,.24);margin:0 4px 0 -8px;flex:none}
+.ep-aw-conn .ep-aw-body{padding-top:8px}
+@media (max-width:640px){.ep-aw .ep-awst .st:not(.on) .lb{display:none}.ep-aw .ep-awst .st{padding:0 8px}.ep-aw .ep-awst .st.on .lb{white-space:nowrap}}
+/* switcher inside wizards */
+.ep-aw .tb-toggle-header.ep-awtg2{margin:0;display:inline-flex;align-self:center;justify-self:start}
+.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle{appearance:none;-webkit-appearance:none;border:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle:not(.checked){background-color:transparent}
+/* device page: Credentials already has Manage credentials — no second pencil; denser rows */
+.epd-row:has([data-mcred]) .eph-fpen{display:none!important}
+.ep-aw .ep-awst .st+.st::before{display:none}
+.ep-aw .ep-awst{gap:0;padding:12px 10px 4px}.ep-aw .ep-awst .st,.ep-aw .ep-awst:not(.bottom) .st:first-child{padding:0 10px 0 8px}
+.ep-aw .tb-toggle-header.ep-awtg2{background:rgba(0,0,0,.06);border-radius:16px;padding:2px;gap:2px;height:32px;box-sizing:border-box}
+.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle{height:28px;padding:0 16px;border-radius:14px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);display:flex;align-items:center}
+.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle.checked{background:#fff;border:1px solid #00695c;padding:0 15px;color:#00695c;font-weight:500}
+@media (max-width:420px){.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle{padding:0 10px;font-size:13px}.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle.checked{padding:0 9px}}
+/* device / profile page: denser Details rows (was 44px + 10px paddings) */
+html body .tb-root.ep-vh.ep-vh :is(#egDrawer,#epPage) .epd-sec:not(.editing) .epd-row:not(.epd-full):not(.epd-xrow){min-height:36px!important;padding-top:4px!important;padding-bottom:4px!important}
+/* groups tree collapsed to a rail */
+.tb-root.ep-hasgrp.ep-gtc{--ep-gw:44px}
+.tb-root.ep-gtc #epGrpNav.ep-tree>*:not(.ep-gtcrail){display:none!important}
+.ep-gtcbtn{flex:none}
+.ep-gtcrail{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;height:100%;box-sizing:border-box}
+.ep-gtcrail .mdc-icon-button{width:36px;height:36px;padding:6px}
+.ep-gtccur{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border-radius:8px;width:36px;color:rgba(0,0,0,.6);min-height:0;flex:0 1 auto;overflow:hidden}
+.ep-gtccur:hover{background:rgba(0,0,0,.04)}
+.ep-gtccur .mat-icon,.ep-gtccur .material-icons{font-size:20px;width:20px;height:20px;color:#00695c;flex:none}
+.ep-gtccur span:last-child{writing-mode:vertical-rl;transform:rotate(180deg);font:500 13px/20px Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:240px}
+.ep-gtcrail :is(button):focus-visible{outline:2px solid #00695c;outline-offset:1px}

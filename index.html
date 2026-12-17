@@ -13022,6 +13022,51 @@ html body .tb-root.tb-root .eph-crrow .eph-cnv .eph-tok>button{flex:none;margin:
 .ep-dlg .ep-ofield>.eph-ic,.ep-dlg .ep-ofield>button,.ep-dlg .ep-ofield>.mat-icon{margin-left:4px}
 .ep-dlg .ep-dlg-body .ep-ofield>select,.ep-aw .ep-ofield>select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 8px center!important}
 @media (max-width:600px){.ep-dlg .ep-dlg-body .ep-ofield:not(.ep-gfr *):not(.ep-cfg-row *):not(.ep-vcb *),.ep-aw .ep-ofield{grid-template-columns:minmax(0,1fr) auto auto auto!important}}
+
+/* ===== 17.12 review (2): modals rounded like the cards, buttons as on the entity page (28px, radius 8), compact stepper, one footer row ===== */
+.ep-dlg{border-radius:12px!important;overflow:hidden}
+.ep-dlg .mdc-button{height:28px!important;min-height:28px;border-radius:8px!important;padding:0 12px!important;font:500 13px/28px Roboto,sans-serif!important;letter-spacing:.25px}
+.ep-dlg .mdc-button.ep-dlg-txt,.ep-dlg .ep-awb.txt,.ep-dlg .ep-awb.str,.ep-dlg .ep-awb.strp{background:#fff!important;border:1px solid rgba(0,0,0,.16)!important;color:#00695c!important;padding:0 11px!important}
+.ep-dlg .mdc-button.ep-dlg-txt:hover,.ep-dlg .ep-awb:is(.txt,.str,.strp):not([disabled]):hover{background:rgba(0,105,92,.06)!important}
+.ep-dlg .ep-awb.txtp{border:0!important;background:none!important;padding:0 8px!important}
+.ep-dlg .mdc-button[disabled]{border-color:rgba(0,0,0,.08)!important}
+.ep-dlg .ep-awb:is(.txt,.str,.strp)[disabled]{background:#fff!important;color:rgba(0,0,0,.38)!important}
+.ep-dlg .mdc-button .mat-icon,.ep-dlg .mdc-button .material-icons{font-size:16px!important;width:16px!important;height:16px!important}
+.ep-dlg-foot{padding:12px 20px!important}.ep-aw-foot .ep-aw-row{padding:12px 20px;min-height:0}
+.ep-hub-add{height:28px;padding:0 12px;border-radius:8px;font:500 13px/26px Roboto,sans-serif;border-color:rgba(0,0,0,.16)}
+/* stepper: steps sit together on the left, no connector line and no divider under them */
+.ep-aw .ep-awst{border-bottom:0;min-height:0;padding:12px 12px 4px;gap:4px;flex-wrap:wrap;align-items:center}
+.ep-aw .ep-awst .st,.ep-aw .ep-awst:not(.bottom) .st:first-child{height:40px;padding:0 12px 0 8px;border-radius:8px;gap:8px}
+.ep-aw .ep-awst .st.on .lb{font-size:14px;font-weight:500}
+.ep-aw .ep-awst .lb{line-height:20px}.ep-aw .ep-awst .lb small{display:inline;margin-left:6px;font:400 12px/20px Roboto,sans-serif}
+.ep-aw .ep-awst .st+.st::before{content:"";width:16px;height:1px;background:rgba(0,0,0,.24);margin:0 4px 0 -8px;flex:none}
+.ep-aw-conn .ep-aw-body{padding-top:8px}
+@media (max-width:640px){.ep-aw .ep-awst .st:not(.on) .lb{display:none}.ep-aw .ep-awst .st{padding:0 8px}.ep-aw .ep-awst .st.on .lb{white-space:nowrap}}
+/* switcher inside wizards */
+.ep-aw .tb-toggle-header.ep-awtg2{margin:0;display:inline-flex;align-self:center;justify-self:start}
+.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle{appearance:none;-webkit-appearance:none;border:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle:not(.checked){background-color:transparent}
+/* device page: Credentials already has Manage credentials — no second pencil; denser rows */
+.epd-row:has([data-mcred]) .eph-fpen{display:none!important}
+.ep-aw .ep-awst .st+.st::before{display:none}
+.ep-aw .ep-awst{gap:0;padding:12px 10px 4px}.ep-aw .ep-awst .st,.ep-aw .ep-awst:not(.bottom) .st:first-child{padding:0 10px 0 8px}
+.ep-aw .tb-toggle-header.ep-awtg2{background:rgba(0,0,0,.06);border-radius:16px;padding:2px;gap:2px;height:32px;box-sizing:border-box}
+.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle{height:28px;padding:0 16px;border-radius:14px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);display:flex;align-items:center}
+.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle.checked{background:#fff;border:1px solid #00695c;padding:0 15px;color:#00695c;font-weight:500}
+@media (max-width:420px){.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle{padding:0 10px;font-size:13px}.ep-aw .tb-toggle-header.ep-awtg2 button.tb-toggle.checked{padding:0 9px}}
+/* device / profile page: denser Details rows (was 44px + 10px paddings) */
+html body .tb-root.ep-vh.ep-vh :is(#egDrawer,#epPage) .epd-sec:not(.editing) .epd-row:not(.epd-full):not(.epd-xrow){min-height:36px!important;padding-top:4px!important;padding-bottom:4px!important}
+/* groups tree collapsed to a rail */
+.tb-root.ep-hasgrp.ep-gtc{--ep-gw:44px}
+.tb-root.ep-gtc #epGrpNav.ep-tree>*:not(.ep-gtcrail){display:none!important}
+.ep-gtcbtn{flex:none}
+.ep-gtcrail{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px 0;height:100%;box-sizing:border-box}
+.ep-gtcrail .mdc-icon-button{width:36px;height:36px;padding:6px}
+.ep-gtccur{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;border-radius:8px;width:36px;color:rgba(0,0,0,.6);min-height:0;flex:0 1 auto;overflow:hidden}
+.ep-gtccur:hover{background:rgba(0,0,0,.04)}
+.ep-gtccur .mat-icon,.ep-gtccur .material-icons{font-size:20px;width:20px;height:20px;color:#00695c;flex:none}
+.ep-gtccur span:last-child{writing-mode:vertical-rl;transform:rotate(180deg);font:500 13px/20px Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:240px}
+.ep-gtcrail :is(button):focus-visible{outline:2px solid #00695c;outline-offset:1px}
 </style>
 </head>
 <body>
@@ -17572,11 +17617,12 @@ function awShell(o){dlgClose();var bd=document.createElement("div");bd.className
     '<div class="ep-aw-prog'+(o.loading?" on":"")+'"'+(o.loading?' role="progressbar" aria-label="Loading"':' aria-hidden="true"')+'><i></i></div>'+(o.top||"")+
     '<div class="ep-aw-body"><fieldset class="ep-awfs"'+(o.loading?" disabled":"")+'>'+o.body+'</fieldset></div>'+(o.foot?'<div class="ep-aw-foot">'+o.foot+'</div>':'')+'</div>';
   document.body.appendChild(bd)}
-function awSteps(st,cur,o){o=o||{};return '<div class="ep-awst'+(o.bottom?" bottom":"")+'">'+st.map(function(s,i){var on=i===cur,done=!on&&(o.done?o.done(i):!!AW.seen[i]);
-  return (i?'<i class="ln"></i>':'')+'<button type="button" class="st'+(on?" on":"")+(done?" done":"")+'" data-awstep="'+i+'"'+(on?' aria-current="step"':'')+(o.lock||AW.loading?" disabled":"")+'><span class="ic">'+(done?mi(o.icon||"check"):(i+1))+'</span><span class="lb">'+s[0]+(s[1]?'<small>Optional</small>':'')+'</span></button>'}).join("")+'</div>'}
+function awSteps(st,cur,o){o=o||{};return '<div class="ep-awst">'+st.map(function(s,i){var on=i===cur,done=!on&&(o.done?o.done(i):!!AW.seen[i]);
+  return '<button type="button" class="st'+(on?" on":"")+(done?" done":"")+'" data-awstep="'+i+'"'+(on?' aria-current="step"':'')+(o.lock||AW.loading?" disabled":"")+'><span class="ic">'+(done?mi(o.icon||"check"):(i+1))+'</span><span class="lb">'+s[0]+(s[1]?'<small>Optional</small>':'')+'</span></button>'}).join("")+'</div>'}
 function awB(t,k,v,dis,ic){return '<button type="button" class="mdc-button ep-awb '+v+'" data-aw="'+k+'"'+(dis?" disabled":"")+'>'+(ic?mi(ic):"")+'<span class="mdc-button__label">'+t+'</span></button>'}
 function awFoot2(labels){var s=AW.step,last=labels.length-1,l=AW.loading;
-  return '<div class="ep-aw-row">'+(s>0?awB("Back","back","str",l):"")+'<span class="flex-1"></span>'+(s<last?awB("Next: "+labels[s+1],"next","strp",l):"")+'</div><div class="ep-aw-div"></div><div class="ep-aw-row"><span class="flex-1"></span>'+awB("Cancel","cancel","txt",l)+awB("Add","add","pri",l)+'</div>'}
+  /* 17.12 review: one footer row — Back on the left; Cancel, Next and Add on the right */
+  return '<div class="ep-aw-row">'+(s>0?awB("Back","back","str",l):"")+'<span class="flex-1"></span>'+awB("Cancel","cancel","txt",l)+(s<last?awB("Next: "+labels[s+1],"next","strp",l):"")+awB("Add","add","pri",l)+'</div>'}
 function awLbl(l){return /\*$/.test(l)?l.replace(/\*$/,"")+'<b class="eph-req" aria-hidden="true">*</b>':l}
 function awSub(key,hint){var er=AW.err[key];return '<div class="ep-awsub" id="awe-'+key+'">'+(er?'<span class="e" role="alert">'+er+'</span>':(hint?'<span class="h">'+hint+'</span>':''))+'</div>'}
 function awF(key,label,o){o=o||{};var v=AW.f[key]==null?"":AW.f[key],er=AW.err[key],at=' data-awf="'+key+'" spellcheck="false" autocomplete="off" aria-describedby="awe-'+key+'"'+(er?' aria-invalid="true"':'')+(/\*$/.test(label)?' aria-required="true"':'');
@@ -17587,7 +17633,8 @@ function awSel(key,label,opts,o){o=o||{};var cur=AW.f[key];return '<div class="e
 function awCb(key,label,hint){return '<label class="ep-awcb"><input type="checkbox" data-awc="'+key+'"'+(AW.f[key]?" checked":"")+'><span>'+label+(hint?'<small>'+hint+'</small>':'')+'</span></label>'}
 function awIc(k,key,icon,title,cls){return '<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic ep-awic '+(cls||"")+'" data-aw="'+k+'" data-awk="'+key+'" title="'+title+'" aria-label="'+title+'">'+mi(icon)+'</button>'}
 function awGenCopy(key,gen,copy){return awIc("gen",key,"autorenew",gen,"if-empty")+awIc("copy",key,"content_copy",copy,"if-val")}
-function awTgl(key,opts){return '<div class="ep-tgl" role="tablist">'+opts.map(function(o){return '<button type="button" role="tab" aria-selected="'+(AW.f[key]===o[0])+'" class="'+(AW.f[key]===o[0]?"on":"")+'" data-awset="'+key+'|'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'}
+/* the prototype's own switcher (tb-toggle-header, as in Details › Credentials and Check connectivity), not a separate segmented control */
+function awTgl(key,opts){return '<div class="tb-toggle-header ep-credtg ep-awtg2" data-seg role="tablist">'+opts.map(function(o){return '<button type="button" role="tab" aria-selected="'+(AW.f[key]===o[0])+'" class="tb-toggle'+(AW.f[key]===o[0]?" checked":"")+'" data-awset="'+key+'|'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'}
 var AWMSG={name:["Name is required.","Name should be less than 256"],label:["","Label should be less than 256"],token:["Access token is required.","Access token length must be from 1 to 32 characters."],pem:["Certificate is required."],ep:["Endpoint Client Name is required."],
   pkey:["Provision device key is required."],psecret:["Provision device secret is required."],xpem:["Certificate is required."],tele:["Telemetry topic filter is required."],attrp:["Attributes publish topic filter is required."],attrs:["Attributes subscribe topic is required"],
   snmpto:["Timeout is required."],snmpre:["Retries is required."],snmpfq:["Querying frequency is required."],snmpkey:["Data key is required."],snmpoid:["OID is required."]};
@@ -17818,6 +17865,15 @@ function frzApply(){var ch=0;for(var k in FROZEN)if(S[k]!==FROZEN[k]){S[k]=FROZE
 function frzPanel(){try{$$("#pd .pd-seg").forEach(function(seg){var b=seg.querySelector("[data-pd]");if(b&&FROZEN.hasOwnProperty(b.getAttribute("data-pd")))seg.classList.add("ep-frz")});$$("#pd .ep-preset").forEach(function(x){x.classList.add("ep-frz")})}catch(e){}}
 if(frzApply())save();
 var showFRZ=show;show=function(){frzApply();var r=showFRZ.apply(this,arguments);frzPanel();return r};setTimeout(function(){frzPanel()},0);setTimeout(function(){frzPanel()},400);
+
+/* 17.12 review: the groups tree can be collapsed to a narrow rail (the list gets its width); the rail shows the current group and expands on click */
+function gtcApply(){try{var rt=$(".tb-root"),nav=$("#epGrpNav.ep-tree");if(!rt)return;var on=!!S.gtc&&!!nav;rt.classList.toggle("ep-gtc",on);if(!nav)return;
+  var ttl=nav.querySelector(".ep-gtitle");if(ttl&&!ttl.querySelector("[data-gtc]"))ttl.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtcbtn" data-gtc title="Collapse groups" aria-label="Collapse groups">'+mi("first_page")+'</button>');
+  var rail=nav.querySelector(".ep-gtcrail");if(on){var cur=S.grp||("All "+(E().title||"entities").toLowerCase()),h='<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-gtc title="Expand groups" aria-label="Expand groups">'+mi("last_page")+'</button><button type="button" class="ep-gtccur" data-gtc title="'+q(cur)+' — expand groups">'+mi(S.grp?"folder":"folder_copy")+'<span>'+q(cur)+'</span></button>';
+    if(!rail){rail=document.createElement("div");rail.className="ep-gtcrail";nav.appendChild(rail)}if(rail.__h!==h){rail.innerHTML=h;rail.__h=h}}else if(rail)rail.remove()}catch(e){}}
+var showGTC=show;show=function(){var r=showGTC.apply(this,arguments);gtcApply();return r};setTimeout(gtcApply,0);
+(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;var n=$("#epGrpNav.ep-tree");if(n&&(!n.querySelector(".ep-gtitle [data-gtc]")||(S.gtc&&!n.querySelector(".ep-gtcrail"))))gtcApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-gtc]");if(!t)return;ev.stopPropagation();ev.preventDefault();S.gtc=S.gtc?0:1;save();show();var f=$(S.gtc?"#epGrpNav .ep-gtcrail [data-gtc]":"#epGrpNav .ep-gtitle [data-gtc]");if(f)f.focus()},true);
 
 
 /* ================================================================
