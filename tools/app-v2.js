@@ -2746,7 +2746,7 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
   if($(".ep-addm")){closeMenu();return}closeMenu();var dv=S.ent==="device",it=dv?[["insert_drive_file","Add new device"],["science","Add emulator"],["file_upload","Import device"],["hub","Add from IoT Hub"]]:[["insert_drive_file","Add new asset"],["file_upload","Import asset"]];
   var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-gtbm ep-addm";m.innerHTML=it.map(function(x){return '<button data-addm="'+x[1]+'">'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("");document.body.appendChild(m);
   var rr=t.getBoundingClientRect();m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.right-m.offsetWidth))+"px"},true);
-document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-addm]");if(!b)return;ev.stopPropagation();closeMenu();dlgToast("Prototype: "+b.getAttribute("data-addm")+(S.grp?" into “"+S.grp+"”":""))},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-addm]");if(!b)return;ev.stopPropagation();if(typeof awEntry==="function"&&awEntry(b.getAttribute("data-addm")))return;closeMenu();dlgToast("Prototype: "+b.getAttribute("data-addm")+(S.grp?" into “"+S.grp+"”":""))},true);
 var inSelF=inSel;inSel=function(r){if(S.ent==="device"||S.ent==="asset"){if(S.ent==="device"&&S.fstate&&((S.fstate==="Active")!==(r.st!==0)))return false;if(S.fprof&&S.fprofEnt===S.ent&&r.p!==S.fprof)return false}return inSelF(r)};
 function fltOn(){return !!((S.ent==="device"&&S.fstate)||(S.fprof&&S.fprofEnt===S.ent))}
 function fltMark(){var b=$('#epTbLeft button[title$=" filter"]');if(b)b.classList.toggle("ep-flton",fltOn())}
@@ -3626,3 +3626,269 @@ function factsGroupsFit(){try{var r=rec();if(!r||!r.gr||!r.gr.length)return;var 
 var showFGF=show;show=function(){var x=showFGF.apply(this,arguments);factsGroupsFit();setTimeout(factsGroupsFit,80);return x};setTimeout(factsGroupsFit,300);
 (function(){var t=0;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(factsGroupsFit,120)});
   document.addEventListener("mouseup",function(){setTimeout(factsGroupsFit,60)})})();
+
+/* ===================== 17.12 — Add flows: Add new device, Add device profile, Import device, Add from IoT Hub =====================
+   Built from the audit sheet "Devices — звірка флоу додавання з платформою" (rows marked "Будувати"). Copy and structure come from live
+   thingsboard.cloud (17.12) and the repo: device-wizard-dialog, add-device-profile-dialog, import-dialog-csv, device-check-connectivity-dialog,
+   tb-iot-hub-add-item-dialog + tb-device-install-dialog. The dialogs do not close on backdrop click or Esc (disableClose on the platform).
+   Not built on purpose (undecided / "Пізніше" in the sheet): Overwrite activity time, creating a profile from the field, Cancel confirm,
+   emulator pages, IoT Hub filter panel, Import device profile dialog, duplicate-name and file errors, the empty list state. */
+var AW=null,AWNEW=null,AWHUB=null;
+function awEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function awRand(n){var a="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",o="";for(var i=0;i<n;i++)o+=a[Math.floor(Math.random()*a.length)];return o}
+function awNow(){var d=new Date(),p=function(x){return String(x).padStart(2,"0")};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())}
+/* A/B "Add result": what the server answers to Add / Import / IoT Hub provisioning */
+if(!S.addresDef){S.addres="ok";S.addresDef=1}
+PD_NEW.unshift("addres");
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="addres"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="What the server answers when you press Add in the add flows (Add new device, Import device, Add from IoT Hub): the entity is created and the “Device created. Let&#39;s check connectivity!” dialog opens; created without that dialog (the user ticked “Do not show again”); or the error “Maximum allowed devices limit reached!”"><span class="k">Add result</span><span class="pd-segs">'+[["ok","Created"],["quiet","No dialog"],["limit","Device limit"]].map(function(o){return '<button data-pd="addres" data-val="'+o[0]+'" class="'+(S.addres===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
+/* created rows: newest first, like the platform list sorted by Created time; kept in S.added so a reload keeps them */
+function awAddRow(k,row,restore){var e=ENT[k];if(!e)return;E();if(e.__base)e.__base.unshift(row);if(e.rows!==e.__base)e.rows.unshift(row);if(S.ent===k)S.row=(S.row||0)+1;
+  if(!restore){S.added=S.added||{};(S.added[k]=S.added[k]||[]).unshift(row)}}
+(function(){var A=S.added||{},any=0;Object.keys(A).forEach(function(k){(A[k]||[]).slice().reverse().forEach(function(r){awAddRow(k,r,1);any=1})});if(any)setTimeout(show,0)})();
+var dlgTokAW=dlgTok;dlgTok=function(r){return (r&&r.tok)||dlgTokAW(r)};
+function awErrToast(t){$$(".ep-awerr").forEach(function(x){x.remove()});var x=document.createElement("div");x.className="ep-awerr";x.setAttribute("role","alert");
+  x.innerHTML='<span>'+awEsc(t)+'</span><button type="button" data-awerrx>Close</button>';document.body.appendChild(x);x.querySelector("button").onclick=function(){x.remove()};setTimeout(function(){x.remove()},8000)}
+
+/* ---- shell, stepper, fields ---- */
+function awShell(o){dlgClose();var bd=document.createElement("div");bd.className="ep-dlg-bd ep-aw-bd";
+  bd.innerHTML='<div class="ep-dlg ep-aw '+(o.cls||"")+'" role="dialog" aria-modal="true" aria-labelledby="epAwT" tabindex="-1"><div class="ep-dlg-head"><h2 id="epAwT">'+o.title+'</h2><span class="flex-1"></span>'+
+    (o.help?'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-dlg-x" data-aw="help" title="Help" aria-label="Help">'+mi("help")+'</button>':'')+
+    '<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-dlg-x" data-aw="'+(o.x||"cancel")+'" title="Close" aria-label="Close"'+(o.xdis?" disabled":"")+'>'+mi("close")+'</button></div>'+
+    '<div class="ep-aw-prog'+(o.loading?" on":"")+'"'+(o.loading?' role="progressbar" aria-label="Loading"':' aria-hidden="true"')+'><i></i></div>'+(o.top||"")+
+    '<div class="ep-aw-body"><fieldset class="ep-awfs"'+(o.loading?" disabled":"")+'>'+o.body+'</fieldset></div>'+(o.foot?'<div class="ep-aw-foot">'+o.foot+'</div>':'')+'</div>';
+  document.body.appendChild(bd)}
+function awSteps(st,cur,o){o=o||{};return '<div class="ep-awst'+(o.bottom?" bottom":"")+'">'+st.map(function(s,i){var on=i===cur,done=!on&&(o.done?o.done(i):!!AW.seen[i]);
+  return (i?'<i class="ln"></i>':'')+'<button type="button" class="st'+(on?" on":"")+(done?" done":"")+'" data-awstep="'+i+'"'+(on?' aria-current="step"':'')+(o.lock||AW.loading?" disabled":"")+'><span class="ic">'+(done?mi(o.icon||"check"):(i+1))+'</span><span class="lb">'+s[0]+(s[1]?'<small>Optional</small>':'')+'</span></button>'}).join("")+'</div>'}
+function awB(t,k,v,dis,ic){return '<button type="button" class="mdc-button ep-awb '+v+'" data-aw="'+k+'"'+(dis?" disabled":"")+'>'+(ic?mi(ic):"")+'<span class="mdc-button__label">'+t+'</span></button>'}
+function awFoot2(labels){var s=AW.step,last=labels.length-1,l=AW.loading;
+  return '<div class="ep-aw-row">'+(s>0?awB("Back","back","str",l):"")+'<span class="flex-1"></span>'+(s<last?awB("Next: "+labels[s+1],"next","strp",l):"")+'</div><div class="ep-aw-div"></div><div class="ep-aw-row"><span class="flex-1"></span>'+awB("Cancel","cancel","txt",l)+awB("Add","add","pri",l)+'</div>'}
+function awSub(key,hint){var er=AW.err[key];return '<div class="ep-awsub" id="awe-'+key+'">'+(er?'<span class="e" role="alert">'+er+'</span>':(hint?'<span class="h">'+hint+'</span>':''))+'</div>'}
+function awF(key,label,o){o=o||{};var v=AW.f[key]==null?"":AW.f[key],er=AW.err[key],at=' data-awf="'+key+'" spellcheck="false" autocomplete="off" aria-describedby="awe-'+key+'"'+(er?' aria-invalid="true"':'')+(/\*$/.test(label)?' aria-required="true"':'');
+  return '<div class="ep-awf'+(er?" err":"")+(v===""?" empty":"")+(o.cls?" "+o.cls:"")+'" data-awfw="'+key+'" data-hint="'+q(awEsc(o.hint||""))+'"><label class="ep-ofield'+(o.area?" area":"")+'"><span class="l">'+label+'</span>'+
+    (o.area?'<textarea rows="'+(o.rows||1)+'"'+at+'>'+awEsc(v)+'</textarea>':'<input'+at+' value="'+awEsc(v)+'"'+(o.type?' type="'+o.type+'"':'')+(o.ro?" readonly":"")+'>')+(o.suffix||'')+'</label>'+awSub(key,o.hint)+'</div>'}
+function awSel(key,label,opts,o){o=o||{};var cur=AW.f[key];return '<div class="ep-awf'+(o.cls?" "+o.cls:"")+'"><label class="ep-ofield ep-gsel">'+(o.nolabel?'':'<span class="l">'+label+'</span>')+'<select data-aws="'+key+'"'+(o.nolabel?' aria-label="'+label+'"':'')+(/\*$/.test(label)?' aria-required="true"':'')+'>'+
+  opts.map(function(x){var v=Array.isArray(x)?x[0]:x,t=Array.isArray(x)?x[1]:x;return '<option value="'+awEsc(v)+'"'+(v===cur?" selected":"")+'>'+awEsc(t)+'</option>'}).join("")+'</select></label><div class="ep-awsub">'+(o.hint?'<span class="h">'+o.hint+'</span>':'')+'</div></div>'}
+function awCb(key,label,hint){return '<label class="ep-awcb"><input type="checkbox" data-awc="'+key+'"'+(AW.f[key]?" checked":"")+'><span>'+label+(hint?'<small>'+hint+'</small>':'')+'</span></label>'}
+function awIc(k,key,icon,title,cls){return '<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic ep-awic '+(cls||"")+'" data-aw="'+k+'" data-awk="'+key+'" title="'+title+'" aria-label="'+title+'">'+mi(icon)+'</button>'}
+function awGenCopy(key,gen,copy){return awIc("gen",key,"autorenew",gen,"if-empty")+awIc("copy",key,"content_copy",copy,"if-val")}
+function awTgl(key,opts){return '<div class="ep-tgl" role="tablist">'+opts.map(function(o){return '<button type="button" role="tab" aria-selected="'+(AW.f[key]===o[0])+'" class="'+(AW.f[key]===o[0]?"on":"")+'" data-awset="'+key+'|'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'}
+var AWMSG={name:["Name is required.","Name should be less than 256"],label:["","Label should be less than 256"],token:["Access token is required.","Access token length must be from 1 to 32 characters."],pem:["Certificate is required."],ep:["Endpoint Client Name is required."],
+  pkey:["Provision device key is required."],psecret:["Provision device secret is required."],xpem:["Certificate is required."],tele:["Telemetry topic filter is required."],attrp:["Attributes publish topic filter is required."],attrs:["Attributes subscribe topic is required"],
+  snmpto:["Timeout is required."],snmpre:["Retries is required."],snmpfq:["Querying frequency is required."],snmpkey:["Data key is required."],snmpoid:["OID is required."]};
+var AWMAX={name:255,label:255,token:32};
+function awMsg(key){var m=AWMSG[key];if(!m)return "";var v=String(AW.f[key]==null?"":AW.f[key]);if(m[0]&&!v.trim())return m[0];if(AWMAX[key]&&v.length>AWMAX[key])return m[1];return ""}
+function awPaint(key){var w=$('.ep-aw [data-awfw="'+key+'"]');if(!w)return;var er=AW.err[key],s=w.querySelector(".ep-awsub"),i=w.querySelector("[data-awf]"),h=w.getAttribute("data-hint");w.classList.toggle("err",!!er);
+  if(i){if(er)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}if(s)s.innerHTML=er?'<span class="e" role="alert">'+er+'</span>':(h?'<span class="h">'+h+'</span>':'')}
+function awCheckKeys(keys){var ok=true;keys.forEach(function(k){var m=awMsg(k);if(m){AW.err[k]=m;ok=false}else delete AW.err[k]});return ok}
+function awClose(){AW=null;AWHUB=null;dlgClose()}
+function awSelOf(a){if(!a||!a.closest||!a.closest(".ep-aw"))return "";var at=["data-awf","data-aws","data-awset","data-awstep","data-awcol","data-awcolk","data-awhub","data-awpage"];for(var i=0;i<at.length;i++)if(a.hasAttribute(at[i]))return "["+at[i]+'="'+a.getAttribute(at[i]).replace(/"/g,'\\"')+'"]';
+  if(a.hasAttribute("data-awgrp"))return "[data-awgrp]";if(a.hasAttribute("data-aw"))return '[data-aw="'+a.getAttribute("data-aw")+'"]'+(a.hasAttribute("data-awk")?'[data-awk="'+a.getAttribute("data-awk")+'"]':"");var c=a.closest("[data-awc]");return c?'[data-awc="'+c.getAttribute("data-awc")+'"] button':""}
+function awRender(){if(!AW)return;var sc=$(".ep-aw-body"),st=sc?sc.scrollTop:0,k=AW.kind+"|"+AW.step,same=sc&&AW._k===k,prev=same?awSelOf(document.activeElement):"";({dev:awDev,prof:awProf,imp:awImp,hub:awHub,conn:awConn})[AW.kind]();AW._k=k;
+  var ek=Object.keys(AW.err||{})[0];if(!AW.focus&&ek&&AW.errFocus){AW.focus='[data-awf="'+ek+'"]'}AW.errFocus=0;
+  var nb=$(".ep-aw-body");if(nb&&same)nb.scrollTop=st;var el=AW.focus&&$(".ep-aw "+AW.focus);AW.focus=null;if(!el&&prev)el=$(".ep-aw "+prev);if(el&&el.disabled)el=null;if(!el&&same)el=$(".ep-aw");
+  if(!el&&!same)el=$(".ep-aw .ep-aw-body input:not([disabled]):not([type=checkbox]):not([readonly]),.ep-aw .ep-aw-body select,.ep-aw .ep-aw-body textarea")||$(".ep-aw .ep-aw-body .ep-awb:not([disabled])")||$(".ep-aw .ep-aw-foot .ep-awb.pri:not([disabled]),.ep-aw .ep-aw-foot .ep-awb.strp:not([disabled])")||$(".ep-aw");
+  if(el){try{el.focus({preventScroll:same});if(el.setSelectionRange&&el.type!=="checkbox"){var n=el.value.length;el.setSelectionRange(n,n)}}catch(e){}}}
+
+/* ---- Add new device (device-wizard-dialog) ---- */
+function awProfList(){var e=ENT.deviceProfile;return e.__base||e.rows}
+function awProfOf(n){return awProfList().filter(function(r){return r.n===n})[0]}
+function awIsLw(){var p=awProfOf(AW.f.profile);return !!p&&p.tt==="LWM2M"}
+function awDevOpen(){var def=awProfList().filter(function(r){return r.def})[0],own=(typeof OWN==="function"&&OWN())||"";
+  AW={kind:"dev",step:0,seen:{},err:{},loading:0,f:{name:"",label:"",profile:def?def.n:"default",gw:false,owner:own||"Tenant",groups:S.grp?[S.grp]:[],desc:"",cred:"token",token:awRand(20),pem:"",cid:"",user:"",pass:"",ep:"",lwmode:"No Security"}};awRender()}
+function awDevKeys(step){var f=AW.f;if(step===0)return ["name","label"];if(awIsLw())return ["ep"];return f.cred==="token"?["token"]:f.cred==="x509"?["pem"]:[]}
+function awDevCheck(step){var ok=awCheckKeys(awDevKeys(step));if(step===1&&!awIsLw()&&AW.f.cred==="mqtt"){if(!AW.f.cid.trim()&&!AW.f.user.trim()){AW.err.mqtt=1;ok=false}else delete AW.err.mqtt}return ok}
+function awChips(){var f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(function(g){return g[0]}).filter(function(g){return f.groups.indexOf(g)<0});
+  return '<div class="ep-awf"><label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+f.groups.map(function(g,i){return '<span class="ep-chip">'+awEsc(g)+'<button type="button" class="ep-awchx" data-awchip="'+i+'" aria-label="Remove '+awEsc(g)+'">'+mi("cancel")+'</button></span>'}).join("")+
+    '<input data-awgrp list="epAwGrp" placeholder="Entity group list" autocomplete="off" aria-label="Groups"></span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
+function awDev(){var f=AW.f,lw=awIsLw(),h="";
+  if(AW.step===0)h=awF("name","Name*")+awF("label","Label")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+
+    '<div class="ep-awtg">'+epSwitch(f.gw,'data-awc="gw"',"Is gateway")+'</div>'+
+    '<div class="ep-awpanel"><div class="ep-awpanel-t">Owner and groups</div>'+awSel("owner","Owner*",["Tenant"].concat(gCustList()))+awChips()+'</div>'+awF("desc","Description",{area:1});
+  else if(lw)h='<div class="ep-dlg-sub">Client Security Config</div>'+awF("ep","Endpoint Client Name*")+awSel("lwmode","Security config mode",["No Security"]);
+  else{h='<div class="ep-dlg-sub">Credentials type</div>'+awTgl("cred",[["token","Access token"],["x509","X.509"],["mqtt","MQTT Basic"]]);
+    if(f.cred==="token")h+=awF("token","Access token*",{suffix:awGenCopy("token","Generate","Copy access token")});
+    if(f.cred==="x509")h+=awF("pem","Certificate in PEM format*",{area:1,rows:15});
+    if(f.cred==="mqtt")h+=awF("cid","Client ID",{suffix:awGenCopy("cid","Generate Client ID","Copy Client ID")})+awF("user","User Name",{suffix:awGenCopy("user","Generate User name","Copy User Name")})+
+      awF("pass","Password",{type:AW.showPass?"text":"password",suffix:awIc("showpass","pass",AW.showPass?"visibility_off":"visibility",AW.showPass?"Hide password":"Show password")+awIc("gen","pass","autorenew","Generate Password","if-empty")})+
+      '<div class="ep-awnote'+(AW.err.mqtt?" err":"")+'"'+(AW.err.mqtt?' role="alert"':'')+'>Client ID and/or User Name are necessary</div>'}
+  var L=["Device details","Credentials"];
+  awShell({title:"Add new device",cls:"ep-aw-dev",help:1,loading:AW.loading,top:awSteps([[L[0]],[L[1],!lw]],AW.step),body:h,foot:awFoot2(L)})}
+function awDevAdd(){if(!awDevCheck(0)){AW.step=0;AW.errFocus=1;awRender();return}if(!awDevCheck(1)){AW.seen[0]=1;AW.step=1;AW.errFocus=1;if(AW.err.mqtt)AW.focus='[data-awf="cid"]';awRender();return}
+  AW.loading=1;awRender();setTimeout(function(){if(!AW||AW.kind!=="dev")return;AW.loading=0;
+    if(S.addres==="limit"){AW.step=0;AW.focus='[data-awf="name"]';awRender();awErrToast("Maximum allowed devices limit reached!");return}
+    var f=AW.f,row={n:f.name.trim(),p:f.profile,c:awNow(),st:0,gr:f.groups.slice(),gw:f.gw?1:0};if(f.label.trim())row.lbl=f.label.trim();if(f.desc.trim())row.desc=f.desc.trim();if(f.owner!=="Tenant")row.cust=f.owner;
+    if((AW.seen[1]||AW.step===1)&&!awIsLw()&&f.cred==="token")row.tok=f.token.trim();
+    awAddRow("device",row);awClose();save();show();if(S.addres!=="quiet"){AWNEW=row;dlgConn(row)}},900)}
+/* after create: the platform opens Check connectivity titled "Device created. Let's check connectivity!" with a "Do not show again" slide toggle */
+var dlgConnAW=dlgConn;dlgConn=function(r){var n=AWNEW;dlgConnAW(n||r);if(!n)return;var d=$(".ep-dlg-conn");if(!d)return;var h=d.querySelector(".ep-dlg-head h2");if(h)h.textContent="Device created. Let's check connectivity!";
+  d.setAttribute("aria-label","Device created. Let's check connectivity!");var f=d.querySelector(".ep-dlg-foot");if(f&&!f.querySelector(".ep-awdns"))f.insertAdjacentHTML("afterbegin",'<span class="ep-awdns">'+epSwitch(S.addres==="quiet",'data-awdns',"Do not show again")+'</span>')};
+var dlgAiAW=dlgAi;dlgAi=function(r){return dlgAiAW(AWNEW||r)};
+var dlgCloseAW=dlgClose;dlgClose=function(){var r=dlgCloseAW.apply(this,arguments);if(AWNEW)setTimeout(function(){if(!$(".ep-dlg-bd"))AWNEW=null},0);return r};
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-awdns]");if(!t)return;ev.stopPropagation();ev.preventDefault();var on=S.addres!=="quiet";S.addres=on?"quiet":"ok";save();
+  var b=t.querySelector(".mdc-switch");if(b){b.classList.toggle("mdc-switch--selected",on);b.classList.toggle("mdc-switch--checked",on);b.classList.toggle("mdc-switch--unselected",!on);b.setAttribute("aria-checked",on?"true":"false")}
+  $$('#pd [data-pd="addres"]').forEach(function(x){x.classList.toggle("on",x.getAttribute("data-val")===S.addres)})},true);
+
+/* ---- Add device profile (add-device-profile-dialog): 3 steps, the last two optional ---- */
+var AWTT=[["DEFAULT","Default","Supports basic MQTT, HTTP and CoAP transport"],["MQTT","MQTT","Enables advanced MQTT transport settings"],["COAP","CoAP","Enables advanced CoAP transport settings"],["LWM2M","LWM2M","LWM2M transport type"],["SNMP","SNMP","Specify SNMP transport configuration"]];
+function awProfOpen(){AW={kind:"prof",step:0,seen:{},err:{},loading:0,f:{name:"",rc:"",dash:"",queue:"",edgerc:"",desc:"",tt:"DEFAULT",spark:false,tele:"v1/devices/me/telemetry",attrp:"v1/devices/me/attributes",attrs:"v1/devices/me/attributes",mqttpl:"JSON",puback:false,
+  coapt:"Default",coappl:"JSON",psm:"Discontinuous Reception (DRX)",snmpto:"500",snmpre:"0",snmpsc:"Client attributes (SNMP GET)",snmpfq:"5000",snmpdt:"String",snmpkey:"",snmpoid:"",lwinit:false,lwobs:"Single",
+  strat:"Disabled",pkey:awRand(20),psecret:awRand(20),xnew:false,xpem:"",xcn:"(.*)"}};awRender()}
+function awProfKeys(step){var f=AW.f;if(step===0)return ["name"];if(step===1)return f.tt==="MQTT"?["tele","attrp","attrs"]:f.tt==="SNMP"?["snmpto","snmpre","snmpfq","snmpkey","snmpoid"]:[];return f.strat==="Disabled"?[]:f.strat==="X509 Certificates Chain"?["xpem"]:["pkey","psecret"]}
+function awProf(){var f=AW.f,h="",L=["Device profile details","Transport configuration","Device provisioning"];
+  if(AW.step===0)h=awF("name","Name*")+awSel("rc","Default rule chain",["","Root Rule Chain"])+awSel("dash","Mobile dashboard",[""],{hint:"Used by mobile application as a device details dashboard"})+awSel("queue","Queue",["","Main","HighPriority","SequentialByOriginator"])+
+    awSel("edgerc","Default edge rule chain",["","Edge Root Rule Chain"],{hint:"Used on edge as rule chain to process incoming data for devices of this device profile"})+
+    '<div class="ep-awimg"><div class="t">Device profile image</div><div class="r"><span class="eph-pimg">'+mi("image")+'<span>No image selected</span></span>'+awB("Browse from gallery","pimg","txtp",0,"photo_library")+awB("Set link","pimg","txtp",0,"link")+'</div></div>'+awF("desc","Description",{area:1});
+  else if(AW.step===1){var tt=AWTT.filter(function(x){return x[0]===f.tt})[0];h=awSel("tt","Transport type*",AWTT.map(function(x){return [x[0],x[1]]}),{hint:tt[2]});
+    if(f.tt==="MQTT")h+=awCb("spark","MQTT Sparkplug B Edge of Network (EoN) node.")+'<div class="ep-awpanel"><div class="ep-awpanel-t">MQTT device topic filters</div>'+awF("tele","Telemetry topic filter*")+awF("attrp","Attributes publish topic filter*")+awF("attrs","Attributes subscribe topic filter*")+
+      '<div class="ep-awnote">Single <code>[+]</code> and multi-level <code>[#]</code> wildcards supported.<br><code>[+]</code> is suitable for any topic filter level. Ex.: <b>v1/devices/+/telemetry</b> or <b>+/devices/+/attributes</b>.<br><code>[#]</code> can replace the topic filter itself and must be the last symbol of the topic. Ex.: <b>#</b> or <b>v1/devices/me/#</b>.</div></div>'+
+      '<div class="ep-awpanel"><div class="ep-awpanel-t">MQTT device payload</div>'+awSel("mqttpl","MQTT device payload",["JSON"],{nolabel:1})+'</div>'+
+      awCb("puback","Send PUBACK on PUBLISH message validation failure","By default, the platform will close the MQTT session on message validation failure. When enabled, the platform will send publish acknowledgment instead of closing the session.");
+    if(f.tt==="COAP")h+=awSel("coapt","CoAP device type*",["Default","Efento NB-IoT"])+(f.coapt==="Default"?awSel("coappl","CoAP device payload",["JSON","Protobuf"]):"")+awSel("psm","Power Saving Mode",["Power Saving Mode (PSM)","Discontinuous Reception (DRX)","Extended Discontinuous Reception (eDRX)"]);
+    if(f.tt==="SNMP")h+='<div class="ep-awrow2">'+awF("snmpto","Timeout, ms*",{type:"number"})+awF("snmpre","Retries*",{type:"number"})+'</div><div class="ep-awpanel"><div class="ep-awpanel-t">Communication configs</div><div class="ep-awrow2">'+
+      awSel("snmpsc","Scope*",["Telemetry (SNMP GET)","Client attributes (SNMP GET)","Shared attributes (SNMP SET)","To-device RPC request (SNMP GET/SET)","From-device RPC request (SNMP TRAP)"])+awF("snmpfq","Querying frequency, ms*",{type:"number"})+'</div>'+
+      '<div class="ep-awrow3">'+awSel("snmpdt","Data type*",["String","Integer","Boolean","Double","JSON"])+awF("snmpkey","Data key*")+awF("snmpoid","OID*")+'</div><div class="ep-awbtns">'+awB("Add mapping","proto","strp")+'</div></div><div class="ep-awbtns">'+awB("Add communication config","proto","strp")+'</div>';
+    if(f.tt==="LWM2M")h+='<div class="ep-ostabs ep-awtabs" role="tablist">'+["LWM2M Model","Bootstrap","Other settings","JSON Config Profile Device"].map(function(t,i){return '<button type="button" role="tab" aria-selected="'+(i===0)+'" class="'+(i?"":"on")+'" data-aw="'+(i?"lwtab":"noop")+'">'+t+'</button>'}).join("")+'</div>'+
+      '<div class="ep-awf"><label class="ep-ofield ep-chips"><span class="l">Object list</span><span class="cs"><input placeholder="No objects selected." aria-label="Object list" data-awnoop></span></label><div class="ep-awsub"></div></div>'+
+      awCb("lwinit","Initialize attributes and telemetry using Observe strategy")+awSel("lwobs","Observe strategy",["Single"])}
+  else{h=awSel("strat","Provision strategy*",["Disabled","Allow to create new devices","Check for pre-provisioned devices","X509 Certificates Chain"]);
+    if(f.strat==="Allow to create new devices"||f.strat==="Check for pre-provisioned devices")h+=awF("pkey","Provision device key*",{suffix:awIc("copy","pkey","content_copy","Copy provision key")})+awF("psecret","Provision device secret*",{suffix:awIc("copy","psecret","content_copy","Copy provision secret")});
+    if(f.strat==="X509 Certificates Chain")h+='<div class="ep-awnote">X.509 certificates strategy is used to provision devices by client certificates in two-way TLS communication. <a href="#" data-aw="proto">More</a></div>'+
+      awCb("xnew","Create new devices","If selected new devices will be created and client certificate will be used as device credentials.")+awF("xpem","Certificate in PEM format*",{area:1,rows:6})+awF("xcn","CN Regular Expression variable*",{hint:"Required to fetch device name from device&#39;s X509 certificate&#39;s common name."})}
+  awShell({title:"Add device profile",cls:"ep-aw-prof",help:1,loading:AW.loading,top:awSteps([[L[0]],[L[1],1],[L[2],1]],AW.step),body:h,foot:awFoot2(L)})}
+function awProfAdd(){for(var s=0;s<3;s++)if(!awCheckKeys(awProfKeys(s))){if(s!==AW.step)AW.seen[AW.step]=1;AW.step=s;AW.errFocus=1;awRender();return}
+  AW.loading=1;awRender();setTimeout(function(){if(!AW||AW.kind!=="prof")return;var f=AW.f,row={n:f.name.trim(),pt:"Default",tt:AWTT.filter(function(x){return x[0]===f.tt})[0][1],c:awNow(),def:0};if(f.desc.trim())row.desc=f.desc.trim();
+    awAddRow("deviceProfile",row);awClose();save();show()},900)}
+
+/* ---- Import device (import-dialog-csv): vertical stepper, 5 steps. The prototype "uploads" a sample file ---- */
+var AWCSV={name:"devices.csv",head:["name","type","label","serialNumber","firmwareVersion"],rows:[["Thermostat T-201","Smart Thermostats","Office 201","SN-000201","2.1.0"],["Thermostat T-202","Smart Thermostats","Office 202","SN-000202","2.1.0"],["Thermostat T-203","Smart Thermostats","Office 203","SN-000203","2.0.4"]]};
+var AWCOLT=["Name","Type","Label","Description","Shared attribute","Server attribute","Time series","Is Gateway","Access token","X.509","MQTT client ID","MQTT user name","MQTT password","SNMP host","SNMP port","SNMP version (v1, v2c or v3)","SNMP community string"];
+function awImpOpen(){AW={kind:"imp",step:0,seen:{},err:{},loading:0,f:{file:"",delim:",",isHeader:true,isUpdate:true,cols:AWCSV.head.map(function(h,i){return {t:["Name","Type","Label"][i]||"Server attribute",k:h}})},res:null};awRender()}
+function awImpRun(){var e=ENT.device,base=e.__base||e.rows,cols=AW.f.cols,ix=function(t){for(var i=0;i<cols.length;i++)if(cols[i].t===t)return i;return -1},ni=ix("Name"),ti=ix("Type"),li=ix("Label"),res={created:0,updated:0,errors:0,list:[]};
+  AWCSV.rows.forEach(function(r){var n=r[ni<0?0:ni],ex=base.filter(function(x){return x.n===n})[0];if(ex){if(AW.f.isUpdate)res.updated++;return}
+    if(S.addres==="limit"){res.errors++;res.list.push("Maximum allowed devices limit reached!");return}
+    var row={n:n,p:ti>=0&&awProfOf(r[ti])?r[ti]:"default",c:awNow(),st:0,gr:S.grp?[S.grp]:[],gw:0};if(li>=0)row.lbl=r[li];awAddRow("device",row);res.created++});
+  AW.res=res;save()}
+function awImp(){var s=AW.step,f=AW.f,L=["Select a file","Import configuration","Select columns type","Creating new entities","Done"],c="";
+  if(s===0)c='<div class="ep-awfile'+(f.file?" has":"")+'"><div class="t"><span>Device file*</span>'+(f.file?awIc("fileclear","file","close","Clear"):"")+'</div><div class="drop" data-aw="file" title="Prototype: picks the sample file devices.csv">'+
+      (f.file?'<span class="fname">'+mi("insert_drive_file")+f.file+'</span>':'<span>Drag and drop a CSV file or</span>'+awB("Browse file","file","txtp"))+'</div><div class="fn">'+(f.file?f.file:"No file selected")+'</div></div>'+
+      '<div class="ep-awvb"><span class="flex-1"></span>'+awB("Cancel","cancel","txt")+awB("Continue","next","pri",!f.file)+'</div>';
+  if(s===1)c=awSel("delim","CSV delimiter*",[[",",","],[";",";"],["|","|"],["\t","Tab"]])+'<div class="ep-awcbs">'+awCb("isHeader","First line contains column names")+awCb("isUpdate","Update attributes/telemetry")+'</div>'+
+      '<div class="ep-awvb">'+awB("Back","back","txt")+'<span class="flex-1"></span>'+awB("Cancel","cancel","txt")+awB("Continue","next","pri")+'</div>';
+  if(s===2){var ex=f.isHeader?AWCSV.rows[0]:AWCSV.head;c='<div class="ep-awtblw"><table class="ep-awtbl"><thead><tr><th></th><th>Example value data</th><th>Column type</th><th>Attribute/telemetry key</th></tr></thead><tbody>'+f.cols.map(function(col,i){var key=/attribute|Time series/.test(col.t);
+      return '<tr><td>'+(i+1)+'</td><td>'+awEsc(ex[i])+'</td><td><select data-awcol="'+i+'" aria-label="Column type, column '+(i+1)+'">'+AWCOLT.map(function(t){return '<option'+(t===col.t?" selected":"")+'>'+t+'</option>'}).join("")+'</select></td><td>'+(key?'<input data-awcolk="'+i+'" value="'+awEsc(col.k)+'" aria-label="Attribute/telemetry key, column '+(i+1)+'">':'')+'</td></tr>'}).join("")+'</tbody></table></div>'+
+      '<div class="ep-awvb">'+awB("Back","back","txt")+'<span class="flex-1"></span>'+awB("Cancel","cancel","txt")+awB("Continue","next","pri")+'</div>'}
+  if(s===3)c='<div class="ep-aw-prog on inl" role="progressbar" aria-label="Creating new entities"><i></i></div>';
+  if(s===4){var r=AW.res||{};c='<div class="ep-awres">'+(r.created?'<p>'+r.created+' new entities were successfully created.</p>':'')+(r.updated?'<p>'+r.updated+' entities were successfully updated.</p>':'')+(r.errors?'<p>There was an error creating '+r.errors+' entities.</p>':'')+
+      (r.list&&r.list.length?'<details class="ep-awdet"><summary>Details</summary><pre>'+r.list.map(awEsc).join("\n")+'</pre></details>':'')+'</div><div class="ep-awvb"><span class="flex-1"></span>'+awB("OK","ok","pri")+'</div>'}
+  var body='<div class="ep-awv">'+L.map(function(l,i){var on=i===s,done=i<s;return '<div class="vs'+(on?" on":"")+(done?" done":"")+'"'+(on?' aria-current="step"':'')+'><div class="vh"><span class="ic">'+(done?mi("edit"):(i+1))+'</span><span class="lb">'+l+'</span></div><div class="vc">'+(on?c:"")+'</div></div>'}).join("")+'</div>';
+  awShell({title:"Import device",cls:"ep-aw-imp",help:1,xdis:s===3,body:body})}
+function awImpNext(){var s=AW.step;if(s===0&&!AW.f.file)return;if(s<2){AW.step=s+1;awRender();return}
+  AW.step=3;awRender();setTimeout(function(){if(!AW||AW.kind!=="imp")return;awImpRun();AW.step=4;awRender();show()},1300)}
+
+/* ---- Add from IoT Hub: catalog (tb-iot-hub-add-item-dialog) + connect wizard (tb-device-install-dialog). First 5 pages of the live catalog, 17.12 ---- */
+var AWHUBI=("Raspberry Pi 4|ThingsBoard|890;reComputer R1100|Seeed Studio|514;AM308 Lorawan 9-IN-1 IAQ Sensor|Milesight|509;CO2 Display Lite Temperature and Humidity Sensor|MClimate|470;ESP32 Dev Kit V4|Espressif|460;EG8200 Gateway|IoT Router|460;KNX IP Multi IO 580|Weinzierl Engineering|459;UG56 LoRaWAN® Gateway|Milesight|449;AgroSense Air Temperature and Humidity Sensor|Makerfabs|430;ODYSSEY STM32MP157C|Seeed Studio|427;Badge Tracker|Lansitec|426;Carbonless CO2 Temperature and Humidity Sensor|NanoSensorics|422;"+
+  "Smartico WM-LR|Smartico|409;WS202 PIR & Light LoRaWAN® Sensor|Milesight|408;Syrus 4G IoT Telematics Gateway|Digital Communications Technologies|404;ORB-C1-G|Senquip|387;VIBit-BP|MachineAstro|385;RTU-X|Nettra|384;Teltonika RUT955|Teltonika Networks|379;Smartico L2-LR|Smartico|378;Wemos Lolin ESP32 OLED|ThingsBoard|369;Orange Pi 4|ThingsBoard|359;ioButton Panic button|ioThings|358;ioTracker Multi-sensor Tracker|ioThings|354;"+
+  "Indoor Bluetooth Gateway|Lansitec|354;NodeMCU V2|ThingsBoard|345;RN-320 BTH LoRaWAN Temperature and Humidity sensor|Radionode|344;NVIDIA Jetson Nano Developer Kit|ThingsBoard|342;COMFORT v2 LoRaWAN® Leak Detection Sensor|TEKTELIC|335;DRN 500|Digicom|328;Wireless open/close logger|Efento|326;ASUS Tinker Board S|ThingsBoard|317;ADAM-6717|ThingsBoard|313;EM400-UDL Ultrasonic Distance LoRaWAN® Sensor|Milesight|312;Solar Bluetooth Gateway|Lansitec|311;EM500-PT100 Platinum Temperature LoRaWAN® Sensor|Milesight|310;"+
+  "Cat-1 Solar Bluetooth Gateway|Lansitec|309;CT303 Smart Current Transformer LoRaWAN® Sensor|Milesight|306;LRS20100 LoRaWAN Temperature and Humidity Sensor|Arwin Technology Limited|300;Sensy32|Sensy32|299;Raspberry Pi 3 Model B+|ThingsBoard|298;EM500-CO2 Carbon Dioxide LoRaWAN® Sensor|Milesight|287;WT201 LoRaWAN® Smart Thermostat|Milesight|286;WS201 Smart Fill Level Monitoring LoRaWAN® Sensor|Milesight|283;WT401 Wireless Smart LoRaWAN® Thermostat|Milesight|282;Valve Positioning Sensor|Lansitec|282;Raspberry Pi Zero W|ThingsBoard|279;Container Tracker|Lansitec|275;"+
+  "AM103 3-in-1 IAQ LoRaWAN® Sensor|Milesight|274;monoZero BG96 V2|monoZ|270;VS330 Bathroom Occupancy LoRaWAN® Sensor|Milesight|269;Cat-1 Compact Bluetooth Gateway|Lansitec|269;AmpSense Smart current Sensor|NanoSensorics|268;Temco T3E-6CT|Temco Controls|268;TS201 Temperature LoRaWAN® Sensor|Milesight|265;WS558 LoRaWAN® Smart Light Controller|Milesight|261;UWB Anchor|Lansitec|258;ACE MQTT 4G GPS Gateway|ACE Automation|257;Macro Bluetooth Gateway|Lansitec|256;NodeMCU V3|ThingsBoard|255").split(";").map(function(x,i){var p=x.split("|");return {n:p[0],v:p[1],i:+p[2],o:i}});
+var AWHUBTOTAL=212;
+function awHubIcon(n){return /gateway|router|RUT|RTU/i.test(n)?"router":/tracker|anchor|badge/i.test(n)?"location_on":/sensor|logger|thermostat|IAQ|CO2|PIR/i.test(n)?"sensors":/button/i.test(n)?"radio_button_checked":"developer_board"}
+function awHubOpen(){AW={kind:"hub",step:0,seen:{},err:{},loading:0,f:{q:"",sort:"Most relevant",page:1}};awRender()}
+function awHubList(){var f=AW.f,s=f.q.trim().toLowerCase(),L=AWHUBI.filter(function(x){return !s||(x.n+" "+x.v).toLowerCase().indexOf(s)>=0});
+  if(f.sort==="Most installed")L.sort(function(a,b){return b.i-a.i||a.o-b.o});if(f.sort==="Name (A-Z)")L.sort(function(a,b){return a.n.localeCompare(b.n)});return L}
+function awHubGrid(){var f=AW.f,L=awHubList(),pages=Math.max(1,Math.ceil(L.length/12));if(f.page>pages)f.page=1;var pg=L.slice((f.page-1)*12,f.page*12),total=f.q.trim()?L.length:AWHUBTOTAL;
+  return '<div class="ep-hub-meta"><span class="n" aria-live="polite">'+total+' results</span><span class="flex-1"></span>'+awB("Filter","hubfilter","strp",0,"filter_list")+'</div>'+
+    (pg.length?'<div class="ep-hub-grid">'+pg.map(function(x){return '<div class="ep-hub-card"><div class="pv">'+mi(awHubIcon(x.n))+'</div><div class="bd"><h3 title="'+awEsc(x.n)+'">'+awEsc(x.n)+'</h3><div class="ft">'+mi("verified")+'<span class="cr">'+awEsc(x.v)+'</span><span class="dot">·</span><span class="stt">'+mi("download")+x.i+'</span><span class="flex-1"></span><button type="button" class="ep-hub-add" data-awhub="'+x.o+'" aria-label="Add '+awEsc(x.n)+'">Add</button></div></div></div>'}).join("")+'</div>'+
+      '<div class="ep-hub-pag"><div class="pg"><button type="button" class="mdc-icon-button mat-mdc-icon-button" data-awpage="'+(f.page-1)+'" aria-label="Previous page"'+(f.page<=1?" disabled":"")+'>'+mi("chevron_left")+'</button>'+
+      Array.apply(null,Array(pages)).map(function(_,i){return '<button type="button" class="pb'+(i+1===f.page?" active":"")+'" data-awpage="'+(i+1)+'"'+(i+1===f.page?' aria-current="page"':'')+'>'+(i+1)+'</button>'}).join("")+
+      '<button type="button" class="mdc-icon-button mat-mdc-icon-button" data-awpage="'+(f.page+1)+'" aria-label="Next page"'+(f.page>=pages?" disabled":"")+'>'+mi("chevron_right")+'</button></div><span class="flex-1"></span><div class="sz"><span>Items per page:</span><b>12</b>'+mi("arrow_drop_down")+'</div></div>'
+    :'<div class="ep-hub-empty">'+mi("search_off")+'<b>No results found for &#39;'+awEsc(f.q.trim())+'&#39;</b><span>Try adjusting your search</span></div>')}
+function awHub(){var f=AW.f;awShell({title:"Add Device from IoT Hub",cls:"ep-aw-hub",x:"close",
+  body:'<div class="ep-hub-bar"><label class="ep-hub-search"><input data-awf="q" value="'+awEsc(f.q)+'" placeholder="Search devices..." aria-label="Search devices" autocomplete="off">'+mi("search")+'</label><label class="ep-hub-sort"><select data-aws="sort" aria-label="Sort by">'+["Most relevant","Most installed","Newest","Name (A-Z)"].map(function(o){return '<option'+(o===f.sort?" selected":"")+'>'+o+'</option>'}).join("")+'</select></label></div><div id="epHubGrid">'+awHubGrid()+'</div>',
+  foot:'<div class="ep-aw-row"><span class="flex-1"></span>'+awB("Close","close","txt")+'</div>'})}
+/* connect wizard — content captured for Raspberry Pi 4 only */
+var AWPI={pre:[["Raspberry Pi 4","with Debian or Ubuntu installed"],["Network connection","(Ethernet or Wi-Fi configured at the OS level)"],["SSH access","or a connected monitor and keyboard"],["Python 3.10","or later installed"]],
+  py:"sudo apt update\nsudo apt install software-properties-common\nsudo add-apt-repository ppa:deadsnakes/ppa\nsudo apt install python3.10",
+  lib:"sudo apt-get install -y python3 git python3-pip\npython3 -m venv venv\nsource venv/bin/activate\npip install tb-mqtt-client\npip install Adafruit-Blinka",
+  script:'import logging.handlers\nimport time\nimport os\nimport subprocess\nimport pathlib\nfrom tb_gateway_mqtt import TBDeviceMqttClient\n\nACCESS_TOKEN = "$TOKEN"\nTHINGSBOARD_SERVER = "$HOST"\n\nlogging.basicConfig(level=logging.DEBUG)\nclient = None\n\n# default blinking period\nperiod = 1.0\n\n# callback function that will call when we will change value of our Shared Attribute\ndef attribute_callback(result, _):\n    print(result)\n    # make sure that you paste YOUR shared attribute name\n    period = result.get(\'blinkingPeriod\', 1.0)\n\n# callback function that will call when we will send RPC\ndef rpc_callback(id, request_body):\n    # request body contains method and other parameters\n    print(request_body)\n    method = request_body.get(\'method\')\n    if method == \'getTelemetry\':\n        attributes, telemetry = get_data()\n        client.send_attributes(attributes)\n        client.send_telemetry(telemetry)\n    else:\n        print(\'Unknown method: \' + method)\n\ndef run(cmd: str) -> str:\n    """Run a shell command and return stripped stdout."""\n    result = subprocess.run(cmd, shell=True, capture_output=True, text=True)\n    return result.stdout.strip().replace(\',\', \'.\')\n\ndef get_data():\n    # CPU usage\n    cpu_usage = round(float(run(\n        "grep \'cpu \' /proc/stat | awk \'{usage=($2+$4)*100/($2+$4+$5)} END {print usage}\'"\n    )), 2)\n    # Network info\n    ip_address = run("hostname -I").split()[0]  # take only the first IP\n    mac_address = pathlib.Path("/sys/class/net").glob("*/address")\n    mac_address = next(mac_address).read_text().strip()\n    # Process count\n    processes_count = run("ps -Al | grep -c bash")\n    # Memory info\n    swap_memory_usage = run("free -m | grep Swap | awk \'{print ($3/$2)*100}\'")\n    ram_usage = float(run("free -m | grep Mem | awk \'{print ($3/$2) * 100}\'"))\n    # Disk usage\n    st = os.statvfs(\'/\')\n    disk_usage = round((st.f_blocks - st.f_bfree) / st.f_blocks * 100, 2)\n    # Uptime\n    boot_time = run("uptime -p")\n    # Average load\n    avg_load = round((cpu_usage + ram_usage) / 2, 2)\n    attributes = {\n        \'ip_address\': ip_address,\n        \'macaddress\': mac_address\n    }\n    telemetry = {\n        \'cpu_usage\': cpu_usage,\n        \'processes_count\': processes_count,\n        \'disk_usage\': disk_usage,\n        \'RAM_usage\': ram_usage,\n        \'swap_memory_usage\': swap_memory_usage,\n        \'boot_time\': boot_time,\n        \'avg_load\': avg_load\n    }\n    print(attributes, telemetry)\n    return attributes, telemetry\n\n# request attribute callback\ndef sync_state(result, exception=None):\n    global period\n    if exception is not None:\n        print("Exception: " + str(exception))\n    else:\n        period = result.get(\'shared\', {\'blinkingPeriod\': 1.0})[\'blinkingPeriod\']\n\ndef main():\n    global client\n    client = TBDeviceMqttClient(THINGSBOARD_SERVER, username=ACCESS_TOKEN)\n    client.connect()\n    client.request_attributes(shared_keys=[\'blinkingPeriod\'], callback=sync_state)\n    # now attribute_callback will process shared attribute request from server\n    sub_id_1 = client.subscribe_to_attribute("blinkingPeriod", attribute_callback)\n    sub_id_2 = client.subscribe_to_all_attributes(attribute_callback)\n    # now rpc_callback will process rpc requests from server\n    client.set_server_side_rpc_request_handler(rpc_callback)\n    while not client.stopped:\n        attributes, telemetry = get_data()\n        client.send_attributes(attributes)\n        client.send_telemetry(telemetry)\n        time.sleep(30)\n\nif __name__ == \'__main__\':\n    main()'};
+function awCode(t,cls){return '<div class="ep-awcode'+(cls?" "+cls:"")+'"><pre>'+awEsc(t)+'</pre><button type="button" class="mdc-icon-button mat-mdc-icon-button" data-awcopy="'+awEsc(t)+'" title="Click to copy" aria-label="Click to copy">'+mi("content_copy")+'</button></div>'}
+function awConnOpen(item){AWHUB=AW;AW={kind:"conn",step:0,seen:{},err:{},loading:0,item:item,f:{dname:item.n,host:"mqtt.thingsboard.cloud"},prov:null,tok:awRand(20)};awRender()}
+function awConnRun(){AW.prov="run";awRender();setTimeout(function(){if(!AW||AW.kind!=="conn")return;var n=AW.f.dname.trim()||AW.item.n,lim=S.addres==="limit",hasP=!!awProfOf(AW.item.n);
+    if(lim){AW.prov="err";AW.plist=[["Device Profile",AW.item.n,hasP?"Unchanged":"Created"],["Device",n,"Failed","Maximum allowed devices limit reached!"],["Dashboard",AW.item.n+" Monitor","Unchanged"]];AW.focus='[data-aw="retry"]';awRender();return}
+    if(!hasP)awAddRow("deviceProfile",{n:AW.item.n,pt:"Default",tt:"Default",c:awNow(),def:0});
+    var row={n:n,p:AW.item.n,c:awNow(),st:0,gr:S.grp?[S.grp]:[],gw:0,tok:AW.tok};awAddRow("device",row);AW.row=row;save();
+    AW.prov="ok";AW.plist=[["Device Profile",AW.item.n,hasP?"Unchanged":"Created"],["Device",n,"Created"],["Dashboard",AW.item.n+" Monitor","Created"]];AW.focus='[data-aw="next"]';awRender();show()},1400)}
+function awConn(){var s=AW.step,f=AW.f,it=AW.item,L=["Prerequisites","Configuration","Provisioning","Run Script & Verify"],h="",foot="",dir="tb-"+it.n.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-board";
+  if(s===0){h='<h3>Prerequisites</h3><p>Before you begin, make sure you have the following:</p><ul>'+AWPI.pre.map(function(x){return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'}).join("")+'</ul><h3>Install Python 3.10+ (if needed)</h3><p>If your OS ships with an older Python, install a newer version:</p>'+awCode(AWPI.py)+
+      '<h3>Install Required Libraries</h3><p>Install the ThingsBoard MQTT client and Adafruit Blinka libraries:</p>'+awCode(AWPI.lib);foot=awB("Cancel","cancel","txt")+awB("Next: Configuration","next","strp")}
+  if(s===1){h='<div class="ep-awcfg">'+awF("dname","Device Name",{hint:"Name for the device in ThingsBoard"})+'<div class="ep-dlg-sub">ThingsBoard connection</div>'+awF("host","MQTT host",{ro:1,hint:"Set by the platform. The device connects to this host."})+'</div>';
+    foot=awB("Back","back","txt")+'<span class="flex-1"></span>'+awB("Cancel","cancel","txt")+awB("Next: Provisioning","next","strp")}
+  if(s===2){var run=AW.prov==="run",P=run?[["Device Profile",it.n,"In progress"],["Device",f.dname.trim()||it.n,"In progress"],["Dashboard",it.n+" Monitor","In progress"]]:(AW.plist||[]);
+    h='<ul class="ep-awprov" aria-live="polite">'+P.map(function(p){var st=p[2],cl=st==="Failed"?"fail":st==="In progress"?"run":st==="Unchanged"?"same":"ok";
+      return '<li class="'+cl+'">'+(cl==="run"?'<i class="sp"></i>':mi(cl==="fail"?"error":cl==="same"?"remove_circle_outline":"check_circle"))+'<span class="nm">'+p[0]+' — '+awEsc(p[1])+(p[3]?': '+p[3]:'')+'</span><span class="stx">'+st+'</span></li>'}).join("")+'</ul>'+
+      (AW.prov==="err"?'<div class="ep-awproverr" role="alert">'+mi("error")+'<span>Maximum allowed devices limit reached! Nothing was installed.</span></div>':'');
+    foot=awB("Back","back","txt",run)+'<span class="flex-1"></span>'+(AW.prov==="err"?awB("Close","cancel","txt")+awB("Try again","retry","pri"):awB(run?"Cancel":"Close",run?"cancel":"done","txt",run)+awB("Next: Run Script & Verify","next","strp",run))}
+  if(s===3){h='<h3>Run Script & Verify</h3><p>Your ThingsBoard resources have been created. Now run the Python script on your '+awEsc(it.n)+' to start sending data.</p><h4>1. Create the Script</h4><p>SSH into your '+awEsc(it.n)+' and create a project directory:</p>'+awCode("mkdir ~/"+dir+" && cd ~/"+dir)+
+      '<p>Create the main.py file:</p>'+awCode("nano main.py")+'<p>Paste the following script:</p>'+awCode(AWPI.script.replace("$TOKEN",AW.tok).replace("$HOST",f.host),"tall")+'<p>Press <b>Ctrl+O</b>, <b>Enter</b> to save, and <b>Ctrl+X</b> to exit.</p><h4>2. Run the Script</h4>'+awCode("python main.py")+
+      '<p>You should see debug output showing the MQTT connection and telemetry data being sent every 60 seconds:</p>'+awCode("Connecting to ThingsBoard...\nConnected to ThingsBoard\n{'ip_address': '192.168.1.xxx', 'macaddress': 'aa:bb:cc:dd:ee:ff'} {'cpu_usage': 12.5, ...}")+
+      '<h4>3. Verify the Device Data</h4><ul><li>Open the <b>'+awEsc(it.n)+'</b> dashboard in ThingsBoard.</li><li>Verify that CPU usage, RAM usage, disk usage, and other system metrics are displayed correctly.</li></ul><h4>4. Run as a Background Service (Optional)</h4><p>To keep the script running after you close the SSH session:</p>'+awCode("nohup python main.py > /dev/null 2>&1 &")+
+      '<h4>Troubleshooting</h4><ul><li><b>Connection refused:</b> Ensure your device has network access and can reach your ThingsBoard server. If you are running ThingsBoard locally (e.g., on a separate PC or server in your network), you must manually change the host in <code>main.py</code>. Replace <code>localhost</code> with your server&#39;s actual IP address (e.g., <code>192.168.x.x</code>). Test with <code>ping &lt;thingsboard-local-ip-address&gt;</code>.</li><li><b>No data in ThingsBoard:</b> Check the script console output for authentication or connection errors. Verify the access token is correct.</li><li><b>pip3 install fails:</b> Try <code>pip3 install --user tb-mqtt-client</code> or use a virtual environment.</li><li><b>Permission errors on /proc/stat:</b> Run the script with <code>sudo python3 main.py</code> if system metrics fail to read.</li></ul>';
+    foot=awB("Back","back","txt")+'<span class="flex-1"></span>'+awB("Close","done","txt")+awB("Open Dashboard","dash","pri")}
+  awShell({title:'Connect "'+awEsc(it.n)+'"',cls:"ep-aw-conn",x:AW.prov==="ok"?"done":"cancel",xdis:AW.prov==="run",top:awSteps(L.map(function(l){return [l]}),s,{bottom:1,icon:"done",lock:1,done:function(i){return i<s}}),body:'<div class="ep-awdoc">'+h+'</div>',foot:'<div class="ep-aw-row">'+(/flex-1/.test(foot)?"":'<span class="flex-1"></span>')+foot+'</div>'})}
+
+/* ---- actions ---- */
+function awGo(i){if(!AW||i===AW.step)return;var chk=AW.kind==="dev"?awDevCheck:function(s){return awCheckKeys(awProfKeys(s))};
+  if(i>AW.step)for(var s=AW.step;s<i;s++)if(!chk(s)){if(s!==AW.step)AW.seen[AW.step]=1;AW.step=s;AW.errFocus=1;if(AW.err.mqtt)AW.focus='[data-awf="cid"]';awRender();return}
+  AW.seen[AW.step]=1;AW.step=i;awRender()}
+function awAct(k,b){var K=AW.kind;
+  if(k==="help"){dlgToast("Prototype: opens the documentation page");return}
+  if(k==="proto"||k==="pimg"||k==="lwtab"||k==="hubfilter"){dlgToast(k==="hubfilter"?"Prototype: the filter panel is not built yet":k==="lwtab"?"Prototype: only the first tab is filled":k==="pimg"?"Prototype: the image is picked on the profile page":"Prototype: not built yet");return}
+  if(k==="noop")return;
+  if(k==="copy"){var v=AW.f[b.getAttribute("data-awk")]||"";try{navigator.clipboard&&navigator.clipboard.writeText(v)}catch(e){}dlgToast("Copied to clipboard");return}
+  if(k==="gen"){var key=b.getAttribute("data-awk");AW.f[key]=awRand(20);delete AW.err[key];if(key==="cid"||key==="user")delete AW.err.mqtt;AW.focus='[data-awf="'+key+'"]';awRender();return}
+  if(k==="showpass"){AW.showPass=!AW.showPass;AW.focus='[data-awf="pass"]';awRender();return}
+  if(k==="file"){AW.f.file=AWCSV.name;awRender();return}
+  if(k==="fileclear"){AW.f.file="";awRender();return}
+  if(k==="close"){awClose();return}
+  if(k==="cancel"){if(K==="conn"){AW=AWHUB;AWHUB=null;if(AW)awRender();else awClose();return}awClose();return}
+  if(k==="done"||k==="ok"){awClose();return}
+  if(k==="dash"){var dn=AW.item.n+" Monitor";awClose();dlgToast("Prototype: opens the dashboard “"+dn+"”");return}
+  if(k==="retry"){awConnRun();return}
+  if(k==="back"){if(K==="imp"){AW.step--;awRender();return}if(K==="conn"){AW.step--;if(AW.step<2&&AW.prov!=="ok")AW.prov=null;awRender();return}awGo(AW.step-1);return}
+  if(k==="next"){if(K==="imp"){awImpNext();return}
+    if(K==="conn"){if(AW.step===1&&AW.prov!=="ok"){AW.step=2;awConnRun();return}AW.step++;awRender();return}
+    awGo(AW.step+1);return}
+  if(k==="add"){if(K==="dev")awDevAdd();else if(K==="prof")awProfAdd();return}}
+document.addEventListener("click",function(ev){var bd=ev.target.closest&&ev.target.closest(".ep-aw-bd");if(!bd||!AW)return;ev.stopPropagation();
+  var t=ev.target,b;
+  if((b=t.closest("[data-awcopy]"))){try{navigator.clipboard&&navigator.clipboard.writeText(b.getAttribute("data-awcopy"))}catch(e){}dlgToast("Copied to clipboard");return}
+  if((b=t.closest("[data-awstep]"))){if(!b.disabled)awGo(+b.getAttribute("data-awstep"));return}
+  if((b=t.closest("[data-awset]"))){var p=b.getAttribute("data-awset").split("|");AW.f[p[0]]=p[1];AW.err={};AW.focus='[data-awset="'+p[0]+'|'+p[1]+'"]';awRender();return}
+  if((b=t.closest("[data-awchip]"))){AW.f.groups.splice(+b.getAttribute("data-awchip"),1);AW.focus="[data-awgrp]";awRender();return}
+  if((b=t.closest("[data-awc]"))&&b.tagName!=="INPUT"){var k=b.getAttribute("data-awc");AW.f[k]=!AW.f[k];AW.focus='[data-awc="'+k+'"] button';awRender();return}
+  if((b=t.closest("[data-awpage]"))){if(!b.disabled){AW.f.page=+b.getAttribute("data-awpage");var g=$("#epHubGrid");if(g)g.innerHTML=awHubGrid();var sc=$(".ep-aw-body");if(sc)sc.scrollTop=0;var a=$(".ep-hub-pag .pb.active");if(a)a.focus()}return}
+  if((b=t.closest("[data-awhub]"))){var it=AWHUBI[+b.getAttribute("data-awhub")];if(it.n!=="Raspberry Pi 4"){dlgToast("Prototype: the connect wizard is filled for Raspberry Pi 4 only");return}awConnOpen(it);return}
+  if((b=t.closest("[data-aw]"))){if(b.tagName==="A")ev.preventDefault();if(!b.disabled)awAct(b.getAttribute("data-aw"),b);return}},true);
+document.addEventListener("input",function(ev){if(!AW)return;var t=ev.target;if(!t.closest||!t.closest(".ep-aw"))return;ev.stopPropagation();var k;
+  if((k=t.getAttribute("data-awf"))){AW.f[k]=t.value;var w=t.closest(".ep-awf");if(w)w.classList.toggle("empty",t.value==="");if(AW.err[k]){var m=awMsg(k);if(m)AW.err[k]=m;else delete AW.err[k];awPaint(k)}
+    if((k==="cid"||k==="user")&&AW.err.mqtt&&t.value.trim()){delete AW.err.mqtt;var n=$(".ep-aw .ep-awnote.err");if(n){n.classList.remove("err");n.removeAttribute("role")}}
+    if(k==="q"&&AW.kind==="hub"){AW.f.page=1;var g=$("#epHubGrid");if(g)g.innerHTML=awHubGrid()}return}
+  if(t.hasAttribute("data-awgrp")){var v=t.value.trim().toLowerCase(),o=gList(AW.f.owner==="Tenant"?"":AW.f.owner).map(function(g){return g[0]}).filter(function(g){return g.toLowerCase()===v&&AW.f.groups.indexOf(g)<0})[0];if(o){AW.f.groups.push(o);AW.focus="[data-awgrp]";awRender()}return}
+  if((k=t.getAttribute("data-awcolk"))){AW.f.cols[+k].k=t.value;return}},true);
+document.addEventListener("change",function(ev){if(!AW)return;var t=ev.target;if(!t.closest||!t.closest(".ep-aw"))return;ev.stopPropagation();var k;
+  if((k=t.getAttribute("data-aws"))){AW.f[k]=t.value;if(k==="owner")AW.f.groups=[];if(k==="sort"){AW.f.page=1;var g=$("#epHubGrid");if(g)g.innerHTML=awHubGrid();return}AW.err={};AW.focus='[data-aws="'+k+'"]';awRender();return}
+  if((k=t.getAttribute("data-awc"))){AW.f[k]=t.checked;return}
+  if((k=t.getAttribute("data-awcol"))){AW.f.cols[+k].t=t.value;AW.focus='[data-awcol="'+k+'"]';awRender();return}},true);
+document.addEventListener("focusout",function(ev){if(!AW)return;var t=ev.target,k=t.getAttribute&&t.getAttribute("data-awf");if(!k||!AWMSG[k]||!t.closest(".ep-aw"))return;var m=awMsg(k);if(m)AW.err[k]=m;else delete AW.err[k];awPaint(k)},true);
+document.addEventListener("keydown",function(ev){if(!AW||!$(".ep-aw-bd"))return;
+  if(ev.key==="Escape"){ev.stopPropagation();return}
+  if(ev.key==="Tab"){var d=$(".ep-aw"),F=[].filter.call(d.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],summary'),function(e){return e.offsetParent!==null});if(!F.length)return;
+    var a=document.activeElement,first=F[0],last=F[F.length-1];if(!d.contains(a)){ev.preventDefault();first.focus()}else if(ev.shiftKey&&a===first){ev.preventDefault();last.focus()}else if(!ev.shiftKey&&a===last){ev.preventDefault();first.focus()}}
+  if(ev.key==="Enter"&&ev.target.hasAttribute&&ev.target.hasAttribute("data-awgrp"))ev.preventDefault()},true);
+/* entry points: the Add device menu (Add emulator stays a placeholder) and the Add device profile menu */
+function awEntry(a){var f={"Add new device":awDevOpen,"Import device":awImpOpen,"Add from IoT Hub":awHubOpen,"Create new device profile":awProfOpen}[a];if(!f)return false;closeMenu();f();return true}
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".ep-addbtn");if(!t||S.ent!=="deviceProfile")return;ev.stopPropagation();ev.preventDefault();if($(".ep-addm")){closeMenu();return}closeMenu();
+  var m=document.createElement("div");m.className="tb-hmenu eg-rowmenu ep2-menu ep-gtbm ep-addm";m.setAttribute("role","menu");m.innerHTML=[["insert_drive_file","Create new device profile"],["file_upload","Import device profile"]].map(function(x){return '<button role="menuitem" data-addm="'+x[1]+'">'+mi(x[0])+'<span>'+x[1]+'</span></button>'}).join("");document.body.appendChild(m);
+  var rr=t.getBoundingClientRect();m.style.top=(rr.bottom+4)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,rr.right-m.offsetWidth))+"px";var fb=m.querySelector("button");if(fb)fb.focus()},true);
