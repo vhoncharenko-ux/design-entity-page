@@ -778,7 +778,7 @@ var tdSelPlat=tdSel;tdSel=function(fr){tdSelPlat(fr);var bar=fr.querySelector(".
   var n=fr.querySelectorAll("tbody tr.ep-tdchk").length;bar.querySelector(".ep-selt").textContent=n+(kind==="t"?" telemetry units selected":" attributes selected");
   if(!bar.querySelector(".ep-favsel")){var del=bar.querySelector('[title="Delete selected"]');
     var fav=(V()==="h"&&["device","asset"].indexOf(S.ent)>=0)?'<button class="mdc-button ep-selbtn ep-favsel" data-favsel="'+kind+'">'+mi("star_border")+'<span class="mdc-button__label">Pin to Overview</span></button>':'';
-    (del||bar.lastChild).insertAdjacentHTML("afterend",fav+'<button class="mdc-button ep-selbtn">'+mi("widgets")+'<span class="mdc-button__label">Show on widget</span></button>'+(kind==="t"?'<button class="mdc-button ep-selbtn ep-selai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>':''))}};
+    (del||bar.lastChild).insertAdjacentHTML("afterend",fav+'<button class="mdc-button ep-selbtn ep-selwid">'+mi("widgets")+'<span class="mdc-button__label">Show on widget</span></button>'+(kind==="t"?'<button class="mdc-button ep-selbtn ep-selai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>':''))}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-favsel]");if(!b)return;ev.stopPropagation();ev.preventDefault();var kind=b.getAttribute("data-favsel"),fr=b.closest(".eg-tdframe"),r=rec(),f=favOf(r),c={t:f.t.slice(),a:f.a.slice()};
   fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(s){var k=s.getAttribute("data-fav").split("|").slice(1).join("|");if(c[kind].indexOf(k)<0)c[kind].push(k)});S.fav=S.fav||{};S.fav[favKey(r)]=c;save();show()},true);
 /* favourites: a 24 h sparkline per pinned telemetry key (few keys → charts make sense, unlike 20 mini-charts for every key) */
@@ -3928,6 +3928,8 @@ var factsHTMLH=factsHTML;factsHTML=function(r){if(S.ent!=="device"||!r||V()!=="h
 
 /* 17.12 review: nothing animates while the page loads (the menu, the groups column and the list used to slide into their saved state) */
 (function(){var de=document.documentElement;de.classList.add("ep-boot");var off=function(){setTimeout(function(){de.classList.remove("ep-boot")},700)};if(document.readyState==="complete")off();else window.addEventListener("load",off)})();
+/* 17.12 review: the groups column starts collapsed */
+if(!S.gtcDef){S.gtc=1;S.gtcDef=1;try{save()}catch(e){}}
 if(S.gtc){try{$(".tb-root").classList.add("ep-gtc")}catch(e){}}
 
 /* 17.12 review: Delete is not a row action in the lists any more (it stays in the entity's own ⋮ menu) */
@@ -3953,7 +3955,7 @@ function ibApply(){var l=document.querySelectorAll("button:not(.ep-ib),a.mat-mdc
     el.classList.add("ep-ib");
     if(el.closest(IB_MD)&&!el.closest(IB_SM))el.classList.add("ep-ib-md");
     if(el.classList.contains("ep-tgadd"))el.classList.add("ep-ib-pri")}}
-(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}try{if(typeof pinEmptyFix==="function")pinEmptyFix()}catch(e){}};
+(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}try{if(typeof pinEmptyFix==="function")pinEmptyFix()}catch(e){}try{if(typeof phApply==="function")phApply()}catch(e){}};
   try{new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(run)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
   run()})();
 
@@ -3979,13 +3981,7 @@ function racthApply(){var root=$(".tb-root");if(!root)return;var on=S.racth==="h
   var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();try{racthApply()}catch(e){}return r};setTimeout(function(){hostAdd();try{racthApply()}catch(e){}},0)})();
 
 /* ===== 17.12 review: Overview with neither telemetry nor attributes pinned — an empty state with a way to pin them right there ===== */
-function pinEmptyHtml(){return '<div class="eph-pinempty">'+mi("star")+'<div class="t"><b>No telemetry or attributes pinned</b><span>Pin the keys you check most often — they show here with the latest value and history.</span></div><button type="button" class="eph-pinadd" data-pinadd>'+mi("add")+'<span>Pin telemetry or attribute</span></button></div>'}
-var favCardEmpty=favCard;favCard=function(r){var h=favCardEmpty(r);if(["device","asset"].indexOf(S.ent)<0)return h;var f=favOf(r);if(f.t.length||f.a.length)return h;
-  if(!telOf(r).length&&!attrsOf(r).length)return h;
-  if(!h)return '<div class="epd-sec'+(S.screen==="page"?' eph-card':'')+' eph-favcard eph-pinwrap eph-pinrows"><div class="eph-pinsec"><div class="epd-sech eph-pinh"><span>Telemetry</span></div>'+pinEmptyHtml()+'</div></div>';
-  if(h.indexOf("eph-pinempty")>=0)return h;
-  /* inside the card, right under its header */
-  var s0=h.indexOf('<div class="epd-sech eph-pinh'),i=s0<0?-1:blockEnd(h,s0);return i<0?h:h.slice(0,i)+pinEmptyHtml()+h.slice(i)};
+function pinEmptyHtml(){return '<div class="eph-pinempty">'+mi("star")+'<div class="t"><b>No telemetry or attributes pinned</b><span>Pin the keys you check most often to see their latest value and history here, without opening the Latest telemetry or Attributes tabs.</span></div><button type="button" class="eph-pinadd" data-pinadd>'+mi("add")+'<span>Pin telemetry or attribute</span></button></div>'}
 function pinDlg(){var r=rec(),f=favOf(r),tel=telOf(r),at=attrsOf(r);
   var row=function(kind,k,v){v=/^\d{13}$/.test(String(v))?"":String(v==null?"":v);return '<label class="ep-awcb ep-pinopt"><input type="checkbox" data-pink="'+kind+'|'+q(k)+'"'+(f[kind].indexOf(k)>=0?" checked":"")+'><span class="k">'+q(k)+'</span><span class="v">'+q(v)+'</span></label>'};
   var grp=function(t,kind,list){return list.length?'<div class="ep-pingrp"><div class="ep-pingt">'+t+'</div>'+list.map(function(x){return row(kind,x[0],x[1])}).join("")+'</div>':''};
@@ -3996,5 +3992,85 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)ret
     $$(".ep-pindlg input[data-pink]").forEach(function(c){if(!c.checked)return;var p=c.getAttribute("data-pink").split("|");n[p[0]].push(p.slice(1).join("|"))});
     var cnt=n.t.length+n.a.length;if(!cnt)return;S.fav=S.fav||{};S.fav[favKey(rec())]=n;save();dlgClose();show();dlgToast(cnt+(cnt===1?" key":" keys")+" pinned to the Overview")}},true);
 document.addEventListener("change",function(ev){var c=ev.target;if(!c.matches||!c.matches(".ep-pindlg input[data-pink]"))return;var b=$('.ep-pindlg [data-dlg="pinsave"]');if(b)b.disabled=!$$(".ep-pindlg input[data-pink]").some(function(x){return x.checked})},true);
-/* the timeline code rebuilds the card header after render — keep the empty state right under it */
-function pinEmptyFix(){$$(".eph-pinempty").forEach(function(e){var h=e.parentElement&&e.parentElement.querySelector(":scope>.eph-pinh");if(h&&e.previousElementSibling!==h)h.after(e)})}
+/* One standalone section on Overview when nothing is pinned. It is kept at DOM level (not inside the timeline card), so it is there whether or not
+   the device has a timeline to show: panel — above the timeline / after Details; page — first in the right column under Connection. */
+function pinEmptyFix(){var need=false,r=null;try{r=rec()}catch(e){}
+  if(r&&["device","asset"].indexOf(S.ent)>=0){var f=favOf(r);need=!f.t.length&&!f.a.length&&(telOf(r).length||attrsOf(r).length)>0}
+  ["#egDrawer","#epPage"].forEach(function(sc){var root=$(sc);if(!root)return;var cur=root.querySelector(".eph-pinemptysec"),page=sc==="#epPage";
+    var host=page?root.querySelector(".eph-main"):root.querySelector(".tb-details-body"),first=host&&host.querySelector(":scope>.eph-dsecs");
+    if(!need||!host||!first||!first.offsetParent){if(cur)cur.remove();return}
+    var ov=page?host.querySelector(":scope>.eph-ov"):null,pin=(ov||host).querySelector(":scope>.eph-pinwrap");
+    if(!cur){cur=document.createElement("div");cur.className="epd-sec eph-pinemptysec"+(page?" eph-card":"");cur.innerHTML=pinEmptyHtml()}
+    var par=ov||host,before=pin||(ov?ov.firstElementChild:first.nextElementSibling);
+    if(before===cur)return; /* already in place (nothing else to anchor to) */
+    if(cur.parentElement!==par||cur.nextElementSibling!==before)par.insertBefore(cur,before||null)})}
+
+/* 17.12 review: widget mode fills the panel / page down to the bottom instead of leaving an empty gap under a 480px block */
+function wmFit(){try{var fr=$(".eg-tdframe.ep-wmode"),wm=fr&&fr.querySelector(":scope>.ep-wm");if(!wm)return;var box=fr.closest(".tb-details-body,.tb-page-body,.epd-body")||fr.parentElement;
+  var cs=getComputedStyle(box),h=box.getBoundingClientRect().bottom-(parseFloat(cs.paddingBottom)||0)-fr.getBoundingClientRect().top+box.scrollTop*0;
+  var vh=window.innerHeight-fr.getBoundingClientRect().top-12;if(!(box.scrollHeight>box.clientHeight+1)&&getComputedStyle(box).overflowY==="visible")h=vh;
+  wm.style.minHeight=Math.max(360,Math.floor(Math.min(h,Math.max(vh,360))))+"px"}catch(e){}}
+var wmRenderFit=wmRender;wmRender=function(){var r=wmRenderFit.apply(this,arguments);wmFit();return r};
+window.addEventListener("resize",function(){wmFit()});
+
+/* ===== 17.12 review: a placeholder never repeats the field label. It gives an example, a call to action or says what to enter.
+   One place for the copy (PH); fields that are not listed get "Enter …" / "Start typing to search". The label stays the label. ===== */
+var PH_NAME={device:"e.g. Thermostat T-101",asset:"e.g. Building A",customer:"e.g. Acme Corp",deviceProfile:"e.g. Smart thermostats",assetProfile:"e.g. Buildings",edge:"e.g. Edge — Kyiv office",dashboard:"e.g. CO2 overview",user:"e.g. Olena"};
+var PH={
+  "label":"Short tag shown in lists and widgets, e.g. Office 101",
+  "groups":"Start typing a group name",
+  "device profile":"Start typing to find a profile",
+  "asset profile":"Start typing to find a profile",
+  "access token":"Paste your token or generate one",
+  "client id":"e.g. sensor-th-101",
+  "user name":"e.g. device-user",
+  "password":"Enter a password or generate one",
+  "certificate in pem format":"-----BEGIN CERTIFICATE-----",
+  "dashboard":"Start typing a dashboard name",
+  "new dashboard title":"e.g. CO2 overview",
+  "group name":"e.g. Kyiv region",
+  "entity group list":"Start typing a group name",
+  "owner":"Start typing a tenant or customer name",
+  "key":"e.g. installationSite",
+  "value":"e.g. Room 204",
+  "title":"e.g. Acme Corp",
+  "email":"name@company.com",
+  "phone":"+380 44 123 45 67",
+  "country":"Start typing a country",
+  "city":"e.g. Kyiv",
+  "state / province":"e.g. Kyiv region",
+  "zip / postal code":"e.g. 01001",
+  "address":"Street and building",
+  "address 2":"Apartment, suite, floor",
+  "queue":"Start typing a queue name",
+  "rule chain":"Start typing a rule chain name",
+  "default rule chain":"Start typing a rule chain name",
+  "default edge rule chain":"Start typing a rule chain name",
+  "mobile dashboard":"Start typing a dashboard name",
+  "assigned firmware":"Start typing a firmware title",
+  "assigned software":"Start typing a software title",
+  "image":"Paste an image link or pick one from the gallery",
+  "link":"https://…"
+};
+function phOwn(n){var t="";[].forEach.call(n.childNodes,function(c){if(c.nodeType===3)t+=c.nodeValue});return t.replace(/\*/g,"").replace(/\s+/g," ").trim()}
+function phNorm(t){return String(t||"").replace(/\*/g,"").replace(/[:…]+$/,"").replace(/\s+/g," ").trim().toLowerCase()}
+function phLabel(el){var n,row=el.closest(".eph-erow")||el;
+  n=row.previousElementSibling;if(n&&n.classList&&n.classList.contains("eph-elab"))return phOwn(n)||n.textContent;
+  n=el.closest(".ep-ofield");if(n&&(n=n.querySelector(".l")))return phOwn(n)||n.textContent;
+  n=el.closest(".epd-row");if(n&&(n=n.querySelector(":scope>.epd-k"))&&phOwn(n))return phOwn(n);
+  return el.getAttribute("aria-label")||""}
+function phFor(el,label){var k=phNorm(label);if(!k)return "";
+  if(k==="name"){var ent=S.ent;try{var d=el.closest(".ep-aw");if(d&&typeof AW!=="undefined"&&AW)ent=AW.kind==="prof"?"deviceProfile":AW.kind==="dev"?"device":ent}catch(e){}return PH_NAME[ent]||"Enter a unique name"}
+  if(k==="description"){var en=S.ent;try{var dd=el.closest(".ep-aw");if(dd&&typeof AW!=="undefined"&&AW&&AW.kind==="prof")en="deviceProfile"}catch(e){}
+    return ["device","asset","edge"].indexOf(en)>=0?"What it is, where it is installed, who to contact":"What it is for and when to use it"}
+  if(PH[k])return PH[k];
+  if(el.getAttribute("list")||el.getAttribute("role")==="combobox")return "Start typing to search";
+  var low=label.replace(/\*/g,"").trim().split(" ").map(function(w,i){return /^[A-Z][a-z]+$/.test(w)?w.toLowerCase():w}).join(" ");
+  return "Enter "+low}
+function phApply(){var l=document.querySelectorAll(":is(#egDrawer,#epPage,.ep-dlg) :is(input,textarea):not([data-ph])"),i,el,cur,lab;
+  for(i=0;i<l.length;i++){el=l[i];el.setAttribute("data-ph","1");if(/^(checkbox|radio|hidden|file|range|color|button|submit)$/.test(el.type||""))continue;
+    if(el.closest(".eg-search,.ep-tsearch,.eg-tdsearch,.ep-hub-s"))continue;cur=el.getAttribute("placeholder")||"";if(/^search/i.test(cur))continue;
+    lab=phLabel(el);if(cur&&phNorm(cur)!==phNorm(lab)&&!PH[phNorm(cur)]&&!/^(name|description)$/.test(phNorm(cur)))continue;
+    var h=phFor(el,lab||cur);if(h&&h!==cur){el.setAttribute("placeholder",h);el.setAttribute("data-ph","2")}}}
+/* 17.12 review: the credentials type switcher gets a label above it, like the inputs below */
+var credEditRowL=credEditRow;credEditRow=function(r){var h=credEditRowL(r);return h.indexOf('eph-elab">Credentials type')>=0?h:h.replace('<span class="tb-toggle-header ep-credtg">','<span class="eph-elab">Credentials type</span><span class="tb-toggle-header ep-credtg">')};

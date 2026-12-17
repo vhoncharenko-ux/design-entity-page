@@ -4598,7 +4598,7 @@ html body .tb-root.tb-root #egTable mat-row .status[data-st="off"]::before{backg
 /* 17.12 review: the title marker on the entity page is the same as in the panel header — inactive is a ring, not a filled dot */
 html body .tb-root.tb-root.tb-root[data-ent] .tb-main-toolbar #egTitle .cur .status[data-st="off"]{background:transparent!important;border:2px solid #d12730!important;box-sizing:border-box!important}
 /* Overview with nothing pinned */
-.eph-pinempty{display:flex;align-items:center;gap:12px;margin:0 20px 12px;padding:12px 16px;border:1px dashed rgba(0,0,0,.2);border-radius:8px;background:#fafafa;flex-wrap:wrap}
+.eph-pinempty{display:flex;align-items:center;gap:12px;padding:16px 20px;flex-wrap:wrap}
 .eph-pinempty>.mat-icon{flex:none;width:20px;height:20px;font-size:20px;color:rgba(0,0,0,.38)}
 .eph-pinempty .t{flex:1 1 240px;min-width:0;display:flex;flex-direction:column}
 .eph-pinempty .t b{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
@@ -4627,7 +4627,6 @@ html body .tb-root.tb-root.tb-root #egTable mat-row>mat-cell{height:40px!importa
 /* narrow list (panel open): the search shrinks instead of pushing Filter under Refresh */
 html body .tb-root.tb-root.ep-new .eg-screen[data-eg="list"] .mat-mdc-table-toolbar #epTbLeft>label.ep-tsearch{min-width:0!important}
 html body .tb-root.tb-root .mat-mdc-table-toolbar #epTbLeft>label.ep-tsearch>input{text-overflow:ellipsis;min-width:0}
-html body .tb-root :is(#egDrawer,#epPage) .eph-pinsec:has(>.eph-pinempty){background:#fff;border-radius:inherit}
 
 /* 17.12 review: a row-level edit (one field via the pencil, or credentials) highlights only that row — in every variant.
    The bar + outline around the whole block stay for the section Edit only. */
@@ -4650,3 +4649,22 @@ html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button>:is(.mat-icon,.materia
 html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button .mat-mdc-button-touch-target{height:28px!important}
 .ep-selbar .ep-ib:not(#_):not(#_):not(#_){color:#fff!important}
 .ep-selbar .ep-ib:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(255,255,255,.16)!important}
+/* 17.12 review: header actions use the same text-button style as the section Edit (28px, 13px, no border) */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah{height:28px!important;min-height:0!important;width:auto!important;padding:0 12px!important;margin:0!important;gap:0!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;font:500 13px/24px Roboto,sans-serif!important;letter-spacing:.40625px!important;display:inline-flex!important;align-items:center!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah:is(:hover,:focus-visible){background:rgba(0,105,92,.08)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah :is(.mat-icon,.material-icons){width:18px!important;height:18px!important;font-size:18px!important;line-height:18px!important;margin:0 5px 0 0!important}
+/* 17.12 review: Show on widget is the accent action of the selection bar (as on the platform), also when idle */
+html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button.ep-selwid{background:#ff6d3a!important;color:#fff!important;border:0!important;box-shadow:0 1px 3px rgba(0,0,0,.2)!important}
+html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button.ep-selwid:is(:hover,:focus-visible){background:#f4602c!important}
+html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button.ep-selwid :is(.mat-icon,.material-icons,.mdc-button__label){color:#fff!important}
+html body .tb-root .ep-wmadd.mdc-button{height:28px!important;min-height:0!important;font:500 13px/28px Roboto,sans-serif!important;letter-spacing:.25px!important;padding:0 10px 0 8px!important}
+html body .tb-root .ep-wmadd.mdc-button>:is(.mat-icon,.material-icons){width:18px!important;height:18px!important;font-size:18px!important;line-height:18px!important;margin:0!important}
+.ep-wm{min-height:360px}
+
+/* empty state of pinned data = its own section */
+html body .tb-root :is(#egDrawer,#epPage) .eph-pinemptysec{background:#fff;padding:0!important}
+html body .tb-root #egDrawer .eph-pinemptysec{margin-top:10px!important}
+html body .tb-root #epPage .eph-pinemptysec.eph-card{border:1px solid rgba(0,0,0,.08);border-radius:12px;overflow:hidden}
+/* 17.12 review: status chips use 13px / 500 */
+html body .tb-root.tb-root.tb-root #egTable mat-row .status[data-st]{font:500 13px/24px Roboto,sans-serif!important}
+html body .tb-root.tb-root .eph-cnv b:is(.eph-cn-on,.eph-cn-off){font:500 13px/24px Roboto,sans-serif!important}
