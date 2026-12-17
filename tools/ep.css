@@ -4170,3 +4170,6 @@ html body .tb-root.tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft.e
 html body .tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft{min-height:48px!important}
 /* 17.12: alarm row keeps its 80px height; only the cell padding went from 6 to 2 */
 html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft{min-height:80px!important}
+/* 17.12: long values in the facts strip end with an ellipsis */
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact:not(:has(.eph-fchip+.eph-fchip))>.eph-fchip{display:block!important;width:100%;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact>.eph-fchip>a{display:inline!important}
