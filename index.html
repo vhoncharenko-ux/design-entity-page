@@ -12637,6 +12637,43 @@ html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap .eph-tl:not(.eph-
 html body .tb-root.tb-root.ep-dsec #epPage#epPage .eph-pinwrap .eph-tl.eph-tlx{background:#fff!important;border:1px solid #e0e0e0!important;border-radius:12px!important;margin-top:8px!important;overflow:clip}
 html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt{gap:6px!important}
 html body .tb-root .eph-tl-alarms.eph-tl-vleft .lt .eg-tdchip{padding:0 6px!important}
+/* 17.12: alarm rows — severity under the name as plain coloured text, status as a small status chip */
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft{height:auto!important;min-height:48px!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l{display:flex!important;flex-flow:row wrap!important;align-items:center!important;align-content:center!important;justify-content:flex-start!important;column-gap:8px;row-gap:2px;height:auto!important;min-height:40px;padding-top:6px;padding-bottom:6px;box-sizing:border-box}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.lt{display:contents!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.lt>.eph-tl-ic{display:none!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.lt::after{content:"";flex:0 0 100%;height:0;order:1}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.lt>.eg-tdchip{order:2;background:none!important;padding:0!important;height:auto!important;border-radius:0!important;font:500 12px/18px Roboto,sans-serif!important;letter-spacing:normal}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow{order:3;display:inline-flex!important;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:0!important;min-width:0}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>b{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:9px;font:500 11px/18px Roboto,sans-serif!important;letter-spacing:.1px;background:#f0f0f0;color:rgba(0,0,0,.6)!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>b.v-al{background:color-mix(in srgb,var(--c,#e65100) 12%,#fff);color:var(--c,#e65100)!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>small{font:400 11px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>small:empty{display:none}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l{gap:2px 0!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.lt>.eg-tdchip{margin:0 8px 0 0!important}
+html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft.eph-tl-vleft>.l{justify-content:flex-start!important}
+html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft.eph-tl-vleft>.l.l{flex-flow:row wrap!important;flex-direction:row!important;align-items:center!important;align-content:center!important}
+/* 17.12: Last activity / Last telemetry in the connection message stand out a little */
+html body .tb-root.tb-root .eph-pinwrap .eph-cban div.eph-cban-h{margin-top:8px!important;font:400 13px/18px Roboto,sans-serif!important;color:rgba(0,0,0,.7)!important}
+html body .tb-root.tb-root .eph-pinwrap .eph-cban div.eph-cban-h b{font-weight:500!important;color:#b71c1c!important}
+/* 17.12: Telemetry header — bottom padding 8 (the time axis follows right under it) */
+html body .tb-root.tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-pinh.eph-pinh{padding-bottom:8px!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-dsec.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap.eph-pinwrap .eph-pinh.eph-pinh.eph-pinh.eph-pinh{padding-bottom:8px!important}
+/* 17.12: alarm rows follow the telemetry rows — name + severity (coloured text) in one line, status as the value, time under it */
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft{min-height:80px!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.lt>.eg-tdchip{order:0!important;margin:0 0 0 8px!important;line-height:20px!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow{order:2!important;flex:0 0 100%!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:0!important;margin:0!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>b{display:block!important;height:auto!important;padding:0!important;border-radius:0!important;background:none!important;font:400 24px/30px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.54)!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>b.v-al{background:none!important;color:var(--c,#e65100)!important}
+html body .tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>small{font:400 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.54)}
+html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft.eph-tl-vleft>.l.l{gap:0!important;row-gap:0!important}
+/* 17.12: status chips carry the Edge-project markers — filled dot = on, hollow ring = off */
+html body .tb-root #egTable .mat-column-st .status[data-st]{display:inline-flex!important;align-items:center!important;gap:6px}
+html body .tb-root #egTable .mat-column-st .status[data-st]::before,html body .tb-root .eph-cnv b:is(.eph-cn-on,.eph-cn-off)::before{content:"";width:7px;height:7px;border-radius:50%;box-sizing:border-box;flex:none;background:currentColor;display:inline-block}
+html body .tb-root #egTable .mat-column-st .status[data-st="off"]::before,html body .tb-root .eph-cnv b.eph-cn-off::before{background:transparent;border:1.5px solid currentColor}
+html body .tb-root .eph-cnv b:is(.eph-cn-on,.eph-cn-off){gap:6px}
+html body .tb-root #egTable .mat-column-st .status[data-st]{padding:0 10px!important}
+html body .tb-root #egTable mat-cell.mat-column-st{overflow:visible!important;text-overflow:clip!important}
 </style>
 </head>
 <body>
