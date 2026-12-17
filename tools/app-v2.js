@@ -3953,7 +3953,7 @@ function ibApply(){var l=document.querySelectorAll("button:not(.ep-ib),a.mat-mdc
     el.classList.add("ep-ib");
     if(el.closest(IB_MD)&&!el.closest(IB_SM))el.classList.add("ep-ib-md");
     if(el.classList.contains("ep-tgadd"))el.classList.add("ep-ib-pri")}}
-(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}};
+(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}try{if(typeof pinEmptyFix==="function")pinEmptyFix()}catch(e){}};
   try{new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(run)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
   run()})();
 
@@ -3975,5 +3975,26 @@ function racthApply(){var root=$(".tb-root");if(!root)return;var on=S.racth==="h
     [].forEach.call(have,function(x){x.remove()});
     w.forEach(function(x){var c=x.cloneNode(true);c.classList.add("eph-rah");c.classList.remove("ep-ib","ep-ib-md");h.appendChild(c)})})}
 (function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="racth"]'))return;
-  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Where Check connectivity and Manage credentials live. In rows: next to the value they act on, the section keeps its Edit button. In header: they replace Edit in the section header; fields are edited inline with the pencil, and only the edited row is highlighted."><span class="k">Row actions</span><span class="pd-segs">'+[["rows","In rows"],["head","In header"]].map(function(o){return '<button data-pd="racth" data-val="'+o[0]+'" class="'+(S.racth===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="In rows: Check connectivity and Manage credentials sit next to the value they act on; the section is edited as a whole with its Edit button (no pencils in rows). In header: the two actions replace Edit in the section header; each field is edited inline with its pencil, and only the edited row is highlighted."><span class="k">Row actions</span><span class="pd-segs">'+[["rows","In rows"],["head","In header"]].map(function(o){return '<button data-pd="racth" data-val="'+o[0]+'" class="'+(S.racth===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
   var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();try{racthApply()}catch(e){}return r};setTimeout(function(){hostAdd();try{racthApply()}catch(e){}},0)})();
+
+/* ===== 17.12 review: Overview with neither telemetry nor attributes pinned — an empty state with a way to pin them right there ===== */
+function pinEmptyHtml(){return '<div class="eph-pinempty">'+mi("star")+'<div class="t"><b>No telemetry or attributes pinned</b><span>Pin the keys you check most often — they show here with the latest value and history.</span></div><button type="button" class="eph-pinadd" data-pinadd>'+mi("add")+'<span>Pin telemetry or attribute</span></button></div>'}
+var favCardEmpty=favCard;favCard=function(r){var h=favCardEmpty(r);if(["device","asset"].indexOf(S.ent)<0)return h;var f=favOf(r);if(f.t.length||f.a.length)return h;
+  if(!telOf(r).length&&!attrsOf(r).length)return h;
+  if(!h)return '<div class="epd-sec'+(S.screen==="page"?' eph-card':'')+' eph-favcard eph-pinwrap eph-pinrows"><div class="eph-pinsec"><div class="epd-sech eph-pinh"><span>Telemetry</span></div>'+pinEmptyHtml()+'</div></div>';
+  if(h.indexOf("eph-pinempty")>=0)return h;
+  /* inside the card, right under its header */
+  var s0=h.indexOf('<div class="epd-sech eph-pinh'),i=s0<0?-1:blockEnd(h,s0);return i<0?h:h.slice(0,i)+pinEmptyHtml()+h.slice(i)};
+function pinDlg(){var r=rec(),f=favOf(r),tel=telOf(r),at=attrsOf(r);
+  var row=function(kind,k,v){v=/^\d{13}$/.test(String(v))?"":String(v==null?"":v);return '<label class="ep-awcb ep-pinopt"><input type="checkbox" data-pink="'+kind+'|'+q(k)+'"'+(f[kind].indexOf(k)>=0?" checked":"")+'><span class="k">'+q(k)+'</span><span class="v">'+q(v)+'</span></label>'};
+  var grp=function(t,kind,list){return list.length?'<div class="ep-pingrp"><div class="ep-pingt">'+t+'</div>'+list.map(function(x){return row(kind,x[0],x[1])}).join("")+'</div>':''};
+  dlgOpen("Pin to Overview",'<p class="ep-pinnote">Pinned keys show on the Overview tab with the latest value and history.</p>'+grp("Telemetry","t",tel)+grp("Attributes","a",at),'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Pin","pinsave",1,1),"ep-pindlg")}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  if(t.closest("[data-pinadd]")){ev.preventDefault();ev.stopPropagation();pinDlg();return}
+  if(t.closest('[data-dlg="pinsave"]')){ev.preventDefault();ev.stopPropagation();var n={t:[],a:[]};
+    $$(".ep-pindlg input[data-pink]").forEach(function(c){if(!c.checked)return;var p=c.getAttribute("data-pink").split("|");n[p[0]].push(p.slice(1).join("|"))});
+    var cnt=n.t.length+n.a.length;if(!cnt)return;S.fav=S.fav||{};S.fav[favKey(rec())]=n;save();dlgClose();show();dlgToast(cnt+(cnt===1?" key":" keys")+" pinned to the Overview")}},true);
+document.addEventListener("change",function(ev){var c=ev.target;if(!c.matches||!c.matches(".ep-pindlg input[data-pink]"))return;var b=$('.ep-pindlg [data-dlg="pinsave"]');if(b)b.disabled=!$$(".ep-pindlg input[data-pink]").some(function(x){return x.checked})},true);
+/* the timeline code rebuilds the card header after render — keep the empty state right under it */
+function pinEmptyFix(){$$(".eph-pinempty").forEach(function(e){var h=e.parentElement&&e.parentElement.querySelector(":scope>.eph-pinh");if(h&&e.previousElementSibling!==h)h.after(e)})}

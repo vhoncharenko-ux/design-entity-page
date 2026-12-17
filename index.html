@@ -13167,20 +13167,37 @@ html body .tb-root .ep-gtcrail{padding-top:18px!important;gap:10px!important}
 /* inline field edit: save / cancel are centred on the input */
 html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v:has(>.epd-in,>select,>textarea){align-items:center!important}
 html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-facts:has(>.eph-fbtn){display:inline-flex!important;align-items:center!important;align-self:center!important;gap:4px;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;height:auto!important}
-/* 17.12 review: list statuses are plain coloured text, like "Connected" in the health strip — no chip */
-html body .tb-root.tb-root #egTable mat-row .status[data-st]{background:none!important;padding:0!important;height:auto!important;line-height:20px!important;border-radius:0!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:0!important}
-html body .tb-root.tb-root #egTable mat-row .status[data-st]::before{content:none!important;display:none!important}
-html body .tb-root.tb-root #egTable mat-row .status[data-st="on"]{color:#198038!important}
-html body .tb-root.tb-root #egTable mat-row .status[data-st="off"]{color:#b71c1c!important}
+/* 17.12 review: list statuses look like the Connectivity chip in Details — tinted pill, 7px marker (filled = active, ring = inactive) */
+html body .tb-root.tb-root #egTable mat-row .status[data-st]{display:inline-flex!important;align-items:center!important;gap:6px!important;width:fit-content!important;height:24px!important;padding:0 10px!important;border-radius:12px!important;font:500 12px/24px Roboto,sans-serif!important;letter-spacing:.25px!important;box-sizing:border-box!important;white-space:nowrap}
+html body .tb-root.tb-root #egTable mat-row .status[data-st]::before{content:""!important;display:block!important;position:static!important;flex:none!important;width:7px!important;height:7px!important;margin:0!important;border-radius:50%!important;box-sizing:border-box!important}
+html body .tb-root.tb-root #egTable mat-row .status[data-st]:not([data-st="off"]){background:rgba(25,128,56,.08)!important;color:#198038!important}
+html body .tb-root.tb-root #egTable mat-row .status[data-st]:not([data-st="off"])::before{background:#198038!important;border:0!important}
+html body .tb-root.tb-root #egTable mat-row .status[data-st="off"]{background:rgba(209,39,48,.08)!important;color:#d12730!important}
+html body .tb-root.tb-root #egTable mat-row .status[data-st="off"]::before{background:transparent!important;border:1px solid #d12730!important}
+/* 17.12 review: the title marker on the entity page is the same as in the panel header — inactive is a ring, not a filled dot */
+html body .tb-root.tb-root.tb-root[data-ent] .tb-main-toolbar #egTitle .cur .status[data-st="off"]{background:transparent!important;border:2px solid #d12730!important;box-sizing:border-box!important}
+/* Overview with nothing pinned */
+.eph-pinempty{display:flex;align-items:center;gap:12px;margin:0 20px 12px;padding:12px 16px;border:1px dashed rgba(0,0,0,.2);border-radius:8px;background:#fafafa;flex-wrap:wrap}
+.eph-pinempty>.mat-icon{flex:none;width:20px;height:20px;font-size:20px;color:rgba(0,0,0,.38)}
+.eph-pinempty .t{flex:1 1 240px;min-width:0;display:flex;flex-direction:column}
+.eph-pinempty .t b{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eph-pinempty .t span{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .tb-root .eph-pinempty .eph-pinadd{flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;min-height:0;padding:0 10px 0 8px;border:1px solid rgba(0,0,0,.16);border-radius:4px;background:#fff;color:#00695c;font:500 13px/28px Roboto,sans-serif;letter-spacing:.25px;cursor:pointer}
+html body .tb-root .eph-pinempty .eph-pinadd:hover{background:rgba(0,105,92,.06)}
+html body .tb-root .eph-pinempty .eph-pinadd .mat-icon{width:18px;height:18px;font-size:18px;line-height:18px;margin:0}
+.ep-dlg.ep-pindlg{width:480px;max-width:calc(100vw - 32px)}
+.ep-pindlg .ep-pinnote{margin:0 0 12px;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-pindlg .ep-pingt{font:500 12px/16px Roboto,sans-serif;letter-spacing:.4px;text-transform:uppercase;color:rgba(0,0,0,.54);margin:12px 0 4px}
+.ep-pindlg .ep-pingrp:first-of-type .ep-pingt{margin-top:0}
+.ep-pindlg .ep-awcb.ep-pinopt{margin:0;padding:6px 8px;border-radius:4px;align-items:center;gap:10px}
+.ep-pindlg .ep-awcb.ep-pinopt:hover{background:rgba(0,0,0,.04)}
+.ep-pindlg .ep-pinopt input{margin:0}
+.ep-pindlg .ep-pinopt .k{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-pindlg .ep-pinopt .v{flex:none;color:rgba(0,0,0,.6);font:400 13px/20px Roboto,sans-serif}
 /* A/B Row actions = In header */
 html body .tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech:has(>.eph-rowact) .epd-edit,html body .tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec:has(.eph-fpen)>.epd-sech .epd-edit{display:none!important}
 html body .tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact{margin:0 0 0 4px!important;flex:none}
 html body .tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-row .eph-rowact{display:none!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec.editing::before{content:none!important;display:none!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):is(:has(.eph-bmode),:has(~.editing)){background:none!important;box-shadow:none!important;color:rgba(0,0,0,.87)!important;border-radius:0!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):is(:has(.eph-bmode),:has(~.editing))>span:first-of-type{color:rgba(0,0,0,.87)!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec.editing{box-shadow:none!important;outline:0!important;border-color:transparent!important;background:none!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec.editing .epd-row:is(:has(.epd-in),:has(select),:has(textarea),.eph-ecred){background:rgba(0,105,92,.06)!important;border-radius:4px}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah,html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah :is(.mat-icon,.material-icons){color:#00695c!important}
 .ep-ib:not(#_):not(#_):not(#_)>mat-icon>svg{width:100%!important;height:100%!important;display:block!important;margin:0!important}
 html body .tb-root.tb-root.tb-root #egTable mat-row .ep-racts{gap:4px!important}
@@ -13189,6 +13206,29 @@ html body .tb-root.tb-root.tb-root #egTable mat-row>mat-cell{height:40px!importa
 /* narrow list (panel open): the search shrinks instead of pushing Filter under Refresh */
 html body .tb-root.tb-root.ep-new .eg-screen[data-eg="list"] .mat-mdc-table-toolbar #epTbLeft>label.ep-tsearch{min-width:0!important}
 html body .tb-root.tb-root .mat-mdc-table-toolbar #epTbLeft>label.ep-tsearch>input{text-overflow:ellipsis;min-width:0}
+html body .tb-root :is(#egDrawer,#epPage) .eph-pinsec:has(>.eph-pinempty){background:#fff;border-radius:inherit}
+
+/* 17.12 review: a row-level edit (one field via the pencil, or credentials) highlights only that row — in every variant.
+   The bar + outline around the whole block stay for the section Edit only. */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing:is(.eph-fedit,:has(>.epd-row.eph-ecred):not(:has(>.epd-row:not(.eph-ecred)))){box-shadow:none!important;outline:0!important;border-color:transparent!important;background:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing:is(.eph-fedit,:has(>.epd-row.eph-ecred):not(:has(>.epd-row:not(.eph-ecred))))::before{content:none!important;display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):has(~.epd-sec.editing:is(.eph-fedit,:has(>.epd-row.eph-ecred):not(:has(>.epd-row:not(.eph-ecred))))){background:none!important;box-shadow:none!important;color:rgba(0,0,0,.87)!important;border-radius:0!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):has(~.epd-sec.editing:is(.eph-fedit,:has(>.epd-row.eph-ecred):not(:has(>.epd-row:not(.eph-ecred)))))>span:first-of-type{color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):has(~.epd-sec.editing:is(.eph-fedit,:has(>.epd-row.eph-ecred):not(:has(>.epd-row:not(.eph-ecred)))))>.mat-icon{color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing:is(.eph-fedit,:has(>.epd-row.eph-ecred):not(:has(>.epd-row:not(.eph-ecred)))) .epd-row:is(:has(.epd-in),:has(select),:has(textarea),:has(.eph-fbtn),.eph-ecred){background:rgba(0,105,92,.06)!important;border-radius:4px}
+/* inline save / cancel sit at the end of the row */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-facts:has(>.eph-fbtn){margin-left:auto!important}
+/* A/B Row actions = In rows: the section is edited as a whole with its Edit button, so rows have no pencils */
+html body .tb-root.tb-root.tb-root:not(.ep-racth-head) :is(#egDrawer,#epPage) .epd-sec:has(>.epd-sech .epd-edit) .epd-row .eph-fpen{display:none!important}
+html body .tb-root.tb-root.tb-root:not(.ep-racth-head) :is(#egDrawer,#epPage) .eph-dsub:has(.epd-edit[data-dblk])~.epd-row .eph-fpen{display:none!important}
+html body .tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .eph-dsub:has(~.epd-row .eph-fpen) .epd-edit[data-dblk]{display:none!important}
+/* 17.12 review: selection bar buttons are the same compact size as the rest (28px, 13px label, 18px icon) */
+html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button{height:28px!important;min-height:0!important;padding:0 10px 0 8px!important;border-radius:4px!important;font:500 13px/28px Roboto,sans-serif!important;letter-spacing:.25px!important;gap:6px}
+html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button .mdc-button__label{font:inherit!important;line-height:28px!important}
+html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button>:is(.mat-icon,.material-icons){width:18px!important;height:18px!important;font-size:18px!important;line-height:18px!important;margin:0!important}
+html body .tb-root.tb-root.tb-root .ep-selbar .mdc-button .mat-mdc-button-touch-target{height:28px!important}
+.ep-selbar .ep-ib:not(#_):not(#_):not(#_){color:#fff!important}
+.ep-selbar .ep-ib:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(255,255,255,.16)!important}
 </style>
 </head>
 <body>
@@ -18033,7 +18073,7 @@ function ibApply(){var l=document.querySelectorAll("button:not(.ep-ib),a.mat-mdc
     el.classList.add("ep-ib");
     if(el.closest(IB_MD)&&!el.closest(IB_SM))el.classList.add("ep-ib-md");
     if(el.classList.contains("ep-tgadd"))el.classList.add("ep-ib-pri")}}
-(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}};
+(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}try{if(typeof pinEmptyFix==="function")pinEmptyFix()}catch(e){}};
   try{new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(run)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
   run()})();
 
@@ -18055,8 +18095,29 @@ function racthApply(){var root=$(".tb-root");if(!root)return;var on=S.racth==="h
     [].forEach.call(have,function(x){x.remove()});
     w.forEach(function(x){var c=x.cloneNode(true);c.classList.add("eph-rah");c.classList.remove("ep-ib","ep-ib-md");h.appendChild(c)})})}
 (function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="racth"]'))return;
-  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Where Check connectivity and Manage credentials live. In rows: next to the value they act on, the section keeps its Edit button. In header: they replace Edit in the section header; fields are edited inline with the pencil, and only the edited row is highlighted."><span class="k">Row actions</span><span class="pd-segs">'+[["rows","In rows"],["head","In header"]].map(function(o){return '<button data-pd="racth" data-val="'+o[0]+'" class="'+(S.racth===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="In rows: Check connectivity and Manage credentials sit next to the value they act on; the section is edited as a whole with its Edit button (no pencils in rows). In header: the two actions replace Edit in the section header; each field is edited inline with its pencil, and only the edited row is highlighted."><span class="k">Row actions</span><span class="pd-segs">'+[["rows","In rows"],["head","In header"]].map(function(o){return '<button data-pd="racth" data-val="'+o[0]+'" class="'+(S.racth===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
   var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();try{racthApply()}catch(e){}return r};setTimeout(function(){hostAdd();try{racthApply()}catch(e){}},0)})();
+
+/* ===== 17.12 review: Overview with neither telemetry nor attributes pinned — an empty state with a way to pin them right there ===== */
+function pinEmptyHtml(){return '<div class="eph-pinempty">'+mi("star")+'<div class="t"><b>No telemetry or attributes pinned</b><span>Pin the keys you check most often — they show here with the latest value and history.</span></div><button type="button" class="eph-pinadd" data-pinadd>'+mi("add")+'<span>Pin telemetry or attribute</span></button></div>'}
+var favCardEmpty=favCard;favCard=function(r){var h=favCardEmpty(r);if(["device","asset"].indexOf(S.ent)<0)return h;var f=favOf(r);if(f.t.length||f.a.length)return h;
+  if(!telOf(r).length&&!attrsOf(r).length)return h;
+  if(!h)return '<div class="epd-sec'+(S.screen==="page"?' eph-card':'')+' eph-favcard eph-pinwrap eph-pinrows"><div class="eph-pinsec"><div class="epd-sech eph-pinh"><span>Telemetry</span></div>'+pinEmptyHtml()+'</div></div>';
+  if(h.indexOf("eph-pinempty")>=0)return h;
+  /* inside the card, right under its header */
+  var s0=h.indexOf('<div class="epd-sech eph-pinh'),i=s0<0?-1:blockEnd(h,s0);return i<0?h:h.slice(0,i)+pinEmptyHtml()+h.slice(i)};
+function pinDlg(){var r=rec(),f=favOf(r),tel=telOf(r),at=attrsOf(r);
+  var row=function(kind,k,v){v=/^\d{13}$/.test(String(v))?"":String(v==null?"":v);return '<label class="ep-awcb ep-pinopt"><input type="checkbox" data-pink="'+kind+'|'+q(k)+'"'+(f[kind].indexOf(k)>=0?" checked":"")+'><span class="k">'+q(k)+'</span><span class="v">'+q(v)+'</span></label>'};
+  var grp=function(t,kind,list){return list.length?'<div class="ep-pingrp"><div class="ep-pingt">'+t+'</div>'+list.map(function(x){return row(kind,x[0],x[1])}).join("")+'</div>':''};
+  dlgOpen("Pin to Overview",'<p class="ep-pinnote">Pinned keys show on the Overview tab with the latest value and history.</p>'+grp("Telemetry","t",tel)+grp("Attributes","a",at),'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Pin","pinsave",1,1),"ep-pindlg")}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  if(t.closest("[data-pinadd]")){ev.preventDefault();ev.stopPropagation();pinDlg();return}
+  if(t.closest('[data-dlg="pinsave"]')){ev.preventDefault();ev.stopPropagation();var n={t:[],a:[]};
+    $$(".ep-pindlg input[data-pink]").forEach(function(c){if(!c.checked)return;var p=c.getAttribute("data-pink").split("|");n[p[0]].push(p.slice(1).join("|"))});
+    var cnt=n.t.length+n.a.length;if(!cnt)return;S.fav=S.fav||{};S.fav[favKey(rec())]=n;save();dlgClose();show();dlgToast(cnt+(cnt===1?" key":" keys")+" pinned to the Overview")}},true);
+document.addEventListener("change",function(ev){var c=ev.target;if(!c.matches||!c.matches(".ep-pindlg input[data-pink]"))return;var b=$('.ep-pindlg [data-dlg="pinsave"]');if(b)b.disabled=!$$(".ep-pindlg input[data-pink]").some(function(x){return x.checked})},true);
+/* the timeline code rebuilds the card header after render — keep the empty state right under it */
+function pinEmptyFix(){$$(".eph-pinempty").forEach(function(e){var h=e.parentElement&&e.parentElement.querySelector(":scope>.eph-pinh");if(h&&e.previousElementSibling!==h)h.after(e)})}
 
 
 /* ================================================================
