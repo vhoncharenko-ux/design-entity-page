@@ -12737,6 +12737,16 @@ html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban div.eph-cban-h b{font-w
 html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side{gap:0!important;row-gap:0!important}
 html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side>.epd-sec{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 html body .tb-root #epPage .eph-pg>.eph-bantop{order:-2!important}
+/* 17.12: no extra bottom padding under the Details block when the data sections follow it */
+html body .tb-root.tb-root.tb-root #egDrawer .epd-body>.epd-sec.eph-dsecs:not(.eph-dsecs2){padding-bottom:0!important}
+/* 17.12: the facts strip is four equal columns */
+html body .tb-root.tb-root .eph-facts.eph-fstrip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px 24px!important;justify-content:stretch!important}
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact{min-width:0;max-width:100%}
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact>:not(.k){min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container epdr (max-width:520px){html body .tb-root.tb-root .eph-facts.eph-fstrip{grid-template-columns:minmax(0,1fr)!important}}
+/* 17.12: alarm cell — 2px top and bottom padding; the row is as tall as its content */
+html body .tb-root.tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft.eph-tl-vleft>.l.l{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important}
+html body .tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft{min-height:48px!important}
 </style>
 </head>
 <body>
