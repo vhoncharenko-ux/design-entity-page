@@ -1945,7 +1945,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   var R=window.__tblRow,known=["Show on widget","Edit value","Copy key","Copy value","Delete time series","Delete attribute"];if(!R||known.indexOf(lab)<0)return;ev.stopPropagation();ev.preventDefault();closeMenu();
   if(lab==="Show on widget"){dlgKChart(R.k);return}
   if(lab==="Copy key"){dlgToast("Key copied: "+R.k);return}
-  if(lab==="Copy value"){var td=R.row&&R.row.children[3];dlgToast("Value copied: "+(td?td.childNodes[0].textContent:""));return}
+  if(lab==="Copy value"){var td=R.row&&R.row.children[3];dlgToast("Value copied: "+(td?(td.dataset.raw||td.childNodes[0].textContent):""));return}
   if(/^Delete/.test(lab)){dlgOpen(lab+"?",'<div>Delete <b>'+R.k+'</b>'+(R.kind==="a"?"":" and all its history")+'? This cannot be undone.</div>',dlgBtn("Cancel","close")+dlgBtn("Delete","close",true),"ep-dlg-small");return}
   if(lab==="Edit value"){dlgToast("Edit "+R.k)}},true);
 /* 09.12 review: "Show on widget" works as in the platform (attribute-table "widget mode"): first pick a widgets bundle, then flip through
@@ -2155,7 +2155,7 @@ var favCardWhy=favCard;favCard=function(r){var h=favCardWhy(r);if(!h||(S.pinv||"
   /* review 10.12: when offline, Last activity / Last telemetry move from the block title into the banner */
   var hm=h.match(/<span class="eph-health eph-cdhealth">(?:<span>[\s\S]*?<\/span>){2}<\/span>/),hl="";if(hm){h=h.replace(hm[0],"");
     var bs=(hm[0].match(/<b[^>]*>[^<]*<\/b>/g)||[]).map(function(x){return x.replace(/<b[^>]*>/,"<b>")});
-    hl='<div class="eph-cban-h">Last activity '+(bs[0]||"")+' · Last telemetry '+(bs[1]||"")+'</div>'}
+    hl='<div class="eph-cban-h"><span>Last activity '+(bs[0]||"")+'</span><span>Last telemetry '+(bs[1]||"")+'</span></div>'}
   var ban='<div class="eph-cban" role="status"><span class="eph-cban-ic">'+mi(ic)+'</span><div class="eph-cban-t"><b>'+w.t+'</b>'+(hl?'':'<span class="eph-cban-s"> · silent '+minTxt(s.la)+'</span>')+
     '<div class="eph-cban-d">'+main+(w.tip.indexOf(tail)>=0?' <span class="eph-cban-m">'+tail.trim()+'</span>':'')+'</div>'+hl+'</div></div>'+
     (w.rate?'<div class="eph-cban eph-cban-rl" role="status"><span class="eph-cban-ic">'+mi("speed")+'</span><div class="eph-cban-t"><b>Rate limit hit — messages are dropped</b><div class="eph-cban-d">Tenant administrators got a notification with the device name.</div></div></div>':'');
@@ -3489,7 +3489,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)ret
   if(t.closest("[data-acx]")){$$(".eph-acpop").forEach(function(x){x.remove()});return}
   var up0=t.closest("[data-acup]");if(up0)return acUpdate(up0);
   if(!t.closest(".eph-acpop"))$$(".eph-acpop").forEach(function(x){x.remove()})},true);
-function acEdit(anchor,k){$$(".eph-acpop").forEach(function(x){x.remove()});var r=rec(),v=attrValue(r,k)[1];v=v==null?"":String(v);
+function acEdit(anchor,k){$$(".eph-acpop").forEach(function(x){x.remove()});var r=rec(),v=attrRaw(r,k);v=v==null?"":String(v);
     var rc=anchor.getBoundingClientRect(),pp=document.createElement("div");pp.className="eph-acpop";pp.setAttribute("role","dialog");pp.setAttribute("aria-label","Edit attribute value");
     pp.innerHTML='<label class="eph-acpl">Value<input class="epd-in" data-acv value="'+q(v)+'"></label><span class="eph-acpe" hidden>Attribute value is required.</span><div class="eph-acpf"><button class="mdc-button ep-dlg-txt" data-acx>Cancel</button><button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-acup="'+q(k)+'">Update</button></div>';
     document.body.appendChild(pp);pp.style.top=(rc.bottom+6)+"px";pp.style.left=Math.max(8,Math.min(innerWidth-pp.offsetWidth-8,rc.right-pp.offsetWidth))+"px";var i=pp.querySelector("input");i.focus();i.select()}
@@ -3503,7 +3503,7 @@ var menuItemsAT=menuItems;menuItems=function(k){var it=menuItemsAT(k);if(k!=="tl
   return [{t:"Edit value",ic:"edit"},{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},{t:"Show on widget",ic:"now_widgets"},{t:"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"},{t:"Delete attribute",ic:"delete"}]};
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-acard [data-menu="tlRow"]');if(b)window.__tlCard={card:b.closest(".eph-acard"),btn:b,k:b.getAttribute("data-key")}},true);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");var R=window.__tlRow,C=window.__tlCard;if(!b||!R||R.kind!=="a"||!C||C.k!==R.k)return;
-  var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim(),k=R.k,v=((C.card.querySelector(".v")||{}).textContent||"").trim();
+  var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim(),k=R.k,v=(C.card.dataset.raw||((C.card.querySelector(".v")||{}).textContent||"")).trim();
   var cp=function(x,msg){try{navigator.clipboard&&navigator.clipboard.writeText(x).catch(function(){})}catch(e){}dlgToast(msg)};
   var mine={"Edit value":1,"Copy key":1,"Copy value":1,"Show on widget":1,"Delete attribute":1};if(!mine[lab])return;ev.stopPropagation();ev.preventDefault();closeMenu();
   if(lab==="Edit value"){acEdit(C.btn,k);return}if(lab==="Copy key"){cp(k,"Key copied: "+k);return}if(lab==="Copy value"){cp(v,"Value copied: "+v);return}
@@ -3567,3 +3567,13 @@ function pinSvg(n){return '<mat-icon class="mat-icon notranslate mat-icon-no-col
 var miPin=mi;mi=function(n){return PINP[n]?pinSvg(n):miPin.apply(this,arguments)};
 var iconPin=icon;icon=function(n){return PINP[n]?pinSvg(n):iconPin.apply(this,arguments)};
 var menuHtmlPin=menuHtml;menuHtml=function(items){return menuHtmlPin((items||[]).map(function(it){if(it&&it.t&&/^Unpin\b/.test(it.t))return Object.assign({},it,{ic:"star_off"});if(it&&it.t&&/^Pin\b/.test(it.t))return Object.assign({},it,{ic:"star_border"});return it}))};
+
+/* 17.12 review: timestamp attributes (…Time, epoch ms) read as a date both on Overview and in the Attributes tab; the raw number stays in the tooltip
+   and is what Edit value / Copy value work with (the live platform shows the raw number in the table — this is a deliberate difference) */
+function tsAttrFmt(k,v){if(/Time$/.test(k)&&/^\d{13}$/.test(String(v))){var d=new Date(+v);return d.toLocaleString("en-US",{month:"short",day:"numeric"})+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}return null}
+function attrRaw(r,k){var o=(S.attrOv||{})[(r&&r.n)+"|"+k];if(o!=null)return o;var a=attrValueTs(r,k);return a?a[1]:null}
+var attrValueFmt2=attrValue;attrValue=function(r,k){var a=attrValueFmt2(r,k),f=a&&tsAttrFmt(k,a[1]);return f?[a[0],f,a[2]]:a};
+function attrRawMarks(){try{var r=rec();
+  $$(".eph-attrcard .eph-acard").forEach(function(c){var b=c.querySelector("[data-key]"),k=b&&b.getAttribute("data-key");if(!k)return;var raw=attrRaw(r,k),v=c.querySelector(".v");if(raw==null)return;c.dataset.raw=String(raw);if(v&&tsAttrFmt(k,raw))v.title=String(raw)});
+  $$("#egDrawer tbody tr,#epPage tbody tr").forEach(function(tr){var tds=tr.children;for(var i=1;i<tds.length;i++){var td=tds[i],t=td.childNodes[0];if(!t||t.nodeType!==3)continue;var raw=t.textContent.trim(),key=(tds[i-1].textContent||"").trim().split(/\s/).pop(),f=tsAttrFmt(key,raw);if(f){td.dataset.raw=raw;td.title=raw;t.textContent=f}}})}catch(e){}}
+var showRawM=show;show=function(){var x=showRawM.apply(this,arguments);attrRawMarks();setTimeout(attrRawMarks,60);return x};setTimeout(attrRawMarks,400);

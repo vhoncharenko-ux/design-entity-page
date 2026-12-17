@@ -4095,3 +4095,7 @@ html body .tb-root #egTable .mat-column-st .status[data-st="off"]::before,html b
 html body .tb-root .eph-cnv b:is(.eph-cn-on,.eph-cn-off){gap:6px}
 html body .tb-root #egTable .mat-column-st .status[data-st]{padding:0 10px!important}
 html body .tb-root #egTable mat-cell.mat-column-st{overflow:visible!important;text-overflow:clip!important}
+/* 17.12: Last activity / Last telemetry values in the connection message are black */
+html body .tb-root.tb-root.tb-root .eph-pinwrap .eph-cban div.eph-cban-h b{color:rgba(0,0,0,.87)!important}
+/* 17.12: Last activity / Last telemetry — no dot separator, a wider gap instead */
+html body .tb-root.tb-root.tb-root .eph-pinwrap .eph-cban div.eph-cban-h{display:flex!important;flex-wrap:wrap;gap:2px 24px!important}
