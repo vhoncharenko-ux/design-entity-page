@@ -4011,3 +4011,23 @@ html body .tb-root :is(.eph-attrcard .epd-sech,.eph-tl .eph-tl-sub)>.eph-subla{d
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-pinh{padding:14px 16px 8px 20px!important;min-height:47px!important;align-items:center!important}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tl>.eph-tl-sub.eph-tl-sub:not(.eph-sub-merged){padding:14px 16px 8px 0!important;min-height:47px!important;height:auto!important;box-sizing:border-box;align-items:center!important}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-attrcard .epd-sech{min-height:47px!important;box-sizing:border-box}
+/* 17.12: Wide dividers — Telemetry and Alarms are separate blocks; rows carry their own side padding (as the Attributes cells do) */
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl{padding:0!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl :is(.eph-tl-lane,.eph-tl-axis,.eph-tl-sub){padding-left:20px!important;box-sizing:border-box}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl :is(.eph-tl-lane,.eph-tl-axis,.eph-tl-sub)::after{left:0!important;right:0!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl.eph-tlx{position:relative;border-top:6px solid #f5f5f5;margin-top:0}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tlx>.eph-tl-sub.eph-tl-sub{margin-top:0!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tlx>.eph-tl-sub.eph-tl-sub::before{display:none!important}
+html body .tb-root.ep-dsec .eph-tlx>.eph-tlx-ax{display:none!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tlx>.eph-tl-gridc{top:47px!important;bottom:0!important}
+/* 17.12: section title icons are all grey */
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) :is(.eph-attrcard .epd-sech>span:first-child,.eph-pinh .eph-axttl,.eph-tl>.eph-tl-sub>span:first-child) :is(.eph-subic,.eph-subic *,.mat-icon){color:rgba(0,0,0,.54)!important;fill:currentColor}
+/* 17.12: the lane/grid divider runs the full height of the block */
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tl:not(.eph-tlx)>.eph-tl-gridc{top:24px!important;bottom:0!important}
+/* 17.12: connection messages are plain full-width strips before Attributes */
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-cban{margin:0!important;border-radius:0!important;padding:12px 16px 12px 20px!important;box-shadow:none!important;border:0!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-cban+.eph-cban{border-top:1px solid rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl>.eph-tl-sub.eph-tl-sub:not(.eph-sub-merged){padding-left:20px!important}
+/* 17.12: Wide dividers — every section header has equal top and bottom padding (12/12) */
+html body .tb-root.tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap :is(.eph-attrcard .epd-sech,.eph-pinh,.eph-tl>.eph-tl-sub.eph-tl-sub:not(.eph-sub-merged)){padding:12px 16px 12px 20px!important;min-height:48px!important;box-sizing:border-box}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tlx>.eph-tl-gridc{top:48px!important}

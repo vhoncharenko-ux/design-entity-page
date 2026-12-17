@@ -3469,7 +3469,7 @@ var showAU=show;show=function(){var r=showAU.apply(this,arguments);attrUnderAlar
   var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;keep()})}).observe(document.documentElement,{childList:true,subtree:true});
   var showKA=show;show=function(){C={};var r=showKA.apply(this,arguments);keep();return r}})();
 /* 16.12 review: the time axis sits under the Telemetry title, right above the first chart */
-function tlAxisUnder(){try{$$(".eph-tl").forEach(function(tl){var ax=tl.querySelector(":scope>.eph-tl-axis"),sub=tl.querySelector(":scope>.eph-tl-sub");if(!ax||!sub)return;if(ax.previousElementSibling!==sub)sub.insertAdjacentElement("afterend",ax);tl.classList.add("eph-tl-axu");
+function tlAxisUnder(){try{$$(".eph-tl:not(.eph-tlx)").forEach(function(tl){var ax=tl.querySelector(":scope>.eph-tl-axis"),sub=tl.querySelector(":scope>.eph-tl-sub");if(!ax||!sub)return;if(ax.previousElementSibling!==sub)sub.insertAdjacentElement("afterend",ax);tl.classList.add("eph-tl-axu");
     /* 16.12 review (2): the Telemetry title goes into the axis row (left column), its own row and View all go away */
     var l=ax.querySelector(":scope>.l");if(l&&!l.querySelector(".eph-axttl")){var nm=(sub.dataset.tlg||((sub.querySelector(":scope>span")||sub).textContent.replace(/expand_more|timeline/g,""))).trim()||"Telemetry";l.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(nm)+'</i>'+q(nm)+'</span>'}
     if(l&&!l.querySelector(".eph-axlt")){var pw=tl.closest(".eph-pinwrap"),hl=pw&&pw.querySelector(".eph-health"),lt=null;if(hl)[].forEach.call(hl.querySelectorAll(":scope>span"),function(x){var b=x.querySelector("b");if(b&&/Last telemetry/.test(x.textContent))lt=b});
@@ -3536,3 +3536,26 @@ PD_NEW.unshift("a1");
   var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
 function a1Apply(){var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-a1split",S.a1==="split")}
 var showA1=show;show=function(){var r=showA1.apply(this,arguments);a1Apply();return r};setTimeout(a1Apply,0);
+/* 17.12 review: in the Wide dividers variant Telemetry and Alarms are two separate blocks (like Attributes), not one timeline container:
+   the Alarms title and its lanes move into their own .eph-tl with its own grid and cursor; the two blocks keep one synchronized cursor */
+function tlSplitBlocks(){try{var on=S.dsec==="wide";
+  $$(".eph-pinwrap .eph-tl:not(.eph-tlx)").forEach(function(tl){var x=tl.nextElementSibling;if(x&&!x.classList.contains("eph-tlx"))x=null;
+    var sub=[].filter.call(tl.children,function(c){return c.classList.contains("eph-tl-sub")&&!c.classList.contains("eph-sub-merged")&&/Alarms/.test(c.textContent)})[0];
+    if(!on){if(x){var cur0=tl.querySelector(":scope>.eph-tl-cursor");[].slice.call(x.children).forEach(function(c){if(c.classList.contains("eph-tl-sub")||c.classList.contains("eph-tl-lane")){if(cur0)tl.insertBefore(c,cur0);else tl.appendChild(c)}});x.remove()}return}
+    if(!sub){if(x&&!x.querySelector(".eph-tl-lane"))x.remove();return}
+    if(x)x.remove();x=document.createElement("div");x.className="eph-tl eph-tlx";
+    var ax=tl.querySelector(":scope>.eph-tl-axis"),gc=tl.querySelector(":scope>.eph-tl-gridc"),mv=[sub],n=sub.nextElementSibling;
+    while(n&&(n.classList.contains("eph-tl-lane")||n.classList.contains("eph-tl-body"))){mv.push(n);n=n.nextElementSibling}
+    if(ax){var a2=ax.cloneNode(true);a2.classList.add("eph-tlx-ax");x.appendChild(a2)}
+    if(gc){var g2=gc.cloneNode(true);g2.classList.add("eph-tlx-grid");x.appendChild(g2)}
+    mv.forEach(function(c){x.appendChild(c)});var c2=document.createElement("i");c2.className="eph-tl-cursor";x.appendChild(c2);
+    ["zpast"].forEach(function(k){x.classList.toggle(k,tl.classList.contains(k))});
+    tl.insertAdjacentElement("afterend",x);try{tlSyncCur(x)}catch(e){}})}catch(e){}}
+var dsecApplyS=dsecApply;dsecApply=function(){dsecApplyS.apply(this,arguments);tlSplitBlocks()};
+var showSpl=show;show=function(){var r=showSpl.apply(this,arguments);tlSplitBlocks();setTimeout(tlSplitBlocks,30);return r};setTimeout(tlSplitBlocks,60);
+function tlPartner(tl){if(!tl)return null;if(tl.classList.contains("eph-tlx")){var p=tl.previousElementSibling;return p&&p.classList.contains("eph-tl")?p:null}var n=tl.nextElementSibling;return n&&n.classList.contains("eph-tlx")?n:null}
+(function(){var busy=0;
+  document.addEventListener("mousemove",function(ev){if(busy)return;var tl=ev.target.closest&&ev.target.closest(".eph-tl"),p=tlPartner(tl);if(!p)return;var zc=p.querySelector(".eph-tl-lane>.eph-tl-zc");if(!zc)return;
+    var r=zc.getBoundingClientRect();busy=1;try{zc.dispatchEvent(new MouseEvent("mousemove",{bubbles:true,clientX:ev.clientX,clientY:r.top+r.height/2,view:window}))}catch(e){}busy=0});
+  document.addEventListener("mouseout",function(ev){if(busy)return;var tl=ev.target.closest&&ev.target.closest(".eph-tl"),p=tlPartner(tl);if(!p||tl.contains(ev.relatedTarget))return;if(ev.relatedTarget&&p.contains(ev.relatedTarget))return;
+    var zc=p.querySelector(".eph-tl-lane>.eph-tl-zc")||p;busy=1;try{zc.dispatchEvent(new MouseEvent("mouseout",{bubbles:true,relatedTarget:null,view:window}))}catch(e){}busy=0})})();
