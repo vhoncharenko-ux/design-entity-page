@@ -3613,3 +3613,8 @@ function pageBanTop(){try{var pg=document.querySelector("#epPage .eph-pg");if(!p
   var top=pg.querySelector(":scope>.eph-bantop");if(!top){top=document.createElement("div");top.className="eph-bantop";pg.insertBefore(top,pg.firstChild)}top.innerHTML="";[].forEach.call(bans,function(b){top.appendChild(b)})}catch(e){}}
 var showPBT=show;show=function(){var r=showPBT.apply(this,arguments);pageBanTop();return r};setTimeout(pageBanTop,0);
 (function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector("#epPage .eph-pg .eph-pinwrap .eph-cban"))pageBanTop()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* 17.12 review: Manage credentials edits only the Credentials row — Connectivity stays outside the edit frame */
+function credOnlyEdit(){try{$$("#egDrawer .epd-sec.editing.eph-dblk, #epPage .epd-sec.editing.eph-dblk").forEach(function(b){if(!b.querySelector(":scope>.eph-ecred"))return;var cn=b.querySelector(":scope>.eph-cnrow");if(cn)b.insertAdjacentElement("beforebegin",cn);
+    /* on the page the block sits in the Connection card: the card title stays a plain title, the edit strip belongs to the Credentials row */
+    var sec=b.parentElement,hd=sec&&sec.querySelector(":scope>.epd-sech"),bm=hd&&hd.querySelector(".eph-bmode");if(bm&&!b.classList.contains("eph-nohd")){bm.remove();b.classList.add("eph-nohd")}})}catch(e){}}
+var showCOE=show;show=function(){var r=showCOE.apply(this,arguments);credOnlyEdit();return r};setTimeout(credOnlyEdit,0);
