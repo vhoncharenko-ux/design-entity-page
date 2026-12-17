@@ -13096,7 +13096,6 @@ nav.ep-grpnav,nav.ep-grpnav.ep-tree{transition:none!important}
 .ep-dlg .ep-dlg-head{padding-right:16px!important;gap:4px}
 #epGrpNav .ep-gtcbtn,#epGrpNav .ep-gtcrail .mdc-icon-button{width:32px!important;height:32px!important;padding:6px!important;border-radius:4px!important;display:inline-flex;align-items:center;justify-content:center;flex:none}
 #epGrpNav .ep-gtcbtn .mat-icon,#epGrpNav .ep-gtcrail .mdc-icon-button .mat-icon{font-size:20px;width:20px;height:20px}
-#epGrpNav .ep-gtcbtn:hover,#epGrpNav .ep-gtcrail .mdc-icon-button:hover{background:rgba(0,0,0,.06)}
 .ep-gtccur{border-radius:4px;width:32px}
 /* 17.12 review: denser table rows — the list (53 → 40) and the tables inside the entity (52 → 40) */
 html body .tb-root #egTable mat-row.mat-mdc-row{min-height:40px!important;height:auto!important}
@@ -13107,10 +13106,6 @@ html body .tb-root #egTable .ep-racts .mdc-icon-button{width:32px!important;heig
 html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table tbody :is(td,tr){height:40px!important}
 html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table thead :is(th,tr){height:44px!important}
 html body .tb-root.tb-root.tb-root #egTable mat-header-row{min-height:44px!important;height:44px!important}
-html body .tb-root #egTable mat-row.mat-mdc-row>mat-cell>:is(div,span,mat-checkbox,button){max-height:36px!important;min-height:0!important}
-html body .tb-root #egTable mat-row.mat-mdc-row>mat-cell:first-child>*{height:32px!important;display:flex;align-items:center}
-html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table tbody td>:is(span,div,button,mat-checkbox,label){max-height:36px!important;min-height:0!important}
-html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table tbody td:is(.eg-tdcb,.eg-tdact)>*{height:32px!important;display:inline-flex;align-items:center}
 /* 17.12 review: All / Public / Private in the groups column are tabs, not a pill switcher */
 html body .tb-root #epGrpNav .ep-ttools{padding:0 8px!important;margin:0!important;border-bottom:1px solid rgba(0,0,0,.12)}
 html body .tb-root #epGrpNav .tb-toggle-header.ep-tpvt{background:none!important;border-radius:0!important;padding:0!important;height:36px!important;gap:0!important;display:flex!important;width:100%;margin:0!important;box-shadow:none!important}
@@ -13122,6 +13117,34 @@ html body .tb-root.tb-root #egTable mat-row.mat-mdc-row>mat-cell{padding-top:2px
 .ep-aw:has(>.ep-awst) .ep-dlg-head{border-bottom:0!important;min-height:56px}
 .ep-aw .ep-awst{padding:0 10px 8px!important;border-bottom:1px solid rgba(0,0,0,.12)!important}
 .ep-aw:has(>.ep-awst) .ep-aw-prog{order:0}
+/* 17.12 review (4): tables — compact checkboxes and action buttons, everything centred in the 40px rows */
+html body .tb-root #egTable :is(mat-row,mat-header-row) mat-checkbox{--mdc-checkbox-state-layer-size:32px;display:inline-flex!important;align-items:center;vertical-align:middle;height:32px;width:32px}
+html body .tb-root #egTable :is(mat-row,mat-header-row) mat-checkbox .mdc-form-field{height:32px!important;width:32px;display:flex!important;align-items:center}
+html body .tb-root #egTable :is(mat-row,mat-header-row) mat-checkbox .mdc-checkbox{padding:7px!important;width:18px!important;height:18px!important;margin:0!important;flex:none;box-sizing:content-box}
+html body .tb-root #egTable :is(mat-row,mat-header-row) mat-checkbox .mat-mdc-checkbox-touch-target{width:32px!important;height:32px!important}
+html body .tb-root #egTable :is(mat-row,mat-header-row) mat-checkbox .mdc-checkbox__native-control{width:32px!important;height:32px!important;top:0!important;left:0!important;right:auto!important}
+html body .tb-root #egTable :is(mat-row,mat-header-row) mat-checkbox .mdc-checkbox__background{top:7px!important;left:7px!important}
+html body .tb-root #egTable :is(mat-row,mat-header-row) mat-checkbox .mdc-checkbox__ripple{display:none!important}
+html body .tb-root #egTable mat-row.mat-mdc-row>mat-cell{vertical-align:middle!important}
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table tbody td{vertical-align:middle!important}
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table td.eg-tdact .mdc-icon-button:not(.eph-star){width:32px!important;height:32px!important;padding:4px!important;border-radius:4px!important;vertical-align:middle}
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table td.eg-tdact .mdc-icon-button.eph-star{vertical-align:middle}
+/* square compact icon buttons: the row pencil and the groups collapse button — one square hover, no round ripple */
+html body .tb-root .eph-fpen{width:28px!important;height:28px!important;padding:4px!important;border-radius:4px!important;flex:none;align-self:center}
+html body .tb-root .eph-fpen :is(.mat-mdc-button-persistent-ripple,.mdc-icon-button__ripple,.mat-mdc-button-ripple,.mat-focus-indicator,.mat-mdc-button-touch-target),html body .tb-root .eph-fpen::before,html body .tb-root .eph-fpen::after{border-radius:4px!important;width:28px!important;height:28px!important;top:0!important;left:0!important;transform:none!important}
+html body .tb-root .eph-fpen .mat-icon,html body .tb-root .eph-fpen .material-icons{font-size:18px!important;width:18px!important;height:18px!important}
+.ep-sqbtn{border:0;background:none;cursor:pointer;width:32px;height:32px;padding:6px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:rgba(0,0,0,.87)}
+.ep-sqbtn:hover{background:rgba(0,0,0,.06)}.ep-sqbtn:focus-visible{outline:2px solid #00695c;outline-offset:1px}
+.ep-sqbtn .mat-icon,.ep-sqbtn .material-icons{font-size:20px;width:20px;height:20px}
+/* device page: background as in the Edge prototype, tighter gaps, the same space under every group except the last */
+html body .tb-root #epPage .tb-page-body.epd-body{background:#f7f7f8!important}
+html body .tb-root #epPage .eph-pg{gap:8px!important}
+html body .tb-root #epPage aside.eph-side{gap:0!important}
+html body .tb-root #egDrawer :is(.eph-pinwrap.epd-sec,.eph-tl.eph-tlx,.eph-dsub),html body .tb-root #epPage :is(.eph-dsub,aside.eph-side .epd-sec.eph-pcard){margin-top:10px!important}
+html body .tb-root :is(#egDrawer,#epPage) .eph-dsub{padding-bottom:0!important}
+html body .tb-root #epPage aside.eph-side .epd-row>.epd-v{display:flex!important;align-items:center;gap:4px;flex-wrap:nowrap;min-width:0}
+html body .tb-root #epPage aside.eph-side .epd-row>.epd-v>a.ep-link{min-width:0}
+html body .tb-root.tb-root.tb-root #egTable mat-row .ep-racts .mdc-icon-button{width:32px!important;height:32px!important;min-height:0!important;padding:6px!important;border-radius:4px!important}
 </style>
 </head>
 <body>
@@ -17923,8 +17946,8 @@ var showFRZ=show;show=function(){frzApply();var r=showFRZ.apply(this,arguments);
 
 /* 17.12 review: the groups tree can be collapsed to a narrow rail (the list gets its width); the rail shows the current group and expands on click */
 function gtcApply(){try{var rt=$(".tb-root"),nav=$("#epGrpNav.ep-tree");if(!rt)return;var on=!!S.gtc&&!!nav;rt.classList.toggle("ep-gtc",on);if(!nav)return;
-  var ttl=nav.querySelector(".ep-gtitle");if(ttl&&!ttl.querySelector("[data-gtc]"))ttl.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-gtcbtn" data-gtc title="Collapse groups" aria-label="Collapse groups">'+mi("first_page")+'</button>');
-  var rail=nav.querySelector(".ep-gtcrail");if(on){var cur=S.grp||("All "+(E().title||"entities").toLowerCase()),h='<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-gtc title="Expand groups" aria-label="Expand groups">'+mi("last_page")+'</button><button type="button" class="ep-gtccur" data-gtc title="'+q(cur)+' — expand groups">'+mi(S.grp?"folder":"folder_copy")+'<span>'+q(cur)+'</span></button>';
+  var ttl=nav.querySelector(".ep-gtitle");if(ttl&&!ttl.querySelector("[data-gtc]"))ttl.insertAdjacentHTML("beforeend",'<button type="button" class="ep-sqbtn ep-gtcbtn" data-gtc title="Collapse groups" aria-label="Collapse groups">'+mi("first_page")+'</button>');
+  var rail=nav.querySelector(".ep-gtcrail");if(on){var cur=S.grp||("All "+(E().title||"entities").toLowerCase()),h='<button type="button" class="ep-sqbtn" data-gtc title="Expand groups" aria-label="Expand groups">'+mi("last_page")+'</button><button type="button" class="ep-gtccur" data-gtc title="'+q(cur)+' — expand groups">'+mi(S.grp?"folder":"folder_copy")+'<span>'+q(cur)+'</span></button>';
     if(!rail){rail=document.createElement("div");rail.className="ep-gtcrail";nav.appendChild(rail)}if(rail.__h!==h){rail.innerHTML=h;rail.__h=h}}else if(rail)rail.remove()}catch(e){}}
 var showGTC=show;show=function(){var r=showGTC.apply(this,arguments);gtcApply();return r};setTimeout(gtcApply,0);
 (function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;var n=$("#epGrpNav.ep-tree");if(n&&(!n.querySelector(".ep-gtitle [data-gtc]")||(S.gtc&&!n.querySelector(".ep-gtcrail"))))gtcApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
