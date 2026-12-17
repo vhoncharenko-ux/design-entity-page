@@ -12681,6 +12681,46 @@ html body .tb-root.tb-root.tb-root .eph-pinwrap .eph-cban div.eph-cban-h{display
 /* 17.12: alarm rows — 2px between the lines */
 html body .tb-root.tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft.eph-tl-vleft>.l.l{row-gap:2px!important}
 html body .tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow{gap:2px!important}
+/* 17.12: telemetry rows 86px (was 96) */
+html body .tb-root .eph-tl .eph-tl-lane[data-pts]:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet){height:86px!important;min-height:86px!important}
+html body .tb-root .eph-tl .eph-tl-lane[data-pts]:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .eph-tl-zc{height:86px!important}
+html body .tb-root .eph-tl .eph-tl-lane[data-pts]:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet):not(.eph-tl-nod) .pl{height:71px!important;margin-top:-2px!important}
+html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet){height:80px!important;min-height:80px!important}
+html body .tb-root .eph-tl .eph-tl-lane[data-pts].eph-tl-vleft.eph-tl-nod:not(.eph-tl-alarms):not(.eph-tl-attr):not(.eph-tl-conn):not(.eph-tl-fleet) .eph-tl-zc{height:80px!important}
+/* 17.12: severity sits at the end of the name row */
+html body .tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.lt>.eg-tdchip{margin:0 0 0 auto!important;padding-left:8px!important}
+/* 17.12: "since …" in one row with the alarm status */
+html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow{flex-direction:row!important;flex-wrap:wrap!important;align-items:baseline!important;gap:0 8px!important}
+html body .tb-root .eph-hrow{display:none!important}
+/* 17.12: connection messages on top of the drawer Overview, Details next, data sections after */
+html body .tb-root #egDrawer .epd-body>.eph-bantop .eph-cban{margin:0!important;border-radius:0!important;padding:16px 16px 16px 20px!important;gap:8px!important;box-shadow:none!important;border:0!important}
+html body .tb-root #egDrawer .epd-body>.eph-bantop .eph-cban+.eph-cban{border-top:1px solid rgba(0,0,0,.06)!important}
+html body .tb-root #egDrawer .epd-body>.eph-bantop .eph-cban .eph-cban-t>b{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root #egDrawer .epd-body>.eph-bantop .eph-cban .eph-cban-t>b *{font-weight:400;font-size:13px;color:rgba(0,0,0,.6)}
+html body .tb-root #egDrawer .epd-body>.eph-bantop .eph-cban .eph-cban-ic{display:inline-flex;align-items:center;height:24px;flex:none}
+html body .tb-root #egDrawer .epd-body>.eph-bantop .eph-cban div.eph-cban-h{display:flex!important;flex-wrap:wrap;gap:2px 24px!important;margin-top:8px!important;font:400 13px/18px Roboto,sans-serif!important;color:rgba(0,0,0,.7)!important}
+html body .tb-root #egDrawer .epd-body>.eph-bantop .eph-cban div.eph-cban-h b{font-weight:500!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side{grid-template-columns:minmax(0,1fr)!important}
+/* 17.12: the groups panel header (search + All/Public/Private) gets the same shadow as the table header */
+html body nav.ep-grpnav.ep-tree .ep-ttools{position:relative;z-index:2;box-shadow:0 2px 4px -1px rgba(0,0,0,.08)!important;background:#fff}
+/* 17.12: row actions (Check connectivity, Manage credentials) are plain text buttons — no outline */
+html body .tb-root.tb-root .epd-v>.eph-rowact{border:0!important;box-shadow:none!important;background:transparent!important;width:auto!important;padding:0 12px 0 10px!important}
+html body .tb-root.tb-root .epd-v>.eph-rowact:hover{background:rgba(0,105,92,.08)!important}
+/* 17.12: the Entity group details dialog uses the same edit look as the drawer / page blocks (A/B "Edit look") */
+html:has(.tb-root.ep-edlk-outline) .ep-gdpanel .ep-gdframe.editing{box-shadow:inset 0 0 0 2px #00695c!important;border-color:#00695c!important}
+html:has(.tb-root.ep-edlk-solid) .ep-gdpanel .ep-gdframe.editing,html:has(.tb-root.ep-edlk-dim) .ep-gdpanel .ep-gdframe.editing{box-shadow:none!important}
+html:has(.tb-root:is(.ep-edlk-outline,.ep-edlk-solid)) .ep-gdpanel .ep-gdframe.editing .ep-gdfh{background:#00695c!important;border-bottom:0!important}
+html:has(.tb-root:is(.ep-edlk-outline,.ep-edlk-solid)) .ep-gdpanel .ep-gdframe.editing .ep-gdfh :is(b,.eph-bmode,.mat-icon,.material-icons){color:#fff!important}
+html:has(.tb-root.ep-edlk-dim) .ep-gdpanel .ep-gdframe.editing .ep-gdfh b{color:rgba(0,0,0,.87)!important}
+/* 17.12: a wide divider separates the connection messages from the first section */
+html body .tb-root #egDrawer .epd-body>.eph-bantop:not(:empty){border-bottom:6px solid #f5f5f5}
+/* 17.12: Inactive follows the Disconnected style — red text on a light red chip with a hollow ring; in the header it is a plain red ring (no fill) */
+html body .tb-root #egTable .mat-column-st .status[data-st="off"]{color:#d12730!important;background-color:rgba(209,39,48,.08)!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-hst-dot :is(.epd-tline,.eph-tline,.ep-tt2)>.status:not([data-st="ok"]){background:transparent!important;border:2px solid #d12730!important;box-sizing:border-box!important;animation:none!important}
+html body .tb-root.tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status[data-st="off"]) .mat-column-n::after,html body .tb-root.tb-root .mat-mdc-row:has(.mat-column-st.ep-hide .status[data-st="off"]) .mat-column-n .ep-clip::before,html body .tb-root.tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(.mat-column-st .status[data-st="off"]) .mat-column-n .ep-clip::before{border-color:#d12730!important}
+/* 17.12: ⋮ in telemetry rows sits closer to the right edge of the label cell */
+html body .tb-root.tb-root .eph-tl .eph-tl-lane.eph-tl-vleft>.l>.eph-rowmore{right:-8px!important}
+html body .tb-root.tb-root .eph-tl .eph-tl-lane.eph-tl-vleft[data-pts]:not(.eph-tl-alarms)>.l{overflow:visible!important;padding-right:22px!important}
 </style>
 </head>
 <body>
@@ -14994,6 +15034,8 @@ function alStart(x){return x.a<0?agoTxt(Math.round((1-x.a)*(window.TLWIN||1440))
 var ALRULES={thermo:[["Temperature above target","minor"]],air:[["High CO2","major"]],gw:[["No data received","major"]],truck:[["High cargo temp","critical"]],tank:[["Low level","warning"]]};
 function alRules(r){var R=[["Device inactive","warning"]].concat(ALRULES[r.kind]||[]);alarmsOf24(r).forEach(function(x){if(!R.some(function(y){return y[0]===x.n}))R.push([x.n,x.sev])});return R}
 function tlAlarm(r){var A=alarmsOf24(r),R=alRules(r).filter(function(x){return A.some(function(a){return a.n===x[0]})});if(!R.length)return "";/* only rules that fired in the window */
+  /* 17.12 review: alarm rows go by severity, highest first */
+  var SVR={critical:0,major:1,minor:2,warning:3,indeterminate:4};R=R.map(function(x,i){return [x,i]}).sort(function(a,b){var d=(SVR[a[0][1]]==null?9:SVR[a[0][1]])-(SVR[b[0][1]]==null?9:SVR[b[0][1]]);return d||a[1]-b[1]}).map(function(x){return x[0]});
   return '<div class="eph-tl-sub">Alarms</div>'+R.map(function(rule){var X=A.filter(function(x){return x.n===rule[0]}),sv=ALSEV[rule[1]];
     var bars=X.map(function(x){var a=Math.max(0,x.a),b=x.b==null?1:x.b;
       return '<em class="eph-tl-al'+(x.a<0?' cont':'')+'" style="left:'+(a*100).toFixed(2)+'%;width:'+((b-a)*100).toFixed(2)+'%;--c:'+sv[1]+'" title="'+q(sv[0]+" · started "+alStart(x)+(x.b==null?" · active":" · cleared "+hhmm(x.b)))+'"></em>'}).join("");
@@ -16873,7 +16915,7 @@ function healthToStrip(){try{["#egDrawer","#epPage"].forEach(function(sc){var ro
     var hl=root.querySelector(".eph-pinwrap .eph-health");if(!hl)return;hl.classList.add("eph-hmoved");
     /* 16.12 review (2): not in the strip — two rows of the Connection block, right after Connectivity */
     var cr=[].filter.call(root.querySelectorAll(".epd-row"),function(r){var k=r.querySelector(".epd-k");return k&&/^Connectivity/.test(k.textContent.trim())&&!r.closest(".editing")})[0];if(!cr||cr.parentElement.querySelector(".eph-hrow"))return;
-    var after=cr;[].forEach.call(hl.querySelectorAll(":scope>span"),function(s){var b=s.querySelector("b");if(!b)return;var k=s.textContent.replace(b.textContent,"").replace(/sensors|timeline/g,"").trim();if(k!=="Last activity")return; /* 16.12 review (3): Last telemetry sits under the Telemetry title */
+    var after=cr;[].forEach.call(hl.querySelectorAll(":scope>span"),function(s){var b=s.querySelector("b");if(!b)return;var k=s.textContent.replace(b.textContent,"").replace(/sensors|timeline/g,"").trim();return; /* 17.12 review: the Last activity row is removed too (Last telemetry sits under the Telemetry title) */
       var row=document.createElement("div");row.className="epd-row eph-hrow";row.innerHTML='<span class="epd-k">'+k+'</span><span class="epd-v'+(b.classList.contains("warn")?' eph-fwarn':'')+'">'+b.textContent+'</span>';after.insertAdjacentElement("afterend",row);after=row})})}catch(e){}}
 var showHealth=show;show=function(){var r=showHealth.apply(this,arguments);healthToStrip();return r};setTimeout(healthToStrip,0);
 /* 16.12 review: Timeline groups default — Plain */
@@ -17149,6 +17191,19 @@ function attrRawMarks(){try{var r=rec();
   $$(".eph-attrcard .eph-acard").forEach(function(c){var b=c.querySelector("[data-key]"),k=b&&b.getAttribute("data-key");if(!k)return;var raw=attrRaw(r,k),v=c.querySelector(".v");if(raw==null)return;c.dataset.raw=String(raw);if(v&&tsAttrFmt(k,raw))v.title=String(raw)});
   $$("#egDrawer tbody tr,#epPage tbody tr").forEach(function(tr){var tds=tr.children;for(var i=1;i<tds.length;i++){var td=tds[i],t=td.childNodes[0];if(!t||t.nodeType!==3)continue;var raw=t.textContent.trim(),key=(tds[i-1].textContent||"").trim().split(/\s/).pop(),f=tsAttrFmt(key,raw);if(f){td.dataset.raw=raw;td.title=raw;t.textContent=f}}})}catch(e){}}
 var showRawM=show;show=function(){var x=showRawM.apply(this,arguments);attrRawMarks();setTimeout(attrRawMarks,60);return x};setTimeout(attrRawMarks,400);
+/* 17.12 review: drawer Overview order — connection messages, Details, then the data sections (Attributes, Telemetry, Alarms) */
+function detailsTop(){try{var body=document.querySelector("#egDrawer .epd-body");if(!body)return;var pin=body.querySelector(":scope>.eph-pinwrap"),d=body.querySelector(":scope>.eph-dsecs");if(!pin||!d)return;
+  var bans=pin.querySelectorAll(".eph-cban");
+  if(bans.length){var top=body.querySelector(":scope>.eph-bantop");if(!top){top=document.createElement("div");top.className="eph-bantop"}top.innerHTML="";[].forEach.call(bans,function(b){top.appendChild(b)});if(top.nextElementSibling!==d)d.insertAdjacentElement("beforebegin",top)}
+  /* move the data block down, never the Details node itself: moving it would blur a field that is being edited */
+  if(d.compareDocumentPosition(pin)&Node.DOCUMENT_POSITION_PRECEDING){var fol=[],n=pin.nextElementSibling;while(n&&n!==d){if(!n.classList.contains("eph-bantop"))fol.push(n);n=n.nextElementSibling}
+    d.insertAdjacentElement("afterend",pin);var an=pin;fol.forEach(function(x){an.insertAdjacentElement("afterend",x);an=x})}
+  body.classList.add("eph-dtop")}catch(e){}}
+var showDTop=show;show=function(){var r=showDTop.apply(this,arguments);detailsTop();return r};setTimeout(detailsTop,0);
+(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector("#egDrawer .epd-body>.eph-pinwrap .eph-cban"))detailsTop()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* 17.12 review: full page — the Processing / Firmware & software cards live in the side column under Details, not above the data */
+function pageP2Side(){try{if(["device","asset"].indexOf(S.ent)<0)return;var pg=document.querySelector("#epPage");if(!pg)return;var p2=pg.querySelector(".eph-main>.eph-p2"),side=pg.querySelector(".eph-pg>.eph-side");if(!p2||!side)return;p2.classList.add("eph-p2side");side.appendChild(p2)}catch(e){}}
+var showP2S=show;show=function(){var r=showP2S.apply(this,arguments);pageP2Side();return r};setTimeout(pageP2Side,0);
 
 
 /* ================================================================
