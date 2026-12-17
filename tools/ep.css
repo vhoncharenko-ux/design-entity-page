@@ -3968,3 +3968,21 @@ html body .tb-root .eph-tl .eph-tl-none{border-bottom-color:#e0e0e0!important}
 /* attribute cell: the ⋮ button doesn't push the name down — equal space above the name and below "Updated" */
 html body .tb-root .eph-attrcard .eph-acard .t{height:20px;overflow:visible}
 html body .tb-root .eph-acard .t .eph-rowmore.eph-acbtn{margin:-6px -8px -6px 0!important}
+/* Data sections = Wide dividers */
+html body .tb-root.ep-dsec .eph-pinwrap .eph-attrcard.eph-attrin{border-bottom:6px solid #f5f5f5!important}
+html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh{border-top:0!important}
+html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh .eph-dsttl{display:flex;flex-direction:column;gap:2px}
+html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh .eph-favnote2{display:none}
+html body .tb-root.ep-dsec .eph-tl-axis>.l .eph-axttl,html body .tb-root.ep-dsec .eph-tl-axis>.l .eph-axlt{display:none!important}
+html body .tb-root.ep-dsec .eph-tl-axis{min-height:32px!important}
+html body .tb-root.ep-dsec .eph-tl>.eph-tl-sub:not(.eph-sub-merged){position:relative;margin-top:6px}
+html body .tb-root.ep-dsec .eph-tl>.eph-tl-sub:not(.eph-sub-merged)::before{content:"";position:absolute;left:-20px;right:0;top:-6px;height:6px;background:#f5f5f5}
+html body .tb-root.ep-dsec .eph-tl>.eph-tl-sub:not(.eph-sub-merged){background:#fff;z-index:3}
+html body .tb-root.ep-dsec .eph-tl>.eph-tl-sub:not(.eph-sub-merged)::before{z-index:3}
+html body .tb-root.tb-root.ep-dsec .eph-tl>.eph-tl-sub.eph-tl-sub:not(.eph-sub-merged){background:#fff!important;z-index:5!important}
+html body .tb-root.tb-root.ep-dsec .eph-tl>.eph-tl-sub.eph-tl-sub:not(.eph-sub-merged)::before{content:""!important;position:absolute!important;left:-20px!important;right:0!important;top:-6px!important;height:6px!important;background:#f5f5f5!important;z-index:5!important;display:block!important}
+html body .tb-root.ep-dsec .eph-tl .eph-tl-gridc{z-index:1}
+html body .tb-root.tb-root.ep-dsec .eph-pinwrap .eph-pinh{flex-wrap:wrap!important;row-gap:8px!important;column-gap:8px}
+html body .tb-root.tb-root.ep-dsec .eph-pinwrap .eph-pinh>.eph-pinttl{flex:0 0 auto!important;min-width:0;white-space:nowrap}
+html body .tb-root.tb-root.ep-dsec .eph-pinwrap .eph-pinh>.eph-tlw{margin-left:auto}
+html body .tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-pinh{flex-wrap:wrap!important;height:auto!important;min-height:50px!important;padding-top:8px!important;padding-bottom:8px!important}

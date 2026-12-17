@@ -3515,3 +3515,16 @@ var attrsOfDel=attrsOf;attrsOf=function(r){var a=attrsOfDel(r),D=S.attrDel||{};r
 
 /* time range switch re-renders the lanes: re-run bounds / compact height */
 (function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;try{tlBounds();tlNoDataH()}catch(e){}},30)}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* 16.12 review: A/B "Data sections" — Lines (today) or Wide dividers: Attributes, Telemetry and Alarms are separated by the wide section divider,
+   and there is no "Connection & data" title — its time range controls move into the Telemetry section's title row */
+if(!S.dsecDef){S.dsec="wide";S.dsecDef=1}
+PD_NEW.unshift("dsec");
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="dsec"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Connection &amp; data: groups separated by thin lines under one title, or by the wide section divider with no overall title (the time range moves to the Telemetry title)"><span class="k">Data sections</span><span class="pd-segs">'+[["lines","Lines"],["wide","Wide dividers"]].map(function(o){return '<button data-pd="dsec" data-val="'+o[0]+'" class="'+(S.dsec===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
+function dsecApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;var on=S.dsec==="wide";rt.classList.toggle("ep-dsec",on);if(!on)return;
+  $$(".eph-pinwrap").forEach(function(w){var h=w.querySelector(".eph-pinh"),tl=w.querySelector(".eph-tl");if(!h||!tl)return;
+    if(h.nextElementSibling!==tl)tl.insertAdjacentElement("beforebegin",h);
+    var tt=h.querySelector(".eph-pinttl>span:first-child");if(tt&&!tt.classList.contains("eph-dsttl")){var ax=tl.querySelector(".eph-tl-axis>.l");tt.classList.add("eph-dsttl");tt.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon("Telemetry")+'</i>Telemetry</span>'+((ax&&ax.querySelector(".eph-axlt"))?ax.querySelector(".eph-axlt").outerHTML:"")}})}catch(e){}}
+var showDS=show;show=function(){var r=showDS.apply(this,arguments);dsecApply();return r};setTimeout(dsecApply,0);
+(function(){var pend=0;new MutationObserver(function(){if(pend||S.dsec!=="wide")return;pend=1;requestAnimationFrame(function(){pend=0;var w=document.querySelector(".eph-pinwrap .eph-pinh:not(:has(.eph-dsttl)), .eph-pinwrap .eph-tl-axis>.l:not(:has(.eph-axlt))");if(w)setTimeout(dsecApply,40);else dsecApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();

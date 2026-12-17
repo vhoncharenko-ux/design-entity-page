@@ -12547,6 +12547,24 @@ html body .tb-root .eph-tl .eph-tl-none{border-bottom-color:#e0e0e0!important}
 /* attribute cell: the ⋮ button doesn't push the name down — equal space above the name and below "Updated" */
 html body .tb-root .eph-attrcard .eph-acard .t{height:20px;overflow:visible}
 html body .tb-root .eph-acard .t .eph-rowmore.eph-acbtn{margin:-6px -8px -6px 0!important}
+/* Data sections = Wide dividers */
+html body .tb-root.ep-dsec .eph-pinwrap .eph-attrcard.eph-attrin{border-bottom:6px solid #f5f5f5!important}
+html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh{border-top:0!important}
+html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh .eph-dsttl{display:flex;flex-direction:column;gap:2px}
+html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh .eph-favnote2{display:none}
+html body .tb-root.ep-dsec .eph-tl-axis>.l .eph-axttl,html body .tb-root.ep-dsec .eph-tl-axis>.l .eph-axlt{display:none!important}
+html body .tb-root.ep-dsec .eph-tl-axis{min-height:32px!important}
+html body .tb-root.ep-dsec .eph-tl>.eph-tl-sub:not(.eph-sub-merged){position:relative;margin-top:6px}
+html body .tb-root.ep-dsec .eph-tl>.eph-tl-sub:not(.eph-sub-merged)::before{content:"";position:absolute;left:-20px;right:0;top:-6px;height:6px;background:#f5f5f5}
+html body .tb-root.ep-dsec .eph-tl>.eph-tl-sub:not(.eph-sub-merged){background:#fff;z-index:3}
+html body .tb-root.ep-dsec .eph-tl>.eph-tl-sub:not(.eph-sub-merged)::before{z-index:3}
+html body .tb-root.tb-root.ep-dsec .eph-tl>.eph-tl-sub.eph-tl-sub:not(.eph-sub-merged){background:#fff!important;z-index:5!important}
+html body .tb-root.tb-root.ep-dsec .eph-tl>.eph-tl-sub.eph-tl-sub:not(.eph-sub-merged)::before{content:""!important;position:absolute!important;left:-20px!important;right:0!important;top:-6px!important;height:6px!important;background:#f5f5f5!important;z-index:5!important;display:block!important}
+html body .tb-root.ep-dsec .eph-tl .eph-tl-gridc{z-index:1}
+html body .tb-root.tb-root.ep-dsec .eph-pinwrap .eph-pinh{flex-wrap:wrap!important;row-gap:8px!important;column-gap:8px}
+html body .tb-root.tb-root.ep-dsec .eph-pinwrap .eph-pinh>.eph-pinttl{flex:0 0 auto!important;min-width:0;white-space:nowrap}
+html body .tb-root.tb-root.ep-dsec .eph-pinwrap .eph-pinh>.eph-tlw{margin-left:auto}
+html body .tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-pinh{flex-wrap:wrap!important;height:auto!important;min-height:50px!important;padding-top:8px!important;padding-bottom:8px!important}
 </style>
 </head>
 <body>
@@ -16953,6 +16971,19 @@ var attrsOfDel=attrsOf;attrsOf=function(r){var a=attrsOfDel(r),D=S.attrDel||{};r
 
 /* time range switch re-renders the lanes: re-run bounds / compact height */
 (function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;try{tlBounds();tlNoDataH()}catch(e){}},30)}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* 16.12 review: A/B "Data sections" — Lines (today) or Wide dividers: Attributes, Telemetry and Alarms are separated by the wide section divider,
+   and there is no "Connection & data" title — its time range controls move into the Telemetry section's title row */
+if(!S.dsecDef){S.dsec="wide";S.dsecDef=1}
+PD_NEW.unshift("dsec");
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="dsec"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Connection &amp; data: groups separated by thin lines under one title, or by the wide section divider with no overall title (the time range moves to the Telemetry title)"><span class="k">Data sections</span><span class="pd-segs">'+[["lines","Lines"],["wide","Wide dividers"]].map(function(o){return '<button data-pd="dsec" data-val="'+o[0]+'" class="'+(S.dsec===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
+function dsecApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return;var on=S.dsec==="wide";rt.classList.toggle("ep-dsec",on);if(!on)return;
+  $$(".eph-pinwrap").forEach(function(w){var h=w.querySelector(".eph-pinh"),tl=w.querySelector(".eph-tl");if(!h||!tl)return;
+    if(h.nextElementSibling!==tl)tl.insertAdjacentElement("beforebegin",h);
+    var tt=h.querySelector(".eph-pinttl>span:first-child");if(tt&&!tt.classList.contains("eph-dsttl")){var ax=tl.querySelector(".eph-tl-axis>.l");tt.classList.add("eph-dsttl");tt.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon("Telemetry")+'</i>Telemetry</span>'+((ax&&ax.querySelector(".eph-axlt"))?ax.querySelector(".eph-axlt").outerHTML:"")}})}catch(e){}}
+var showDS=show;show=function(){var r=showDS.apply(this,arguments);dsecApply();return r};setTimeout(dsecApply,0);
+(function(){var pend=0;new MutationObserver(function(){if(pend||S.dsec!=="wide")return;pend=1;requestAnimationFrame(function(){pend=0;var w=document.querySelector(".eph-pinwrap .eph-pinh:not(:has(.eph-dsttl)), .eph-pinwrap .eph-tl-axis>.l:not(:has(.eph-axlt))");if(w)setTimeout(dsecApply,40);else dsecApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
 
 
 /* ================================================================
