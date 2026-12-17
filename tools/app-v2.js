@@ -3618,3 +3618,11 @@ function credOnlyEdit(){try{$$("#egDrawer .epd-sec.editing.eph-dblk, #epPage .ep
     /* on the page the block sits in the Connection card: the card title stays a plain title, the edit strip belongs to the Credentials row */
     var sec=b.parentElement,hd=sec&&sec.querySelector(":scope>.epd-sech"),bm=hd&&hd.querySelector(".eph-bmode");if(bm&&!b.classList.contains("eph-nohd")){bm.remove();b.classList.add("eph-nohd")}})}catch(e){}}
 var showCOE=show;show=function(){var r=showCOE.apply(this,arguments);credOnlyEdit();return r};setTimeout(credOnlyEdit,0);
+/* 17.12 review: Groups in the facts strip stay on one line — as many groups as fit, then "and N more"; hovering it lists the rest */
+function factsGroupsFit(){try{var r=rec();if(!r||!r.gr||!r.gr.length)return;var all=r.gr.slice();
+  $$(".eph-facts.eph-fstrip>.eph-fact").forEach(function(f){var k=f.querySelector(":scope>.k");if(!k||k.textContent.trim()!=="Groups")return;f.classList.add("eph-fgrp1");
+    var draw=function(n){var rest=all.slice(n);f.innerHTML='<span class="k">Groups</span><span class="eph-fgl">'+all.slice(0,n).map(function(g){return q(g)}).join(", ")+'</span>'+(rest.length?'<span class="eph-fmore" tabindex="0" data-more="'+q(rest.join("\n"))+'" aria-label="'+q(rest.join(", "))+'">and '+rest.length+' more</span>':'')};
+    for(var n=all.length;n>=1;n--){draw(n);var gl=f.querySelector(".eph-fgl");if(gl.scrollWidth<=gl.clientWidth+1)break}})}catch(e){}}
+var showFGF=show;show=function(){var x=showFGF.apply(this,arguments);factsGroupsFit();setTimeout(factsGroupsFit,80);return x};setTimeout(factsGroupsFit,300);
+(function(){var t=0;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(factsGroupsFit,120)});
+  document.addEventListener("mouseup",function(){setTimeout(factsGroupsFit,60)})})();

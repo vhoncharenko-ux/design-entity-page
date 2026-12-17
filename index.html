@@ -12765,6 +12765,21 @@ html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-lane.eph-tl-vleft>.l,html bod
 /* 17.12: alarm cell — name row to the top, status to the bottom of the same 80px row */
 html body .tb-root.tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft.eph-tl-vleft>.l.l{align-self:stretch!important;height:auto!important;align-content:space-between!important;padding-top:10px!important;padding-bottom:10px!important}
 html body .tb-root.tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft.eph-tl-vleft>.l.l{padding-bottom:14px!important}
+/* 17.12: Groups fact — one line, "and N more" with the rest in a tooltip */
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact.eph-fgrp1{display:grid!important;grid-template-columns:minmax(0,auto) auto;grid-template-areas:"k k" "g m";column-gap:6px;row-gap:2px;justify-content:start;align-items:baseline;flex-wrap:nowrap!important}
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact.eph-fgrp1>.k{grid-area:k}
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact.eph-fgrp1>.eph-fgl{grid-area:g;min-width:0;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font:400 14px/20px Roboto,sans-serif}
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact.eph-fgrp1>.eph-fmore{grid-area:m;position:relative;overflow:visible!important;white-space:nowrap;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);cursor:default;border-bottom:1px dashed rgba(0,0,0,.3);max-width:none!important}
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact.eph-fgrp1>.eph-fmore:is(:hover,:focus-visible){color:rgba(0,0,0,.87);outline:0}
+html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact.eph-fgrp1>.eph-fmore:is(:hover,:focus-visible)::after{content:attr(data-more);position:absolute;z-index:30;top:calc(100% + 6px);left:0;white-space:pre;padding:6px 10px;border-radius:4px;background:rgba(97,97,97,.94);color:#fff;font:400 12px/18px Roboto,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.2);pointer-events:none}
+html body .tb-root.tb-root .eph-facts.eph-fstrip{overflow:visible!important}
+/* 17.12: page — connection messages run edge to edge under the tabs (no side / top padding, square corners) */
+html body .tb-root.tb-root #epPage .eph-pg>.eph-bantop{margin:-12px -12px 6px!important;gap:0!important}
+html body .tb-root.tb-root #epPage .eph-pg>.eph-bantop .eph-cban{border-radius:0!important;padding-left:24px!important;padding-right:24px!important}
+html body .tb-root.tb-root #epPage .eph-pg>.eph-bantop .eph-cban+.eph-cban{border-top:1px solid rgba(0,0,0,.06)!important}
+/* 17.12: Credentials — the value sits under the type */
+html body .tb-root.tb-root .eph-crrow .eph-cnv>span:has(>.eph-tok){display:flex!important;flex-direction:column;align-items:flex-start;gap:2px}
+html body .tb-root.tb-root .eph-crrow .eph-cnv>span:has(>.eph-tok)>.eph-tok{margin-left:0!important}
 </style>
 </head>
 <body>
@@ -17274,6 +17289,14 @@ function credOnlyEdit(){try{$$("#egDrawer .epd-sec.editing.eph-dblk, #epPage .ep
     /* on the page the block sits in the Connection card: the card title stays a plain title, the edit strip belongs to the Credentials row */
     var sec=b.parentElement,hd=sec&&sec.querySelector(":scope>.epd-sech"),bm=hd&&hd.querySelector(".eph-bmode");if(bm&&!b.classList.contains("eph-nohd")){bm.remove();b.classList.add("eph-nohd")}})}catch(e){}}
 var showCOE=show;show=function(){var r=showCOE.apply(this,arguments);credOnlyEdit();return r};setTimeout(credOnlyEdit,0);
+/* 17.12 review: Groups in the facts strip stay on one line — as many groups as fit, then "and N more"; hovering it lists the rest */
+function factsGroupsFit(){try{var r=rec();if(!r||!r.gr||!r.gr.length)return;var all=r.gr.slice();
+  $$(".eph-facts.eph-fstrip>.eph-fact").forEach(function(f){var k=f.querySelector(":scope>.k");if(!k||k.textContent.trim()!=="Groups")return;f.classList.add("eph-fgrp1");
+    var draw=function(n){var rest=all.slice(n);f.innerHTML='<span class="k">Groups</span><span class="eph-fgl">'+all.slice(0,n).map(function(g){return q(g)}).join(", ")+'</span>'+(rest.length?'<span class="eph-fmore" tabindex="0" data-more="'+q(rest.join("\n"))+'" aria-label="'+q(rest.join(", "))+'">and '+rest.length+' more</span>':'')};
+    for(var n=all.length;n>=1;n--){draw(n);var gl=f.querySelector(".eph-fgl");if(gl.scrollWidth<=gl.clientWidth+1)break}})}catch(e){}}
+var showFGF=show;show=function(){var x=showFGF.apply(this,arguments);factsGroupsFit();setTimeout(factsGroupsFit,80);return x};setTimeout(factsGroupsFit,300);
+(function(){var t=0;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(factsGroupsFit,120)});
+  document.addEventListener("mouseup",function(){setTimeout(factsGroupsFit,60)})})();
 
 
 /* ================================================================
