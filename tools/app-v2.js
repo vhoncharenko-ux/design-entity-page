@@ -1238,6 +1238,8 @@ var favCardTL=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")retu
   /* nothing pinned: a device still gets the timeline with Connection and Alarms */
   if(!h&&S.ent==="device")h='<div class="epd-sec eph-favcard eph-pinwrap eph-pinrows"><div class="eph-pinsec"><div class="epd-sech eph-pinh"><span>Telemetry</span><span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Latest telemetry"><span class="mdc-button__label">View all</span></button></div></div></div>';
   if(!h)return h;
+  /* 17.12: only attributes pinned — the device still gets its timeline (Connection, Alarms); without this the page fell back to the old Connection block */
+  if(S.ent==="device"&&h.indexOf('<span>Telemetry</span>')<0){var w0=h.indexOf('>',h.indexOf('eph-pinwrap'))+1;if(w0>0)h=h.slice(0,w0)+'<div class="eph-pinsec"><div class="epd-sech eph-pinh"><span>Telemetry</span><span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="Latest telemetry"><span class="mdc-button__label">View all</span></button></div></div>'+h.slice(w0)}
   h=h.replace('eph-pinrows','eph-pinrows eph-pin-timeline');var i=h.indexOf('<span>Telemetry</span>');if(i<0)return h;
   var s0=h.lastIndexOf('<div class="eph-pinsec">',i),e0=blockEnd(h,s0),hd=h.indexOf('<div class="epd-sech eph-pinh">',s0),he=blockEnd(h,hd);
   var keys=favOf(r).t,tl='<div class="eph-tl">'+tlAxis()+tlConn(r)+keys.map(function(k){return tlLane(r,k)}).join("")+'<i class="eph-tl-cursor"></i></div>';
@@ -3901,7 +3903,7 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
    The version with all switches is kept on the branch backup/ab-variants-2026-12-17 and as archive/ab-variants-2026-12-17.html.
    Still switchable in the panel: Screen, Mode, entity, data set (normal / stress) and Add result — they are states, not design variants.
    The code of the other variants is still in place (not reachable); remove it step by step, see the code review notes in the project doc. */
-var FROZEN={a1:"split",dsec:"wide",lval:"name",hst:"dot",edlk:"outline",inst:"outlined",edst:"field",pinl:"lanes",tlsub:"plain",ver:"h",pver:"h",preset:"3",layout:"cards",body:"cards",pstyle:"card",rad:"12",btn:"8",
+var FROZEN={edit:"0",a1:"split",dsec:"wide",lval:"name",hst:"dot",edlk:"outline",inst:"outlined",edst:"field",pinl:"lanes",tlsub:"plain",ver:"h",pver:"h",preset:"3",layout:"cards",body:"cards",pstyle:"card",rad:"12",btn:"8",
   gview:"tree",mng:"menu",actpos:"ov",pinv:"timeline",tlm:"chart",dvar:"sections",pside:"left",lkchip:"pill",hfacts:"strip",relv:"diagram",tlreal:"demo",dtw:"lbl",hstrip:"card"};
 function frzApply(){var ch=0;for(var k in FROZEN)if(S[k]!==FROZEN[k]){S[k]=FROZEN[k];ch=1}return ch}
 function frzPanel(){try{$$("#pd .pd-seg").forEach(function(seg){var b=seg.querySelector("[data-pd]");if(b&&FROZEN.hasOwnProperty(b.getAttribute("data-pd")))seg.classList.add("ep-frz")});$$("#pd .ep-preset").forEach(function(x){x.classList.add("ep-frz")})}catch(e){}}
@@ -3955,7 +3957,7 @@ function ibApply(){var l=document.querySelectorAll("button:not(.ep-ib),a.mat-mdc
     el.classList.add("ep-ib");
     if(el.closest(IB_MD)&&!el.closest(IB_SM))el.classList.add("ep-ib-md");
     if(el.classList.contains("ep-tgadd"))el.classList.add("ep-ib-pri")}}
-(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}try{if(typeof pinEmptyFix==="function")pinEmptyFix()}catch(e){}try{if(typeof phApply==="function")phApply()}catch(e){}};
+(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}try{if(typeof pinEmptyFix==="function")pinEmptyFix()}catch(e){}try{if(typeof phApply==="function")phApply()}catch(e){}try{if(typeof legacyConnFix==="function")legacyConnFix()}catch(e){}};
   try{new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(run)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
   run()})();
 
@@ -3965,6 +3967,12 @@ function ibApply(){var l=document.querySelectorAll("button:not(.ep-ib),a.mat-mdc
 if(!S.racthDef){S.racth="rows";S.racthDef=1}
 PD_NEW.unshift("racth");
 function racthApply(){var root=$(".tb-root");if(!root)return;var on=S.racth==="head";if(root.classList.contains("ep-racth-head")!==on)root.classList.toggle("ep-racth-head",on);
+  /* Inline: "Edit" of Processing (it opens the device profile) becomes a control at the end of each of its rows */
+  [].forEach.call(document.querySelectorAll(":is(#egDrawer,#epPage) :is(.eph-dsub,.epd-sech) [data-openprof]"),function(b){var hd=b.closest(".eph-dsub,.epd-sech"),n=hd.nextElementSibling;
+    while(n&&!n.matches(".eph-dsub,.epd-sech")){if(n.matches(".epd-row")){var v=n.querySelector(":scope>.epd-v"),has=v&&v.querySelector(":scope>.eph-fopen");
+        if(on&&v&&!has){var x=document.createElement("button");x.type="button";x.className="eph-fopen";x.setAttribute("data-openprof","");x.title=b.title||"Set in the profile — open it";x.setAttribute("aria-label",x.title);x.innerHTML=mi("open_in_new");v.appendChild(x)}
+        if(!on&&has)has.remove()}
+      n=n.nextElementSibling}});
   if(!on){[].forEach.call(document.querySelectorAll(".eph-rah"),function(x){x.remove()});return}
   /* the row buttons stay in the DOM (hidden by CSS); the header gets copies, so any later re-render of a row or a header is picked up again */
   var sig=function(x){return (x.getAttribute("data-act")||"mcred")+":"+x.textContent},hs=[],want=[],i,b,sec,h,k;
@@ -3977,7 +3985,7 @@ function racthApply(){var root=$(".tb-root");if(!root)return;var on=S.racth==="h
     [].forEach.call(have,function(x){x.remove()});
     w.forEach(function(x){var c=x.cloneNode(true);c.classList.add("eph-rah");c.classList.remove("ep-ib","ep-ib-md");h.appendChild(c)})})}
 (function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="racth"]'))return;
-  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="In rows: Check connectivity and Manage credentials sit next to the value they act on; the section is edited as a whole with its Edit button (no pencils in rows). In header: the two actions replace Edit in the section header; each field is edited inline with its pencil, and only the edited row is highlighted."><span class="k">Row actions</span><span class="pd-segs">'+[["rows","In rows"],["head","In header"]].map(function(o){return '<button data-pd="racth" data-val="'+o[0]+'" class="'+(S.racth===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Two ways to edit an entity, the same in the panel and on the page. By sections: every section has Edit in its header and is edited as a whole; rows have no edit controls. Inline: no section Edit at all; each field has a pencil at the end of its row and only that row is highlighted; Check connectivity and Manage credentials move to the section header."><span class="k">Edit</span><span class="pd-segs">'+[["rows","By sections"],["head","Inline"]].map(function(o){return '<button data-pd="racth" data-val="'+o[0]+'" class="'+(S.racth===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
   var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();try{racthApply()}catch(e){}return r};setTimeout(function(){hostAdd();try{racthApply()}catch(e){}},0)})();
 
 /* ===== 17.12 review: Overview with neither telemetry nor attributes pinned — an empty state with a way to pin them right there ===== */
@@ -4074,3 +4082,9 @@ function phApply(){var l=document.querySelectorAll(":is(#egDrawer,#epPage,.ep-dl
     var h=phFor(el,lab||cur);if(h&&h!==cur){el.setAttribute("placeholder",h);el.setAttribute("data-ph","2")}}}
 /* 17.12 review: the credentials type switcher gets a label above it, like the inputs below */
 var credEditRowL=credEditRow;credEditRow=function(r){var h=credEditRowL(r);return h.indexOf('eph-elab">Credentials type')>=0?h:h.replace('<span class="tb-toggle-header ep-credtg">','<span class="eph-elab">Credentials type</span><span class="tb-toggle-header ep-credtg">')};
+
+/* 17.12 review: the old device "Connection" block (uptime bar 24 h / 7 d, Last connected / Last disconnected, Check connectivity / Credentials buttons)
+   is gone for good — connection lives in Details (Connectivity, Credentials) and in the timeline. Stripped from the markup and, as a guard, from the DOM. */
+var overviewHNoConn=overviewH;overviewH=function(r){var h=overviewHNoConn(r);if(S.ent!=="device"||!h)return h;var i,n=0;
+  while((i=h.indexOf('<div class="epd-sec eph-conn">'))>=0&&n++<4){var e=blockEnd(h,i);if(e<0)break;h=h.slice(0,i)+h.slice(e)}return h};
+function legacyConnFix(){if(S.ent!=="device")return;$$(":is(#egDrawer,#epPage) :is(.epd-sec.eph-conn,.eph-cbar-row,.eph-cbar)").forEach(function(x){x.remove()})}

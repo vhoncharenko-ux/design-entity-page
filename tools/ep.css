@@ -4668,3 +4668,26 @@ html body .tb-root #epPage .eph-pinemptysec.eph-card{border:1px solid rgba(0,0,0
 /* 17.12 review: status chips use 13px / 500 */
 html body .tb-root.tb-root.tb-root #egTable mat-row .status[data-st]{font:500 13px/24px Roboto,sans-serif!important}
 html body .tb-root.tb-root .eph-cnv b:is(.eph-cn-on,.eph-cn-off){font:500 13px/24px Roboto,sans-serif!important}
+/* 17.12 review: stepper stays on one row; long step names wrap inside their step */
+.ep-aw .ep-awst{flex-wrap:nowrap!important;align-items:stretch!important}
+.ep-aw .ep-awst .st,.ep-aw .ep-awst:not(.bottom) .st:first-child{flex:0 1 auto!important;min-width:0!important;height:auto!important;min-height:40px;align-items:center}
+.ep-aw .ep-awst .st .lb{white-space:normal!important;line-height:16px!important;min-width:0;overflow-wrap:anywhere;text-align:left}
+.ep-aw .ep-awst .st .lb small{display:block!important;margin-left:0!important;line-height:14px!important}
+.ep-aw .ep-awst .st>:not(.lb){flex:none}
+/* 17.12 review: only certificates are monospace; Description and other free text use the regular font */
+html body .tb-root textarea.eph-eta:not([data-ecred="pem"]){font:400 14px/20px Roboto,sans-serif!important}
+.ep-aw .ep-ofield textarea:not([data-awf="pem"]):not([data-awf="xpem"]){font:400 14px/20px Roboto,sans-serif!important}
+/* 17.12 review: inline Apply (✓) is the accent of the pair — filled primary; muted while there is nothing to save */
+.ep-ib.eph-fsave:not(#_):not(#_):not(#_):not(:disabled):not(.mat-mdc-button-disabled){background:#00695c!important;color:#fff!important}
+.ep-ib.eph-fsave:not(#_):not(#_):not(#_):not(:disabled):not(.mat-mdc-button-disabled):is(:hover,:focus-visible){background:#00574c!important}
+.ep-ib.eph-fsave:not(#_):not(#_):not(#_):is(:disabled,.mat-mdc-button-disabled){background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.32)!important}
+/* 17.12 review: two edit variants only, identical in the panel and on the page.
+   By sections — Edit in headers, nothing editable in rows (so no Manage credentials in the row either: credentials are part of the section's Edit).
+   Inline — no Edit in any header; pencils (and "open profile" for Processing) at the end of rows. */
+html body .tb-root.tb-root.tb-root:not(.ep-racth-head) :is(#egDrawer,#epPage) .epd-row .eph-rowact[data-mcred]{display:none!important}
+html body .tb-root.tb-root.tb-root:not(.ep-racth-head) :is(#egDrawer,#epPage) .epd-row .eph-fpen{display:none!important}
+html body .tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub) .epd-edit:is([data-dblk],[data-openprof]){display:none!important}
+html body .tb-root .eph-fopen{margin:-4px -6px -4px auto!important;opacity:0;transition:opacity .12s;align-self:center}
+html body .tb-root .epd-row:hover>.epd-v>.eph-fopen,html body .tb-root .eph-fopen:focus-visible{opacity:1}
+html body .tb-root .epd-v:has(>.eph-fopen){display:flex;align-items:center;gap:6px}
+html body .tb-root .epd-row:has(>.epd-v>.eph-fopen):hover{background:rgba(0,0,0,.025)}
