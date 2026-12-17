@@ -4142,3 +4142,19 @@ html body .tb-root.tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-mdc-row:has(
 /* 17.12: ⋮ in telemetry rows sits closer to the right edge of the label cell */
 html body .tb-root.tb-root .eph-tl .eph-tl-lane.eph-tl-vleft>.l>.eph-rowmore{right:-8px!important}
 html body .tb-root.tb-root .eph-tl .eph-tl-lane.eph-tl-vleft[data-pts]:not(.eph-tl-alarms)>.l{overflow:visible!important;padding-right:22px!important}
+/* 17.12: connection message facts — black labels, red values */
+html body .tb-root.tb-root.tb-root.tb-root :is(.eph-pinwrap,.eph-bantop) .eph-cban div.eph-cban-h{color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(.eph-pinwrap,.eph-bantop) .eph-cban div.eph-cban-h b{color:#b71c1c!important;font-weight:500!important}
+/* 17.12: full page — messages on top across both columns */
+html body .tb-root #epPage .eph-pg>.eph-bantop{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;min-width:0}
+html body .tb-root #epPage .eph-pg>.eph-bantop:empty{display:none}
+html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban{margin:0!important;border-radius:12px!important;padding:16px 16px 16px 20px!important;gap:8px!important;box-shadow:none!important;border:0!important}
+html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban .eph-cban-t>b{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban .eph-cban-t>b *{font-weight:400;font-size:13px;color:rgba(0,0,0,.6)}
+html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban .eph-cban-ic{display:inline-flex;align-items:center;height:24px;flex:none}
+html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban div.eph-cban-h{display:flex!important;flex-wrap:wrap;gap:2px 24px!important;margin-top:8px!important;font:400 13px/18px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban div.eph-cban-h b{font-weight:500!important;color:#b71c1c!important}
+/* 17.12: side column — Processing and Firmware & software are blocks of the same card (wide dividers), not nested cards */
+html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side{gap:0!important;row-gap:0!important}
+html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side>.epd-sec{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html body .tb-root #epPage .eph-pg>.eph-bantop{order:-2!important}

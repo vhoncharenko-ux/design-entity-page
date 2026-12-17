@@ -3592,3 +3592,19 @@ var showDTop=show;show=function(){var r=showDTop.apply(this,arguments);detailsTo
 /* 17.12 review: full page — the Processing / Firmware & software cards live in the side column under Details, not above the data */
 function pageP2Side(){try{if(["device","asset"].indexOf(S.ent)<0)return;var pg=document.querySelector("#epPage");if(!pg)return;var p2=pg.querySelector(".eph-main>.eph-p2"),side=pg.querySelector(".eph-pg>.eph-side");if(!p2||!side)return;p2.classList.add("eph-p2side");side.appendChild(p2)}catch(e){}}
 var showP2S=show;show=function(){var r=showP2S.apply(this,arguments);pageP2Side();return r};setTimeout(pageP2Side,0);
+/* 17.12 review (2): only the Details block stays above the data — Processing, Firmware & software and Organization go back under the charts.
+   The sub-blocks are moved into a second details container placed after the data sections; focus is restored if a moved field was being edited. */
+function detailsSplit(){try{var body=document.querySelector("#egDrawer .epd-body");if(!body)return;var pin=body.querySelector(":scope>.eph-pinwrap"),d=body.querySelector(":scope>.eph-dsecs:not(.eph-dsecs2)");if(!pin||!d)return;
+  var inner=d.querySelector(":scope>.epd-sec")||d,first=inner.querySelector(":scope>.eph-dsub");if(!first)return;
+  var old=body.querySelector(":scope>.eph-dsecs2");if(old)old.remove();
+  var act=document.activeElement,ss=null,se=null;try{if(act&&"selectionStart" in act){ss=act.selectionStart;se=act.selectionEnd}}catch(e){}
+  var d2=document.createElement("div");d2.className=d.className+" eph-dsecs2";var in2=d2;if(inner!==d){in2=document.createElement("div");in2.className="epd-sec";d2.appendChild(in2)}
+  var n=first,mv=[];while(n){mv.push(n);n=n.nextElementSibling}mv.forEach(function(x){in2.appendChild(x)});
+  var last=pin,nx=pin.nextElementSibling;while(nx){last=nx;nx=nx.nextElementSibling}last.insertAdjacentElement("afterend",d2);
+  if(act&&act!==document.body&&d2.contains(act)&&document.activeElement!==act){try{act.focus({preventScroll:true});if(ss!=null)act.setSelectionRange(ss,se)}catch(e){}}}catch(e){}}
+var detailsTopS=detailsTop;detailsTop=function(){detailsTopS.apply(this,arguments);detailsSplit()};
+/* 17.12 review: full page — connection messages span the whole width above both columns */
+function pageBanTop(){try{var pg=document.querySelector("#epPage .eph-pg");if(!pg)return;var bans=pg.querySelectorAll(".eph-pinwrap .eph-cban");if(!bans.length)return;
+  var top=pg.querySelector(":scope>.eph-bantop");if(!top){top=document.createElement("div");top.className="eph-bantop";pg.insertBefore(top,pg.firstChild)}top.innerHTML="";[].forEach.call(bans,function(b){top.appendChild(b)})}catch(e){}}
+var showPBT=show;show=function(){var r=showPBT.apply(this,arguments);pageBanTop();return r};setTimeout(pageBanTop,0);
+(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector("#epPage .eph-pg .eph-pinwrap .eph-cban"))pageBanTop()})}).observe(document.documentElement,{childList:true,subtree:true})})();
