@@ -3990,3 +3990,24 @@ html body .tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-pinh{flex-wr
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) :is(.eph-attrcard .epd-sech>span:first-child,.eph-pinh .eph-axttl,.eph-tl>.eph-tl-sub>span:first-child){font-size:16px!important;font-weight:500!important;text-transform:none!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)!important;line-height:24px!important}
 html body .tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-pinh{padding-bottom:0!important}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tl-axis{min-height:24px!important;height:24px!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tl-axis .eph-tl-zc{height:24px!important;overflow:visible}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tl-axis .eph-tl-zc>.pl{height:24px!important;margin-top:0!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tl-axis .eph-tl-zc>.pl>span{top:5px!important;bottom:auto!important}
+/* single attribute: split row */
+html body .tb-root.ep-a1split .eph-acards>.eph-acard:only-child{display:grid!important;grid-template-columns:minmax(0,1fr) auto 32px;grid-template-areas:"n v b" "s v b";column-gap:12px;row-gap:2px;align-items:center}
+html body .tb-root.ep-a1split .eph-acards>.eph-acard:only-child>.t{display:contents!important}
+html body .tb-root.ep-a1split .eph-acards>.eph-acard:only-child>.t>span{grid-area:n;align-self:end;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .tb-root.ep-a1split .eph-acards>.eph-acard:only-child>.t>button{grid-area:b;align-self:center;margin:0!important}
+html body .tb-root.ep-a1split .eph-acards>.eph-acard:only-child>.v{grid-area:v;text-align:right;margin:0!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .tb-root.ep-a1split .eph-acards>.eph-acard:only-child>.s{grid-area:s;align-self:start;margin:0!important}
+/* 17.12: alarm name is not a link; ⋮ sits in the row's top-right corner, level with the name */
+html body .tb-root .eph-tl .eph-tl-alarms>.l,html body .tb-root .eph-tl .eph-tl-alarms>.l *{cursor:default!important}
+html body .tb-root .eph-tl .eph-tl-alarms>.l:hover,html body .tb-root .eph-tl .eph-tl-alarms>.l:hover .lt{color:inherit!important;text-decoration:none!important}
+html body .tb-root .eph-tl .eph-tl-alarms>.l .eph-rowmore{cursor:pointer!important}
+html body .tb-root .eph-tl .eph-tl-lane.eph-tl-vleft>.l>.eph-rowmore{top:-4px!important;right:4px!important;bottom:auto!important;transform:none!important}
+/* 17.12: no "View all" in the Overview data sections (the tabs and ⋮ lead there) */
+html body .tb-root :is(.eph-attrcard .epd-sech,.eph-tl .eph-tl-sub)>.eph-subla{display:none!important}
+/* 17.12: Telemetry and Alarms section headers built like the Attributes header (14/16/8/20, same min height) */
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-pinh{padding:14px 16px 8px 20px!important;min-height:47px!important;align-items:center!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-tl>.eph-tl-sub.eph-tl-sub:not(.eph-sub-merged){padding:14px 16px 8px 0!important;min-height:47px!important;height:auto!important;box-sizing:border-box;align-items:center!important}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-attrcard .epd-sech{min-height:47px!important;box-sizing:border-box}

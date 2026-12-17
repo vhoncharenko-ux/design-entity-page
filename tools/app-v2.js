@@ -2927,7 +2927,7 @@ var overviewHDevWide=overviewH;overviewH=function(r){var h=overviewHDevWide(r);i
     return h.slice(0,ov)+card(mv.Connection,"eph-dvconn")+p2+h.slice(ov,s0)+keep+h.slice(ie-6)}catch(e){return h}}; /* 16.12: the two cards sit above the timeline */
 /* 16.12 review: pinned attributes in the timeline card are value cards (an attribute has no history to draw on a lane) */
 function attrCard(html){var d=document.createElement("div");d.innerHTML=html;var l=d.querySelector(".l"),k=l?l.getAttribute("title")||"":"",mb=d.querySelector(".eph-rowmore"),b=d.querySelector(".r b"),sm=d.querySelector(".r small");
-  return '<div class="eph-vc eph-vca eph-acard"><div class="t"><span title="'+q(k)+'">'+q(k)+'</span>'+(mb?mb.outerHTML:'')+'</div><div class="v sm" title="'+q(b?b.textContent:"")+'">'+(b?b.innerHTML:"—")+'</div><div class="s">'+(sm?sm.innerHTML.replace(/^updated/,"Updated"):"")+'</div></div>'}
+  return '<div class="eph-vc eph-vca eph-acard"><div class="t"><span title="'+q(k)+'">'+q(k)+'</span>'+(mb?mb.outerHTML:'')+'</div><div class="v sm" title="'+q(b?b.textContent:"")+'">'+(b?b.innerHTML:"—")+'</div><div class="s">'+(sm?sm.innerHTML.replace(/^updated\s*/i,""):"")+'</div></div>'}
 var overviewHAC=overviewH;overviewH=function(r){var h=overviewHAC(r);if(!h||h.indexOf('eph-tl-lane eph-tl-attr')<0)return h;
   /* 16.12 review (2): attributes are not part of the timeline at all — the group leaves it and becomes its own card of value cards right under the timeline card */
   try{var tag='<div class="eph-tl-lane eph-tl-attr',cards="",first=h.indexOf(tag),a;
@@ -3373,7 +3373,7 @@ function tlValLeft(){try{var on=S.lval!=="right";var rt=document.querySelector("
 var showTlV=show;show=function(){var r=showTlV.apply(this,arguments);tlValLeft();setTimeout(tlValLeft,0);return r};setTimeout(tlValLeft,300);
 new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane,.eph-pinwrap")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlValLeft,0)}).observe(document.documentElement,{childList:true,subtree:true});
 /* 16.12 review (2): one plaque per group — all telemetry keys together, all alarms together — at the cursor moment (as the Edge charts list series) */
-function tlPlaques(tl,cx){try{tl.querySelectorAll(".eph-tlplq").forEach(function(x){if(!x.classList.contains("eph-tlgp"))x.remove()});if(S.lval==="right")return;
+function tlPlaques(tl,cx,cy){try{tl.querySelectorAll(".eph-tlplq").forEach(function(x){if(!x.classList.contains("eph-tlgp"))x.remove()});if(S.lval==="right")return;
   var axc=tl.querySelector(".eph-tl-axis .cur"),axt=axc&&axc.style.display!=="none"?axc.textContent.trim():"",cur=tl.querySelector(":scope>.eph-tl-cursor"),on=cx!=null&&!!axt&&cur&&getComputedStyle(cur).display!=="none";
   var lanes=[].slice.call(tl.querySelectorAll(":scope .eph-tl-lane.eph-tl-vleft")).filter(function(l){return l.offsetParent&&!l.classList.contains("eph-tl-conn")&&!l.classList.contains("eph-tl-hid")}),G={t:[],a:[]};lanes.forEach(function(l){(l.classList.contains("eph-tl-alarms")?G.a:G.t).push(l)});
   var TR=tl.getBoundingClientRect();
@@ -3385,8 +3385,8 @@ function tlPlaques(tl,cx){try{tl.querySelectorAll(".eph-tlplq").forEach(function
     if(!rows){pq.style.display="none";return}
     pq.innerHTML='<div class="tt">'+q(axt)+'</div>'+rows;pq.style.display="block";
     var first=L[0].getBoundingClientRect(),W=TR.width,left=cx-TR.left+12;if(left+pq.offsetWidth>W)left=cx-TR.left-12-pq.offsetWidth;
-    pq.style.left=Math.max(0,left)+"px";pq.style.top=(first.top-TR.top+8)+"px"})}catch(e){}}
-document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tlPlaques(tl,ev.clientX)});
+    pq.style.left=Math.max(0,left)+"px";var last=L[L.length-1].getBoundingClientRect(),H=pq.offsetHeight,top=cy!=null?cy-TR.top-H/2:first.top-TR.top+8,lo=first.top-TR.top+4,hi=last.bottom-TR.top-H-4;if(hi<lo)hi=lo;pq.style.top=Math.max(lo,Math.min(hi,top))+"px"})}catch(e){}}
+document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tlPlaques(tl,ev.clientX,ev.clientY)});
 document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))setTimeout(function(){tl.querySelectorAll(".eph-tlplq").forEach(function(p){p.style.display="none"})},0)});
 /* lanes with no data in the window keep the old height */
 function tlNoDataH(){try{$$(".eph-tl .eph-tl-lane.eph-tl-vleft[data-pts]:not(.eph-tl-alarms)").forEach(function(l){l.classList.toggle("eph-tl-nod",!!l.querySelector(".eph-tl-none")||!l.querySelector(".eph-tlb"))})}catch(e){}}
@@ -3443,7 +3443,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   dlgClose();dlgToast((nw?"Dashboard “"+n+"” created, widget added":"Widget added to dashboard “"+n+"”")+(op?" — opening the dashboard":""))},true);
 
 /* 16.12 review: an alarm row's name leads to that alarm in the Alarms tab (the latest one of that type is highlighted); a bar still opens its details */
-document.addEventListener("click",function(ev){var l=ev.target.closest&&ev.target.closest(".eph-tl .eph-tl-alarms:not(.eph-tl-fal)>.l");if(!l||ev.target.closest(".eph-rowmore"))return;ev.stopPropagation();ev.preventDefault();
+/* 17.12 review: the alarm row name is no longer a link */false&&document.addEventListener("click",function(ev){var l=ev.target.closest&&ev.target.closest(".eph-tl .eph-tl-alarms:not(.eph-tl-fal)>.l");if(!l||ev.target.closest(".eph-rowmore"))return;ev.stopPropagation();ev.preventDefault();
   var lt=l.querySelector(".lt"),ty=(lt?lt.childNodes:[]),name="";[].forEach.call(ty,function(n){if(n.nodeType===3)name+=n.textContent});name=(name||l.getAttribute("title")||"").trim();
   S.alHl=name;S.gtab="Alarms";S.sub="";save();show();setTimeout(alHighlight,50)},true);
 function alHighlight(){try{var n=S.alHl;if(!n)return;S.alHl="";save();var rows=[].filter.call(document.querySelectorAll("#egDrawer tbody tr,#epPage tbody tr"),function(r){return r.offsetParent&&[].some.call(r.cells||[],function(c){return c.textContent.trim()===n})});var r=rows[0];if(!r)return;
@@ -3528,3 +3528,11 @@ function dsecApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return
     var tt=h.querySelector(".eph-pinttl>span:first-child");if(tt&&!tt.classList.contains("eph-dsttl")){var ax=tl.querySelector(".eph-tl-axis>.l");tt.classList.add("eph-dsttl");tt.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon("Telemetry")+'</i>Telemetry</span>'+((ax&&ax.querySelector(".eph-axlt"))?ax.querySelector(".eph-axlt").outerHTML:"")}})}catch(e){}}
 var showDS=show;show=function(){var r=showDS.apply(this,arguments);dsecApply();return r};setTimeout(dsecApply,0);
 (function(){var pend=0;new MutationObserver(function(){if(pend||S.dsec!=="wide")return;pend=1;requestAnimationFrame(function(){pend=0;var w=document.querySelector(".eph-pinwrap .eph-pinh:not(:has(.eph-dsttl)), .eph-pinwrap .eph-tl-axis>.l:not(:has(.eph-axlt))");if(w)setTimeout(dsecApply,40);else dsecApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* 17.12 review: separate layout for a single attribute — name + updated time on the left, value on the right */
+if(!S.a1Def){S.a1="split";S.a1Def=1}
+PD_NEW.unshift("a1");
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="a1"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Overview attributes block when the entity has only one attribute: the usual stacked value card, or one row with key and update time on the left and the value on the right"><span class="k">Single attribute</span><span class="pd-segs">'+[["stack","Stacked"],["split","Split row"]].map(function(o){return '<button data-pd="a1" data-val="'+o[0]+'" class="'+(S.a1===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
+function a1Apply(){var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-a1split",S.a1==="split")}
+var showA1=show;show=function(){var r=showA1.apply(this,arguments);a1Apply();return r};setTimeout(a1Apply,0);
