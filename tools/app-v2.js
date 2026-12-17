@@ -3301,7 +3301,7 @@ function healthToStrip(){try{["#egDrawer","#epPage"].forEach(function(sc){var ro
     var hl=root.querySelector(".eph-pinwrap .eph-health");if(!hl)return;hl.classList.add("eph-hmoved");
     /* 16.12 review (2): not in the strip — two rows of the Connection block, right after Connectivity */
     var cr=[].filter.call(root.querySelectorAll(".epd-row"),function(r){var k=r.querySelector(".epd-k");return k&&/^Connectivity/.test(k.textContent.trim())&&!r.closest(".editing")})[0];if(!cr||cr.parentElement.querySelector(".eph-hrow"))return;
-    var after=cr;[].forEach.call(hl.querySelectorAll(":scope>span"),function(s){var b=s.querySelector("b");if(!b)return;var k=s.textContent.replace(b.textContent,"").replace(/sensors|timeline/g,"").trim();if(!/^Last (activity|telemetry)$/.test(k))return;
+    var after=cr;[].forEach.call(hl.querySelectorAll(":scope>span"),function(s){var b=s.querySelector("b");if(!b)return;var k=s.textContent.replace(b.textContent,"").replace(/sensors|timeline/g,"").trim();if(k!=="Last activity")return; /* 16.12 review (3): Last telemetry sits under the Telemetry title */
       var row=document.createElement("div");row.className="epd-row eph-hrow";row.innerHTML='<span class="epd-k">'+k+'</span><span class="epd-v'+(b.classList.contains("warn")?' eph-fwarn':'')+'">'+b.textContent+'</span>';after.insertAdjacentElement("afterend",row);after=row})})}catch(e){}}
 var showHealth=show;show=function(){var r=showHealth.apply(this,arguments);healthToStrip();return r};setTimeout(healthToStrip,0);
 /* 16.12 review: Timeline groups default — Plain */
@@ -3317,7 +3317,7 @@ document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.t
 var showTlCur=show;show=function(){var r=showTlCur.apply(this,arguments);setTimeout(tlSyncAll,0);return r};setTimeout(tlSyncAll,300);addEventListener("resize",function(){setTimeout(tlSyncAll,50)});
 document.addEventListener("click",function(){setTimeout(tlSyncAll,60)});
 /* 16.12 review: chart bounds — every chart lane shows its max and min (dashed guide + label), as the reference charts do */
-function tlBounds(){try{$$(".eph-tl-lane[data-pts]:not(.eph-tl-alarms)").forEach(function(l){var zc=l.querySelector(".eph-tl-zc .pl, :scope>.pl");if(!zc||zc.querySelector(":scope>.eph-tlb"))return;
+function tlBounds(){try{$$(".eph-tl-lane[data-pts]:not(.eph-tl-alarms)").forEach(function(l){var zc=l.querySelector(".eph-tl-zc .pl, :scope>.pl");if(!zc)return;if(zc.querySelector(".eph-tl-none")){zc.querySelectorAll(":scope>.eph-tlb").forEach(function(x){x.remove()});return}if(zc.querySelector(":scope>.eph-tlb"))return;
     var P=(l.getAttribute("data-pts")||"").split("|").map(function(s){var a=s.split("~");return {v:a[1],y:parseFloat(a[3])}}).filter(function(p){return p.v&&!isNaN(p.y)});if(P.length<2)return;
     var hi=P.reduce(function(a,b){return b.y<a.y?b:a}),lo=P.reduce(function(a,b){return b.y>a.y?b:a});if(hi.v===lo.v)return;
     /* the guides follow the drawn line (its highest and lowest point in the SVG), the labels say the values */
@@ -3372,18 +3372,24 @@ function tlValLeft(){try{var on=S.lval!=="right";var rt=document.querySelector("
     if(l.classList.contains("eph-tl-alarms")){var chip=lab.querySelector(":scope>small>.eg-tdchip"),lt2=lab.querySelector(":scope>.lt");if(chip&&lt2){var sm1=chip.parentElement;lt2.appendChild(chip);if(!sm1.textContent.trim())sm1.remove()}}})}catch(e){}}
 var showTlV=show;show=function(){var r=showTlV.apply(this,arguments);tlValLeft();setTimeout(tlValLeft,0);return r};setTimeout(tlValLeft,300);
 new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane,.eph-pinwrap")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlValLeft,0)}).observe(document.documentElement,{childList:true,subtree:true});
-function tlPlaques(tl,cx){try{if(S.lval==="right")return;var axc=tl.querySelector(".eph-tl-axis .cur"),axt=axc&&axc.style.display!=="none"?axc.textContent.trim():"";
-  [].forEach.call(tl.querySelectorAll(".eph-tl-lane.eph-tl-vleft"),function(l){var zc=l.querySelector(":scope>.eph-tl-zc")||l.querySelector(":scope>.pl"),pl=l.querySelector(".pl")||zc,hov=pl&&pl.querySelector(".eph-tl-hov"),tip=pl&&pl.querySelector(".eph-tl-tip"),pc=zc&&zc.querySelector(":scope>i.eph-plcur");if(!pl)return;
-    var pq=pl.querySelector(":scope>.eph-tlplq");if(!pq){pq=document.createElement("div");pq.className="eph-tlplq";pl.appendChild(pq)}
-    var on=hov?hov.style.display==="block":(pc&&pc.style.display==="block"&&!!axt);if(!on||cx==null){pq.style.display="none";return}
-    var b=l.querySelector(":scope>.r b"),t=tip?tip.textContent:"",tm=(t.split(" – ")[1]||"").replace(/\s*\(.*\)\s*$/,"").trim()||axt,key=l.querySelector(".l").getAttribute("title")||((l.querySelector(".l .lt")||l.querySelector(".l")).textContent.trim());
-    pq.innerHTML='<div class="tt">'+q(tm)+'</div><div><i'+(l.classList.contains("eph-tl-alarms")?' class="al"':'')+'></i>'+q(key)+':<b>'+q(b?b.textContent:"")+'</b></div>';pq.style.display="block";
-    var W=pl.clientWidth,H=pl.clientHeight,x=cx-pl.getBoundingClientRect().left,y=hov?parseFloat(hov.style.top)/100*H:H/2,left=x+12;if(left+pq.offsetWidth>W)left=x-12-pq.offsetWidth;
-    pq.style.left=Math.max(0,left)+"px";pq.style.top=(hov?Math.max(-8,Math.min(H-pq.offsetHeight+8,y-pq.offsetHeight/2)):(H-pq.offsetHeight)/2)+"px"})}catch(e){}}
+/* 16.12 review (2): one plaque per group — all telemetry keys together, all alarms together — at the cursor moment (as the Edge charts list series) */
+function tlPlaques(tl,cx){try{tl.querySelectorAll(".eph-tlplq").forEach(function(x){if(!x.classList.contains("eph-tlgp"))x.remove()});if(S.lval==="right")return;
+  var axc=tl.querySelector(".eph-tl-axis .cur"),axt=axc&&axc.style.display!=="none"?axc.textContent.trim():"",cur=tl.querySelector(":scope>.eph-tl-cursor"),on=cx!=null&&!!axt&&cur&&getComputedStyle(cur).display!=="none";
+  var lanes=[].slice.call(tl.querySelectorAll(":scope .eph-tl-lane.eph-tl-vleft")).filter(function(l){return l.offsetParent&&!l.classList.contains("eph-tl-conn")&&!l.classList.contains("eph-tl-hid")}),G={t:[],a:[]};lanes.forEach(function(l){(l.classList.contains("eph-tl-alarms")?G.a:G.t).push(l)});
+  var TR=tl.getBoundingClientRect();
+  ["t","a"].forEach(function(g){var pq=tl.querySelector(':scope>.eph-tlgp[data-g="'+g+'"]');var L=G[g];if(!on||!L.length){if(pq)pq.style.display="none";return}
+    if(!pq){pq=document.createElement("div");pq.className="eph-tlplq eph-tlgp";pq.setAttribute("data-g",g);tl.appendChild(pq)}
+    var rows=L.map(function(l){var b=l.querySelector(":scope>.r b"),k=l.querySelector(".l").getAttribute("title")||((l.querySelector(".l .lt")||l.querySelector(".l")).textContent.trim());
+      var zc=l.querySelector(":scope>.eph-tl-zc"),r0=zc&&zc.getBoundingClientRect();if(r0&&(cx<r0.left-1||cx>r0.right+1))return "";
+      return '<div><i'+(g==="a"?' class="al"':'')+'></i>'+q(k)+':<b>'+q(b?b.textContent:"")+'</b></div>'}).join("");
+    if(!rows){pq.style.display="none";return}
+    pq.innerHTML='<div class="tt">'+q(axt)+'</div>'+rows;pq.style.display="block";
+    var first=L[0].getBoundingClientRect(),W=TR.width,left=cx-TR.left+12;if(left+pq.offsetWidth>W)left=cx-TR.left-12-pq.offsetWidth;
+    pq.style.left=Math.max(0,left)+"px";pq.style.top=(first.top-TR.top+8)+"px"})}catch(e){}}
 document.addEventListener("mousemove",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl)tlPlaques(tl,ev.clientX)});
 document.addEventListener("mouseout",function(ev){var tl=ev.target.closest&&ev.target.closest(".eph-tl");if(tl&&!tl.contains(ev.relatedTarget))setTimeout(function(){tl.querySelectorAll(".eph-tlplq").forEach(function(p){p.style.display="none"})},0)});
 /* lanes with no data in the window keep the old height */
-function tlNoDataH(){try{$$(".eph-tl .eph-tl-lane.eph-tl-vleft[data-pts]:not(.eph-tl-alarms)").forEach(function(l){l.classList.toggle("eph-tl-nod",!l.querySelector(".eph-tlb"))})}catch(e){}}
+function tlNoDataH(){try{$$(".eph-tl .eph-tl-lane.eph-tl-vleft[data-pts]:not(.eph-tl-alarms)").forEach(function(l){l.classList.toggle("eph-tl-nod",!!l.querySelector(".eph-tl-none")||!l.querySelector(".eph-tlb"))})}catch(e){}}
 var showNoD=show;show=function(){var r=showNoD.apply(this,arguments);setTimeout(tlNoDataH,20);return r};setTimeout(tlNoDataH,400);
 
 if(!S.lvalDef){S.lval="name";S.lvalDef=1}
@@ -3461,29 +3467,51 @@ var showAU=show;show=function(){var r=showAU.apply(this,arguments);attrUnderAlar
 (function(){var C={};var keep=function(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;var k=sc+"|"+S.ent+"|"+S.row,ac=root.querySelector(".eph-attrcard"),tl=root.querySelector(".eph-pinwrap .eph-tl");
     if(ac){C[k]=ac.outerHTML;return}if(tl&&C[k]){var t=document.createElement("div");t.innerHTML=C[k];var n=t.firstElementChild;tl.insertAdjacentElement("beforebegin",n);try{attrBlockStyle()}catch(e){}}})}catch(e){}};
   var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;keep()})}).observe(document.documentElement,{childList:true,subtree:true});
-  var showKA=show;show=function(){var r=showKA.apply(this,arguments);keep();return r}})();
+  var showKA=show;show=function(){C={};var r=showKA.apply(this,arguments);keep();return r}})();
 /* 16.12 review: the time axis sits under the Telemetry title, right above the first chart */
 function tlAxisUnder(){try{$$(".eph-tl").forEach(function(tl){var ax=tl.querySelector(":scope>.eph-tl-axis"),sub=tl.querySelector(":scope>.eph-tl-sub");if(!ax||!sub)return;if(ax.previousElementSibling!==sub)sub.insertAdjacentElement("afterend",ax);tl.classList.add("eph-tl-axu");
     /* 16.12 review (2): the Telemetry title goes into the axis row (left column), its own row and View all go away */
-    var l=ax.querySelector(":scope>.l");if(l&&!l.querySelector(".eph-axttl")){var nm=(sub.dataset.tlg||((sub.querySelector(":scope>span")||sub).textContent.replace(/expand_more|timeline/g,""))).trim()||"Telemetry";l.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(nm)+'</i>'+q(nm)+'</span>'}sub.classList.add("eph-sub-merged")})}catch(e){}}
+    var l=ax.querySelector(":scope>.l");if(l&&!l.querySelector(".eph-axttl")){var nm=(sub.dataset.tlg||((sub.querySelector(":scope>span")||sub).textContent.replace(/expand_more|timeline/g,""))).trim()||"Telemetry";l.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(nm)+'</i>'+q(nm)+'</span>'}
+    if(l&&!l.querySelector(".eph-axlt")){var pw=tl.closest(".eph-pinwrap"),hl=pw&&pw.querySelector(".eph-health"),lt=null;if(hl)[].forEach.call(hl.querySelectorAll(":scope>span"),function(x){var b=x.querySelector("b");if(b&&/Last telemetry/.test(x.textContent))lt=b});
+      if(lt)l.insertAdjacentHTML("beforeend",'<small class="eph-axlt'+(lt.classList.contains("warn")?' warn':'')+'">Last telemetry '+q(lt.textContent)+'</small>')}sub.classList.add("eph-sub-merged")})}catch(e){}}
 var showAxU=show;show=function(){var r=showAxU.apply(this,arguments);tlAxisUnder();return r};setTimeout(tlAxisUnder,0);
 (function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector(".eph-tl:not(.eph-tl-axu)>.eph-tl-axis, .eph-tl>.eph-tl-axis:first-child"))tlAxisUnder()})}).observe(document.documentElement,{childList:true,subtree:true})})();
 /* 16.12 review: attribute cells get Edit value and Copy value buttons next to ⋮ (icon buttons in the header style: square, rounded, grey on hover).
    Edit opens the platform's attribute value panel (Value, Cancel / Update) */
 var attrValueOv=attrValue;attrValue=function(r,k){var a=attrValueOv(r,k),o=(S.attrOv||{})[(r&&r.n)+"|"+k];return o!=null?[a[0],o,0]:a};
-function attrCellBtns(){try{$$(".eph-attrcard .eph-acard").forEach(function(a){var t=a.querySelector(".t");if(!t||t.querySelector(".eph-acbtn"))return;var mb=t.querySelector(".eph-rowmore"),k=(t.querySelector("span[title]")||{}).getAttribute?t.querySelector("span[title]").getAttribute("title"):"";
-    var h='<span class="eph-acbtns"><button class="eph-acbtn" data-acedit="'+q(k)+'" title="Edit value" aria-label="Edit value">'+mi("edit")+'</button><button class="eph-acbtn" data-accopy="'+q(k)+'" title="Copy value" aria-label="Copy value">'+mi("content_copy")+'</button></span>';
-    if(mb){mb.classList.add("eph-acbtn");mb.insertAdjacentHTML("beforebegin",h);t.querySelector(".eph-acbtns").appendChild(mb)}else t.insertAdjacentHTML("beforeend",h)})}catch(e){}}
+function attrCellBtns(){try{$$(".eph-attrcard .eph-acard").forEach(function(a){var t=a.querySelector(".t");if(!t)return;var ex=t.querySelector(".eph-acbtns");if(ex&&ex.querySelector("[data-acedit]")){var mb0=ex.querySelector(".eph-rowmore");if(mb0)t.appendChild(mb0);ex.remove()}
+    var mb=t.querySelector(".eph-rowmore");if(mb)mb.classList.add("eph-acbtn")})}catch(e){}}
 var showACB=show;show=function(){var r=showACB.apply(this,arguments);attrCellBtns();return r};setTimeout(attrCellBtns,0);
-new MutationObserver(function(){if(document.querySelector(".eph-attrcard .eph-acard .t:not(:has(.eph-acbtn))"))attrCellBtns()}).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(function(){if(document.querySelector(".eph-attrcard .eph-acard .t .eph-rowmore:not(.eph-acbtn),.eph-attrcard [data-acedit]"))attrCellBtns()}).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var cp=t.closest("[data-accopy]");if(cp){ev.stopPropagation();ev.preventDefault();var v=(cp.closest(".eph-acard").querySelector(".v")||{}).textContent||"";v=v.trim();try{navigator.clipboard&&navigator.clipboard.writeText(v).catch(function(){})}catch(e){}dlgToast("Value copied: "+v);return}
-  var ed=t.closest("[data-acedit]");if(ed){ev.stopPropagation();ev.preventDefault();$$(".eph-acpop").forEach(function(x){x.remove()});var k=ed.getAttribute("data-acedit"),r=rec(),v=attrValue(r,k)[1];v=v==null?"":String(v);
-    var rc=ed.getBoundingClientRect(),pp=document.createElement("div");pp.className="eph-acpop";pp.setAttribute("role","dialog");pp.setAttribute("aria-label","Edit attribute value");
-    pp.innerHTML='<label class="eph-acpl">Value<input class="epd-in" data-acv value="'+q(v)+'"></label><span class="eph-acpe" hidden>Attribute value is required.</span><div class="eph-acpf"><button class="mdc-button ep-dlg-txt" data-acx>Cancel</button><button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-acup="'+q(k)+'">Update</button></div>';
-    document.body.appendChild(pp);pp.style.top=(rc.bottom+6)+"px";pp.style.left=Math.max(8,Math.min(innerWidth-pp.offsetWidth-8,rc.right-pp.offsetWidth))+"px";var i=pp.querySelector("input");i.focus();i.select();return}
+  var ed=t.closest("[data-acedit]");if(ed){ev.stopPropagation();ev.preventDefault();acEdit(ed,ed.getAttribute("data-acedit"));return}
   if(t.closest("[data-acx]")){$$(".eph-acpop").forEach(function(x){x.remove()});return}
-  var up=t.closest("[data-acup]");if(up){var pp2=up.closest(".eph-acpop"),val=pp2.querySelector("[data-acv]").value.trim();if(!val){pp2.querySelector(".eph-acpe").hidden=false;return}var k2=up.getAttribute("data-acup"),r2=rec();
-    S.attrOv=S.attrOv||{};S.attrOv[r2.n+"|"+k2]=val;pp2.remove();save();show();dlgToast("“"+k2+"” updated");return}
+  var up0=t.closest("[data-acup]");if(up0)return acUpdate(up0);
   if(!t.closest(".eph-acpop"))$$(".eph-acpop").forEach(function(x){x.remove()})},true);
+function acEdit(anchor,k){$$(".eph-acpop").forEach(function(x){x.remove()});var r=rec(),v=attrValue(r,k)[1];v=v==null?"":String(v);
+    var rc=anchor.getBoundingClientRect(),pp=document.createElement("div");pp.className="eph-acpop";pp.setAttribute("role","dialog");pp.setAttribute("aria-label","Edit attribute value");
+    pp.innerHTML='<label class="eph-acpl">Value<input class="epd-in" data-acv value="'+q(v)+'"></label><span class="eph-acpe" hidden>Attribute value is required.</span><div class="eph-acpf"><button class="mdc-button ep-dlg-txt" data-acx>Cancel</button><button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-acup="'+q(k)+'">Update</button></div>';
+    document.body.appendChild(pp);pp.style.top=(rc.bottom+6)+"px";pp.style.left=Math.max(8,Math.min(innerWidth-pp.offsetWidth-8,rc.right-pp.offsetWidth))+"px";var i=pp.querySelector("input");i.focus();i.select()}
+function acUpdate(up){var pp2=up.closest(".eph-acpop"),val=pp2.querySelector("[data-acv]").value.trim();if(!val){pp2.querySelector(".eph-acpe").hidden=false;return}var k2=up.getAttribute("data-acup"),r2=rec();
+    S.attrOv=S.attrOv||{};S.attrOv[r2.n+"|"+k2]=val;pp2.remove();save();show();dlgToast("“"+k2+"” updated")}
 document.addEventListener("keydown",function(ev){var pp=ev.target.closest&&ev.target.closest(".eph-acpop");if(!pp)return;if(ev.key==="Escape"){pp.remove()}else if(ev.key==="Enter"){pp.querySelector("[data-acup]").click()}},true);
+
+/* 16.12 review: attribute actions live in ⋮ — Edit value, Copy key, Copy value, Show on widget, Open in Attributes, Unpin from Overview, Delete attribute
+   (the actions of the platform's Attributes table plus the Overview ones) */
+var menuItemsAT=menuItems;menuItems=function(k){var it=menuItemsAT(k);if(k!=="tlRow"||(window.__tlRow||{}).kind!=="a")return it;
+  return [{t:"Edit value",ic:"edit"},{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},{t:"Show on widget",ic:"now_widgets"},{t:"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"},{t:"Delete attribute",ic:"delete"}]};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-acard [data-menu="tlRow"]');if(b)window.__tlCard={card:b.closest(".eph-acard"),btn:b,k:b.getAttribute("data-key")}},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");var R=window.__tlRow,C=window.__tlCard;if(!b||!R||R.kind!=="a"||!C||C.k!==R.k)return;
+  var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim(),k=R.k,v=((C.card.querySelector(".v")||{}).textContent||"").trim();
+  var cp=function(x,msg){try{navigator.clipboard&&navigator.clipboard.writeText(x).catch(function(){})}catch(e){}dlgToast(msg)};
+  var mine={"Edit value":1,"Copy key":1,"Copy value":1,"Show on widget":1,"Delete attribute":1};if(!mine[lab])return;ev.stopPropagation();ev.preventDefault();closeMenu();
+  if(lab==="Edit value"){acEdit(C.btn,k);return}if(lab==="Copy key"){cp(k,"Key copied: "+k);return}if(lab==="Copy value"){cp(v,"Value copied: "+v);return}
+  if(lab==="Show on widget"){S.gtab="Attributes";S.sub="";S.wm={keys:[k],i:0};save();show();return}
+  if(lab==="Delete attribute"){window.__acDel=k;dlgOpen("Are you sure you want to delete 1 attribute?",'<div class="ep-dlg-x2">Be careful, after the confirmation all selected attributes will be removed.</div>',dlgBtn("No","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="acdel"><span class="mdc-button__label">Yes</span></button>',"ep-dlg-small")}},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="acdel"]');if(!b)return;ev.stopPropagation();var k=window.__acDel,r=rec(),f=favOf(r),n={t:f.t.slice(),a:f.a.filter(function(x){return x!==k})};S.fav=S.fav||{};S.fav[favKey(r)]=n;
+  S.attrDel=S.attrDel||{};S.attrDel[r.n+"|"+k]=1;dlgClose();save();show();dlgToast("Attribute “"+k+"” deleted")},true);
+var attrsOfDel=attrsOf;attrsOf=function(r){var a=attrsOfDel(r),D=S.attrDel||{};return a.filter(function(x){return !D[(r&&r.n)+"|"+x[0]]})};
+
+/* time range switch re-renders the lanes: re-run bounds / compact height */
+(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;try{tlBounds();tlNoDataH()}catch(e){}},30)}).observe(document.documentElement,{childList:true,subtree:true})})();
