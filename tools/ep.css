@@ -3965,3 +3965,6 @@ html body .tb-root .eph-pinwrap .eph-pinh .eph-health{display:none!important}
 /* 16.12 review: dashed lines in the divider colour */
 html body .tb-root .eph-tl .pl>.eph-tlb{border-top-color:#e0e0e0!important}
 html body .tb-root .eph-tl .eph-tl-none{border-bottom-color:#e0e0e0!important}
+/* attribute cell: the ⋮ button doesn't push the name down — equal space above the name and below "Updated" */
+html body .tb-root .eph-attrcard .eph-acard .t{height:20px;overflow:visible}
+html body .tb-root .eph-acard .t .eph-rowmore.eph-acbtn{margin:-6px -8px -6px 0!important}
