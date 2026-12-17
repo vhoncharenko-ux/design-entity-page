@@ -13067,6 +13067,61 @@ html body .tb-root.ep-vh.ep-vh :is(#egDrawer,#epPage) .epd-sec:not(.editing) .ep
 .ep-gtccur .mat-icon,.ep-gtccur .material-icons{font-size:20px;width:20px;height:20px;color:#00695c;flex:none}
 .ep-gtccur span:last-child{writing-mode:vertical-rl;transform:rotate(180deg);font:500 13px/20px Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:240px}
 .ep-gtcrail :is(button):focus-visible{outline:2px solid #00695c;outline-offset:1px}
+/* health strip under the device header */
+html body .tb-root .eph-fhealth .eph-fhc b{font-weight:500;color:#198038}html body .tb-root .eph-fhealth .eph-fhc.off b{color:#b71c1c}
+html body .tb-root .eph-fhealth .eph-fhc i{font-style:normal;color:rgba(0,0,0,.6)}
+html body .tb-root .eph-fhealth .eph-fhw{color:#b71c1c!important}
+html body .tb-root .eph-fhealth .eph-fhd{color:rgba(0,0,0,.6)!important}
+html body .tb-root .eph-fhealth a.eph-fha{font-weight:500;cursor:pointer;text-decoration:none}html body .tb-root .eph-fhealth a.eph-fha:hover{text-decoration:underline}
+html body .tb-root .eph-fhealth a.eph-fha:focus-visible{outline:2px solid #00695c;outline-offset:2px;border-radius:2px}
+html body .tb-root .eph-fhealth .sev-critical{color:#b71c1c!important}html body .tb-root .eph-fhealth .sev-major{color:#d84315!important}html body .tb-root .eph-fhealth :is(.sev-minor,.sev-warning){color:#8d5a00!important}html body .tb-root .eph-fhealth .sev-indeterminate{color:rgba(0,0,0,.6)!important}
+/* the same facts are not repeated in the offline message and under the Telemetry title */
+html body .tb-root:has(.eph-fhealth) .eph-cban .eph-cban-h,html body .tb-root:has(.eph-fhealth) .eph-axlt{display:none!important}
+/* 17.12 review: no divider lines between Details rows */
+html body .tb-root.ep-vh.ep-vh :is(#egDrawer,#epPage) .epd-sec .epd-row,html body .tb-root.ep-vh.ep-vh :is(#egDrawer,#epPage) .epd-sec .epd-row+.epd-row{border-top:0!important;border-bottom:0!important;box-shadow:none!important}
+html body .tb-root.ep-vh.ep-vh :is(#egDrawer,#epPage) .epd-sec .epd-row::before,html body .tb-root.ep-vh.ep-vh :is(#egDrawer,#epPage) .epd-sec .epd-row::after{border:0!important;background:none!important}
+html body .tb-root.tb-root.tb-root:has(.eph-fhealth) :is(#egDrawer,#epPage,.eph-pinwrap) .eph-cban div.eph-cban-h.eph-cban-h{display:none!important}
+html body .tb-root.tb-root.tb-root:has(.eph-fhealth) .eph-axlt.eph-axlt{display:none!important}
+html body .tb-root.tb-root.tb-root .eph-facts.eph-fstrip.eph-fhealth{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)!important}
+@container epdr (max-width:520px){html body .tb-root.tb-root.tb-root .eph-facts.eph-fstrip.eph-fhealth{grid-template-columns:minmax(0,1fr)!important}}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec:not(.editing) .epd-row.epd-row:not(.epd-xrow):not(.eph-cbar-row):not(:last-child){box-shadow:none!important}
+/* 17.12 review (3) */
+html.ep-boot *,html.ep-boot *::before,html.ep-boot *::after{transition:none!important}
+nav.ep-grpnav,nav.ep-grpnav.ep-tree{transition:none!important}
+#egTable mat-row,#egTable .mat-mdc-row{transition:none!important}
+/* compact square buttons, as on the entity page: 28px, radius 4 */
+.ep-dlg .mdc-button,.ep-hub-add{border-radius:4px!important}
+.ep-dlg .ep-dlg-x{width:28px!important;height:28px!important;padding:2px!important;border-radius:4px!important;display:inline-flex;align-items:center;justify-content:center}
+.ep-dlg .ep-dlg-x .mat-icon,.ep-dlg .ep-dlg-x .material-icons{font-size:20px;width:20px;height:20px}
+.ep-dlg .ep-dlg-head{padding-right:16px!important;gap:4px}
+#epGrpNav .ep-gtcbtn,#epGrpNav .ep-gtcrail .mdc-icon-button{width:32px!important;height:32px!important;padding:6px!important;border-radius:4px!important;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#epGrpNav .ep-gtcbtn .mat-icon,#epGrpNav .ep-gtcrail .mdc-icon-button .mat-icon{font-size:20px;width:20px;height:20px}
+#epGrpNav .ep-gtcbtn:hover,#epGrpNav .ep-gtcrail .mdc-icon-button:hover{background:rgba(0,0,0,.06)}
+.ep-gtccur{border-radius:4px;width:32px}
+/* 17.12 review: denser table rows — the list (53 → 40) and the tables inside the entity (52 → 40) */
+html body .tb-root #egTable mat-row.mat-mdc-row{min-height:40px!important;height:auto!important}
+html body .tb-root #egTable mat-row.mat-mdc-row>mat-cell{min-height:40px!important;padding-top:4px!important;padding-bottom:4px!important;box-sizing:border-box}
+html body .tb-root #egTable mat-header-row{min-height:44px!important;height:44px!important}
+html body .tb-root #egTable mat-header-row>mat-header-cell{min-height:44px!important;padding-top:0!important;padding-bottom:0!important}
+html body .tb-root #egTable .ep-racts .mdc-icon-button{width:32px!important;height:32px!important;padding:6px!important;border-radius:4px!important}
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table tbody :is(td,tr){height:40px!important}
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table thead :is(th,tr){height:44px!important}
+html body .tb-root.tb-root.tb-root #egTable mat-header-row{min-height:44px!important;height:44px!important}
+html body .tb-root #egTable mat-row.mat-mdc-row>mat-cell>:is(div,span,mat-checkbox,button){max-height:36px!important;min-height:0!important}
+html body .tb-root #egTable mat-row.mat-mdc-row>mat-cell:first-child>*{height:32px!important;display:flex;align-items:center}
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table tbody td>:is(span,div,button,mat-checkbox,label){max-height:36px!important;min-height:0!important}
+html body .tb-root :is(#egDrawer,#epPage,.eg-pagecard) .eg-tdtbl table tbody td:is(.eg-tdcb,.eg-tdact)>*{height:32px!important;display:inline-flex;align-items:center}
+/* 17.12 review: All / Public / Private in the groups column are tabs, not a pill switcher */
+html body .tb-root #epGrpNav .ep-ttools{padding:0 8px!important;margin:0!important;border-bottom:1px solid rgba(0,0,0,.12)}
+html body .tb-root #epGrpNav .tb-toggle-header.ep-tpvt{background:none!important;border-radius:0!important;padding:0!important;height:36px!important;gap:0!important;display:flex!important;width:100%;margin:0!important;box-shadow:none!important}
+html body .tb-root #epGrpNav .tb-toggle-header.ep-tpvt .tb-toggle{flex:1 1 0;height:36px!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0 6px!important;justify-content:center;font:500 13px/20px Roboto,sans-serif!important;letter-spacing:.25px;color:rgba(0,0,0,.6)!important;cursor:pointer;margin-bottom:-1px}
+html body .tb-root #epGrpNav .tb-toggle-header.ep-tpvt .tb-toggle:hover{color:rgba(0,0,0,.87)!important;background:rgba(0,0,0,.03)!important}
+html body .tb-root #epGrpNav .tb-toggle-header.ep-tpvt .tb-toggle.checked{color:#00695c!important;border-bottom-color:#00695c!important}
+html body .tb-root.tb-root #egTable mat-row.mat-mdc-row>mat-cell{padding-top:2px!important;padding-bottom:2px!important}
+/* 17.12 review: the stepper belongs to the dialog header — no line between them, the divider sits under the steps */
+.ep-aw:has(>.ep-awst) .ep-dlg-head{border-bottom:0!important;min-height:56px}
+.ep-aw .ep-awst{padding:0 10px 8px!important;border-bottom:1px solid rgba(0,0,0,.12)!important}
+.ep-aw:has(>.ep-awst) .ep-aw-prog{order:0}
 </style>
 </head>
 <body>
@@ -17875,6 +17930,23 @@ var showGTC=show;show=function(){var r=showGTC.apply(this,arguments);gtcApply();
 (function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;var n=$("#epGrpNav.ep-tree");if(n&&(!n.querySelector(".ep-gtitle [data-gtc]")||(S.gtc&&!n.querySelector(".ep-gtcrail"))))gtcApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-gtc]");if(!t)return;ev.stopPropagation();ev.preventDefault();S.gtc=S.gtc?0:1;save();show();var f=$(S.gtc?"#epGrpNav .ep-gtcrail [data-gtc]":"#epGrpNav .ep-gtitle [data-gtc]");if(f)f.focus()},true);
 
+/* 17.12 review: the strip under the device header answers "is it OK?" instead of repeating Details — Connectivity + last activity, Last telemetry, active alarms
+   (Profile, Groups and Connection are in Details / Organization right below). Other entities keep their facts. */
+var factsHTMLH=factsHTML;factsHTML=function(r){if(S.ent!=="device"||!r||V()!=="h")return factsHTMLH(r);
+  var n=scnOf(r),s=SCN[n]||{},off=r.st===0||!!s.off,nodata=n===3,ord=["critical","major","minor","warning","indeterminate"],al=alarmsOf24(r).filter(function(a){return a.b==null}).sort(function(a,b){return ord.indexOf(a.sev)-ord.indexOf(b.sev)}),top=al[0];
+  var f=[["Connectivity",'<span class="eph-fchip eph-fhc'+(off?" off":"")+'"><b>'+(off?"Disconnected":"Connected")+'</b>'+(s.la!=null?'<i> · last activity '+agoTxt(s.la)+'</i>':'')+'</span>'],
+    ["Last telemetry",'<span class="eph-fchip'+(off||nodata?" eph-fhw":"")+'">'+(s.lt!=null?agoTxt(s.lt):"No telemetry yet")+'</span>'],
+    ["Alarms",top?'<a class="eph-fchip eph-fha sev-'+top.sev+'" data-gtab="Alarms" role="link" tabindex="0" title="Open the Alarms tab">'+al.length+' active · '+top.sev.charAt(0).toUpperCase()+top.sev.slice(1)+'</a>':'<span class="eph-fchip eph-fhd">No active alarms</span>']];
+  return '<div class="eph-facts eph-fstrip eph-fhealth">'+f.map(function(x){return '<span class="eph-fact"><span class="k">'+x[0]+'</span>'+x[1]+'</span>'}).join("")+'</div>'};
+
+/* 17.12 review: nothing animates while the page loads (the menu, the groups column and the list used to slide into their saved state) */
+(function(){var de=document.documentElement;de.classList.add("ep-boot");var off=function(){setTimeout(function(){de.classList.remove("ep-boot")},700)};if(document.readyState==="complete")off();else window.addEventListener("load",off)})();
+if(S.gtc){try{$(".tb-root").classList.add("ep-gtc")}catch(e){}}
+
+/* 17.12 review: Delete is not a row action in the lists any more (it stays in the entity's own ⋮ menu) */
+Object.keys(ENT).forEach(function(k){var e=ENT[k];if(e&&e.racts)e.racts=e.racts.filter(function(a){return !/^Delete/.test(a[1])})});
+setTimeout(function(){try{show()}catch(e){}},0);
+
 
 /* ================================================================
    ROUTING
@@ -18189,7 +18261,7 @@ function fitCols(){var t=$("#egTable .ep-tbl"),box=$('.eg-screen[data-eg="list"]
   if(e.cols.some(function(c){return c[0]==="c"}))order.push("c"); /* 03.12 review: Created time is back (after Name / State by priority) */
   e.cols.forEach(function(c){if(["n","st","c"].indexOf(c[0])<0)order.push(c[0])});
   /* the row actions never overlap the columns: all icons when Name (+ State) still fit next to them, otherwise one ⋮ */
-  var full=e.racts.length*48+24,need=MIN.n+40+(order.indexOf("st")>=0?MIN.st:0),fold=e.racts.length>1&&W-full<need,avail=W-(fold?64:full),used=0,show={actions:1},stop=false;
+  var full=e.racts.length*48+24,need=MIN.n+40+(order.indexOf("st")>=0?MIN.st:0),fold=e.racts.length>1&&(W-full<need||S.screen==="panel"), /* 17.12 review: with the side panel open the row actions always fold into one ⋮ */avail=W-(fold?64:full),used=0,show={actions:1},stop=false;
   order.forEach(function(k,i){var w=MIN[k]||150;if(k==="st"){show[k]=1;used+=w;return} /* review 14.12: State always shows as the status chip, never as a dot */if(!stop&&(i<1||used+w<=avail)){show[k]=1;used+=w}else stop=true});
   t.classList.toggle("ep-actfold",fold);
   /* the actions column gets exactly the room its icons need (inline !important beats the older width rules) */

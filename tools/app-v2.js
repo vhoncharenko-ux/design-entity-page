@@ -3916,3 +3916,20 @@ function gtcApply(){try{var rt=$(".tb-root"),nav=$("#epGrpNav.ep-tree");if(!rt)r
 var showGTC=show;show=function(){var r=showGTC.apply(this,arguments);gtcApply();return r};setTimeout(gtcApply,0);
 (function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;var n=$("#epGrpNav.ep-tree");if(n&&(!n.querySelector(".ep-gtitle [data-gtc]")||(S.gtc&&!n.querySelector(".ep-gtcrail"))))gtcApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-gtc]");if(!t)return;ev.stopPropagation();ev.preventDefault();S.gtc=S.gtc?0:1;save();show();var f=$(S.gtc?"#epGrpNav .ep-gtcrail [data-gtc]":"#epGrpNav .ep-gtitle [data-gtc]");if(f)f.focus()},true);
+
+/* 17.12 review: the strip under the device header answers "is it OK?" instead of repeating Details — Connectivity + last activity, Last telemetry, active alarms
+   (Profile, Groups and Connection are in Details / Organization right below). Other entities keep their facts. */
+var factsHTMLH=factsHTML;factsHTML=function(r){if(S.ent!=="device"||!r||V()!=="h")return factsHTMLH(r);
+  var n=scnOf(r),s=SCN[n]||{},off=r.st===0||!!s.off,nodata=n===3,ord=["critical","major","minor","warning","indeterminate"],al=alarmsOf24(r).filter(function(a){return a.b==null}).sort(function(a,b){return ord.indexOf(a.sev)-ord.indexOf(b.sev)}),top=al[0];
+  var f=[["Connectivity",'<span class="eph-fchip eph-fhc'+(off?" off":"")+'"><b>'+(off?"Disconnected":"Connected")+'</b>'+(s.la!=null?'<i> · last activity '+agoTxt(s.la)+'</i>':'')+'</span>'],
+    ["Last telemetry",'<span class="eph-fchip'+(off||nodata?" eph-fhw":"")+'">'+(s.lt!=null?agoTxt(s.lt):"No telemetry yet")+'</span>'],
+    ["Alarms",top?'<a class="eph-fchip eph-fha sev-'+top.sev+'" data-gtab="Alarms" role="link" tabindex="0" title="Open the Alarms tab">'+al.length+' active · '+top.sev.charAt(0).toUpperCase()+top.sev.slice(1)+'</a>':'<span class="eph-fchip eph-fhd">No active alarms</span>']];
+  return '<div class="eph-facts eph-fstrip eph-fhealth">'+f.map(function(x){return '<span class="eph-fact"><span class="k">'+x[0]+'</span>'+x[1]+'</span>'}).join("")+'</div>'};
+
+/* 17.12 review: nothing animates while the page loads (the menu, the groups column and the list used to slide into their saved state) */
+(function(){var de=document.documentElement;de.classList.add("ep-boot");var off=function(){setTimeout(function(){de.classList.remove("ep-boot")},700)};if(document.readyState==="complete")off();else window.addEventListener("load",off)})();
+if(S.gtc){try{$(".tb-root").classList.add("ep-gtc")}catch(e){}}
+
+/* 17.12 review: Delete is not a row action in the lists any more (it stays in the entity's own ⋮ menu) */
+Object.keys(ENT).forEach(function(k){var e=ENT[k];if(e&&e.racts)e.racts=e.racts.filter(function(a){return !/^Delete/.test(a[1])})});
+setTimeout(function(){try{show()}catch(e){}},0);
