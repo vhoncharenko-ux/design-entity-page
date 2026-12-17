@@ -4173,3 +4173,6 @@ html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft{min-heigh
 /* 17.12: long values in the facts strip end with an ellipsis */
 html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact:not(:has(.eph-fchip+.eph-fchip))>.eph-fchip{display:block!important;width:100%;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 html body .tb-root.tb-root .eph-facts.eph-fstrip>.eph-fact>.eph-fchip>a{display:inline!important}
+/* 17.12: one wide divider (not two) above the lower details blocks; the drawer tab bar gets the header shadow */
+html body .tb-root.tb-root.tb-root #egDrawer .epd-body>.epd-sec.eph-dsecs.eph-dsecs2{border-top:0!important;margin-top:0!important}
+html body .tb-root.tb-root #egDrawer>.ep2-tabbar{position:relative;z-index:3;box-shadow:0 2px 4px -1px rgba(0,0,0,.08)!important}

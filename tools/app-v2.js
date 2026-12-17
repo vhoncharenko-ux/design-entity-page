@@ -3599,7 +3599,12 @@ function detailsSplit(){try{var body=document.querySelector("#egDrawer .epd-body
   var old=body.querySelector(":scope>.eph-dsecs2");if(old)old.remove();
   var act=document.activeElement,ss=null,se=null;try{if(act&&"selectionStart" in act){ss=act.selectionStart;se=act.selectionEnd}}catch(e){}
   var d2=document.createElement("div");d2.className=d.className+" eph-dsecs2";var in2=d2;if(inner!==d){in2=document.createElement("div");in2.className="epd-sec";d2.appendChild(in2)}
-  var n=first,mv=[];while(n){mv.push(n);n=n.nextElementSibling}mv.forEach(function(x){in2.appendChild(x)});
+  var n=first,mv=[];while(n){mv.push(n);n=n.nextElementSibling}
+  /* 17.12 review (3): Organization goes above Firmware & software */
+  var grp=[],cur=null;mv.forEach(function(x){if(x.classList.contains("eph-dsub")){cur={t:(x.querySelector("span")||x).textContent.trim(),n:[x]};grp.push(cur)}else if(cur)cur.n.push(x)});
+  var oi=-1,fi=-1;grp.forEach(function(g,i){if(/^Organization/.test(g.t))oi=i;if(/^Firmware/.test(g.t))fi=i});if(oi>fi&&fi>=0){var og=grp.splice(oi,1)[0];grp.splice(fi,0,og)}
+  mv=[];grp.forEach(function(g){mv=mv.concat(g.n)});
+  mv.forEach(function(x){in2.appendChild(x)});
   var last=pin,nx=pin.nextElementSibling;while(nx){last=nx;nx=nx.nextElementSibling}last.insertAdjacentElement("afterend",d2);
   if(act&&act!==document.body&&d2.contains(act)&&document.activeElement!==act){try{act.focus({preventScroll:true});if(ss!=null)act.setSelectionRange(ss,se)}catch(e){}}}catch(e){}}
 var detailsTopS=detailsTop;detailsTop=function(){detailsTopS.apply(this,arguments);detailsSplit()};
