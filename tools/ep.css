@@ -4201,3 +4201,5 @@ html body .tb-root.tb-root #epPage .eph-pg>.eph-bantop .eph-cban+.eph-cban{borde
 /* 17.12: Credentials — the value sits under the type */
 html body .tb-root.tb-root .eph-crrow .eph-cnv>span:has(>.eph-tok){display:flex!important;flex-direction:column;align-items:flex-start;gap:2px}
 html body .tb-root.tb-root .eph-crrow .eph-cnv>span:has(>.eph-tok)>.eph-tok{margin-left:0!important}
+/* 17.12: Connectivity shows the status only — no "since …" / "… ago" next to the chip */
+html body .tb-root.tb-root .eph-cnrow .eph-cnv :is(.eph-cn-on,.eph-cn-off)+.eph-dim{display:none!important}
