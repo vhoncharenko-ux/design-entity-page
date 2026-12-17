@@ -3933,3 +3933,47 @@ if(S.gtc){try{$(".tb-root").classList.add("ep-gtc")}catch(e){}}
 /* 17.12 review: Delete is not a row action in the lists any more (it stays in the entity's own ⋮ menu) */
 Object.keys(ENT).forEach(function(k){var e=ENT[k];if(e&&e.racts)e.racts=e.racts.filter(function(a){return !/^Delete/.test(a[1])})});
 setTimeout(function(){try{show()}catch(e){}},0);
+
+/* ===== 17.12 review: ONE icon-button component (.ep-ib) =====
+   Every icon-only button in the entity UI (list, groups, panel, page, dialogs) gets the same look as the ⋮ in the groups tree:
+   square, radius 4, grey hover. Two sizes only: 24 (icon 18) inside rows, cells and cards; 28 (icon 20) in headers and toolbars.
+   The look lives in one CSS block (ep.css, ".ep-ib"); this function only tags the buttons. */
+var IB_SCOPE=".tb-entity-table,#epGrpNav,.ep-gtcrail,#egDrawer,#epPage,.ep-dlg";
+var IB_MD=".mat-toolbar,.ep-pag,.epd-head,.epd-sech,.eg-tdhead,.ep-dlg-head,.ep-gtitle,.ep-gtcrail";
+var IB_SM=".eph-hsub,.epd-row,mat-row,tr";
+var IB_SKIP=".mat-mdc-tab-header-pagination,.tb-toggle,.ep-aibtn,.mat-mdc-checkbox,.mdc-checkbox,.ep-awst,[data-pd]";
+function ibIs(el){var txt="",ic=0,i,k,cn;for(i=0;i<el.childNodes.length;i++){k=el.childNodes[i];
+    if(k.nodeType===3)txt+=k.nodeValue;
+    else if(k.nodeType===1){cn=typeof k.className==="string"?k.className:"";
+      if(k.tagName==="MAT-ICON"||k.tagName.toLowerCase()==="svg")ic++;
+      else if(!/ripple|focus-indicator|touch-target/.test(cn))txt+=k.textContent}}
+  return ic>0&&!txt.trim()}
+function ibApply(){var l=document.querySelectorAll("button:not(.ep-ib),a.mat-mdc-icon-button:not(.ep-ib),span.ep-tmore:not(.ep-ib)"),i,el;
+  for(i=0;i<l.length;i++){el=l[i];if(!el.closest(IB_SCOPE)||el.closest(IB_SKIP)||!ibIs(el))continue;
+    el.classList.add("ep-ib");
+    if(el.closest(IB_MD)&&!el.closest(IB_SM))el.classList.add("ep-ib-md");
+    if(el.classList.contains("ep-tgadd"))el.classList.add("ep-ib-pri")}}
+(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}};
+  try{new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(run)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  run()})();
+
+/* ===== 17.12 review, A/B "Row actions": Check connectivity / Manage credentials either stay in their rows (default)
+   or move to the section header in place of Edit. In "head" there is no section Edit: fields are edited inline, one row at a time,
+   and only the edited row is highlighted (no bar, no outline around the whole section). ===== */
+if(!S.racthDef){S.racth="rows";S.racthDef=1}
+PD_NEW.unshift("racth");
+function racthApply(){var root=$(".tb-root");if(!root)return;var on=S.racth==="head";if(root.classList.contains("ep-racth-head")!==on)root.classList.toggle("ep-racth-head",on);
+  if(!on){[].forEach.call(document.querySelectorAll(".eph-rah"),function(x){x.remove()});return}
+  /* the row buttons stay in the DOM (hidden by CSS); the header gets copies, so any later re-render of a row or a header is picked up again */
+  var sig=function(x){return (x.getAttribute("data-act")||"mcred")+":"+x.textContent},hs=[],want=[],i,b,sec,h,k;
+  var btns=document.querySelectorAll(":is(#egDrawer,#epPage) .epd-row .eph-rowact");
+  for(i=0;i<btns.length;i++){b=btns[i];sec=b.closest(".epd-sec");h=null;
+    while(sec&&!(h=sec.querySelector(":scope>.epd-sech")))sec=sec.parentElement?sec.parentElement.closest(".epd-sec"):null;
+    if(!h)continue;k=hs.indexOf(h);if(k<0){k=hs.push(h)-1;want[k]=[]}want[k].push(b)}
+  [].forEach.call(document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sech"),function(h){var k=hs.indexOf(h),w=k<0?[]:want[k],have=h.querySelectorAll(":scope>.eph-rah");
+    if(w.map(sig).join("|")===[].map.call(have,sig).join("|"))return;
+    [].forEach.call(have,function(x){x.remove()});
+    w.forEach(function(x){var c=x.cloneNode(true);c.classList.add("eph-rah");c.classList.remove("ep-ib","ep-ib-md");h.appendChild(c)})})}
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="racth"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Where Check connectivity and Manage credentials live. In rows: next to the value they act on, the section keeps its Edit button. In header: they replace Edit in the section header; fields are edited inline with the pencil, and only the edited row is highlighted."><span class="k">Row actions</span><span class="pd-segs">'+[["rows","In rows"],["head","In header"]].map(function(o){return '<button data-pd="racth" data-val="'+o[0]+'" class="'+(S.racth===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();try{racthApply()}catch(e){}return r};setTimeout(function(){hostAdd();try{racthApply()}catch(e){}},0)})();

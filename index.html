@@ -13145,6 +13145,50 @@ html body .tb-root :is(#egDrawer,#epPage) .eph-dsub{padding-bottom:0!important}
 html body .tb-root #epPage aside.eph-side .epd-row>.epd-v{display:flex!important;align-items:center;gap:4px;flex-wrap:nowrap;min-width:0}
 html body .tb-root #epPage aside.eph-side .epd-row>.epd-v>a.ep-link{min-width:0}
 html body .tb-root.tb-root.tb-root #egTable mat-row .ep-racts .mdc-icon-button{width:32px!important;height:32px!important;min-height:0!important;padding:6px!important;border-radius:4px!important}
+
+/* ===== Icon button component (.ep-ib) — the only icon-button look in the entity UI. Reference: the ⋮ in the groups tree.
+   sm 24/icon 18 (rows, cells, cards) · md 28/icon 20 (headers, toolbars). The :not(#_) chain only raises specificity over the older per-button rules. ===== */
+.ep-ib:not(#_):not(#_):not(#_){box-sizing:border-box!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;max-width:24px!important;max-height:24px!important;padding:3px!important;border:0!important;border-radius:4px!important;background:transparent!important;box-shadow:none!important;color:rgba(0,0,0,.76)!important;line-height:0!important;font-size:0!important;flex:0 0 auto!important;cursor:pointer;outline:0;transition:background-color .12s!important;-webkit-tap-highlight-color:transparent}
+.ep-ib:not(#_):not(#_):not(#_)>:is(mat-icon,svg){width:18px!important;height:18px!important;min-width:18px!important;font-size:18px!important;line-height:18px!important;margin:0!important;padding:0!important;vertical-align:top!important;flex:none!important;color:inherit}
+.ep-ib:not(#_):not(#_):not(#_)>:is(.mat-mdc-button-persistent-ripple,.mdc-icon-button__ripple,.mat-mdc-button-ripple,.mat-ripple,.mat-focus-indicator,.mat-mdc-button-touch-target){display:none!important}
+.ep-ib:not(#_):not(#_):not(#_):is(:hover,:focus-visible,[aria-expanded="true"],.ep-ib-open){background:rgba(0,0,0,.08)!important}
+.ep-ib:not(#_):not(#_):not(#_):focus-visible{outline:2px solid rgba(0,105,92,.55)!important;outline-offset:1px}
+.ep-ib:not(#_):not(#_):not(#_):is(:disabled,.mat-mdc-button-disabled){color:rgba(0,0,0,.32)!important;background:transparent!important;cursor:default;pointer-events:none}
+.ep-ib.ep-ib-md:not(#_):not(#_):not(#_){width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;padding:4px!important}
+.ep-ib.ep-ib-md:not(#_):not(#_):not(#_)>:is(mat-icon,svg){width:20px!important;height:20px!important;min-width:20px!important;font-size:20px!important;line-height:20px!important}
+.ep-ib.ep-ib-pri:not(#_):not(#_):not(#_){background:#00695c!important;color:#fff!important}
+.ep-ib.ep-ib-pri:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#00574c!important}
+.ep-ib:not(#_):not(#_):not(#_):is(.on,.eph-fsave):not(:disabled){color:#00695c!important}
+html body .tb-root.tb-root.tb-root #egTable mat-row .ep-racts{align-items:center!important;justify-content:flex-end;top:0!important;height:auto!important}
+/* list row actions: 8px from the edge, like the ⋮ in the groups tree */
+html body .tb-root.tb-root.tb-root #egTable mat-row .ep-racts{padding-right:8px!important;box-sizing:border-box}
+/* collapsed groups rail: the expand button sits on the toolbar's centre line (64px toolbar, 28px button) */
+html body .tb-root .ep-gtcrail{padding-top:18px!important;gap:10px!important}
+/* inline field edit: save / cancel are centred on the input */
+html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v:has(>.epd-in,>select,>textarea){align-items:center!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-facts:has(>.eph-fbtn){display:inline-flex!important;align-items:center!important;align-self:center!important;gap:4px;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;height:auto!important}
+/* 17.12 review: list statuses are plain coloured text, like "Connected" in the health strip — no chip */
+html body .tb-root.tb-root #egTable mat-row .status[data-st]{background:none!important;padding:0!important;height:auto!important;line-height:20px!important;border-radius:0!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:0!important}
+html body .tb-root.tb-root #egTable mat-row .status[data-st]::before{content:none!important;display:none!important}
+html body .tb-root.tb-root #egTable mat-row .status[data-st="on"]{color:#198038!important}
+html body .tb-root.tb-root #egTable mat-row .status[data-st="off"]{color:#b71c1c!important}
+/* A/B Row actions = In header */
+html body .tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech:has(>.eph-rowact) .epd-edit,html body .tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec:has(.eph-fpen)>.epd-sech .epd-edit{display:none!important}
+html body .tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact{margin:0 0 0 4px!important;flex:none}
+html body .tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-row .eph-rowact{display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec.editing::before{content:none!important;display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):is(:has(.eph-bmode),:has(~.editing)){background:none!important;box-shadow:none!important;color:rgba(0,0,0,.87)!important;border-radius:0!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec :is(.epd-sech,.eph-dsub):is(:has(.eph-bmode),:has(~.editing))>span:first-of-type{color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec.editing{box-shadow:none!important;outline:0!important;border-color:transparent!important;background:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sec.editing .epd-row:is(:has(.epd-in),:has(select),:has(textarea),.eph-ecred){background:rgba(0,105,92,.06)!important;border-radius:4px}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah,html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah :is(.mat-icon,.material-icons){color:#00695c!important}
+.ep-ib:not(#_):not(#_):not(#_)>mat-icon>svg{width:100%!important;height:100%!important;display:block!important;margin:0!important}
+html body .tb-root.tb-root.tb-root #egTable mat-row .ep-racts{gap:4px!important}
+/* list rows are exactly 40px now that the State chip is gone */
+html body .tb-root.tb-root.tb-root #egTable mat-row>mat-cell{height:40px!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}
+/* narrow list (panel open): the search shrinks instead of pushing Filter under Refresh */
+html body .tb-root.tb-root.ep-new .eg-screen[data-eg="list"] .mat-mdc-table-toolbar #epTbLeft>label.ep-tsearch{min-width:0!important}
+html body .tb-root.tb-root .mat-mdc-table-toolbar #epTbLeft>label.ep-tsearch>input{text-overflow:ellipsis;min-width:0}
 </style>
 </head>
 <body>
@@ -17969,6 +18013,50 @@ if(S.gtc){try{$(".tb-root").classList.add("ep-gtc")}catch(e){}}
 /* 17.12 review: Delete is not a row action in the lists any more (it stays in the entity's own ⋮ menu) */
 Object.keys(ENT).forEach(function(k){var e=ENT[k];if(e&&e.racts)e.racts=e.racts.filter(function(a){return !/^Delete/.test(a[1])})});
 setTimeout(function(){try{show()}catch(e){}},0);
+
+/* ===== 17.12 review: ONE icon-button component (.ep-ib) =====
+   Every icon-only button in the entity UI (list, groups, panel, page, dialogs) gets the same look as the ⋮ in the groups tree:
+   square, radius 4, grey hover. Two sizes only: 24 (icon 18) inside rows, cells and cards; 28 (icon 20) in headers and toolbars.
+   The look lives in one CSS block (ep.css, ".ep-ib"); this function only tags the buttons. */
+var IB_SCOPE=".tb-entity-table,#epGrpNav,.ep-gtcrail,#egDrawer,#epPage,.ep-dlg";
+var IB_MD=".mat-toolbar,.ep-pag,.epd-head,.epd-sech,.eg-tdhead,.ep-dlg-head,.ep-gtitle,.ep-gtcrail";
+var IB_SM=".eph-hsub,.epd-row,mat-row,tr";
+var IB_SKIP=".mat-mdc-tab-header-pagination,.tb-toggle,.ep-aibtn,.mat-mdc-checkbox,.mdc-checkbox,.ep-awst,[data-pd]";
+function ibIs(el){var txt="",ic=0,i,k,cn;for(i=0;i<el.childNodes.length;i++){k=el.childNodes[i];
+    if(k.nodeType===3)txt+=k.nodeValue;
+    else if(k.nodeType===1){cn=typeof k.className==="string"?k.className:"";
+      if(k.tagName==="MAT-ICON"||k.tagName.toLowerCase()==="svg")ic++;
+      else if(!/ripple|focus-indicator|touch-target/.test(cn))txt+=k.textContent}}
+  return ic>0&&!txt.trim()}
+function ibApply(){var l=document.querySelectorAll("button:not(.ep-ib),a.mat-mdc-icon-button:not(.ep-ib),span.ep-tmore:not(.ep-ib)"),i,el;
+  for(i=0;i<l.length;i++){el=l[i];if(!el.closest(IB_SCOPE)||el.closest(IB_SKIP)||!ibIs(el))continue;
+    el.classList.add("ep-ib");
+    if(el.closest(IB_MD)&&!el.closest(IB_SM))el.classList.add("ep-ib-md");
+    if(el.classList.contains("ep-tgadd"))el.classList.add("ep-ib-pri")}}
+(function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}};
+  try{new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(run)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  run()})();
+
+/* ===== 17.12 review, A/B "Row actions": Check connectivity / Manage credentials either stay in their rows (default)
+   or move to the section header in place of Edit. In "head" there is no section Edit: fields are edited inline, one row at a time,
+   and only the edited row is highlighted (no bar, no outline around the whole section). ===== */
+if(!S.racthDef){S.racth="rows";S.racthDef=1}
+PD_NEW.unshift("racth");
+function racthApply(){var root=$(".tb-root");if(!root)return;var on=S.racth==="head";if(root.classList.contains("ep-racth-head")!==on)root.classList.toggle("ep-racth-head",on);
+  if(!on){[].forEach.call(document.querySelectorAll(".eph-rah"),function(x){x.remove()});return}
+  /* the row buttons stay in the DOM (hidden by CSS); the header gets copies, so any later re-render of a row or a header is picked up again */
+  var sig=function(x){return (x.getAttribute("data-act")||"mcred")+":"+x.textContent},hs=[],want=[],i,b,sec,h,k;
+  var btns=document.querySelectorAll(":is(#egDrawer,#epPage) .epd-row .eph-rowact");
+  for(i=0;i<btns.length;i++){b=btns[i];sec=b.closest(".epd-sec");h=null;
+    while(sec&&!(h=sec.querySelector(":scope>.epd-sech")))sec=sec.parentElement?sec.parentElement.closest(".epd-sec"):null;
+    if(!h)continue;k=hs.indexOf(h);if(k<0){k=hs.push(h)-1;want[k]=[]}want[k].push(b)}
+  [].forEach.call(document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sech"),function(h){var k=hs.indexOf(h),w=k<0?[]:want[k],have=h.querySelectorAll(":scope>.eph-rah");
+    if(w.map(sig).join("|")===[].map.call(have,sig).join("|"))return;
+    [].forEach.call(have,function(x){x.remove()});
+    w.forEach(function(x){var c=x.cloneNode(true);c.classList.add("eph-rah");c.classList.remove("ep-ib","ep-ib-md");h.appendChild(c)})})}
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="racth"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Where Check connectivity and Manage credentials live. In rows: next to the value they act on, the section keeps its Edit button. In header: they replace Edit in the section header; fields are edited inline with the pencil, and only the edited row is highlighted."><span class="k">Row actions</span><span class="pd-segs">'+[["rows","In rows"],["head","In header"]].map(function(o){return '<button data-pd="racth" data-val="'+o[0]+'" class="'+(S.racth===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();try{racthApply()}catch(e){}return r};setTimeout(function(){hostAdd();try{racthApply()}catch(e){}},0)})();
 
 
 /* ================================================================
