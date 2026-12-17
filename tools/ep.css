@@ -4181,3 +4181,5 @@ html body nav.ep-grpnav.ep-tree .ep-tbody{padding-top:8px!important}
 html body nav.ep-grpnav.ep-tree .ep-tbody>.ep-gsep.ep-tsep{margin:8px 0 0!important}
 /* 17.12: attribute key in the Overview cell — regular weight */
 html body .tb-root.tb-root .eph-attrcard .eph-acard>.t>span{font-weight:400!important}
+/* 17.12: key names in telemetry rows and alarm names — regular weight (as the attribute keys) */
+html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-lane.eph-tl-vleft>.l,html body .tb-root.tb-root.tb-root .eph-tl .eph-tl-lane.eph-tl-vleft>.l>.lt{font-weight:400!important}
