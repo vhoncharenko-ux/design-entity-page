@@ -12782,6 +12782,17 @@ html body .tb-root.tb-root .eph-crrow .eph-cnv>span:has(>.eph-tok){display:flex!
 html body .tb-root.tb-root .eph-crrow .eph-cnv>span:has(>.eph-tok)>.eph-tok{margin-left:0!important}
 /* 17.12: Connectivity shows the status only — no "since …" / "… ago" next to the chip */
 html body .tb-root.tb-root .eph-cnrow .eph-cnv :is(.eph-cn-on,.eph-cn-off)+.eph-dim{display:none!important}
+/* 17.12: narrow Details column — the key column shrinks, the value keeps one line: status / token (ellipsis) + copy, the row action stays on the right */
+@container epdsecs (max-width:560px){
+  html body .tb-root .eph-dsecs .epd-row>.epd-k{flex:0 0 36%!important;min-width:104px;max-width:200px}
+  html body .tb-root .eph-dsecs :is(.eph-cnrow,.eph-crrow)>.epd-v{flex-wrap:nowrap!important;align-items:center!important;gap:8px;min-width:0}
+  html body .tb-root .eph-dsecs :is(.eph-cnrow,.eph-crrow)>.epd-v>.eph-cnv{flex:1 1 auto;min-width:0}
+  html body .tb-root .eph-dsecs :is(.eph-cnrow,.eph-crrow)>.epd-v>.eph-rowact{flex:none;margin-left:auto!important}
+}
+html body .tb-root.tb-root .eph-crrow .eph-cnv>span:has(>.eph-tok){min-width:0;max-width:100%}
+html body .tb-root.tb-root .eph-crrow .eph-cnv .eph-tok{display:flex!important;align-items:center;gap:4px;min-width:0;max-width:100%}
+html body .tb-root.tb-root .eph-crrow .eph-cnv .eph-tok>code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .tb-root.tb-root .eph-crrow .eph-cnv .eph-tok>button{flex:none;margin:0!important}
 </style>
 </head>
 <body>
