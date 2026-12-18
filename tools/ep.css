@@ -4745,3 +4745,7 @@ html body .tb-root .eph-pinhint .eph-pinx{flex:none;align-self:flex-start;width:
 html body .tb-root .eph-pinhint .eph-pinx .mat-icon{width:20px;height:20px;font-size:20px}
 html body .tb-root .eph-pinhint .t{flex:1 1 auto}
 @media (max-width:520px){html body .tb-root .eph-pinhint{flex-wrap:wrap}}
+
+/* Check connectivity: a single protocol is shown as a disabled field with the reason next to it */
+.ep-dlg-conn .ep-cfg .ep-cnote{align-self:center;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin:0 12px 0 -4px;white-space:nowrap}
+.ep-dlg-conn .ep-cfg.ep-cfg-row .ep-gsel>select:disabled{color:rgba(0,0,0,.6)!important;background-color:#f5f5f5!important;border-color:rgba(0,0,0,.2)!important;cursor:default}

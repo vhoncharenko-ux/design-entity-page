@@ -13324,6 +13324,10 @@ html body .tb-root .eph-pinhint .eph-pinx{flex:none;align-self:flex-start;width:
 html body .tb-root .eph-pinhint .eph-pinx .mat-icon{width:20px;height:20px;font-size:20px}
 html body .tb-root .eph-pinhint .t{flex:1 1 auto}
 @media (max-width:520px){html body .tb-root .eph-pinhint{flex-wrap:wrap}}
+
+/* Check connectivity: a single protocol is shown as a disabled field with the reason next to it */
+.ep-dlg-conn .ep-cfg .ep-cnote{align-self:center;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin:0 12px 0 -4px;white-space:nowrap}
+.ep-dlg-conn .ep-cfg.ep-cfg-row .ep-gsel>select:disabled{color:rgba(0,0,0,.6)!important;background-color:#f5f5f5!important;border-color:rgba(0,0,0,.2)!important;cursor:default}
 </style>
 </head>
 <body>
@@ -18360,6 +18364,68 @@ var pinEmptyFixHint=pinEmptyFix;pinEmptyFix=function(){if(S.pinHintOff){$$(".eph
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var b;
   if(t.closest("[data-pinhide]")){ev.preventDefault();ev.stopPropagation();S.pinHintOff=1;save();pinEmptyFix();return}
   if((b=t.closest("[data-pingo]"))){ev.preventDefault();ev.stopPropagation();var sc=b.closest("#egDrawer,#epPage"),tb=sc&&sc.querySelector('[data-gtab="'+b.getAttribute("data-pingo")+'"]');if(tb)tb.click()}},true);
+
+
+/* ===== 18.12 review: Check connectivity always shows the protocol. With one protocol it is a disabled field with the reason,
+   so "no choice" reads as a fact about this device and not as a missing control. (The platform hides the switch in that case.) ===== */
+var dlgConnOne=dlgConn;dlgConn=function(r){dlgConnOne(r);try{var d=$(".ep-dlg-conn"),cfg=d&&d.querySelector(".ep-cfg");if(!cfg||cfg.querySelector("[data-connproto]"))return;var ps=connProtos(r);if(ps.length!==1)return;
+  var why=devTransport(r)!=="DEFAULT"?"Set by the device profile":"The only protocol these credentials allow";
+  cfg.insertAdjacentHTML("afterbegin",gSelectHtml("Protocol",ps,ps[0],'data-connproto disabled aria-describedby="epConnWhy" title="'+why+'"')+'<span class="ep-cnote" id="epConnWhy">'+why+'</span>')}catch(e){}};
+DLGMAP["check connectivity"]=(function(){return function(r){var al=connProtos(r);DLG.proto=al.indexOf("MQTT")>=0?"MQTT":al[0];DLG.sec="noSec";DLG.osUi=userOS();DLG.os=DLG.osUi;dlgConn(r)}})();
+
+/* The protocols come from the transport type of the device's profile (the "Transport type" column of Device profiles), not from the profile's name:
+   Default = HTTP, MQTT and CoAP; MQTT = MQTT only. Before, only the profile named "default" offered a choice. */
+devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e){}return p&&p.tt==="MQTT"?"MQTT":"DEFAULT"};
+
+/* ===== 18.12: deep links. index.html#go-<name> opens one screen, tab or dialog; the weekly report uses them for "Open in prototype".
+   A route = a base state (entity, screen, row) and a few clicks on the real controls, so a link always shows what the prototype really does. ===== */
+(function(){
+  var Q=function(x){return document.querySelector(x)},QA=function(x){return [].slice.call(document.querySelectorAll(x))};
+  var vis=function(e){return !!e&&(!!e.offsetParent||getComputedStyle(e).position==="fixed")};
+  var clk=function(x){var e=QA(x).filter(vis)[0]||Q(x);if(e)e.click();return !!e};
+  var byText=function(re,scope){var sc=scope||"body",e=QA(sc+" button,"+sc+" a,"+sc+" [role=menuitem],"+sc+" [data-addm]").filter(function(e){return vis(e)&&new RegExp(re).test((e.title||"")+" "+e.textContent.trim())})[0];if(e)e.click();return !!e};
+  var type=function(x,v){var e=Q(x);if(!e)return;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(e,v);e.dispatchEvent(new Event("input",{bubbles:true}))};
+  var scope=function(){return S.screen==="page"?"#epPage":"#egDrawer"};
+  var tab=function(t){return function(){return clk(scope()+' [data-gtab="'+t+'"]')}};
+  var into=function(x){return function(){var e=Q(scope()+" "+x);if(e)e.scrollIntoView({block:"start"})}};
+  var rows=function(n){return function(){var rs=QA(scope()+" tbody tr");if(rs.length<n)return false;for(var i=0;i<n;i++){var c=rs[i];if(c)(c.querySelector(".eg-tdbox,input")||c.cells[0]).click()}}};
+  var add=function(t){return [".ep-addbtn",'[data-addm="'+t+'"]']};
+  var grpMenu=function(){var m=QA("#epGrpNav [data-gmenu]");(m[3]||m[1]||m[0]||{click:function(){}}).click()};
+  var DEV="device:CO2 Display Lite Temperature and Humidity Sensor";
+  var LIST={screen:"list"},GRP={screen:"list",gtc:0},PROF={ent:"deviceProfile",screen:"list",row:0},PPAN={ent:"deviceProfile",screen:"panel",row:0};
+  var GO={
+    "dev-list":{b:LIST},"grp-col":{b:GRP},"grp-add":{b:GRP,s:["#epGrpNav .ep-tgadd"]},"grp-menu":{b:GRP,s:[grpMenu]},"grp-details":{b:GRP,s:[grpMenu,function(){return byText("Entity group details")}]},
+    "dev-filter":{b:LIST,s:[function(){return byText("filter_list","#epTbLeft")}]},
+    "add-menu":{b:LIST,s:[".ep-addbtn"]},"add-dev":{b:LIST,s:add("Add new device")},
+    "add-created":{b:LIST,s:add("Add new device").concat([function(){if(!Q('[data-awf="name"]'))return false;type('[data-awf="name"]',"Thermostat T-204")},'.ep-dlg [data-aw="add"]',900])},
+    "add-import":{b:LIST,s:add("Import device")},"add-hub":{b:LIST,s:add("Add from IoT Hub")},
+    "dev-panel":{},"overview":{},"health":{},"details":{},"sections":{s:[into(".eph-dsecs2")]},"telemetry":{s:[into(".eph-pinwrap")]},"alarms-lanes":{s:[into(".eph-tlx")]},
+    "alarm-details":{s:[into(".eph-tlx"),"#egDrawer .eph-tl-alarms .eph-tl-al"]},
+    "pin-empty":{b:{fav:{t:[],a:[]}}},"attrs-card":{b:{fav:{t:[],a:["installationSite","serialNumber","fwVersion"]}},s:[into(".eph-pinwrap")]},
+    "tab-attributes":{s:[tab("Attributes")]},"tab-telemetry":{s:[tab("Latest telemetry")]},"tab-alarms":{s:[tab("Alarms")]},"tab-logic":{s:[tab("Logic")]},"tab-relations":{s:[tab("Relations")]},"tab-activity":{s:[tab("Activity")]},
+    "widget-mode":{s:[tab("Latest telemetry"),rows(2),"#egDrawer .ep-selwid",500]},
+    "widget-add":{s:[tab("Latest telemetry"),rows(2),"#egDrawer .ep-selwid",600,'.ep-wm [data-wm="next"]','.ep-wm [data-wm="add"]']},
+    "rel-add":{s:[tab("Relations"),"#egDrawer [data-reladd]"]},
+    "check-conn":{s:['#egDrawer [data-act="Check connectivity"]']},"delete":{s:["#egDrawer .eph-delmore",".mat-mdc-menu-item.ep2-danger"]},"header-menu":{s:["#egDrawer .eph-delmore"]},
+    "dev-page":{b:{screen:"page"}},
+    "prof-list":{b:PROF},"prof-addmenu":{b:PROF,s:[".ep-addbtn"]},"prof-add":{b:PROF,s:add("Create new device profile")},
+    "prof-panel":{b:PPAN},"prof-proc":{b:PPAN,s:[function(){var e=QA("#egDrawer .epd-sec").filter(function(x){return /Processing/.test((x.querySelector(".epd-sech,.epd-head,h3")||x).textContent.slice(0,40))})[0];if(e)e.scrollIntoView({block:"start"})}]}
+  };
+  var busy=0;
+  function run(name){var r=GO[name];if(!r||busy)return;busy=1;var b=r.b||{};
+    QA(".ep-dlg-bd,.ep-menu,.tb-hmenu").forEach(function(x){x.remove()});try{AW=null}catch(e){}
+    S.ent=b.ent||"device";S.screen=b.screen||"panel";S.row=b.row==null?(S.ent==="device"?3:0):b.row;S.gtab="";S.sub="";S.gtc=b.gtc==null?1:b.gtc;S.racth="rows";S.tab=0;S.edit="0";
+    if(S.ent==="device"){S.fav=S.fav||{};if(b.fav){S.fav[DEV]=b.fav;S.pinHintOff=0}else if(S.fav[DEV]&&!S.fav[DEV].t.length&&!S.fav[DEV].a.length)delete S.fav[DEV]}
+    save();show();
+    /* a step is a selector to click, a function, or a pause in ms; a click that finds nothing yet is retried for up to 6 s (the page may still be drawing) */
+    var st=(r.s||[]).slice(),tries=0,next=function(){var x=st[0];if(x==null){busy=0;return}var ok=true,wait=420;try{if(typeof x==="number")wait=x;else if(typeof x==="string")ok=!!QA(x).filter(vis)[0]&&clk(x);else ok=x()!==false}catch(e){}
+      if(!ok&&tries++<40){setTimeout(next,150);return}tries=0;st.shift();setTimeout(next,wait)};
+    setTimeout(next,450)}
+  function fromHash(){var m=/^#go-([a-z0-9-]+)$/.exec(location.hash||"");if(m)run(m[1])}
+  window.epGo=run;window.epGoRoutes=function(){return Object.keys(GO)};
+  window.addEventListener("hashchange",fromHash);
+  if(document.readyState==="complete")setTimeout(fromHash,500);else window.addEventListener("load",function(){setTimeout(fromHash,500)});
+})();
 
 
 /* ================================================================
