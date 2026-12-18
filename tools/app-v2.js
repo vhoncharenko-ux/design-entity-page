@@ -4272,3 +4272,22 @@ tlSyncCur=function(tl){try{var cur=tl.querySelector(":scope>.eph-tl-cursor");if(
   pls.forEach(function(pl,i){var r=rs[i][0],d=x-r.left,on=!hid&&r.width>0&&d>=-1&&d<=r.width+1&&!rs[i][1],l=ls[i];l.style.display=on?"block":"none";if(on)l.style.left=Math.max(0,Math.min(r.width,d))+"px"})}catch(e){}};
 /* the empty-block check reads computed styles; once per frame is enough (it ran after every batch of DOM changes) */
 (function(){var raw=tlEmptyFix,pend=0;tlEmptyFix=function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;try{raw()}catch(e){}})}})();
+
+/* ===== 18.12: the change tree is a page of its own beside the prototype (tree/index.html with its data and screenshots — none of it
+   is in this file). One button in the bottom tools bar opens it over the prototype; "Open in prototype" in the tree closes the overlay
+   and goes to that screen. Not shown when the prototype itself runs inside a frame (the tree's own preview, a file preview). ===== */
+(function(){if(window.parent!==window)return;var URLT="tree/index.html";
+  var IC='<svg viewBox="0 0 24 24"><path d="M6 4v12a2 2 0 0 0 2 2h4M6 9h6"/><rect x="12" y="6.5" width="7" height="5" rx="1.5"/><rect x="12" y="15.5" width="7" height="5" rx="1.5"/></svg>';
+  function ensureBtn(){if(document.getElementById("epTreeBtn"))return;var ab=document.getElementById("pdAbBtn");if(!ab)return;
+    var b=document.createElement("button");b.type="button";b.id="epTreeBtn";b.className="pd-btn pd-cmp";b.title="Change tree: every screen, modal and state, with screenshots";b.setAttribute("aria-label","Change tree");b.innerHTML=IC+"Change tree";ab.parentNode.insertBefore(b,ab)}
+  var last=null;
+  function close(){var o=document.getElementById("epTree");if(!o)return;o.remove();document.body.classList.remove("ep-tree-on");if(last&&last.focus)try{last.focus()}catch(e){}}
+  function open(){if(document.getElementById("epTree"))return;last=document.activeElement;var o=document.createElement("div");o.id="epTree";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Change tree");
+    o.innerHTML='<div class="ep-tree-bar"><button type="button" data-eptree="close">← Back to prototype</button><b>Change tree</b><span class="flex-1"></span><a href="'+URLT+'" target="_blank" rel="noopener">Open in a new tab</a></div><iframe title="Change tree" src="'+URLT+'?embed=1"></iframe>';
+    document.body.appendChild(o);document.body.classList.add("ep-tree-on"); /* everything under the overlay is hidden, so floating prototype windows do not show through and Tab stays in the tree */o.querySelector("[data-eptree]").focus()}
+  document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest("#epTreeBtn")){ev.preventDefault();ev.stopPropagation();open()}else if(t.closest('#epTree [data-eptree="close"]')){ev.preventDefault();close()}},true);
+  window.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&document.getElementById("epTree")){ev.preventDefault();ev.stopPropagation();close()}},true);
+  window.addEventListener("message",function(ev){var o=document.getElementById("epTree"),f=o&&o.querySelector("iframe"),d=ev.data;if(!f||ev.source!==f.contentWindow||!d||typeof d!=="object")return;
+    if(d.type==="ep-tree-close")close();else if(d.type==="ep-tree-go"&&typeof d.route==="string"&&/^[a-z0-9-]+$/.test(d.route)){close();try{window.epGo(d.route)}catch(e){}}});
+  window.epTreeOpen=open;window.epTreeClose=close;
+  ensureBtn();setTimeout(ensureBtn,700);setTimeout(ensureBtn,2500);if(location.hash==="#tree")setTimeout(open,600)})();

@@ -16,3 +16,8 @@ Device, Asset, Entity View, Customer, User, Edge, Dashboard, Rule chain, Device 
 Source: live ThingsBoard instance (UI as of Nov 2026).
 
 Design research only — not production code.
+
+## Change tree (18.12)
+- `tree/` is a separate page with its own data and screenshots: `tree/index.html`, `data.js`, `plan.js`, `intro.js`, `img/`. None of it is in the prototype code.
+- The tree button in the bottom tools bar opens it over the prototype; "Open in prototype" in a node closes the tree and goes to that screen (`index.html#go-<route>`).
+- `tree/config.js` says where the prototype is relative to the tree (`../index.html` here).

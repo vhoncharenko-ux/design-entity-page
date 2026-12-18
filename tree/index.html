@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Entity page: weekly change tree, 11–17 Dec 2026</title>
+<meta name="claude:search" content="Тижневий звіт про роботу над прототипом Entity page для ThingsBoard у вигляді дерева. Гілки показують сторінки, вкладки й модалки Devices і Device profiles: сині існували на початок тижня, зелені додались. Наведення на вузол показує його стани, клік відкриває бічну панель зі скріншотами було і стало та переліком змін. При першому відкритті показується коротке вікно: що вже можна подивитись, що ще в роботі і як користуватись деревом. Пунктиром показано план: чого ще не вистачає проти платформи, відкриті рішення і блоки робіт, з поділом на далі і пізніше.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a textbook plate. One fan-shaped tree fills the sheet, the legend sits in the margin, details open in a side drawer. */
+:root{
+  /* one dark theme. Lines use solid, darker shades of each colour (never transparency), so crossings do not add up. */
+  --paper:#0f1012; --sheet:#17181b; --raise:#202226; --ink:#f3f4f6; --ink-2:#9b9fa8; --line:#2a2c32;
+  --new:#5fd38d; --new-edge:#2b6747; --new-soft:#16301f;
+  --was:#8090ff; --was-edge:#3b4590; --was-soft:#1e244d;
+  --same:#6d727c; --same-edge:#34373e;
+  --gone:#f26d6d; --gone-edge:#7a3434; --gone-soft:#3a1f21;
+  --plan:#8d919a; --plan-2:#575b64; --plan-edge:#3f424a;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 16px 48px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 14px/1.45 var(--font-body);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--was);outline-offset:2px}
+
+/* ---------- header ---------- */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;padding:18px 24px 12px;background:var(--paper)}
+.top h1{font:700 22px/1.2 var(--font-display);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.ttl{display:flex;align-items:center;gap:6px}
+.help{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.help:hover{background:var(--raise);color:var(--ink)}
+.top .sub{color:var(--ink-2);font-size:13px;margin-top:4px}
+.nums{display:flex;flex-wrap:wrap;gap:8px 20px;margin-left:auto}
+.num{display:flex;flex-direction:column;min-width:74px}
+.num b{font:700 21px/1.1 var(--font-display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.num span{font-size:12px;color:var(--ink-2)}
+.num.new b{color:var(--new)} .num.was b{color:var(--was)} .num.plan b{color:var(--plan)}
+body.noplan .num.plan{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 24px 12px;border-bottom:1px solid var(--line);background:var(--paper);font-size:12.5px;color:var(--ink-2)}
+.legend .item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend svg{flex:none}
+.legend .hint{margin-left:auto;color:var(--ink-2)}
+.tgl{border:1px solid var(--line);background:var(--sheet);border-radius:8px;height:26px;padding:0 10px;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.tgl:hover{background:var(--raise)}
+.tgl[aria-pressed="false"]{color:var(--ink-2)}
+body.noplan .legend .planitem{display:none}
+
+/* ---------- tree ---------- */
+.stage{flex:1;min-height:0;overflow:auto;position:relative}
+.sheet{margin:0;padding:10px 16px 16px;width:max-content;min-width:100%}
+#tree{display:block;max-width:none}
+#tree text{font-family:var(--font-body);fill:var(--ink)}
+.edge{fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.edge.was{stroke:var(--same-edge)}
+.edge.was.changed{stroke:var(--was-edge)}
+.edge.new{stroke:var(--new-edge)}
+.edge.gone{stroke:var(--gone-edge)}
+.edge.plan{stroke:var(--plan-edge);stroke-dasharray:1 5}
+.node{cursor:pointer}
+.node .glyph{stroke-width:2}
+.node.was .glyph{fill:var(--paper);stroke:var(--same)}
+.node.was.changed .glyph{fill:var(--was);stroke:var(--was)}
+.node.new .glyph{fill:var(--new);stroke:var(--new)}
+.node.gone .glyph{fill:var(--gone);stroke:var(--gone)}
+.node.plan .glyph{fill:var(--paper);stroke:var(--plan);stroke-width:1.6;stroke-dasharray:2.6 2.3}
+.node.plan.later .glyph{stroke:var(--plan-2)}
+.node.plan .glyph.sm{stroke-width:1.3;stroke-dasharray:1.6 1.5}
+.node .hit{fill:transparent}
+.node:hover .hit,.node.on .hit{fill:var(--raise)}
+.node.on .hit{stroke:var(--line)}
+#tree .lbl{font-size:13.5px}
+#tree .lbl.branch{font-family:var(--font-display);font-size:13.5px;font-weight:600}
+#tree .node.gone .lbl{fill:var(--gone)}
+#tree .node.plan.later .lbl{fill:var(--ink-2)}
+#tree .node.changed:hover .lbl,#tree .node.changed:focus-visible .lbl,#tree .node.changed.on .lbl{fill:var(--was)}
+#tree .node.new:hover .lbl,#tree .node.new:focus-visible .lbl,#tree .node.new.on .lbl{fill:var(--new)}
+.node:focus{outline:none}
+.node:focus-visible .hit{fill:var(--raise);stroke:var(--was);stroke-width:2}
+.cnt{stroke:none}
+.cnt.was{fill:var(--was-soft)} .cnt.new{fill:var(--new-soft)}
+.cnt.plan{fill:none;stroke:var(--plan-2);stroke-width:1.1;stroke-dasharray:2.4 2.1}
+#tree .cntt{font-size:10.5px;font-weight:700}
+#tree .cntt.was{fill:var(--was)} #tree .cntt.new{fill:var(--new)} #tree .cntt.plan{fill:var(--plan)}
+.bracket{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#tree .clade{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.caption{font-size:12px;color:var(--ink-2);padding:8px 4px 0;max-width:78ch}
+
+/* ---------- decisions and work: a plain list under the tree ---------- */
+.side{padding:14px 20px 32px;border-top:1px solid var(--line);margin-top:14px;max-width:1180px;position:sticky;left:0}
+body.noplan .side{display:none}
+.side h2{font:700 20px/1.25 var(--font-display);letter-spacing:-.01em;margin:0}
+.side .lead{color:var(--ink-2);font-size:13px;margin:4px 0 14px;max-width:70ch}
+.side-cols{display:flex;flex-direction:column;gap:18px}
+.side h3{font:600 12px/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.side ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px}
+.side-item{display:grid;grid-template-columns:62px 1fr;gap:2px 10px;align-items:baseline;align-content:start;width:100%;height:100%;text-align:left;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.side-item:hover{background:var(--raise);border-color:var(--same)}
+.side-item .ab{justify-self:start}
+.side-item b{font-weight:600;font-size:13.5px}
+.side-item span.n{grid-column:2;font-size:12.5px;color:var(--ink-2)}
+.side-item.later b{color:var(--ink-2);font-weight:500}
+
+/* ---------- hover card ---------- */
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--raise);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;width:290px;max-width:calc(100vw - 24px);display:none}
+#tip h3{margin:0 0 2px;font:600 14px/1.3 var(--font-body)}
+#tip .meta{font-size:12px;color:var(--ink-2);margin-bottom:6px}
+#tip ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+#tip li{display:flex;gap:7px;align-items:baseline}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;display:inline-block;position:relative;top:0}
+.dot.was{background:var(--was)} .dot.new{background:var(--new)} .dot.same{background:transparent;box-shadow:inset 0 0 0 2px var(--same)}
+.dot.plan{background:transparent;border:1.5px dashed var(--plan)} .dot.gone{background:var(--gone)}
+#tip .more{color:var(--ink-2);font-size:12px;margin-top:4px}
+#tip .cta{margin-top:8px;font-size:12px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:6px}
+
+/* ---------- drawer ---------- */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:38;display:none}
+#drawer{position:fixed;top:8px;right:8px;bottom:8px;z-index:40;width:min(600px,calc(100vw - 16px));background:var(--sheet);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:none;flex-direction:column}
+body.open #drawer{display:flex} body.open #scrim{display:block}
+.dhead{display:flex;gap:12px;align-items:flex-start;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+.dhead .t{flex:1;min-width:0}
+.crumbs{font-size:12px;color:var(--ink-2);margin-bottom:4px;overflow-wrap:anywhere}
+.dhead h2{margin:0;font:700 20px/1.25 var(--font-display);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.badge.was{background:var(--was-soft);color:var(--was);border-color:transparent}
+.badge.new{background:var(--new-soft);color:var(--new);border-color:transparent}
+.badge.gone{background:var(--gone-soft);color:var(--gone);border-color:transparent}
+.badge.plan{border-style:dashed;border-color:var(--ink-2)}
+.verify{font-size:13px;color:var(--ink-2);border-left:2px dashed var(--same);padding-left:10px}
+.x{border:1px solid var(--line);background:var(--sheet);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px;line-height:1;flex:none}
+.x:hover{background:var(--raise)}
+.dbody{flex:1;min-height:0;overflow:auto;padding:16px 20px 28px;display:flex;flex-direction:column;gap:22px}
+.dbody h3{margin:0 0 8px;font:600 12px/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.dbody p{margin:0;max-width:65ch}
+.changes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 20px}
+.states ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
+.states li{display:flex;gap:8px;align-items:baseline}
+.ab{flex:none;font-size:10.5px;font-weight:600;letter-spacing:.02em;line-height:16px;padding:0 5px;border-radius:4px;color:var(--ink-2);background:color-mix(in srgb,var(--ink) 7%,transparent);white-space:nowrap}
+.abnote{font-size:12px;color:var(--ink-2);margin:10px 0 0}
+.states .cap{font-size:12px;color:var(--ink-2);margin-bottom:6px;display:flex;gap:6px;align-items:center}
+.shots{display:flex;flex-direction:column;gap:14px}
+.shot{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.shot>button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:top center;background:#fff}
+.shot figcaption{display:flex;gap:8px;align-items:center;padding:8px 10px;font-size:13px;border-top:1px solid var(--line);background:var(--sheet)}
+.shot figcaption .cap{flex:1;min-width:0}
+.go{flex:none;border:1px solid var(--line);background:var(--raise);color:var(--ink);border-radius:8px;height:28px;padding:0 10px;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.go:hover{border-color:var(--new);color:var(--new)}
+.tag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.tag.before{background:var(--was-soft);color:var(--was)} .tag.after,.tag.now{background:var(--new-soft);color:var(--new)} .tag.platform{background:var(--ink);color:var(--paper)}
+.kids{display:flex;flex-wrap:wrap;gap:6px}
+.kid{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:3px 10px 3px 8px;font-size:13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.kid:hover{background:var(--raise)}
+.kid .chev{flex:none;width:12px;height:12px;margin:0 -3px 0 -1px;color:var(--ink-2)}
+.kid:hover .chev{color:var(--ink)}
+
+/* ---------- "About this report" popup ---------- */
+#intro{position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.6)}
+#intro.on{display:flex}
+.intro{width:min(960px,100%);max-height:min(88vh,860px);display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.intro-h{display:flex;gap:12px;align-items:flex-start;padding:20px 22px 12px}
+.intro-h h2{margin:0;font:700 22px/1.2 var(--font-display);letter-spacing:-.01em}
+.intro-h p{margin:6px 0 0;color:var(--ink-2);font-size:13.5px;font-weight:300;max-width:62ch}
+.intro-b{flex:1;min-height:0;overflow:auto;padding:4px 22px 8px;display:flex;flex-direction:column;gap:18px}
+.intro-b h3{margin:0 0 8px;font:600 12px/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.intro-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));column-gap:32px}
+.intro-item{padding:16px 0;border-top:1px solid var(--line)}
+.intro-item p{margin-bottom:8px}
+.intro-item .kids:empty{display:none}
+.intro-item b{display:block;font:600 17px/1.3 var(--font-display);letter-spacing:-.005em}
+.intro-item p{margin:5px 0 10px;font-size:13px;font-weight:300;color:var(--ink-2);max-width:74ch}
+.intro-item .kids{gap:6px}
+.intro-how{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink-2);max-width:76ch}
+.intro-f{display:flex;justify-content:flex-end;padding:12px 22px 18px}
+.intro-f button{border:0;background:var(--new);color:#08130c;border-radius:10px;height:36px;padding:0 16px;font-weight:600;cursor:pointer}
+.intro-f button:hover{filter:brightness(1.08)}
+
+/* ---------- prototype over the report ---------- */
+#proto{position:fixed;inset:0;z-index:70;background:var(--paper);display:none;flex-direction:column}
+#proto.on{display:flex}
+#proto .bar{display:flex;gap:12px;align-items:center;padding:8px 12px;background:var(--sheet);font-size:13.5px}
+#proto .bar b{font-weight:600}
+#proto .bar span{color:var(--ink-2)}
+#proto .bar button{border:1px solid var(--line);background:var(--raise);color:var(--ink);border-radius:8px;height:30px;padding:0 12px;cursor:pointer;font-weight:500}
+#proto .bar button:hover{border-color:var(--same)}
+#proto iframe{flex:1;min-height:0;width:100%;border:0;background:#fff}
+
+/* ---------- lightbox ---------- */
+#box{position:fixed;inset:0;z-index:60;background:rgba(8,12,18,.9);display:none;flex-direction:column}
+#box.on{display:flex}
+#box .bar{display:flex;gap:12px;align-items:center;padding:10px 16px;color:#eef2f6;font-size:13.5px}
+#box .bar .cap{flex:1;min-width:0;display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+#box .bar button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#eef2f6;border-radius:6px;height:32px;min-width:32px;padding:0 10px;cursor:pointer}
+#box .bar button:hover{background:rgba(255,255,255,.12)}
+#box .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 16px 16px;overflow:auto}
+#box img{max-width:100%;max-height:100%;border-radius:6px;background:#fff}
+
+@media (max-width:700px){
+  .top{padding:12px 16px 10px}.legend{padding:8px 16px}.legend .hint{margin-left:0}.nums{margin-left:0}
+  .sheet{padding:8px 16px 16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <div class="ttl"><h1>Entity page: weekly change tree · 11–17 December 2026</h1><button type="button" class="help" id="introOpen" aria-label="About this report" title="About this report"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.86.83c0 1.67-2.46 2.1-2.46 3.6" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.25" fill="var(--paper)"/></svg></button></div>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="nums" id="nums"></div>
+</header>
+<div class="legend" aria-label="Legend">
+  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--new)"/></svg>added this week</span>
+  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--was)"/></svg>existed, changed</span>
+  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="var(--paper)" stroke="var(--same)" stroke-width="2"/></svg>existed, unchanged</span>
+  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--gone)"/></svg>removed</span>
+  <span class="item planitem"><svg width="34" height="16"><circle cx="8" cy="8" r="5.5" fill="var(--paper)" stroke="var(--plan)" stroke-width="1.6" stroke-dasharray="2.6 2.3"/><circle cx="26" cy="8" r="5.5" fill="var(--paper)" stroke="var(--plan-2)" stroke-width="1.6" stroke-dasharray="2.6 2.3"/></svg>planned: next, later</span>
+  <span class="item"><svg width="16" height="16"><rect x="2.5" y="2.5" width="11" height="11" fill="var(--ink-2)"/></svg>screen</span>
+  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--ink-2)"/></svg>modal or menu</span>
+  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="2.5" fill="var(--ink-2)"/></svg>tab, section</span>
+  <span class="item"><svg width="42" height="18"><circle cx="9" cy="9" r="9" fill="color-mix(in srgb,var(--was) 3%,var(--paper))"/><text x="9" y="12.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--was)">3</text><circle cx="31" cy="9" r="9" fill="color-mix(in srgb,var(--new) 10%,var(--paper))"/><text x="31" y="12.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--new)">10</text></svg>states before and new; more states, denser fill</span>
+</div>
+<main class="stage" id="stage">
+  <figure class="sheet" id="sheet">
+    <svg id="tree" role="img" aria-label="Дерево екранів і модалок Devices та Device profiles: зелені вузли додано за тиждень, сині існували і змінені, білі існували без змін, червоні прибрано, пунктирні заплановано"></svg>
+    <figcaption class="caption">Корінь зліва, вкладеність росте праворуч; у кожному рядку спершу маркер, потім назва і числа. Зелене додано за тиждень, синє існувало і змінилось, біле існувало без змін, червоне прибрано. Пунктиром показано те, чого ще немає: темніший пунктир заплановано далі, світліший пізніше. Числа після назви показують кількість станів: синє було, зелене додано, у пунктирі заплановано.</figcaption>
+  </figure>
+  <section class="side" id="side"></section>
+</main>
+
+<div id="tip" role="tooltip"></div>
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Деталі вузла">
+  <div class="dhead">
+    <div class="t"><div class="crumbs" id="dcrumbs"></div><h2 id="dtitle"></h2><div class="badges" id="dbadges"></div></div>
+    <button type="button" class="x" id="dclose" aria-label="Закрити">×</button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introT"></div>
+<div id="proto" role="dialog" aria-modal="true" aria-label="Прототип">
+  <div class="bar"><button type="button" id="pback">← Назад до звіту</button><b id="ptitle"></b><span>живий прототип, збірка 18.12</span></div>
+</div>
+<div id="box" role="dialog" aria-modal="true" aria-label="Скріншот">
+  <div class="bar"><div class="cap" id="bcap"></div><button type="button" id="bprev" aria-label="Попередній скрін">←</button><button type="button" id="bnext" aria-label="Наступний скрін">→</button><button type="button" id="bclose">Закрити</button></div>
+  <div class="img"><img id="bimg" alt=""></div>
+</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="plan.js"></script>
+<script src="intro.js"></script>
+<script>
+"use strict";
+const R = window.REPORT, NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const KIND = { screen: "Екран", part: "Вкладка або секція", modal: "Модалка", rule: "Правило", decision: "Рішення", task: "Робота" };
+const STATUS = { was: "Було на 11.12", new: "Додано за тиждень", gone: "Прибрано", plan: "У планах" };
+const PRIO = { next: "Далі", later: "Пізніше" };
+const SRC = { gap: "Є на платформі, немає в прототипі", decision: "Відкрите рішення", work: "Блок робіт", idea: "Пропозиція" };
+
+/* ---------- the plan layer (plan.js): planned nodes and planned states are merged into the weekly tree ---------- */
+(function () {
+  const P = window.PLAN; if (!P) return;
+  const find = (n, id) => { if (n.id === id) return n; for (const c of n.children || []) { const r = find(c, id); if (r) return r; } return null; };
+  const mark = (n, src) => { n.status = "plan"; if (n.states) n.states = n.states.map(s => [s[0], "plan", s[1], n.src || src]); (n.children || []).forEach(c => mark(c, n.src || src)); };
+  (P.add || []).forEach(a => { const par = find(R.tree, a.under); if (!par) return; mark(a.node); (par.children = par.children || []).push(a.node); });
+  (P.side || []).forEach(g => g.items.forEach(it => { it.status = "plan"; it.parent = { label: g.label, parent: { label: P.sideTitle, parent: null } }; it.depth = 9; }));
+  Object.keys(P.states || {}).forEach(id => { const n = find(R.tree, id); if (!n) return; n.states = (n.states || []).concat(P.states[id].map(s => [s[0], "plan", s[1], s[2]])); });
+})();
+let showPlan = true;
+const TAG = { before: "Було 11.12", after: "Стало 17.12", now: "Стало 18.12", platform: "Платформа" };
+/* node id -> deep link of the prototype build shipped with this report (proto/index.html#go-<route>) */
+const GO = { "dev-list": "dev-list", "grp-col": "grp-col", "grp-add": "grp-add", "grp-details": "grp-details", "grp-actions": "grp-menu", "dev-filter": "dev-filter", "add-menu": "add-menu", "add-dev": "add-dev",
+  "add-created": "add-created", "add-import": "add-import", "add-hub": "add-hub", "dev-panel": "dev-panel", "health": "health", "overview": "overview", "details": "details", "sections": "sections", "telemetry": "telemetry",
+  "attrs-card": "attrs-card", "alarms-lanes": "alarms-lanes", "alarm-details": "alarm-details", "pin-empty": "pin-empty", "tab-attributes": "tab-attributes", "tab-telemetry": "tab-telemetry", "widget-mode": "widget-mode",
+  "widget-add": "widget-add", "tab-alarms": "tab-alarms", "tab-logic": "tab-logic", "tab-relations": "tab-relations", "rel-add": "rel-add", "tab-activity": "tab-activity", "check-conn": "check-conn", "delete": "header-menu",
+  "dev-page": "dev-page", "prof-list": "prof-list", "prof-addmenu": "prof-addmenu", "prof-add": "prof-add", "prof-panel": "prof-panel", "prof-proc": "prof-proc", "prof-queue": "prof-proc", "prof-image": "prof-panel",
+  "rule-edit": "details", "rule-ib": "dev-list", "rule-status": "dev-list", "rule-modal": "add-dev", "rule-ph": "add-dev" };
+
+/* ---------- index the tree ---------- */
+const byId = {}, order = [];
+(function walk(n, parent, depth) {
+  n.parent = parent; n.depth = depth; byId[n.id] = n; order.push(n);
+  (n.children || []).forEach(c => walk(c, n, depth + 1));
+})(R.tree, null, 0);
+const isLeaf = n => !(n.children && n.children.length);
+const SIDE = (window.PLAN && window.PLAN.side) || [];
+SIDE.forEach(g => g.items.forEach(it => { byId[it.id] = it; }));
+const count = fn => order.filter(fn).length;
+const stateCount = (n, s) => (n.states || []).filter(x => x[1] === s).length;
+
+/* ---------- header numbers ---------- */
+(function () {
+  const real = n => n.depth > 1 || (n.depth === 1 && false);
+  const sum = s => order.reduce((a, n) => a + stateCount(n, s), 0);
+  $("sub").textContent = "Devices and Device profiles · " + R.commits + " commits · baseline: start of 11 Dec, commit 17b9961 · plan as of " + ((window.PLAN || {}).asofEn || "18 Dec");
+  const nums = [
+    ["new", count(n => n.status === "new" && n.kind !== "rule"), "new screens and modals"],
+    ["was", count(n => n.changed), "changed"],
+    ["new", sum("new"), "new states"]
+  ];
+  nums.forEach(x => { const d = h("div", "num " + x[0]); d.append(h("b", "", String(x[1])), h("span", "", x[2])); $("nums").append(d); });
+})();
+
+/* ---------- layout: a rectangular tree, root on the left, leaves listed top to bottom ---------- */
+const svg = $("tree");
+const topOf = n => { while (n.depth > 1) n = n.parent; return n; };
+const secOf = n => { while (n.depth > 2) n = n.parent; return n; };
+const bw = c => c > 9 ? 24 : 18;                       /* width of one count badge */
+const badgesW = n => { const a = stateCount(n, "was"), b = stateCount(n, "new"), c = showPlan ? stateCount(n, "plan") : 0; return (a ? bw(a) + 4 : 0) + (b ? bw(b) + 4 : 0) + (c ? bw(c) + 4 : 0); };
+function measure(str, cls) { const t = el("text", { class: cls, x: -9999, y: -9999 }, str); svg.append(t); const w = t.getComputedTextLength(); t.remove(); return w; }
+
+function draw() {
+  svg.replaceChildren();
+  /* what is drawn: everything, or everything but the plan */
+  const V = order.filter(n => showPlan || n.status !== "plan");
+  V.forEach(n => { n.kids = (n.children || []).filter(c => showPlan || c.status !== "plan"); });
+  const leafV = n => !n.kids.length;
+  const stage = $("stage"), avail = Math.max(940, stage.clientWidth - 32);
+  const leaves = V.filter(leafV), maxD = Math.max(...V.map(n => n.depth));
+  const rowH = 32, STUB = 24, GAP = 13, G0 = 32;         /* every node reads the same way: branch, marker, name, counts */
+  /* rows; `extra` holds the room added above a leaf row if two names would ever touch (filled in below) */
+  const extra = leaves.map(() => 0);
+  let y = 0;
+  const rows = () => {
+    y = 22;
+    leaves.forEach((n, i) => { if (i) { const a = leaves[i - 1]; y += rowH + extra[i] + (topOf(a) !== topOf(n) ? rowH * 0.8 : secOf(a) !== secOf(n) ? rowH * 0.2 : 0); } n.y = y; });
+    (function up(n) { if (leafV(n)) return n.y; const ys = n.kids.map(up); n.y = (ys[0] + ys[ys.length - 1]) / 2; return n.y; })(R.tree);
+  };
+  rows();
+  V.forEach(n => { n.lw = measure(n.label, "lbl" + (leafV(n) ? "" : " branch")); n.bwid = badgesW(n); });
+  const wide = avail >= 1160, BR = wide ? 250 : 0;       /* room for the clade brackets on the right */
+  const noName = n => n.depth === 1 && wide;             /* the top groups are named by their brackets instead */
+  const textW = n => noName(n) ? 0 : GAP + n.lw + (n.bwid ? 6 + n.bwid : 0);   /* from the marker's centre to the end of name and counts */
+  /* columns: xs[d] is where a node of depth d forks into its children; each column fits the longest branch name in it */
+  const need = [G0 + textW(R.tree) + 14];
+  for (let d = 1; d <= maxD; d++) { const ns = V.filter(n => n.depth === d && !leafV(n)); need[d] = ns.length ? STUB + Math.max(...ns.map(textW)) + 14 : 0; }
+  const cols = k => { const xs = [need[0]]; for (let d = 1; d <= maxD; d++) xs[d] = xs[d - 1] + need[d] * k; return xs; };
+  const gxOf = (n, xs) => n.depth === 0 ? G0 : xs[n.depth - 1] + STUB;
+  const rightOf = xs => Math.max(...V.map(n => gxOf(n, xs) + textW(n)));
+  let xs = cols(1); const spare = avail - BR - rightOf(xs) - 8;
+  if (spare > 0 && xs[maxD] > xs[0]) xs = cols(Math.min(1.5, 1 + spare / (xs[maxD] - xs[0])));
+  V.forEach(n => { n.gx = gxOf(n, xs); n.fx = xs[n.depth]; });
+  /* safety net: if two names still touch, push the lower rows down a little and lay out again */
+  const firstLeaf = n => { while (!leafV(n)) n = n.kids[0]; return leaves.indexOf(n); };
+  const box = n => noName(n) ? null : { n, x1: n.gx - 9, x2: n.gx + textW(n), y1: n.y - 9, y2: n.y + 9 };
+  for (let pass = 0; pass < 60; pass++) {
+    const bs = V.map(box).filter(Boolean); let hit = null;
+    for (let a = 0; a < bs.length && !hit; a++) for (let b = a + 1; b < bs.length; b++)
+      if (Math.min(bs[a].x2, bs[b].x2) - Math.max(bs[a].x1, bs[b].x1) > 0 && Math.min(bs[a].y2, bs[b].y2) - Math.max(bs[a].y1, bs[b].y1) > 0) { hit = [bs[a], bs[b]]; break; }
+    if (!hit) break;
+    const [a, b] = hit, lower = (a.y1 + a.y2 >= b.y1 + b.y2) ? a : b, upper = lower === a ? b : a;
+    extra[Math.max(1, firstLeaf(lower.n))] += upper.y2 - lower.y1 + 2;
+    rows();
+  }
+  const H = y + 26;
+  const right = rightOf(xs), Wd = Math.max(avail, right + BR + 8);
+  svg.setAttribute("width", Wd); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${Wd} ${H}`);
+
+  const gEdges = el("g", {}), gNodes = el("g", {}), gBr = el("g", { "aria-hidden": "true" });
+  svg.append(gEdges, gBr, gNodes);
+  const ecls = n => "edge " + n.status + (n.changed ? " changed" : "");
+  /* down (or up) the trunk, a rounded corner, then across to the marker */
+  const elbow = (x1, y1, x2, y2) => { const dy = y2 - y1, r = Math.min(9, Math.abs(dy), x2 - x1 - 6); if (r < 1) return `M${x1} ${y1}H${x2}`; const s = dy > 0 ? 1 : -1; return `M${x1} ${y1}V${y2 - s * r}Q${x1} ${y2} ${x1 + r} ${y2}H${x2}`; };
+  /* branches: from the parent's fork down (or up) to the row, then across to the marker; quiet colours first so green stays on top */
+  [["plan", 0], ["was", 0], ["was", 1], ["gone", 0], ["new", 0]].forEach(([st, ch]) => V.forEach(n => {
+    if (n.status !== st || !!n.changed !== !!ch) return;
+    if (n.parent) gEdges.append(el("path", { class: ecls(n), d: elbow(n.parent.fx, n.parent.y, n.gx, n.y) }));
+    if (!leafV(n)) gEdges.append(el("path", { class: ecls(n), d: `M${n.gx + (noName(n) ? 0 : textW(n) + 5)} ${n.y}H${n.fx}` }));   /* after the name, on to the fork */
+  }));
+
+  const badge = (g, x, cy, c, cls) => {
+    const w = bw(c);
+    const tint = Math.min(c, 10) / 100;                 /* the fill shows how much changed: 1 state = 1%, 10 or more = 10% */
+    const k = cls === "plan" ? 8.4 : 9, o = cls === "plan" ? {} : { style: "fill:color-mix(in srgb,var(--" + cls + ") " + Math.round(tint * 100) + "%,var(--paper))" };   /* planned: a dashed ring, no fill; others: an opaque mix, not transparency */
+    g.append(c > 9 ? el("rect", Object.assign({ class: "cnt " + cls, x: x + 9 - k, y: cy - k, width: w - 18 + 2 * k, height: 2 * k, rx: k }, o)) : el("circle", Object.assign({ class: "cnt " + cls, cx: x + 9, cy: cy, r: k }, o)));
+    g.append(el("text", { class: "cntt " + cls, x: x + w / 2, y: cy + 3.7, "text-anchor": "middle" }, String(c)));
+    return x + w + 4;
+  };
+  V.forEach(n => {
+    const leaf = leafV(n), size = n.depth === 0 ? 7 : 5.5;
+    const sw = stateCount(n, "was"), sn = stateCount(n, "new"), sp = showPlan ? stateCount(n, "plan") : 0;
+    const g = el("g", { class: "node " + n.status + (n.changed ? " changed" : "") + (n.prio ? " " + n.prio : ""), tabindex: 0, role: "button", "data-id": n.id,
+      "aria-label": n.label + ". " + STATUS[n.status] + (n.prio ? ", " + PRIO[n.prio].toLowerCase() : "") + (n.changed ? ", змінено" : "") + ". Станів: було " + sw + ", нових " + sn + (sp ? ", у планах " + sp : "") });
+    const hidden = noName(n), lx = n.gx + GAP, ly = n.y;
+    const hit = hidden ? [n.gx - 12, n.y - 12, 24, 24] : [n.gx - 11, n.y - rowH / 2 + 2, textW(n) + 17, rowH - 4];
+    g.append(el("rect", { class: "hit", x: hit[0], y: hit[1], width: hit[2], height: hit[3], rx: 4 }));
+    if (n.parent) g.append(el("path", { class: ecls(n), d: `M${n.gx - 12} ${n.y}H${n.gx}`, "pointer-events": "none" }));   /* keeps the branch visible over the hover plate */
+    /* square = screen, circle = modal or menu, small circle = tab or section, diamond = shared rule */
+    g.append((n.kind === "modal" || n.kind === "part") ? el("circle", { class: n.kind === "part" ? "glyph sm" : "glyph", cx: n.gx, cy: n.y, r: n.kind === "part" ? 2.5 : size })
+      : (n.kind === "rule" || n.kind === "decision" || n.kind === "task") ? el("path", { class: "glyph", d: `M${n.gx} ${n.y - size - 1.5}L${n.gx + size + 1.5} ${n.y}L${n.gx} ${n.y + size + 1.5}L${n.gx - size - 1.5} ${n.y}Z` })
+      : el("rect", { class: "glyph", x: n.gx - size, y: n.y - size, width: size * 2, height: size * 2 }));
+    if (!hidden) {
+      g.append(el("text", { class: "lbl" + (leaf ? "" : " branch"), x: lx, y: ly, dy: "0.35em" }, n.label));
+      if (n.depth > 0) { let bx = lx + n.lw + 6; if (sw) bx = badge(g, bx, ly, sw, "was"); if (sn) bx = badge(g, bx, ly, sn, "new"); if (sp) badge(g, bx, ly, sp, "plan"); }
+    }
+    gNodes.append(g);
+  });
+  /* clade brackets, as on a phylogenetic plate */
+  if (wide) R.tree.kids.forEach(c => {
+    const ls = leaves.filter(n => topOf(n) === c), y1 = ls[0].y - rowH * 0.42, y2 = ls[ls.length - 1].y + rowH * 0.42, bx = right + 26;
+    gBr.append(el("path", { class: "bracket", d: `M${bx - 9} ${y1}H${bx}V${y2}H${bx - 9}` }));
+    gBr.append(el("text", { class: "clade", x: bx + 14, y: (y1 + y2) / 2, dy: "0.35em" }, c.label));
+  });
+  if (current) { const g = svg.querySelector(`[data-id="${current.id}"]`); if (g) g.classList.add("on"); }
+}
+
+/* ---------- hover: a card with the names of the states ---------- */
+const tip = $("tip"), RANK = { was: 0, new: 1, plan: 2 };
+function showTip(n, ev) {
+  const st = (n.states || []).filter(s => showPlan || s[1] !== "plan"), sw = stateCount(n, "was"), sn = stateCount(n, "new"), sp = showPlan ? stateCount(n, "plan") : 0;
+  tip.replaceChildren();
+  tip.append(h("h3", "", n.label));
+  tip.append(h("div", "meta", KIND[n.kind] + " · " + STATUS[n.status].toLowerCase() + (n.prio ? " · " + PRIO[n.prio].toLowerCase() : "") + (n.src ? " · " + SRC[n.src].toLowerCase() : "") + (n.changed ? " · змінено" : n.status === "was" ? " · без змін" : "") + (n.when ? " · " + n.when : "")));
+  if (st.length) {
+    const ul = h("ul");
+    st.slice().sort((a, b) => RANK[a[1]] - RANK[b[1]]).slice(0, 10).forEach(s => ul.append(stateLine(s)));
+    tip.append(ul);
+    if (st.length > 10) tip.append(h("div", "more", "і ще " + (st.length - 10)));
+    tip.append(h("div", "cta", n.status === "plan" ? "Заплановано станів: " + sp + ". Натисніть, щоб побачити, що треба зробити." : "Станів: " + sw + " було, " + sn + " нових" + (sp ? ", " + sp + " у планах" : "") + ". Натисніть, щоб відкрити скріни."));
+  } else tip.append(h("div", "cta", n.note || "Натисніть, щоб відкрити."));
+  tip.style.display = "block";
+  const r = tip.getBoundingClientRect(), pad = 14;
+  let x = ev.clientX + 18, y = ev.clientY + 18;
+  if (x + r.width > innerWidth - pad) x = ev.clientX - r.width - 18;
+  if (y + r.height > innerHeight - pad) y = Math.max(pad, innerHeight - r.height - pad);
+  tip.style.left = Math.max(pad, x) + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+/* a state reads "what · which variant"; the part before the dot is quieter, and A/B design variants get a chip */
+function stateLine(s) {
+  const li = h("li"), i = s[0].indexOf(" · "), t = h("span");
+  if (i > 0) { const a = h("span", "", s[0].slice(0, i) + " · "); a.style.color = "var(--ink-2)"; t.append(a, s[0].slice(i + 3)); } else t.textContent = s[0];
+  li.append(h("span", "dot " + s[1]), t);
+  if (s[2] === "ab") li.append(h("span", "ab", "A/B"));
+  if (s[1] === "plan") { li.append(h("span", "ab", PRIO[s[2]])); if (s[3] === "idea" || s[3] === "decision") li.append(h("span", "ab", s[3] === "idea" ? "пропозиція" : "рішення")); }
+  return li;
+}
+svg.addEventListener("pointerover", ev => { const g = ev.target.closest(".node"); if (!g || ev.pointerType === "touch") return; showTip(byId[g.dataset.id], ev); });
+svg.addEventListener("pointermove", ev => { const g = ev.target.closest(".node"); if (g && tip.style.display === "block" && ev.pointerType !== "touch") showTip(byId[g.dataset.id], ev); });
+svg.addEventListener("pointerout", ev => { const g = ev.target.closest(".node"); if (g && !g.contains(ev.relatedTarget)) hideTip(); });
+
+/* ---------- drawer ---------- */
+let current = null, gallery = [], gi = 0;
+function dot(s) { return h("span", "dot " + s); }
+function chev() { const v = el("svg", { class: "chev", viewBox: "0 0 12 12", "aria-hidden": "true" }); v.append(el("path", { d: "M4.5 2.5 8 6l-3.5 3.5", fill: "none", stroke: "currentColor", "stroke-width": 1.6, "stroke-linecap": "round", "stroke-linejoin": "round" })); return v; }
+function openNode(id, fromHash) {
+  const n = byId[id]; if (!n) return;
+  current = n; hideTip();
+  document.querySelectorAll(".node.on").forEach(x => x.classList.remove("on"));
+  const g = svg.querySelector(`[data-id="${id}"]`); if (g) g.classList.add("on");
+  const path = []; for (let p = n.parent; p; p = p.parent) path.unshift(p.label);
+  $("dcrumbs").textContent = path.join(" › ");
+  $("dtitle").textContent = n.label;
+  const b = $("dbadges"); b.replaceChildren();
+  b.append(h("span", "badge " + (n.status === "was" && !n.changed ? "" : n.status), STATUS[n.status]));
+  if (n.prio) b.append(h("span", "badge", PRIO[n.prio]));
+  if (n.src) b.append(h("span", "badge", SRC[n.src]));
+  if (n.changed) b.append(h("span", "badge was", "Змінено")); else if (n.status === "was") b.append(h("span", "badge", "Без змін"));
+  b.append(h("span", "badge", KIND[n.kind]));
+  if (n.when) b.append(h("span", "badge", n.when));
+  const body = $("dbody"); body.replaceChildren();
+  if (n.note) { const s = h("section"); s.append(h("p", "", n.note)); body.append(s); }
+  if (n.changes && n.changes.length) {
+    const s = h("section"); s.append(h("h3", "", n.status === "plan" ? (n.kind === "decision" ? "Що треба вирішити" : "Що треба зробити") : n.status === "new" ? "Що додано" : n.status === "gone" ? "Що сталось" : "Що змінилось"));
+    const ul = h("ul", "changes"); n.changes.forEach(c => ul.append(h("li", "", c))); s.append(ul); body.append(s);
+  }
+  if (n.verify) { const s = h("section"); s.append(h("p", "verify", "Не перевірено: " + n.verify)); body.append(s); }
+  if (n.states && n.states.length) {
+    const s = h("section"); s.append(h("h3", "", "Стани"));
+    const wrap = h("div", "states");
+    [["was", "Були на 11.12"], ["new", "Нові"]].concat(showPlan ? [["plan", "У планах"]] : []).forEach(k => {
+      const list = n.states.filter(x => x[1] === k[0]); if (!list.length) return;
+      const col = h("div"), cap = h("div", "cap"); cap.append(dot(k[0]), h("span", "", k[1] + " · " + list.length)); col.append(cap);
+      const ul = h("ul"); list.forEach(x => ul.append(stateLine(x))); col.append(ul); wrap.append(col);
+    });
+    s.append(wrap);
+    if (n.states.some(x => x[2] === "ab")) s.append(h("p", "abnote", "A/B — два варіанти дизайну того самого місця; фінальний ще не обрано."));
+    body.append(s);
+  }
+  gallery = (n.shots || []).map(x => ({ src: "img/" + x[0] + ".jpg", when: x[1], cap: x[2] }));
+  gallery = gallery.filter(x => x.when === "platform").concat(gallery.filter(x => x.when !== "platform"));   /* the platform comes first */
+  if (gallery.length) {
+    const s = h("section"); const hasB = gallery.some(x => x.when === "before"), hasP = gallery.some(x => x.when === "platform");
+    s.append(h("h3", "", gallery.every(x => x.when === "platform") ? "Як це на платформі" : hasB && hasP ? "Платформа, було і стало" : hasB ? "Було і стало" : hasP ? "Платформа і прототип" : "Як виглядає"));
+    const wrap = h("div", "shots");
+    gallery.forEach((x, i) => {
+      const f = h("figure", "shot"), btn = h("button"); btn.type = "button"; btn.setAttribute("aria-label", "Збільшити: " + x.cap);
+      const im = new Image(); im.loading = "lazy"; im.alt = x.cap; im.src = x.src; btn.append(im); btn.addEventListener("click", () => openBox(i));
+      const cap = h("figcaption"); cap.append(h("span", "tag " + x.when, TAG[x.when]), h("span", "cap", x.cap));
+      if ((x.when === "after" || x.when === "now") && GO[n.id]) { const go = h("button", "go", "Відкрити в прототипі"); go.type = "button"; go.addEventListener("click", () => openProto(n)); cap.append(go); }
+      f.append(btn, cap); wrap.append(f);
+    });
+    s.append(wrap); body.append(s);
+  }
+  if (n.platformNote) { const s = h("section"); s.append(h("p", "verify", n.platformNote)); body.append(s); }
+  if (n.children && n.children.some(c => showPlan || c.status !== "plan")) {
+    const s = h("section"); s.append(h("h3", "", "Далі по гілці"));
+    const wrap = h("div", "kids");
+    n.children.filter(c => showPlan || c.status !== "plan").forEach(c => { const k = h("button", "kid"); k.type = "button"; k.append(dot(c.status === "new" ? "new" : c.status === "plan" ? "plan" : c.status === "gone" ? "gone" : c.changed ? "was" : "same"), h("span", "", c.label), chev()); k.addEventListener("click", () => openNode(c.id)); wrap.append(k); });
+    s.append(wrap); body.append(s);
+  }
+  document.body.classList.add("open"); body.scrollTop = 0;
+  if (!fromHash) { try { location.hash = id; } catch (e) {} }
+  $("dclose").focus({ preventScroll: true });
+}
+function closeDrawer() {
+  if (!document.body.classList.contains("open")) return;
+  document.body.classList.remove("open");
+  document.querySelectorAll(".node.on").forEach(x => x.classList.remove("on"));
+  const id = current && current.id; current = null;
+  try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  const g = id && svg.querySelector(`[data-id="${id}"]`); if (g) g.focus({ preventScroll: true });
+}
+svg.addEventListener("click", ev => { const g = ev.target.closest(".node"); if (g) openNode(g.dataset.id); });
+svg.addEventListener("keydown", ev => { if (ev.key !== "Enter" && ev.key !== " ") return; const g = ev.target.closest(".node"); if (g) { ev.preventDefault(); openNode(g.dataset.id); } });
+$("dclose").addEventListener("click", closeDrawer);
+$("scrim").addEventListener("click", closeDrawer);
+
+/* ---------- "About this report": the week in short, what is still in progress, how to read the tree ---------- */
+function closeIntro() { $("intro").classList.remove("on"); try { localStorage.setItem("wt-intro-seen-1", "1"); } catch (e) {} }
+function openIntro() { const m = $("intro"); if (!m.firstChild) return; m.classList.add("on"); const c = m.querySelector(".x"); if (c) c.focus(); }
+(function () {
+  const I = window.INTRO, m = $("intro"); if (!I) { $("introOpen").remove(); return; }
+  const card = h("div", "intro"), head = h("div", "intro-h"), ht = h("div"); ht.style.flex = "1";
+  const t = h("h2", "", I.title); t.id = "introT"; ht.append(t, h("p", "", I.lead));
+  const x = h("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", "Закрити"); x.addEventListener("click", closeIntro);
+  head.append(ht, x);
+  const body = h("div", "intro-b");
+  I.groups.forEach(g => {
+    const sec = h("section"), list = h("div", "intro-list"); sec.append(h("h3", "", g.title));
+    g.items.forEach(it => {
+      const box = h("div", "intro-item"), chips = h("div", "kids"); box.append(h("b", "", it.t), h("p", "", it.d));
+      (it.nodes || []).map(id => byId[id]).filter(Boolean).forEach(n => { const k = h("button", "kid"); k.type = "button";
+        k.append(dot(n.status === "new" ? "new" : n.status === "plan" ? "plan" : n.status === "gone" ? "gone" : n.changed ? "was" : "same"), h("span", "", n.label), chev());
+        k.addEventListener("click", () => { closeIntro(); if (n.status === "plan" && !showPlan) setPlan(true); openNode(n.id); }); chips.append(k); });
+      box.append(chips); list.append(box);
+    });
+    sec.append(list); body.append(sec);
+  });
+  const how = h("section"), ul = h("ul", "intro-how"); how.append(h("h3", "", I.howTitle)); I.how.forEach(l => ul.append(h("li", "", l))); how.append(ul); body.append(how);
+  const foot = h("div", "intro-f"), go = h("button", "", I.cta); go.type = "button"; go.addEventListener("click", closeIntro); foot.append(go);
+  card.append(head, body, foot); m.append(card);
+  m.addEventListener("click", ev => { if (ev.target === m) closeIntro(); });
+  $("introOpen").addEventListener("click", openIntro);
+})();
+
+/* ---------- "Open in prototype": the build shipped beside this page, opened at the node's screen ---------- */
+/* config.js says where the prototype is: "proto/index.html" beside the report, "../index.html" in the prototype repo.
+   Opened from the prototype itself (?embed=1 in an overlay), the tree does not load a second copy: it asks the prototype to go there. */
+const PROTO = (window.TREE_CONFIG && window.TREE_CONFIG.proto) || "proto/index.html";
+const EMBED = window.parent !== window && /[?&]embed=1(&|$)/.test(location.search);
+function tellHost(msg) { try { window.parent.postMessage(msg, "*"); } catch (e) {} }
+function openProto(n) {
+  if (EMBED) { tellHost({ type: "ep-tree-go", route: GO[n.id] }); return; }
+  const p = $("proto"); closeProto(); closeBox();
+  const f = document.createElement("iframe"); f.title = "Прототип: " + n.label; f.src = PROTO + "#go-" + GO[n.id];
+  $("ptitle").textContent = n.label; p.append(f); p.classList.add("on"); $("pback").focus();
+}
+function closeProto() { const p = $("proto"), f = p.querySelector("iframe"); if (f) f.remove(); p.classList.remove("on"); }
+$("pback").addEventListener("click", closeProto);
+
+/* ---------- lightbox ---------- */
+function openBox(i) {
+  gi = i; const x = gallery[gi]; if (!x) return;
+  $("bimg").src = x.src; $("bimg").alt = x.cap;
+  const c = $("bcap"); c.replaceChildren(h("span", "tag " + x.when, TAG[x.when]), h("span", "", x.cap + " · " + (gi + 1) + " з " + gallery.length));
+  $("box").classList.add("on"); $("bclose").focus();
+}
+function closeBox() { $("box").classList.remove("on"); }
+$("bprev").addEventListener("click", () => openBox((gi - 1 + gallery.length) % gallery.length));
+$("bnext").addEventListener("click", () => openBox((gi + 1) % gallery.length));
+$("bclose").addEventListener("click", closeBox);
+$("box").addEventListener("click", ev => { if (ev.target.id === "box" || ev.target.classList.contains("img")) closeBox(); });
+addEventListener("keydown", ev => {
+  if ($("intro").classList.contains("on")) { if (ev.key === "Escape") closeIntro(); return; }
+  if ($("proto").classList.contains("on")) { if (ev.key === "Escape") closeProto(); return; }
+  if ($("box").classList.contains("on")) {
+    if (ev.key === "Escape") closeBox(); else if (ev.key === "ArrowLeft") $("bprev").click(); else if (ev.key === "ArrowRight") $("bnext").click();
+  } else if (ev.key === "Escape") { if (EMBED && !current) tellHost({ type: "ep-tree-close" }); else closeDrawer(); }
+});
+
+/* ---------- decisions and work blocks: not part of the tree ---------- */
+(function () {
+  const P = window.PLAN, box = $("side"); if (!P || !SIDE.length) { box.remove(); return; }
+  box.setAttribute("aria-label", P.sideTitle);
+  box.append(h("h2", "", P.sideTitle), h("p", "lead", P.sideNote));
+  const cols = h("div", "side-cols");
+  SIDE.forEach(g => {
+    const c = h("div"), ul = h("ul"); if (SIDE.length > 1) c.append(h("h3", "", g.label + " · " + g.items.length));
+    g.items.forEach(it => { const li = h("li"), b = h("button", "side-item " + it.prio); b.type = "button"; b.dataset.side = it.id;
+      b.append(h("span", "ab", PRIO[it.prio]), h("b", "", it.label), h("span", "n", it.note)); b.addEventListener("click", () => openNode(it.id)); li.append(b); ul.append(li); });
+    c.append(ul); cols.append(c);
+  });
+  box.append(cols);
+})();
+
+/* ---------- the plan can be hidden to read the week on its own ---------- */
+const tg = $("planToggle");
+function setPlan(on) {
+  showPlan = on; document.body.classList.toggle("noplan", !on);
+  if (tg) { tg.setAttribute("aria-pressed", String(on)); tg.textContent = on ? "Hide plan" : "Show plan"; }
+  if (!on && current && current.status === "plan") closeDrawer();
+  draw(); if (current) openNode(current.id, true);
+}
+if (tg) { tg.addEventListener("click", () => setPlan(!showPlan)); tg.textContent = "Hide plan"; }
+
+/* ---------- draw now, again when the web fonts arrive (text is measured), and on resize ---------- */
+draw();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
+
+/* ---------- a node can be linked: #node-id ---------- */
+function fromHash() { const id = decodeURIComponent(location.hash.slice(1)); if (id && byId[id]) openNode(id, true); else if (!id) closeDrawer(); }
+addEventListener("hashchange", fromHash); fromHash();
+(function () { let seen = false; try { seen = !!localStorage.getItem("wt-intro-seen-1"); } catch (e) {} if (!seen && !location.hash) openIntro(); })();
+
+/* ---------- Markdown export gets the whole tree as rows ---------- */
+addEventListener("claude:export", e => {
+  try {
+    const side = []; SIDE.forEach(g => g.items.forEach(it => side.push(it)));
+    e.detail.setRows("#tree", order.filter(n => n.depth > 0).concat(side).map(n => {
+      const path = []; for (let p = n.parent; p && p.depth !== 0; p = p.parent) path.unshift(p.label);
+      return { "Гілка": path.join(" › "), "Вузол": n.label, "Тип": KIND[n.kind], "Статус": STATUS[n.status] + (n.prio ? ", " + PRIO[n.prio].toLowerCase() : "") + (n.changed ? ", змінено" : ""), "Джерело": n.src ? SRC[n.src] : "", "Коли": n.when || "",
+        "Стани були": (n.states || []).filter(s => s[1] === "was").map(s => s[0]).join("; "), "Стани нові": (n.states || []).filter(s => s[1] === "new").map(s => s[0]).join("; "), "Стани в планах": (n.states || []).filter(s => s[1] === "plan").map(s => s[0] + " (" + PRIO[s[2]].toLowerCase() + ")").join("; "),
+        "Зміни": (n.changes || [n.note || ""]).join(" ") };
+    }));
+  } catch (err) {}
+});
+</script>
+</body>
+</html>
