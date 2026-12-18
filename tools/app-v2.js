@@ -4088,3 +4088,60 @@ var credEditRowL=credEditRow;credEditRow=function(r){var h=credEditRowL(r);retur
 var overviewHNoConn=overviewH;overviewH=function(r){var h=overviewHNoConn(r);if(S.ent!=="device"||!h)return h;var i,n=0;
   while((i=h.indexOf('<div class="epd-sec eph-conn">'))>=0&&n++<4){var e=blockEnd(h,i);if(e<0)break;h=h.slice(0,i)+h.slice(e)}return h};
 function legacyConnFix(){if(S.ent!=="device")return;$$(":is(#egDrawer,#epPage) :is(.epd-sec.eph-conn,.eph-cbar-row,.eph-cbar)").forEach(function(x){x.remove()})}
+
+
+/* ===== 18.12 review ===== */
+/* Import device: the same horizontal stepper and one footer row as the other wizards, three steps. Creating is a loading state of the dialog
+   and the result replaces the body — no "Creating new entities" and "Done" steps. Fields in "Select columns type" are the regular outlined ones.
+   Deliberate difference from the platform, where this dialog has a vertical stepper with five steps. */
+var AWIMPL=["Select a file","Import configuration","Select columns type"];
+function awImp(){var s=AW.step,f=AW.f,L=AWIMPL,l=AW.loading,r=AW.res,h="",foot="";
+  if(r){h='<div class="ep-awres2" role="status">'+(r.created?'<div class="ln ok">'+mi("check_circle")+'<span>'+r.created+' new entities were successfully created.</span></div>':'')+
+      (r.updated?'<div class="ln ok">'+mi("check_circle")+'<span>'+r.updated+' entities were successfully updated.</span></div>':'')+
+      (r.errors?'<div class="ln err">'+mi("error")+'<span>There was an error creating '+r.errors+' entities.</span></div>':'')+
+      (r.list&&r.list.length?'<details class="ep-awdet"><summary>Details</summary><pre>'+r.list.map(awEsc).join("\n")+'</pre></details>':'')+'</div>';
+    foot='<span class="flex-1"></span>'+awB("Close","ok","pri")}
+  else{
+    if(s===0)h='<div class="ep-awfile'+(f.file?" has":"")+'"><div class="t"><span>Device file<b class="eph-req" aria-hidden="true">*</b></span>'+(f.file?awIc("fileclear","file","close","Clear"):"")+'</div><div class="drop" data-aw="file" title="Prototype: picks the sample file devices.csv">'+
+        (f.file?'<span class="fname">'+mi("insert_drive_file")+f.file+'</span>':'<span>Drag and drop a CSV file or</span>'+awB("Browse file","file","txtp"))+'</div><div class="fn">'+(f.file?f.file:"No file selected")+'</div></div>';
+    if(s===1)h=awSel("delim","CSV delimiter*",[[",",","],[";",";"],["|","|"],["\t","Tab"]])+'<div class="ep-awcbs">'+awCb("isHeader","First line contains column names")+awCb("isUpdate","Update attributes/telemetry")+'</div>';
+    if(s===2){var ex=f.isHeader?AWCSV.rows[0]:AWCSV.head;h='<div class="ep-awtblw"><table class="ep-awtbl ep-awtbl2"><thead><tr><th>#</th><th>Example value data</th><th>Column type</th><th>Attribute/telemetry key</th></tr></thead><tbody>'+f.cols.map(function(col,i){var key=/attribute|Time series/.test(col.t);
+        return '<tr><td>'+(i+1)+'</td><td>'+awEsc(ex[i])+'</td><td><select data-awcol="'+i+'" aria-label="Column type, column '+(i+1)+'">'+AWCOLT.map(function(t){return '<option'+(t===col.t?" selected":"")+'>'+t+'</option>'}).join("")+'</select></td><td>'+(key?'<input data-awcolk="'+i+'" value="'+awEsc(col.k)+'" placeholder="e.g. serialNumber" spellcheck="false" autocomplete="off" aria-label="Attribute/telemetry key, column '+(i+1)+'">':'')+'</td></tr>'}).join("")+'</tbody></table></div>'}
+    foot=(s>0?awB("Back","back","str",l):"")+'<span class="flex-1"></span>'+awB("Cancel","cancel","txt",l)+(s<2?awB("Next: "+L[s+1],"next","strp",l||(s===0&&!f.file)):awB("Import","next","pri",l))}
+  awShell({title:"Import device",cls:"ep-aw-imp2",help:1,loading:l,xdis:l,top:awSteps(L.map(function(x){return [x]}),r?-1:s,{lock:!!r,done:function(i){return r?true:i<s}}),body:h,foot:'<div class="ep-aw-row">'+foot+'</div>'})}
+function awImpNext(){var s=AW.step;if(AW.res||AW.loading)return;if(s===0&&!AW.f.file)return;if(s<2){AW.step=s+1;awRender();return}
+  AW.loading=1;awRender();setTimeout(function(){if(!AW||AW.kind!=="imp")return;awImpRun();AW.loading=0;AW.focus='[data-aw="ok"]';awRender();show()},1300)}
+var awGoImp=awGo;awGo=function(i){if(AW&&AW.kind==="imp"){if(AW.res||AW.loading||i===AW.step||(i>0&&!AW.f.file))return;AW.step=i;awRender();return}return awGoImp(i)};
+
+/* Connect wizard (IoT Hub): the instruction reads as numbered steps with the same green markers and the same code box as Check connectivity.
+   The texts are the platform's; only their presentation changed. */
+function awSec(n,t,inner){return '<section class="ep-awsec"><div class="ep-awsec-t"><span class="ep-sn">'+n+'</span><span>'+t+'</span></div><div class="ep-awsec-b">'+inner+'</div></section>'}
+function awCmd(code,label,lang,cls){try{epxDlgCss()}catch(e){}return '<div class="ep-awcmd'+(cls?" "+cls:"")+'">'+codeBox([0,label||"Command",code,[lang||"Shell"]],false)+'</div>'}
+function awConn(){var s=AW.step,f=AW.f,it=AW.item,L=["Prerequisites","Configuration","Provisioning","Run Script & Verify"],h="",foot="",dir="tb-"+it.n.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-board";
+  if(s===0){h=awSec(1,"Prerequisites",'<p>Before you begin, make sure you have the following:</p><ul>'+AWPI.pre.map(function(x){return '<li><b>'+x[0]+'</b> '+x[1]+'</li>'}).join("")+'</ul>')+
+      awSec(2,"Install Python 3.10+ (if needed)",'<p>If your OS ships with an older Python, install a newer version:</p>'+awCmd(AWPI.py))+
+      awSec(3,"Install Required Libraries",'<p>Install the ThingsBoard MQTT client and Adafruit Blinka libraries:</p>'+awCmd(AWPI.lib));foot=awB("Cancel","cancel","txt")+awB("Next: Configuration","next","strp")}
+  if(s===1){h='<div class="ep-awcfg">'+awF("dname","Device Name",{hint:"Name for the device in ThingsBoard"})+'<div class="ep-awpanel"><div class="ep-awpanel-t">ThingsBoard connection</div>'+awF("host","MQTT host",{ro:1,hint:"Set by the platform. The device connects to this host."})+'</div></div>';
+    foot=awB("Back","back","txt")+'<span class="flex-1"></span>'+awB("Cancel","cancel","txt")+awB("Next: Provisioning","next","strp")}
+  if(s===2){var run=AW.prov==="run",P=run?[["Device Profile",it.n,"In progress"],["Device",f.dname.trim()||it.n,"In progress"],["Dashboard",it.n+" Monitor","In progress"]]:(AW.plist||[]);
+    h='<ul class="ep-awprov" aria-live="polite">'+P.map(function(p){var st=p[2],cl=st==="Failed"?"fail":st==="In progress"?"run":st==="Unchanged"?"same":"ok";
+      return '<li class="'+cl+'">'+(cl==="run"?'<i class="sp"></i>':mi(cl==="fail"?"error":cl==="same"?"remove_circle_outline":"check_circle"))+'<span class="nm">'+p[0]+' — '+awEsc(p[1])+(p[3]?': '+p[3]:'')+'</span><span class="stx">'+st+'</span></li>'}).join("")+'</ul>'+
+      (AW.prov==="err"?'<div class="ep-awproverr" role="alert">'+mi("error")+'<span>Maximum allowed devices limit reached! Nothing was installed.</span></div>':'');
+    foot=awB("Back","back","txt",run)+'<span class="flex-1"></span>'+(AW.prov==="err"?awB("Close","cancel","txt")+awB("Try again","retry","pri"):awB(run?"Cancel":"Close",run?"cancel":"done","txt",run)+awB("Next: Run Script & Verify","next","strp",run))}
+  if(s===3){h='<p class="ep-awlead">Your ThingsBoard resources have been created. Now run the Python script on your '+awEsc(it.n)+' to start sending data.</p>'+
+      awSec(1,"Create the Script",'<p>SSH into your '+awEsc(it.n)+' and create a project directory:</p>'+awCmd("mkdir ~/"+dir+" && cd ~/"+dir)+'<p>Create the main.py file:</p>'+awCmd("nano main.py")+'<p>Paste the following script:</p>'+awCmd(AWPI.script.replace("$TOKEN",AW.tok).replace("$HOST",f.host),"main.py","Python","tall")+'<p>Press <b>Ctrl+O</b>, <b>Enter</b> to save, and <b>Ctrl+X</b> to exit.</p>')+
+      awSec(2,"Run the Script",awCmd("python main.py")+'<p>You should see debug output showing the MQTT connection and telemetry data being sent every 60 seconds:</p>'+awCmd("Connecting to ThingsBoard...\nConnected to ThingsBoard\n{'ip_address': '192.168.1.xxx', 'macaddress': 'aa:bb:cc:dd:ee:ff'} {'cpu_usage': 12.5, ...}","Output","Text"))+
+      awSec(3,"Verify the Device Data",'<ul><li>Open the <b>'+awEsc(it.n)+'</b> dashboard in ThingsBoard.</li><li>Verify that CPU usage, RAM usage, disk usage, and other system metrics are displayed correctly.</li></ul>')+
+      awSec(4,"Run as a Background Service (Optional)",'<p>To keep the script running after you close the SSH session:</p>'+awCmd("nohup python main.py > /dev/null 2>&1 &"))+
+      '<div class="ep-awts"><div class="ep-awts-t">'+mi("help_outline")+'<span>Troubleshooting</span></div><ul><li><b>Connection refused:</b> Ensure your device has network access and can reach your ThingsBoard server. If you are running ThingsBoard locally (e.g., on a separate PC or server in your network), you must manually change the host in <code>main.py</code>. Replace <code>localhost</code> with your server&#39;s actual IP address (e.g., <code>192.168.x.x</code>). Test with <code>ping &lt;thingsboard-local-ip-address&gt;</code>.</li><li><b>No data in ThingsBoard:</b> Check the script console output for authentication or connection errors. Verify the access token is correct.</li><li><b>pip3 install fails:</b> Try <code>pip3 install --user tb-mqtt-client</code> or use a virtual environment.</li><li><b>Permission errors on /proc/stat:</b> Run the script with <code>sudo python3 main.py</code> if system metrics fail to read.</li></ul></div>';
+    foot=awB("Back","back","txt")+'<span class="flex-1"></span>'+awB("Close","done","txt")+awB("Open Dashboard","dash","pri")}
+  awShell({title:'Connect "'+awEsc(it.n)+'"',cls:"ep-aw-conn",x:AW.prov==="ok"?"done":"cancel",xdis:AW.prov==="run",top:awSteps(L.map(function(l){return [l]}),s,{bottom:1,icon:"done",lock:1,done:function(i){return i<s}}),body:'<div class="ep-awdoc">'+h+'</div>',foot:'<div class="ep-aw-row">'+(/flex-1/.test(foot)?"":'<span class="flex-1"></span>')+foot+'</div>'})}
+
+/* Overview with nothing pinned: no button and no dialog — a small picture of the row control that does the pinning, and the hint can be closed for good. */
+function pinEmptyHtml(){return '<div class="eph-pinempty eph-pinhint"><div class="eph-pinill" aria-hidden="true">'+[0,1,0].map(function(on){return '<div class="r'+(on?" on":"")+'"><i class="b1"></i><i class="b2"></i><span class="flex-1"></span>'+(on?'<span class="pb">'+mi("star")+'</span>':'')+mi("more_vert")+'</div>'}).join("")+'</div>'+
+  '<div class="t"><b>Pin keys to see them here</b><span>In <a class="ep-link" data-pingo="Latest telemetry" href="#">Latest telemetry</a> or <a class="ep-link" data-pingo="Attributes" href="#">Attributes</a>, point at a row and press the pin. Pinned keys show on Overview with the latest value and history.</span></div>'+
+  '<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-pinx" data-pinhide title="Hide this hint" aria-label="Hide this hint">'+mi("close")+'</button></div>'}
+var pinEmptyFixHint=pinEmptyFix;pinEmptyFix=function(){if(S.pinHintOff){$$(".eph-pinemptysec").forEach(function(x){x.remove()});return}return pinEmptyFixHint.apply(this,arguments)};
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var b;
+  if(t.closest("[data-pinhide]")){ev.preventDefault();ev.stopPropagation();S.pinHintOff=1;save();pinEmptyFix();return}
+  if((b=t.closest("[data-pingo]"))){ev.preventDefault();ev.stopPropagation();var sc=b.closest("#egDrawer,#epPage"),tb=sc&&sc.querySelector('[data-gtab="'+b.getAttribute("data-pingo")+'"]');if(tb)tb.click()}},true);

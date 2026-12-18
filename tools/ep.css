@@ -4691,3 +4691,57 @@ html body .tb-root .eph-fopen{margin:-4px -6px -4px auto!important;opacity:0;tra
 html body .tb-root .epd-row:hover>.epd-v>.eph-fopen,html body .tb-root .eph-fopen:focus-visible{opacity:1}
 html body .tb-root .epd-v:has(>.eph-fopen){display:flex;align-items:center;gap:6px}
 html body .tb-root .epd-row:has(>.epd-v>.eph-fopen):hover{background:rgba(0,0,0,.025)}
+
+
+/* ===== 18.12 review ===== */
+/* Import device: body and result like the other wizards */
+.ep-dlg.ep-aw-imp2{width:min(760px,calc(100vw - 48px))}
+.ep-aw-imp2 .ep-aw-body{padding:16px 20px 20px!important;min-height:220px}
+.ep-aw-imp2 .ep-awcbs{margin-top:4px}
+/* "Select columns type": regular outlined fields instead of underlined ones */
+.ep-aw .ep-awtbl2 th:first-child,.ep-aw .ep-awtbl2 td:first-child{width:32px;color:rgba(0,0,0,.54)}
+.ep-aw .ep-awtbl2 td{height:52px}
+html body .ep-aw .ep-awtbl2 select,html body .ep-aw .ep-awtbl2 input{box-sizing:border-box;width:100%;min-width:170px;height:36px;padding:0 12px;border:1px solid rgba(0,0,0,.38);border-radius:4px;background:#fff;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);outline:0}
+html body .ep-aw .ep-awtbl2 select{padding-right:32px;appearance:none;-webkit-appearance:none;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E") no-repeat right 6px center}
+html body .ep-aw .ep-awtbl2 select:hover,html body .ep-aw .ep-awtbl2 input:hover{border-color:rgba(0,0,0,.87)}
+html body .ep-aw .ep-awtbl2 select:focus-visible,html body .ep-aw .ep-awtbl2 input:focus-visible{border:2px solid #00695c;padding-left:11px}
+html body .ep-aw .ep-awtbl2 input::placeholder{color:rgba(0,0,0,.38)}
+.ep-awres2{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.ep-awres2 .ln{display:flex;align-items:center;gap:10px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-awres2 .ln .mat-icon,.ep-awres2 .ln .material-icons{flex:none;width:20px;height:20px;font-size:20px;color:rgba(0,0,0,.54)}
+.ep-awres2 .ln.ok .mat-icon,.ep-awres2 .ln.ok .material-icons{color:#198038}
+.ep-awres2 .ln.err .mat-icon,.ep-awres2 .ln.err .material-icons{color:#d12730}
+.ep-awres2 .ep-awdet{margin-left:30px}
+
+/* Connect wizard: numbered steps and the shared code box */
+.ep-aw .ep-sn{flex:none;width:24px;height:24px;border-radius:50%;background:#00695c;color:#fff;font:500 12px/24px Roboto,sans-serif;text-align:center}
+.ep-aw .ep-awdoc .ep-awlead{margin:8px 0 12px;color:rgba(0,0,0,.6)}
+.ep-aw .ep-awsec{padding:16px 0;border-top:1px solid rgba(0,0,0,.12)}
+.ep-aw .ep-awdoc>.ep-awsec:first-child{border-top:0;padding-top:8px}
+.ep-aw .ep-awsec-t{display:flex;align-items:center;gap:12px;font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-aw .ep-awsec-b{margin:8px 0 0 36px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ep-aw .ep-awdoc .ep-awsec-b>p,.ep-aw .ep-awdoc .ep-awsec-b>ul{margin:0}
+.ep-aw .ep-awdoc .ep-awsec-b li,.ep-aw .ep-awts li{line-height:24px}
+.ep-aw .ep-awcmd{min-width:0}
+html body .ep-aw .ep-awcmd .epx-var{height:auto!important;max-height:none}
+html body .ep-aw .ep-awcmd.tall .epx-var{max-height:300px;overflow:auto}
+.ep-aw .ep-awts{margin:4px 0 0;padding:12px 16px;border-radius:8px;background:#f5f6f7}
+.ep-aw .ep-awts-t{display:flex;align-items:center;gap:8px;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-aw .ep-awts-t .mat-icon,.ep-aw .ep-awts-t .material-icons{width:18px;height:18px;font-size:18px;color:rgba(0,0,0,.54)}
+.ep-aw .ep-awdoc .ep-awts ul{margin:6px 0 0}
+
+/* Overview with nothing pinned: a picture of the pin control and a hint that can be closed */
+html body .tb-root .eph-pinhint{align-items:center;gap:16px;flex-wrap:nowrap;padding:14px 12px 14px 20px}
+.eph-pinill{flex:none;width:132px;border:1px solid rgba(0,0,0,.12);border-radius:6px;overflow:hidden;background:#fff}
+.eph-pinill .r{display:flex;align-items:center;gap:6px;height:26px;padding:0 2px 0 10px;border-top:1px solid rgba(0,0,0,.08)}
+.eph-pinill .r:first-child{border-top:0}
+.eph-pinill .r.on{background:rgba(0,0,0,.05)}
+.eph-pinill i{display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.16)}
+.eph-pinill .b1{width:34px}.eph-pinill .b2{width:18px;background:rgba(0,0,0,.09)}
+html body .tb-root .eph-pinill .mat-icon,html body .tb-root .eph-pinill .material-icons{flex:none;width:16px;height:16px;font-size:16px;line-height:16px;color:rgba(0,0,0,.54)}
+.eph-pinill .pb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:rgba(0,0,0,.1)}
+html body .tb-root .eph-pinill .pb .mat-icon{width:14px;height:14px;color:#00695c}
+html body .tb-root .eph-pinhint .eph-pinx{flex:none;align-self:flex-start;width:28px!important;height:28px!important;padding:4px!important;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-pinhint .eph-pinx .mat-icon{width:20px;height:20px;font-size:20px}
+html body .tb-root .eph-pinhint .t{flex:1 1 auto}
+@media (max-width:520px){html body .tb-root .eph-pinhint{flex-wrap:wrap}}
