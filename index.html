@@ -14264,6 +14264,10 @@ function renderPage(r){EDF=S.edit==="1";var p=$("#epPage"),e=E();
     (ED()?'':tabsNav("tb-page-tabs"))+'<div class="tb-page-body ep-body">'+bodyHtml(r,true)+'</div>';
   $(".eg-pagecard").classList.toggle("ep-editing",ED())}
 
+/* 18.12 cleanup, stage 1: every post-render step registers here and runs in one pass (epSettle, at the end of this file),
+   synchronously after each render and once more after other DOM changes. It replaces twenty separate observers that each
+   waited for a frame or a timer, so what is painted after a render is already the final state. */
+var EPS=[];function epStep(f){EPS.push(f)}
 /* ================================================================
    NEW VERSIONS (research.md): A · summary + grouped tabs (panel and page) · B · two columns (page) · C · side navigation (page)
    P1 header = identity + 1–2 actions + Manage ▾ + ⋮ (Delete last, red) · P2 summary with ID + copy · P3 ≤ 7 tabs, one row,
@@ -16182,7 +16186,7 @@ function tlGroupsApply(root){(root||document).querySelectorAll(".eph-tl").forEac
     if(e.closest(".eph-tl-nav"))return;e.classList.toggle("eph-tl-hid",col)})})}
 document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".eph-tl-sub");if(!s||ev.target.closest("button"))return;ev.preventDefault();ev.stopPropagation();
   var k=S.ent+":"+(s.dataset.tlg||"");S.tlcol=S.tlcol||{};if(S.tlcol[k])delete S.tlcol[k];else S.tlcol[k]=1;save();tlGroupsApply(s.closest(".eph-tl").parentNode)},true);
-(function(){var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;try{if(document.querySelector(".eph-tl-sub:not([data-tlg])"))tlGroupsApply()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true})})();
+epStep(function(){if(document.querySelector(".eph-tl-sub:not([data-tlg])"))tlGroupsApply()});
 /* 09.12 review: the zoom strip gets a grey row title, like the other rows */
 var favCardNL=favCard;favCard=function(r){var h=favCardNL(r);if(!h||h.indexOf("eph-tl-nav")<0)return h;return h.replace(/(<div class="eph-tl-nav"[^>]*>)<span class="l"><\/span>/,'$1<span class="l eph-navl">Time range</span>')};
 
@@ -16283,7 +16287,7 @@ var stressRowsA=stressRows;stressRows=function(c,rows){return window.__noStress?
 /* 09.12 review: no "Created" row in Details (any entity); the required-field asterisk in edit mode explains itself on hover */
 function detailsTidy(){document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sec .epd-row>.epd-k").forEach(function(k){if(k.childNodes[0]&&k.childNodes[0].nodeType===3&&k.childNodes[0].textContent.trim()==="Created"&&!k.closest("table"))k.parentNode.remove()});
   document.querySelectorAll(":is(#egDrawer,#epPage) .epd-sec .epd-k>b:not([data-tip])").forEach(function(b){if(b.textContent.trim()==="*"){b.setAttribute("data-tip","Required — this field can't be empty");b.setAttribute("aria-label","Required field");b.classList.add("eph-req")}})}
-(function(){var pend=false;new MutationObserver(function(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;try{detailsTidy()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true});try{detailsTidy()}catch(e){}})();
+epStep(function(){detailsTidy()});try{detailsTidy()}catch(e){}
 /* 09.12: variant "Timeline data: Real" — what the platform can actually serve (tech engineer, 09.12):
    Connection from Inactivity-alarm episodes (no rule → "now" only, no grey columns); telemetry as a regularity strip (COUNT per bin),
    raw points only when zoomed to ≤ 2 h; attributes: one "updated" mark + manual changes from Audit logs; related devices problems first;
@@ -16582,8 +16586,8 @@ var favCardCh=favCard;favCard=function(r){var h=favCardCh(r);return S.tlm==="cha
 function tlAreas(root){$$(".eph-tl").forEach(function(t){var on=S.tlm==="chart";if(t.classList.contains("eph-tl-chart")!==on)t.classList.toggle("eph-tl-chart",on)});if(S.tlm!=="chart")return;(root||document).querySelectorAll(".eph-tl-chart .eph-tl-lane:not(.eph-tl-attr):not(.eph-tl-fleet) .pl svg polyline").forEach(function(pl){
   var pv=pl.previousElementSibling;if(pv&&pv.classList&&pv.classList.contains("eph-tl-area"))return;var P=(pl.getAttribute("points")||"").trim().split(/\s+/);if(P.length<2)return;
   var x0=P[0].split(",")[0],x1=P[P.length-1].split(",")[0],g=document.createElementNS("http://www.w3.org/2000/svg","polygon");g.setAttribute("class","eph-tl-area");var yb=28*(pl.closest(".pl").parentNode.getBoundingClientRect().bottom-pl.closest("svg").getBoundingClientRect().top)/Math.max(1,pl.closest("svg").getBoundingClientRect().height);if(!isFinite(yb)||yb<28)yb=28;g.setAttribute("points",x0+","+yb.toFixed(1)+" "+P.join(" ")+" "+x1+","+yb.toFixed(1));pl.parentNode.insertBefore(g,pl)})}
-(function(){var T=0,mo=new MutationObserver(function(){if(T)return;T=1;requestAnimationFrame(function(){T=0;tlAreas()})});
-  function arm(){mo.observe(document.body,{childList:true,subtree:true});tlAreas()}if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})})();
+epStep(function(){tlAreas()});
+if(document.readyState==="complete")tlAreas();else addEventListener("load",function(){tlAreas()},{once:true});
 if(!S.tlChDef){S.tlm="chart";S.tlChDef=1;try{save()}catch(e){}}
 /* 14.12 review: Details gets a Connectivity row — connection state, transport and credentials type, inactivity timeout; Check connectivity next to it */
 var overviewHCN=overviewH;overviewH=function(r){var h=overviewHCN(r);if(S.ent!=="device"||!r||h.indexOf('<span class="epd-k">Connectivity')>=0)return h;
@@ -17277,8 +17281,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="mkdefgo"]');if(!b)return;ev.stopPropagation();ev.preventDefault();var r=rec();E().rows.forEach(function(x){x.def=x===r?1:0});dlgClose();save();show();dlgToast("“"+r.n+"” is now the default profile")},true);
 var qactsToHeaderDef=qactsToHeader;qactsToHeader=function(){qactsToHeaderDef();try{if(S.ent!=="deviceProfile"&&S.ent!=="assetProfile")return;var r=rec();if(!r||!r.def)return;$$('[data-act="Make device profile default"],[data-act="Make asset profile default"]').forEach(function(b){if(b.closest(".eph-qacts,.eph-hqacts")){b.disabled=true;b.title="This profile is already the default";b.classList.add("mat-mdc-button-disabled")}})}catch(e){}};
 /* the header actions area is also rewritten by older timers — put the quick actions back whenever they went missing */
-(function(){try{var pend=0,mo=new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;try{var ac=document.querySelector("#epTopA");if(!ac||S.screen!=="page"||ac.querySelector(".eph-hqacts"))return;var qa=document.querySelector("#epPage .eph-qacts");if(qa&&qa.children.length)qactsToHeader()}catch(e){}})});
-  var arm=function(){var t=document.querySelector(".tb-main-toolbar");if(t)mo.observe(t,{childList:true,subtree:true})};if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true})}catch(e){}})();
+epStep(function(){var ac=document.querySelector("#epTopA");if(!ac||S.screen!=="page"||ac.querySelector(".eph-hqacts"))return;var qa=document.querySelector("#epPage .eph-qacts");if(qa&&qa.children.length)qactsToHeader()});
+
 /* 16.12 review: the "Default" chip of a profile sits in the title line, next to the name (as in the panel header) — not after the whole title block */
 var hTopBarDef=hTopBar;hTopBar=function(){hTopBarDef();try{var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)return;var cur=tools.querySelector("#egTitle .cur");if(!cur)return;
   [].slice.call(cur.querySelectorAll(".ep2-type")).forEach(function(x){x.remove()});if(V()!=="h"||S.screen!=="page")return;var chip=tools.querySelector("#epTopH>.ep2-type");if(chip)cur.appendChild(chip)}catch(e){}};
@@ -17398,7 +17402,7 @@ function connDlgTidy(){try{var dl=document.querySelector(".ep-dlg.ep-dlg-conn")|
   var st=dl.querySelector(".ep-cstate"),row=st&&st.closest(".ep-fpanel-row"),h2=dl.querySelector(".ep-dlg-head h2");
   if(st&&h2){var c=st.cloneNode(true);c.classList.add("ep-cstate-h");h2.insertAdjacentElement("afterend",c);if(row)row.remove()}
   var cfg=dl.querySelector(".ep-cfg");if(cfg)cfg.classList.add("ep-cfg-row")}catch(e){}}
-(function(){var mo=new MutationObserver(function(){connDlgTidy()});mo.observe(document.body,{childList:true})})();
+epStep(function(){connDlgTidy()});
 document.addEventListener("click",function(){setTimeout(connDlgTidy,0)},false);
 document.addEventListener("change",function(){setTimeout(connDlgTidy,0)},false);
 /* 16.12 review: device Processing — no "Edit in profile" on the row; the block header has an "Open profile" button where other blocks have Edit,
@@ -17485,7 +17489,7 @@ document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!=="
 function tlGoMark(){try{$$(".eph-tl .eph-tl-lane:is(.eph-tl-alarms,.eph-tl-dev)>.l").forEach(function(l){if(l.classList.contains("eph-tl-go"))return;var ln=l.parentElement;l.classList.add("eph-tl-go");l.setAttribute("role","link");l.setAttribute("tabindex","0");
     l.setAttribute("aria-label",(ln.matches(".eph-tl-fal")?"Open alarms: ":ln.matches(".eph-tl-alarms")?"Open alarm details: ":"Open ")+(l.getAttribute("title")||l.textContent.trim()))})}catch(e){}}
 var showTlGo=show;show=function(){var r=showTlGo.apply(this,arguments);tlGoMark();return r};setTimeout(tlGoMark,0);
-new MutationObserver(function(){tlGoMark()}).observe(document.documentElement,{childList:true,subtree:true});
+epStep(function(){tlGoMark()});
 
 /* 16.12 review: A/B "Header status" — Chip, or an animated status dot as in the Edge prototype */
 if(!S.hstDef){S.hst="chip";S.hstDef=1}
@@ -17595,12 +17599,12 @@ function tlBounds(){try{$$(".eph-tl-lane[data-pts]:not(.eph-tl-alarms)").forEach
     var yt=hi.y,yb=lo.y;if(vb&&ys.length){yt=(Math.min.apply(null,ys)-vb.y)/vb.height*100;yb=(Math.max.apply(null,ys)-vb.y)/vb.height*100}
     var mk=function(v,y,c){return '<span class="eph-tlb '+c+'" style="top:'+y.toFixed(2)+'%"><b>'+q(v)+'</b></span>'};zc.insertAdjacentHTML("beforeend",mk(hi.v,yt,"hi")+mk(lo.v,yb,"lo"))})}catch(e){}}
 var showTlB=show;show=function(){var r=showTlB.apply(this,arguments);setTimeout(tlBounds,0);return r};setTimeout(tlBounds,300);
-new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlBounds,0)}).observe(document.documentElement,{childList:true,subtree:true});
+epStep(function(){tlBounds()});
 
 /* 16.12 review: "General details" is just "Details" */
 function detailsTitle(){try{$$(".epd-sech>span:first-of-type,.eph-dsub>span:first-of-type,.ep-gdfh>span:first-of-type").forEach(function(s){if(s.childNodes.length===1&&s.textContent==="General details")s.textContent="Details"})}catch(e){}}
 var showDT=show;show=function(){var r=showDT.apply(this,arguments);detailsTitle();return r};setTimeout(detailsTitle,0);
-new MutationObserver(function(){detailsTitle()}).observe(document.documentElement,{childList:true,subtree:true});
+epStep(function(){detailsTitle()});
 /* 16.12 review: timeline groups (Telemetry, Alarms, …) no longer collapse — no chevron, no toggle, always open */
 var tlGroupsApplyNC=tlGroupsApply;tlGroupsApply=function(root){S.tlcol={};tlGroupsApplyNC(root);try{(root||document).querySelectorAll(".eph-tl-sub").forEach(function(s){s.removeAttribute("title")})}catch(e){}};
 if(S.tlcol&&Object.keys(S.tlcol).length){S.tlcol={}}
@@ -17641,7 +17645,7 @@ function tlValLeft(){try{var on=S.lval!=="right";var rt=document.querySelector("
     var h='<b class="'+bc+(tel?' vc':'')+'"'+(col?' style="--c:'+col+'"':'')+'>'+vh+'</b><small'+(warn?' class="warn"':'')+'>'+q(ago)+'</small>';if(tel)n.classList.add("eph-tlnow-vc");if(n.getAttribute("data-h")!==h){n.innerHTML=h;n.setAttribute("data-h",h)}l.classList.add("eph-tl-vleft");
     if(l.classList.contains("eph-tl-alarms")){var chip=lab.querySelector(":scope>small>.eg-tdchip"),lt2=lab.querySelector(":scope>.lt");if(chip&&lt2){var sm1=chip.parentElement;lt2.appendChild(chip);if(!sm1.textContent.trim())sm1.remove()}}})}catch(e){}}
 var showTlV=show;show=function(){var r=showTlV.apply(this,arguments);tlValLeft();setTimeout(tlValLeft,0);return r};setTimeout(tlValLeft,300);
-new MutationObserver(function(ms){if(ms.some(function(m){return [].some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(".eph-tl,.eph-tl-lane,.eph-pinwrap")||n.querySelector&&n.querySelector(".eph-tl-lane[data-pts]"))})}))setTimeout(tlValLeft,0)}).observe(document.documentElement,{childList:true,subtree:true});
+epStep(function(){tlValLeft()});
 /* 16.12 review (2): one plaque per group — all telemetry keys together, all alarms together — at the cursor moment (as the Edge charts list series) */
 function tlPlaques(tl,cx,cy){try{tl.querySelectorAll(".eph-tlplq").forEach(function(x){if(!x.classList.contains("eph-tlgp"))x.remove()});if(S.lval==="right")return;
   var axc=tl.querySelector(".eph-tl-axis .cur"),axt=axc&&axc.style.display!=="none"?axc.textContent.trim():"",cur=tl.querySelector(":scope>.eph-tl-cursor"),on=cx!=null&&!!axt&&cur&&getComputedStyle(cur).display!=="none";
@@ -17727,7 +17731,7 @@ var showAB=show;show=function(){var r=showAB.apply(this,arguments);attrBlockStyl
 function tlNoAttr(){try{$$(".eph-tl").forEach(function(tl){if(!tl.querySelector(".eph-tl-attr"))return;tl.querySelectorAll(".eph-tl-lane.eph-tl-attr").forEach(function(l){l.remove()});
   tl.querySelectorAll(".eph-tl-sub").forEach(function(s){if(/^\s*Attributes/.test(s.dataset.tlg||s.textContent.replace(/expand_more|View all|chevron_right/g,"")))s.remove()})})}catch(e){}}
 var showNA=show;show=function(){var r=showNA.apply(this,arguments);tlNoAttr();return r};
-new MutationObserver(function(){if(document.querySelector(".eph-tl .eph-tl-attr"))tlNoAttr()}).observe(document.documentElement,{childList:true,subtree:true});
+epStep(function(){if(document.querySelector(".eph-tl .eph-tl-attr"))tlNoAttr()});
 /* 16.12 review: Attributes sit under Alarms, inside the Connection & data card (after the timeline) */
 function attrUnderAlarms(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;var ac=root.querySelector(".eph-attrcard"),tl=root.querySelector(".eph-pinwrap .eph-tl");if(!ac||!tl)return;
   /* 16.12 review (2): above Telemetry — right before the timeline */
@@ -17736,7 +17740,7 @@ var showAU=show;show=function(){var r=showAU.apply(this,arguments);attrUnderAlar
 /* the time range switch rebuilds the Connection & data card — put the Attributes block back above the timeline */
 (function(){var C={};var keep=function(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;var k=sc+"|"+S.ent+"|"+S.row,ac=root.querySelector(".eph-attrcard"),tl=root.querySelector(".eph-pinwrap .eph-tl");
     if(ac){C[k]=ac.outerHTML;return}if(tl&&C[k]){var t=document.createElement("div");t.innerHTML=C[k];var n=t.firstElementChild;tl.insertAdjacentElement("beforebegin",n);try{attrBlockStyle()}catch(e){}}})}catch(e){}};
-  var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;keep()})}).observe(document.documentElement,{childList:true,subtree:true});
+  epStep(keep);
   var showKA=show;show=function(){C={};var r=showKA.apply(this,arguments);keep();return r}})();
 /* 16.12 review: the time axis sits under the Telemetry title, right above the first chart */
 function tlAxisUnder(){try{$$(".eph-tl:not(.eph-tlx)").forEach(function(tl){var ax=tl.querySelector(":scope>.eph-tl-axis"),sub=tl.querySelector(":scope>.eph-tl-sub");if(!ax||!sub)return;if(ax.previousElementSibling!==sub)sub.insertAdjacentElement("afterend",ax);tl.classList.add("eph-tl-axu");
@@ -17745,14 +17749,14 @@ function tlAxisUnder(){try{$$(".eph-tl:not(.eph-tlx)").forEach(function(tl){var 
     if(l&&!l.querySelector(".eph-axlt")){var pw=tl.closest(".eph-pinwrap"),hl=pw&&pw.querySelector(".eph-health"),lt=null;if(hl)[].forEach.call(hl.querySelectorAll(":scope>span"),function(x){var b=x.querySelector("b");if(b&&/Last telemetry/.test(x.textContent))lt=b});
       if(lt)l.insertAdjacentHTML("beforeend",'<small class="eph-axlt'+(lt.classList.contains("warn")?' warn':'')+'">Last telemetry '+q(lt.textContent)+'</small>')}sub.classList.add("eph-sub-merged")})}catch(e){}}
 var showAxU=show;show=function(){var r=showAxU.apply(this,arguments);tlAxisUnder();return r};setTimeout(tlAxisUnder,0);
-(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector(".eph-tl:not(.eph-tl-axu)>.eph-tl-axis, .eph-tl>.eph-tl-axis:first-child"))tlAxisUnder()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+epStep(function(){if(document.querySelector(".eph-tl:not(.eph-tl-axu)>.eph-tl-axis, .eph-tl>.eph-tl-axis:first-child"))tlAxisUnder()});
 /* 16.12 review: attribute cells get Edit value and Copy value buttons next to ⋮ (icon buttons in the header style: square, rounded, grey on hover).
    Edit opens the platform's attribute value panel (Value, Cancel / Update) */
 var attrValueOv=attrValue;attrValue=function(r,k){var a=attrValueOv(r,k),o=(S.attrOv||{})[(r&&r.n)+"|"+k];return o!=null?[a[0],o,0]:a};
 function attrCellBtns(){try{$$(".eph-attrcard .eph-acard").forEach(function(a){var t=a.querySelector(".t");if(!t)return;var ex=t.querySelector(".eph-acbtns");if(ex&&ex.querySelector("[data-acedit]")){var mb0=ex.querySelector(".eph-rowmore");if(mb0)t.appendChild(mb0);ex.remove()}
     var mb=t.querySelector(".eph-rowmore");if(mb)mb.classList.add("eph-acbtn")})}catch(e){}}
 var showACB=show;show=function(){var r=showACB.apply(this,arguments);attrCellBtns();return r};setTimeout(attrCellBtns,0);
-new MutationObserver(function(){if(document.querySelector(".eph-attrcard .eph-acard .t .eph-rowmore:not(.eph-acbtn),.eph-attrcard [data-acedit]"))attrCellBtns()}).observe(document.documentElement,{childList:true,subtree:true});
+epStep(function(){if(document.querySelector(".eph-attrcard .eph-acard .t .eph-rowmore:not(.eph-acbtn),.eph-attrcard [data-acedit]"))attrCellBtns()});
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var cp=t.closest("[data-accopy]");if(cp){ev.stopPropagation();ev.preventDefault();var v=(cp.closest(".eph-acard").querySelector(".v")||{}).textContent||"";v=v.trim();try{navigator.clipboard&&navigator.clipboard.writeText(v).catch(function(){})}catch(e){}dlgToast("Value copied: "+v);return}
   var ed=t.closest("[data-acedit]");if(ed){ev.stopPropagation();ev.preventDefault();acEdit(ed,ed.getAttribute("data-acedit"));return}
@@ -17784,7 +17788,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 var attrsOfDel=attrsOf;attrsOf=function(r){var a=attrsOfDel(r),D=S.attrDel||{};return a.filter(function(x){return !D[(r&&r.n)+"|"+x[0]]})};
 
 /* time range switch re-renders the lanes: re-run bounds / compact height */
-(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;setTimeout(function(){pend=0;try{tlBounds();tlNoDataH()}catch(e){}},30)}).observe(document.documentElement,{childList:true,subtree:true})})();
+epStep(function(){tlBounds();tlNoDataH()});
 /* 16.12 review: A/B "Data sections" — Lines (today) or Wide dividers: Attributes, Telemetry and Alarms are separated by the wide section divider,
    and there is no "Connection & data" title — its time range controls move into the Telemetry section's title row */
 if(!S.dsecDef){S.dsec="wide";S.dsecDef=1}
@@ -17797,7 +17801,7 @@ function dsecApply(){try{var rt=document.querySelector(".tb-root");if(!rt)return
     if(h.nextElementSibling!==tl)tl.insertAdjacentElement("beforebegin",h);
     var tt=h.querySelector(".eph-pinttl>span:first-child");if(tt&&!tt.classList.contains("eph-dsttl")){var ax=tl.querySelector(".eph-tl-axis>.l");tt.classList.add("eph-dsttl");tt.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon("Telemetry")+'</i>Telemetry</span>'+((ax&&ax.querySelector(".eph-axlt"))?ax.querySelector(".eph-axlt").outerHTML:"")}})}catch(e){}}
 var showDS=show;show=function(){var r=showDS.apply(this,arguments);dsecApply();return r};setTimeout(dsecApply,0);
-(function(){var pend=0;new MutationObserver(function(){if(pend||S.dsec!=="wide")return;pend=1;requestAnimationFrame(function(){pend=0;var w=document.querySelector(".eph-pinwrap .eph-pinh:not(:has(.eph-dsttl)), .eph-pinwrap .eph-tl-axis>.l:not(:has(.eph-axlt))");if(w)setTimeout(dsecApply,40);else dsecApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+epStep(function(){if(S.dsec==="wide")dsecApply()});
 /* 17.12 review: separate layout for a single attribute — name + updated time on the left, value on the right */
 if(!S.a1Def){S.a1="split";S.a1Def=1}
 PD_NEW.unshift("a1");
@@ -17856,7 +17860,7 @@ function detailsTop(){try{var body=document.querySelector("#egDrawer .epd-body")
     d.insertAdjacentElement("afterend",pin);var an=pin;fol.forEach(function(x){an.insertAdjacentElement("afterend",x);an=x})}
   body.classList.add("eph-dtop")}catch(e){}}
 var showDTop=show;show=function(){var r=showDTop.apply(this,arguments);detailsTop();return r};setTimeout(detailsTop,0);
-(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector("#egDrawer .epd-body>.eph-pinwrap .eph-cban"))detailsTop()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+epStep(function(){if(document.querySelector("#egDrawer .epd-body>.eph-pinwrap .eph-cban"))detailsTop()});
 /* 17.12 review: full page — the Processing / Firmware & software cards live in the side column under Details, not above the data */
 function pageP2Side(){try{if(["device","asset"].indexOf(S.ent)<0)return;var pg=document.querySelector("#epPage");if(!pg)return;var p2=pg.querySelector(".eph-main>.eph-p2"),side=pg.querySelector(".eph-pg>.eph-side");if(!p2||!side)return;p2.classList.add("eph-p2side");side.appendChild(p2)}catch(e){}}
 var showP2S=show;show=function(){var r=showP2S.apply(this,arguments);pageP2Side();return r};setTimeout(pageP2Side,0);
@@ -17880,7 +17884,7 @@ var detailsTopS=detailsTop;detailsTop=function(){detailsTopS.apply(this,argument
 function pageBanTop(){try{var pg=document.querySelector("#epPage .eph-pg");if(!pg)return;var bans=pg.querySelectorAll(".eph-pinwrap .eph-cban");if(!bans.length)return;
   var top=pg.querySelector(":scope>.eph-bantop");if(!top){top=document.createElement("div");top.className="eph-bantop";pg.insertBefore(top,pg.firstChild)}top.innerHTML="";[].forEach.call(bans,function(b){top.appendChild(b)})}catch(e){}}
 var showPBT=show;show=function(){var r=showPBT.apply(this,arguments);pageBanTop();return r};setTimeout(pageBanTop,0);
-(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;if(document.querySelector("#epPage .eph-pg .eph-pinwrap .eph-cban"))pageBanTop()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+epStep(function(){if(document.querySelector("#epPage .eph-pg .eph-pinwrap .eph-cban"))pageBanTop()});
 /* 17.12 review: Manage credentials edits only the Credentials row — Connectivity stays outside the edit frame */
 function credOnlyEdit(){try{$$("#egDrawer .epd-sec.editing.eph-dblk, #epPage .epd-sec.editing.eph-dblk").forEach(function(b){if(!b.querySelector(":scope>.eph-ecred"))return;var cn=b.querySelector(":scope>.eph-cnrow");if(cn)b.insertAdjacentElement("beforebegin",cn);
     /* on the page the block sits in the Connection card: the card title stays a plain title, the edit strip belongs to the Credentials row */
@@ -18182,7 +18186,7 @@ function gtcApply(){try{var rt=$(".tb-root"),nav=$("#epGrpNav.ep-tree");if(!rt)r
   var rail=nav.querySelector(".ep-gtcrail");if(on){var cur=S.grp||("All "+(E().title||"entities").toLowerCase()),h='<button type="button" class="ep-sqbtn" data-gtc title="Expand groups" aria-label="Expand groups">'+mi("last_page")+'</button><button type="button" class="ep-gtccur" data-gtc title="'+q(cur)+' — expand groups">'+mi(S.grp?"folder":"folder_copy")+'<span>'+q(cur)+'</span></button>';
     if(!rail){rail=document.createElement("div");rail.className="ep-gtcrail";nav.appendChild(rail)}if(rail.__h!==h){rail.innerHTML=h;rail.__h=h}}else if(rail)rail.remove()}catch(e){}}
 var showGTC=show;show=function(){var r=showGTC.apply(this,arguments);gtcApply();return r};setTimeout(gtcApply,0);
-(function(){var pend=0;new MutationObserver(function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;var n=$("#epGrpNav.ep-tree");if(n&&(!n.querySelector(".ep-gtitle [data-gtc]")||(S.gtc&&!n.querySelector(".ep-gtcrail"))))gtcApply()})}).observe(document.documentElement,{childList:true,subtree:true})})();
+epStep(function(){var n=$("#epGrpNav.ep-tree");if(n&&(!n.querySelector(".ep-gtitle [data-gtc]")||(S.gtc&&!n.querySelector(".ep-gtcrail"))))gtcApply()});
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-gtc]");if(!t)return;ev.stopPropagation();ev.preventDefault();S.gtc=S.gtc?0:1;save();show();var f=$(S.gtc?"#epGrpNav .ep-gtcrail [data-gtc]":"#epGrpNav .ep-gtitle [data-gtc]");if(f)f.focus()},true);
 
 /* 17.12 review: the strip under the device header answers "is it OK?" instead of repeating Details — Connectivity + last activity, Last telemetry, active alarms
@@ -18224,7 +18228,7 @@ function ibApply(){var l=document.querySelectorAll("button:not(.ep-ib),a.mat-mdc
     if(el.closest(IB_MD)&&!el.closest(IB_SM))el.classList.add("ep-ib-md");
     if(el.classList.contains("ep-tgadd"))el.classList.add("ep-ib-pri")}}
 (function(){var q=0;var run=function(){q=0;try{ibApply()}catch(e){}try{if(typeof racthApply==="function")racthApply()}catch(e){}try{if(typeof pinEmptyFix==="function")pinEmptyFix()}catch(e){}try{if(typeof phApply==="function")phApply()}catch(e){}try{if(typeof legacyConnFix==="function")legacyConnFix()}catch(e){}};
-  try{new MutationObserver(function(){if(!q){q=1;Promise.resolve().then(run)}}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  epStep(run);
   run()})();
 
 /* ===== 17.12 review, A/B "Row actions": Check connectivity / Manage credentials either stay in their rows (default)
@@ -18536,8 +18540,8 @@ tlSyncCur=function(tl){try{var cur=tl.querySelector(":scope>.eph-tl-cursor");if(
   var cs=getComputedStyle(cur),hid=cs.display==="none",cr=cur.getBoundingClientRect(),x=cr.left+cr.width/2;
   var rs=pls.map(function(pl){return [pl.getBoundingClientRect(),!!pl.closest(".eph-tl-hid")]});
   pls.forEach(function(pl,i){var r=rs[i][0],d=x-r.left,on=!hid&&r.width>0&&d>=-1&&d<=r.width+1&&!rs[i][1],l=ls[i];l.style.display=on?"block":"none";if(on)l.style.left=Math.max(0,Math.min(r.width,d))+"px"})}catch(e){}};
-/* the empty-block check reads computed styles; once per frame is enough (it ran after every batch of DOM changes) */
-(function(){var raw=tlEmptyFix,pend=0;tlEmptyFix=function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;try{raw()}catch(e){}})}})();
+
+epStep(function(){tlSyncAll()});
 
 /* ===== 18.12: the change tree is a page of its own beside the prototype (tree/index.html with its data and screenshots — none of it
    is in this file). One button in the bottom tools bar opens it over the prototype; "Open in prototype" in the tree closes the overlay
@@ -18557,6 +18561,21 @@ tlSyncCur=function(tl){try{var cur=tl.querySelector(":scope>.eph-tl-cursor");if(
     if(d.type==="ep-tree-close")close();else if(d.type==="ep-tree-go"&&typeof d.route==="string"&&/^[a-z0-9-]+$/.test(d.route)){close();try{window.epGo(d.route)}catch(e){}}});
   window.epTreeOpen=open;window.epTreeClose=close;
   ensureBtn();setTimeout(ensureBtn,700);setTimeout(ensureBtn,2500);if(location.hash==="#tree")setTimeout(open,600)})();
+
+
+/* ===== 18.12 cleanup, stage 1: the settle pass. Steps run in the order they were registered, twice (a later step can prepare what an
+   earlier one needs). One observer is left for changes made outside show() (dialogs, menus, a time range switch); it is guarded
+   so a step that keeps changing the DOM cannot spin the page. ===== */
+var EP_BUSY=0;
+function epSettle(){if(EP_BUSY)return;EP_BUSY=1;try{for(var p=0;p<2;p++)for(var i=0;i<EPS.length;i++){try{EPS[i]()}catch(e){}}}finally{EP_BUSY=0}}
+var showSettle=show;show=function(){var r=showSettle.apply(this,arguments);epSettle();return r};
+(function(){var q=0,n=0,t0=0;try{new MutationObserver(function(){if(q||EP_BUSY)return;var now=Date.now();if(now-t0>400){t0=now;n=0}if(++n>12)return;q=1;Promise.resolve().then(function(){q=0;epSettle()})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+epSettle();addEventListener("load",function(){epSettle()},{once:true});
+
+/* 18.12 cleanup, stage 1: the timeline is rendered in its chart look from the start (the class used to be added after the render,
+   so without that step the old connection lane and line charts showed) */
+var favCardChartCls=favCard;favCard=function(r){var h=favCardChartCls(r);if(!h||S.tlm!=="chart")return h;
+  return h.replace(/<div class="eph-tl((?: [\w-]+)*)"/g,function(m,c){return /(^| )eph-tl-chart( |$)/.test(c)?m:'<div class="eph-tl'+c+' eph-tl-chart"'})};
 
 
 /* ================================================================
