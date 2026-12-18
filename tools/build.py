@@ -28,6 +28,13 @@ body_at = E.find('<body')
 
 # ---------- CSS: every <style> block of the edge file, in order ----------
 styles = re.findall(r'<style[^>]*>.*?</style>', E, flags=re.S)
+# 18.12 perf: a platform rule ends in ":has(> .mat-icon) > .mat-icon + *". A universal subject after :has() makes the browser
+# restyle the whole document on every DOM change (measured: ~2 s of style work per click with 300 rows). The hint block is not
+# used in this prototype. "> .mat-icon + *" already implies the parent has a .mat-icon child, so :has() is dropped from that
+# one selector (the doubled class keeps its specificity): same matches, no universal subject behind :has().
+_n = sum(s.count('.tb-form-hint.tb-primary-fill:has(> .mat-icon) > .mat-icon + *') for s in styles)
+styles = [s.replace('.tb-form-hint.tb-primary-fill:has(> .mat-icon) > .mat-icon + *', '.tb-form-hint.tb-form-hint.tb-primary-fill > .mat-icon + *') for s in styles]
+assert _n >= 1, 'kit rule with the universal subject not found'
 head_links = re.findall(r'<link [^>]*>', E[:body_at])
 
 # ---------- scripts ----------

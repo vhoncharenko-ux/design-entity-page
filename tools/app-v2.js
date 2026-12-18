@@ -4256,3 +4256,19 @@ document.addEventListener("change",function(ev){var t=ev.target;if(!t.matches||!
 /* ===== 18.12 review: the closed "Pin keys to see them here" hint used to stay closed for good (it was saved with the state),
    so Overview with nothing pinned looked empty on every later visit. Closing now lasts until the page is reloaded. ===== */
 if(S.pinHintOff){S.pinHintOff=0;save();setTimeout(function(){try{show()}catch(e){}},0)}
+
+/* ===== 18.12 perf: the same results with fewer forced layouts. Each of these read geometry right after writing to the DOM, once per lane,
+   so every lane made the browser restyle the whole page (the list keeps 300 rows in it). Now all reads happen first, then all writes. ===== */
+tlAreas=function(root){$$(".eph-tl").forEach(function(t){var on=S.tlm==="chart";if(t.classList.contains("eph-tl-chart")!==on)t.classList.toggle("eph-tl-chart",on)});if(S.tlm!=="chart")return;
+  var jobs=[];(root||document).querySelectorAll(".eph-tl-chart .eph-tl-lane:not(.eph-tl-attr):not(.eph-tl-fleet) .pl svg polyline").forEach(function(pl){
+    var pv=pl.previousElementSibling;if(pv&&pv.classList&&pv.classList.contains("eph-tl-area"))return;var P=(pl.getAttribute("points")||"").trim().split(/\s+/);if(P.length<2)return;
+    var sv=pl.closest("svg").getBoundingClientRect(),yb=28*(pl.closest(".pl").parentNode.getBoundingClientRect().bottom-sv.top)/Math.max(1,sv.height);if(!isFinite(yb)||yb<28)yb=28;jobs.push([pl,P,yb])});
+  jobs.forEach(function(j){var pl=j[0],P=j[1],yb=j[2],x0=P[0].split(",")[0],x1=P[P.length-1].split(",")[0],g=document.createElementNS("http://www.w3.org/2000/svg","polygon");g.setAttribute("class","eph-tl-area");
+    g.setAttribute("points",x0+","+yb.toFixed(1)+" "+P.join(" ")+" "+x1+","+yb.toFixed(1));pl.parentNode.insertBefore(g,pl)})};
+tlSyncCur=function(tl){try{var cur=tl.querySelector(":scope>.eph-tl-cursor");if(!cur)return;
+  var pls=[].slice.call(tl.querySelectorAll(".eph-tl-lane>.eph-tl-zc,.eph-tl-lane>.pl")),ls=pls.map(function(pl){var l=pl.querySelector(":scope>i.eph-plcur");if(!l){l=document.createElement("i");l.className="eph-plcur";pl.appendChild(l)}return l});
+  var cs=getComputedStyle(cur),hid=cs.display==="none",cr=cur.getBoundingClientRect(),x=cr.left+cr.width/2;
+  var rs=pls.map(function(pl){return [pl.getBoundingClientRect(),!!pl.closest(".eph-tl-hid")]});
+  pls.forEach(function(pl,i){var r=rs[i][0],d=x-r.left,on=!hid&&r.width>0&&d>=-1&&d<=r.width+1&&!rs[i][1],l=ls[i];l.style.display=on?"block":"none";if(on)l.style.left=Math.max(0,Math.min(r.width,d))+"px"})}catch(e){}};
+/* the empty-block check reads computed styles; once per frame is enough (it ran after every batch of DOM changes) */
+(function(){var raw=tlEmptyFix,pend=0;tlEmptyFix=function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;try{raw()}catch(e){}})}})();

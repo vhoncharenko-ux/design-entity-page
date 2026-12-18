@@ -4173,7 +4173,7 @@ tb-entities-table.white-background {
 .tb-default .tb-form-hint.tb-primary-fill:has(> .mat-icon) > .mat-icon, .tb-dark .tb-form-hint.tb-primary-fill:has(> .mat-icon) > .mat-icon {
   color: var(--tb-primary-500);
 }
-.tb-default .tb-form-hint.tb-primary-fill:has(> .mat-icon) > .mat-icon + *, .tb-dark .tb-form-hint.tb-primary-fill:has(> .mat-icon) > .mat-icon + * {
+.tb-default .tb-form-hint.tb-form-hint.tb-primary-fill > .mat-icon + *, .tb-dark .tb-form-hint.tb-form-hint.tb-primary-fill > .mat-icon + * {
   flex: 1;
   min-width: 0;
 }
@@ -9293,7 +9293,7 @@ nav.ep-grpnav .ep-gtitle .t{font:500 14px/20px Roboto,sans-serif!important;lette
 #epTbLeft .ep-ttldd{min-width:0;flex:0 1 auto}
 #epTbLeft .ep-ttldd{overflow:hidden;text-overflow:ellipsis}
 #epTbRight:has(.ep-tsearch-r){display:flex;align-items:center;justify-content:flex-end;flex:1 1 auto;min-width:0;gap:4px}
-#epTbRight:has(.ep-tsearch-r)>*{flex:none}
+#epTbRight>.ep-tsearch-r,#epTbRight>.ep-tsearch-r~*{flex:none}
 .tb-root #epTbRight .ep-tsearch.ep-tsearch-r{flex:1 1 240px!important;width:auto!important;min-width:120px!important;max-width:240px!important}
 .mat-mdc-table-toolbar .mat-toolbar-tools:has(.ep-tsearch-r)>.flex-1{flex:0 0 8px!important}
 @container eplist (max-width:560px){
@@ -12189,8 +12189,8 @@ html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-scr
 html body .tb-root.ep-inst-quiet :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen) :is(.editing,.eph-fedit) :is(.epd-in,.ep-msel,.eph-gfield){margin-left:-9px!important;width:calc(100% + 9px)!important}
 /* 16.12 review: Edit look variants. H = block header in edit, B = block body in edit */
 /* Outline — a green frame around header + body, no tint, no bar */
-html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*){background:#fff!important;color:rgba(0,0,0,.87)!important;box-shadow:inset 2px 0 0 #00695c,inset -2px 0 0 #00695c,inset 0 2px 0 #00695c!important;border-radius:8px 8px 0 0}
-html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*)>span:first-of-type{color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>:where(.epd-sech,.eph-dsub)){background:#fff!important;color:rgba(0,0,0,.87)!important;box-shadow:inset 2px 0 0 #00695c,inset -2px 0 0 #00695c,inset 0 2px 0 #00695c!important;border-radius:8px 8px 0 0}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>:where(.epd-sech,.eph-dsub))>span:first-of-type{color:rgba(0,0,0,.87)!important}
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) .epd-sec.editing.eph-dblk{background:#fff!important;box-shadow:inset 2px 0 0 #00695c,inset -2px 0 0 #00695c,inset 0 -2px 0 #00695c!important;border-radius:0 0 8px 8px}
 /* Solid header — the header turns solid green with white text (as the platform selection bar); body stays white */
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-solid :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode){background:#00695c!important;color:#fff!important;box-shadow:none!important}
@@ -12203,9 +12203,9 @@ html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-dim :is(#egDrawer,#epPage) .e
 html body .tb-root.ep-edlk-dim .eph-dimx{opacity:.38;pointer-events:none;transition:opacity .2s}
 @media (prefers-reduced-motion:reduce){html body .tb-root.ep-edlk-dim .eph-dimx{transition:none}}
 /* 16.12 review: Outline — the header inside the frame is solid green too */
-html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*){background:#00695c!important;color:#fff!important;box-shadow:none!important;border-radius:8px 8px 0 0}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>:where(.epd-sech,.eph-dsub)){background:#00695c!important;color:#fff!important;box-shadow:none!important;border-radius:8px 8px 0 0}
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode) :is(span,.mat-icon,.material-icons,.eph-bmode){color:#fff!important}
-html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>*)>span:first-of-type{color:#fff!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode):not(.editing>:where(.epd-sech,.eph-dsub))>span:first-of-type{color:#fff!important}
 /* 16.12 review: Edit look for a block in edit that has no header of its own (e.g. Manage credentials inside General details) */
 html body .tb-root.tb-root.tb-root.tb-root:is(.ep-edlk-outline,.ep-edlk-solid) :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd::before{content:"Edit mode";display:flex;align-items:center;justify-content:flex-end;gap:6px;height:32px;padding:0 16px 0 34px;background:#00695c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") calc(100% - 92px) center/14px no-repeat;color:#fff;font:500 13px/20px Roboto,sans-serif;box-sizing:border-box}
 html body .tb-root.tb-root.tb-root.tb-root.ep-edlk-outline :is(#egDrawer,#epPage) .epd-sec.editing.eph-nohd{background:#fff!important;box-shadow:inset 2px 0 0 #00695c,inset -2px 0 0 #00695c,inset 0 -2px 0 #00695c!important;border-radius:8px!important;overflow:hidden;margin:6px 0!important}
@@ -18511,6 +18511,22 @@ document.addEventListener("change",function(ev){var t=ev.target;if(!t.matches||!
 /* ===== 18.12 review: the closed "Pin keys to see them here" hint used to stay closed for good (it was saved with the state),
    so Overview with nothing pinned looked empty on every later visit. Closing now lasts until the page is reloaded. ===== */
 if(S.pinHintOff){S.pinHintOff=0;save();setTimeout(function(){try{show()}catch(e){}},0)}
+
+/* ===== 18.12 perf: the same results with fewer forced layouts. Each of these read geometry right after writing to the DOM, once per lane,
+   so every lane made the browser restyle the whole page (the list keeps 300 rows in it). Now all reads happen first, then all writes. ===== */
+tlAreas=function(root){$$(".eph-tl").forEach(function(t){var on=S.tlm==="chart";if(t.classList.contains("eph-tl-chart")!==on)t.classList.toggle("eph-tl-chart",on)});if(S.tlm!=="chart")return;
+  var jobs=[];(root||document).querySelectorAll(".eph-tl-chart .eph-tl-lane:not(.eph-tl-attr):not(.eph-tl-fleet) .pl svg polyline").forEach(function(pl){
+    var pv=pl.previousElementSibling;if(pv&&pv.classList&&pv.classList.contains("eph-tl-area"))return;var P=(pl.getAttribute("points")||"").trim().split(/\s+/);if(P.length<2)return;
+    var sv=pl.closest("svg").getBoundingClientRect(),yb=28*(pl.closest(".pl").parentNode.getBoundingClientRect().bottom-sv.top)/Math.max(1,sv.height);if(!isFinite(yb)||yb<28)yb=28;jobs.push([pl,P,yb])});
+  jobs.forEach(function(j){var pl=j[0],P=j[1],yb=j[2],x0=P[0].split(",")[0],x1=P[P.length-1].split(",")[0],g=document.createElementNS("http://www.w3.org/2000/svg","polygon");g.setAttribute("class","eph-tl-area");
+    g.setAttribute("points",x0+","+yb.toFixed(1)+" "+P.join(" ")+" "+x1+","+yb.toFixed(1));pl.parentNode.insertBefore(g,pl)})};
+tlSyncCur=function(tl){try{var cur=tl.querySelector(":scope>.eph-tl-cursor");if(!cur)return;
+  var pls=[].slice.call(tl.querySelectorAll(".eph-tl-lane>.eph-tl-zc,.eph-tl-lane>.pl")),ls=pls.map(function(pl){var l=pl.querySelector(":scope>i.eph-plcur");if(!l){l=document.createElement("i");l.className="eph-plcur";pl.appendChild(l)}return l});
+  var cs=getComputedStyle(cur),hid=cs.display==="none",cr=cur.getBoundingClientRect(),x=cr.left+cr.width/2;
+  var rs=pls.map(function(pl){return [pl.getBoundingClientRect(),!!pl.closest(".eph-tl-hid")]});
+  pls.forEach(function(pl,i){var r=rs[i][0],d=x-r.left,on=!hid&&r.width>0&&d>=-1&&d<=r.width+1&&!rs[i][1],l=ls[i];l.style.display=on?"block":"none";if(on)l.style.left=Math.max(0,Math.min(r.width,d))+"px"})}catch(e){}};
+/* the empty-block check reads computed styles; once per frame is enough (it ran after every batch of DOM changes) */
+(function(){var raw=tlEmptyFix,pend=0;tlEmptyFix=function(){if(pend)return;pend=1;requestAnimationFrame(function(){pend=0;try{raw()}catch(e){}})}})();
 
 
 /* ================================================================
