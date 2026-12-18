@@ -4198,8 +4198,9 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
     S.ent=b.ent||"device";S.screen=b.screen||"panel";S.row=b.row==null?(S.ent==="device"?3:0):b.row;S.gtab="";S.sub="";S.gtc=b.gtc==null?1:b.gtc;S.racth="rows";S.tab=0;S.edit="0";
     if(S.ent==="device"){S.fav=S.fav||{};if(b.fav){S.fav[DEV]=b.fav;S.pinHintOff=0}else if(S.fav[DEV]&&!S.fav[DEV].t.length&&!S.fav[DEV].a.length)delete S.fav[DEV]}
     save();show();
+    var tidy=function(){QA(".ep-entwin.open").forEach(function(w){w.classList.remove("open")})};tidy();   /* a deep link shows the screen itself: the floating Entity window is folded (not saved, it is back on the next plain load) */
     /* a step is a selector to click, a function, or a pause in ms; a click that finds nothing yet is retried for up to 6 s (the page may still be drawing) */
-    var st=(r.s||[]).slice(),tries=0,next=function(){var x=st[0];if(x==null){busy=0;return}var ok=true,wait=420;try{if(typeof x==="number")wait=x;else if(typeof x==="string")ok=!!QA(x).filter(vis)[0]&&clk(x);else ok=x()!==false}catch(e){}
+    var st=(r.s||[]).slice(),tries=0,next=function(){var x=st[0];if(x==null){busy=0;tidy();return}var ok=true,wait=420;try{if(typeof x==="number")wait=x;else if(typeof x==="string")ok=!!QA(x).filter(vis)[0]&&clk(x);else ok=x()!==false}catch(e){}
       if(!ok&&tries++<40){setTimeout(next,150);return}tries=0;st.shift();setTimeout(next,wait)};
     setTimeout(next,450)}
   function fromHash(){var m=/^#go-([a-z0-9-]+)$/.exec(location.hash||"");if(m)run(m[1])}
