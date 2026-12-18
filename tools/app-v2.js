@@ -4214,3 +4214,45 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
 function tlEmptyFix(){$$(":is(#egDrawer,#epPage) .eph-pinwrap").forEach(function(w){var any=[].some.call(w.querySelectorAll(".eph-tl-lane:not(.eph-tl-conn),.eph-favrow,.eph-pincard,.eph-attrc"),function(l){return getComputedStyle(l).display!=="none"});
   if(w.classList.contains("eph-tlnone")===any)w.classList.toggle("eph-tlnone",!any)})}
 var pinEmptyFixTl=pinEmptyFix;pinEmptyFix=function(){var x=pinEmptyFixTl.apply(this,arguments);try{tlEmptyFix()}catch(e){}return x};
+
+/* ===== 18.12 review: Inline variant — the Credentials row has its own pencil like every other editable row.
+   It opens the credentials editor in place with ✓ / ✕ at the row end (the "conn" block, so the rows around it keep their order). ===== */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-crrow .eph-fpen');if(!b||S.racth!=="head")return;
+  ev.preventDefault();ev.stopPropagation();FSNAP={};S.dBlk="conn";S.dEdit=0;S.dField="Credentials";save();show()},true);
+/* the field style hides every other row of the block in edit; Connectivity is moved out of the credentials frame afterwards and must stay visible */
+function credPenFix(){try{if(!(S.dBlk==="conn"&&S.dField==="Credentials"))return;$$(":is(#egDrawer,#epPage) .eph-cnrow").forEach(function(x){if(x.style.display==="none")x.style.display=""})}catch(e){}}
+var showCPF=show;show=function(){var r=showCPF.apply(this,arguments);credPenFix();return r};
+
+/* ===== 18.12 review: Alarm details is an information card, not a form — key / value rows as in Details instead of read-only inputs.
+   Assignee stays the one control; Activity with comments is back (as in the platform's alarm details). ===== */
+var ALDC={},ALDK="";
+var ALDSEV={critical:["#d12730","rgba(209,39,48,.1)"],major:["#f36900","rgba(243,105,0,.1)"],minor:["#b97400","rgba(255,162,10,.14)"],warning:["#b26500","rgba(178,101,0,.1)"]};
+var ALDUSERS=[["","Unassigned"],["Tenant Admin","Tenant Admin"]];
+function aldInit(n){return n.split(/\s+/).map(function(w){return w.charAt(0)}).join("").slice(0,2).toUpperCase()}
+function aldListH(){var d=ALDC[ALDK]||{cm:[]},l=d.cm.slice();if(!d.asc)l.reverse();
+  return l.length?l.map(function(c){return '<div class="ep-alc-i"><span class="ep-alc-av">'+aldInit(c.a)+'</span><div class="ep-alc-b"><div class="ep-alc-m"><b>'+q(c.a)+'</b><span>'+q(c.t)+'</span></div><div class="ep-alc-t">'+q(c.m)+'</div></div></div>'}).join(""):'<div class="ep-alc-e">No comments yet</div>'}
+function aldSortSync(){var d=ALDC[ALDK]||{},b=document.querySelector(".ep-dlg-ald [data-aldsort]");if(!b)return;var t=d.asc?"Oldest first":"Newest first";b.title=t;b.setAttribute("aria-label","Sort comments: "+t);b.classList.toggle("asc",!!d.asc)}
+alDetails=function(x){var r=E().rows[S.row]||{},sv=ALSEV[x.sev]||ALSEV.warning,sc=ALDSEV[x.sev]||ALDSEV.warning,W=window.TLWIN||1440,st=tAt(Math.max(-30,x.a),W),act=x.b==null,end=act?NOW:tAt(x.b,W);
+  ALDK=(r.n||"")+"|"+x.n+"|"+x.a;var d=ALDC[ALDK]=ALDC[ALDK]||{as:"",cm:[],asc:false};
+  var row=function(l,v,cls){return '<div class="ep-ald-r'+(cls?" "+cls:"")+'"><span class="k">'+l+'</span><span class="v">'+v+'</span></div>'};
+  var body='<div class="ep-ald2">'+row("Originator",q(r.n||""))+row("Severity",'<span class="ep-ald-chip" style="color:'+sc[0]+';background:'+sc[1]+'">'+sv[0]+'</span>')+
+    row("Start time",tsFmt(st))+row("Duration",msDur(end-st))+row("Type",q(x.n))+row("Status",act?"Active Unacknowledged":"Cleared Unacknowledged")+
+    row("Assignee",'<select class="ep-ald-sel" data-aldas aria-label="Assignee">'+ALDUSERS.map(function(u){return '<option value="'+q(u[0])+'"'+(u[0]===d.as?" selected":"")+'>'+q(u[1])+'</option>'}).join("")+'</select>',"ctl")+
+    '<details class="ep-ald-det"><summary>Details</summary><pre>{}</pre></details></div>'+
+    '<div class="ep-alc"><div class="ep-alc-h"><span>Activity</span><span class="flex-1"></span><button type="button" class="ep-ib ep-ib-md" data-aldsort>'+mi("sort")+'</button></div>'+
+    '<div class="ep-alc-list" aria-live="polite">'+aldListH()+'</div>'+
+    '<div class="ep-alc-add"><span class="ep-alc-av">'+aldInit("Tenant Admin")+'</span><input class="ep-alc-in" data-aldin data-ph="1" placeholder="Add a comment…" aria-label="Add a comment" autocomplete="off"><button type="button" class="ep-ib ep-ib-md" data-aldsend title="Send comment" aria-label="Send comment" disabled>'+mi("send")+'</button></div></div>';
+  dlgOpen("Alarm details",body,'<span class="flex-1"></span>'+dlgBtn("Acknowledge","alack")+(act?dlgBtn("Clear","alclr",1):""),"ep-dlg-ald");aldSortSync()};
+function aldSend(){var i=document.querySelector(".ep-dlg-ald [data-aldin]"),d=ALDC[ALDK];if(!i||!d)return;var t=i.value.trim();if(!t)return;
+  d.cm.push({a:"Tenant Admin",t:"Just now",m:t});i.value="";var b=document.querySelector(".ep-dlg-ald [data-aldsend]");if(b)b.disabled=true;
+  var l=document.querySelector(".ep-dlg-ald .ep-alc-list");if(l){l.innerHTML=aldListH();l.scrollTop=d.asc?l.scrollHeight:0}i.focus()}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!t.closest(".ep-dlg-ald"))return;
+  if(t.closest("[data-aldsend]")){ev.preventDefault();aldSend();return}
+  if(t.closest("[data-aldsort]")){ev.preventDefault();var d=ALDC[ALDK];if(!d)return;d.asc=!d.asc;var l=document.querySelector(".ep-dlg-ald .ep-alc-list");if(l)l.innerHTML=aldListH();aldSortSync()}});
+document.addEventListener("input",function(ev){var t=ev.target;if(!t.matches||!t.matches(".ep-dlg-ald [data-aldin]"))return;var b=document.querySelector(".ep-dlg-ald [data-aldsend]");if(b)b.disabled=!t.value.trim()});
+document.addEventListener("keydown",function(ev){var t=ev.target;if(ev.key!=="Enter"||!t.matches||!t.matches(".ep-dlg-ald [data-aldin]"))return;ev.preventDefault();ev.stopPropagation();aldSend()},true);
+document.addEventListener("change",function(ev){var t=ev.target;if(!t.matches||!t.matches(".ep-dlg-ald [data-aldas]"))return;var d=ALDC[ALDK];if(d)d.as=t.value});
+
+/* ===== 18.12 review: the closed "Pin keys to see them here" hint used to stay closed for good (it was saved with the state),
+   so Overview with nothing pinned looked empty on every later visit. Closing now lasts until the page is reloaded. ===== */
+if(S.pinHintOff){S.pinHintOff=0;save();setTimeout(function(){try{show()}catch(e){}},0)}
