@@ -4208,3 +4208,9 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
   window.addEventListener("hashchange",fromHash);
   if(document.readyState==="complete")setTimeout(fromHash,500);else window.addEventListener("load",function(){setTimeout(fromHash,500)});
 })();
+
+
+/* 18.12 review: "Connection & data" is not shown when it has no rows — nothing pinned and no alarm lanes (the Connection lane itself is not drawn any more). Only its header with the period switch and the time axis was left. */
+function tlEmptyFix(){$$(":is(#egDrawer,#epPage) .eph-pinwrap").forEach(function(w){var any=[].some.call(w.querySelectorAll(".eph-tl-lane:not(.eph-tl-conn),.eph-favrow,.eph-pincard,.eph-attrc"),function(l){return getComputedStyle(l).display!=="none"});
+  if(w.classList.contains("eph-tlnone")===any)w.classList.toggle("eph-tlnone",!any)})}
+var pinEmptyFixTl=pinEmptyFix;pinEmptyFix=function(){var x=pinEmptyFixTl.apply(this,arguments);try{tlEmptyFix()}catch(e){}return x};
