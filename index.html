@@ -13407,6 +13407,50 @@ select[aria-expanded="true"]{outline-color:#00695c}
 .ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]){background:#d12730!important;color:#fff!important}
 .ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]) .mdc-button__label,.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]) .mat-icon{color:#fff!important}
 .ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]):hover{background:#b3212a!important}
+
+/* ===== 21.12 review ===== */
+/* profile → devices list: the status sits in a middle column, not at the end of the row */
+html body .tb-root .eph-pdevs .epd-row.eph-pdev{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:12px}
+html body .tb-root .eph-pdevs .eph-pdev .eph-lkp{max-width:100%}
+html body .tb-root .eph-pdevs .eph-pdev .eph-pdst{display:flex;align-items:center;min-width:0}
+/* Add new device: Is gateway is a checkbox, as on the platform */
+.ep-aw .ep-awcb.ep-awcb-in{margin:0;align-items:center}
+/* option cards */
+.ep-awtrow.ep-awtrow-cards{grid-template-columns:minmax(0,1fr)!important;row-gap:8px;align-items:start;padding-top:10px}
+.ep-ocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ep-ocard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;box-sizing:border-box;padding:14px 16px 16px;border:1px solid rgba(0,0,0,.16);border-radius:8px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit;appearance:none;-webkit-appearance:none;transition:border-color .12s,background-color .12s}
+.ep-ocard:hover{border-color:rgba(0,0,0,.38)}
+.ep-ocard:focus-visible{outline:2px solid #00695c;outline-offset:2px}
+.ep-ocard>.mat-icon{width:24px;height:24px;font-size:24px;line-height:24px;color:#00695c;margin-bottom:6px}
+.ep-ocard b{font:500 15px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-ocard .d{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-ocard.on{border:2px solid #00695c;padding:13px 15px 15px;background:#f2f6f5}
+.ep-ocard .ck{position:absolute;top:10px;right:10px;display:flex}.ep-ocard .ck .mat-icon{width:20px;height:20px;font-size:20px;line-height:20px;color:#00695c}
+.ep-ocard[disabled]{cursor:default;opacity:.45}
+@media (max-width:520px){.ep-ocards{grid-template-columns:minmax(0,1fr)}.ep-ocard{min-height:0}}
+
+/* ===== 21.12 review (2) ===== */
+/* inline field edit: Save / Cancel sit at the row edge (the block shared its padding with the header facts strip) */
+html body .tb-root .epd-row .epd-v>.eph-facts{padding:0!important;margin:0 0 0 8px!important;flex-wrap:nowrap!important;gap:4px!important}
+/* value type radios with icons; boolean as radios */
+.ep-rad label .mat-icon{width:18px;height:18px;font-size:18px;line-height:18px;color:rgba(0,0,0,.54);margin-right:-2px}
+.ep-rad label:has(input:checked) .mat-icon{color:#00695c}
+/* JSON editor: header (label, Tidy, Mini, fullscreen), line numbers, monospace area */
+.ep-dlg-kv .ep-gfr.ep-kvjrow>.k{display:none}
+.ep-jsoned{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ep-jsoned-h{display:flex;align-items:center;gap:6px;min-height:32px}
+.ep-jsoned-h .l{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-jsbtn{height:26px;padding:0 8px;border:0;border-radius:4px;background:rgba(0,0,0,.06);font:400 13px/26px Roboto,sans-serif;color:rgba(0,0,0,.72);cursor:pointer}
+.ep-jsbtn:hover{background:rgba(0,0,0,.1)}.ep-jsbtn:focus-visible{outline:2px solid #00695c;outline-offset:1px}
+.ep-jsoned-b{display:flex;height:200px;border:1px solid rgba(0,0,0,.24);border-radius:4px;overflow:hidden;background:#fff}
+.ep-jsoned-b:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c inset}
+.ep-jsoned.err .ep-jsoned-b{border-color:#d12730}
+.ep-jsoned-g{flex:none;min-width:36px;margin:0;padding:8px 8px 8px 6px;box-sizing:border-box;background:#f0f1f2;color:rgba(0,0,0,.54);font:400 13px/20px "Roboto Mono",monospace;text-align:right;overflow:hidden;user-select:none}
+.ep-jsoned-t{flex:1;min-width:0;border:0;outline:0;resize:none;margin:0;padding:8px 10px;font:400 13px/20px "Roboto Mono",monospace;color:rgba(0,0,0,.87);background:transparent;white-space:pre;overflow:auto;tab-size:2}
+.ep-dlg.ep-dlg-kvfull{width:calc(100vw - 48px)!important;max-width:none!important;height:calc(100vh - 48px)!important;max-height:none!important;display:flex;flex-direction:column}
+.ep-dlg.ep-dlg-kvfull .ep-dlg-body{flex:1;min-height:0;display:flex;flex-direction:column}.ep-dlg.ep-dlg-kvfull .ep-gform{flex:1;min-height:0}
+.ep-dlg.ep-dlg-kvfull .ep-kvjrow{flex:1;min-height:0;align-items:stretch}.ep-dlg.ep-dlg-kvfull .ep-kvjrow>.v{display:flex;flex-direction:column}
+.ep-dlg.ep-dlg-kvfull .ep-jsoned{flex:1;min-height:0}.ep-dlg.ep-dlg-kvfull .ep-jsoned-b{flex:1;height:auto;min-height:0}
 </style>
 </head>
 <body>
@@ -17139,7 +17183,7 @@ var overviewHProfPg=overviewH;overviewH=function(r){var h=overviewHProfPg(r);if(
   /* asset profiles have Queue, edge rule chain and Mobile dashboard too (asset-profile.component); only firmware is device-only */
   var us=(((dev?ENT.device:ENT.asset)||{}).rows||[]).filter(function(x){return x.p===n}),MAXD=8;
   var list='<div class="epd-sec eph-row eph-pdevs"><div class="epd-sech"><span>'+(dev?"Devices":"Assets")+' with this profile</span><span class="eph-pcount">'+us.length+'</span><span class="flex-1"></span>'+(us.length?'<button class="mdc-button epd-edit eph-subla" data-pview title="Open the list filtered by this profile"><span class="mdc-button__label">View all</span>'+mi("chevron_right")+'</button>':'')+'</div>'+
-    (us.length?us.slice(0,MAXD).map(function(d){var on=d.st!==0;return '<div class="epd-row eph-pdev" data-pdev="'+q(d.n)+'" role="link" tabindex="0" title="Open '+ty+'"><span class="eph-pdn">'+q(d.n)+'</span><span class="flex-1"></span>'+(dev?hSt(on):(d.t?'<span class="eph-dim">'+q(d.t)+'</span>':''))+mi("chevron_right")+'</div>'}).join("")+(us.length>MAXD?'<div class="epd-row eph-pdevmore"><span class="eph-dim">'+(us.length-MAXD)+' more</span></div>':'')
+    (us.length?us.slice(0,MAXD).map(function(d){var on=d.st!==0;return '<div class="epd-row eph-pdev" data-pdev="'+q(d.n)+'" role="link" tabindex="0" title="Open '+ty+'"><span class="eph-pdn">'+q(d.n)+'</span><span class="eph-pdst">'+(dev?hSt(on):(d.t?'<span class="eph-dim">'+q(d.t)+'</span>':''))+'</span>'+mi("chevron_right")+'</div>'}).join("")+(us.length>MAXD?'<div class="epd-row eph-pdevmore"><span class="eph-dim">'+(us.length-MAXD)+' more</span></div>':'')
       :'<div class="epd-row eph-pdevnone"><span class="eph-dim">No '+ty+'s use this profile yet</span></div>')+'</div>';
   var cut=function(x,a2){if(a2<0)return x;var b2=blockEnd(x,a2);return b2<0?x:x.slice(0,a2)+x.slice(b2)};
   if(S.screen==="page"){var qa=h.indexOf('<div class="eph-qacts'),qacts=qa>=0?h.slice(qa,blockEnd(h,qa)):"",C=function(inner){return '<div class="epd-sec eph-dsecs eph-psecs eph-pcard'+(blk?' eph-bedit-on':'')+'">'+inner+'</div>'};
@@ -17396,7 +17440,7 @@ var overviewHRF=overviewH;overviewH=function(r){var h=overviewHRF(r);if(!h||S.en
    field — a pencil on each editable row; only that row turns into a field, ✓ / ✕ next to it; Enter saves, Esc cancels */
 if(!S.edstDef){S.edst="block";S.edstDef=1}
 var FNOEDIT=/^(State|Reported firmware|Profile type|Transport type|Created|Devices)$/;
-function rowKey(row){var k=row.querySelector(".epd-k");if(!k)return"";var t=k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent;return (t||"").replace(/\*/g,"").trim()}
+function rowKey(row){if(row.classList&&row.classList.contains("eph-crnamed"))return "Credentials";var k=row.querySelector(".epd-k");if(!k)return"";var t=k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent;return (t||"").replace(/\*/g,"").trim()}
 var FSNAP={};
 function edStyleApply(){try{var rt=document.querySelector(".tb-root");if(rt){rt.classList.toggle("ep-edst-hdr",S.edst==="hdr");rt.classList.toggle("ep-edst-field",S.edst==="field")}
   var roots=$$("#egDrawer,#epPage");
@@ -17980,6 +18024,10 @@ function awCb(key,label,hint){return '<label class="ep-awcb"><input type="checkb
 function awIc(k,key,icon,title,cls){return '<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic ep-awic '+(cls||"")+'" data-aw="'+k+'" data-awk="'+key+'" title="'+title+'" aria-label="'+title+'">'+mi(icon)+'</button>'}
 function awGenCopy(key,gen,copy){return awIc("gen",key,"autorenew",gen,"if-empty")+awIc("copy",key,"content_copy",copy,"if-val")}
 /* the prototype's own switcher (tb-toggle-header, as in Details › Credentials and Check connectivity), not a separate segmented control */
+/* 21.12 review: a choice of a few options with a short explanation is a row of cards (icon, title, description; the chosen one has a
+   teal frame and a check) — as the Template cards of the Episodes prototype. Used for Credentials type in Add new device. */
+function awCards(key,opts,lab){return '<div class="ep-ocards" role="radiogroup"'+(lab?' aria-labelledby="'+lab+'"':'')+'>'+opts.map(function(o){var on=AW.f[key]===o[0];return '<button type="button" role="radio" aria-checked="'+on+'" class="ep-ocard'+(on?" on":"")+'" data-awset="'+key+'|'+o[0]+'">'+
+  mi(o[2])+(on?'<span class="ck">'+mi("check_circle")+'</span>':'')+'<b>'+o[1]+'</b><span class="d">'+o[3]+'</span></button>'}).join("")+'</div>'}
 function awTgl(key,opts){return '<div class="tb-toggle-header ep-credtg ep-awtg2" data-seg role="tablist">'+opts.map(function(o){return '<button type="button" role="tab" aria-selected="'+(AW.f[key]===o[0])+'" class="tb-toggle'+(AW.f[key]===o[0]?" checked":"")+'" data-awset="'+key+'|'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'}
 var AWMSG={name:["Name is required.","Name should be less than 256"],label:["","Label should be less than 256"],token:["Access token is required.","Access token length must be from 1 to 32 characters."],pem:["Certificate is required."],ep:["Endpoint Client Name is required."],
   pkey:["Provision device key is required."],psecret:["Provision device secret is required."],xpem:["Certificate is required."],tele:["Telemetry topic filter is required."],attrp:["Attributes publish topic filter is required."],attrs:["Attributes subscribe topic is required"],
@@ -18011,10 +18059,10 @@ function awChips(){var f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(func
     '<input data-awgrp list="epAwGrp" placeholder="Entity group list" autocomplete="off" aria-label="Groups"></span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
 function awDev(){var f=AW.f,lw=awIsLw(),h="";
   if(AW.step===0)h=awF("name","Name*")+awF("label","Label")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+
-    '<div class="ep-awtrow"><span class="l" id="awGwL">Is gateway</span>'+epSwitch(f.gw,'data-awc="gw"',"").replace('role="switch"','role="switch" aria-labelledby="awGwL"')+'</div>'+
+    '<div class="ep-awtrow"><span class="l" id="awGwL">Is gateway</span>'+'<label class="ep-awcb ep-awcb-in"><input type="checkbox" data-awc="gw" aria-labelledby="awGwL"'+(f.gw?" checked":"")+'></label>'+'</div>'+
     '<div class="ep-awpanel"><div class="ep-awpanel-t">Owner and groups</div>'+awSel("owner","Owner*",["Tenant"].concat(gCustList()))+awChips()+'</div>'+awF("desc","Description",{area:1});
   else if(lw)h='<div class="ep-awgt">Client Security Config</div>'+awF("ep","Endpoint Client Name*")+awSel("lwmode","Security config mode",["No Security"]);
-  else{h='<div class="ep-awtrow"><span class="l">Credentials type</span>'+awTgl("cred",[["token","Access token"],["x509","X.509"],["mqtt","MQTT Basic"]])+'</div>';
+  else{h='<div class="ep-awtrow ep-awtrow-cards"><span class="l" id="awCredL">Credentials type</span>'+awCards("cred",[["token","Access token","key","One secret string. Works with MQTT, HTTP and CoAP"],["x509","X.509","verified_user","A certificate in PEM format. MQTT and CoAP, not HTTP"],["mqtt","MQTT Basic","password","Client ID, user name and password. MQTT only"]],"awCredL")+'</div>';
     if(f.cred==="token")h+=awF("token","Access token*",{suffix:awGenCopy("token","Generate","Copy access token")});
     if(f.cred==="x509")h+=awF("pem","Certificate in PEM format*",{area:1,rows:15});
     if(f.cred==="mqtt")h+=awF("cid","Client ID",{suffix:awGenCopy("cid","Generate Client ID","Copy Client ID")})+awF("user","User Name",{suffix:awGenCopy("user","Generate User name","Copy User Name")})+
@@ -18645,7 +18693,7 @@ if(S.wm&&!S.wm.ctx){S.wm=null;save();try{show()}catch(e){}}
    "Add telemetry" — Key*, Value type (String, Integer, Double, Boolean, JSON), the value; Cancel / Add. A row's "Edit value" opens the
    same value editor with Cancel / Update. Attributes can be added to the Server and Shared scopes only.
    Deliberate difference (review): Value type is a radio group, the platform uses a select. Added keys and edited values live in S.kx. ===== */
-var KVT=["String","Integer","Double","Boolean","JSON"];
+var KVT=["String","Integer","Double","Boolean","JSON"],KVTIC={String:"title",Integer:"pin",Double:"pin",Boolean:"check_box",JSON:"data_object"};
 function kvCtxKey(){var r=rec();return S.ent+"|"+(r?r.n:"")}
 function kvGuess(v){v=String(v==null?"":v).trim();if(/^(true|false)$/i.test(v))return "Boolean";if(/^-?\d+$/.test(v))return "Integer";if(/^-?\d*\.\d+$/.test(v))return "Double";if(/^[\[{]/.test(v)){try{JSON.parse(v);return "JSON"}catch(e){}}return "String"}
 function kvKeyErr(d){var k=String(d.key||"").trim();if(d.mode!=="add")return "";if(!k)return d.kind==="t"?"Telemetry key is required":"Attribute key is required.";if(k.length>255)return "Key should be less than 256";return ""}
@@ -18653,20 +18701,24 @@ function kvValErr(d){var v=String(d.val==null?"":d.val).trim();if(d.type==="Bool
   if(d.type==="Integer"&&!/^-?\d+$/.test(v))return "Invalid integer value";if(d.type==="Double"&&isNaN(Number(v)))return "Double value is required";if(d.type==="JSON"){try{JSON.parse(v)}catch(e){return "JSON value has an invalid format"}}return ""}
 function kvValid(d){return !kvKeyErr(d)&&!kvValErr(d)}
 function dlgKV(focus){var d=GD.kv;if(!d)return;var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'},err=function(t){return '<div class="ep-kverr">'+(t||"")+'</div>'};
-  var types='<div class="ep-rad" role="radiogroup" aria-label="Value type">'+KVT.map(function(t){return '<label><input type="radio" name="kvt" value="'+t+'"'+(d.type===t?' checked':'')+'><span>'+t+'</span></label>'}).join("")+'</div>';
-  var fld=d.type==="Boolean"?'<label class="ep-kvbool"><input type="checkbox" data-kv="bool"'+(d.val==="true"?' checked':'')+'><span>'+(d.val==="true"?"True":"False")+'</span></label>':
-    d.type==="JSON"?'<textarea class="ep-gfin" data-kv="val" rows="4" spellcheck="false" aria-label="JSON value">'+q(d.val||"")+'</textarea>'+err(d.tv?kvValErr(d):""):
+  var types='<div class="ep-rad" role="radiogroup" aria-label="Value type">'+KVT.map(function(t){return '<label><input type="radio" name="kvt" value="'+t+'"'+(d.type===t?' checked':'')+'>'+mi(KVTIC[t])+'<span>'+t+'</span></label>'}).join("")+'</div>';
+  var lines=function(v){var n=String(v||"").split("\n").length,o=[];for(var i=1;i<=n;i++)o.push(i);return o.join("\n")};
+  var fld=d.type==="Boolean"?'<div class="ep-rad" role="radiogroup" aria-label="Boolean value">'+[["true","True"],["false","False"]].map(function(o){return '<label><input type="radio" name="kvb" value="'+o[0]+'"'+(d.val===o[0]?' checked':'')+'><span>'+o[1]+'</span></label>'}).join("")+'</div>':
+    d.type==="JSON"?'<div class="ep-jsoned"><div class="ep-jsoned-h"><span class="l">JSON value*</span><span class="flex-1"></span><button type="button" class="ep-jsbtn" data-kvj="tidy" title="Format the JSON">Tidy</button><button type="button" class="ep-jsbtn" data-kvj="mini" title="Remove spaces and line breaks">Mini</button>'+
+      '<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib ep-jsfull" data-kvj="full" title="'+(d.full?"Exit fullscreen":"Fullscreen")+'">'+mi(d.full?"fullscreen_exit":"fullscreen")+'</button></div>'+
+      '<div class="ep-jsoned-b"><pre class="ep-jsoned-g" aria-hidden="true">'+lines(d.val)+'</pre><textarea class="ep-jsoned-t" data-kv="val" spellcheck="false" wrap="off" aria-label="JSON value">'+q(d.val||"")+'</textarea></div></div>'+err(d.tv?kvValErr(d):""):
     '<input class="ep-gfin" data-kv="val" aria-label="'+d.type+' value" '+(d.type==="String"?'type="text"':'type="number" step="'+(d.type==="Double"?"any":"1")+'"')+' value="'+q(d.val||"")+'" autocomplete="off">'+err(d.tv?kvValErr(d):"");
   var body='<div class="ep-gform">'+(d.mode==="add"?row("Key*",'<input class="ep-gfin" data-kv="key" aria-label="Key" value="'+q(d.key||"")+'" autocomplete="off">'+err(d.tk?kvKeyErr(d):"")):row("Key",'<b class="ep-kvkey">'+q(d.key)+'</b>'))+
-    row("Value type",types)+row(d.type+" value"+(d.type==="Boolean"?"":"*"),fld)+'</div>';
-  dlgOpen(d.mode==="add"?(d.kind==="t"?"Add telemetry":"Add attribute"):"Edit value",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn(d.mode==="add"?"Add":"Update","kvgo",1,!kvValid(d)||(d.mode==="edit"&&!d.dirty)),"ep-dlg-gadd ep-dlg-gform ep-dlg-kv");
-  var f=$(focus==="val"?'.ep-dlg-kv [data-kv="val"],.ep-dlg-kv [data-kv="bool"]':d.mode==="add"?'.ep-dlg-kv [data-kv="key"]':'.ep-dlg-kv [data-kv="val"],.ep-dlg-kv [data-kv="bool"]');if(f)try{f.focus();if(f.select&&f.type!=="number"&&f.type!=="checkbox")f.select()}catch(e){}}
+    row("Value type",types)+row(d.type+" value"+(d.type==="Boolean"?"":"*"),fld,d.type==="JSON"?"ep-kvjrow":"")+'</div>';
+  dlgOpen(d.mode==="add"?(d.kind==="t"?"Add telemetry":"Add "+String(d.scope||"Server").toLowerCase()+" attribute"):"Edit value",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn(d.mode==="add"?"Add":"Update","kvgo",1,!kvValid(d)||(d.mode==="edit"&&!d.dirty)),"ep-dlg-gadd ep-dlg-gform ep-dlg-kv"+(d.full&&d.type==="JSON"?" ep-dlg-kvfull":""));
+  var f=$(focus==="val"||d.mode!=="add"?'.ep-dlg-kv [data-kv="val"],.ep-dlg-kv input[name="kvb"]:checked':'.ep-dlg-kv [data-kv="key"]');if(f)try{f.focus();if(f.select&&f.type!=="number"&&f.type!=="checkbox")f.select()}catch(e){}}
 function kvAddOpen(kind){GD.kv={mode:"add",kind:kind,scope:kind==="a"?(S.ascope||"Server"):"",key:"",type:"String",val:"",open:1};dlgKV()}
 function kvEditOpen(R){var td=R.row&&R.row.children[3],v=td?(td.dataset.raw||(td.childNodes[0]?td.childNodes[0].textContent:"")):"";v=String(v).trim();var t=kvGuess(v);
   GD.kv={mode:"edit",kind:R.kind==="a"?"a":"t",scope:R.kind==="a"?(S.ascope||"Server"):"",key:R.k,type:t,val:t==="Boolean"?v.toLowerCase():v,open:1};dlgKV()}
 function kvSync(){var d=GD.kv;if(!d)return;var b=$('.ep-dlg-kv [data-dlg="kvgo"]');if(b)b.disabled=!kvValid(d)||(d.mode==="edit"&&!d.dirty);
-  var ke=$('.ep-dlg-kv [data-kv="key"]'),ve=$('.ep-dlg-kv [data-kv="val"]');if(ke){var e1=ke.parentElement.querySelector(".ep-kverr"),m1=d.tk?kvKeyErr(d):"";if(e1)e1.textContent=m1;ke.classList.toggle("err",!!m1)}
-  if(ve){var e2=ve.parentElement.querySelector(".ep-kverr"),m2=d.tv?kvValErr(d):"";if(e2)e2.textContent=m2;ve.classList.toggle("err",!!m2)}}
+  var ke=$('.ep-dlg-kv [data-kv="key"]'),ve=$('.ep-dlg-kv [data-kv="val"]');if(ke){var e1=ke.closest(".v").querySelector(".ep-kverr"),m1=d.tk?kvKeyErr(d):"";if(e1)e1.textContent=m1;ke.classList.toggle("err",!!m1)}
+  if(ve){var e2=ve.closest(".v").querySelector(".ep-kverr"),m2=d.tv?kvValErr(d):"";if(e2)e2.textContent=m2;(ve.closest(".ep-jsoned")||ve).classList.toggle("err",!!m2);
+    var g=ve.parentElement.querySelector(".ep-jsoned-g");if(g){var n=ve.value.split("\n").length,o=[];for(var i=1;i<=n;i++)o.push(i);var tx=o.join("\n");if(g.textContent!==tx)g.textContent=tx;g.scrollTop=ve.scrollTop}}}
 function kvGo(){var d=GD.kv;if(!d)return;d.tk=d.tv=1;if(!kvValid(d)){kvSync();return}var v=String(d.val).trim();if(d.type==="JSON"){try{v=JSON.stringify(JSON.parse(v))}catch(e){}}if(d.type==="Boolean")v=d.val==="true"?"true":"false";
   S.kx=S.kx||{};var key=kvCtxKey(),list=S.kx[key]=S.kx[key]||[],k=String(d.key).trim(),hit=list.filter(function(e){return e.k===k&&e.kind===d.kind&&(e.scope||"")===(d.scope||"")})[0];
   if(hit)hit.v=v;else list.push({kind:d.kind,scope:d.scope||"",k:k,v:v});GD.kv=null;dlgClose();save();show()}
@@ -18674,8 +18726,12 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)ret
   var ab=t.closest('.eg-tdhead button[title="Add attribute"],.eg-tdhead button[title="Add telemetry"]');if(ab){ev.stopPropagation();ev.preventDefault();kvAddOpen(/telemetry/.test(ab.getAttribute("title"))?"t":"a");return}
   var b=t.closest(".ep-dlg-kv [data-dlg]");if(!b||!GD.kv)return;var k=b.getAttribute("data-dlg");if(k==="close"){GD.kv=null;return}if(k==="kvgo"){ev.stopPropagation();ev.preventDefault();kvGo()}},true);
 document.addEventListener("change",function(ev){var t=ev.target,d=GD.kv;if(!d||!t.closest||!t.closest(".ep-dlg-kv"))return;
-  if(t.name==="kvt"){ev.stopPropagation();var was=d.type;d.type=t.value;if(d.type==="Boolean")d.val=String(d.val).trim().toLowerCase()==="true"?"true":"false";else if(was==="Boolean")d.val="";d.tv=0;d.dirty=1;dlgKV("val");return}
-  if(t.getAttribute("data-kv")==="bool"){ev.stopPropagation();d.val=t.checked?"true":"false";d.dirty=1;var sp=t.parentElement.querySelector("span");if(sp)sp.textContent=t.checked?"True":"False";kvSync()}},true);
+  if(t.name==="kvt"){ev.stopPropagation();var was=d.type;d.type=t.value;if(d.type==="Boolean")d.val=String(d.val).trim().toLowerCase()==="true"?"true":"false";else if(was==="Boolean")d.val="";if(d.type==="JSON"&&!String(d.val).trim())d.val="{}";d.tv=0;d.dirty=1;dlgKV("val");return}
+  if(t.name==="kvb"){ev.stopPropagation();d.val=t.value;d.dirty=1;kvSync()}},true);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-dlg-kv [data-kvj]"),d=GD.kv;if(!b||!d)return;ev.stopPropagation();ev.preventDefault();var a=b.getAttribute("data-kvj"),ta=$('.ep-dlg-kv [data-kv="val"]');if(ta)d.val=ta.value;
+  if(a==="full"){d.full=!d.full;dlgKV("val");return}
+  try{var o=JSON.parse(String(d.val));d.val=a==="tidy"?JSON.stringify(o,null,2):JSON.stringify(o);d.dirty=1;if(ta){ta.value=d.val}d.tv=1;kvSync()}catch(e){d.tv=1;kvSync()}},true);
+document.addEventListener("scroll",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ep-jsoned-t")){var g=t.parentElement.querySelector(".ep-jsoned-g");if(g)g.scrollTop=t.scrollTop}},true);
 document.addEventListener("input",function(ev){var t=ev.target,d=GD.kv;if(!d||!t.closest||!t.closest(".ep-dlg-kv"))return;var a=t.getAttribute("data-kv");if(a==="key"){d.key=t.value;d.tk=1}else if(a==="val"){d.val=t.value;d.tv=1;d.dirty=1}else return;kvSync()},true);
 document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"||!GD.kv||typeof MSEL!=="undefined"&&MSEL)return;var t=ev.target;if(!t.closest||!t.closest(".ep-dlg-kv")||t.tagName==="TEXTAREA"||t.tagName==="BUTTON")return;ev.preventDefault();kvGo()},true);
 function kxRowHtml(kind,k,time){var ib='mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-ib mat-unthemed',a='<span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span>',z='<span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span>';
@@ -18699,6 +18755,28 @@ epStep(kxApply);
 function dlgDelMark(){try{$$(".ep-dlg").forEach(function(d){var h=d.querySelector(".ep-dlg-head h2"),del=h&&/\bdelete\b/i.test(h.textContent);
     [].forEach.call(d.querySelectorAll(".ep-dlg-foot .mdc-button"),function(b){var t=b.textContent.trim();if((/^Delete\b/.test(t)||(del&&b.classList.contains("ep-dlg-pri")))&&!b.classList.contains("ep-dlg-del"))b.classList.add("ep-dlg-del")})})}catch(e){}}
 var dlgOpenDel=dlgOpen;dlgOpen=function(){var r=dlgOpenDel.apply(this,arguments);dlgDelMark();return r};epStep(dlgDelMark);
+
+/* ===== 21.12 review: Details of a device — State comes first (above Device profile), Is gateway goes under the credentials,
+   and the credentials row is named by its type ("Access token", "X.509", "MQTT Basic") instead of "Credentials" + the type as a
+   line of the value. Done on the rendered rows, inside one block only (on the page State and Credentials live in their own card). ===== */
+function detOrder(){try{$$("#egDrawer .eph-crrow,#epPage .eph-crrow").forEach(function(cr){var sec=cr.parentElement;if(!sec||cr.closest(".editing:not(.eph-fedit)"))return;
+    var ed=!!cr.querySelector(".eph-ecred,.ep-credtg"),k=cr.querySelector(".epd-k"),sp=cr.querySelector(".eph-cnv>span"),tn=sp&&sp.firstChild;
+    if(!ed&&k&&tn&&tn.nodeType===3&&tn.textContent.trim()&&k.firstChild&&k.firstChild.nodeType===3&&/^Credentials/.test(k.firstChild.textContent)){k.firstChild.textContent=tn.textContent.trim();tn.textContent="";cr.classList.add("eph-crnamed")}
+    var rows=[].slice.call(sec.children),lab=function(x){var kk=x.querySelector&&x.querySelector(":scope>.epd-k");return kk&&kk.firstChild?String(kk.firstChild.textContent||"").trim():""},
+      prof=rows.filter(function(x){return lab(x)==="Device profile"})[0],gw=rows.filter(function(x){return lab(x)==="Is gateway"})[0],ow=rows.filter(function(x){return x.classList&&x.classList.contains("eph-owat")})[0],st=sec.querySelector(":scope>.eph-cnrow");
+    if(st&&prof&&prof.previousElementSibling!==st)sec.insertBefore(st,prof);
+    if(gw&&cr.nextElementSibling!==gw)cr.insertAdjacentElement("afterend",gw);
+    if(gw&&ow&&gw.nextElementSibling!==ow)gw.insertAdjacentElement("afterend",ow)})}catch(e){}}
+epStep(detOrder);
+
+
+/* 21.12 review: in the edit form the Device profile / Asset profile field is a dropdown with the existing profiles, not a text input */
+function profSelFix(){try{var ch=0;$$("#egDrawer .epd-sec.editing .epd-row,#epPage .epd-sec.editing .epd-row").forEach(function(row){var k=rowKey(row);if(k!=="Device profile"&&k!=="Asset profile")return;var inp=row.querySelector(".epd-v>input.epd-in");if(!inp)return;
+    var list=((k==="Device profile"?awProfList():((ENT.assetProfile||{}).__base||(ENT.assetProfile||{}).rows))||[]).map(function(r){return r.n}),cur=inp.value;if(list.indexOf(cur)<0)list.unshift(cur);
+    var s=document.createElement("select");s.className="epd-in eph-esel";s.setAttribute("data-eprof","");s.setAttribute("aria-label",k);s.innerHTML=list.map(function(n){return '<option'+(n===cur?' selected':'')+'>'+q(n)+'</option>'}).join("");inp.replaceWith(s);ch=1});
+  if(ch)try{mselEnhance()}catch(e){}}catch(e){}}
+epStep(profSelFix);
+document.addEventListener("change",function(ev){var t=ev.target;if(!t||!t.hasAttribute||!t.hasAttribute("data-eprof"))return;var ed=t.closest(".epd-sec.editing");var sv=ed&&ed.querySelector('[data-dmode="save"]');if(sv){sv.disabled=false;sv.classList.remove("mat-mdc-button-disabled")}},true);
 
 
 /* ================================================================

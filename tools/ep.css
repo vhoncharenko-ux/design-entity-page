@@ -4828,3 +4828,47 @@ select[aria-expanded="true"]{outline-color:#00695c}
 .ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]){background:#d12730!important;color:#fff!important}
 .ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]) .mdc-button__label,.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]) .mat-icon{color:#fff!important}
 .ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]):hover{background:#b3212a!important}
+
+/* ===== 21.12 review ===== */
+/* profile → devices list: the status sits in a middle column, not at the end of the row */
+html body .tb-root .eph-pdevs .epd-row.eph-pdev{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:12px}
+html body .tb-root .eph-pdevs .eph-pdev .eph-lkp{max-width:100%}
+html body .tb-root .eph-pdevs .eph-pdev .eph-pdst{display:flex;align-items:center;min-width:0}
+/* Add new device: Is gateway is a checkbox, as on the platform */
+.ep-aw .ep-awcb.ep-awcb-in{margin:0;align-items:center}
+/* option cards */
+.ep-awtrow.ep-awtrow-cards{grid-template-columns:minmax(0,1fr)!important;row-gap:8px;align-items:start;padding-top:10px}
+.ep-ocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ep-ocard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;box-sizing:border-box;padding:14px 16px 16px;border:1px solid rgba(0,0,0,.16);border-radius:8px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit;appearance:none;-webkit-appearance:none;transition:border-color .12s,background-color .12s}
+.ep-ocard:hover{border-color:rgba(0,0,0,.38)}
+.ep-ocard:focus-visible{outline:2px solid #00695c;outline-offset:2px}
+.ep-ocard>.mat-icon{width:24px;height:24px;font-size:24px;line-height:24px;color:#00695c;margin-bottom:6px}
+.ep-ocard b{font:500 15px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-ocard .d{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-ocard.on{border:2px solid #00695c;padding:13px 15px 15px;background:#f2f6f5}
+.ep-ocard .ck{position:absolute;top:10px;right:10px;display:flex}.ep-ocard .ck .mat-icon{width:20px;height:20px;font-size:20px;line-height:20px;color:#00695c}
+.ep-ocard[disabled]{cursor:default;opacity:.45}
+@media (max-width:520px){.ep-ocards{grid-template-columns:minmax(0,1fr)}.ep-ocard{min-height:0}}
+
+/* ===== 21.12 review (2) ===== */
+/* inline field edit: Save / Cancel sit at the row edge (the block shared its padding with the header facts strip) */
+html body .tb-root .epd-row .epd-v>.eph-facts{padding:0!important;margin:0 0 0 8px!important;flex-wrap:nowrap!important;gap:4px!important}
+/* value type radios with icons; boolean as radios */
+.ep-rad label .mat-icon{width:18px;height:18px;font-size:18px;line-height:18px;color:rgba(0,0,0,.54);margin-right:-2px}
+.ep-rad label:has(input:checked) .mat-icon{color:#00695c}
+/* JSON editor: header (label, Tidy, Mini, fullscreen), line numbers, monospace area */
+.ep-dlg-kv .ep-gfr.ep-kvjrow>.k{display:none}
+.ep-jsoned{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ep-jsoned-h{display:flex;align-items:center;gap:6px;min-height:32px}
+.ep-jsoned-h .l{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-jsbtn{height:26px;padding:0 8px;border:0;border-radius:4px;background:rgba(0,0,0,.06);font:400 13px/26px Roboto,sans-serif;color:rgba(0,0,0,.72);cursor:pointer}
+.ep-jsbtn:hover{background:rgba(0,0,0,.1)}.ep-jsbtn:focus-visible{outline:2px solid #00695c;outline-offset:1px}
+.ep-jsoned-b{display:flex;height:200px;border:1px solid rgba(0,0,0,.24);border-radius:4px;overflow:hidden;background:#fff}
+.ep-jsoned-b:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c inset}
+.ep-jsoned.err .ep-jsoned-b{border-color:#d12730}
+.ep-jsoned-g{flex:none;min-width:36px;margin:0;padding:8px 8px 8px 6px;box-sizing:border-box;background:#f0f1f2;color:rgba(0,0,0,.54);font:400 13px/20px "Roboto Mono",monospace;text-align:right;overflow:hidden;user-select:none}
+.ep-jsoned-t{flex:1;min-width:0;border:0;outline:0;resize:none;margin:0;padding:8px 10px;font:400 13px/20px "Roboto Mono",monospace;color:rgba(0,0,0,.87);background:transparent;white-space:pre;overflow:auto;tab-size:2}
+.ep-dlg.ep-dlg-kvfull{width:calc(100vw - 48px)!important;max-width:none!important;height:calc(100vh - 48px)!important;max-height:none!important;display:flex;flex-direction:column}
+.ep-dlg.ep-dlg-kvfull .ep-dlg-body{flex:1;min-height:0;display:flex;flex-direction:column}.ep-dlg.ep-dlg-kvfull .ep-gform{flex:1;min-height:0}
+.ep-dlg.ep-dlg-kvfull .ep-kvjrow{flex:1;min-height:0;align-items:stretch}.ep-dlg.ep-dlg-kvfull .ep-kvjrow>.v{display:flex;flex-direction:column}
+.ep-dlg.ep-dlg-kvfull .ep-jsoned{flex:1;min-height:0}.ep-dlg.ep-dlg-kvfull .ep-jsoned-b{flex:1;height:auto;min-height:0}
