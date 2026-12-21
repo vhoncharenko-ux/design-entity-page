@@ -3914,7 +3914,7 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
 var FROZEN={edit:"0",a1:"split",dsec:"wide",lval:"name",hst:"dot",edlk:"outline",inst:"outlined",edst:"field",pinl:"lanes",tlsub:"plain",ver:"h",pver:"h",preset:"3",layout:"cards",body:"cards",pstyle:"card",rad:"12",btn:"8",
   gview:"tree",mng:"menu",actpos:"ov",pinv:"timeline",tlm:"chart",dvar:"sections",pside:"left",lkchip:"pill",hfacts:"strip",tlreal:"demo",dtw:"lbl",hstrip:"card"};
 function frzApply(){var ch=0;for(var k in FROZEN)if(S[k]!==FROZEN[k]){S[k]=FROZEN[k];ch=1}return ch}
-function frzPanel(){try{$$("#pd .pd-seg").forEach(function(seg){var b=seg.querySelector("[data-pd]");if(b&&(FROZEN.hasOwnProperty(b.getAttribute("data-pd"))||b.getAttribute("data-pd")==="relv"))seg.classList.add("ep-frz") /* 21.12: the Relations view is switched in the tab itself (Diagram / Tables / List), not in the designer panel */});$$("#pd .ep-preset").forEach(function(x){x.classList.add("ep-frz")})}catch(e){}}
+function frzPanel(){try{$$("#pd .pd-seg").forEach(function(seg){var b=seg.querySelector("[data-pd]");if(b&&(FROZEN.hasOwnProperty(b.getAttribute("data-pd"))||(b.getAttribute("data-pd")==="relv"&&!seg.classList.contains("ep-pdrelv"))))seg.classList.add("ep-frz") /* 21.12: the Relations view is switched in the tab itself (Diagram / Tables / List), not in the designer panel */});$$("#pd .ep-preset").forEach(function(x){x.classList.add("ep-frz")})}catch(e){}}
 if(frzApply())save();
 var showFRZ=show;show=function(){frzApply();var r=showFRZ.apply(this,arguments);frzPanel();return r};setTimeout(function(){frzPanel()},0);setTimeout(function(){frzPanel()},400);
 
@@ -5031,3 +5031,34 @@ function pinAvail(){try{$$("#egDrawer .ep-tdselbar [data-favsel],#epPage .ep-tds
     [].forEach.call(fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]"),function(x){var k=x.getAttribute("data-fav").split("|").slice(1).join("|");if(f[kind].indexOf(k)<0)add++});
     var off=f[kind].length+add>FAVMAX;if(b.classList.contains("ep-pinoff")!==off)b.classList.toggle("ep-pinoff",off)})}catch(e){}}
 epStep(pinAvail);
+
+
+/* ===== 21.12 review (17) ===== */
+/* Pills: the coloured icon without a plate is the default now */
+if(!S.pilliDef2){S.pilli="color";S.pilliDef2=1;try{save()}catch(e){}}
+/* Relations: the table view is the default and the only one in the tab; the diagram stays as an A/B variant in the designer panel */
+if(!S.relvDef3){S.relv="tables";S.relvDef3=1;try{save()}catch(e){}}
+if(S.relv==="table")S.relv="tables";
+PD_NEW.unshift("relv");
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector(".ep-pdrelv"))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap ep-pdrelv" title="Relations tab: tables of parents and children (default), or the diagram"><span class="k">Relations view</span><span class="pd-segs">'+[["tables","Tables"],["diagram","Diagram"]].map(function(o){return '<button data-pd="relv" data-val="'+o[0]+'" class="'+(S.relv===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
+/* Queue is a pill right after the rule chain pill; a row with a link pill is one target: hover and click anywhere on it */
+function qPill(){try{$$("#egDrawer .epd-row .eph-qinl,#epPage .epd-row .eph-qinl").forEach(function(s){var v=s.parentElement,lk=v&&v.querySelector("a.ep-link.eph-lkp"),q0=s.querySelector(".eph-q");if(!lk||!q0)return;
+    var pl=document.createElement("a");pl.className="ep-link eph-lkp eph-qpill";pl.setAttribute("role","text");pl.setAttribute("data-pal","chain");pl.title="Queue: "+q0.textContent.trim();pl.innerHTML=mi("low_priority")+'<span class="t"><small>Queue</small>'+q(q0.textContent.trim())+'</span>';
+    lk.insertAdjacentElement("afterend",pl);s.remove()});
+  $$("#egDrawer .epd-row,#epPage .epd-row").forEach(function(row){var on=!!row.querySelector(":scope>.epd-v a.ep-link.eph-lkp:not(.eph-qpill)")&&!row.closest(".editing:not(.eph-fedit)")&&!(row.closest(".eph-fedit")&&!row.classList.contains("eph-fview"));
+    if(row.classList.contains("eph-rowgo")!==on)row.classList.toggle("eph-rowgo",on)})}catch(e){}}
+epStep(qPill);
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var row=t.closest(".epd-row.eph-rowgo");if(!row||t.closest("a:not(.eph-qpill),button,input,select,textarea,.eph-help,.ep-msel,.eph-tok"))return;
+  if(t.closest(".eph-qpill")){ev.preventDefault();ev.stopPropagation();return}var lks=row.querySelectorAll(":scope>.epd-v a.ep-link.eph-lkp:not(.eph-qpill)");if(lks.length!==1)return;lks[0].click()},true);
+/* MQTT rows: each value can be copied on its own (the type row copies all three) */
+function mqCopyBtns(){try{$$("#egDrawer .eph-mq,#epPage .eph-mq").forEach(function(row){var cn=row.querySelector(":scope>.epd-v>.eph-cnv");if(!cn||cn.querySelector("[data-mqcopy]")||cn.querySelector(".eph-dim"))return;
+    var what=row.classList.contains("eph-mqpw")?"p":row.classList.contains("eph-mqu")?"u":"c",nm=what==="p"?"password":what==="u"?"user name":"client ID";
+    var host=cn.querySelector(".eph-tok")||cn.firstElementChild||cn;host.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic" data-mqcopy="'+what+'" title="Copy '+nm+'" aria-label="Copy '+nm+'">'+mi("content_copy")+'</button>')})}catch(e){}}
+epStep(mqCopyBtns);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-mqcopy]");if(!b)return;ev.preventDefault();ev.stopPropagation();var m=mqc(rec()),k=b.getAttribute("data-mqcopy"),v=m[k]||"";
+  try{var pr=navigator.clipboard&&navigator.clipboard.writeText(v);if(pr&&pr.catch)pr.catch(function(){})}catch(e){}dlgToast((k==="p"?"Password":k==="u"?"User name":"Client ID")+" copied to clipboard")},true);
+/* selection mode: Create widget / Create dashboard carry their icon */
+var tdSelModeBarIc=tdSelModeBar;tdSelModeBar=function(fr){var x=tdSelModeBarIc.apply(this,arguments);try{var b=fr.querySelector('.ep-tdselbar [data-selm="done"]');if(b&&SELM){var ic=SELM.act==="ai"?"auto_awesome":"widgets",cur=b.querySelector(".mat-icon");
+    if(!cur||cur.getAttribute("data-sic")!==ic){if(cur)cur.remove();b.insertAdjacentHTML("afterbegin",mi(ic));var n=b.querySelector(".mat-icon");if(n)n.setAttribute("data-sic",ic)}}}catch(e){}return x};
