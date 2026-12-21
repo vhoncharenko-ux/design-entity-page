@@ -4427,12 +4427,12 @@ function detOrder(){try{var anchors=$$("#egDrawer .eph-crrow,#epPage .eph-crrow"
       {cr.insertAdjacentHTML("beforebegin",'<div class="epd-row epd-hrow eph-crtype"><span class="epd-k">Credentials type</span><span class="epd-v"><span class="eph-cnv"><span>'+q(name)+'</span></span></span></div>');ty=cr.previousElementSibling}}
     if(ed&&ty){ty.remove();ty=null}
     if(ty)ty.classList.toggle("eph-fview",sec.classList.contains("editing"));
-    if(ty&&!ed){var pen=cr.querySelector(":scope>.epd-v>.eph-fpen"),tv=ty.querySelector(".epd-v");if(pen&&tv){if(tv.querySelector(".eph-fpen"))pen.remove();else tv.appendChild(pen)}}
+    if(ty&&!ed){var pen=cr.querySelector(":scope>.epd-v>.eph-fpen"),tv=ty.querySelector(".epd-v");if(pen&&tv&&!tv.querySelector(".eph-fpen")){var pc=pen.cloneNode(true);pc.title="Edit credentials";pc.setAttribute("aria-label","Edit credentials");tv.appendChild(pc)}}
     var rows=[].slice.call(sec.children),lab=function(x){var kk=x.querySelector&&x.querySelector(":scope>.epd-k");return kk&&kk.firstChild?String(kk.firstChild.textContent||"").trim():""},
       prof=rows.filter(function(x){return lab(x)==="Device profile"})[0],gw=rows.filter(function(x){return lab(x)==="Is gateway"})[0],ow=rows.filter(function(x){return x.classList&&x.classList.contains("eph-owat")})[0],st=sec.querySelector(":scope>.eph-cnrow");
     if(st&&prof&&prof.previousElementSibling!==st)sec.insertBefore(st,prof);
     if(ty&&cr.previousElementSibling!==ty)sec.insertBefore(ty,cr);
-    if(gw&&cr.nextElementSibling!==gw)cr.insertAdjacentElement("afterend",gw);
+    var tail=cr;while(tail.nextElementSibling&&tail.nextElementSibling.classList.contains("eph-mqrow"))tail=tail.nextElementSibling;if(gw&&tail.nextElementSibling!==gw)tail.insertAdjacentElement("afterend",gw);
     if(gw&&ow&&gw.nextElementSibling!==ow)gw.insertAdjacentElement("afterend",ow)})}catch(e){}}
 epStep(detOrder);
 
@@ -4468,7 +4468,7 @@ function selHeadBtns(){try{if(SELM&&!document.querySelector(".eg-tdframe.ep-selm
     var add=hd.querySelector('button[title="Add attribute"],button[title="Add telemetry"]');if(!add)return;
       var btn=function(act,ic,tt){return '<button class="mdc-button mdc-button--outlined eg-tdbtn eph-selnew" type="button" data-selact="'+act+'">'+mi(ic)+'<span class="mdc-button__label">'+tt+'</span></button>'};
     var h=btn("widget","widgets","New widget")+(kind==="t"?btn("ai","auto_awesome","New AI dashboard"):""),se=hd.querySelector(".eg-tdsearch"),sl=hd.querySelector(".eg-tdsel");
-    if(se)se.insertAdjacentHTML("afterend",h);else if(sl)sl.insertAdjacentHTML("afterend",h);else add.insertAdjacentHTML("beforebegin",h)})}catch(e){}}
+    add.insertAdjacentHTML("beforebegin",h)})}catch(e){}}
 epStep(selHeadBtns);
 function selCancel(fr){SELM=null;selClear(fr);tdSel(fr);try{selSync()}catch(e){}}
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
@@ -4895,3 +4895,29 @@ function selBarText(){try{$$(".eg-tdframe .ep-tdselbar").forEach(function(bar){[
 epStep(selBarText);
 var tdSelTx=tdSel;tdSel=function(fr){var x=tdSelTx.apply(this,arguments);selBarText();return x};
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-tdselbar .ep-selwid");if(!b)return;ev.preventDefault();ev.stopPropagation();var fr=b.closest(".eg-tdframe");nwOpen(nwChecked(fr),selKind(fr))},true);
+
+
+/* ===== 21.12 review (11) ===== */
+/* Toolbar order: what narrows the list (the scope switch) sits next to the search; New widget / New AI dashboard sit with the actions on the right */
+function tbOrder(){try{$$("#egDrawer .eg-tdhead,#epPage .eg-tdhead").forEach(function(hd){var se=hd.querySelector(":scope>.eg-tdsearch"),sc=hd.querySelector(":scope>.eph-ascope");if(se&&sc&&se.nextElementSibling!==sc)se.insertAdjacentElement("afterend",sc)})}catch(e){}}
+epStep(tbOrder);
+/* MQTT Basic: its three fields are three rows (Client ID, User name, Password), as the access token is one. Password is hidden until Show.
+   Copy takes all three at once, as the platform's "Copy MQTT credentials" (copy-device-credentials.component.ts). */
+function credRows(){try{$$("#egDrawer .eph-crrow[data-crt='MQTT Basic'],#epPage .eph-crrow[data-crt='MQTT Basic']").forEach(function(cr){if(cr.classList.contains("eph-mq")||cr.closest(".editing:not(.eph-fedit)")||cr.querySelector(".eph-ecred,.ep-credtg"))return;
+    var r=rec(),m=r?mqc(r):null,sec=cr.parentElement,ty=sec&&sec.querySelector(":scope>.eph-crtype");if(!m||!ty)return;
+    var k=cr.querySelector(".epd-k"),v=cr.querySelector(".epd-v"),pen=v&&v.querySelector(".eph-fpen"),penH=pen?pen.outerHTML:"";if(!k||!v)return;
+    var val=function(x){return x?'<span>'+q(x)+'</span>':'<span class="eph-dim">—</span>'};
+    var cn=v.querySelector(".eph-cnv");if(!cn)return;cr.classList.add("eph-mq");k.textContent="Client ID";cn.innerHTML=val(m.c);
+    var row=function(l,inner,cls){return '<div class="epd-row epd-hrow eph-mqrow eph-crnamed eph-mq '+cls+'" data-crt="MQTT Basic"><span class="epd-k">'+l+'</span><span class="epd-v"><span class="eph-cnv">'+inner+'</span>'+penH+'</span></div>'};
+    cr.insertAdjacentHTML("afterend",row("User name",val(m.u),"eph-mqu")+row("Password",m.p?'<span class="eph-tok"><code>'+q(m.p)+'</code></span>':val(""),"eph-mqpw"));
+    var tv=ty.querySelector(".eph-cnv>span")||ty.querySelector(".eph-cnv");if(tv&&!tv.querySelector("[data-copymqtt]"))tv.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic" data-copymqtt title="Copy MQTT credentials" aria-label="Copy MQTT credentials">'+mi("content_copy")+'</button>')});
+  /* the rows stay together under the type row, whatever was moved around them */
+  $$("#egDrawer .eph-crrow.eph-mq,#epPage .eph-crrow.eph-mq").forEach(function(cr){var sec=cr.parentElement,u=sec.querySelector(":scope>.eph-mqu"),pw=sec.querySelector(":scope>.eph-mqpw");
+    if(u&&cr.nextElementSibling!==u)cr.insertAdjacentElement("afterend",u);if(u&&pw&&u.nextElementSibling!==pw)u.insertAdjacentElement("afterend",pw)});
+  $$(".eph-mqpw .eph-tok").forEach(function(t){var mk=t.querySelector(".eph-tokm"),b=t.querySelector(".eph-tokeye");if(mk&&mk.getAttribute("aria-label")!=="Password is hidden")mk.setAttribute("aria-label","Password is hidden");
+    if(b){var on=b.getAttribute("aria-pressed")==="true",tt=on?"Hide password":"Show password";if(b.title!==tt){b.title=tt;b.setAttribute("aria-label",tt)}}})}catch(e){}}
+epStep(credRows);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-mqrow .eph-fpen");if(!b||S.racth!=="head")return;ev.preventDefault();ev.stopPropagation();FSNAP={};S.dBlk="conn";S.dEdit=0;S.dField="Credentials";save();show()},true);
+var tokSetMq=tokSet;tokSet=function(t,on){tokSetMq(t,on);try{if(t.closest(".eph-mqpw")){var b=t.querySelector(".eph-tokeye"),tt=on?"Hide password":"Show password";if(b){b.title=tt;b.setAttribute("aria-label",tt)}}}catch(e){}};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-copymqtt]");if(!b)return;ev.stopPropagation();ev.preventDefault();var m=mqc(rec()),o={};if(m.c)o.clientId=m.c;if(m.u)o.userName=m.u;if(m.p)o.password=m.p;
+  try{var pr=navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(o).replace(/"([^"]+)":/g,"$1:"));if(pr&&pr.catch)pr.catch(function(){})}catch(e){}dlgToast("Device MQTT authentication has been copied to clipboard")},true);

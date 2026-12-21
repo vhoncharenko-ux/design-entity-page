@@ -329,7 +329,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 27.11: split screen — the panel is white; sections are separated by 6px grey dividers instead of cards */
 .tb-root.ep-split #egDrawer .tb-details-body.ep2-body{background:#fff!important;padding:0!important;gap:0!important}
 .tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
-.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:6px solid #f5f5f5!important}
+.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:1px solid rgba(0,0,0,.12)!important}
 
 .tb-root.ep-split #egDrawer .ep2-body>.ep2-subs{margin:8px 8px 0!important;align-self:flex-start}
 /* review 27.11: D — Edit per section (header button) with Cancel / Save under the section being edited */
@@ -391,7 +391,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 27.11: C — white body, sections as rows separated by 6px grey dividers; page header gets more top padding */
 .eg-pagecard[data-ver="c"] .ep2-cbody.epd-body{background:#fff!important;padding:0!important;gap:0!important}
 .eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;max-width:none!important}
-.eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec+.epd-sec{border-top:6px solid #f5f5f5!important}
+.eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec+.epd-sec{border-top:1px solid rgba(0,0,0,.12)!important}
 .eg-pagecard.ep2-page .epd-head.epe-head{padding-top:20px!important}
 /* review 27.11: side navigation (C) uses the platform green */
 .ep2-vnav a.active{color:var(--tb-primary-500,#00695c)!important;background:rgba(0,105,92,.08)!important;border-left-color:var(--tb-primary-500,#00695c)!important}
@@ -1653,7 +1653,7 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 /* 08.12: pinned Telemetry / Attributes sections */
 .eph-pinwrap{padding:0!important}
 .eph-pinsec+.eph-pinsec{border-top:1px solid rgba(0,0,0,.08)}
-#egDrawer .eph-pinsec+.eph-pinsec{border-top:6px solid #f2f2f2}
+#egDrawer .eph-pinsec+.eph-pinsec{border-top:1px solid rgba(0,0,0,.12)}
 .eph-pinrows .eph-pinrow .epd-v{display:flex;align-items:center}
 .eph-pinrows .eph-pinrow .eph-sparkbtn{margin:0 10px 0 0!important;padding:0!important;border:0;background:none;cursor:pointer;line-height:0}
 .eph-pinrows .eph-pinrow .epd-k{display:flex;align-items:center}
@@ -2966,7 +2966,7 @@ html body .tb-root.ep-pleft #epPage .eph-pg{grid-template-columns:minmax(360px,4
 html body .tb-root.ep-pleft #epPage .eph-pg>.eph-side{order:-1}
 html body .tb-root.tb-root #epPage .eph-hedit.eph-hedit.eph-hedit{display:none!important}
 /* 14.12 review: dividers between the Details groups — the same 6px band as between sections */
-.eph-dsecs .eph-dsub{border-top:6px solid #f5f5f5!important;margin-top:0!important;padding-top:14px}
+.eph-dsecs .eph-dsub{border-top:1px solid rgba(0,0,0,.12)!important;margin-top:0!important;padding-top:14px}
 /* 14.12 review: group titles in the same type as "General details" */
 .eph-dsecs .eph-dsub{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:rgba(0,0,0,.87)!important;padding:14px 16px 6px 20px!important}
 /* "?" help with tooltip next to a Details label */
@@ -3736,8 +3736,8 @@ html body .tb-root #egDrawer .epd-tline>.epd-title{min-width:0;overflow:hidden;t
 html body .tb-root #egDrawer .epd-tline>:not(.epd-title){flex:none}
 /* 16.12 review: Connection & data header is 50px high; a section divider before it (it opens the Overview in the panel) */
 html body .tb-root #egDrawer .eph-pinwrap .eph-pinh{height:50px!important;min-height:50px!important;padding:0 16px 0 20px!important;align-items:center!important;box-sizing:border-box;flex-wrap:nowrap!important}
-html body .tb-root #egDrawer .epd-body>.eph-pinwrap.eph-pintop{border-top:6px solid #f5f5f5!important}
-html body .tb-root #egDrawer .epd-body>.eph-attrcard{border-top:6px solid #f5f5f5}
+html body .tb-root #egDrawer .epd-body>.eph-pinwrap.eph-pintop{border-top:1px solid rgba(0,0,0,.12)!important}
+html body .tb-root #egDrawer .epd-body>.eph-attrcard{border-top:1px solid rgba(0,0,0,.12)}
 html body .tb-root .eph-tl-sub .eph-subtg{display:none!important}
 html body .tb-root .eph-tl-sub{cursor:default!important}
 /* 16.12 review: taller telemetry charts; max / min figures sit outside the dashed bounds (above the top one, below the bottom one) */
@@ -3969,7 +3969,7 @@ html body .tb-root .eph-tl .eph-tl-none{border-bottom-color:#e0e0e0!important}
 html body .tb-root .eph-attrcard .eph-acard .t{height:20px;overflow:visible}
 html body .tb-root .eph-acard .t .eph-rowmore.eph-acbtn{margin:-6px -8px -6px 0!important}
 /* Data sections = Wide dividers */
-html body .tb-root.ep-dsec .eph-pinwrap .eph-attrcard.eph-attrin{border-bottom:6px solid #f5f5f5!important}
+html body .tb-root.ep-dsec .eph-pinwrap .eph-attrcard.eph-attrin{border-bottom:1px solid rgba(0,0,0,.12)!important}
 html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh{border-top:0!important}
 html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh .eph-dsttl{display:flex;flex-direction:column;gap:2px}
 html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh .eph-favnote2{display:none}
@@ -4015,7 +4015,7 @@ html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-attrcard .epd-sec
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl{padding:0!important}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl :is(.eph-tl-lane,.eph-tl-axis,.eph-tl-sub){padding-left:20px!important;box-sizing:border-box}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl :is(.eph-tl-lane,.eph-tl-axis,.eph-tl-sub)::after{left:0!important;right:0!important}
-html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl.eph-tlx{position:relative;border-top:6px solid #f5f5f5;margin-top:0}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl.eph-tlx{position:relative;border-top:1px solid rgba(0,0,0,.12);margin-top:0}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tlx>.eph-tl-sub.eph-tl-sub{margin-top:0!important}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tlx>.eph-tl-sub.eph-tl-sub::before{display:none!important}
 html body .tb-root.ep-dsec .eph-tlx>.eph-tlx-ax{display:none!important}
@@ -4134,7 +4134,7 @@ html:has(.tb-root:is(.ep-edlk-outline,.ep-edlk-solid)) .ep-gdpanel .ep-gdframe.e
 html:has(.tb-root:is(.ep-edlk-outline,.ep-edlk-solid)) .ep-gdpanel .ep-gdframe.editing .ep-gdfh :is(b,.eph-bmode,.mat-icon,.material-icons){color:#fff!important}
 html:has(.tb-root.ep-edlk-dim) .ep-gdpanel .ep-gdframe.editing .ep-gdfh b{color:rgba(0,0,0,.87)!important}
 /* 17.12: a wide divider separates the connection messages from the first section */
-html body .tb-root #egDrawer .epd-body>.eph-bantop:not(:empty){border-bottom:6px solid #f5f5f5}
+html body .tb-root #egDrawer .epd-body>.eph-bantop:not(:empty){border-bottom:1px solid rgba(0,0,0,.12)}
 /* 17.12: Inactive follows the Disconnected style — red text on a light red chip with a hollow ring; in the header it is a plain red ring (no fill) */
 html body .tb-root #egTable .mat-column-st .status[data-st="off"]{color:#d12730!important;background-color:rgba(209,39,48,.08)!important}
 html body .tb-root.tb-root.tb-root.tb-root.ep-hst-dot :is(.epd-tline,.eph-tline,.ep-tt2)>.status:not([data-st="ok"]){background:transparent!important;border:2px solid #d12730!important;box-sizing:border-box!important;animation:none!important}
@@ -4156,7 +4156,7 @@ html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban div.eph-cban-h{display:
 html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban div.eph-cban-h b{font-weight:500!important;color:#b71c1c!important}
 /* 17.12: side column — Processing and Firmware & software are blocks of the same card (wide dividers), not nested cards */
 html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side{gap:0!important;row-gap:0!important}
-html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side>.epd-sec{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side>.epd-sec{border:0!important;border-top:1px solid rgba(0,0,0,.12)!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 html body .tb-root #epPage .eph-pg>.eph-bantop{order:-2!important}
 /* 17.12: no extra bottom padding under the Details block when the data sections follow it */
 html body .tb-root.tb-root.tb-root #egDrawer .epd-body>.epd-sec.eph-dsecs:not(.eph-dsecs2){padding-bottom:0!important}
@@ -4961,7 +4961,7 @@ html body .tb-root #egDrawer .epd-row.eph-orgrow>.epd-v>.eph-fpen{display:inline
 html body .tb-root .ep-rcpage .tb-main-toolbar .ep-rct{margin:0!important;font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px;color:rgba(0,0,0,.87)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .tb-root #epPage .eph-side{padding-bottom:0!important}
 html body .tb-root .eph-emptygrp{display:none!important}
-html body .tb-root #epPage .eph-side>.eph-sgrp{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html body .tb-root #epPage .eph-side>.eph-sgrp{border:0!important;border-top:1px solid rgba(0,0,0,.12)!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 
 /* ===== 21.12 review (4) ===== */
 .ep-kvac .ep-mselo.act{background:rgba(29,27,32,.12)!important}
@@ -4983,7 +4983,7 @@ html body .tb-root .eph-sev-warning{--sc:#b26500!important;--si:url("data:image/
 html body .tb-root .eph-sev-indeterminate{--sc:rgba(0,0,0,.54)!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E")}
 /* Overview data · Tables */
 html body .tb-root.ep-ovt .eph-pinwrap:has(.eph-ovt) :is(.eph-pinh,.eph-tl,.eph-tl-nav,.eph-attrcard){display:none!important}
-html body .tb-root .eph-ovt .eph-ovts+.eph-ovts{border-top:6px solid #f5f5f5}
+html body .tb-root .eph-ovt .eph-ovts+.eph-ovts{border-top:1px solid rgba(0,0,0,.12)}
 html body .tb-root .eph-ovt .eph-ovts{padding-bottom:8px}
 html body .tb-root .eph-ovt .eph-ovtf{border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;background:none!important}
 html body .tb-root .eph-ovt .eph-ovth .eph-axttl{display:inline-flex;align-items:center;gap:8px}
@@ -5338,3 +5338,23 @@ html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a{height:28px!important;m
 /* the toolbar row follows its controls: 48px instead of 64 */
 html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead{min-height:48px!important;height:auto!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .ep-tdselbar .mdc-button.ep-selbtn:not(.ep-seltx){width:28px!important;min-width:28px!important;height:28px!important;border-radius:4px!important}
+
+/* ===== 21.12 review (11) ===== */
+/* inline edit: a line on the left of what is being edited */
+html body .tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>:is(.epd-row:not(.eph-fview),.eph-ffoot){box-shadow:inset 2px 0 0 #00695c!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit.eph-nohd{overflow:hidden}
+/* toolbar: the switch next to the search; icons as the header's (20px, ink .54) */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead>.eg-tdsearch+.tb-toggle-header{margin-left:12px!important}
+.tb-root :is(#egDrawer,#epPage) .eg-tdhead .ep-ib:not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){color:rgba(0,0,0,.54)!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead .eg-tdsearch :is(.mat-icon,.material-icons){color:rgba(0,0,0,.54)!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead>.eph-selnew{margin-left:0!important;margin-right:4px}
+/* MQTT rows */
+html body .tb-root :is(#egDrawer,#epPage) .eph-crtype [data-copymqtt]{margin-left:6px}
+/* facts strip: a light outline instead of a grey plate */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc{background:none!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>:is(.epd-row:not(.eph-fview),.epd-sfoot.eph-ffoot){box-shadow:inset 2px 0 0 #00695c!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit.eph-nohd{border-radius:0!important}
+html body .tb-root :is(#egDrawer,#epPage) .eph-crtype .eph-cnv>span{display:inline-flex;align-items:center}
+/* severity mark keeps its 12px size wherever the chip sits (the timeline's svg rules stretched it) */
+html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark{display:inline-block!important;width:12px!important;height:12px!important;flex:none;position:static!important}
+html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark svg{display:block!important;width:12px!important;height:12px!important;position:static!important;inset:auto!important;transform:none!important}
