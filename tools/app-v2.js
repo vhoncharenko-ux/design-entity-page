@@ -3908,9 +3908,9 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
    Still switchable in the panel: Screen, Mode, entity, data set (normal / stress) and Add result — they are states, not design variants.
    The code of the other variants is still in place (not reachable); remove it step by step, see the code review notes in the project doc. */
 var FROZEN={edit:"0",a1:"split",dsec:"wide",lval:"name",hst:"dot",edlk:"outline",inst:"outlined",edst:"field",pinl:"lanes",tlsub:"plain",ver:"h",pver:"h",preset:"3",layout:"cards",body:"cards",pstyle:"card",rad:"12",btn:"8",
-  gview:"tree",mng:"menu",actpos:"ov",pinv:"timeline",tlm:"chart",dvar:"sections",pside:"left",lkchip:"pill",hfacts:"strip",relv:"diagram",tlreal:"demo",dtw:"lbl",hstrip:"card"};
+  gview:"tree",mng:"menu",actpos:"ov",pinv:"timeline",tlm:"chart",dvar:"sections",pside:"left",lkchip:"pill",hfacts:"strip",tlreal:"demo",dtw:"lbl",hstrip:"card"};
 function frzApply(){var ch=0;for(var k in FROZEN)if(S[k]!==FROZEN[k]){S[k]=FROZEN[k];ch=1}return ch}
-function frzPanel(){try{$$("#pd .pd-seg").forEach(function(seg){var b=seg.querySelector("[data-pd]");if(b&&FROZEN.hasOwnProperty(b.getAttribute("data-pd")))seg.classList.add("ep-frz")});$$("#pd .ep-preset").forEach(function(x){x.classList.add("ep-frz")})}catch(e){}}
+function frzPanel(){try{$$("#pd .pd-seg").forEach(function(seg){var b=seg.querySelector("[data-pd]");if(b&&(FROZEN.hasOwnProperty(b.getAttribute("data-pd"))||b.getAttribute("data-pd")==="relv"))seg.classList.add("ep-frz") /* 21.12: the Relations view is switched in the tab itself (Diagram / Tables / List), not in the designer panel */});$$("#pd .ep-preset").forEach(function(x){x.classList.add("ep-frz")})}catch(e){}}
 if(frzApply())save();
 var showFRZ=show;show=function(){frzApply();var r=showFRZ.apply(this,arguments);frzPanel();return r};setTimeout(function(){frzPanel()},0);setTimeout(function(){frzPanel()},400);
 
@@ -4320,3 +4320,16 @@ var overviewHState=overviewH;overviewH=function(r){var h=overviewHState(r);if(!h
   return h.replace(/(<span class="eph-cnv"><span>)<b class="eph-cn-(?:on|off)">(?:Active|Inactive)<\/b>/,'$1<b class="eph-cn-off">Inactive</b> <span class="eph-dim">no activity yet</span>')};
 var factsHTMLState=factsHTML;factsHTML=function(r){var h=factsHTMLState(r);if(!h||S.ent!=="device"||!r||!devIsNew(r))return h;
   return h.replace(/(<span class="eph-fchip eph-fhc[^"]*"><b>)(?:Active|Inactive)(<\/b>)(<i>[^<]*<\/i>)?/,function(m,a,c){return a+"Inactive"+c+'<i> · no activity yet</i>'})};
+
+/* ===== 21.12 review: every dropdown opens the Material 3 menu (.ep-mselp), never the operating system's own list.
+   A native <select> keeps its place and look as the field; only its popup is replaced, so no form layout changes.
+   Selects already turned into .ep-msel buttons (section edit) use the same panel. ===== */
+var NSEL_LAST=null;
+var mselCloseN=mselClose;mselClose=function(){if(MSEL)NSEL_LAST={b:MSEL.b,t:Date.now()};return mselCloseN.apply(this,arguments)};
+function nselOk(s){return s&&s.tagName==="SELECT"&&!s.multiple&&!s.disabled&&!s.classList.contains("ep-msel-n")&&!s.hasAttribute("data-gaddsel")}
+function nselOpen(s){var items=[].map.call(s.options,function(o){return {v:o.value,t:o.textContent,hid:o.hidden||(o.disabled&&o.value==="")}}).filter(function(x){return !x.hid});
+  mselOpen(s,items,s.value,function(v){mselClose();if(s.value!==v){s.value=v;s.dispatchEvent(new Event("input",{bubbles:true}));s.dispatchEvent(new Event("change",{bubbles:true}))}try{if(s.isConnected)s.focus()}catch(e){}});
+  if(MSEL){MSEL.p.classList.add("ep-mselp-n");var f=MSEL.p.querySelector(".sel")||MSEL.p.querySelector(".ep-mselo");if(f)try{f.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener("mousedown",function(ev){if(ev.button)return;var s=ev.target.closest&&ev.target.closest("select");if(!nselOk(s))return;ev.preventDefault();
+  var again=NSEL_LAST&&NSEL_LAST.b===s&&Date.now()-NSEL_LAST.t<80;try{s.focus()}catch(e){}if(!again)nselOpen(s)},true);
+document.addEventListener("keydown",function(ev){var s=ev.target;if(MSEL||!nselOk(s))return;if(ev.key===" "||ev.key==="Enter"||ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();ev.stopPropagation();nselOpen(s)}},true);

@@ -2908,8 +2908,8 @@ html body .tb-root.ep-new #egDrawer>header .epd-acts a.ep-newtab.ep-newtab,html 
 .eph-relframe{min-height:0}
 /* 14.12 review: smaller band before General access */
 .ep-gfr.acc{border-top:4px solid #eceeef}
-.eph-relframe>.eg-tdhead{display:none!important}
-.eg-tdhead .eph-relv{display:none!important}
+.eph-relframe>.eg-tdhead>.eph-ic{display:none!important} /* 21.12: the header is back for the view switch; Diagram and Tables keep their own Add buttons */
+/* 21.12 review: the Relations view switch (Diagram / Tables / List) is back in the tab header */
 /* 14.12 review: Relations Tables use the same header/cell style as the tab tables (List) */
 .eph-rtbl th{font:500 14px/22px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;height:56px;padding:0 12px!important;border-bottom:1px solid rgba(0,0,0,.08)}
 .eph-rtbl td{font-size:13px!important;height:52px;padding:0 12px!important}
@@ -4802,3 +4802,14 @@ html body .tb-root .eph-cnv .eph-cnt{margin-left:8px;color:rgba(0,0,0,.54);font:
 html body .tb-root .eph-cnv .eph-cnn{color:rgba(0,0,0,.6);font:400 14px/20px Roboto,sans-serif}
 html body .tb-root .eph-cnv b.eph-cn-off.eph-cn-ntr{color:rgba(0,0,0,.66)!important;background:rgba(0,0,0,.06)!important}
 html body .tb-root .eph-cnv>span{display:inline-flex;align-items:center;flex-wrap:wrap;min-width:0}
+
+/* ===== 21.12 review: all dropdown menus follow Material 3 (menu container: 4px corners, elevation level 2, 48px items,
+   the selected item on a tinted container with a trailing check). One panel for every select in the prototype. ===== */
+.ep-mselp{padding:8px 0!important;border-radius:4px!important;background:#fff!important;box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15)!important;z-index:2147483600!important;min-width:112px;max-width:min(480px,calc(100vw - 16px))}
+.ep-mselo{min-height:48px!important;padding:12px 16px!important;gap:12px;font:400 14px/20px Roboto,"Helvetica Neue",sans-serif!important;letter-spacing:.25px!important;color:#1d1b20!important}
+.ep-mselo:hover{background:rgba(29,27,32,.08)!important}
+.ep-mselo:focus-visible{background:rgba(29,27,32,.12)!important}
+.ep-mselo.sel{color:#00695c!important;background:rgba(0,105,92,.12)!important;font-weight:500!important}
+.ep-mselo.sel:hover{background:rgba(0,105,92,.16)!important}
+.ep-mselo.sel::after{content:"check";margin-left:auto;flex:none;font:normal 20px/20px "Material Icons";font-feature-settings:"liga";-webkit-font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap;direction:ltr;color:#00695c}
+select[aria-expanded="true"]{outline-color:#00695c}
