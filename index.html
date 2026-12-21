@@ -15181,7 +15181,7 @@ function relTab(r){var up=[],down=[],path=[];
     if(!r.gw&&(r.n==="Thermostat T-101"||r.n==="AM308 Room 101"))up.push(["Created","Device","Gateway GW-01"])}
   else{path=["Building A","Floor 2"];up=[["Contains","Asset","Floor 2"]];down=[["Contains","Device","AM308 Room 101"],["Contains","Device","Thermostat T-101"]]}
   ((S.relx||{})[S.ent+"|"+r.n]||[]).forEach(function(x){(x[0]==="up"?up:down).push([x[1],x[2],x[3]])}); /* relations added in the prototype */
-  var rows=up.map(function(x){return [mi("north")+'Parent',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}).concat(down.map(function(x){return [mi("south")+'Child',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}));
+  var rows=up.map(function(x){return [mi("hub")+'Parent',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}).concat(down.map(function(x){return [mi("workspaces")+'Child',x[0],x[1],'<a class="ep-link">'+x[2]+'</a>']}));
   var tr=rows.map(function(x){return '<tr><td class="eg-tdcb"><span class="eg-tdbox"></span></td>'+x.map(function(c,i){return '<td'+(i===0?' class="eph-rdir"':'')+'>'+c+'</td>'}).join("")+'<td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="More">'+mi("more_vert")+'</button></td></tr>'}).join("");
   var rv=S.relv||"diagram",tg='<div class="tb-toggle-header eph-relv" data-seg>'+[["diagram","Diagram"],["tables","Tables"],["table","List"]].map(function(x){return '<span class="tb-toggle'+(rv===x[0]?' checked':'')+'" data-relv="'+x[0]+'">'+x[1]+'</span>'}).join("")+'</div>';
   if(rv==="tables")return '<div class="eg-tdframe eph-relframe"><div class="eg-tdhead">'+tg+'<span class="flex-1"></span>'+
@@ -15198,9 +15198,9 @@ function relTables(r,up,down){var IC={Asset:"domain",Device:"devices_other",Cust
   var tbl=function(dir,ic,ttl,rows,add){var body=rows.length?rows.map(function(x){return '<tr data-rnode="'+x[1]+'|'+x[2]+'"><td><span class="eph-rtname">'+mi(IC[x[1]]||"category")+'<a class="ep-link">'+x[2]+'</a></span></td><td>'+x[1]+'</td><td>'+x[0]+'</td><td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></td></tr>'}).join(""):'<tr class="eph-rtempty"><td colspan="4">No '+ttl.toLowerCase()+'</td></tr>';
     return '<div class="eph-rtbl"><div class="eph-rth">'+mi(ic)+'<b>'+ttl+'</b><span class="eph-dim">'+rows.length+'</span><span class="flex-1"></span><button class="mdc-button eph-rtadd" data-reladd>'+mi("add")+'<span>'+add+'</span></button></div>'+
       '<div class="eph-rtsc"><table><thead><tr><th>Entity</th><th>Type</th><th>Relation</th><th></th></tr></thead><tbody>'+body+'</tbody></table></div></div>'};
-  return '<div class="eph-rflow eph-rtflow">'+tbl("up","north","Parents",up,"Add parent")+'<i class="eph-rv eph-rarr"></i>'+
+  return '<div class="eph-rflow eph-rtflow">'+tbl("up","hub","Parents",up,"Add parent")+'<i class="eph-rv eph-rarr"></i>'+
     '<div class="eph-rnode eph-rself">'+mi(IC[S.ent==="device"?"Device":"Asset"])+'<span class="t"><b>'+r.n+'</b><small>'+me+'</small></span></div>'+
-    '<i class="eph-rv eph-rarr"></i>'+tbl("down","south","Children",down,"Add child")+'</div>'}
+    '<i class="eph-rv eph-rarr"></i>'+tbl("down","workspaces","Children",down,"Add child")+'</div>'}
 function relFlow(r,up,down){var IC={Asset:"domain",Device:"devices_other",Customer:"supervisor_account"};
   function node(x,dir){return '<div class="eph-rnode" data-rnode="'+x[1]+'|'+x[2]+'" tabindex="0">'+mi(IC[x[1]]||"category")+'<span class="t"><a class="ep-link">'+x[2]+'</a><small>'+x[1]+'</small></span><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></div>'}
   function chip(t,dir){return '<span class="eph-rtype" title="'+(dir==="up"?t+' → this':'this → '+t)+'">'+t+'</span>'}
@@ -15212,9 +15212,9 @@ function relFlow(r,up,down){var IC={Asset:"domain",Device:"devices_other",Custom
   var dns=down.length?down.map(function(x){return '<div class="eph-rcell">'+'<i class="eph-rv"></i>'+chip(x[0],"down")+'<i class="eph-rv eph-rarr"></i>'+node(x,"down")+'</div>'}).join("")+add("Add child"):ghost("Add child");
   return '<div class="eph-rflow">'+
     '<div class="eph-rrow eph-rup'+(up.length?' hasadd':' empty')+'">'+ups+'</div>'+
-    '<div class="eph-rselfc"><i class="eph-rv'+(up.length?'':' dash')+'"></i>'+lbl("north","Parents",up.length)+'<i class="eph-rv eph-rarr'+(up.length?'':' dash')+'"></i>'+
+    '<div class="eph-rselfc"><i class="eph-rv'+(up.length?'':' dash')+'"></i>'+lbl("hub","Parents",up.length)+'<i class="eph-rv eph-rarr'+(up.length?'':' dash')+'"></i>'+
     '<div class="eph-rnode eph-rself">'+mi(IC[S.ent==="device"?"Device":"Asset"])+'<span class="t"><b>'+r.n+'</b><small>'+me+'</small></span></div>'+
-    '<i class="eph-rv'+(down.length?'':' dash')+'"></i>'+lbl("south","Children",down.length)+'<i class="eph-rv'+(down.length?'':' dash')+'"></i></div>'+
+    '<i class="eph-rv'+(down.length?'':' dash')+'"></i>'+lbl("workspaces","Children",down.length)+'<i class="eph-rv'+(down.length?'':' dash')+'"></i></div>'+
     '<div class="eph-rrow eph-rdown'+(down.length?' hasadd':' empty')+'">'+dns+'</div></div>'}
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var v=t.closest("[data-relv]");if(v){ev.stopPropagation();ev.preventDefault();S.relv=v.getAttribute("data-relv");save();show();return}
