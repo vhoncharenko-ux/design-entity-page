@@ -329,7 +329,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 27.11: split screen — the panel is white; sections are separated by 6px grey dividers instead of cards */
 .tb-root.ep-split #egDrawer .tb-details-body.ep2-body{background:#fff!important;padding:0!important;gap:0!important}
 .tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec){border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important}
-.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:1px solid rgba(0,0,0,.12)!important}
+.tb-root.ep-split #egDrawer .ep2-body>:is(.epd-sec,.ep2-sec)+:is(.epd-sec,.ep2-sec){border-top:6px solid #f5f5f5!important}
 
 .tb-root.ep-split #egDrawer .ep2-body>.ep2-subs{margin:8px 8px 0!important;align-self:flex-start}
 /* review 27.11: D — Edit per section (header button) with Cancel / Save under the section being edited */
@@ -391,7 +391,7 @@ mat-paginator.ep-pag{display:flex;justify-content:flex-end;align-items:center;ga
 /* review 27.11: C — white body, sections as rows separated by 6px grey dividers; page header gets more top padding */
 .eg-pagecard[data-ver="c"] .ep2-cbody.epd-body{background:#fff!important;padding:0!important;gap:0!important}
 .eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;max-width:none!important}
-.eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec+.epd-sec{border-top:1px solid rgba(0,0,0,.12)!important}
+.eg-pagecard[data-ver="c"] .ep2-cbody>.epd-sec+.epd-sec{border-top:6px solid #f5f5f5!important}
 .eg-pagecard.ep2-page .epd-head.epe-head{padding-top:20px!important}
 /* review 27.11: side navigation (C) uses the platform green */
 .ep2-vnav a.active{color:var(--tb-primary-500,#00695c)!important;background:rgba(0,105,92,.08)!important;border-left-color:var(--tb-primary-500,#00695c)!important}
@@ -1653,7 +1653,7 @@ td.eph-rdir{white-space:nowrap}td.eph-rdir .mat-icon,td.eph-rdir .material-icons
 /* 08.12: pinned Telemetry / Attributes sections */
 .eph-pinwrap{padding:0!important}
 .eph-pinsec+.eph-pinsec{border-top:1px solid rgba(0,0,0,.08)}
-#egDrawer .eph-pinsec+.eph-pinsec{border-top:1px solid rgba(0,0,0,.12)}
+#egDrawer .eph-pinsec+.eph-pinsec{border-top:6px solid #f2f2f2}
 .eph-pinrows .eph-pinrow .epd-v{display:flex;align-items:center}
 .eph-pinrows .eph-pinrow .eph-sparkbtn{margin:0 10px 0 0!important;padding:0!important;border:0;background:none;cursor:pointer;line-height:0}
 .eph-pinrows .eph-pinrow .epd-k{display:flex;align-items:center}
@@ -2966,7 +2966,7 @@ html body .tb-root.ep-pleft #epPage .eph-pg{grid-template-columns:minmax(360px,4
 html body .tb-root.ep-pleft #epPage .eph-pg>.eph-side{order:-1}
 html body .tb-root.tb-root #epPage .eph-hedit.eph-hedit.eph-hedit{display:none!important}
 /* 14.12 review: dividers between the Details groups — the same 6px band as between sections */
-.eph-dsecs .eph-dsub{border-top:1px solid rgba(0,0,0,.12)!important;margin-top:0!important;padding-top:14px}
+.eph-dsecs .eph-dsub{border-top:6px solid #f5f5f5!important;margin-top:0!important;padding-top:14px}
 /* 14.12 review: group titles in the same type as "General details" */
 .eph-dsecs .eph-dsub{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:rgba(0,0,0,.87)!important;padding:14px 16px 6px 20px!important}
 /* "?" help with tooltip next to a Details label */
@@ -3736,8 +3736,8 @@ html body .tb-root #egDrawer .epd-tline>.epd-title{min-width:0;overflow:hidden;t
 html body .tb-root #egDrawer .epd-tline>:not(.epd-title){flex:none}
 /* 16.12 review: Connection & data header is 50px high; a section divider before it (it opens the Overview in the panel) */
 html body .tb-root #egDrawer .eph-pinwrap .eph-pinh{height:50px!important;min-height:50px!important;padding:0 16px 0 20px!important;align-items:center!important;box-sizing:border-box;flex-wrap:nowrap!important}
-html body .tb-root #egDrawer .epd-body>.eph-pinwrap.eph-pintop{border-top:1px solid rgba(0,0,0,.12)!important}
-html body .tb-root #egDrawer .epd-body>.eph-attrcard{border-top:1px solid rgba(0,0,0,.12)}
+html body .tb-root #egDrawer .epd-body>.eph-pinwrap.eph-pintop{border-top:6px solid #f5f5f5!important}
+html body .tb-root #egDrawer .epd-body>.eph-attrcard{border-top:6px solid #f5f5f5}
 html body .tb-root .eph-tl-sub .eph-subtg{display:none!important}
 html body .tb-root .eph-tl-sub{cursor:default!important}
 /* 16.12 review: taller telemetry charts; max / min figures sit outside the dashed bounds (above the top one, below the bottom one) */
@@ -3969,7 +3969,7 @@ html body .tb-root .eph-tl .eph-tl-none{border-bottom-color:#e0e0e0!important}
 html body .tb-root .eph-attrcard .eph-acard .t{height:20px;overflow:visible}
 html body .tb-root .eph-acard .t .eph-rowmore.eph-acbtn{margin:-6px -8px -6px 0!important}
 /* Data sections = Wide dividers */
-html body .tb-root.ep-dsec .eph-pinwrap .eph-attrcard.eph-attrin{border-bottom:1px solid rgba(0,0,0,.12)!important}
+html body .tb-root.ep-dsec .eph-pinwrap .eph-attrcard.eph-attrin{border-bottom:6px solid #f5f5f5!important}
 html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh{border-top:0!important}
 html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh .eph-dsttl{display:flex;flex-direction:column;gap:2px}
 html body .tb-root.ep-dsec .eph-pinwrap .eph-pinh .eph-favnote2{display:none}
@@ -4015,7 +4015,7 @@ html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-attrcard .epd-sec
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl{padding:0!important}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl :is(.eph-tl-lane,.eph-tl-axis,.eph-tl-sub){padding-left:20px!important;box-sizing:border-box}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl :is(.eph-tl-lane,.eph-tl-axis,.eph-tl-sub)::after{left:0!important;right:0!important}
-html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl.eph-tlx{position:relative;border-top:1px solid rgba(0,0,0,.12);margin-top:0}
+html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tl.eph-tlx{position:relative;border-top:6px solid #f5f5f5;margin-top:0}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tlx>.eph-tl-sub.eph-tl-sub{margin-top:0!important}
 html body .tb-root.tb-root.ep-dsec :is(#egDrawer,#epPage) .eph-pinwrap .eph-tlx>.eph-tl-sub.eph-tl-sub::before{display:none!important}
 html body .tb-root.ep-dsec .eph-tlx>.eph-tlx-ax{display:none!important}
@@ -4134,7 +4134,7 @@ html:has(.tb-root:is(.ep-edlk-outline,.ep-edlk-solid)) .ep-gdpanel .ep-gdframe.e
 html:has(.tb-root:is(.ep-edlk-outline,.ep-edlk-solid)) .ep-gdpanel .ep-gdframe.editing .ep-gdfh :is(b,.eph-bmode,.mat-icon,.material-icons){color:#fff!important}
 html:has(.tb-root.ep-edlk-dim) .ep-gdpanel .ep-gdframe.editing .ep-gdfh b{color:rgba(0,0,0,.87)!important}
 /* 17.12: a wide divider separates the connection messages from the first section */
-html body .tb-root #egDrawer .epd-body>.eph-bantop:not(:empty){border-bottom:1px solid rgba(0,0,0,.12)}
+html body .tb-root #egDrawer .epd-body>.eph-bantop:not(:empty){border-bottom:6px solid #f5f5f5}
 /* 17.12: Inactive follows the Disconnected style — red text on a light red chip with a hollow ring; in the header it is a plain red ring (no fill) */
 html body .tb-root #egTable .mat-column-st .status[data-st="off"]{color:#d12730!important;background-color:rgba(209,39,48,.08)!important}
 html body .tb-root.tb-root.tb-root.tb-root.ep-hst-dot :is(.epd-tline,.eph-tline,.ep-tt2)>.status:not([data-st="ok"]){background:transparent!important;border:2px solid #d12730!important;box-sizing:border-box!important;animation:none!important}
@@ -4156,7 +4156,7 @@ html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban div.eph-cban-h{display:
 html body .tb-root #epPage .eph-pg>.eph-bantop .eph-cban div.eph-cban-h b{font-weight:500!important;color:#b71c1c!important}
 /* 17.12: side column — Processing and Firmware & software are blocks of the same card (wide dividers), not nested cards */
 html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side{gap:0!important;row-gap:0!important}
-html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side>.epd-sec{border:0!important;border-top:1px solid rgba(0,0,0,.12)!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html body .tb-root #epPage .eph-side>.eph-p2.eph-p2side>.epd-sec{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 html body .tb-root #epPage .eph-pg>.eph-bantop{order:-2!important}
 /* 17.12: no extra bottom padding under the Details block when the data sections follow it */
 html body .tb-root.tb-root.tb-root #egDrawer .epd-body>.epd-sec.eph-dsecs:not(.eph-dsecs2){padding-bottom:0!important}
@@ -4961,7 +4961,7 @@ html body .tb-root #egDrawer .epd-row.eph-orgrow>.epd-v>.eph-fpen{display:inline
 html body .tb-root .ep-rcpage .tb-main-toolbar .ep-rct{margin:0!important;font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px;color:rgba(0,0,0,.87)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .tb-root #epPage .eph-side{padding-bottom:0!important}
 html body .tb-root .eph-emptygrp{display:none!important}
-html body .tb-root #epPage .eph-side>.eph-sgrp{border:0!important;border-top:1px solid rgba(0,0,0,.12)!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html body .tb-root #epPage .eph-side>.eph-sgrp{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 
 /* ===== 21.12 review (4) ===== */
 .ep-kvac .ep-mselo.act{background:rgba(29,27,32,.12)!important}
@@ -4983,7 +4983,7 @@ html body .tb-root .eph-sev-warning{--sc:#b26500!important;--si:url("data:image/
 html body .tb-root .eph-sev-indeterminate{--sc:rgba(0,0,0,.54)!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E")}
 /* Overview data · Tables */
 html body .tb-root.ep-ovt .eph-pinwrap:has(.eph-ovt) :is(.eph-pinh,.eph-tl,.eph-tl-nav,.eph-attrcard){display:none!important}
-html body .tb-root .eph-ovt .eph-ovts+.eph-ovts{border-top:1px solid rgba(0,0,0,.12)}
+html body .tb-root .eph-ovt .eph-ovts+.eph-ovts{border-top:6px solid #f5f5f5}
 html body .tb-root .eph-ovt .eph-ovts{padding-bottom:8px}
 html body .tb-root .eph-ovt .eph-ovtf{border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;background:none!important}
 html body .tb-root .eph-ovt .eph-ovth .eph-axttl{display:inline-flex;align-items:center;gap:8px}
@@ -5494,11 +5494,10 @@ html body .ep-gdpanel nav.ep-gdtabs>button.on{background:#033633!important;color
 
 /* ===== 21.12 review (14) ===== */
 /* group titles (Organization, Processing…): less air above */
-html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs .eph-dsub{margin-top:2px!important;padding-top:6px!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs .eph-dsub{margin-top:8px!important;padding-top:8px!important}
 /* table header as the AI tables' (table.sol-table th): 30px, 400 12/16, muted, a 1px line, no shadow; rows on the same line colour */
 html body .tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdtbl thead th,html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovt table thead th{height:30px!important;padding-top:0!important;padding-bottom:0!important;font:400 12px/16px Roboto,sans-serif!important;letter-spacing:.2px!important;color:rgba(0,0,0,.56)!important;background:#fff!important;box-shadow:none!important;border-bottom:1px solid rgba(0,0,0,.12)!important}
 html body .tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdtbl thead th *{font-weight:400!important;font-size:12px!important;color:inherit}
-html body .tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdtbl tbody td{border-bottom:1px solid rgba(0,0,0,.12)!important}
 html body .tb-root.tb-root #egTable mat-header-row,html body .tb-root.tb-root #egTable .mat-mdc-header-row{height:30px!important;min-height:30px!important;border-bottom:1px solid rgba(0,0,0,.12)!important;box-shadow:none!important}
 html body .tb-root.tb-root #egTable :is(mat-header-cell,.mat-mdc-header-cell){font:400 12px/16px Roboto,sans-serif!important;letter-spacing:.2px!important;color:rgba(0,0,0,.56)!important;box-shadow:none!important}
 html body .tb-root.tb-root #egTable :is(mat-header-cell,.mat-mdc-header-cell) *{font-weight:400!important;font-size:12px!important}
@@ -5575,3 +5574,69 @@ html body .epx.epx.epx .epx-f,html body .ep-dlg .epx.epx .epx-f{background:none!
 html body .epx.epx.epx .epx-src,html body .ep-dlg .epx.epx .epx-src{background:none!important;color:#dfe7ec!important}
 html body .epx.epx .x-kw{color:#8fe3d3!important}html body .epx.epx .x-st{color:#f2c98a!important}html body .epx.epx .x-nu{color:#d4b4f7!important}html body .epx.epx .x-fn{color:#d7e8a3!important}html body .epx.epx .x-pr{color:#9cc8f2!important}html body .epx.epx .x-cm{color:#8a98a3!important}
 html body .epx.epx .epx-sig:not(.epx-lbl){color:rgba(255,255,255,.7)!important}
+
+/* ===== 21.12 review (16): dialogs take the same controls ===== */
+/* buttons of every dialog: text / stroked = outlined ink, primary = deep teal; 32px, radius 8 */
+html body .ep-dlg :is(.mdc-button.ep-dlg-txt,.mdc-button.ep-awb.txt,.mdc-button.ep-awb.strp):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;justify-content:center;height:32px!important;min-height:32px!important;padding:0 12px!important;gap:6px;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;box-shadow:none!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:rgba(0,0,0,.76)!important}
+html body .ep-dlg :is(.mdc-button.ep-dlg-txt,.mdc-button.ep-awb.txt,.mdc-button.ep-awb.strp):not(#_):not(#_):not(#_) .mdc-button__label{font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
+html body .ep-dlg :is(.mdc-button.ep-dlg-txt,.mdc-button.ep-awb.txt,.mdc-button.ep-awb.strp):not(#_):not(#_):not(#_):is(:hover,:focus-visible):not([disabled]){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important;color:rgba(0,0,0,.87)!important}
+html body .ep-dlg :is(.mdc-button.ep-dlg-txt,.mdc-button.ep-awb.txt,.mdc-button.ep-awb.strp):not(#_):not(#_):not(#_)[disabled]{color:rgba(0,0,0,.38)!important;cursor:default}
+html body .ep-dlg :is(.mdc-button.ep-dlg-pri,.mdc-button.ep-awb.pri):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;justify-content:center;height:32px!important;min-height:32px!important;padding:0 16px!important;gap:6px;border:0!important;border-radius:8px!important;background:#033633!important;box-shadow:none!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:#fff!important}
+html body .ep-dlg :is(.mdc-button.ep-dlg-pri,.mdc-button.ep-awb.pri):not(#_):not(#_):not(#_) :is(.mdc-button__label,.mat-icon,.material-icons){color:#fff!important}
+html body .ep-dlg :is(.mdc-button.ep-dlg-pri,.mdc-button.ep-awb.pri):not(#_):not(#_):not(#_) .mdc-button__label{font:inherit!important;letter-spacing:inherit!important}
+html body .ep-dlg :is(.mdc-button.ep-dlg-pri,.mdc-button.ep-awb.pri):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0 0 0 -4px!important}
+html body .ep-dlg :is(.mdc-button.ep-dlg-pri,.mdc-button.ep-awb.pri):not(#_):not(#_):not(#_):is(:hover,:focus-visible):not([disabled]){background:#23504e!important}
+html body .ep-dlg :is(.mdc-button.ep-dlg-pri,.mdc-button.ep-awb.pri):not(#_):not(#_):not(#_)[disabled]{background:rgba(0,0,0,.12)!important;color:rgba(0,0,0,.38)!important;cursor:default}
+html body .ep-dlg :is(.mdc-button.ep-dlg-pri,.mdc-button.ep-awb.pri):not(#_):not(#_):not(#_)[disabled] :is(.mdc-button__label,.mat-icon){color:rgba(0,0,0,.38)!important}
+html body .ep-dlg .ep-dlg-pri.ep-dlg-warn:not(#_):not(#_):not(#_):not(#_),html body .ep-dlg .ep-dlg-pri.warn:not(#_):not(#_):not(#_):not(#_){background:#D12730!important}
+/* dialog head: a little more air; close = the 32px icon button */
+html body .ep-dlg .ep-dlg-head{min-height:68px!important;padding:6px 16px 6px 24px!important}
+html body .ep-dlg .ep-dlg-head .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important;border-radius:8px!important;color:rgba(0,0,0,.54)!important}
+/* add wizard: Cancel in the left corner; thin dividers; a taller description */
+html body .ep-dlg .ep-aw-row>[data-aw="cancel"]{order:-1}
+html body .ep-dlg textarea[data-awf="desc"]{min-height:88px!important;height:88px;padding-top:10px!important;line-height:20px;resize:vertical}
+/* segmented control (.k-seg of the AI block) */
+html body .k-seg{display:inline-flex;flex-wrap:wrap;border:1px solid rgba(0,0,0,.1);border-radius:8px;overflow:hidden;background:#fff;vertical-align:middle}
+html body .k-seg>button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-left:1px solid rgba(0,0,0,.1);border-radius:0;background:#fff;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;transition:background-color .15s ease,color .15s ease}
+html body .k-seg>button:first-child{border-left:0}
+html body .k-seg>button:hover:not([aria-pressed="true"]){background:#f5f5f5}
+html body .k-seg>button[aria-pressed="true"]{background:#033633;color:#fff}
+html body .k-seg>button:focus-visible{outline:2px solid #00897b;outline-offset:-2px}
+html body .ep-dlg label.ep-osseg{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:12px;width:auto!important;min-width:0;border:0!important;padding:0!important;background:none!important}
+html body .ep-dlg label.ep-osseg>.l{position:static!important;transform:none!important;padding:0!important;background:none!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important}
+/* selected rows: a lighter wash */
+html body .tb-root.tb-root.tb-root .eg-tdframe .eg-tdtbl tbody tr.ep-tdchk,html body .tb-root.tb-root.tb-root .eg-tdframe .eg-tdtbl tbody tr.ep-tdchk>td{background:rgba(0,0,0,.04)!important}
+/* pin is hidden while the selection does not fit the limit */
+html body .tb-root .ep-tdselbar .ep-pinoff{display:none!important}
+/* New widget dialog: section titles as on the entity page; chips field scrolls; the tinted zone starts at the divider */
+.ep-dlg-nw2 .ep-nwpvh{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:.1px;color:rgba(0,0,0,.87)!important;margin:0 0 12px!important}
+.ep-dlg-nw2 .ep-nwf>.ep-nwpvh{margin:4px 0 2px!important}
+.ep-dlg-nw2 .ep-nwci{max-height:116px;overflow-y:auto;align-content:flex-start}
+.ep-dlg-nw2 .ep-nwdiv{display:none!important}
+.ep-dlg-nw2 .ep-nwf{padding-bottom:20px!important}
+.ep-dlg-nw2 .ep-wm.ep-nwpvw{margin-top:0!important;border-top:1px solid rgba(0,0,0,.12)!important}
+
+/* 21.12, later: wide dividers between groups are back; a white gap stays between the last row and the divider */
+.ep-dlg-nwd .ep-nwdr{border-bottom-color:rgba(0,0,0,.06)}
+/* header caption as in the AI block's record head: one quiet line, parts split by a middle dot */
+html body .tb-root .eph-hsub :is(.lb,.ds){font:400 14px/20px Roboto,sans-serif!important;letter-spacing:.2px;color:rgba(0,0,0,.6)!important;margin:0!important;padding:0!important}
+html body .tb-root .eph-hsub .lb+.ds::before{content:"·";margin:0 6px;color:rgba(0,0,0,.6)}
+html body .tb-root .eph-hsub{gap:0!important}
+/* segmented control stays on one line */
+html body .k-seg{flex-wrap:nowrap}
+html body .ep-dlg label.ep-osseg{flex:none!important}
+html body .ep-dlg .ep-cfg.ep-cfg-row{flex-wrap:wrap;row-gap:10px}
+/* entity pills as the AI block's entity chip: radius 8, the icon on a small plate in the entity palette */
+html body .tb-root a.ep-link.eph-lkp[data-pal="device"]{--pb:#e9efff}html body .tb-root a.ep-link.eph-lkp[data-pal="chain"]{--pb:#f7eaff}html body .tb-root a.ep-link.eph-lkp[data-pal="people"]{--pb:#ffe9f1}html body .tb-root a.ep-link.eph-lkp[data-pal="view"]{--pb:#e0f7e5}html body .tb-root a.ep-link.eph-lkp[data-pal="path"]{--pb:#dbf5ff}html body .tb-root a.ep-link.eph-lkp[data-pal="rule"]{--pb:#ffebdf}
+html body .tb-root.tb-root.tb-root a.ep-link.eph-lkp.eph-lkp{border-radius:8px!important}
+html body .tb-root.tb-root.tb-root:not(.ep-pillc) a.ep-link.eph-lkp.eph-lkp>:is(.mat-icon,.material-icons),html body .tb-root.tb-root.tb-root:not(.ep-pillc) a.ep-link.eph-lkp.eph-lkp:is(:hover,:focus-visible)>:is(.mat-icon,.material-icons){background:var(--pb,#e9efff)!important;color:var(--pc,#535eb8)!important;border-radius:5px!important}
+/* profile pills: the "D" / "A" box icon */
+html body .tb-root.tb-root.tb-root a.ep-link.eph-lkp.eph-lkp>.mat-icon[data-mdi]{position:relative;font-size:0!important;color:transparent!important}
+html body .tb-root a.ep-link.eph-lkp>.mat-icon[data-mdi]::after{content:"";position:absolute;inset:0;margin:auto;width:14px;height:14px;background:var(--pc,#535eb8);-webkit-mask:var(--mi) center/14px 14px no-repeat;mask:var(--mi) center/14px 14px no-repeat}
+html body .tb-root .mat-icon[data-mdi="d"]{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 7v10h4a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H9zm2 2h2v6h-2V9z'/%3E%3C/svg%3E")}
+html body .tb-root .mat-icon[data-mdi="a"]{--mi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 7a2 2 0 0 0-2 2v8h2v-4h2v4h2V9a2 2 0 0 0-2-2h-2zm0 2h2v2h-2V9z'/%3E%3C/svg%3E")}
+/* pill hover as the AI block's entity chip: the name gets an underline, no green wash */
+html body .tb-root.tb-root.tb-root a.ep-link.eph-lkp.eph-lkp:is(:hover,:focus-visible){background:#fff!important;border-color:rgba(0,0,0,.12)!important;color:rgba(0,0,0,.87)!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root a.ep-link.eph-lkp.eph-lkp:is(:hover,:focus-visible) .t{text-decoration:underline!important;text-underline-offset:3px;color:rgba(0,0,0,.87)!important}
+/* selection mode: the toolbar row gets a light green wash from the top, fading to white */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-selm>.eg-tdhead{background:linear-gradient(to bottom,rgba(0,105,92,.12),rgba(0,105,92,0) 100%),#fff!important}
