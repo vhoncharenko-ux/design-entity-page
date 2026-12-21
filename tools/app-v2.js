@@ -4704,7 +4704,7 @@ var ALFT=["Added","Deleted","Updated","Attributes updated","Attributes deleted",
 function dlgALF(){var d=GD.alf;if(!d)return;var body='<div class="ep-gform"><div class="ep-gfr ep-alfr"><span class="k">Audit log types</span><div class="v"><div class="ep-alfl" role="group" aria-label="Audit log types">'+ALFT.map(function(t){var on=d.sel.indexOf(t)>=0;return '<button type="button" class="ep-alfc'+(on?' on':'')+'" aria-pressed="'+(on?"true":"false")+'" data-alf="'+t+'">'+t+'</button>'}).join("")+'</div><div class="ep-alfh">'+(d.sel.length?d.sel.length+" selected":"Any type")+'</div></div></div></div>';
   dlgOpen("Audit log filter",body,dlgBtn("Reset","alfreset")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Update","alfgo",1,!d.dirty),"ep-dlg-gadd ep-dlg-gform ep-dlg-alf")}
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
-  var ob=t.closest(".eg-tdhead .eg-tdbtn");if(ob&&/^(Audit log filter|Filter: )/.test((ob.querySelector(".mdc-button__label")||ob).textContent.trim())&&ob.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();GD.alf={sel:(S.alf||[]).slice(),dirty:0};dlgALF();return}
+  var ob=t.closest(".eg-tdhead .eg-tdbtn");if(ob&&S.gtab==="Activity"&&/^(Audit log filter|Filter: )/.test((ob.querySelector(".mdc-button__label")||ob).textContent.trim())&&ob.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();GD.alf={sel:(S.alf||[]).slice(),dirty:0};dlgALF();return}
   if(!GD.alf)return;var c=t.closest(".ep-dlg-alf [data-alf]");if(c){ev.preventDefault();ev.stopPropagation();var v=c.getAttribute("data-alf"),i=GD.alf.sel.indexOf(v);if(i>=0)GD.alf.sel.splice(i,1);else GD.alf.sel.push(v);GD.alf.dirty=1;dlgALF();return}
   var b=t.closest(".ep-dlg-alf [data-dlg]");if(!b)return;var k=b.getAttribute("data-dlg");if(k==="close"){GD.alf=null;return}ev.preventDefault();ev.stopPropagation();
   if(k==="alfreset"){GD.alf.sel=[];GD.alf.dirty=1;dlgALF();return}if(k==="alfgo"){S.alf=ALFT.filter(function(x){return GD.alf.sel.indexOf(x)>=0});GD.alf=null;dlgClose();save();show()}},true);
@@ -5150,3 +5150,92 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
     var json=['{','  "entityType": "DEVICE",','  "entityName": "'+q((rec()||{}).n||"")+'",','  "actionType": "'+q((tr2.children[ths.indexOf("Type")]||{}).textContent||"")+'",','  "status": "'+q((tr2.children[ths.indexOf("Status")]||{}).textContent||"")+'"','}'];
     try{epxDlgCss()}catch(e){}dlgOpen("Audit log details",'<div class="ep-gform ep-rdet">'+rows+'</div><div class="epx" style="margin-top:12px"><div class="epx-h"><span class="epx-sig epx-lbl">Activity data</span><span class="flex-1"></span><span class="epx-lang">JSON</span></div><div class="epx-b"><div class="epx-var on" data-lang="JSON"><div class="epx-src">'+json.map(function(l,i){return '<div class="epx-ln"><span class="n">'+(i+1)+'</span><span class="c">'+l.replace(/("[^"]*")(\s*:)/g,'<span class="x-pr">$1</span>$2').replace(/: ("[^"]*")/g,': <span class="x-st">$1</span>')+'</span></div>'}).join("")+'</div></div></div></div>',dlgBtn("Close","close"),"ep-dlg-rdet");return}
   var ab=t.closest('[data-dlg="aldack"],[data-dlg="aldclr"]');if(ab&&GD.aldet){ev.preventDefault();ev.stopPropagation();GD.aldet=null;dlgClose();dlgToast(ab.getAttribute("data-dlg")==="aldack"?"1 alarm acknowledged":"1 alarm cleared")}},true);
+
+/* ===== 21.12 review (21): audit before the demo ===== */
+/* a new tab always opens from its top (the body kept the previous tab's scroll position) */
+var R21TAB="";function tabTop(){var k=(S.row==null?"":S.row)+"|"+(S.gtab||"")+"|"+(S.ent||"");if(k===R21TAB)return;R21TAB=k;
+  [].forEach.call(document.querySelectorAll("#egDrawer .epd-body,#epPage .epd-body"),function(b){if(b.scrollTop)b.scrollTop=0})}
+epStep(tabTop);
+
+/* help marks: the outlined glyph, as info / error */
+EP_ICALIAS.help="help_outline";
+
+/* Alarms › filter. Platform (alarm-filter-config.component.html): the button reads "Alarm filter" and opens a panel with
+   Alarm status list (Active, Cleared, Acknowledged, Unacknowledged), Alarm severity list, Alarm type list and Assignee, with Reset / Cancel / Update;
+   with a filter set the button reads "Filter: Active, Major". Here it is a dialog (a popover on the platform) and the type list offers this device's alarm types.
+   Before this the button opened the audit log filter. */
+var ALFS=["Active","Cleared","Acknowledged","Unacknowledged"],ALFV=["Critical","Major","Minor","Warning","Indeterminate"],ALFA=["All","Assigned to me","Tenant admin"];
+function almF(){var f=S.almf||{};return {st:(f.st||[]).slice(),sev:(f.sev||[]).slice(),ty:(f.ty||[]).slice(),as:f.as||"All"}}
+function almLabel(){var f=almF(),p=[];if(f.st.length)p.push(f.st.join(", "));if(f.sev.length)p.push(f.sev.join(", "));if(f.ty.length)p.push(f.ty.join(", "));if(f.as==="Assigned to me")p.push("Assigned to me");else if(f.as!=="All")p.push("Assigned");return p.length?"Filter: "+p.join(", "):"Alarm filter"}
+function almFrame(){if(S.gtab!=="Alarms")return null;return [].filter.call(document.querySelectorAll("#egDrawer .eg-tdframe,#epPage .eg-tdframe"),function(fr){return fr.offsetParent&&tblType(fr)==="alarm"&&fr.querySelector(".eg-tdhead .eg-tdbtn")})[0]}
+function almCol(fr,name){var ix=-1;[].forEach.call(fr.querySelectorAll("thead th"),function(th,i){if(th.textContent.trim()===name)ix=i});return ix}
+function almTypes(){var fr=almFrame(),o=[];if(!fr)return o;var ix=almCol(fr,"Type");if(ix<0)return o;[].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var c=tr.children[ix],t=c&&c.textContent.trim();if(t&&o.indexOf(t)<0)o.push(t)});return o.sort()}
+function dlgALM(){var d=GD.almf;if(!d)return;var grp=function(lab,key,list,hint){return '<div class="ep-gfr ep-alfr"><span class="k">'+lab+'</span><div class="v"><div class="ep-alfl" role="group" aria-label="'+lab+'">'+list.map(function(t){var on=d[key].indexOf(t)>=0;return '<button type="button" class="ep-alfc'+(on?' on':'')+'" aria-pressed="'+(on?"true":"false")+'" data-almf="'+key+'|'+q(t)+'">'+q(t)+'</button>'}).join("")+'</div>'+(hint?'<div class="ep-alfh">'+(d[key].length?d[key].length+" selected":hint)+'</div>':'')+'</div></div>'};
+  var body='<div class="ep-gform ep-almf">'+grp("Alarm status list","st",ALFS)+grp("Alarm severity list","sev",ALFV)+grp("Alarm type list","ty",d.types,"Any type")+
+    '<div class="ep-gfr"><span class="k">Assignee</span><div class="v"><select class="epd-in" data-almas="">'+ALFA.map(function(a){return '<option'+(a===d.as?' selected':'')+'>'+a+'</option>'}).join("")+'</select></div></div></div>';
+  dlgOpen("Alarm filter",body,dlgBtn("Reset","almreset")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Update","almgo",1,!d.dirty),"ep-dlg-gadd ep-dlg-gform ep-dlg-alf ep-dlg-almf")}
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var ob=t.closest(".eg-tdhead .eg-tdbtn");if(ob&&S.gtab==="Alarms"&&/^(Alarm filter|Filter: )/.test((ob.querySelector(".mdc-button__label")||ob).textContent.trim())&&ob.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();var f=almF();GD.almf={st:f.st,sev:f.sev,ty:f.ty,as:f.as,types:almTypesAll(),dirty:0};dlgALM();return}
+  if(!GD.almf)return;var c=t.closest(".ep-dlg-almf [data-almf]");if(c){ev.preventDefault();ev.stopPropagation();var kv=c.getAttribute("data-almf").split("|"),arr=GD.almf[kv[0]],i=arr.indexOf(kv[1]);if(i>=0)arr.splice(i,1);else arr.push(kv[1]);GD.almf.dirty=1;dlgALM();return}
+  var b=t.closest(".ep-dlg-almf [data-dlg]");if(!b)return;var k=b.getAttribute("data-dlg");if(k==="close"){GD.almf=null;return}ev.preventDefault();ev.stopPropagation();
+  if(k==="almreset"){GD.almf.st=[];GD.almf.sev=[];GD.almf.ty=[];GD.almf.as="All";GD.almf.dirty=1;dlgALM();return}
+  if(k==="almgo"){var d=GD.almf;S.almf={st:ALFS.filter(function(x){return d.st.indexOf(x)>=0}),sev:ALFV.filter(function(x){return d.sev.indexOf(x)>=0}),ty:d.ty.slice(),as:d.as};GD.almf=null;dlgClose();save();almApply()}},true);
+window.addEventListener("change",function(ev){var s=ev.target&&ev.target.closest&&ev.target.closest(".ep-dlg-almf [data-almas]");if(!s||!GD.almf)return;GD.almf.as=s.value;GD.almf.dirty=1;dlgALM()},true);
+var ALMTY={};function almTypesAll(){var k=S.ent+"|"+S.row,a=ALMTY[k]=ALMTY[k]||[];almTypes().forEach(function(x){if(a.indexOf(x)<0)a.push(x)});return a.slice().sort()}
+/* the button's caption and the rows follow the filter */
+function almApply(){var fr=almFrame();if(!fr)return;almTypesAll();var lab=almLabel(),f=almF();
+  [].forEach.call(fr.querySelectorAll(".eg-tdhead .eg-tdbtn .mdc-button__label"),function(l){var t=l.textContent.trim();if(/^(Alarm filter|Filter: )/.test(t)&&t!==lab)l.textContent=lab});
+  var any=f.st.length||f.sev.length||f.ty.length||f.as!=="All",shown=0,rows=fr.querySelectorAll("tbody tr");
+  var cT=almCol(fr,"Type"),cS=almCol(fr,"Severity"),cA=almCol(fr,"Assignee"),cSt=almCol(fr,"Status");if(cT<0||cS<0||cA<0||cSt<0)return;
+  [].forEach.call(rows,function(tr){if(tr.children.length<=cSt)return;var ty=tr.children[cT].textContent.trim(),sv=tr.children[cS].textContent.trim(),as=tr.children[cA].textContent.trim(),st=tr.children[cSt].textContent.trim(),ok=true;
+    if(any){var a=f.st.filter(function(x){return x==="Active"||x==="Cleared"}),k=f.st.filter(function(x){return x==="Acknowledged"||x==="Unacknowledged"});
+      if(a.length&&!a.some(function(x){return st.indexOf(x)===0}))ok=false;
+      if(k.length&&!k.some(function(x){return new RegExp("(^| )"+x+"$").test(st)}))ok=false;
+      if(f.sev.length&&f.sev.indexOf(sv)<0)ok=false;if(f.ty.length&&f.ty.indexOf(ty)<0)ok=false;
+      if(f.as==="Assigned to me"&&as!=="Tenant admin")ok=false;if(f.as==="Tenant admin"&&as!=="Tenant admin")ok=false}
+    var hid=tr.classList.contains("ep-almhide");if(ok===hid)tr.classList.toggle("ep-almhide",!ok);if(ok)shown++});
+  var e=fr.querySelector(".ep-almnone");if(any&&!shown&&rows.length){if(!e){e=document.createElement("div");e.className="ep-almnone eg-tdempty";e.textContent="No alarms found";var tb=fr.querySelector(".eg-tdtbl");if(tb)tb.appendChild(e)}}else if(e)e.remove()}
+epStep(almApply);
+
+/* Audit logs: the row's Details action already opens the details, so the old "Details" column with the same button is dropped */
+function audCol(){[].forEach.call(document.querySelectorAll('#egDrawer .eg-tdframe,#epPage .eg-tdframe'),function(fr){if(!fr.offsetParent||tblType(fr)!=="audit")return;
+  var ths=fr.querySelectorAll("thead th"),ix=-1;[].forEach.call(ths,function(th,i){if(th.textContent.trim()==="Details")ix=i});if(ix<0)return;
+  if(!ths[ix].classList.contains("ep-r21hide"))ths[ix].classList.add("ep-r21hide");
+  [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var td=tr.children[ix];if(td&&!td.classList.contains("ep-r21hide"))td.classList.add("ep-r21hide")})})}
+epStep(audCol);
+
+/* toolbar actions that are not built in the prototype answer with the same note as the row actions (they did nothing) */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#egDrawer .eg-tdhead button,#epPage .eg-tdhead button");if(!b||b.disabled)return;
+  var t=(b.title||b.getAttribute("aria-label")||"").trim(),ic=((b.querySelector(".mat-icon")||{}).textContent||"").trim(),name="";
+  if(t==="Add calculated field"||t==="Add alarm rule")name=t;else if(t==="Import")name="Import calculated field";else if(/^Events filter$/i.test(t))name="Events filter";
+  else if(ic==="history"&&b.classList.contains("eg-tdbtn"))name="Time window";
+  if(name)dlgToast("Prototype: "+name)},true);
+
+/* stress-test data: an empty calculated fields table was filled with "Name 1 / Type 1"; it gets realistic rows instead */
+var stressRows21=stressRows;stressRows=function(cols,rows){if(S.data==="stress"&&!rows.length&&cols.join("|")==="Created time|Name|Type")
+  rows=[["2026-11-21 04:32:00","Battery level percent","Simple"],["2026-11-18 10:14:27","Uptime last 24 h","Script"],["2026-11-12 16:45:09","Signal quality index","Simple"]];
+  return stressRows21(cols,rows)};
+
+/* device / asset profile: the header icon is the same letter mark as in the profile pills (ENTITY_KINDS: mdi:alpha-d-box / alpha-a-box) */
+function profIcon(){var L=S.ent==="deviceProfile"?"D":S.ent==="assetProfile"?"A":"";[].forEach.call(document.querySelectorAll(".tb-root .eph-entic"),function(e){
+  if(!L){if(e.dataset.plt){delete e.dataset.plt}return}if(e.dataset.plt!==L)e.dataset.plt=L})}
+epStep(profIcon);
+
+/* Version control form: the tick boxes are the common checkbox */
+function vcBoxes(){[].forEach.call(document.querySelectorAll(".ep-vccb"),function(l){var ic=l.querySelector(".mat-icon");if(!ic)return;var on=/^check_box$/.test(ic.textContent.trim());if(l.classList.contains("on")!==on)l.classList.toggle("on",on)})}
+/* read-only tick marks in lists (the Default column of profiles) are drawn as the common checkbox too */
+function defBoxes(){[].forEach.call(document.querySelectorAll("#egTable mat-cell.mat-column-def>.mat-icon"),function(ic){var t=ic.textContent.trim();if(t!=="check_box"&&t!=="check_box_outline_blank")return;var v=t==="check_box"?"1":"0";if(ic.getAttribute("data-box")!==v)ic.setAttribute("data-box",v)})}
+epStep(defBoxes);
+/* profile actions without a flow in the prototype */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-qacts .epe-btn");if(!b)return;var t=(b.textContent||"").trim();if(t==="Export")dlgToast("Prototype: "+(b.title||"Export"))},true);
+epStep(vcBoxes);
+
+/* the list row's ⋮ menu acted on the open entity, not on the row it was opened from: the row is remembered and made current before the item runs */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#egTable mat-row [data-menu]");if(b){var r=b.closest("mat-row");window.__rowMenu=r?+r.getAttribute("data-row"):null;return}
+  var h=ev.target.closest&&ev.target.closest("[data-menu]");if(h){window.__rowMenu=null;return}
+  var it=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!it||window.__rowMenu==null||isNaN(window.__rowMenu))return;
+  var ix=window.__rowMenu;window.__rowMenu=null;if(ix!==S.row&&E().rows[ix]){S.row=ix;S.gtab="Overview";save()}},true);
+
+/* "1 attributes selected" → "1 attribute selected" (singular for one row, as the platform's plural forms) */
+function selSing(){[].forEach.call(document.querySelectorAll(".ep-tdselbar .ep-selt,.ep-selbar .ep-selt"),function(e){var n=e.querySelector(".t")||e;if(n.children.length)return;var t=n.textContent,m=/^1 (.+)s selected$/.exec(t.trim());if(m)n.textContent="1 "+m[1]+" selected"})}
+epStep(selSing);

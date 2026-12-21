@@ -5858,3 +5858,140 @@ html body .tb-root.tb-root.tb-root .ep-selbar .ep-ib:not(#_):not(#_):not(#_):not
 html body .tb-root.tb-root.tb-root .ep-selbar .ep-ib:not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important}
 html body .tb-root.tb-root.tb-root .ep-selbar .ep-ib:not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;border-radius:8px!important}
 html body .tb-root.tb-root.tb-root #egTable mat-row.mat-selected,html body .tb-root.tb-root.tb-root #egTable mat-row.ep-rowsel{background:rgba(0,0,0,.025)!important}
+
+/* ===== 21.12 review (21): audit before the demo ===== */
+/* -- groups panel header: the entity page's controls (32px, radius 8, white search, dark filled Add) -- */
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-gtitle.ep-tgsearch{padding:12px 12px 0!important;gap:6px!important;align-items:center!important;min-height:0!important;height:auto!important}
+html body .tb-root.tb-root.tb-root nav.ep-grpnav.ep-tree label.ep-tsearch.ep-tsearch{height:32px!important;min-height:32px!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:8px!important;background:#fff!important;padding:0 8px!important;box-sizing:border-box!important;flex:1 1 auto;min-width:0}
+html body .tb-root.tb-root.tb-root nav.ep-grpnav.ep-tree label.ep-tsearch>.mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root nav.ep-grpnav.ep-tree label.ep-tsearch>input{font:400 14px/20px Roboto,sans-serif!important;height:20px!important;min-width:0}
+html body .tb-root.tb-root.tb-root #epGrpNav :is(.ep-tgadd,.ep-sqbtn):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;flex:0 0 32px!important;padding:0!important;border-radius:8px!important;display:inline-flex!important;align-items:center;justify-content:center}
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-tgadd:not(#_):not(#_):not(#_){background:#033633!important;color:#fff!important}
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-tgadd:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#23504e!important}
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-sqbtn:not(#_):not(#_):not(#_){background:none!important;color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-sqbtn:not(#_):not(#_):not(#_) .mat-icon{color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-sqbtn:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-ttools{padding:8px 12px 0!important;height:auto!important;min-height:0!important}
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-ttools .tb-toggle-header.ep-tpvt{display:flex!important;width:100%!important}
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-ttools .tb-toggle-header.ep-tpvt .tb-toggle{flex:1 1 0!important;text-align:center;justify-content:center}
+/* -- every search field: radius 8, as the buttons next to it -- */
+html body .tb-root.tb-root.tb-root :is(label.eg-search,label.eg-tsearch,label.eg-tdsearch,label.ep-tsearch){border-radius:8px!important}
+/* -- paginator: 32px controls, radius 8; in the narrow split list the "Items per page" caption is dropped -- */
+html body .tb-root.tb-root.tb-root .ep-pag .navs button:not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important}
+html body .tb-root.tb-root.tb-root .ep-pag .navs button:not(#_):not(#_):not(#_):not([disabled]){color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root .ep-pag .navs button:not(#_):not(#_):not(#_):not([disabled]):hover{background:rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root .ep-pag .ppsbox{height:32px!important;min-height:32px!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:8px!important;background:#fff!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center;padding:0 4px 0 10px!important;font:400 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root .ep-pag{font:400 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.56)!important;white-space:nowrap!important;flex-wrap:nowrap!important}
+html body .tb-root.tb-root.tb-root .ep-pag #epRange{white-space:nowrap!important}
+html body .tb-root.tb-root.tb-root.ep-split .ep-pag .pps{font-size:0!important;margin:0!important}
+html body .tb-root.tb-root.tb-root.ep-split .ep-pag{gap:8px!important;padding:0 8px!important;justify-content:flex-end}
+html body .tb-root.tb-root.tb-root.ep-split .ep-pag .navs{gap:0!important;margin:0!important}
+/* -- Relations: Add parent / Add child are ordinary outlined buttons -- */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-rtadd:not(#_):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 12px 0 8px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;color:rgba(0,0,0,.76)!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:0!important;gap:6px;display:inline-flex!important;align-items:center}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-rtadd:not(#_):not(#_):not(#_) .mdc-button__label{color:rgba(0,0,0,.76)!important;font:inherit!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-rtadd:not(#_):not(#_):not(#_) .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important;margin:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-rtadd:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important}
+/* -- one switcher everywhere: the segmented control (toolbars, dialogs, group details) -- */
+html body :is(.tb-root,.ep-dlg) .tb-toggle-header.tb-toggle-header.tb-toggle-header{display:inline-flex!important;align-items:stretch!important;height:32px!important;min-height:32px!important;padding:0!important;gap:0!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;overflow:hidden!important;box-sizing:border-box!important;box-shadow:none!important}
+html body :is(.tb-root,.ep-dlg) .tb-toggle-header.tb-toggle-header.tb-toggle-header .tb-toggle{display:inline-flex!important;align-items:center!important;height:30px!important;min-height:30px!important;line-height:20px!important;padding:0 12px!important;margin:0!important;border:0!important;border-left:1px solid rgba(0,0,0,.1)!important;border-radius:0!important;font:500 13px/20px Roboto,sans-serif!important;letter-spacing:0!important;color:rgba(0,0,0,.87)!important;background:#fff!important;box-shadow:none!important;cursor:pointer}
+html body :is(.tb-root,.ep-dlg) .tb-toggle-header.tb-toggle-header.tb-toggle-header .tb-toggle:first-child{border-left:0!important}
+html body :is(.tb-root,.ep-dlg) .tb-toggle-header.tb-toggle-header.tb-toggle-header .tb-toggle:not(.checked):hover{background:#f5f5f5!important}
+html body :is(.tb-root,.ep-dlg) .tb-toggle-header.tb-toggle-header.tb-toggle-header .tb-toggle.checked{background:#033633!important;color:#fff!important}
+html body .ep-dlg .ep-tgl.ep-tgl{display:inline-flex!important;width:auto!important;height:32px!important;padding:0!important;gap:0!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;overflow:hidden!important;box-sizing:border-box!important}
+html body .ep-dlg .ep-tgl.ep-tgl>button{flex:0 0 auto!important;height:30px!important;min-height:30px!important;padding:0 12px!important;margin:0!important;border:0!important;border-left:1px solid rgba(0,0,0,.1)!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;font:500 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;cursor:pointer}
+html body .ep-dlg .ep-tgl.ep-tgl>button:first-child{border-left:0!important}
+html body .ep-dlg .ep-tgl.ep-tgl>button:not(.on):hover{background:#f5f5f5!important}
+html body .ep-dlg .ep-tgl.ep-tgl>button.on{background:#033633!important;color:#fff!important}
+/* -- radios: the checkbox family (16px, 1.5px ink, dark fill when picked) -- */
+html body :is(.tb-root,.ep-dlg,.ep-fltp) input[type=radio]{appearance:none!important;-webkit-appearance:none!important;width:16px!important;height:16px!important;min-width:16px;margin:0 8px 0 0!important;border:1.5px solid rgba(0,0,0,.54)!important;border-radius:50%!important;background:#fff!important;box-sizing:border-box!important;cursor:pointer;flex:none;vertical-align:middle}
+html body :is(.tb-root,.ep-dlg,.ep-fltp) input[type=radio]:hover{border-color:rgba(0,0,0,.87)!important}
+html body :is(.tb-root,.ep-dlg,.ep-fltp) input[type=radio]:checked{border-color:#033633!important;background:radial-gradient(circle,#033633 0 4px,#fff 4.5px)!important}
+/* -- filter chips (audit log types, alarm filter): radius 8, picked = dark -- */
+html body .ep-dlg .ep-alfc.ep-alfc{height:28px!important;padding:0 10px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;font:500 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important;cursor:pointer}
+html body .ep-dlg .ep-alfc.ep-alfc:not(.on):hover{background:#f5f5f5!important}
+html body .ep-dlg .ep-alfc.ep-alfc.on{background:#033633!important;border-color:#033633!important;color:#fff!important}
+/* -- form fields: radius 8, one stroke colour -- */
+html body .tb-root :is(input.epd-in,select.epd-in,textarea.epd-in){border-color:rgba(0,0,0,.24)!important}
+/* -- alarm filter rows / hidden rows / dropped column -- */
+html body .tb-root tr.ep-almhide{display:none!important}
+html body .tb-root :is(th,td).ep-r21hide{display:none!important}
+html body .ep-dlg.ep-dlg-almf .ep-alfl{display:flex;flex-wrap:wrap;gap:6px;max-height:none!important;overflow:visible!important}
+html body .ep-dlg.ep-dlg-almf .ep-gfr{margin-bottom:14px}
+html body .ep-dlg.ep-dlg-almf .ep-gfr>.k{padding-top:4px}
+html body .ep-dlg.ep-dlg-almf select.epd-in{height:40px;width:100%;padding:0 10px;border:1px solid rgba(0,0,0,.24);background:#fff;font:400 14px/20px Roboto,sans-serif}
+/* -- dialog body text used the close button's class and got its 32px box -- */
+html body .ep-dlg .ep-dlg-body .ep-dlg-x{display:block!important;width:auto!important;height:auto!important;min-width:0!important;padding:0!important;border-radius:0!important;background:none!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important}
+html body .ep-dlg.ep-dlg-gshare .ep-dlg-hint::before{content:"Entity group: "}
+/* -- list filter popover: the same controls as dialogs -- */
+html body .ep-fltp.ep-fltp{border-radius:12px!important;padding:16px!important;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(16,24,40,.1),0 12px 32px rgba(16,24,40,.1)!important;background:#fff!important}
+html body .ep-fltp .ep-fltr{border:0!important;padding:0!important;margin:0 0 12px!important;display:flex!important;align-items:center;gap:16px;background:none!important;border-radius:0!important}
+html body .ep-fltp .ep-fltr>span{flex:0 0 120px;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important}
+html body .ep-fltp .ep-fltr>select{flex:1;min-width:160px;height:40px!important;padding:0 10px!important;border:1px solid rgba(0,0,0,.24)!important;border-radius:4px!important;background:#fff!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+html body .ep-fltp .ep-fltf{display:flex!important;align-items:center;gap:8px;margin-top:4px!important;padding:0!important;border:0!important}
+html body .ep-fltp .ep-fltf .mdc-button.mdc-button{height:32px!important;min-height:32px!important;padding:0 12px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;color:rgba(0,0,0,.76)!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:0!important;box-shadow:none!important}
+html body .ep-fltp .ep-fltf .mdc-button.mdc-button .mdc-button__label{color:inherit!important;font:inherit!important}
+html body .ep-fltp .ep-fltf .mdc-button.mdc-button:not(.ep-dlg-pri):hover{background:#f7f7f7!important}
+html body .ep-fltp .ep-fltf .mdc-button.mdc-button.ep-dlg-pri{background:#033633!important;border-color:#033633!important;color:#fff!important;padding:0 16px!important}
+html body .ep-fltp .ep-fltf .mdc-button.mdc-button.ep-dlg-pri[disabled]{background:rgba(0,0,0,.12)!important;border-color:transparent!important;color:rgba(0,0,0,.38)!important}
+/* -- device profile page: buttons, View all, device state chips, header mark -- */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-qacts{display:flex!important;gap:8px!important;padding:12px 20px 0!important;margin:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epe-btn:not(#_):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 12px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;color:rgba(0,0,0,.76)!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:0!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epe-btn:not(#_):not(#_):not(#_) .mdc-button__label{color:inherit!important;font:inherit!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epe-btn:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech .eph-subla:not(#_):not(#_):not(#_){display:inline-flex;align-items:center;height:32px!important;min-height:32px!important;padding:0 6px 0 12px!important;gap:2px;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;color:rgba(0,0,0,.76)!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech .eph-subla:not(#_):not(#_):not(#_) .mdc-button__label{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:inherit!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech .eph-subla:not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important;margin:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech .eph-subla:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-pdst .status[data-st]{display:inline-flex!important;align-items:center;gap:6px;height:24px!important;line-height:24px!important;padding:0 10px!important;border-radius:16px!important;font:500 13px/24px Roboto,sans-serif!important;background:rgba(25,128,56,.08)!important;color:#198038!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-pdst .status[data-st]::before{content:"";width:6px;height:6px;border-radius:50%;background:#198038;box-sizing:border-box;flex:none}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-pdst .status[data-st="off"]{background:rgba(209,39,48,.08)!important;color:#d12730!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-pdst .status[data-st="off"]::before{background:transparent;border:1px solid #d12730}
+html body .tb-root .eph-entic[data-plt]>.mat-icon{font-size:0!important;width:22px!important;height:22px!important;display:flex!important;align-items:center;justify-content:center;border-radius:5px;background:#535eb8;color:#fff!important}
+html body .tb-root .eph-entic[data-plt]>.mat-icon::after{content:attr(data-l);font:700 14px/22px Roboto,sans-serif;color:#fff}
+html body .tb-root .eph-entic[data-plt="D"]>.mat-icon::after{content:"D"}
+html body .tb-root .eph-entic[data-plt="A"]>.mat-icon::after{content:"A"}
+/* -- Version control form: common checkbox, lighter help, same card as the page sections -- */
+html body .tb-root .ep-vccb .mat-icon{font-size:0!important;width:16px!important;height:16px!important;box-sizing:border-box;border:1.5px solid rgba(0,0,0,.54);border-radius:3px;background:#fff center/12px 12px no-repeat;cursor:pointer}
+html body .tb-root .ep-vccb.on .mat-icon{background-color:#033633;border-color:#033633;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5.2' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html body .tb-root .ep-vc2card{border:1px solid rgba(0,0,0,.08)!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden}
+html body .tb-root .ep-vc2h button .mat-icon,html body .ep-dlg .ep-dlg-head [title="Help"] .mat-icon{color:rgba(0,0,0,.38)!important}
+html body .tb-root .ep-vc2sub{background:none!important;font:500 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+/* -- full page: pills in the narrow left column wrap instead of losing their text; second-level tabs line up with the toolbar -- */
+html body .tb-root #epPage .epd-row .epd-v:has(>a.eph-lkp+a.eph-lkp){flex-wrap:wrap!important;row-gap:6px}
+html body .tb-root #epPage .epd-row .epd-v>a.eph-lkp.eph-qpill{flex:none!important;max-width:100%}
+html body .tb-root.tb-root.tb-root #epPage nav.ep2-subtabs{margin-left:0!important}
+html body .tb-root.tb-root.tb-root.ep-split .ep-pag{gap:4px!important;padding:0 6px!important}
+html body .tb-root.tb-root.tb-root.ep-split .ep-pag .navs button:not(#_):not(#_):not(#_){width:28px!important;min-width:28px!important}
+html body .tb-root.tb-root.tb-root.ep-split .ep-pag .ppsbox{padding:0 2px 0 8px!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .tb-toggle-header.tb-toggle-header:not(#_):not(#_):not(#_){padding:0!important;height:32px!important;display:inline-flex!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .tb-toggle-header.tb-toggle-header:not(#_):not(#_):not(#_) .tb-toggle{height:30px!important;min-height:30px!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(label.eg-search,label.eg-tsearch,label.eg-tdsearch,label.ep-tsearch):not(#_):not(#_):not(#_):not(#_){border-radius:8px!important}
+html body .tb-root #egTable mat-cell.mat-column-def>.mat-icon[data-box]{font-size:0!important;width:16px!important;height:16px!important;box-sizing:border-box;border:1.5px solid rgba(0,0,0,.38);border-radius:3px;background:#fff center/12px 12px no-repeat}
+html body .tb-root #egTable mat-cell.mat-column-def>.mat-icon[data-box="1"]{background-color:#033633;border-color:#033633;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5.2' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+/* form fields keep the 4px corner of the inline edit; one stroke colour for selects in edit */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .ep-msel:not(:focus):not(.open){border-color:rgba(0,0,0,.24)!important}
+html body .ep-dlg.ep-dlg-almf select.epd-in{border-radius:4px}
+/* Add wizard: Back is an ordinary outlined button */
+html body .ep-dlg.ep-aw .ep-awb.ep-awb:not(.ep-awp):not([class*=pri]){height:32px!important;min-height:32px!important;border-radius:8px!important}
+html body .ep-dlg.ep-aw .ep-awb.ep-awb.str,html body .ep-dlg.ep-aw .ep-awb.ep-awb.str .mdc-button__label{color:rgba(0,0,0,.76)!important;border-color:rgba(0,0,0,.1)!important}
+html body .tb-root #epPage .epd-row .epd-v:has(>a.eph-lkp+a.eph-lkp)>a.eph-lkp{margin-left:0!important;margin-right:6px!important}
+/* dialog switchers hug their options */
+html body .ep-dlg .ep-tgl.ep-tgl{width:fit-content!important;max-width:100%;align-self:flex-start}
+/* a Details group with no rows (asset profile) is not drawn */
+html body .tb-root :is(#egDrawer,#epPage) .eph-psecs>.epd-sech:has(+.eph-dsub){display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) .eph-psecs>.epd-sech:has(+.eph-dsub)+.eph-dsub{border-top:0!important;margin-top:0!important;padding-top:12px!important}
+html body .tb-root :is(#egDrawer,#epPage) .eph-psecs>.epd-sech:has(+.eph-dsub)+.eph-dsub::before{content:none!important;display:none!important}
+/* profile full page: header actions as the other outlined buttons; an empty Details card is not drawn */
+html body .tb-root.tb-root.tb-root .eph-hqacts .epe-btn:not(#_):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 12px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;color:rgba(0,0,0,.76)!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:0!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root .eph-hqacts .epe-btn:not(#_):not(#_):not(#_) .mdc-button__label{color:inherit!important;font:inherit!important}
+html body .tb-root.tb-root.tb-root .eph-hqacts .epe-btn:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important}
+html body .tb-root.tb-root.tb-root .eph-hqacts{display:inline-flex!important;gap:8px!important;align-items:center}
+html body .tb-root #epPage aside.eph-side>.eph-psecs:has(>.epd-sech:only-child){display:none!important}
+html body .tb-root #epPage .eph-pg:has(>aside.eph-side>.eph-psecs:only-child>.epd-sech:only-child)>aside.eph-side{display:none!important}
+html body .tb-root #epPage .eph-pg:has(>aside.eph-side>.eph-psecs:only-child>.epd-sech:only-child){grid-template-columns:minmax(0,1fr)!important}
+/* rows selected in a narrow panel: the search gives way so the selection text and its actions stay whole */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_){min-width:40px!important;flex:1000 1 40px!important;max-width:280px!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>.ep-tdselbar:not(#_):not(#_){display:contents!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>.ep-tdselbar:not(#_):not(#_)>button{flex:0 0 auto!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_)>input{min-width:0!important;width:100%!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>.ep-tdselbar:not(#_):not(#_) .ep-selt{flex:0 0 auto!important;white-space:nowrap!important;overflow:visible!important;margin-left:8px!important}
