@@ -4935,7 +4935,7 @@ epStep(entIcon);
 var KICON={"State":"sensors","Device profile":"mdi:alpha-d-box","Asset profile":"mdi:alpha-a-box","Credentials type":"security","Access token":"vpn_key","Certificate":"verified_user","Client ID":"fingerprint","User name":"person","Password":"password",
   "Is gateway":"lan","Overwrite activity time for connected device":"update","Owner":"domain","Groups":"folder","Customer":"supervisor_account","Rule chain":"settings_ethernet","Queue":"low_priority","Label":"label","Description":"notes","Created":"schedule",
   "Assigned firmware":"system_update_alt","Assigned software":"apps","Reported firmware":"memory","Reported software":"apps","Edge":"router","Name":"badge","Type":"category","Profile type":"category","Transport type":"swap_horiz","Devices":"memory","Credentials":"security","Edge rule chain":"settings_ethernet","Mobile dashboard":"smartphone","Default dashboard":"dashboard"};
-function keyIcons(){try{$$("#egDrawer .epd-row>.epd-k,#epPage .epd-row>.epd-k").forEach(function(k){var n=k.firstChild,t=n&&n.nodeType===3?n.textContent.trim():(k.textContent||"").trim().replace(/\s*\*$/,""),ic=KICON[t]||KICON[t.replace(/\s*\*$/,"")]||"";
+function keyIcons(){try{$$("#egDrawer .epd-row>.epd-k,#epPage .epd-row>.epd-k").forEach(function(k){var n=k.firstChild,t=n&&n.nodeType===3?n.textContent.trim():(k.textContent||"").trim().replace(/\s*\*$/,""),ic=kiInDetails(k.parentElement)?(KICON[t]||KICON[t.replace(/\s*\*$/,"")]||""):"";
     if((k.getAttribute("data-ki")||"")!==ic){if(ic)k.setAttribute("data-ki",ic);else k.removeAttribute("data-ki")}})}catch(e){}}
 epStep(keyIcons);
 /* Time column: one width in every table of the page (as in Attributes) */
@@ -5105,3 +5105,48 @@ if(!S.ovdDef2){S.ovd="tables";S.ovdDef2=1;try{save()}catch(e){}}
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-tdselbar .ep-selai");if(!b)return;ev.preventDefault();ev.stopPropagation();var fr=b.closest(".eg-tdframe"),r=rec();if(!fr||!r)return;
   var keys=nwChecked(fr);[].forEach.call(fr.querySelectorAll("tr.ep-tdchk"),function(tr){tr.classList.remove("ep-tdchk")});[].forEach.call(fr.querySelectorAll(".eg-tdbox.on,.eg-tdbox.ind"),function(x){x.classList.remove("on","ind")});SELM=null;try{tdSel(fr)}catch(e){}
   S.ai=1;try{save()}catch(e){}renderAI();try{aiSend(keys.length?"Build a dashboard for "+r.n+" showing "+keys.join(", "):"Build a dashboard for "+r.n)}catch(e){}},true);
+
+
+/* ===== 21.12 review (20) ===== */
+/* field icons stay only in the Details group (Details / Connection on the full page) */
+function kiInDetails(row){try{var el=row;if(el.parentElement&&el.parentElement.classList.contains("editing"))el=el.parentElement;var p=el.previousElementSibling;
+  while(p){if(p.classList.contains("eph-dsub")||p.classList.contains("epd-sech"))return /^(?:[a-z_]+)?(Details|Connection)/.test(p.textContent.trim());p=p.previousElementSibling}}catch(e){}return false}
+/* facts strip on the full device page too */
+function pageFacts(){try{var pg=document.querySelector("#epPage");if(!pg||S.ent!=="device"||!pg.offsetParent)return;var r=rec();if(!r)return;var cur=pg.querySelector(":scope>.eph-facts");
+  if(cur&&cur.getAttribute("data-for")===r.n)return;if(cur)cur.remove();var d=document.createElement("div");d.innerHTML=factsHTML(r);var f=d.firstElementChild;if(!f)return;f.setAttribute("data-for",r.n);f.classList.add("eph-pgfacts");pg.insertBefore(f,pg.firstChild)}catch(e){}}
+epStep(pageFacts);epStep(factsC);
+/* Row actions and selection, table by table, as on the platform:
+   alarms: Details (more_horiz) · audit logs: Details, no selection · events: no selection, no row menu ·
+   calculated fields: Reprocess, Copy, Export, Events, Debug configuration, Edit, Delete · alarm rules: Copy, Export, Events, Debug configuration, Edit, Delete ·
+   relations: Edit, Delete */
+function tblType(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(th){return th.textContent.trim()}),has=function(x){return ths.indexOf(x)>=0};
+  return has("Severity")&&has("Originator")?"alarm":has("Alarm type")?"ar":has("Event time")?"event":has("Timestamp")?"audit":(has("Name")&&has("Type")&&has("Created time"))?"cf":""}
+function rowActs(){try{$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){var ty=tblType(fr);if((fr.getAttribute("data-tbl")||"")!==ty){if(ty)fr.setAttribute("data-tbl",ty);else fr.removeAttribute("data-tbl")}if(!ty)return;
+    var nosel=ty==="event"||ty==="audit";if(fr.classList.contains("ep-nosel")!==nosel)fr.classList.toggle("ep-nosel",nosel);
+    [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var b=tr.querySelector("td:last-child button");if(!b||b.hasAttribute("data-menu"))return;
+      if(ty==="alarm"||ty==="audit"){if(b.getAttribute("data-rowact")!=="details"){b.setAttribute("data-rowact","details");b.title="Details";b.setAttribute("aria-label","Details");var i=b.querySelector(".mat-icon");if(i&&!i.firstElementChild)i.textContent="more_horiz"}}
+      else if(ty==="cf"||ty==="ar"){if(b.getAttribute("data-rowmenu")!==ty)b.setAttribute("data-rowmenu",ty)}});
+    if(ty==="cf"||ty==="ar"){var bar=fr.querySelector(".ep-tdselbar"),t=bar&&bar.querySelector(".ep-selt"),n=fr.querySelectorAll("tbody tr.ep-tdchk").length;if(t&&!SELM){var w=ty==="cf"?"calculated field":"alarm rule",x=n+" "+w+(n===1?"":"s")+" selected";if(t.textContent!==x)t.textContent=x}}})}catch(e){}}
+epStep(rowActs);
+var tdSelRA=tdSel;tdSel=function(fr){var x=tdSelRA.apply(this,arguments);rowActs();return x};
+var ROWMENU={cf:[{t:"Reprocess calculated field",ic:"autorenew"},{t:"Copy",ic:"content_copy"},{t:"Export",ic:"file_download"},{t:"Events",ic:"event_note"},{t:"Debug configuration",ic:"bug_report"},{t:"Edit",ic:"edit"},"-",{t:"Delete",ic:"delete_outline",danger:1}],
+  ar:[{t:"Copy",ic:"content_copy"},{t:"Export",ic:"file_download"},{t:"Events",ic:"event_note"},{t:"Debug configuration",ic:"bug_report"},{t:"Edit",ic:"edit"},"-",{t:"Delete",ic:"delete_outline",danger:1}],
+  rel:[{t:"Edit",ic:"edit"},"-",{t:"Delete",ic:"delete_outline",danger:1}]};
+var ROWCTX=null;
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var mb=t.closest("[data-rowmenu],[data-rmore]");if(mb&&mb.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();var ty=mb.getAttribute("data-rowmenu")||"rel",tr=mb.closest("tr,[data-rnode]"),nm="";
+    if(ty==="rel"){nm=(tr&&tr.getAttribute("data-rnode")||"").split("|").slice(1).join("|")}else{var c=tr&&tr.children[2];nm=c?c.textContent.trim():""}
+    if(ROWCTX&&ROWCTX.btn===mb&&document.querySelector(".ep2-menu")){closeMenu();ROWCTX=null;return}openMenu(mb,ROWMENU[ty]);ROWCTX={type:ty,name:nm,btn:mb};return}
+  var it=t.closest(".ep2-menu button,.ep2-menu .mat-mdc-menu-item");if(it&&ROWCTX){ev.preventDefault();ev.stopPropagation();var lx=it.querySelector(".mat-mdc-menu-item-text")||it.querySelector("span:last-child")||it,lab=lx.textContent.trim(),c2=ROWCTX;ROWCTX=null;closeMenu();
+    var what=c2.type==="cf"?"calculated field":c2.type==="ar"?"alarm rule":"relation";
+    if(lab==="Delete"){GD.rdel={what:what,name:c2.name};dlgOpen("Are you sure you want to delete the "+what+" '"+q(c2.name)+"'?",'<div class="ep-dlg-text">Be careful, after the confirmation the '+what+' and all related data will become unrecoverable.</div>',dlgBtn("No","close")+dlgBtn("Yes","rdelyes",1),"ep-dlg-confirm");return}
+    dlgToast("Prototype: "+lab+" — "+c2.name);return}
+  if(ROWCTX&&!t.closest(".ep2-menu"))ROWCTX=null;
+  var y=t.closest('[data-dlg="rdelyes"]');if(y&&GD.rdel){ev.preventDefault();ev.stopPropagation();var d=GD.rdel;GD.rdel=null;dlgClose();dlgToast("Prototype: the "+d.what+" is not deleted");return}
+  var da=t.closest('[data-rowact="details"]');if(da&&da.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();var fr=da.closest(".eg-tdframe"),tr2=da.closest("tr"),ty2=fr?tblType(fr):"";if(!tr2)return;
+    var ths=[].map.call(fr.querySelectorAll("thead th"),function(th){return th.textContent.trim()}),rows="";[].forEach.call(tr2.children,function(td,i){var k=ths[i];if(!k||td.classList.contains("eg-tdcb"))return;rows+='<div class="ep-gfr"><span class="k">'+q(k)+'</span><div class="v">'+td.innerHTML+'</div></div>'});
+    if(ty2==="alarm"){var stx=(tr2.textContent||""),un=/Unacknowledged/.test(stx),ac=/Active/.test(stx);GD.aldet=1;
+      dlgOpen("Alarm details",'<div class="ep-gform ep-rdet">'+rows+'</div>',dlgBtn("Close","close")+'<span class="flex-1"></span>'+(un?dlgBtn("Acknowledge","aldack"):"")+(ac?dlgBtn("Clear","aldclr",1):""),"ep-dlg-rdet");return}
+    var json=['{','  "entityType": "DEVICE",','  "entityName": "'+q((rec()||{}).n||"")+'",','  "actionType": "'+q((tr2.children[ths.indexOf("Type")]||{}).textContent||"")+'",','  "status": "'+q((tr2.children[ths.indexOf("Status")]||{}).textContent||"")+'"','}'];
+    try{epxDlgCss()}catch(e){}dlgOpen("Audit log details",'<div class="ep-gform ep-rdet">'+rows+'</div><div class="epx" style="margin-top:12px"><div class="epx-h"><span class="epx-sig epx-lbl">Activity data</span><span class="flex-1"></span><span class="epx-lang">JSON</span></div><div class="epx-b"><div class="epx-var on" data-lang="JSON"><div class="epx-src">'+json.map(function(l,i){return '<div class="epx-ln"><span class="n">'+(i+1)+'</span><span class="c">'+l.replace(/("[^"]*")(\s*:)/g,'<span class="x-pr">$1</span>$2').replace(/: ("[^"]*")/g,': <span class="x-st">$1</span>')+'</span></div>'}).join("")+'</div></div></div></div>',dlgBtn("Close","close"),"ep-dlg-rdet");return}
+  var ab=t.closest('[data-dlg="aldack"],[data-dlg="aldclr"]');if(ab&&GD.aldet){ev.preventDefault();ev.stopPropagation();GD.aldet=null;dlgClose();dlgToast(ab.getAttribute("data-dlg")==="aldack"?"1 alarm acknowledged":"1 alarm cleared")}},true);

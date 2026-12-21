@@ -5791,3 +5791,70 @@ html body .ep-dlg-conn .ep-fpanel>.ep-fpanel-x{padding-top:12px!important}
 html body .tb-root :is(#egDrawer,#epPage) .eph-relframe:has(.eph-rtbl)>.eg-tdhead{display:none!important}
 html body .tb-root :is(#egDrawer,#epPage) .eph-rnode.eph-rself,html body .tb-root :is(#egDrawer,#epPage) .eph-rnode.eph-rself:hover{cursor:default!important;border-color:#033633!important;box-shadow:none!important;background:#fff!important}
 html body .tb-root :is(#egDrawer,#epPage) .eph-rnode.eph-rself:hover .t>*{text-decoration:none!important}
+
+/* ===== 21.12 review (20) ===== */
+/* any selection lights the toolbar row with the green wash */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead{background:linear-gradient(to bottom,rgba(0,105,92,.12),rgba(0,105,92,0) 100%),#fff!important}
+/* tables without selection on the platform (events, audit logs) */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-nosel :is(th,td).eg-tdcb{display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-nosel :is(th,td).eg-tdcb+:is(th,td){padding-left:20px!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe[data-tbl="event"] tbody td:last-child button:not([data-rowact]){display:none!important}
+/* Add button: radius 8, icon-only and with text */
+html body .tb-root.tb-root.tb-root .ep-addbtn,html body .tb-root.tb-root.tb-root .mat-toolbar-tools .mdc-button.ep-addbtn{border-radius:8px!important}
+/* groups filter (All / Public / Private) as the segmented control */
+html body .tb-root.tb-root #epGrpNav .tb-toggle-header.ep-tpvt{display:inline-flex!important;height:32px!important;min-height:32px!important;padding:0!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;overflow:hidden}
+html body .tb-root.tb-root #epGrpNav .tb-toggle-header.ep-tpvt .tb-toggle{height:30px!important;min-height:30px!important;line-height:30px!important;padding:0 12px!important;border-radius:0!important;border-left:1px solid rgba(0,0,0,.1);font:500 13px/30px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;background:#fff!important}
+html body .tb-root.tb-root #epGrpNav .tb-toggle-header.ep-tpvt .tb-toggle:first-child{border-left:0}
+html body .tb-root.tb-root #epGrpNav .tb-toggle-header.ep-tpvt .tb-toggle:not(.checked):hover{background:#f5f5f5!important}
+html body .tb-root.tb-root #epGrpNav .tb-toggle-header.ep-tpvt .tb-toggle.checked{background:#033633!important;color:#fff!important}
+/* group details ⋮ menu: the same menu as everywhere */
+html body .ep-gdmenu.ep-gdmenu{border-radius:12px!important;padding:6px!important;background:#fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(16,24,40,.1),0 12px 32px rgba(16,24,40,.1)!important;min-width:200px;animation:epMenuIn .12s cubic-bezier(0,0,.2,1);transform-origin:top right}
+html body .ep-gdmenu.ep-gdmenu button{display:flex!important;align-items:center;gap:10px;width:100%;height:34px!important;min-height:34px!important;padding:0 10px!important;border:0!important;border-radius:8px!important;background:none!important;font:400 13.5px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;text-align:left;cursor:pointer}
+html body .ep-gdmenu.ep-gdmenu button:is(:hover,:focus-visible){background:rgba(0,0,0,.05)!important}
+html body .ep-gdmenu.ep-gdmenu button :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important;margin:0!important}
+html body .ep-gdmenu.ep-gdmenu button.ep2-danger,html body .ep-gdmenu.ep-gdmenu button.ep2-danger .mat-icon{color:#D12730!important}
+html body .ep-gdmenu.ep-gdmenu :is(.tb-hmenu-sep,mat-divider){height:0!important;margin:4px!important;border:0!important;border-top:1px solid rgba(0,0,0,.08)!important}
+/* second-level tabs (Logic, Activity): the segmented control with icons */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs{display:inline-flex!important;width:auto!important;margin:12px 16px 4px!important;padding:0!important;gap:0!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;overflow:hidden;box-shadow:none!important;min-height:0!important;height:auto!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a{display:inline-flex!important;align-items:center;gap:6px;height:32px!important;min-height:32px!important;padding:0 12px!important;margin:0!important;border:0!important;border-left:1px solid rgba(0,0,0,.1)!important;border-radius:0!important;background:#fff!important;font:500 13px/20px Roboto,sans-serif!important;letter-spacing:0!important;color:rgba(0,0,0,.87)!important;cursor:pointer;text-decoration:none!important;box-shadow:none!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a:first-child{border-left:0!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a::after{content:none!important;display:none!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a:not(.active):hover{background:#f5f5f5!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a.active{background:#033633!important;color:#fff!important}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a::before{font-family:"Material Icons Round";font-weight:400;font-style:normal;font-size:16px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;width:16px;height:16px;overflow:hidden;flex:none;color:rgba(0,0,0,.54);display:inline-block!important;position:static!important}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a.active::before{color:#fff}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a[data-sub="Calculated fields"]::before{content:"functions"}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a[data-sub="Alarm rules"]::before{content:"notifications_active"}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a[data-sub="Events"]::before{content:"event_note"}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a[data-sub="Audit logs"]::before{content:"fact_check"}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs>a[data-sub="Version control"]::before{content:"history"}
+/* form rows in dialogs (Add relation, details): label on the left, field on the right */
+html body .ep-dlg .ep-gform .ep-gfr{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:16px;margin:0 0 12px}
+html body .ep-dlg .ep-gform .ep-gfr>.k{flex:0 0 132px;padding-top:10px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .ep-dlg .ep-gform .ep-gfr>.v{flex:1;min-width:0}
+html body .ep-dlg .ep-gform .ep-gfr>.v :is(select,.ep-msel,textarea,input:not([type=checkbox]):not([type=radio]),label.ep-ofield){width:100%;box-sizing:border-box}
+html body .ep-dlg .ep-gform.ep-rdet .ep-gfr{align-items:center;margin-bottom:6px;min-height:28px}
+html body .ep-dlg .ep-gform.ep-rdet .ep-gfr>.k{padding-top:0}
+html body .ep-dlg .ep-gform.ep-rdet .ep-gfr>.v{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .ep-dlg.ep-dlg-rdet{width:min(560px,calc(100vw - 48px))}
+/* full page, Overview as tables: the header sits inside its section card */
+html body .tb-root #epPage .eph-ovt .eph-ovts{background:#fff!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:12px!important;overflow:hidden;margin:0 0 8px!important;padding:0!important}
+html body .tb-root #epPage .eph-ovt .eph-ovts+.eph-ovts{border-top:1px solid rgba(0,0,0,.08)!important}
+html body .tb-root #epPage .eph-ovt .eph-ovts :is(.eph-ovtf,.eg-tdtbl){border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;margin:0!important}
+html body .tb-root #epPage .eph-pinwrap:has(.eph-ovt){background:none!important;border:0!important;box-shadow:none!important}
+/* facts strip on the full page */
+html body .tb-root #epPage>.eph-facts.eph-pgfacts{margin:8px 16px 0!important}
+
+html body .ep-gdmenu.ep-gdmenu .mat-mdc-menu-content{padding:0!important}
+html body .ep-gdmenu.ep-gdmenu button :is(.mat-mdc-menu-item-text,span){font:400 13.5px/20px Roboto,sans-serif!important;white-space:nowrap}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs{align-self:flex-start!important;width:fit-content!important;max-width:calc(100% - 32px)!important;flex:none!important}
+html body .tb-root.tb-root.tb-root.tb-root #epPage .eph-ovt .eph-ovts .eg-tdtbl,html body .tb-root.tb-root.tb-root.tb-root #epPage .eph-ovt .eph-ovts .eph-ovtf{border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+html body .tb-root #epPage .eph-ovt .eph-ovts .eg-tdtbl{border-top:1px solid rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root:is(.ep-new,:not(.ep-new)) :is(#egDrawer,#epPage,#epX,.eg-pagecard,.eg-screen,.tb-main-toolbar,.mat-toolbar-tools) .mdc-button.mdc-button.ep-addbtn.ep-addbtn{border-radius:8px!important}
+/* main list selection bar: same light green gradient as the tables inside the entity page */
+html body .tb-root.tb-root.tb-root .ep-selbar{background:linear-gradient(to bottom,rgba(0,105,92,.12),rgba(0,105,92,0) 100%),#fff!important;color:rgba(0,0,0,.87)!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root .ep-selbar .ep-selt{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.1px!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root .ep-selbar .ep-ib:not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root .ep-selbar .ep-ib:not(#_):not(#_):not(#_):not(#_) .mat-icon{color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root .ep-selbar .ep-ib:not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root .ep-selbar .ep-ib:not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;border-radius:8px!important}
+html body .tb-root.tb-root.tb-root #egTable mat-row.mat-selected,html body .tb-root.tb-root.tb-root #egTable mat-row.ep-rowsel{background:rgba(0,0,0,.025)!important}
