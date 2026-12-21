@@ -197,11 +197,7 @@ html = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name
         '\n</div>\n</div>\n' + DOCK + '\n' + OVERLAYS +
         '\n<script>\n' + APP + '\n</script>\n<script>\n' + V5 + '\n</script>\n<script>\n' + NAV + '\n</script>\n<script id="pd-fx30-js">' + CHECKBOXES +
         '</script>\n<script>\n' + STICKY + '\n</script>\n</body></html>\n')
-# 21.12 style pass: the primary green of the new platform design (AI section). One place maps the old teal to the new palette,
-# so the kit CSS, ep.css and inline colours in the app layer all follow it.
-_PAL = [(r'#00695c', '#1e4c40'), (r'#00574c', '#153533'), (r'#00574d', '#153533'), (r'#004d40', '#153533'), (r'#00796b', '#2c675c'), (r'#00897b', '#2c675c'),
-        (r'rgba\(0,\s*105,\s*92', 'rgba(30,76,64'), (r'rgb\(0,\s*105,\s*92\)', 'rgb(30,76,64)')]
-for _a, _b in _PAL:
-    html = re.sub(_a, _b, html, flags=re.I)
+# 21.12: the AI section of the platform uses Material Icons Round (fontSet="material-icons-round"); the prototype follows it.
+html = html.replace('<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">', '<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"><link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Round">', 1)
 open(OUT, 'w', encoding='utf8').write(html)
 print('wrote', OUT, len(html), 'chars')

@@ -5004,8 +5004,6 @@ html body .tb-root .eph-ovt tr[data-ovgo]{cursor:pointer}
 
 /* ===== 21.12 review (5) ===== */
 /* list toolbar: Add is the same 28px square as the icon buttons next to it */
-html body .tb-root.tb-root #epTbRight>.ep-addbtn{flex:0 0 28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important;min-height:28px!important}
-html body .tb-root.tb-root #epTbRight>.ep-addbtn :is(.mat-mdc-button-touch-target,.mat-mdc-button-persistent-ripple,.mat-focus-indicator){height:28px!important;width:28px!important}
 /* narrow list (next to the groups tree): the row end holds only the chevron, so the name gets the room */
 html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable :is(mat-cell,mat-header-cell).mat-column-actions{flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;padding:0!important}
 html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-column-actions .ep-racts{display:none!important}
@@ -5115,40 +5113,138 @@ html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-bysec :is(#egDrawer,#epPag
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-bysec :is(#egDrawer,#epPage) .eph-bmode{display:none!important}
 
 /* ===== 21.12 style pass 1 — elements of the new platform design (AI section), scaled to this prototype =====
-   palette: #153533 selected · #1e4c40 primary / icons · #2c675c selected border · #3b877b focus · #e3f1f1 light plate · #c03938 danger on #f8ebeb
-   (the old teal #00695c is mapped to #1e4c40 for the whole build in tools/build.py) */
-:root{--ep-g900:#153533;--ep-g700:#1e4c40;--ep-g600:#2c675c;--ep-g500:#3b877b;--ep-g50:#e3f1f1;--ep-red:#c03938;--ep-red50:#f8ebeb}
+   palette: #033633 selected · #004d40 primary / icons · #00695c selected border · #00897b focus · #e0f2f1 light plate · #D12730 danger on rgba(209,39,48,.1)
+   (first sampled from screenshots; corrected to the real tokens of ui-ngx/src/theme/ai-theme.scss in pass 2 below) */
+:root{--ep-g900:#033633;--ep-g700:#004d40;--ep-g600:#00695c;--ep-g500:#00897b;--ep-g50:#e0f2f1;--ep-red:#D12730;--ep-red50:rgba(209,39,48,.1)}
 /* segmented switch: grey track, the selected option is a dark pill */
 html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt){background:#f2f2f2!important;border:0!important;border-radius:999px!important;padding:3px!important;gap:2px;box-shadow:none!important;box-sizing:border-box}
 html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle{border:0!important;border-radius:999px!important;background:transparent!important;color:#5d5d5d!important;font-weight:500!important;box-shadow:none!important}
 html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle:hover:not(.checked){background:rgba(0,0,0,.05)!important}
-html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle.checked{background:#153533!important;color:#fff!important}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle.checked{background:#033633!important;color:#fff!important}
 html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle.checked :is(.mat-icon,.material-icons){color:#fff!important}
-html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle:focus-visible{outline:2px solid #3b877b!important;outline-offset:1px}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle:focus-visible{outline:2px solid #00897b!important;outline-offset:1px}
 /* stepper in dialogs: outlined number, dark current step, light plate with a check for a finished one */
 html body .ep-awst .ic{width:28px!important;height:28px!important;box-sizing:border-box;background:#fff!important;border:1px solid #ccc;color:#3d3d3d!important;font:500 13px/26px Roboto,sans-serif!important}
-html body .ep-awst .st.on .ic{background:#153533!important;border-color:#153533;color:#fff!important}
-html body .ep-awst .st.done .ic{background:#e3f1f1!important;border-color:#e3f1f1;color:#1e4c40!important}
-html body .ep-awst .st.done .ic :is(.mat-icon,.material-icons){color:#1e4c40!important}
+html body .ep-awst .st.on .ic{background:#033633!important;border-color:#033633;color:#fff!important}
+html body .ep-awst .st.done .ic{background:#e0f2f1!important;border-color:#e0f2f1;color:#004d40!important}
+html body .ep-awst .st.done .ic :is(.mat-icon,.material-icons){color:#004d40!important}
 html body .ep-awst .lb{color:#707070!important}
 html body .ep-awst .st.on .lb{color:#212121!important;font-weight:500!important}
 html body .ep-awst .st.done .lb{color:#3d3d3d!important}
 html body .ep-awst .ln{border-top-color:#e5e5e5!important}
 /* plate under a large icon */
-html body .tb-root .eph-entic,html body .tb-root .eph-entic.eph-pentic{background:#e3f1f1!important;color:#1e4c40!important;border-radius:12px!important}
-html body .tb-root .eph-entic :is(.mat-icon,.material-icons){color:#1e4c40!important}
+html body .tb-root .eph-entic,html body .tb-root .eph-entic.eph-pentic{background:#e0f2f1!important;color:#004d40!important;border-radius:12px!important}
+html body .tb-root .eph-entic :is(.mat-icon,.material-icons){color:#004d40!important}
 /* menus: rounder, grey icons, red Delete */
 html body :is(.ep2-menu,.ep-mselp,.ep-wmmenu,.ep-kvac){border-radius:16px!important;padding:8px 0!important;box-shadow:0 2px 6px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.12)!important}
 html body .ep2-menu :is(.mat-icon,.material-icons){color:#666!important}
-html body .ep2-menu .ep2-danger,html body .ep2-menu .ep2-danger :is(.mat-icon,.material-icons,span){color:#c03938!important}
+html body .ep2-menu .ep2-danger,html body .ep2-menu .ep2-danger :is(.mat-icon,.material-icons,span){color:#D12730!important}
 /* entity chip: outlined rounded rectangle */
 html body .tb-root a.ep-link.eph-lkp{border-radius:6px!important;border-color:#e0e0e0!important;color:#212121!important}
-html body .tb-root a.ep-link.eph-lkp:hover{border-color:#2c675c!important;background:#e3f1f1!important;color:#1e4c40!important}
+html body .tb-root a.ep-link.eph-lkp:hover{border-color:#00695c!important;background:#e0f2f1!important;color:#004d40!important}
 /* chips: grey value chips; a selected choice chip is a light plate with a dark border */
 .ep-nwchip{background:#f0f0f0!important;color:#3d3d3d!important}
 .ep-dlg-alf .ep-alfc{border-color:#ccc!important;color:#3d3d3d!important;border-radius:999px!important;height:32px!important;padding:0 14px!important}
-.ep-dlg-alf .ep-alfc.on{background:#e3f1f1!important;border-color:#2c675c!important;color:#1e4c40!important}
+.ep-dlg-alf .ep-alfc.on{background:#e0f2f1!important;border-color:#00695c!important;color:#004d40!important}
 /* dark code / command blocks */
 html body .ep-cmd{background:#1f282f!important;color:#e0e7eb!important;border-radius:12px!important}
 /* dialog delete buttons and danger text follow the new red */
-html body .ep-dlg-del{background:#c03938!important}
+html body .ep-dlg-del{background:#D12730!important}
+
+/* ===== 21.12 style pass 2 — aligned to the platform's AI block. Source of every value: ui-ngx/src/theme/ai-theme.scss and
+   ui-ngx/src/app/modules/home/components/ai (master 8f2a9a2): --ai-deep #033633 (actions, selected), --ai-teal-500 #00695c (links, selected border),
+   --ai-teal-50 #e0f2f1 (selected wash), --ai-focus #00897b, --k-stroke rgba(0,0,0,.1), control 32px, icon button 32px / radius 8px,
+   menu radius 12px with 34px items, severity chip .k-sev, segmented .art-seg, icon font Material Icons Round. ===== */
+:root{--ai-deep:#033633;--ai-deep-hover:#23504e;--ai-deep-pressed:#002624;--ai-teal-50:#e0f2f1;--ai-teal-500:#00695c;--ai-teal-900:#004d40;--ai-focus:#00897b;--k-stroke:rgba(0,0,0,.1);--k-stroke-hover:rgba(0,0,0,.2);--tb-crit:#D12730}
+/* icons: Material Icons Round (fontSet="material-icons-round" in the AI block) */
+html body .mat-icon.material-icons,html body .material-icons,html body .mat-icon.mat-ligature-font,html body tb-icon.material-icons{font-family:"Material Icons Round","Material Icons"!important}
+/* segmented switch (.art-seg): 3px track, 26px options */
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt){background:rgba(0,0,0,.06)!important;height:auto!important;min-height:0!important;align-items:center}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle{height:26px!important;min-height:0!important;line-height:26px!important;padding:0 12px!important;font:500 12px/26px Roboto,sans-serif!important;letter-spacing:.2px!important;color:rgba(0,0,0,.6)!important;transition:background-color .15s ease,color .15s ease;display:inline-flex;align-items:center}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle:hover:not(.checked){background:transparent!important;color:rgba(0,0,0,.87)!important}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle.checked{background:#033633!important;color:#fff!important}
+/* buttons: filled = --ai-deep with 16px sides; outlined = white with a hairline; icon buttons 32px, radius 8px */
+html body .tb-root .mdc-button.mdc-button--unelevated:not([disabled]):not(.ep-dlg-del),html body .ep-dlg .mdc-button.mdc-button--unelevated:not([disabled]):not(.ep-dlg-del),html body .ep-aw .mdc-button.mdc-button--unelevated:not([disabled]){background:#033633!important;color:#fff!important;padding-left:16px!important;padding-right:16px!important;transition:background-color .15s ease}
+html body .tb-root .mdc-button.mdc-button--unelevated:not([disabled]):not(.ep-dlg-del):hover,html body .ep-dlg .mdc-button.mdc-button--unelevated:not([disabled]):not(.ep-dlg-del):hover,html body .ep-aw .mdc-button.mdc-button--unelevated:not([disabled]):hover{background:#23504e!important}
+html body .tb-root .mdc-button.mdc-button--unelevated:not([disabled]) :is(.mdc-button__label,.mat-icon,.material-icons),html body .ep-dlg .mdc-button.mdc-button--unelevated:not([disabled]) .mdc-button__label{color:#fff!important}
+html body .tb-root .mdc-button.mdc-button--outlined:not([disabled]),html body .ep-dlg .mdc-button.mdc-button--outlined:not([disabled]){border-color:rgba(0,0,0,.1)!important;background:#fff!important}
+html body .tb-root .mdc-button.mdc-button--outlined:not([disabled]):hover{border-color:rgba(0,0,0,.2)!important;background:rgba(0,0,0,.02)!important}
+html body .tb-root.tb-root .ep-ib,html body .tb-root.tb-root .mdc-icon-button.ep-ib-md{border-radius:8px!important;transition:background-color .15s ease,color .15s ease}
+html body .tb-root.tb-root :is(#epTbRight,#epTbLeft,.eg-tdhead,.epd-acts)>.mdc-icon-button.ep-ib{width:32px!important;height:32px!important;min-width:32px!important}
+html body .tb-root.tb-root .ep-ib:is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root #epTbRight>.ep-addbtn{height:32px!important;min-height:32px!important;border-radius:8px!important;background:#033633!important}
+html body .tb-root.tb-root.tb-root.ep-split #epTbRight>.ep-addbtn{flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;padding:0!important}
+html body .tb-root.tb-root.tb-root:not(.ep-split) #epTbRight>.ep-addbtn{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0 16px 0 12px!important}
+html body .tb-root.tb-root.tb-root #epTbRight>.ep-addbtn :is(.mat-mdc-button-touch-target,.mat-mdc-button-persistent-ripple,.mat-focus-indicator){height:32px!important;border-radius:8px!important}
+html body :is(.ep-ib,.mdc-button,.tb-toggle,.mat-mdc-menu-item,.ep-mselo):focus-visible{outline:2px solid #00897b;outline-offset:1px}
+/* menus (.tb-ai-chat-menu): radius 12px, 6px inset, 34px items with 8px radius, 13.5px text, 18px icons, hover 5% ink; the danger item sits under a hairline */
+@keyframes epMenuIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+html body .ep2-menu.ep2-menu,html body .ep-mselp.ep-mselp,html body .ep-wmmenu.ep-wmmenu,html body .ep-kvac.ep-kvac{border-radius:12px!important;padding:0!important;background:#fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(16,24,40,.1),0 12px 32px rgba(16,24,40,.1)!important;min-width:200px;transform-origin:top left;animation:epMenuIn .12s cubic-bezier(0,0,.2,1)}
+html body .ep-mselp.ep-mselp,html body .ep-wmmenu.ep-wmmenu,html body .ep-kvac.ep-kvac{padding:6px!important}
+html body .ep2-menu .mat-mdc-menu-content{padding:6px!important}
+html body .ep2-menu .mat-mdc-menu-item{min-height:34px!important;height:34px!important;padding:0 10px!important;border-radius:8px!important;gap:10px;display:flex!important;align-items:center}
+html body .ep2-menu .mat-mdc-menu-item .mat-mdc-menu-item-text,html body .ep2-menu .mat-mdc-menu-item>span{font:400 13.5px/20px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)}
+html body .ep2-menu .mat-mdc-menu-item :is(.mat-icon,.material-icons){margin:0!important;font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important;flex:none}
+html body .ep2-menu .mat-mdc-menu-item:is(:hover,:focus-visible):not([disabled]){background:rgba(0,0,0,.05)!important}
+html body .ep2-menu .mat-mdc-menu-item.ep2-danger{position:relative;margin-top:7px;overflow:visible}
+html body .ep2-menu .mat-mdc-menu-item.ep2-danger::before{content:"";position:absolute;left:4px;right:4px;top:-4px;height:1px;background:rgba(0,0,0,.08)}
+html body .ep2-menu .mat-mdc-menu-item.ep2-danger,html body .ep2-menu .mat-mdc-menu-item.ep2-danger :is(.mat-icon,.material-icons,span){color:#D12730!important}
+html body .ep2-menu .mat-mdc-menu-item.ep2-danger:hover{background:rgba(209,39,48,.08)!important}
+html body .ep-mselo.ep-mselo{min-height:34px!important;padding:0 10px!important;border-radius:8px!important;font:400 13.5px/20px Roboto,sans-serif!important;letter-spacing:normal!important}
+html body .ep-mselo.ep-mselo:hover{background:rgba(0,0,0,.05)!important}
+html body .ep-mselo.ep-mselo.sel{background:#e0f2f1!important;color:#004d40!important}
+html body .ep-wmmenu .o{min-height:34px;border-radius:8px;padding:0 10px!important;font:400 13.5px/20px Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){html body :is(.ep2-menu,.ep-mselp,.ep-wmmenu,.ep-kvac){animation:none!important}}
+/* entity tabs: round pills, the current one dark (as the view switch of the AI block) */
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs{gap:4px!important;padding:8px 12px!important;align-items:center;min-height:0!important;height:auto!important}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs>a{height:32px!important;min-height:0!important;min-width:0!important;flex:none!important;padding:0 14px!important;border-radius:999px!important;color:rgba(0,0,0,.6)!important;transition:background-color .15s ease,color .15s ease}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs>a .mdc-tab__text-label{color:inherit!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.1px!important}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs>a .mdc-tab-indicator{display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs>a:hover:not(.active){background:rgba(0,0,0,.05)!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs>a.active{background:#033633!important;color:#fff!important}
+/* entity chips are fully round */
+html body .tb-root a.ep-link.eph-lkp{border-radius:999px!important;border-color:rgba(0,0,0,.12)!important}
+/* checkboxes: --ai-deep when checked (accent-color: var(--ai-deep) in the AI block) */
+html body .mat-mdc-checkbox{--mdc-checkbox-selected-icon-color:#033633;--mdc-checkbox-selected-hover-icon-color:#033633;--mdc-checkbox-selected-focus-icon-color:#033633;--mdc-checkbox-selected-pressed-icon-color:#033633;--mdc-checkbox-selected-checkmark-color:#fff}
+html body .mat-mdc-checkbox .mdc-checkbox__background{border-radius:4px!important;border-width:1.5px!important}
+html body .mat-mdc-checkbox .mdc-checkbox__native-control:is(:checked,:indeterminate)~.mdc-checkbox__background{background-color:#033633!important;border-color:#033633!important}
+html body .tb-root .eg-tdbox{border-radius:4px!important;border-width:1.5px!important}
+html body .tb-root .eg-tdbox:is(.on,.ind){background-color:#033633!important;border-color:#033633!important}
+html body input[type=checkbox],html body input[type=radio]{accent-color:#033633}
+/* severity chip (.k-sev) with the platform's mark */
+html body .tb-root.tb-root.tb-root.tb-root .eg-tdchip.eph-sev.k-sev{display:inline-block!important;padding:1px 7px 1px 5px!important;border-radius:5px!important;font:400 14px/18px Roboto,sans-serif!important;white-space:nowrap;color:var(--sv-t)!important;background:color-mix(in srgb,var(--sv) 10%,transparent)!important;margin-left:0}
+html body .tb-root .eg-tdchip.eph-sev.k-sev::before{content:none!important;display:none!important}
+html body .tb-root .eph-tl .lt>.eg-tdchip.k-sev{margin-left:8px;font-size:12px!important;line-height:16px!important}
+.k-sev.critical{--sv:#D12730;--sv-t:#D12730}.k-sev.major{--sv:#F35E09;--sv-t:#B04306}.k-sev.minor{--sv:#B47604;--sv-t:#8A5A02}.k-sev.warning{--sv:#B47604;--sv-t:#7D7003}.k-sev.indeterminate{--sv:rgba(0,0,0,.54);--sv-t:rgba(0,0,0,.76)}
+.k-sev .tb-sev-mark{display:inline-block;margin-right:4px;vertical-align:-1px;color:var(--sv)}
+.k-sev .tb-sev-mark svg{display:block}.k-sev .tb-sev-mark .f{fill:currentColor}.k-sev .tb-sev-mark .g{fill:#fff}.k-sev .tb-sev-mark .r{fill:none;stroke:currentColor;stroke-width:1.6}.k-sev .tb-sev-mark .d{fill:none;stroke:currentColor;stroke-width:1.6;stroke-dasharray:2 2}
+/* widget previews in the New widget dialog */
+.ep-wp{width:100%;min-height:180px;box-sizing:border-box;font-family:Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-wp-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px}
+.ep-wp small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-wp-v{font:500 24px/30px Roboto,sans-serif}
+.ep-wp-bar{width:220px;height:14px;border-radius:7px;background:rgba(0,0,0,.08);overflow:hidden;position:relative}
+.ep-wp-bar i{position:absolute;left:0;top:0;bottom:0;background:#00695c;border-radius:7px}
+.ep-wp-bar.v{width:22px;height:120px;border-radius:11px}.ep-wp-bar.v i{top:auto;right:0;width:auto}
+.ep-wp-card{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:20px}
+.ep-wp-card.h{flex-direction:row;align-items:center;justify-content:space-between}
+.ep-wp-t{padding:4px 0;overflow:auto}
+.ep-wp-t table{width:100%;border-collapse:collapse}
+.ep-wp-t th{height:30px;padding:0 10px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.56);text-align:left;border-bottom:1px solid rgba(0,0,0,.12);white-space:nowrap}
+.ep-wp-t td{height:36px;padding:0 10px;font:400 13px/20px Roboto,sans-serif;border-bottom:1px solid rgba(0,0,0,.08);white-space:nowrap}
+.ep-wp-map{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#e8eef1;background-image:linear-gradient(rgba(255,255,255,.7) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.7) 2px,transparent 2px);background-size:44px 44px;border-radius:4px}
+.ep-wp-map.img{background-color:#eef0ea}
+.ep-wp-map .mat-icon{font-size:36px!important;width:36px!important;height:36px!important;color:#D12730}
+.ep-wp-map span{padding:2px 8px;border-radius:4px;background:#fff;font:500 12px/16px Roboto,sans-serif;box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.ep-wp-f{display:flex;flex-direction:column;gap:10px;padding:16px}
+.ep-wp-f label{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:12px;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-wp-f .epd-in{height:36px;box-sizing:border-box}
+.ep-wp-f>button{align-self:flex-end;height:32px}
+.ep-wp-cnt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ep-wp-cnt .mat-icon{font-size:28px!important;width:28px!important;height:28px!important;color:rgba(0,0,0,.54)}
+.ep-wp-cnt .ep-wp-v{font-size:40px;line-height:44px}
+.ep-wp-txt{padding:16px;font:400 14px/22px Roboto,sans-serif}
+.ep-wp-txt b{display:block;margin-bottom:6px}.ep-wp-txt p{margin:0}.ep-wp-txt p span{color:rgba(0,0,0,.6)}
+.ep-wp-qr{width:96px;height:96px;background:repeating-conic-gradient(#212121 0 25%,#fff 0 50%) 0 0/16px 16px;border:6px solid #fff;outline:1px solid rgba(0,0,0,.12)}
+.ep-wp-sym{width:72px;height:72px;border-radius:12px;background:#e0f2f1;display:flex;align-items:center;justify-content:center}
+.ep-wp-sym .mat-icon{font-size:36px!important;width:36px!important;height:36px!important;color:#004d40}
