@@ -5001,3 +5001,154 @@ html body .tb-root .eph-pinh>.eph-subla{margin-right:8px}
 html body .tb-root.tb-root.tb-root .eph-tl .eg-tdchip.eph-sev{color:rgba(0,0,0,.87)!important;background:none!important;padding:0!important}
 html body .tb-root .eg-tdframe table[data-strong="1"] tbody td:nth-child(1){font-weight:500!important}
 html body .tb-root .eph-ovt tr[data-ovgo]{cursor:pointer}
+
+/* ===== 21.12 review (5) ===== */
+/* list toolbar: Add is the same 28px square as the icon buttons next to it */
+html body .tb-root.tb-root #epTbRight>.ep-addbtn{flex:0 0 28px!important;width:28px!important;min-width:28px!important;max-width:28px!important;height:28px!important;min-height:28px!important}
+html body .tb-root.tb-root #epTbRight>.ep-addbtn :is(.mat-mdc-button-touch-target,.mat-mdc-button-persistent-ripple,.mat-focus-indicator){height:28px!important;width:28px!important}
+/* narrow list (next to the groups tree): the row end holds only the chevron, so the name gets the room */
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable :is(mat-cell,mat-header-cell).mat-column-actions{flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;padding:0!important}
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-column-actions .ep-racts{display:none!important}
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable .mat-column-n{flex:1 1 auto!important;min-width:0!important}
+/* inline field edit: Cancel / Save as a row under the field */
+html body .tb-root :is(#egDrawer,#epPage) .eph-fedit>.epd-sfoot.eph-ffoot{display:flex!important;justify-content:flex-end;gap:8px;padding:2px 16px 10px 20px!important;margin:0!important;border:0!important;background:rgba(0,105,92,.06)}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred{grid-template-columns:200px minmax(0,1fr)!important;padding:10px 16px 6px 20px!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-crempty{display:none!important}
+/* panel: Organization is its own group right under Details */
+html body .tb-root #egDrawer .eph-detsec>:is(.epd-row,.epd-sec):has(+.eph-dsub){margin-bottom:8px}
+/* tab toolbar: named buttons next to the search */
+html body .tb-root .eg-tdhead>.eph-selnew{margin-left:8px;flex:none}
+html body .tb-root .eg-tdhead>.eg-tdsearch+.eph-selnew{margin-left:12px}
+/* access token */
+html body .tb-root .eph-tok>code{color:rgba(0,0,0,.87)!important}
+html body .tb-root .eph-tok>.eph-tokm{font:400 14px/20px Roboto,sans-serif;letter-spacing:2px;color:rgba(0,0,0,.87);user-select:none}
+/* header line placeholders */
+html body .tb-root .eph-hsub .eph-hadd{color:rgba(0,0,0,.38)!important;font-weight:400!important}
+/* tab counter */
+html body .tb-root .eph-tabcnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;box-sizing:border-box;margin-left:6px;padding:0 5px;border-radius:9px;background:#d12730;color:#fff;font:500 11px/18px Roboto,sans-serif;letter-spacing:0;vertical-align:middle}
+/* Events: type switch */
+html body .tb-root .eg-tdhead>.ep-evtg{flex:none}
+html body .tb-root .eg-tdtbl.ep-evempty+.eg-tdempty{border-top:0}
+/* Audit log filter dialog */
+.ep-dlg-alf .ep-alfr{align-items:flex-start!important}
+.ep-dlg-alf .ep-alfl{display:flex;flex-wrap:wrap;gap:8px;max-height:260px;overflow:auto;padding:2px}
+.ep-dlg-alf .ep-alfc{height:28px;padding:0 12px;border:1px solid rgba(0,0,0,.2);border-radius:14px;background:#fff;font:400 13px/26px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+.ep-dlg-alf .ep-alfc:hover{background:rgba(0,0,0,.04)}
+.ep-dlg-alf .ep-alfc.on{background:rgba(0,105,92,.12);border-color:#00695c;color:#00695c;font-weight:500}
+.ep-dlg-alf .ep-alfc:focus-visible{outline:2px solid #00695c;outline-offset:1px}
+.ep-dlg-alf .ep-alfh{margin-top:8px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* Version control: white card on the grey ground, rows with dividers */
+html body .tb-root .eg-tdframe.ep-vc2{padding:16px!important;background:#f4f5f7!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:100%;box-sizing:border-box}
+.ep-vc2card{max-width:800px;margin:0 auto;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:hidden}
+.ep-vc2h{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 8px 0 20px;border-bottom:1px solid rgba(0,0,0,.08)}
+.ep-vc2h b{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-vc2r{display:flex;align-items:center;gap:16px;min-height:52px;padding:6px 16px 6px 20px;border-bottom:1px solid rgba(0,0,0,.08);box-sizing:border-box;font:400 14px/20px Roboto,sans-serif}
+.ep-vc2r>.k{flex:0 0 220px;color:rgba(0,0,0,.6)}
+.ep-vc2r>.k b{color:#d12730;font-weight:400;margin-left:2px}
+.ep-vc2r>.v{flex:1;min-width:0;display:flex;align-items:center}
+.ep-vc2r .epd-in{flex:1;width:100%;box-sizing:border-box;height:40px}
+.ep-vc2r .ep-vccb{margin:0;cursor:pointer;display:inline-flex}
+.ep-vc2sub{padding:14px 20px 8px;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);border-bottom:1px solid rgba(0,0,0,.08);background:#fafafa}
+.ep-vc2f{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px}
+@media (max-width:640px){.ep-vc2r{flex-direction:column;align-items:stretch;gap:4px}.ep-vc2r>.k{flex:none}}
+/* tables: selected rows are grey, a little darker than hover */
+html body .tb-root.tb-root .eg-tdframe .eg-tdtbl tbody tr.ep-tdchk,html body .tb-root.tb-root .eg-tdframe .eg-tdtbl tbody tr.ep-tdchk>td{background:rgba(0,0,0,.08)!important}
+/* table selection: the toolbar stays white and keeps the search; the selection's actions take the place of the usual ones, Delete last */
+html body .tb-root.tb-root.tb-root .eg-tdframe .eg-tdhead:has(>.ep-tdselbar)>:not(.eg-tdsearch):not(.ep-tdselbar){display:none!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .eg-tdhead>.ep-tdselbar{position:static!important;inset:auto!important;flex:1 1 auto!important;min-width:0;width:auto!important;height:auto!important;min-height:0!important;padding:0 0 0 12px!important;margin:0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:rgba(0,0,0,.87)!important;display:flex!important;align-items:center;gap:4px;animation:none!important;transform:none!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .ep-selt{color:rgba(0,0,0,.6)!important;font:400 14px/20px Roboto,sans-serif!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .ep-selt small{color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .ep-selt .t{color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar :is(.mdc-icon-button,.mdc-button.ep-selbtn){order:1;background:none!important;box-shadow:none!important;border:0!important;color:rgba(0,0,0,.54)!important}
+.eg-tdframe .ep-tdselbar .ep-ib:not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.54)!important}
+.eg-tdframe .ep-tdselbar .ep-ib:not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar :is(.mdc-icon-button,.mdc-button.ep-selbtn) :is(.mat-icon,.material-icons){color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selbtn:is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar [title="Delete selected"]{order:9!important;margin-left:6px}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selmb{order:5}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selm-x{border:1px solid rgba(0,0,0,.2)!important;background:#fff!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selm-x .mdc-button__label{color:#00695c!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selm-ok{background:#00695c!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selm-ok .mdc-button__label{color:#fff!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selm-ok[disabled]{background:rgba(0,0,0,.12)!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selm-ok[disabled] .mdc-button__label{color:rgba(0,0,0,.38)!important}
+/* the row-end cell keeps its 64px (inline width); in the narrow list its left half is given to the name */
+html body .tb-root.ep-new.ep-split.ep-lnarrow #egTable :is(mat-cell,mat-header-cell).mat-column-n{margin-right:-30px!important;position:relative;z-index:1}
+html body .tb-root.tb-root.tb-root.tb-root .eph-facts.eph-fstrip.eph-fhealth.eph-fc{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@container epdr (max-width:520px){html body .tb-root.tb-root.tb-root.tb-root .eph-facts.eph-fstrip.eph-fhealth.eph-fc{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-vc2{display:block!important;background:#f7f8fa!important;padding:16px!important;flex:1 1 auto}
+.ep-vc2card{width:100%;box-sizing:border-box}
+/* New widget dialog */
+.ep-dlg.ep-dlg-nw{width:min(760px,calc(100vw - 48px))!important;max-width:none!important}
+.ep-dlg-nw .ep-dlg-body{padding-top:8px!important}
+.ep-nwsteps{display:flex;align-items:center;gap:12px;padding:4px 0 16px}
+.ep-nwsteps .s{display:inline-flex;align-items:center;gap:8px;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-nwsteps .s i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.38);color:#fff;font:500 12px/24px Roboto,sans-serif;font-style:normal}
+.ep-nwsteps .s i .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:#fff!important}
+.ep-nwsteps .s.on{color:rgba(0,0,0,.87)}.ep-nwsteps .s.on i,.ep-nwsteps .s.done i{background:#00695c}
+.ep-nwsteps .ln{flex:0 0 48px;height:1px;background:rgba(0,0,0,.2)}
+.ep-nwkeys{display:flex;align-items:flex-start;gap:16px;padding:0 0 12px}
+.ep-nwkeys>.k{flex:0 0 120px;padding-top:6px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.ep-nwkeys>.v{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ep-nwchip{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 4px 0 12px;border-radius:16px;background:rgba(0,0,0,.06);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-nwchip button{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:none;color:rgba(0,0,0,.54);cursor:pointer}
+.ep-nwchip button:is(:hover,:focus-visible){background:rgba(0,0,0,.08)}
+.ep-nwchip button .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important}
+.ep-nwkeys select.ep-nwadd{width:auto!important;min-width:120px;height:32px!important;flex:none}
+.ep-dlg-nw .ep-wm{min-height:340px!important;border:1px solid rgba(0,0,0,.12);border-radius:8px}
+.ep-dlg-nw .ep-wm :is(.ep-wmadd,.ep-wmx){display:none!important}
+.ep-dlg-nw .ep-nwnone{min-height:200px;display:flex;align-items:center;justify-content:center;border:1px dashed rgba(0,0,0,.2);border-radius:8px}
+.ep-nwsum{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-bottom:12px;border-radius:8px;background:rgba(0,0,0,.04);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-nwsum .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)}
+.ep-wmmenu{z-index:2147483000!important}
+.ep-nwkeys select.ep-nwadd{flex:0 0 auto!important;width:140px!important}
+.ep-awst.ep-nwst{min-height:0;padding:0 0 16px;gap:12px}
+.ep-awst.ep-nwst .st{display:inline-flex;align-items:center;gap:8px;height:auto;padding:0}
+.ep-awst.ep-nwst .ln{flex:0 0 48px;margin:0;min-width:0}
+
+/* ===== 21.12 review (6) ===== */
+/* By sections: no frame, bar or tint around the block in edit */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-bysec :is(#egDrawer,#epPage) .epd-sec.editing.eph-dblk:not(.eph-fedit){box-shadow:none!important;outline:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-bysec :is(#egDrawer,#epPage) .epd-sec.editing.eph-dblk:not(.eph-fedit)::before,html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-bysec :is(#egDrawer,#epPage) .epd-sec.editing.eph-dblk:not(.eph-fedit)::after{content:none!important;display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-bysec :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode){background:transparent!important;color:rgba(0,0,0,.87)!important;box-shadow:none!important;border-radius:0!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-bysec :is(#egDrawer,#epPage) :is(.epd-sech,.eph-dsub):has(.eph-bmode)>span:first-of-type{color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-bysec :is(#egDrawer,#epPage) .eph-bmode{display:none!important}
+
+/* ===== 21.12 style pass 1 — elements of the new platform design (AI section), scaled to this prototype =====
+   palette: #153533 selected · #1e4c40 primary / icons · #2c675c selected border · #3b877b focus · #e3f1f1 light plate · #c03938 danger on #f8ebeb
+   (the old teal #00695c is mapped to #1e4c40 for the whole build in tools/build.py) */
+:root{--ep-g900:#153533;--ep-g700:#1e4c40;--ep-g600:#2c675c;--ep-g500:#3b877b;--ep-g50:#e3f1f1;--ep-red:#c03938;--ep-red50:#f8ebeb}
+/* segmented switch: grey track, the selected option is a dark pill */
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt){background:#f2f2f2!important;border:0!important;border-radius:999px!important;padding:3px!important;gap:2px;box-shadow:none!important;box-sizing:border-box}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle{border:0!important;border-radius:999px!important;background:transparent!important;color:#5d5d5d!important;font-weight:500!important;box-shadow:none!important}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle:hover:not(.checked){background:rgba(0,0,0,.05)!important}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle.checked{background:#153533!important;color:#fff!important}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle.checked :is(.mat-icon,.material-icons){color:#fff!important}
+html body .tb-toggle-header.tb-toggle-header:not(.ep-tpvt) .tb-toggle.tb-toggle:focus-visible{outline:2px solid #3b877b!important;outline-offset:1px}
+/* stepper in dialogs: outlined number, dark current step, light plate with a check for a finished one */
+html body .ep-awst .ic{width:28px!important;height:28px!important;box-sizing:border-box;background:#fff!important;border:1px solid #ccc;color:#3d3d3d!important;font:500 13px/26px Roboto,sans-serif!important}
+html body .ep-awst .st.on .ic{background:#153533!important;border-color:#153533;color:#fff!important}
+html body .ep-awst .st.done .ic{background:#e3f1f1!important;border-color:#e3f1f1;color:#1e4c40!important}
+html body .ep-awst .st.done .ic :is(.mat-icon,.material-icons){color:#1e4c40!important}
+html body .ep-awst .lb{color:#707070!important}
+html body .ep-awst .st.on .lb{color:#212121!important;font-weight:500!important}
+html body .ep-awst .st.done .lb{color:#3d3d3d!important}
+html body .ep-awst .ln{border-top-color:#e5e5e5!important}
+/* plate under a large icon */
+html body .tb-root .eph-entic,html body .tb-root .eph-entic.eph-pentic{background:#e3f1f1!important;color:#1e4c40!important;border-radius:12px!important}
+html body .tb-root .eph-entic :is(.mat-icon,.material-icons){color:#1e4c40!important}
+/* menus: rounder, grey icons, red Delete */
+html body :is(.ep2-menu,.ep-mselp,.ep-wmmenu,.ep-kvac){border-radius:16px!important;padding:8px 0!important;box-shadow:0 2px 6px rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.12)!important}
+html body .ep2-menu :is(.mat-icon,.material-icons){color:#666!important}
+html body .ep2-menu .ep2-danger,html body .ep2-menu .ep2-danger :is(.mat-icon,.material-icons,span){color:#c03938!important}
+/* entity chip: outlined rounded rectangle */
+html body .tb-root a.ep-link.eph-lkp{border-radius:6px!important;border-color:#e0e0e0!important;color:#212121!important}
+html body .tb-root a.ep-link.eph-lkp:hover{border-color:#2c675c!important;background:#e3f1f1!important;color:#1e4c40!important}
+/* chips: grey value chips; a selected choice chip is a light plate with a dark border */
+.ep-nwchip{background:#f0f0f0!important;color:#3d3d3d!important}
+.ep-dlg-alf .ep-alfc{border-color:#ccc!important;color:#3d3d3d!important;border-radius:999px!important;height:32px!important;padding:0 14px!important}
+.ep-dlg-alf .ep-alfc.on{background:#e3f1f1!important;border-color:#2c675c!important;color:#1e4c40!important}
+/* dark code / command blocks */
+html body .ep-cmd{background:#1f282f!important;color:#e0e7eb!important;border-radius:12px!important}
+/* dialog delete buttons and danger text follow the new red */
+html body .ep-dlg-del{background:#c03938!important}

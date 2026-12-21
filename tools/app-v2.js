@@ -3114,9 +3114,8 @@ function edStyleApply(){try{var rt=document.querySelector(".tb-root");if(rt){rt.
   if(S.dEdit===0&&S.dField){roots.forEach(function(root){$$(".epd-sec.editing",root).forEach(function(ed){var tgt=null,rows=[].filter.call(ed.children,function(c){return c.classList.contains("epd-row")});
       rows.forEach(function(row){var k=rowKey(row);if(k===S.dField){tgt=row;return}if(row.classList.contains("eph-enote")&&tgt&&row.previousElementSibling===tgt)return;
         var snap=FSNAP[k];if(snap){var t=document.createElement("div");t.innerHTML=snap;var v=t.firstElementChild;v.classList.add("eph-fview");row.replaceWith(v)}else row.style.display="none"});
-      ed.classList.add("eph-fedit");var ft=ed.querySelector(".epd-sfoot");if(tgt&&ft){var a=document.createElement("span");a.className="eph-facts";
-        [].slice.call(ft.querySelectorAll("button")).reverse().forEach(function(b){var save=b.getAttribute("data-dmode")==="save";b.className="mdc-icon-button mat-mdc-icon-button eph-fbtn"+(save?" epd-save eph-fsave":"");b.title=save?"Save (Enter)":"Cancel (Esc)";b.innerHTML=mi(save?"check":"close");a.appendChild(b)});
-        ft.remove();var v=tgt.querySelector(".epd-v")||tgt;v.appendChild(a);var f=tgt.querySelector("input:not([type=hidden]),textarea,.ep-msel,.eph-ginp,.mdc-switch,.tb-toggle");if(f)try{f.focus()}catch(e){}}
+      ed.classList.add("eph-fedit");var ft=ed.querySelector(".epd-sfoot");if(tgt&&ft&&!ft.classList.contains("eph-ffoot")){ft.classList.add("eph-ffoot");var last=tgt;while(last.nextElementSibling&&last.nextElementSibling.classList.contains("eph-enote"))last=last.nextElementSibling;
+        if(last.nextElementSibling!==ft)last.insertAdjacentElement("afterend",ft);var f=tgt.querySelector("input:not([type=hidden]),textarea,.ep-msel,.eph-ginp,.mdc-switch,.tb-toggle");if(f)try{f.focus()}catch(e){}}
       var hd=ed.previousElementSibling;$$(".eph-bmode",ed.parentElement).forEach(function(b){b.style.display="none"})})});return}
   roots.forEach(function(root){$$("[data-dblk]",root).forEach(function(btn){var key=btn.getAttribute("data-dblk"),hd=btn.closest(".eph-dsub,.epd-sech");if(!hd)return;var n=hd.nextElementSibling;
     while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){if(n.classList.contains("epd-row")&&!n.querySelector(".eph-fpen")){var k=rowKey(n);
@@ -4422,11 +4421,13 @@ function detOrder(){try{var anchors=$$("#egDrawer .eph-crrow,#epPage .eph-crrow"
   anchors.forEach(function(cr){var sec=cr.parentElement,view=cr.classList.contains("eph-crrow");if(!sec||(view&&cr.closest(".editing:not(.eph-fedit)")))return;(sec.classList.contains("editing")&&sec.parentElement?sec.parentElement:sec).classList.add("eph-detsec");
     var ed=!view||!!cr.querySelector(".eph-ecred,.ep-credtg"),k=cr.querySelector(".epd-k"),sp=cr.querySelector(".eph-cnv>span"),tn=sp&&sp.firstChild,ty=sec.querySelector(":scope>.eph-crtype");
     if(!ed&&k&&tn&&tn.nodeType===3&&tn.textContent.trim()&&k.firstChild&&k.firstChild.nodeType===3&&/^Credentials/.test(k.firstChild.textContent)){var name=tn.textContent.trim();
-      k.firstChild.textContent=name==="X.509"?"Certificate":name==="MQTT Basic"?"Credentials":name;tn.textContent="";cr.classList.add("eph-crnamed");cr.setAttribute("data-crt",name)}
+      k.firstChild.textContent=/^X\.509/.test(name)?"Certificate":name==="MQTT Basic"?"Credentials":name;tn.textContent="";cr.classList.add("eph-crnamed");cr.setAttribute("data-crt",name);
+      if(!sp.textContent.trim()&&!sp.querySelector("code"))cr.classList.add("eph-crempty")}
     if(!ed&&!ty&&cr.getAttribute("data-crt")){var name=cr.getAttribute("data-crt");
       {cr.insertAdjacentHTML("beforebegin",'<div class="epd-row epd-hrow eph-crtype"><span class="epd-k">Credentials type</span><span class="epd-v"><span class="eph-cnv"><span>'+q(name)+'</span></span></span></div>');ty=cr.previousElementSibling}}
     if(ed&&ty){ty.remove();ty=null}
     if(ty)ty.classList.toggle("eph-fview",sec.classList.contains("editing"));
+    if(ty&&!ed){var pen=cr.querySelector(":scope>.epd-v>.eph-fpen"),tv=ty.querySelector(".epd-v");if(pen&&tv){if(tv.querySelector(".eph-fpen"))pen.remove();else tv.appendChild(pen)}}
     var rows=[].slice.call(sec.children),lab=function(x){var kk=x.querySelector&&x.querySelector(":scope>.epd-k");return kk&&kk.firstChild?String(kk.firstChild.textContent||"").trim():""},
       prof=rows.filter(function(x){return lab(x)==="Device profile"})[0],gw=rows.filter(function(x){return lab(x)==="Is gateway"})[0],ow=rows.filter(function(x){return x.classList&&x.classList.contains("eph-owat")})[0],st=sec.querySelector(":scope>.eph-cnrow");
     if(st&&prof&&prof.previousElementSibling!==st)sec.insertBefore(st,prof);
@@ -4464,13 +4465,14 @@ function tdSelModeBar(fr){var kind=selKind(fr);if(!kind)return;var hd=fr.querySe
 var tdSelM=tdSel;tdSel=function(fr){tdSelM(fr);try{tdSelModeBar(fr)}catch(e){}};
 function selHeadBtns(){try{if(SELM&&!document.querySelector(".eg-tdframe.ep-selm"))SELM=null;
   $$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){var kind=selKind(fr);if(!kind)return;var hd=fr.querySelector(".eg-tdhead");if(!hd||hd.querySelector("[data-selact]"))return;
-    var add=hd.querySelector('button[title="Add attribute"],button[title="Add telemetry"]');if(!add)return;var a='<span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span>',z='<span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span>',
-      btn=function(act,ic,tt){return '<button class="'+add.className+'" title="'+tt+'" aria-label="'+tt+'" data-selact="'+act+'">'+a+mi(ic)+z+'</button>'};
-    add.insertAdjacentHTML("beforebegin",btn("widget","widgets","Show on widget")+(kind==="t"?btn("ai","auto_awesome","Generate dashboard with AI"):""))})}catch(e){}}
+    var add=hd.querySelector('button[title="Add attribute"],button[title="Add telemetry"]');if(!add)return;
+      var btn=function(act,ic,tt){return '<button class="mdc-button mdc-button--outlined eg-tdbtn eph-selnew" type="button" data-selact="'+act+'">'+mi(ic)+'<span class="mdc-button__label">'+tt+'</span></button>'};
+    var h=btn("widget","widgets","New widget")+(kind==="t"?btn("ai","auto_awesome","New AI dashboard"):""),se=hd.querySelector(".eg-tdsearch"),sl=hd.querySelector(".eg-tdsel");
+    if(se)se.insertAdjacentHTML("afterend",h);else if(sl)sl.insertAdjacentHTML("afterend",h);else add.insertAdjacentHTML("beforebegin",h)})}catch(e){}}
 epStep(selHeadBtns);
 function selCancel(fr){SELM=null;selClear(fr);tdSel(fr);try{selSync()}catch(e){}}
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
-  var a=t.closest(".eg-tdhead [data-selact]");if(a){ev.stopPropagation();ev.preventDefault();var fr=a.closest(".eg-tdframe");SELM={act:a.getAttribute("data-selact")};tdSel(fr);try{selSync()}catch(e){}return}
+  var a=t.closest(".eg-tdhead [data-selact]");if(a){ev.stopPropagation();ev.preventDefault();var fr=a.closest(".eg-tdframe");if(a.getAttribute("data-selact")==="widget"){nwOpen(nwChecked(fr),selKind(fr));return}SELM={act:a.getAttribute("data-selact")};tdSel(fr);try{selSync()}catch(e){}return}
   var b=t.closest(".ep-tdselbar [data-selm]");if(!b)return;ev.stopPropagation();ev.preventDefault();var fr2=b.closest(".eg-tdframe"),m=SELM;
   if(b.getAttribute("data-selm")==="cancel"){selCancel(fr2);return}
   if(b.disabled||!m)return;SELM=null;tdSel(fr2);var go=fr2.querySelector(m.act==="ai"?".ep-tdselbar .ep-selai":".ep-tdselbar .ep-selwid");if(go)go.click();else selCancel(fr2)},true);
@@ -4487,12 +4489,8 @@ function orgMerge(){try{var dr=document.getElementById("egDrawer");if(!dr)return
     var grp=[d],n=d.nextElementSibling;while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){grp.push(n);n=n.nextElementSibling}
     var first=[].filter.call(det.children,function(c){return c.classList.contains("eph-dsub")})[0];
     if(first!==d){grp.forEach(function(x){if(first)det.insertBefore(x,first);else det.appendChild(x)})}
-    d.classList.add("eph-orghide");det.classList.add("eph-detsec");
-    grp.forEach(function(x){if(x.classList.contains("epd-row"))x.classList.toggle("eph-orgrow",S.racth!=="head"&&!!d.querySelector("[data-dblk]"))})})}catch(e){}}
+    det.classList.add("eph-detsec")})}catch(e){}}
 epStep(orgMerge);
-/* "By sections" edit: Details › Edit covers the general fields; Owner and Groups keep their own pencil, which opens their block edit */
-window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-orgrow .eph-fpen");if(!b||S.racth==="head")return;ev.preventDefault();ev.stopPropagation();
-  var e=document.querySelector('#egDrawer .eph-orghide [data-dblk]');if(e)e.click()},true);
 
 /* Page: every group of the side column is its own section built the same way (Details · Organization · Processing · Firmware & software) —
    Organization was a sub-block inside the Details section. */
@@ -4631,3 +4629,133 @@ epStep(ovTables);
 
 window.addEventListener("click",function(ev){var tr=ev.target.closest&&ev.target.closest(".eph-ovt tr[data-ovgo]");if(!tr)return;var w=tr.closest(".eph-pinwrap"),nm=tr.getAttribute("data-ovgo");
   var l=w&&[].filter.call(w.querySelectorAll(".eph-tl-lane .l.eph-tl-go"),function(x){return x.getAttribute("title")===nm})[0];if(l){ev.preventDefault();ev.stopPropagation();l.click()}},true);
+
+
+/* ===== 21.12 review (5) ===== */
+/* Split view: the list keeps a readable, steady width instead of "1/3 of the work area" — on wide screens it is capped (the Name column was far
+   wider than the names), next to the expanded groups tree it does not shrink below 300px (the names were cut to a few letters). */
+var setDWfix=setDW;
+function listDW(){try{if(!NEW()||S.screen!=="panel"||S.splitW||PGLIST())return 0;var wa=$(".tb-workarea"),sc=$('.eg-screen[data-eg="list"]'),fill=sc&&sc.querySelector(".eg-fill");if(!wa||!fill)return 0;
+  var W=wa.clientWidth,left=fill.offsetLeft;if(!W)return 0;var T=Math.max(left>150?302:362,Math.min(442,Math.round(W/3)-left));return Math.max(DRAWERMIN,W-left-6-T)}catch(e){return 0}}
+setDW=function(v){if(v==="100%"||v==="66.667%"){try{fitLayout()}catch(e){}var dw=listDW();if(dw){var root=$(".tb-root");root.style.setProperty("--ep-dw",dw+"px");clearTimeout(window.__epLDW);
+    window.__epLDW=setTimeout(function(){var d2=listDW();if(d2&&d2!==dw)$(".tb-root").style.setProperty("--ep-dw",d2+"px")},460);return}}
+  return setDWfix(v)};
+try{if(S.screen==="panel")setDW("66.667%")}catch(e){}
+
+/* header: a device / asset without a label and a description still shows the line (as placeholders) — panel and page */
+(function(){var D={energy:"Home energy hub: power, voltage and current",thermo:"Room thermostat: temperature, setpoint and humidity",truck:"Refrigerated truck tracker: cargo temperature and location"};
+  try{for(var k in D)if(!DEMODESC[k])DEMODESC[k]=D[k];var L={energy:"Main panel",truck:"Fleet North",thermo:"Office",air:"Room",gw:"Floor 1"};(ENT.device.rows||[]).forEach(function(r){if(!r.lbl&&L[r.kind])r.lbl=L[r.kind]})}catch(e){}})();
+function hsubEmpty(){try{if(["device","asset"].indexOf(S.ent)<0)return;var ph='<span class="lb eph-hadd" title="Label">No label</span><span class="ds eph-hadd" title="Description">No description</span>';
+  var t=document.querySelector("#egDrawer header.eph-head .epd-titles");if(t&&t.offsetParent&&!t.querySelector(".eph-hsub"))t.insertAdjacentHTML("beforeend",'<span class="eph-hsub eph-hsub-empty">'+ph+'<button class="mdc-icon-button mat-mdc-icon-button eph-hedit" title="Edit label and description">'+mi("edit")+'</button></span>');
+  var b=document.querySelector(".tb-main>mat-toolbar .tb-breadcrumb");if(b&&S.screen==="page"&&document.querySelector(".tb-main>mat-toolbar .eph-pentic")&&!b.querySelector(".eph-hsub"))b.insertAdjacentHTML("beforeend",'<span class="eph-hsub eph-psub eph-hsub-empty">'+ph+'</span>')}catch(e){}}
+epStep(hsubEmpty);
+
+/* facts under the header (device): Last telemetry · Alarms · Customer · Groups. State is the dot next to the name and a row in Details;
+   last activity is not repeated here. */
+function factsC(){try{if(S.ent!=="device")return;var r=rec();if(!r)return;$$(".eph-facts.eph-fhealth").forEach(function(box){if(box.classList.contains("eph-fc"))return;box.classList.add("eph-fc");
+  [].slice.call(box.querySelectorAll(":scope>.eph-fact")).forEach(function(f){var k=f.querySelector(".k");if(k&&k.textContent.trim()==="State")f.remove()});
+  var fact=function(k,v,dim){return '<span class="eph-fact"><span class="k">'+k+'</span><span class="eph-fchip'+(dim?' eph-fhd':'')+'">'+v+'</span></span>'},g=(r.gr||[]);
+  box.insertAdjacentHTML("beforeend",fact("Customer",r.cust?q(r.cust):"—",!r.cust)+fact("Groups",g.length?g.map(q).join(", "):"—",!g.length))})}catch(e){}}
+epStep(factsC);
+
+/* Alarms tab: the number of active alarms */
+var TABCNT={};
+function alarmCnt(r){var key=S.ent+"|"+(r.n||"")+"|"+(S.data||"");if(key in TABCNT)return TABCNT[key];var n=0;try{var d=document.createElement("div");d.innerHTML=tabDemo("Alarms",r);
+    var ths=[].map.call(d.querySelectorAll("thead th"),function(x){return x.textContent.trim()}),i=ths.indexOf("Status");if(i>=0)[].forEach.call(d.querySelectorAll("tbody tr"),function(tr){if(tr.children[i]&&/^Active/.test(tr.children[i].textContent.trim()))n++})}catch(e){}return TABCNT[key]=n}
+function tabCounts(){try{var r=rec();if(!r)return;$$('#egDrawer nav a[data-gtab="Alarms"],#epPage nav a[data-gtab="Alarms"]').forEach(function(a){var lab=a.querySelector(".mdc-tab__text-label")||a,n=0;
+  var root=a.closest("#egDrawer,#epPage"),fa=[].filter.call((S.screen==="page"?document:root).querySelectorAll(".eph-facts .eph-fact"),function(f){var k=f.querySelector(".k");return k&&k.textContent.trim()==="Alarms"})[0],m=fa&&/(\d+)\s+active/.exec(fa.textContent);
+  n=m?+m[1]:(fa&&/No active/.test(fa.textContent)?0:alarmCnt(r));var b=lab.querySelector(".eph-tabcnt");if(!n){if(b)b.remove();return}
+  if(!b){b=document.createElement("span");b.className="eph-tabcnt";lab.appendChild(b)}if(b.textContent!==String(n)){b.textContent=n;b.title=n+" active";b.setAttribute("aria-label",n+" active alarms")}})}catch(e){}}
+epStep(tabCounts);
+
+/* credentials: the pencil sits in the "Credentials type" row (it edits the type and the key together) */
+FNOEDIT=/^(State|Reported firmware|Profile type|Transport type|Created|Devices|Credentials type)$/;
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-crtype .eph-fpen");if(!b||S.racth!=="head")return;ev.preventDefault();ev.stopPropagation();FSNAP={};S.dBlk="conn";S.dEdit=0;S.dField="Credentials";save();show()},true);
+
+/* access token: hidden behind bullets until Show; Copy always copies the real value */
+var TOKSHOW={};
+function tokSet(t,on){var c=t.querySelector("code"),m=t.querySelector(".eph-tokm"),b=t.querySelector(".eph-tokeye");if(!c||!m||!b)return;c.style.display=on?"":"none";m.style.display=on?"none":"";
+  var tt=on?"Hide access token":"Show access token";b.title=tt;b.setAttribute("aria-label",tt);b.setAttribute("aria-pressed",on?"true":"false");b.innerHTML=mi(on?"visibility_off":"visibility")}
+function tokMask(){try{$$("#egDrawer .eph-tok,#epPage .eph-tok").forEach(function(t){var c=t.querySelector("code");if(!c||t.querySelector(".eph-tokeye"))return;
+  var m=document.createElement("span");m.className="eph-tokm";m.textContent="••••••••••••••••••••";m.setAttribute("aria-label","Access token is hidden");
+  var b=document.createElement("button");b.type="button";b.className="mdc-icon-button mat-mdc-icon-button eph-ic ep-ib mat-mdc-button-base mat-unthemed eph-tokeye";c.insertAdjacentElement("afterend",m);m.insertAdjacentElement("afterend",b);tokSet(t,!!TOKSHOW[kvCtxKey()])})}catch(e){}}
+epStep(tokMask);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-tokeye");if(!b)return;ev.preventDefault();ev.stopPropagation();var k=kvCtxKey();TOKSHOW[k]=!TOKSHOW[k];$$(".eph-tok").forEach(function(t){tokSet(t,!!TOKSHOW[k])})},true);
+
+/* Activity › Events: the event type is a switch. Platform (ui-ngx event.models / event-table-config): Error, Lifecycle event, Statistics for a device;
+   columns — Error: Event time, Server, Method, Error · Lifecycle event: Event time, Server, Event, Status, Error · Statistics: Event time, Server,
+   Messages processed, Errors occurred. Entities with debug events (calculated field, converter, integration) keep their own list. */
+var EVT=["Error","Lifecycle event","Statistics"];
+var tabDemoEv=tabDemo;tabDemo=function(name,r){var h=tabDemoEv(name,r),T=String(name).toLowerCase();
+  try{if(T==="events"&&h.indexOf('<span class="v">Lifecycle event</span>')>=0){var cur=EVT.indexOf(S.evt)>=0?S.evt:"Lifecycle event";
+      h=h.replace(/<label class="eg-tdsel"><span class="l">Event type<\/span>[\s\S]*?<\/label>/,'<div class="tb-toggle-header ep-evtg" data-seg role="tablist" aria-label="Event type">'+EVT.map(function(t){return '<span class="tb-toggle'+(t===cur?' checked':'')+'" role="tab" data-evt="'+t+'">'+t+'</span>'}).join("")+'</div>');
+      if(cur!=="Lifecycle event"){var cols=cur==="Error"?["Event time","Server","Method","Error"]:["Event time","Server","Messages processed","Errors occurred"],i=h.indexOf('<div class="eg-tdtbl">');if(i<0)i=h.indexOf('<div class="eg-tdempty">');
+        if(i>=0)h=h.slice(0,i)+'<div class="eg-tdtbl ep-evempty"><table><thead><tr><th class="eg-tdcb"><span class="eg-tdbox"></span></th>'+cols.map(function(c){return '<th>'+c+'</th>'}).join("")+'<th></th></tr></thead><tbody></tbody></table></div><div class="eg-tdempty">No events found</div><div class="eg-tdfoot">0 of 0</div></div>'}}
+    if(T==="audit logs"){var sel=(S.alf||[]);if(sel.length){var d=document.createElement("div");d.innerHTML=h;var ths=[].map.call(d.querySelectorAll("thead th"),function(x){return x.textContent.replace(/[↑↓]/g,"").trim()}),ti=ths.indexOf("Type");
+        if(ti>=0)[].slice.call(d.querySelectorAll("tbody tr")).forEach(function(tr){if(sel.indexOf(tr.children[ti].textContent.trim())<0)tr.remove()});
+        var tb=d.querySelector("tbody"),ft=d.querySelector(".eg-tdfoot");if(tb&&!tb.children.length){var w=d.querySelector(".eg-tdtbl");if(w)w.insertAdjacentHTML("afterend",'<div class="eg-tdempty">No logs found</div>')}if(ft&&tb)ft.textContent=tb.children.length?"1 – "+tb.children.length+" of "+tb.children.length:"0 of 0";
+        [].forEach.call(d.querySelectorAll(".eg-tdhead .eg-tdbtn .mdc-button__label"),function(l){if(l.textContent.trim()==="Audit log filter")l.textContent="Filter: "+sel.join(", ")});h=d.innerHTML}}
+    if(T==="version control")h=vcHTML()}catch(e){}return h};
+window.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".ep-evtg [data-evt]");if(!t)return;ev.preventDefault();ev.stopPropagation();S.evt=t.getAttribute("data-evt");save();show()},true);
+
+/* Audit logs › filter. Platform (ui-ngx audit-log-filter): the button opens "Audit log types" (any number of action types, "Any type" when empty)
+   with Reset / Cancel / Update; with a filter the button reads "Filter: Added, Updated". Here it is a dialog, on the platform a popover. */
+var ALFT=["Added","Deleted","Updated","Attributes updated","Attributes deleted","Telemetry updated","Telemetry deleted","RPC call","Credentials updated","Credentials read","Attributes read","Assigned to Customer","Unassigned from Customer","Owner changed","Added to group","Removed from group","Relation updated","Relation deleted","All relation deleted","Alarm acknowledged","Alarm cleared","Alarm deleted","Alarm assigned","Alarm unassigned","Added comment","Updated comment","Deleted comment","Assigned to Edge","Unassigned from Edge","Device provisioned"];
+function dlgALF(){var d=GD.alf;if(!d)return;var body='<div class="ep-gform"><div class="ep-gfr ep-alfr"><span class="k">Audit log types</span><div class="v"><div class="ep-alfl" role="group" aria-label="Audit log types">'+ALFT.map(function(t){var on=d.sel.indexOf(t)>=0;return '<button type="button" class="ep-alfc'+(on?' on':'')+'" aria-pressed="'+(on?"true":"false")+'" data-alf="'+t+'">'+t+'</button>'}).join("")+'</div><div class="ep-alfh">'+(d.sel.length?d.sel.length+" selected":"Any type")+'</div></div></div></div>';
+  dlgOpen("Audit log filter",body,dlgBtn("Reset","alfreset")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Update","alfgo",1,!d.dirty),"ep-dlg-gadd ep-dlg-gform ep-dlg-alf")}
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var ob=t.closest(".eg-tdhead .eg-tdbtn");if(ob&&/^(Audit log filter|Filter: )/.test((ob.querySelector(".mdc-button__label")||ob).textContent.trim())&&ob.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();GD.alf={sel:(S.alf||[]).slice(),dirty:0};dlgALF();return}
+  if(!GD.alf)return;var c=t.closest(".ep-dlg-alf [data-alf]");if(c){ev.preventDefault();ev.stopPropagation();var v=c.getAttribute("data-alf"),i=GD.alf.sel.indexOf(v);if(i>=0)GD.alf.sel.splice(i,1);else GD.alf.sel.push(v);GD.alf.dirty=1;dlgALF();return}
+  var b=t.closest(".ep-dlg-alf [data-dlg]");if(!b)return;var k=b.getAttribute("data-dlg");if(k==="close"){GD.alf=null;return}ev.preventDefault();ev.stopPropagation();
+  if(k==="alfreset"){GD.alf.sel=[];GD.alf.dirty=1;dlgALF();return}if(k==="alfgo"){S.alf=ALFT.filter(function(x){return GD.alf.sel.indexOf(x)>=0});GD.alf=null;dlgClose();save();show()}},true);
+
+/* Activity › Version control: a white card on the grey ground, rows with the label on the left and dividers — as the entity group page.
+   Fields as on the platform (Repository settings). */
+function vcHTML(){var rw=function(l,v,req){return '<div class="ep-vc2r"><span class="k">'+l+(req?'<b>*</b>':'')+'</span><div class="v">'+v+'</div></div>'},inp=function(ph,val){return '<input class="epd-in" data-ph="2" value="'+(val||"")+'" placeholder="'+ph+'" aria-label="'+ph+'">'},
+    ck=function(l){return '<label class="ep-vccb" aria-label="'+l+'">'+mi("check_box_outline_blank")+'</label>'};
+  return '<div class="eg-tdframe ep-vc2"><div class="ep-vc2card"><div class="ep-vc2h"><b>Repository settings</b><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-ib mat-unthemed" title="Help">'+mi("help")+'</button></div>'+
+    rw("Repository URL",inp("e.g. https://github.com/company/tb-config.git"),1)+rw("Default branch name",inp("e.g. main","main"))+rw("Read-only",ck("Read-only"))+rw("Show merge commits",ck("Show merge commits"))+
+    '<div class="ep-vc2sub">Authentication settings</div>'+rw("Authentication method",'<select class="epd-in" aria-label="Authentication method"><option selected>Password / access token</option><option>Private key</option></select>',1)+rw("Username",inp("Enter username"))+rw("Password / access token",'<input class="epd-in" data-ph="2" type="password" placeholder="Enter password / access token" aria-label="Password / access token" autocomplete="off">')+
+    '<div class="ep-vc2f"><button class="mdc-button mdc-button--outlined eg-tdbtn" type="button"><span class="mdc-button__label">Check access</span></button><button class="mdc-button mdc-button--unelevated ep-vcsave" type="button" disabled><span class="mdc-button__label">Save</span></button></div></div></div>'}
+/* Esc cancels the inline field edit wherever the focus is (a switch or a toggle does not take focus) */
+window.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||S.edst!=="field"||!S.dField||(typeof MSEL!=="undefined"&&MSEL))return;if(ev.target.closest&&ev.target.closest(".eph-fedit"))return;
+  if(document.querySelector(".ep-dlg-bd,.ep2-menu,.ep-mselp,#epRC"))return;var c=document.querySelector('.eph-fedit [data-dmode="cancel"]');if(c){ev.preventDefault();c.click()}},true);
+
+/* "New widget" is a two-step dialog: 1 Widget — the keys, the widgets bundle and the preview (what the platform shows as "widget mode" in place
+   of the table); 2 Dashboard — the platform's "Add widget to dashboard" (select existing / create new, Open dashboard). */
+function nwChecked(fr){var ks=[];if(!fr)return ks;[].forEach.call(fr.querySelectorAll("tbody tr.ep-tdchk"),function(tr){var b=tr.querySelector('[data-menu="tblRow"]'),k=b?b.getAttribute("data-key"):(tr.children[2]?tr.children[2].textContent.trim():"");if(k&&ks.indexOf(k)<0)ks.push(k)});return ks}
+function nwKeysAll(kind){var ks=[];$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){if(!fr.offsetParent)return;[].forEach.call(fr.querySelectorAll('[data-menu="tblRow"]'+(kind?'[data-kind="'+kind+'"]':"")),function(b){var k=b.getAttribute("data-key");if(k&&ks.indexOf(k)<0)ks.push(k)})});return ks}
+function nwOpen(keys,kind){if(!kind){var f=[].filter.call(document.querySelectorAll("#egDrawer .eg-tdframe,#epPage .eg-tdframe"),function(x){return x.offsetParent})[0];kind=f?selKind(f):"t"}
+  GD.nw={step:1,kind:kind||"t",all:nwKeysAll(kind||"t")};S.wm={keys:(keys||[]).slice(),i:0,ctx:wmCtx()};(keys||[]).forEach(function(k){if(GD.nw.all.indexOf(k)<0)GD.nw.all.push(k)});save();dlgNW()}
+function dlgNW(){var d=GD.nw;if(!d||!S.wm)return;var keys=S.wm.keys||[],body,foot,cls="ep-dlg-nw",B=S.wbundle&&WMW[S.wbundle]?S.wbundle:"",L=B?WMW[B]:[],w=L[Math.max(0,Math.min(L.length-1,S.wm.i||0))]||"";
+  var st=function(n,t){var on=d.step===n,done=d.step>n;return '<span class="st'+(on?' on':done?' done':'')+'" role="listitem"'+(on?' aria-current="step"':'')+'><span class="ic">'+(done?mi("check"):n)+'</span><span class="lb">'+t+'</span></span>'},steps='<div class="ep-awst ep-nwst" role="list">'+st(1,"Widget")+'<span class="ln"></span>'+st(2,"Dashboard")+'</div>';
+  if(d.step===1){var rest=d.all.filter(function(k){return keys.indexOf(k)<0}),lab=d.kind==="a"?"Attributes":"Telemetry keys";
+    body=steps+'<div class="ep-nwkeys"><span class="k">'+lab+'</span><div class="v">'+keys.map(function(k){return '<span class="ep-nwchip">'+q(k)+'<button type="button" data-nwrm="'+q(k)+'" title="Remove '+q(k)+'" aria-label="Remove '+q(k)+'">'+mi("close")+'</button></span>'}).join("")+
+      (rest.length?'<select class="epd-in ep-nwadd" aria-label="Add key"><option value="" selected disabled hidden>Add key</option>'+rest.map(function(k){return '<option>'+q(k)+'</option>'}).join("")+'</select>':'')+'</div></div>'+
+      (keys.length?wmHTML():'<div class="ep-wmempty ep-nwnone">Add at least one key to see the widget</div>');
+    foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Next","nwnext",1,!(keys.length&&w))}
+  else{cls+=" ep-dlg-awd";body=steps+'<div class="ep-nwsum">'+mi("widgets")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
+      '<div class="ep-awd"><label class="ep-awdo"><input type="radio" name="awd" value="0" checked><span>Select existing dashboard</span><input class="epd-in" data-awd="dash" placeholder="Dashboard*" list="ep-awdl"><datalist id="ep-awdl"><option>Smart home overview</option><option>Energy monitoring</option><option>Cold chain</option></datalist></label>'+
+      '<label class="ep-awdo"><input type="radio" name="awd" value="1"><span>Create new dashboard</span><input class="epd-in" data-awd="new" placeholder="New dashboard title" disabled></label></div><label class="ep-awdc"><input type="checkbox" data-awd="open"> Open dashboard</label>';
+    foot=dlgBtn("Back","nwback")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Add","awdadd",1,1)}
+  dlgOpen("New widget",body,foot,cls);if(d.step===2){var f=$('.ep-dlg-nw [data-awd="dash"]');if(f)try{f.focus()}catch(e){}}}
+var wmRenderNW=wmRender;wmRender=function(){if(GD.nw){if(S.wm&&document.querySelector(".ep-dlg-nw")){if(GD.nw.step===1)dlgNW();return}GD.nw=null;S.wm=null}return wmRenderNW.apply(this,arguments)};
+wmOpen=function(keys){nwOpen(keys)};
+window.addEventListener("click",function(ev){var t=ev.target,d=GD.nw;if(!d||!t.closest)return;
+  var rm=t.closest(".ep-dlg-nw [data-nwrm]");if(rm){ev.preventDefault();ev.stopPropagation();var k=rm.getAttribute("data-nwrm"),i=S.wm.keys.indexOf(k);if(i>=0)S.wm.keys.splice(i,1);save();dlgNW();return}
+  var b=t.closest(".ep-dlg-nw [data-dlg]");if(!b)return;var a=b.getAttribute("data-dlg");
+  if(a==="nwnext"){ev.preventDefault();ev.stopPropagation();if(b.disabled)return;d.step=2;dlgNW();return}
+  if(a==="nwback"){ev.preventDefault();ev.stopPropagation();d.step=1;dlgNW();return}
+  if(a==="close"||(a==="awdadd"&&!b.disabled)){GD.nw=null;S.wm=null;save()}},true);
+document.addEventListener("change",function(ev){var t=ev.target;if(!GD.nw||!t.classList||!t.classList.contains("ep-nwadd")||!t.value)return;ev.stopPropagation();if(S.wm.keys.indexOf(t.value)<0)S.wm.keys.push(t.value);save();dlgNW()},true);
+
+
+/* ===== 21.12 review (6) ===== */
+/* Inline edit is the default way to edit (By sections stays as the variant) */
+if(!S.racthDef2){S.racth="head";S.racthDef2=1;try{save();show()}catch(e){}}
+/* By sections: the block in edit has no frame, bar or tint — only its fields and Cancel / Save */
+(function(){var ap=function(){try{var rt=document.querySelector(".tb-root");if(rt)rt.classList.toggle("ep-bysec",S.racth!=="head")}catch(e){}};var sh=show;show=function(){var x=sh.apply(this,arguments);ap();return x};ap()})();
+/* Icons: one place to plug the new icon set in. window.EP_ICONS = { "material name": "<svg …>" } replaces that icon wherever the app layer draws it
+   with mi(); icons with no entry stay Material. The icon table itself comes in the next iteration. */
+var EP_ICONS=window.EP_ICONS=window.EP_ICONS||{};
+var miBase=mi;mi=function(n){var x=EP_ICONS[n];return x?'<mat-icon class="mat-icon notranslate mat-icon-no-color ep-xic" data-ic="'+n+'" aria-hidden="true">'+x+'</mat-icon>':miBase(n)};
