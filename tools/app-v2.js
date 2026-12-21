@@ -5081,9 +5081,13 @@ PD_NEW.unshift("tabic");
 function tabIc(){try{var on=S.tabic==="on",rt=document.querySelector(".tb-root");if(rt&&rt.classList.contains("ep-tabic")!==on)rt.classList.toggle("ep-tabic",on)}catch(e){}}
 epStep(tabIc);
 /* Is gateway: a button with a confirmation instead of an inline edit (a proposal beyond the platform, where it is a checkbox in the device form) */
-function gwBtn(){try{if(S.ent!=="device")return;$$("#egDrawer .epd-row,#epPage .epd-row").forEach(function(row){var k=row.querySelector(":scope>.epd-k");if(!k||!k.firstChild||String(k.firstChild.textContent).trim()!=="Is gateway")return;
-    if(row.closest(".editing")&&!row.classList.contains("eph-fview"))return;var v=row.querySelector(":scope>.epd-v");if(!v)return;var pen=v.querySelector(".eph-fpen");if(pen)pen.remove();if(v.querySelector(".eph-gwbtn"))return;var r=rec(),on=!!(r&&r.gw);
-    v.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-button eg-tdbtn eph-gwbtn" data-gwset="'+(on?0:1)+'"><span class="mdc-button__label">'+(on?"Disable":"Enable")+'</span></button>')})}catch(e){}}
+function gwBtn(){try{if(S.ent!=="device")return;$$("#egDrawer .epd-row,#epPage .epd-row").forEach(function(row){var k=row.querySelector(":scope>.epd-k");if(!k||!k.firstChild)return;var kt=String(k.firstChild.textContent).trim(),ow=kt==="Overwrite activity time";if(kt!=="Is gateway"&&!ow)return;
+    if(row.closest(".editing")&&!row.classList.contains("eph-fview"))return;var v=row.querySelector(":scope>.epd-v");if(!v||v.querySelector(".tb-toggle-header,input,select,.ep-sw,[role=switch]"))return;var pen=v.querySelector(".eph-fpen");if(pen)pen.remove();if(v.querySelector(".eph-gwbtn"))return;var r=rec(),on=ow?!!(r&&S.owat&&S.owat[r.n]):!!(r&&r.gw);
+    v.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-button eph-gwbtn" '+(ow?"data-owset":"data-gwset")+'="'+(on?0:1)+'"><span class="mdc-button__label">'+(on?"Disable":"Enable")+'</span></button>')})}catch(e){}}
+/* Overwrite activity time: the same Enable / Disable with a confirmation (on the platform it is a toggle in the device form) */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-owset]");if(!b)return;ev.preventDefault();ev.stopPropagation();var on=b.getAttribute("data-owset")==="1",r=rec();if(!r)return;GD.ow={on:on};
+  dlgOpen(on?"Overwrite activity time for connected devices?":"Stop overwriting activity time?",'<div class="ep-dlg-text">'+(on?"The activity time of “"+q(r.n)+"” will be updated by the activity of the devices connected through it.":"The activity time of “"+q(r.n)+"” will follow only its own messages.")+'</div>',dlgBtn("Cancel","close")+dlgBtn(on?"Enable":"Disable","owyes",1),"ep-dlg-confirm")},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="owyes"]');if(!b||!GD.ow)return;ev.preventDefault();ev.stopPropagation();var on=GD.ow.on,r=rec();GD.ow=null;dlgClose();if(r){S.owat=S.owat||{};S.owat[r.n]=on?1:0;try{save()}catch(e){}show();dlgToast(on?"Overwrite activity time enabled":"Overwrite activity time disabled")}},true);
 epStep(gwBtn);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gwset]");if(!b)return;ev.preventDefault();ev.stopPropagation();var on=b.getAttribute("data-gwset")==="1",r=rec();if(!r)return;GD.gw={on:on};
   dlgOpen(on?"Make this device a gateway?":"Stop using this device as a gateway?",'<div class="ep-dlg-text">'+(on?"A gateway connects other devices to ThingsBoard and sends their data on their behalf.":"Devices that connect through “"+q(r.n)+"” will stop sending data until they get another gateway.")+'</div>',dlgBtn("Cancel","close")+dlgBtn(on?"Enable":"Disable","gwyes",1),"ep-dlg-confirm")},true);
@@ -5290,3 +5294,4 @@ function gnavAI(){try{var on=S.gnav==="ai",rt=document.querySelector(".tb-root")
     if(col&&!col.classList.contains("ep-gnx"))col.classList.add("ep-gnx")}
   else{if(h2)h2.remove();if(add){add.classList.remove("ep-gnx");var l=add.querySelector(".ep-gnl");if(l)l.remove();var ic2=add.querySelector(".mat-icon");if(ic2&&add.dataset.ic){ic2.textContent=add.dataset.ic;delete add.dataset.ic}}if(col)col.classList.remove("ep-gnx")}}catch(e){}}
 epStep(gnavAI);
+try{KICON["Overwrite activity time"]="update"}catch(e){}

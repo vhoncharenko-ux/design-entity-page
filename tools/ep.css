@@ -6074,3 +6074,12 @@ html body .tb-root.ep-gtc #epGrpNav :is(.ep-gnh,.ep-gnl){display:none!important}
 html body .tb-root.tb-root.tb-root #epGrpNav .tb-toggle-header.ep-tpvt{width:fit-content!important;align-self:flex-start!important;flex:none!important}
 html body .tb-root :is(#egDrawer,#epPage) .eph-qacts:not(:has(button)){display:none!important}
 html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-qacts:not(:has(button)):not(#_){display:none!important}
+
+/* ===== 22.12 review (24) ===== */
+/* Enable / Disable in a row: the edit pencil's style with a word instead of the icon — no stroke, no ground, shows on row hover */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_):not(#_){height:24px!important;min-height:24px!important;padding:0 6px!important;margin:-4px -6px -4px auto!important;border:0!important;background:none!important;box-shadow:none!important;color:rgba(0,0,0,.54)!important;font:500 13px/20px Roboto,sans-serif!important;letter-spacing:.1px!important;display:inline-flex!important;align-items:center}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_):not(#_) .mdc-button__label{color:inherit!important;font:inherit!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.87)!important}
+/* Details header: its two actions sit closer */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech>.eph-rah+.eph-rah{margin-left:-6px!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah+.eph-rowact.eph-rah:not(#_){margin-left:-6px!important}
