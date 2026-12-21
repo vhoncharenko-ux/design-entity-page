@@ -6083,3 +6083,9 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-g
 /* Details header: its two actions sit closer */
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech>.eph-rah+.eph-rah{margin-left:-6px!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech>.eph-rowact.eph-rah+.eph-rowact.eph-rah:not(#_){margin-left:-6px!important}
+
+/* ===== 22.12 review (25) ===== */
+/* Processing / Firmware block after the tables: no extra white above its divider (as between the other sections) */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2>.epd-sec>.eph-dsub:first-child,html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2>.eph-dsub:first-child{margin-top:0!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2>.epd-sec:first-child{margin-top:0!important;padding-top:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-mq .eph-cnv>.eph-tok{margin-left:-2px!important}

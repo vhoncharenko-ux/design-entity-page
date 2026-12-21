@@ -4678,9 +4678,11 @@ function tokSet(t,on){var c=t.querySelector("code"),m=t.querySelector(".eph-tokm
   var tt=on?"Hide access token":"Show access token";b.title=tt;b.setAttribute("aria-label",tt);b.setAttribute("aria-pressed",on?"true":"false");b.innerHTML=mi(on?"visibility_off":"visibility")}
 function tokMask(){try{$$("#egDrawer .eph-tok,#epPage .eph-tok").forEach(function(t){var c=t.querySelector("code");if(!c||t.querySelector(".eph-tokeye"))return;
   var m=document.createElement("span");m.className="eph-tokm";m.textContent="••••••••••••••••••••";m.setAttribute("aria-label","Access token is hidden");
-  var b=document.createElement("button");b.type="button";b.className="mdc-icon-button mat-mdc-icon-button eph-ic ep-ib mat-mdc-button-base mat-unthemed eph-tokeye";c.insertAdjacentElement("afterend",m);m.insertAdjacentElement("afterend",b);tokSet(t,!!TOKSHOW[kvCtxKey()])})}catch(e){}}
+  var b=document.createElement("button");b.type="button";b.className="mdc-icon-button mat-mdc-icon-button eph-ic ep-ib mat-mdc-button-base mat-unthemed eph-tokeye";c.insertAdjacentElement("afterend",m);m.insertAdjacentElement("afterend",b);tokSet(t,!!TOKSHOW[tokKey(t)])})}catch(e){}}
+/* every hidden value has its own Show state (a client ID shown does not reveal the password) */
+function tokKey(t){var r=t&&t.closest?t.closest(".eph-mq"):null;return kvCtxKey()+"|"+(r?(r.classList.contains("eph-mqpw")?"p":r.classList.contains("eph-mqu")?"u":"c"):"t")}
 epStep(tokMask);
-window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-tokeye");if(!b)return;ev.preventDefault();ev.stopPropagation();var k=kvCtxKey();TOKSHOW[k]=!TOKSHOW[k];$$(".eph-tok").forEach(function(t){tokSet(t,!!TOKSHOW[k])})},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-tokeye");if(!b)return;ev.preventDefault();ev.stopPropagation();var tk=b.closest(".eph-tok"),k=tokKey(tk);TOKSHOW[k]=!TOKSHOW[k];tokSet(tk,!!TOKSHOW[k]);try{credRows()}catch(e){}},true);
 
 /* Activity › Events: the event type is a switch. Platform (ui-ngx event.models / event-table-config): Error, Lifecycle event, Statistics for a device;
    columns — Error: Event time, Server, Method, Error · Lifecycle event: Event time, Server, Event, Status, Error · Statistics: Event time, Server,
@@ -4907,15 +4909,15 @@ function credRows(){try{$$("#egDrawer .eph-crrow[data-crt='MQTT Basic'],#epPage 
     var r=rec(),m=r?mqc(r):null,sec=cr.parentElement,ty=sec&&sec.querySelector(":scope>.eph-crtype");if(!m||!ty)return;
     var k=cr.querySelector(".epd-k"),v=cr.querySelector(".epd-v"),pen=v&&v.querySelector(".eph-fpen"),penH=pen?pen.outerHTML:"";if(!k||!v)return;
     var val=function(x){return x?'<span>'+q(x)+'</span>':'<span class="eph-dim">—</span>'};
-    var cn=v.querySelector(".eph-cnv");if(!cn)return;cr.classList.add("eph-mq");k.textContent="Client ID";cn.innerHTML=val(m.c);
+    var cn=v.querySelector(".eph-cnv");if(!cn)return;cr.classList.add("eph-mq");k.textContent="Client ID";cn.innerHTML=m.c?'<span class="eph-tok"><code>'+q(m.c)+'</code></span>':val("");
     var row=function(l,inner,cls){return '<div class="epd-row epd-hrow eph-mqrow eph-crnamed eph-mq '+cls+'" data-crt="MQTT Basic"><span class="epd-k">'+l+'</span><span class="epd-v"><span class="eph-cnv">'+inner+'</span>'+penH+'</span></div>'};
     cr.insertAdjacentHTML("afterend",row("User name",val(m.u),"eph-mqu")+row("Password",m.p?'<span class="eph-tok"><code>'+q(m.p)+'</code></span>':val(""),"eph-mqpw"));
     var tv=ty.querySelector(".eph-cnv>span")||ty.querySelector(".eph-cnv");if(tv&&!tv.querySelector("[data-copymqtt]"))tv.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic" data-copymqtt title="Copy MQTT credentials" aria-label="Copy MQTT credentials">'+mi("content_copy")+'</button>')});
   /* the rows stay together under the type row, whatever was moved around them */
   $$("#egDrawer .eph-crrow.eph-mq,#epPage .eph-crrow.eph-mq").forEach(function(cr){var sec=cr.parentElement,u=sec.querySelector(":scope>.eph-mqu"),pw=sec.querySelector(":scope>.eph-mqpw");
     if(u&&cr.nextElementSibling!==u)cr.insertAdjacentElement("afterend",u);if(u&&pw&&u.nextElementSibling!==pw)u.insertAdjacentElement("afterend",pw)});
-  $$(".eph-mqpw .eph-tok").forEach(function(t){var mk=t.querySelector(".eph-tokm"),b=t.querySelector(".eph-tokeye");if(mk&&mk.getAttribute("aria-label")!=="Password is hidden")mk.setAttribute("aria-label","Password is hidden");
-    if(b){var on=b.getAttribute("aria-pressed")==="true",tt=on?"Hide password":"Show password";if(b.title!==tt){b.title=tt;b.setAttribute("aria-label",tt)}}})}catch(e){}}
+  $$(".eph-mq .eph-tok").forEach(function(t){var pw=!!t.closest(".eph-mqpw"),nm=pw?"password":"client ID",Nm=pw?"Password":"Client ID",mk=t.querySelector(".eph-tokm"),b=t.querySelector(".eph-tokeye");if(mk&&mk.getAttribute("aria-label")!==Nm+" is hidden")mk.setAttribute("aria-label",Nm+" is hidden");
+    if(b){var on=b.getAttribute("aria-pressed")==="true",tt=(on?"Hide ":"Show ")+nm;if(b.title!==tt){b.title=tt;b.setAttribute("aria-label",tt)}}})}catch(e){}}
 epStep(credRows);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-mqrow .eph-fpen");if(!b||S.racth!=="head")return;ev.preventDefault();ev.stopPropagation();FSNAP={};S.dBlk="conn";S.dEdit=0;S.dField="Credentials";save();show()},true);
 var tokSetMq=tokSet;tokSet=function(t,on){tokSetMq(t,on);try{if(t.closest(".eph-mqpw")){var b=t.querySelector(".eph-tokeye"),tt=on?"Hide password":"Show password";if(b){b.title=tt;b.setAttribute("aria-label",tt)}}}catch(e){}};
