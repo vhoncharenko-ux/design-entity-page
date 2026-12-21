@@ -4796,3 +4796,9 @@ body.ep-tree-on>:not(#epTree):not(script):not(style){visibility:hidden!important
 #epTree .ep-tree-bar button:hover,#epTree .ep-tree-bar a:hover{border-color:#6b6f78}
 #epTree .ep-tree-bar :is(button,a):focus-visible{outline:2px solid #8090ff;outline-offset:2px}
 #epTree iframe{flex:1;min-height:0;width:100%;border:0;background:#0f1012}
+
+/* 21.12: Connection row in Details — a session state next to, not instead of, Active / Inactive */
+html body .tb-root .eph-cnv .eph-cnt{margin-left:8px;color:rgba(0,0,0,.54);font:400 13px/20px Roboto,sans-serif}
+html body .tb-root .eph-cnv .eph-cnn{color:rgba(0,0,0,.6);font:400 14px/20px Roboto,sans-serif}
+html body .tb-root .eph-cnv b.eph-cn-off.eph-cn-ntr{color:rgba(0,0,0,.66)!important;background:rgba(0,0,0,.06)!important}
+html body .tb-root .eph-cnv>span{display:inline-flex;align-items:center;flex-wrap:wrap;min-width:0}

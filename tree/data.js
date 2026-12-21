@@ -114,9 +114,9 @@ window.REPORT = {
             children: [
               {
                 id: "health", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Health strip", kind: "part", status: "new", when: "15–17.12",
-                changes: ["Три факти, які видно одразу: зв’язок, остання телеметрія, аларми.", "Alarms веде на вкладку Alarms."],
-                states: [["Connectivity · Connected, з last activity", "new"], ["Connectivity · Disconnected", "new"], ["Last telemetry · дані застаріли", "new"], ["Alarms · N active із severity", "new"], ["Alarms · No active alarms", "new"]],
-                shots: [["n_health_1", "after", "Підключений девайс"], ["n_health_2", "after", "Відключений девайс"]]
+                changes: ["Три факти, які видно одразу: стан, остання телеметрія, аларми.", "Alarms веде на вкладку Alarms.", "21.12: перший факт тепер State — Active / Inactive з last activity. Раніше тут стояло Connected / Disconnected, хоча це був той самий Active під іншою назвою."],
+                states: [["State · Active, з last activity", "new"], ["State · Inactive", "new"], ["Last telemetry · дані застаріли", "new"], ["Alarms · N active із severity", "new"], ["Alarms · No active alarms", "new"]],
+                shots: [["n_health_1", "now", "Active девайс"], ["n_health_2", "now", "Inactive девайс"]]
               },
               {
                 id: "overview", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Overview", kind: "part", status: "was", changed: true, when: "14–17.12",
@@ -129,11 +129,13 @@ window.REPORT = {
                       "Connectivity і Credentials стали рядками Details; токен з копіюванням.",
                       "Посилання на сутності — пігулки з іконкою; на полях підказки «?».",
                       "Device Credentials і Manage owner and groups більше не діалоги: редагування на місці.",
-                      "Плейсхолдери підказують, що вводити, а не повторюють назву поля."
+                      "Плейсхолдери підказують, що вводити, а не повторюють назву поля.",
+                      "21.12: рядок Connectivity став Connection і показує окремий стан — чи відкрита сесія: Connected, Disconnected, Never connected або No session для девайсів без постійного з’єднання (HTTP). Він не залежить від Active / Inactive: девайс може бути Disconnected, але ще Active, і Connected, але Inactive."
                     ],
-                    states: [["Перегляд · поля рядками", "was"], ["Редагування · уся секція одразу", "was"], ["Перегляд · підказки «?» на полях", "new"], ["Перегляд · посилання пігулками", "new"], ["Редагування, варіант 2 (Inline) · олівець на ховер", "new", "ab"], ["Редагування, варіант 2 (Inline) · підсвічено лише рядок", "new", "ab"], ["Credentials у редагуванні · Access token", "new"], ["Credentials у редагуванні · X.509", "new"], ["Credentials у редагуванні · MQTT Basic", "new"]],
+                    states: [["Перегляд · поля рядками", "was"], ["Редагування · уся секція одразу", "was"], ["Перегляд · підказки «?» на полях", "new"], ["Перегляд · посилання пігулками", "new"], ["Редагування, варіант 2 (Inline) · олівець на ховер", "new", "ab"], ["Редагування, варіант 2 (Inline) · підсвічено лише рядок", "new", "ab"], ["Credentials у редагуванні · Access token", "new"], ["Credentials у редагуванні · X.509", "new"], ["Credentials у редагуванні · MQTT Basic", "new"], ["Connection · Connected", "new"], ["Connection · Disconnected", "new"], ["Connection · Never connected", "new"], ["Connection · No session (HTTP)", "new"]],
                     shots: [
-                      ["o_details_1", "before", "Details на 11.12"], ["n_details_1", "after", "Details зараз"],
+                      ["o_details_1", "before", "Details на 11.12"], ["n_details_1", "now", "Details зараз · Connection: Connected"],
+                      ["n_details_6", "now", "Connection · Disconnected, девайс ще Active"], ["n_details_8", "now", "Connection · Connected, девайс Inactive"], ["n_details_7", "now", "Connection · No session (HTTP)"],
                       ["o_details_2", "before", "Редагування на 11.12"], ["n_details_2", "after", "Редагування, варіант 1 · By sections: редагується вся секція"],
                       ["n_details_3", "after", "Редагування, варіант 2 · Inline: дії в заголовку, олівець у рядку"], ["n_details_4", "after", "Редагування, варіант 2 · Inline: редагується один рядок"],
                       ["n_details_5", "after", "Credentials на місці, MQTT Basic"]

@@ -2534,6 +2534,7 @@ var KTIP={
   "Asset profile":"A template shared by many assets: rule chain, queue and dashboard. Changing it changes how this asset is processed.",
   "Is gateway":"A gateway connects other devices (e.g. Modbus, BLE, OPC-UA) to the platform and sends their data on their behalf.",
   "Connectivity":"Whether the device is talking to the platform now. It turns Inactive after 10 min without any data (inactivity timeout).",
+  "Connection":"Whether the device holds an open connection (session) to the platform. Known for MQTT, LwM2M and CoAP devices, from the last connect and disconnect times. It is separate from Active / Inactive, which looks at the last activity: a device can be disconnected and still Active, or connected and Inactive.",
   "Credentials":"How the device proves who it is when it connects: access token, X.509 certificate or MQTT username / password. The transport (MQTT, HTTP, CoAP…) comes from the device profile.",
   "Rule chain":"The processing flow for this device’s messages: saves telemetry, raises alarms, forwards data. The queue sets how messages wait for processing. Both come from the device profile.",
   "Assigned firmware":"A firmware update planned for this device. The device downloads and installs it over the network — no one needs to touch it. Set it here for this device only, or in the device profile for all its devices.",
@@ -3097,7 +3098,7 @@ var overviewHRF=overviewH;overviewH=function(r){var h=overviewHRF(r);if(!h||S.en
    hdr   — Save / Cancel take the place of Edit in the block header; no footer
    field — a pencil on each editable row; only that row turns into a field, ✓ / ✕ next to it; Enter saves, Esc cancels */
 if(!S.edstDef){S.edst="block";S.edstDef=1}
-var FNOEDIT=/^(Connectivity|Reported firmware|Profile type|Transport type|Created|Devices)$/;
+var FNOEDIT=/^(Connectivity|Connection|Reported firmware|Profile type|Transport type|Created|Devices)$/;
 function rowKey(row){var k=row.querySelector(".epd-k");if(!k)return"";var t=k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent;return (t||"").replace(/\*/g,"").trim()}
 var FSNAP={};
 function edStyleApply(){try{var rt=document.querySelector(".tb-root");if(rt){rt.classList.toggle("ep-edst-hdr",S.edst==="hdr");rt.classList.toggle("ep-edst-field",S.edst==="field")}
@@ -4310,3 +4311,31 @@ epSettle();addEventListener("load",function(){epSettle()},{once:true});
    so without that step the old connection lane and line charts showed) */
 var favCardChartCls=favCard;favCard=function(r){var h=favCardChartCls(r);if(!h||S.tlm!=="chart")return h;
   return h.replace(/<div class="eph-tl((?: [\w-]+)*)"/g,function(m,c){return /(^| )eph-tl-chart( |$)/.test(c)?m:'<div class="eph-tl'+c+' eph-tl-chart"'})};
+
+
+/* ===== 21.12: Active / Inactive and Connected / Disconnected are two independent states (checked against the platform's device state
+   service and docs, 21.12). State = was there any activity within the inactivity timeout; it is in the header strip, the list and
+   the title. Connection = is a session open, derived from lastConnectTime / lastDisconnectTime; it is a row in Details and exists
+   only for devices that keep a session. Before this both places showed one flag under two names (Connected = Active). ===== */
+function devIsNew(r){try{return ((S.added||{}).device||[]).some(function(x){return x.n===r.n})}catch(e){return false}}
+function connOf(r){if(!r||devIsNew(r))return {k:"never"};
+  var prof=((ENT.deviceProfile||{}).rows||[]).filter(function(p){return p.n===r.p})[0],tt=(prof&&prof.tt)||"Default",h=hN(r.n);
+  if(/HTTP|SNMP/i.test(tt))return {k:"none"};
+  if(r.st===0){var w=null,la=(SCN[scnOf(r)]||{}).la||0;try{w=connWhy(r)}catch(e){}
+    if(w&&/^No messages/.test(w.t))return {k:"none"};
+    if(w&&/^Connected/.test(w.t))return {k:"on",t:"since "+sinceTxt(la+1440)}; /* session open, silent for longer than the timeout */
+    return {k:"off",t:agoTxt(la)}}
+  if(/^default$/i.test(tt)&&!r.gw&&h%6===1)return {k:"none"};            /* sends over HTTP: no session to speak of */
+  if(!r.gw&&(h%9===4||r.n==="AM308 Room 101"))return {k:"off",t:"1 min ago"};                       /* just disconnected, still within the timeout */
+  return {k:"on",t:"since 08:12"}}
+function connHtml(c){return c.k==="on"?'<b class="eph-cn-on">Connected</b><span class="eph-cnt">'+c.t+'</span>':
+  c.k==="off"?'<b class="eph-cn-off eph-cn-ntr">Disconnected</b><span class="eph-cnt">'+c.t+'</span>':
+  c.k==="none"?'<span class="eph-cnn">No session</span><span class="eph-cnt">data arrives as separate requests, e.g. over HTTP</span>':
+  '<span class="eph-cnn">Never connected</span>'}
+var overviewHConn=overviewH;overviewH=function(r){var h=overviewHConn(r);if(!h||S.ent!=="device"||!r||h.indexOf("eph-cnrow")<0)return h;
+  try{var box=document.createElement("div");box.innerHTML=h;[].forEach.call(box.querySelectorAll(".eph-cnrow"),function(row){
+      var k=row.querySelector(".epd-k"),v=row.querySelector(".eph-cnv");if(k&&k.firstChild&&k.firstChild.nodeType===3)k.firstChild.textContent="Connection";
+      if(v)v.innerHTML='<span>'+connHtml(connOf(r))+'</span>'});return box.innerHTML}catch(e){return h}};
+var factsHTMLState=factsHTML;factsHTML=function(r){var h=factsHTMLState(r);if(!h||S.ent!=="device"||!r)return h;
+  return h.replace('<span class="k">Connectivity</span>','<span class="k">State</span>')
+    .replace(/(<span class="eph-fchip eph-fhc[^"]*"><b>)(Connected|Disconnected)(<\/b>)(<i>[^<]*<\/i>)?/,function(m,a,w,c,i){return a+(w==="Connected"?"Active":"Inactive")+c+(devIsNew(r)?'<i> · no activity yet</i>':(i||""))})};
