@@ -4813,3 +4813,18 @@ html body .tb-root .eph-cnv>span{display:inline-flex;align-items:center;flex-wra
 .ep-mselo.sel:hover{background:rgba(0,105,92,.16)!important}
 .ep-mselo.sel::after{content:"check";margin-left:auto;flex:none;font:normal 20px/20px "Material Icons";font-feature-settings:"liga";-webkit-font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap;direction:ltr;color:#00695c}
 select[aria-expanded="true"]{outline-color:#00695c}
+
+/* ===== 21.12 review: Add attribute / Add telemetry / Edit value dialogs — value type as a radio group; red Delete in confirmations ===== */
+.ep-rad{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;min-height:40px}
+.ep-rad label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-rad input[type=radio]{accent-color:#00695c;width:18px;height:18px;margin:0;cursor:pointer}
+.ep-kvbool{display:inline-flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-kvbool input{accent-color:#00695c;width:18px;height:18px;margin:0;cursor:pointer}
+.ep-kvkey{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);word-break:break-all}
+.ep-kverr{font:400 12px/16px Roboto,sans-serif;color:#d12730;margin-top:4px;min-height:0}.ep-kverr:empty{display:none}
+.ep-dlg-kv .ep-gfin.err{border-color:#d12730}.ep-dlg-kv .ep-gfin.err:focus{box-shadow:0 0 0 1px #d12730 inset}
+.ep-dlg-kv textarea.ep-gfin{font-family:"Roboto Mono",monospace;font-size:13px}
+.ep-dlg-kv .ep-gfr:has(.ep-kverr:not(:empty)){align-items:flex-start}.ep-dlg-kv .ep-gfr:has(.ep-kverr:not(:empty))>.k{padding-top:10px}
+.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]){background:#d12730!important;color:#fff!important}
+.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]) .mdc-button__label,.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]) .mat-icon{color:#fff!important}
+.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]):hover{background:#b3212a!important}

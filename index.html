@@ -13392,6 +13392,21 @@ html body .tb-root .eph-cnv>span{display:inline-flex;align-items:center;flex-wra
 .ep-mselo.sel:hover{background:rgba(0,105,92,.16)!important}
 .ep-mselo.sel::after{content:"check";margin-left:auto;flex:none;font:normal 20px/20px "Material Icons";font-feature-settings:"liga";-webkit-font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap;direction:ltr;color:#00695c}
 select[aria-expanded="true"]{outline-color:#00695c}
+
+/* ===== 21.12 review: Add attribute / Add telemetry / Edit value dialogs — value type as a radio group; red Delete in confirmations ===== */
+.ep-rad{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;min-height:40px}
+.ep-rad label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-rad input[type=radio]{accent-color:#00695c;width:18px;height:18px;margin:0;cursor:pointer}
+.ep-kvbool{display:inline-flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-kvbool input{accent-color:#00695c;width:18px;height:18px;margin:0;cursor:pointer}
+.ep-kvkey{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);word-break:break-all}
+.ep-kverr{font:400 12px/16px Roboto,sans-serif;color:#d12730;margin-top:4px;min-height:0}.ep-kverr:empty{display:none}
+.ep-dlg-kv .ep-gfin.err{border-color:#d12730}.ep-dlg-kv .ep-gfin.err:focus{box-shadow:0 0 0 1px #d12730 inset}
+.ep-dlg-kv textarea.ep-gfin{font-family:"Roboto Mono",monospace;font-size:13px}
+.ep-dlg-kv .ep-gfr:has(.ep-kverr:not(:empty)){align-items:flex-start}.ep-dlg-kv .ep-gfr:has(.ep-kverr:not(:empty))>.k{padding-top:10px}
+.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]){background:#d12730!important;color:#fff!important}
+.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]) .mdc-button__label,.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]) .mat-icon{color:#fff!important}
+.ep-dlg .ep-dlg-foot .mdc-button.ep-dlg-del:not([disabled]):hover{background:#b3212a!important}
 </style>
 </head>
 <body>
@@ -16238,7 +16253,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   if(lab==="Copy key"){dlgToast("Key copied: "+R.k);return}
   if(lab==="Copy value"){var td=R.row&&R.row.children[3];dlgToast("Value copied: "+(td?(td.dataset.raw||td.childNodes[0].textContent):""));return}
   if(/^Delete/.test(lab)){dlgOpen(lab+"?",'<div>Delete <b>'+R.k+'</b>'+(R.kind==="a"?"":" and all its history")+'? This cannot be undone.</div>',dlgBtn("Cancel","close")+dlgBtn("Delete","close",true),"ep-dlg-small");return}
-  if(lab==="Edit value"){dlgToast("Edit "+R.k)}},true);
+  if(lab==="Edit value"){kvEditOpen(R)}},true);
 /* 09.12 review: "Show on widget" works as in the platform (attribute-table "widget mode"): first pick a widgets bundle, then flip through
    its widgets showing this key (prev / next), then Add to dashboard. The bundle is remembered, as the platform remembers the last one. */
 var WBUNDLES=["Charts","Cards","Gauges"],WBIC={Charts:"show_chart",Cards:"dashboard",Gauges:"speed"},
@@ -18616,6 +18631,74 @@ function nselOpen(s){var items=[].map.call(s.options,function(o){return {v:o.val
 document.addEventListener("mousedown",function(ev){if(ev.button)return;var s=ev.target.closest&&ev.target.closest("select");if(!nselOk(s))return;ev.preventDefault();
   var again=NSEL_LAST&&NSEL_LAST.b===s&&Date.now()-NSEL_LAST.t<80;try{s.focus()}catch(e){}if(!again)nselOpen(s)},true);
 document.addEventListener("keydown",function(ev){var s=ev.target;if(MSEL||!nselOk(s))return;if(ev.key===" "||ev.key==="Enter"||ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();ev.stopPropagation();nselOpen(s)}},true);
+
+/* ===== 21.12 review: widget mode ("Show on widget") belongs to the table it was opened on. Leaving that tab, sub-tab, row, entity,
+   group or screen closes it; before this it stayed on and covered the first table of any other tab. ===== */
+function wmCtx(){return [S.screen,S.ent,S.row,S.grp||"",S.tab,S.gtab,S.sub||""].join("|")}
+var wmRenderC=wmRender;wmRender=function(){if(S.wm&&!S.wm.ctx)S.wm.ctx=wmCtx();return wmRenderC.apply(this,arguments)};
+var showWMC=show;show=function(){if(S.wm&&S.wm.ctx&&S.wm.ctx!==wmCtx()){S.wm=null;save()}return showWMC.apply(this,arguments)};
+if(S.wm&&!S.wm.ctx){S.wm=null;save();try{show()}catch(e){}}
+
+
+/* ===== 21.12 review: Add attribute / Add telemetry / Edit value dialogs.
+   Platform (ui-ngx add-attribute-dialog, value-input, edit-attribute-value-panel): the + button of the tab opens "Add attribute" or
+   "Add telemetry" — Key*, Value type (String, Integer, Double, Boolean, JSON), the value; Cancel / Add. A row's "Edit value" opens the
+   same value editor with Cancel / Update. Attributes can be added to the Server and Shared scopes only.
+   Deliberate difference (review): Value type is a radio group, the platform uses a select. Added keys and edited values live in S.kx. ===== */
+var KVT=["String","Integer","Double","Boolean","JSON"];
+function kvCtxKey(){var r=rec();return S.ent+"|"+(r?r.n:"")}
+function kvGuess(v){v=String(v==null?"":v).trim();if(/^(true|false)$/i.test(v))return "Boolean";if(/^-?\d+$/.test(v))return "Integer";if(/^-?\d*\.\d+$/.test(v))return "Double";if(/^[\[{]/.test(v)){try{JSON.parse(v);return "JSON"}catch(e){}}return "String"}
+function kvKeyErr(d){var k=String(d.key||"").trim();if(d.mode!=="add")return "";if(!k)return d.kind==="t"?"Telemetry key is required":"Attribute key is required.";if(k.length>255)return "Key should be less than 256";return ""}
+function kvValErr(d){var v=String(d.val==null?"":d.val).trim();if(d.type==="Boolean")return "";if(!v)return d.type+" value is required"+(d.type==="JSON"?".":"");
+  if(d.type==="Integer"&&!/^-?\d+$/.test(v))return "Invalid integer value";if(d.type==="Double"&&isNaN(Number(v)))return "Double value is required";if(d.type==="JSON"){try{JSON.parse(v)}catch(e){return "JSON value has an invalid format"}}return ""}
+function kvValid(d){return !kvKeyErr(d)&&!kvValErr(d)}
+function dlgKV(focus){var d=GD.kv;if(!d)return;var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'},err=function(t){return '<div class="ep-kverr">'+(t||"")+'</div>'};
+  var types='<div class="ep-rad" role="radiogroup" aria-label="Value type">'+KVT.map(function(t){return '<label><input type="radio" name="kvt" value="'+t+'"'+(d.type===t?' checked':'')+'><span>'+t+'</span></label>'}).join("")+'</div>';
+  var fld=d.type==="Boolean"?'<label class="ep-kvbool"><input type="checkbox" data-kv="bool"'+(d.val==="true"?' checked':'')+'><span>'+(d.val==="true"?"True":"False")+'</span></label>':
+    d.type==="JSON"?'<textarea class="ep-gfin" data-kv="val" rows="4" spellcheck="false" aria-label="JSON value">'+q(d.val||"")+'</textarea>'+err(d.tv?kvValErr(d):""):
+    '<input class="ep-gfin" data-kv="val" aria-label="'+d.type+' value" '+(d.type==="String"?'type="text"':'type="number" step="'+(d.type==="Double"?"any":"1")+'"')+' value="'+q(d.val||"")+'" autocomplete="off">'+err(d.tv?kvValErr(d):"");
+  var body='<div class="ep-gform">'+(d.mode==="add"?row("Key*",'<input class="ep-gfin" data-kv="key" aria-label="Key" value="'+q(d.key||"")+'" autocomplete="off">'+err(d.tk?kvKeyErr(d):"")):row("Key",'<b class="ep-kvkey">'+q(d.key)+'</b>'))+
+    row("Value type",types)+row(d.type+" value"+(d.type==="Boolean"?"":"*"),fld)+'</div>';
+  dlgOpen(d.mode==="add"?(d.kind==="t"?"Add telemetry":"Add attribute"):"Edit value",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn(d.mode==="add"?"Add":"Update","kvgo",1,!kvValid(d)||(d.mode==="edit"&&!d.dirty)),"ep-dlg-gadd ep-dlg-gform ep-dlg-kv");
+  var f=$(focus==="val"?'.ep-dlg-kv [data-kv="val"],.ep-dlg-kv [data-kv="bool"]':d.mode==="add"?'.ep-dlg-kv [data-kv="key"]':'.ep-dlg-kv [data-kv="val"],.ep-dlg-kv [data-kv="bool"]');if(f)try{f.focus();if(f.select&&f.type!=="number"&&f.type!=="checkbox")f.select()}catch(e){}}
+function kvAddOpen(kind){GD.kv={mode:"add",kind:kind,scope:kind==="a"?(S.ascope||"Server"):"",key:"",type:"String",val:"",open:1};dlgKV()}
+function kvEditOpen(R){var td=R.row&&R.row.children[3],v=td?(td.dataset.raw||(td.childNodes[0]?td.childNodes[0].textContent:"")):"";v=String(v).trim();var t=kvGuess(v);
+  GD.kv={mode:"edit",kind:R.kind==="a"?"a":"t",scope:R.kind==="a"?(S.ascope||"Server"):"",key:R.k,type:t,val:t==="Boolean"?v.toLowerCase():v,open:1};dlgKV()}
+function kvSync(){var d=GD.kv;if(!d)return;var b=$('.ep-dlg-kv [data-dlg="kvgo"]');if(b)b.disabled=!kvValid(d)||(d.mode==="edit"&&!d.dirty);
+  var ke=$('.ep-dlg-kv [data-kv="key"]'),ve=$('.ep-dlg-kv [data-kv="val"]');if(ke){var e1=ke.parentElement.querySelector(".ep-kverr"),m1=d.tk?kvKeyErr(d):"";if(e1)e1.textContent=m1;ke.classList.toggle("err",!!m1)}
+  if(ve){var e2=ve.parentElement.querySelector(".ep-kverr"),m2=d.tv?kvValErr(d):"";if(e2)e2.textContent=m2;ve.classList.toggle("err",!!m2)}}
+function kvGo(){var d=GD.kv;if(!d)return;d.tk=d.tv=1;if(!kvValid(d)){kvSync();return}var v=String(d.val).trim();if(d.type==="JSON"){try{v=JSON.stringify(JSON.parse(v))}catch(e){}}if(d.type==="Boolean")v=d.val==="true"?"true":"false";
+  S.kx=S.kx||{};var key=kvCtxKey(),list=S.kx[key]=S.kx[key]||[],k=String(d.key).trim(),hit=list.filter(function(e){return e.k===k&&e.kind===d.kind&&(e.scope||"")===(d.scope||"")})[0];
+  if(hit)hit.v=v;else list.push({kind:d.kind,scope:d.scope||"",k:k,v:v});GD.kv=null;dlgClose();save();show()}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var ab=t.closest('.eg-tdhead button[title="Add attribute"],.eg-tdhead button[title="Add telemetry"]');if(ab){ev.stopPropagation();ev.preventDefault();kvAddOpen(/telemetry/.test(ab.getAttribute("title"))?"t":"a");return}
+  var b=t.closest(".ep-dlg-kv [data-dlg]");if(!b||!GD.kv)return;var k=b.getAttribute("data-dlg");if(k==="close"){GD.kv=null;return}if(k==="kvgo"){ev.stopPropagation();ev.preventDefault();kvGo()}},true);
+document.addEventListener("change",function(ev){var t=ev.target,d=GD.kv;if(!d||!t.closest||!t.closest(".ep-dlg-kv"))return;
+  if(t.name==="kvt"){ev.stopPropagation();var was=d.type;d.type=t.value;if(d.type==="Boolean")d.val=String(d.val).trim().toLowerCase()==="true"?"true":"false";else if(was==="Boolean")d.val="";d.tv=0;d.dirty=1;dlgKV("val");return}
+  if(t.getAttribute("data-kv")==="bool"){ev.stopPropagation();d.val=t.checked?"true":"false";d.dirty=1;var sp=t.parentElement.querySelector("span");if(sp)sp.textContent=t.checked?"True":"False";kvSync()}},true);
+document.addEventListener("input",function(ev){var t=ev.target,d=GD.kv;if(!d||!t.closest||!t.closest(".ep-dlg-kv"))return;var a=t.getAttribute("data-kv");if(a==="key"){d.key=t.value;d.tk=1}else if(a==="val"){d.val=t.value;d.tv=1;d.dirty=1}else return;kvSync()},true);
+document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"||!GD.kv||typeof MSEL!=="undefined"&&MSEL)return;var t=ev.target;if(!t.closest||!t.closest(".ep-dlg-kv")||t.tagName==="TEXTAREA"||t.tagName==="BUTTON")return;ev.preventDefault();kvGo()},true);
+function kxRowHtml(kind,k,time){var ib='mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-ib mat-unthemed',a='<span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span>',z='<span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span>';
+  return '<tr data-kx="1"><td class="eg-tdcb"><span class="eg-tdbox"></span></td><td>'+q(time)+'</td><td>'+q(k)+'</td><td></td><td class="eg-tdact">'+
+    /* no Pin on keys added in this session: the Overview has no history to draw for them */
+    (kind==="t"?'<button class="'+ib+' eph-ic eph-kchart" data-kchart="'+q(k)+'" title="Show on widget">'+a+mi("show_chart")+z+'</button>':'')+
+    '<button class="'+ib+'" title="More" data-menu="tblRow" data-key="'+q(k)+'" data-kind="'+kind+'">'+a+mi("more_vert")+z+'</button></td></tr>'}
+function kxNowTxt(){var n=new Date(),p=function(x){return (x<10?"0":"")+x};return n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate())+" "+p(n.getHours())+":"+p(n.getMinutes())+":"+p(n.getSeconds())}
+function kxApply(){try{$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){if(!fr.offsetParent)return;var ba=fr.querySelector('.eg-tdhead button[title="Add attribute"]'),bt=fr.querySelector('.eg-tdhead button[title="Add telemetry"]'),kind=ba?"a":bt?"t":null;if(!kind)return;
+    var sc=kind==="a"?(S.ascope||"Server"):"";if(ba){var hide=sc==="Client";if((ba.style.display==="none")!==hide)ba.style.display=hide?"none":""}
+    var list=((S.kx||{})[kvCtxKey()]||[]).filter(function(e){return e.kind===kind&&(e.scope||"")===sc});if(!list.length)return;
+    var tb=fr.querySelector("tbody");if(!tb){var em=fr.querySelector(".eg-tdempty");if(!em)return;em.outerHTML='<div class="eg-tdtbl"><table><thead><tr><th class="eg-tdcb"><span class="eg-tdbox"></span></th><th>Last update time</th><th>Key</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>';tb=fr.querySelector("tbody");if(!tb)return}
+    var first=tb.querySelector("tr:not([data-kx])"),time=first&&first.children[1]?first.children[1].textContent.trim():(window.__kxNow=window.__kxNow||kxNowTxt()),added=0;
+    list.forEach(function(e){var btn=[].filter.call(tb.querySelectorAll('[data-menu="tblRow"]'),function(b){return b.getAttribute("data-key")===e.k})[0],tr=btn&&btn.closest("tr");
+      if(!tr){tb.insertAdjacentHTML("afterbegin",kxRowHtml(kind,e.k,time));tr=tb.firstElementChild;added++}
+      if(tr.getAttribute("data-kxv")===e.v)return;var td=tr.children[3];if(!td)return;var sys=td.querySelector(".eph-sys");td.textContent=e.v;td.dataset.raw=e.v;if(sys)td.appendChild(sys);if(tr.children[1]&&tr.children[1].textContent.trim()!==time)tr.children[1].textContent=time;tr.setAttribute("data-kxv",e.v)});
+    if(added){var ft=fr.querySelector(".eg-tdfoot"),n=tb.querySelectorAll("tr").length;if(ft&&/^1 – \d+ of \d+$/.test(ft.textContent.trim()))ft.textContent="1 – "+n+" of "+n}})}catch(e){}}
+epStep(kxApply);
+
+/* 21.12 review: in every delete confirmation the Delete button is red */
+function dlgDelMark(){try{$$(".ep-dlg").forEach(function(d){var h=d.querySelector(".ep-dlg-head h2"),del=h&&/\bdelete\b/i.test(h.textContent);
+    [].forEach.call(d.querySelectorAll(".ep-dlg-foot .mdc-button"),function(b){var t=b.textContent.trim();if((/^Delete\b/.test(t)||(del&&b.classList.contains("ep-dlg-pri")))&&!b.classList.contains("ep-dlg-del"))b.classList.add("ep-dlg-del")})})}catch(e){}}
+var dlgOpenDel=dlgOpen;dlgOpen=function(){var r=dlgOpenDel.apply(this,arguments);dlgDelMark();return r};epStep(dlgDelMark);
 
 
 /* ================================================================
