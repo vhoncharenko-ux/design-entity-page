@@ -4859,7 +4859,7 @@ dlgNW=function(){var d=GD.nw;if(!d||!S.wm)return;WMW=d.kind==="a"?WMW_A:WMW_T;if
       '<div class="ep-wmcard"><div class="ep-wmct"><span>'+q(w)+'</span>'+(WMTS[w]?'<small>'+mi("schedule")+'Realtime - last 1 hour</small>':'')+'</div><div class="ep-wmpv">'+wmPreview(w,keys,rec())+'</div></div>'+
       (L.length>1?'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-nwnav" data-wm="next" title="Next widget" aria-label="Next widget"'+(i<L.length-1?'':' disabled')+'>'+mi("keyboard_arrow_right")+'</button>':'')+'</div>'+
       (L.length>1?'<div class="ep-wmdots">'+L.map(function(x,j){return '<i class="'+(j===i?'on':'')+'" data-wm="dot" data-wi="'+j+'" title="'+q(x)+'"></i>'}).join("")+'</div>':'');
-    body='<div class="ep-nwf"><div class="ep-nwpvh">Widget</div><div class="ep-nwrow"><label class="k" for="ep-nwin">'+lab+'</label><div class="ep-nwci">'+chips+'<input id="ep-nwin" class="ep-nwin" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ep-nwac" placeholder="'+(keys.length?"Add key":"Type to find a key")+'" data-ph="2"></div></div>'+
+    body='<div class="ep-nwf"><div class="ep-nwpvh">Settings</div><div class="ep-nwrow"><label class="k" for="ep-nwin">'+lab+'</label><div class="ep-nwci">'+chips+'<input id="ep-nwin" class="ep-nwin" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ep-nwac" placeholder="'+(keys.length?"Add key":"Type to find a key")+'" data-ph="2"></div></div>'+
       '<div class="ep-nwrow"><span class="k" id="ep-nwbl">Widgets bundle</span><button type="button" class="ep-msel ep-nwb" data-nwb aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ep-nwbl ep-nwbv"><span class="v" id="ep-nwbv">'+q(B)+'</span>'+mi("arrow_drop_down")+'</button></div></div>'+
       '<div class="ep-nwdiv" role="separator"></div><div class="ep-wm ep-nwpvw"><div class="ep-nwpvh">Preview</div>'+pv+'</div>';
     foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Next","nwnext",1,!(keys.length&&w))}
@@ -5002,17 +5002,22 @@ function codeHl(){try{$$(".epx .epx-var").forEach(function(v){if(v.closest(".epx
 epStep(codeHl);
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){if(a[j].nodeType===1&&(a[j].classList.contains("ep-dlg-bd")||a[j].querySelector&&a[j].querySelector(".epx"))){codeHl();pillIcons();return}}}}).observe(document.body,{childList:true})}catch(e){}
 /* section icons from the Round set (no custom svg): Alarms = the AI block's alarm icon */
-tlGroupIcon=function(n){return n==="Telemetry"?mi("timeline"):n==="Alarms"?mi("notification_important"):n==="Attributes"?mi("data_object"):/^Assets/.test(n)?mi("domain"):/devices/i.test(n)?mi("memory"):""};
+tlGroupIcon=function(n){return n==="Telemetry"?mi("timeline"):n==="Alarms"?mi("notification_important"):n==="Attributes"?mi("list_alt"):/^Assets/.test(n)?mi("domain"):/devices/i.test(n)?mi("memory"):""};
 
 
 /* ===== 21.12 review (16) ===== */
 /* Check connectivity: Operating system is a segmented control (.k-seg of the AI block) over the same select */
-function osSeg(){try{$$(".ep-dlg select[data-connos]").forEach(function(sel){var lab=sel.closest("label");if(!lab||lab.querySelector(".k-seg"))return;sel.classList.add("ep-msel-n");sel.tabIndex=-1;lab.classList.add("ep-osseg");
-    var g=document.createElement("span");g.className="k-seg";g.setAttribute("role","group");g.setAttribute("aria-label","Operating system");
-    g.innerHTML=[].map.call(sel.options,function(o){return '<button type="button" data-osv="'+q(o.value||o.textContent)+'" aria-pressed="'+(o.selected?"true":"false")+'">'+q(o.textContent)+'</button>'}).join("");lab.appendChild(g)})}catch(e){}}
-window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".k-seg [data-osv]");if(!b)return;ev.preventDefault();ev.stopPropagation();var lab=b.closest("label"),sel=lab&&lab.querySelector("select[data-connos]");if(!sel||sel.value===b.getAttribute("data-osv"))return;
-  sel.value=b.getAttribute("data-osv");sel.dispatchEvent(new Event("change",{bubbles:true}));setTimeout(function(){osSeg();var n=document.querySelector('.k-seg [aria-pressed="true"]');if(n)try{n.focus()}catch(e){}},0)},true);
-try{new MutationObserver(function(){if(document.querySelector(".ep-dlg select[data-connos]:not(.ep-msel-n)"))osSeg()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+var OSICON={Windows:'<svg viewBox="0 0 25 24" width="16" height="16" aria-hidden="true"><path d="M10.1 12.8H2.9V19l7.2.99V12.8Zm0-8.8L2.9 5v6.2h7.2V4Zm1.6-.2v7.4h10.4V2.4L11.7 3.8Zm0 9v7.4l10.4 1.4v-8.8H11.7Z" fill="currentColor"/></svg>',
+  MacOS:'<svg viewBox="0 0 25 24" width="16" height="16" aria-hidden="true"><path d="M21.873 16.68c-.517 1.15-.767 1.664-1.432 2.678-.932 1.418-2.247 3.188-3.87 3.199-1.446.013-1.82-.943-3.782-.926-1.961.009-2.37.945-3.818.93-1.625-.015-2.868-1.61-3.8-3.025-2.607-3.97-2.882-8.623-1.272-11.098 1.14-1.755 2.942-2.786 4.635-2.786 1.725 0 2.81.947 4.234.947 1.384 0 2.226-.95 4.22-.95 1.508 0 3.102.822 4.242 2.24-3.727 2.043-3.122 7.366.643 8.791Zm-6.4-12.615C16.2 3.134 16.752 1.82 16.55.48c-1.183.081-2.567.837-3.375 1.815-.733.893-1.34 2.217-1.104 3.497 1.292.042 2.628-.729 3.403-1.727Z" fill="currentColor"/></svg>',
+  Linux:'<svg viewBox="0 0 25 24" width="16" height="16" aria-hidden="true"><path d="M20.91 18.862c-.652-.267-.931-.621-.904-1.15.028-.618-.323-1.07-.489-1.249.1-.384.394-1.712 0-2.866-.423-1.235-1.715-3.12-3.05-4.975-.545-.761-.57-1.589-.6-2.547-.03-.914-.062-1.95-.571-3.102C14.742 1.72 13.629 1 12.245 1c-.824 0-1.67.257-2.32.706-1.333.92-1.157 2.925-1.04 4.252.015.182.03.353.039.5.078 1.3.007 1.984-.085 2.193-.06.136-.354.523-.665.933-.322.424-.687.904-.986 1.352-.357.539-.645 1.362-.924 2.159-.204.583-.396 1.133-.584 1.462a1.991 1.991 0 0 0-.193 1.496c-.134.093-.329.277-.493.624-.198.423-.6.65-1.437.811-.384.079-.65.24-.788.48-.202.35-.092.79.008 1.09.149.44.056.72-.111 1.227-.04.116-.083.249-.127.395-.07.23-.045.44.074.623.316.483 1.238.653 2.187.765.567.068 1.187.294 1.787.514.587.214 1.195.436 1.747.504.084.01.168.016.248.016.834 0 1.21-.554 1.33-.781.3-.061 1.333-.257 2.398-.283 1.063-.03 2.091.18 2.383.245.091.175.333.575.718.782.212.115.506.182.808.182.322 0 .935-.076 1.42-.587.483-.512 1.692-1.167 2.575-1.644.197-.107.38-.207.542-.297.496-.275.767-.668.742-1.077-.02-.34-.245-.64-.588-.78Zm-10.975-.098c-.062-.435-.62-.866-1.269-1.365-.53-.409-1.13-.871-1.295-1.263-.341-.808-.072-2.23.398-2.962.232-.366.421-.922.605-1.46.198-.58.402-1.18.631-1.442.363-.41.698-1.208.757-1.837.34.324.867.735 1.353.735.075 0 .148-.01.217-.03.333-.095.823-.378 1.296-.652.409-.236.912-.526 1.102-.553.324.466 2.212 4.643 2.405 5.984a6.34 6.34 0 0 1-.09 2.283 1.678 1.678 0 0 0-.225-.016c-.525 0-.665.287-.7.458-.094.445-.104 1.869-.105 2.188-.19.242-1.151 1.38-2.531 1.584a10.96 10.96 0 0 1-1.56.123c-.405 0-.663-.032-.77-.048l-.694-.793c.274-.135.547-.42.475-.934Z" fill="currentColor"/></svg>'};
+function osSeg(){try{$$(".ep-dlg select[data-connos],.ep-dlg select[data-connproto]").forEach(function(sel){var lab=sel.closest("label");if(!lab||lab.querySelector(".k-seg"))return;var os=sel.hasAttribute("data-connos");sel.classList.add("ep-msel-n");sel.tabIndex=-1;lab.classList.add("ep-osseg");
+    var g=document.createElement("span");g.className="k-seg";g.setAttribute("role","group");g.setAttribute("aria-label",os?"Operating system":"Protocol");
+    g.innerHTML=[].map.call(sel.options,function(o){var v=o.value||o.textContent;return '<button type="button" data-osv="'+q(v)+'" aria-pressed="'+(o.selected?"true":"false")+'"'+(sel.disabled?" disabled":"")+'>'+(os?(OSICON[v]||mi("view_in_ar")):"")+q(o.textContent)+'</button>'}).join("");lab.appendChild(g);
+    var cfg=lab.closest(".ep-cfg");if(cfg&&!cfg.classList.contains("ep-cfg-col"))cfg.classList.add("ep-cfg-col");
+    if(!os){var note=cfg&&cfg.querySelector(".ep-cnote");if(note&&note.parentElement!==lab)lab.appendChild(note)}})}catch(e){}}
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".k-seg [data-osv]");if(!b)return;ev.preventDefault();ev.stopPropagation();if(b.disabled)return;var lab=b.closest("label"),sel=lab&&lab.querySelector("select");if(!sel||sel.value===b.getAttribute("data-osv"))return;
+  sel.value=b.getAttribute("data-osv");sel.dispatchEvent(new Event("change",{bubbles:true}));setTimeout(function(){osSeg()},0)},true);
+try{new MutationObserver(function(){if(document.querySelector(".ep-dlg select[data-connos]:not(.ep-msel-n),.ep-dlg select[data-connproto]:not(.ep-msel-n)"))osSeg()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 /* Alarms: with rows selected the platform offers Acknowledge, Clear and Delete (alarm-table-config.ts, groupActionDescriptors) */
 function alFrame(fr){return !!fr&&[].some.call(fr.querySelectorAll("thead th"),function(th){return th.textContent.trim()==="Severity"})}
 function alSelBar(){try{$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){var bar=fr.querySelector(".ep-tdselbar");if(!bar||!alFrame(fr))return;var n=fr.querySelectorAll("tbody tr.ep-tdchk").length,t=bar.querySelector(".ep-selt");
@@ -5047,7 +5052,7 @@ PD_NEW.unshift("relv");
 function qPill(){try{$$("#egDrawer .epd-row .eph-qinl,#epPage .epd-row .eph-qinl").forEach(function(s){var v=s.parentElement,lk=v&&v.querySelector("a.ep-link.eph-lkp"),q0=s.querySelector(".eph-q");if(!lk||!q0)return;
     var pl=document.createElement("a");pl.className="ep-link eph-lkp eph-qpill";pl.setAttribute("role","text");pl.setAttribute("data-pal","chain");pl.title="Queue: "+q0.textContent.trim();pl.innerHTML=mi("low_priority")+'<span class="t"><small>Queue</small>'+q(q0.textContent.trim())+'</span>';
     lk.insertAdjacentElement("afterend",pl);s.remove()});
-  $$("#egDrawer .epd-row,#epPage .epd-row").forEach(function(row){var on=!!row.querySelector(":scope>.epd-v a.ep-link.eph-lkp:not(.eph-qpill)")&&!row.closest(".editing:not(.eph-fedit)")&&!(row.closest(".eph-fedit")&&!row.classList.contains("eph-fview"));
+  $$("#egDrawer .epd-row,#epPage .epd-row").forEach(function(row){var on=row.querySelectorAll(":scope>.epd-v a.ep-link.eph-lkp:not(.eph-qpill)").length===1&&!row.closest(".editing:not(.eph-fedit)")&&!(row.closest(".eph-fedit")&&!row.classList.contains("eph-fview"));
     if(row.classList.contains("eph-rowgo")!==on)row.classList.toggle("eph-rowgo",on)})}catch(e){}}
 epStep(qPill);
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var row=t.closest(".epd-row.eph-rowgo");if(!row||t.closest("a:not(.eph-qpill),button,input,select,textarea,.eph-help,.ep-msel,.eph-tok"))return;
@@ -5062,3 +5067,31 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
 /* selection mode: Create widget / Create dashboard carry their icon */
 var tdSelModeBarIc=tdSelModeBar;tdSelModeBar=function(fr){var x=tdSelModeBarIc.apply(this,arguments);try{var b=fr.querySelector('.ep-tdselbar [data-selm="done"]');if(b&&SELM){var ic=SELM.act==="ai"?"auto_awesome":"widgets",cur=b.querySelector(".mat-icon");
     if(!cur||cur.getAttribute("data-sic")!==ic){if(cur)cur.remove();b.insertAdjacentHTML("afterbegin",mi(ic));var n=b.querySelector(".mat-icon");if(n)n.setAttribute("data-sic",ic)}}}catch(e){}return x};
+
+
+/* ===== 21.12 review (18) ===== */
+/* Manage credentials opens the same inline credentials edit as the pencil */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-mcred]");if(!b||S.racth!=="head")return;ev.preventDefault();ev.stopPropagation();FSNAP={};S.dBlk="conn";S.dEdit=0;S.dField="Credentials";save();show()},true);
+/* Tab icons are an A/B variant (off by default) */
+if(!S.tabicDef){S.tabic="off";S.tabicDef=1;try{save()}catch(e){}}
+PD_NEW.unshift("tabic");
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="tabic"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Icons in the tab pills of the entity page"><span class="k">Tab icons</span><span class="pd-segs">'+[["off","Off"],["on","On"]].map(function(o){return '<button data-pd="tabic" data-val="'+o[0]+'" class="'+(S.tabic===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
+function tabIc(){try{var on=S.tabic==="on",rt=document.querySelector(".tb-root");if(rt&&rt.classList.contains("ep-tabic")!==on)rt.classList.toggle("ep-tabic",on)}catch(e){}}
+epStep(tabIc);
+/* Is gateway: a button with a confirmation instead of an inline edit (a proposal beyond the platform, where it is a checkbox in the device form) */
+function gwBtn(){try{if(S.ent!=="device")return;$$("#egDrawer .epd-row,#epPage .epd-row").forEach(function(row){var k=row.querySelector(":scope>.epd-k");if(!k||!k.firstChild||String(k.firstChild.textContent).trim()!=="Is gateway")return;
+    if(row.closest(".editing")&&!row.classList.contains("eph-fview"))return;var v=row.querySelector(":scope>.epd-v");if(!v)return;var pen=v.querySelector(".eph-fpen");if(pen)pen.remove();if(v.querySelector(".eph-gwbtn"))return;var r=rec(),on=!!(r&&r.gw);
+    v.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-button eg-tdbtn eph-gwbtn" data-gwset="'+(on?0:1)+'">'+mi(on?"link_off":"lan")+'<span class="mdc-button__label">'+(on?"Disable":"Enable")+'</span></button>')})}catch(e){}}
+epStep(gwBtn);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gwset]");if(!b)return;ev.preventDefault();ev.stopPropagation();var on=b.getAttribute("data-gwset")==="1",r=rec();if(!r)return;GD.gw={on:on};
+  dlgOpen(on?"Make this device a gateway?":"Stop using this device as a gateway?",'<div class="ep-dlg-text">'+(on?"A gateway connects other devices to ThingsBoard and sends their data on their behalf.":"Devices that connect through “"+q(r.n)+"” will stop sending data until they get another gateway.")+'</div>',dlgBtn("Cancel","close")+dlgBtn(on?"Enable":"Disable","gwyes",1),"ep-dlg-confirm")},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="gwyes"]');if(!b||!GD.gw)return;ev.preventDefault();ev.stopPropagation();var on=GD.gw.on,r=rec();GD.gw=null;dlgClose();if(r){r.gw=on?1:0;try{save()}catch(e){}show();dlgToast(on?"Gateway enabled":"Gateway disabled")}},true);
+/* selection mode: a call to action until something is picked, then the count; one title line */
+var tdSelModeBarT=tdSelModeBar;tdSelModeBar=function(fr){var x=tdSelModeBarT.apply(this,arguments);try{var bar=fr.querySelector(".ep-tdselbar.ep-selm-act"),t=bar&&bar.querySelector(".ep-selt");if(t&&SELM){var kind=selKind(fr),n=fr.querySelectorAll("tbody tr.ep-tdchk").length,what=kind==="t"?"telemetry":"attributes",ai=SELM.act==="ai";
+    var s=n?(n+" selected for the "+(ai?"dashboard":"widget")):("Select "+what+" for the "+(ai?"dashboard":"widget")),h='<span class="t">'+s+'</span>';if(t.innerHTML!==h)t.innerHTML=h}}catch(e){}return x};
+/* row chart button carries the widget icon; "+N more" groups show on hover */
+function smallFix(){try{$$("#egDrawer [data-kchart] .mat-icon,#epPage [data-kchart] .mat-icon").forEach(function(i){if(!i.firstElementChild&&i.textContent.trim()!=="widgets")i.textContent="widgets"});
+  $$("#egDrawer .eph-fmore[data-more],#epPage .eph-fmore[data-more]").forEach(function(m){var t=m.getAttribute("data-more").split("\n").join(", ");if(m.title!==t)m.title=t})}catch(e){}}
+epStep(smallFix);

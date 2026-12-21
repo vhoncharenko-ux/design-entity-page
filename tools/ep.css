@@ -5651,25 +5651,25 @@ html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki^="mdi:"]::befo
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc .k{font:500 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important}
 html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc .eph-fchip,html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc .eph-fchip a{font-weight:400!important}
 /* tab pills with icons (Round set) */
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab]{display:inline-flex!important;align-items:center;gap:6px;padding:0 14px 0 10px!important}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab] .mdc-tab__text-label::before{font-family:"Material Icons Round";font-weight:400;font-style:normal;font-size:18px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;width:18px;height:18px;overflow:hidden;flex:none;opacity:.7;display:inline-block!important;position:static!important;content:""}
-html body .tb-root nav.ep2-tabs a.active[data-gtab] .mdc-tab__text-label::before{opacity:1}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Overview"] .mdc-tab__text-label::before{content:"grid_view"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Details"] .mdc-tab__text-label::before{content:"info_outline"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Attributes"] .mdc-tab__text-label::before{content:"data_object"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Latest telemetry"] .mdc-tab__text-label::before{content:"timeline"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Alarms"] .mdc-tab__text-label::before{content:"notification_important"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Logic"] .mdc-tab__text-label::before,html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Calculated fields"] .mdc-tab__text-label::before{content:"functions"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Alarm rules"] .mdc-tab__text-label::before{content:"notifications_active"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Relations"] .mdc-tab__text-label::before{content:"hub"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Activity"] .mdc-tab__text-label::before,html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Version control"] .mdc-tab__text-label::before{content:"history"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Events"] .mdc-tab__text-label::before{content:"event_note"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Audit logs"] .mdc-tab__text-label::before{content:"fact_check"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Devices"] .mdc-tab__text-label::before{content:"memory"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Assets"] .mdc-tab__text-label::before{content:"domain"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Transport configuration"] .mdc-tab__text-label::before{content:"swap_horiz"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Device provisioning"] .mdc-tab__text-label::before{content:"vpn_key"}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Firmware"] .mdc-tab__text-label::before,html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Firmware & software"] .mdc-tab__text-label::before{content:"system_update_alt"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab]{display:inline-flex!important;align-items:center;gap:6px;padding:0 14px 0 10px!important}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab] .mdc-tab__text-label::before{font-family:"Material Icons Round";font-weight:400;font-style:normal;font-size:18px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;width:18px;height:18px;overflow:hidden;flex:none;opacity:.7;display:inline-block!important;position:static!important;content:""}
+html body .tb-root.ep-tabic nav.ep2-tabs a.active[data-gtab] .mdc-tab__text-label::before{opacity:1}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Overview"] .mdc-tab__text-label::before{content:"grid_view"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Details"] .mdc-tab__text-label::before{content:"info_outline"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Attributes"] .mdc-tab__text-label::before{content:"list_alt"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Latest telemetry"] .mdc-tab__text-label::before{content:"timeline"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Alarms"] .mdc-tab__text-label::before{content:"notification_important"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Logic"] .mdc-tab__text-label::before,html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Calculated fields"] .mdc-tab__text-label::before{content:"functions"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Alarm rules"] .mdc-tab__text-label::before{content:"notifications_active"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Relations"] .mdc-tab__text-label::before{content:"hub"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Activity"] .mdc-tab__text-label::before,html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Version control"] .mdc-tab__text-label::before{content:"history"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Events"] .mdc-tab__text-label::before{content:"event_note"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Audit logs"] .mdc-tab__text-label::before{content:"fact_check"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Devices"] .mdc-tab__text-label::before{content:"memory"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Assets"] .mdc-tab__text-label::before{content:"domain"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Transport configuration"] .mdc-tab__text-label::before{content:"swap_horiz"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Device provisioning"] .mdc-tab__text-label::before{content:"vpn_key"}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Firmware"] .mdc-tab__text-label::before,html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab="Firmware & software"] .mdc-tab__text-label::before{content:"system_update_alt"}
 /* pill icons: a bit larger */
 html body .tb-root.tb-root.tb-root.ep-pillc a.ep-link.eph-lkp.eph-lkp>:is(.mat-icon,.material-icons){width:18px!important;height:18px!important;font-size:18px!important;line-height:18px!important;margin-left:6px!important}
 html body .tb-root.tb-root.tb-root:not(.ep-pillc) a.ep-link.eph-lkp.eph-lkp>:is(.mat-icon,.material-icons):not([data-mdi]){font-size:16px!important}
@@ -5730,5 +5730,58 @@ html body .tb-root.tb-root.tb-root a.ep-link.eph-lkp.eph-qpill:is(:hover,:focus-
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-row.eph-rowgo:hover a.ep-link.eph-lkp.eph-lkp:not(.eph-qpill) .t{text-decoration:underline!important;text-underline-offset:3px}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-row.eph-rowgo:hover a.ep-link.eph-lkp.eph-qpill .t{text-decoration:none!important}
 
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab] .mdc-tab__text-label{display:inline-flex!important;align-items:center;gap:6px}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab] .mdc-tab__text-label{display:inline-flex!important;align-items:center;gap:6px}
 html body .tb-root :is(#egDrawer,#epPage) .eph-mq .eph-cnv>span:not(.eph-tok){display:inline-flex;align-items:center;gap:6px}
+
+/* ===== 21.12 review (18) ===== */
+/* facts strip: a fill, no stroke (as on device profiles) */
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc{background:#f5f6f7!important;border:0!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc,html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc>.eph-fact{overflow:visible!important}
+/* edit rows: 4px more air on top */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>.epd-row:not(.eph-fview){padding-top:8px!important}
+/* Is gateway / Overwrite activity time in edit: a checkbox (as in the platform's device form) */
+html body .tb-root :is(#egDrawer,#epPage) .epd-row:is(.eph-owat,:has(>.epd-k[data-ki="lan"])) .mdc-switch{width:16px!important;height:16px!important;min-width:16px;padding:0!important;margin:0!important;border:1.5px solid rgba(0,0,0,.54)!important;border-radius:3px!important;background:#fff center/12px 12px no-repeat!important;box-shadow:none!important;cursor:pointer;overflow:hidden}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row:is(.eph-owat,:has(>.epd-k[data-ki="lan"])) .mdc-switch>*{display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row:is(.eph-owat,:has(>.epd-k[data-ki="lan"])) .mdc-switch[aria-checked="true"]{background-color:#033633!important;border-color:#033633!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5.2' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+/* gateway button in the row */
+html body .tb-root :is(#egDrawer,#epPage) .epd-row .eph-gwbtn{margin-left:12px}
+/* Overview as tables: header 8px on top, View all as the outlined button */
+html body .tb-root.tb-root .eph-ovt .eph-ovth{padding-top:8px!important}
+.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subla:not(#_):not(#_):not(#_){display:inline-flex;align-items:center;height:32px!important;min-height:32px!important;padding:0 6px 0 12px!important;gap:2px;margin:0!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:8px!important;background:#fff!important;color:rgba(0,0,0,.76)!important}
+.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subla:not(#_):not(#_):not(#_) .mdc-button__label{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:inherit!important}
+.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subla:not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important;margin:0!important}
+.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subla:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important;color:rgba(0,0,0,.87)!important}
+/* selection mode: one title line */
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar.ep-selm-act .ep-selt .t{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:.1px;color:rgba(0,0,0,.87)!important}
+/* New widget dialog: no white strip under the fields or under the preview zone */
+.ep-dlg-nw2 .ep-nwf{padding-bottom:16px!important}
+.ep-dlg.ep-dlg-nw2:not(.ep-dlg-nwd) .ep-dlg-body{padding-bottom:0!important}
+.ep-dlg-nw2 .ep-wm.ep-nwpvw{margin-bottom:0!important}
+/* Check connectivity: Protocol above Operating system, both segmented; Latest telemetry as a group title under a wide divider */
+html body .ep-dlg .ep-cfg.ep-cfg-col{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
+html body .ep-dlg .ep-cfg.ep-cfg-col label.ep-osseg>.l{flex:0 0 132px;width:132px}
+html body .ep-dlg .ep-cfg.ep-cfg-col label.ep-osseg .ep-cnote{margin:0 0 0 4px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+html body .k-seg>button svg{flex:none;color:rgba(0,0,0,.54)}
+html body .k-seg>button .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)}
+html body .k-seg>button[aria-pressed="true"] :is(svg,.mat-icon){color:#fff!important}
+html body .k-seg>button[disabled]{cursor:default}
+html body .k-seg>button[disabled]:not([aria-pressed="true"]){color:rgba(0,0,0,.38)}
+html body .ep-dlg-conn .ep-fpanel-x{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:.1px;color:rgba(0,0,0,.87)!important;text-transform:none!important}
+/* profile icon: a small box with the letter (reads at any size) instead of the masked glyph */
+html body .tb-root a.ep-link.eph-lkp>.mat-icon[data-mdi]::after{-webkit-mask:none!important;mask:none!important;display:flex;align-items:center;justify-content:center;width:16px!important;height:16px!important;border-radius:4px;background:var(--pc,#535eb8)!important;color:#fff;font:700 11px/16px Roboto,sans-serif;letter-spacing:0}
+html body .tb-root a.ep-link.eph-lkp>.mat-icon[data-mdi="d"]::after{content:"D"}
+html body .tb-root a.ep-link.eph-lkp>.mat-icon[data-mdi="a"]::after{content:"A"}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki^="mdi:"]::before{-webkit-mask:none!important;mask:none!important;display:inline-flex!important;align-items:center;justify-content:center;width:14px;height:14px;border-radius:3px;background:rgba(0,0,0,.38)!important;color:#fff!important;font:700 10px/14px Roboto,sans-serif!important;letter-spacing:0;margin-left:1px;margin-right:5px!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki="mdi:alpha-d-box"]::before{content:"D"!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki="mdi:alpha-a-box"]::before{content:"A"!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>.epd-row:not(.eph-fview)>.epd-k[data-ki^="mdi:"]::before{background:#033633!important}
+/* a pill underlines only itself; the whole-row underline is for rows with one link */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-row:not(.eph-rowgo):hover a.ep-link.eph-lkp.eph-lkp:not(:hover):not(:focus-visible) .t{text-decoration:none!important}
+/* tab icons (variant): quieter, white on the selected tab */
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a[data-gtab] .mdc-tab__text-label::before{opacity:.5!important}
+html body .tb-root.ep-tabic :is(#egDrawer,#epPage) nav.ep2-tabs a.active[data-gtab] .mdc-tab__text-label::before{opacity:1!important;color:#fff!important}
+/* the credentials editor has no label of its own (the field icons must not bring it back) */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>.epd-row.eph-ecred>.epd-k{display:none!important}
+/* Check connectivity: a wide divider above Latest telemetry */
+html body .ep-dlg-conn .ep-fpanel:has(>.ep-fpanel-x){border-top:6px solid #f5f5f5!important}
+html body .ep-dlg-conn .ep-fpanel>.ep-fpanel-x{padding-top:12px!important}
