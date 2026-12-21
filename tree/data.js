@@ -114,7 +114,7 @@ window.REPORT = {
             children: [
               {
                 id: "health", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Health strip", kind: "part", status: "new", when: "15–17.12",
-                changes: ["Три факти, які видно одразу: стан, остання телеметрія, аларми.", "Alarms веде на вкладку Alarms.", "21.12: перший факт тепер State — Active / Inactive з last activity. Раніше тут стояло Connected / Disconnected, хоча це був той самий Active під іншою назвою."],
+                changes: ["Три факти, які видно одразу: стан, остання телеметрія, аларми.", "Alarms веде на вкладку Alarms.", "21.12: перший факт тепер State — Active / Inactive з last activity. Раніше тут стояло Connected / Disconnected — такого статусу на платформі немає."],
                 states: [["State · Active, з last activity", "new"], ["State · Inactive", "new"], ["Last telemetry · дані застаріли", "new"], ["Alarms · N active із severity", "new"], ["Alarms · No active alarms", "new"]],
                 shots: [["n_health_1", "now", "Active девайс"], ["n_health_2", "now", "Inactive девайс"]]
               },
@@ -130,12 +130,11 @@ window.REPORT = {
                       "Посилання на сутності — пігулки з іконкою; на полях підказки «?».",
                       "Device Credentials і Manage owner and groups більше не діалоги: редагування на місці.",
                       "Плейсхолдери підказують, що вводити, а не повторюють назву поля.",
-                      "21.12: рядок Connectivity став Connection і показує окремий стан — чи відкрита сесія: Connected, Disconnected, Never connected або No session для девайсів без постійного з’єднання (HTTP). Він не залежить від Active / Inactive: девайс може бути Disconnected, але ще Active, і Connected, але Inactive."
+                      "21.12: рядок Connectivity став State і показує Active / Inactive — як на платформі. Статусу Connected / Disconnected у продукті немає, тому з прототипу його прибрано."
                     ],
-                    states: [["Перегляд · поля рядками", "was"], ["Редагування · уся секція одразу", "was"], ["Перегляд · підказки «?» на полях", "new"], ["Перегляд · посилання пігулками", "new"], ["Редагування, варіант 2 (Inline) · олівець на ховер", "new", "ab"], ["Редагування, варіант 2 (Inline) · підсвічено лише рядок", "new", "ab"], ["Credentials у редагуванні · Access token", "new"], ["Credentials у редагуванні · X.509", "new"], ["Credentials у редагуванні · MQTT Basic", "new"], ["Connection · Connected", "new"], ["Connection · Disconnected", "new"], ["Connection · Never connected", "new"], ["Connection · No session (HTTP)", "new"]],
+                    states: [["Перегляд · поля рядками", "was"], ["Редагування · уся секція одразу", "was"], ["Перегляд · підказки «?» на полях", "new"], ["Перегляд · посилання пігулками", "new"], ["Редагування, варіант 2 (Inline) · олівець на ховер", "new", "ab"], ["Редагування, варіант 2 (Inline) · підсвічено лише рядок", "new", "ab"], ["Credentials у редагуванні · Access token", "new"], ["Credentials у редагуванні · X.509", "new"], ["Credentials у редагуванні · MQTT Basic", "new"], ["State · Active", "new"], ["State · Inactive", "new"]],
                     shots: [
-                      ["o_details_1", "before", "Details на 11.12"], ["n_details_1", "now", "Details зараз · Connection: Connected"],
-                      ["n_details_6", "now", "Connection · Disconnected, девайс ще Active"], ["n_details_8", "now", "Connection · Connected, девайс Inactive"], ["n_details_7", "now", "Connection · No session (HTTP)"],
+                      ["o_details_1", "before", "Details на 11.12"], ["n_details_1", "now", "Details зараз · State: Active"],
                       ["o_details_2", "before", "Редагування на 11.12"], ["n_details_2", "after", "Редагування, варіант 1 · By sections: редагується вся секція"],
                       ["n_details_3", "after", "Редагування, варіант 2 · Inline: дії в заголовку, олівець у рядку"], ["n_details_4", "after", "Редагування, варіант 2 · Inline: редагується один рядок"],
                       ["n_details_5", "after", "Credentials на місці, MQTT Basic"]
@@ -154,7 +153,7 @@ window.REPORT = {
                       "Діапазони 1h / 6h / 24h / 7d замість 7h / 24h / 3d.",
                       "На ховер — плашка зі значеннями всіх ключів у цей момент."
                     ],
-                    states: [["Вигляд · точки на шкалі часу", "was"], ["Діапазон · 7h, 24h або 3d", "was"], ["Рядок Connection", "was"], ["Вигляд · графіки з областю", "new"], ["Діапазон · 1h, 6h, 24h або 7d", "new"], ["Ховер · плашка значень", "new"], ["Графік · межі max і min", "new"], ["Дані · немає за період", "new"]],
+                    states: [["Вигляд · точки на шкалі часу", "was"], ["Діапазон · 7h, 24h або 3d", "was"], ["Рядок State", "was"], ["Вигляд · графіки з областю", "new"], ["Діапазон · 1h, 6h, 24h або 7d", "new"], ["Ховер · плашка значень", "new"], ["Графік · межі max і min", "new"], ["Дані · немає за період", "new"]],
                     shots: [["o_telemetry_1", "before", "Timeline на 11.12"], ["n_telemetry_1", "after", "Timeline зараз"], ["n_telemetry_2", "after", "Плашка значень на ховер"]]
                   },
                   {
@@ -283,7 +282,7 @@ window.REPORT = {
             id: "dev-page", label: "Device page", kind: "screen", status: "was", changed: true, when: "16–17.12",
             changes: [
               "Дві колонки: картки з даними про сутність зліва на третину, дані справа на дві третини.",
-              "Connection — окрема картка з Connectivity і Credentials.",
+              "Connection — окрема картка зі State і Credentials.",
               "Редагування працює так само, як у панелі."
             ],
             states: [["Компонування · таймлайн зліва, Details справа", "was"], ["Компонування · Details зліва, дані справа", "new"], ["Картка Connection", "new"], ["Редагування, варіант 1 · By sections", "new", "ab"], ["Редагування, варіант 2 · Inline", "new", "ab"]],
