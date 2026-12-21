@@ -912,7 +912,7 @@ function relTab(r){var up=[],down=[],path=[];
     '<div class="eg-tdfoot">1 – '+rows.length+' of '+rows.length+'</div></div>'}
 /* 14.12 review: "Tables" variant — the same parents → this → children flow, but parents and children are small tables (scales to many relations) */
 function relTables(r,up,down){var IC={Asset:"domain",Device:"devices_other",Customer:"supervisor_account"},me=S.ent==="device"?"This device":"This asset";
-  var tbl=function(dir,ic,ttl,rows,add){var body=rows.length?rows.map(function(x){return '<tr data-rnode="'+x[1]+'|'+x[2]+'"><td><span class="eph-rtname">'+mi(IC[x[1]]||"category")+'<a class="ep-link">'+x[2]+'</a></span></td><td>'+x[1]+'</td><td>'+x[0]+'</td><td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></td></tr>'}).join(""):'<tr class="eph-rtempty"><td colspan="4">No '+ttl.toLowerCase()+'</td></tr>';
+  var tbl=function(dir,ic,ttl,rows,add){var body=rows.length?rows.map(function(x){return '<tr data-rnode="'+x[1]+'|'+x[2]+'"><td><span class="eph-rtname">'+mi(IC[x[1]]||"category")+'<span class="eph-rtn">'+x[2]+'</span></span></td><td>'+x[1]+'</td><td>'+x[0]+'</td><td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></td></tr>'}).join(""):'<tr class="eph-rtempty"><td colspan="4">No '+ttl.toLowerCase()+'</td></tr>';
     return '<div class="eph-rtbl"><div class="eph-rth">'+mi(ic)+'<b>'+ttl+'</b><span class="eph-dim">'+rows.length+'</span><span class="flex-1"></span><button class="mdc-button eph-rtadd" data-reladd>'+mi("add")+'<span>'+add+'</span></button></div>'+
       '<div class="eph-rtsc"><table><thead><tr><th>Entity</th><th>Type</th><th>Relation</th><th></th></tr></thead><tbody>'+body+'</tbody></table></div></div>'};
   return '<div class="eph-rflow eph-rtflow">'+tbl("up","hub","Parents",up,"Add parent")+'<i class="eph-rv eph-rarr"></i>'+
@@ -1791,7 +1791,7 @@ var favCardRM=favCard;favCard=function(r){var h=favCardRM(r);if(!h||(S.pinv||"pl
     return pre+'<span class="r"><span class="rv">'+inner+'</span><button class="mdc-icon-button mat-mdc-icon-button eph-rowmore" title="More" data-menu="tlRow" data-key="'+k+'" data-kind="'+(attr?"a":"t")+'">'+mi("more_vert")+'</button></span>'+end})};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-menu="tlRow"]');if(b)window.__tlRow={k:b.getAttribute("data-key"),kind:b.getAttribute("data-kind"),lane:b.closest(".eph-tl-lane")}},true);
 var menuItemsRM=menuItems;menuItems=function(k){if(k!=="tlRow")return menuItemsRM(k);var t=(window.__tlRow||{}).kind==="t";
-  return (t?[{t:"Show history",ic:"show_chart"}]:[]).concat([{t:"Copy value",ic:"content_copy"},{t:t?"Open in Latest telemetry":"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"}])};
+  return (t?[{t:"Show history",ic:"show_chart"}]:[]).concat([{t:"Copy value",ic:"content_copy"}]).concat(t?[]:[{t:"Open in Attributes",ic:"open_in_new"}]).concat(["-",{t:"Unpin from Overview",ic:"star_border"}])};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");var R=window.__tlRow;if(!b||!R)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
   var known=["Show history","Copy value","Open in Latest telemetry","Open in Attributes","Unpin from Overview"];if(known.indexOf(lab)<0)return;ev.stopPropagation();ev.preventDefault();closeMenu();var r=rec();
   if(lab==="Show history"){dlgKChart(R.k);return}
@@ -2594,6 +2594,7 @@ var overviewHTok=overviewH;overviewH=function(r){var h=overviewHTok(r);if(S.ent!
 function lkOpen(kind,name){if(kind==="Device profile"||kind==="Asset profile"||kind==="Profile"){var ent=S.ent==="asset"||kind==="Asset profile"?"assetProfile":"deviceProfile";if(!ENT[ent]){dlgToast("Open profile “"+name+"”");return}
     S.ent=ent;var e=E(),i=-1;e.rows.forEach(function(x,j){if(i<0&&x.n===name)i=j});if(i<0){e.rows.push({n:name,c:"2026-06-30 13:47:08",gr:[]});i=e.rows.length-1}S.row=i;S.sub="";if(S.screen==="list")S.screen="panel";save();show();return}
   if(kind==="Groups"||kind==="Group"){S.screen="list";gSelect("",name);dlgToast("Group “"+name+"”");return}
+  if(/rule chain/i.test(kind)){rcOpen(name);return}
   dlgToast("Opens "+kind.toLowerCase()+" “"+name+"” in a new tab")}
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a.eph-lkp");if(!a)return;ev.stopPropagation();ev.preventDefault();
   var row=a.closest(".epd-row"),k=row&&row.querySelector(".epd-k")?row.querySelector(".epd-k").firstChild.textContent.trim():"",n=(a.querySelector(".t")||a).textContent.trim();lkOpen(k,n)},true);
@@ -2997,7 +2998,7 @@ if(!S.tlsubDef){S.tlsub="grey";S.tlsubDef=1}
 function lkDots(){try{var st={},gw={};(((ENT.device||{}).rows)||[]).forEach(function(x){if(!(x.n in st)){st[x.n]=x.st!==0;gw[x.n]=!!x.gw}});
   $$("a.eph-lkp,.eph-rtname").forEach(function(a){if(a.querySelector(".eph-lkdot"))return;var ic=a.querySelector(".mat-icon");if(!ic)return;
     var tr=a.closest("tr[data-rnode]"),row=a.closest(".epd-row"),k=row&&row.querySelector(".epd-k"),dev=(a.hasAttribute("data-pdev")&&S.ent==="deviceProfile")||(tr&&/^Device\|/.test(tr.getAttribute("data-rnode")||""))||(k&&/^(Gateway|Parent gateway)/.test(k.textContent.trim()));
-    if(!dev)return;var t=a.querySelector(".t")||a.querySelector("a.ep-link")||a,n=t.textContent.trim();if(!(n in st))return;
+    if(!dev)return;var t=a.querySelector(".t")||a.querySelector("a.ep-link")||a.querySelector(".eph-rtn")||a,n=t.textContent.trim();if(!(n in st))return;
     var d=document.createElement("i");d.className="eph-lkdot "+(st[n]?"on":"off");d.setAttribute("role","img");d.setAttribute("aria-label",st[n]?"Active":"Inactive");d.title=st[n]?"Active":"Inactive";ic.parentNode.insertBefore(d,ic.nextSibling);
     /* a gateway keeps its mark after the name, as in the list — a plain icon, no circle */
     if(gw[n]&&!a.querySelector(".eph-lkgw")){var g=document.createElement("span");g.className="ep-gwtag eph-lkgw";g.title="Gateway: other devices connect through it";g.setAttribute("aria-label","Gateway");g.innerHTML=mi("router");(t===a?a:t.parentNode).insertBefore(g,t===a?null:t.nextSibling)}})}catch(e){}}
@@ -4196,7 +4197,7 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
     "widget-add":{s:[tab("Latest telemetry"),rows(2),"#egDrawer .ep-selwid",600,'.ep-wm [data-wm="next"]','.ep-wm [data-wm="add"]']},
     "rel-add":{s:[tab("Relations"),"#egDrawer [data-reladd]"]},
     "check-conn":{s:['#egDrawer [data-act="Check connectivity"]']},"delete":{s:["#egDrawer .eph-delmore",".mat-mdc-menu-item.ep2-danger"]},"header-menu":{s:["#egDrawer .eph-delmore"]},
-    "dev-page":{b:{screen:"page"}},
+    "dev-page":{b:{screen:"page"}},"rule-chain":{b:{screen:"page"},s:[function(){rcOpen("Root Rule Chain")}]},
     "prof-list":{b:PROF},"prof-addmenu":{b:PROF,s:[".ep-addbtn"]},"prof-add":{b:PROF,s:add("Create new device profile")},
     "prof-panel":{b:PPAN},"prof-proc":{b:PPAN,s:[function(){var e=QA("#egDrawer .epd-sec").filter(function(x){return /Processing/.test((x.querySelector(".epd-sech,.epd-head,h3")||x).textContent.slice(0,40))})[0];if(e)e.scrollIntoView({block:"start"})}]}
   };
@@ -4417,12 +4418,19 @@ var dlgOpenDel=dlgOpen;dlgOpen=function(){var r=dlgOpenDel.apply(this,arguments)
 /* ===== 21.12 review: Details of a device — State comes first (above Device profile), Is gateway goes under the credentials,
    and the credentials row is named by its type ("Access token", "X.509", "MQTT Basic") instead of "Credentials" + the type as a
    line of the value. Done on the rendered rows, inside one block only (on the page State and Credentials live in their own card). ===== */
-function detOrder(){try{$$("#egDrawer .eph-crrow,#epPage .eph-crrow").forEach(function(cr){var sec=cr.parentElement;if(!sec||cr.closest(".editing:not(.eph-fedit)"))return;
-    var ed=!!cr.querySelector(".eph-ecred,.ep-credtg"),k=cr.querySelector(".epd-k"),sp=cr.querySelector(".eph-cnv>span"),tn=sp&&sp.firstChild;
-    if(!ed&&k&&tn&&tn.nodeType===3&&tn.textContent.trim()&&k.firstChild&&k.firstChild.nodeType===3&&/^Credentials/.test(k.firstChild.textContent)){k.firstChild.textContent=tn.textContent.trim();tn.textContent="";cr.classList.add("eph-crnamed")}
+function detOrder(){try{var anchors=$$("#egDrawer .eph-crrow,#epPage .eph-crrow");$$("#egDrawer .eph-ecred,#epPage .eph-ecred").forEach(function(e){var b=e.closest(".epd-sec.editing");if(b&&b.parentElement&&anchors.indexOf(b)<0)anchors.push(b)});
+  anchors.forEach(function(cr){var sec=cr.parentElement,view=cr.classList.contains("eph-crrow");if(!sec||(view&&cr.closest(".editing:not(.eph-fedit)")))return;(sec.classList.contains("editing")&&sec.parentElement?sec.parentElement:sec).classList.add("eph-detsec");
+    var ed=!view||!!cr.querySelector(".eph-ecred,.ep-credtg"),k=cr.querySelector(".epd-k"),sp=cr.querySelector(".eph-cnv>span"),tn=sp&&sp.firstChild,ty=sec.querySelector(":scope>.eph-crtype");
+    if(!ed&&k&&tn&&tn.nodeType===3&&tn.textContent.trim()&&k.firstChild&&k.firstChild.nodeType===3&&/^Credentials/.test(k.firstChild.textContent)){var name=tn.textContent.trim();
+      k.firstChild.textContent=name==="X.509"?"Certificate":name==="MQTT Basic"?"Credentials":name;tn.textContent="";cr.classList.add("eph-crnamed");cr.setAttribute("data-crt",name)}
+    if(!ed&&!ty&&cr.getAttribute("data-crt")){var name=cr.getAttribute("data-crt");
+      {cr.insertAdjacentHTML("beforebegin",'<div class="epd-row epd-hrow eph-crtype"><span class="epd-k">Credentials type</span><span class="epd-v"><span class="eph-cnv"><span>'+q(name)+'</span></span></span></div>');ty=cr.previousElementSibling}}
+    if(ed&&ty){ty.remove();ty=null}
+    if(ty)ty.classList.toggle("eph-fview",sec.classList.contains("editing"));
     var rows=[].slice.call(sec.children),lab=function(x){var kk=x.querySelector&&x.querySelector(":scope>.epd-k");return kk&&kk.firstChild?String(kk.firstChild.textContent||"").trim():""},
       prof=rows.filter(function(x){return lab(x)==="Device profile"})[0],gw=rows.filter(function(x){return lab(x)==="Is gateway"})[0],ow=rows.filter(function(x){return x.classList&&x.classList.contains("eph-owat")})[0],st=sec.querySelector(":scope>.eph-cnrow");
     if(st&&prof&&prof.previousElementSibling!==st)sec.insertBefore(st,prof);
+    if(ty&&cr.previousElementSibling!==ty)sec.insertBefore(ty,cr);
     if(gw&&cr.nextElementSibling!==gw)cr.insertAdjacentElement("afterend",gw);
     if(gw&&ow&&gw.nextElementSibling!==ow)gw.insertAdjacentElement("afterend",ow)})}catch(e){}}
 epStep(detOrder);
@@ -4467,3 +4475,80 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
   if(b.getAttribute("data-selm")==="cancel"){selCancel(fr2);return}
   if(b.disabled||!m)return;SELM=null;tdSel(fr2);var go=fr2.querySelector(m.act==="ai"?".ep-tdselbar .ep-selai":".ep-tdselbar .ep-selwid");if(go)go.click();else selCancel(fr2)},true);
 document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||!SELM||document.querySelector(".ep-dlg-bd")||(typeof MSEL!=="undefined"&&MSEL))return;var fr=document.querySelector(".eg-tdframe.ep-selm");if(!fr)return;ev.preventDefault();ev.stopPropagation();selCancel(fr)},true);
+
+
+/* ===== 21.12 review (3) ===== */
+/* Panel: Owner and Groups are rows of the general Details block — no separate Organization group. The (hidden) sub-header stays right
+   before its rows, so the block / field edit that walks from the header to its rows keeps working. */
+function orgMerge(){try{var dr=document.getElementById("egDrawer");if(!dr)return;
+  var txt=function(h){return ((h.querySelector("span")||h).textContent||"").trim()};
+  var hd=[].filter.call(dr.querySelectorAll(".epd-sech"),function(h){return /^(General details|Details)/.test(txt(h))})[0],det=hd&&hd.parentElement;if(!det)return;
+  [].filter.call(dr.querySelectorAll(".eph-dsub"),function(d){return /^Organization/.test(txt(d))}).forEach(function(d){
+    var grp=[d],n=d.nextElementSibling;while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){grp.push(n);n=n.nextElementSibling}
+    var first=[].filter.call(det.children,function(c){return c.classList.contains("eph-dsub")})[0];
+    if(first!==d){grp.forEach(function(x){if(first)det.insertBefore(x,first);else det.appendChild(x)})}
+    d.classList.add("eph-orghide");det.classList.add("eph-detsec");
+    grp.forEach(function(x){if(x.classList.contains("epd-row"))x.classList.toggle("eph-orgrow",S.racth!=="head"&&!!d.querySelector("[data-dblk]"))})})}catch(e){}}
+epStep(orgMerge);
+/* "By sections" edit: Details › Edit covers the general fields; Owner and Groups keep their own pencil, which opens their block edit */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-orgrow .eph-fpen");if(!b||S.racth==="head")return;ev.preventDefault();ev.stopPropagation();
+  var e=document.querySelector('#egDrawer .eph-orghide [data-dblk]');if(e)e.click()},true);
+
+/* Page: every group of the side column is its own section built the same way (Details · Organization · Processing · Firmware & software) —
+   Organization was a sub-block inside the Details section. */
+function sideGroups(){try{var sd=document.querySelector("#epPage .eph-side");if(!sd)return;var p2=sd.querySelector(".eph-p2side");
+  [].slice.call(sd.querySelectorAll(".eph-dsecs:not(.eph-dvw)>.epd-sec>.eph-dsub")).forEach(function(d){var outer=d.parentElement.parentElement,grp=[d],n=d.nextElementSibling;
+    while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){grp.push(n);n=n.nextElementSibling}
+    var w=document.createElement("div"),inr=document.createElement("div");w.className="epd-sec eph-dsecs eph-pcard eph-dvw eph-sgrp";inr.className="epd-sec";w.appendChild(inr);grp.forEach(function(x){inr.appendChild(x)});
+    var at=outer;while(at.nextElementSibling&&at.nextElementSibling.classList.contains("eph-sgrp"))at=at.nextElementSibling;at.insertAdjacentElement("afterend",w)});
+  if(p2){var ws=[].filter.call(sd.querySelectorAll(".eph-sgrp"),function(w){return w.parentElement!==p2});for(var i=ws.length-1;i>=0;i--)p2.insertBefore(ws[i],p2.firstChild)}}catch(e){}}
+epStep(sideGroups);
+/* a group that has a title but no rows is not shown (assets had an empty "Processing") */
+function emptyGroups(){try{$$("#egDrawer .eph-dsub,#epPage .eph-dsub").forEach(function(d){var n=d.nextElementSibling,emp=!n||n.classList.contains("eph-dsub")||n.classList.contains("epd-sech");
+  d.classList.toggle("eph-emptygrp",emp);var w=d.closest(".eph-sgrp");if(w)w.classList.toggle("eph-emptygrp",emp)})}catch(e){}}
+epStep(emptyGroups);
+
+/* Rule chain page: opens from a rule chain link (device → Processing, profile → Default rule chain). A static mock of the platform rule chain
+   editor, taken from the Edge prototype (30.11). The chain is the tenant's Root Rule Chain as it is on thingsboard.cloud (checked 21.12):
+   node names, types, colours, positions, link labels and the node library groups. */
+var RCP=null;
+function rcNode(c,ic,k,n,x,y,inp){return '<div class="rcn '+c+'"'+(x!=null?' style="left:'+x+'px;top:'+y+'px"':'')+'>'+(inp?'':'<i class="p l"></i>')+mi(ic)+'<div class="tx"><span class="k">'+k+'</span>'+(n?'<span class="n">'+n+'</span>':'')+'</div><i class="p r"></i></div>'}
+function rcCanvas(){var N=[["in","inp","input","Input","",50,150],["mtf","flt","filter_list","message type filter","Post attributes or RPC request",319,109],["dup","trn","call_split","duplicate to group","Duplicate To Group Entities",627,108],
+    ["etf","flt","filter_list","entity type filter","Is Entity Group",255,301],["mts","flt","filter_list","message type switch","Message Type Switch",566,302],
+    ["sa","act","file_upload","save attributes","Save Attributes",1000,167],["sts","act","file_upload","save time series","Save Timeseries",999,271],
+    ["lr","act","menu","log","Log RPC from Device",1000,381],["lo","act","menu","log","Log Other",1000,494],["rpc","act","call_made","rpc call request","RPC Call Request",1000,583]],
+    E=[["in","etf",""],["etf","mtf","True"],["etf","mts","False"],["mtf","dup","True"],["mtf","mts","False"],["dup","mts","Success"],["mts","sa","Post attributes"],["mts","sts","Post telemetry"],
+      ["mts","lr","RPC Request from Device"],["mts","lo","Other"],["mts","rpc","RPC Request to Device"]],W=172,H=44,P={},paths="",labs="";
+  N.forEach(function(n){n[5]=Math.round(n[5]*.86);P[n[0]]=n});
+  E.forEach(function(e){var a=P[e[0]],b=P[e[1]],back=b[5]<a[5]+W,x1=a[5]+W+6,y1=a[6]+H/2,x2=b[5]-8,y2=b[6]+H/2,d=Math.max(50,Math.abs(x2-x1)/2),c1x=x1+d,c2x=x2-d;
+    paths+='<path d="M'+x1+','+y1+' C'+c1x+','+y1+' '+c2x+','+y2+' '+x2+','+y2+'" fill="none" stroke="#8c8c8c" stroke-width="2" marker-end="url(#epRcArr)"/>';
+    if(e[2]){var mx=.125*x1+.375*c1x+.375*c2x+.125*x2,my=.5*y1+.5*y2;labs+='<span class="rclab" style="left:'+mx.toFixed(0)+'px;top:'+my.toFixed(0)+'px">'+e[2]+'</span>'}});
+  return '<div class="rcin"><svg width="1240" height="700"><defs><marker id="epRcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c8c8c"/></marker></defs>'+paths+'</svg>'+
+    N.map(function(n){return rcNode(n[1],n[2],n[3],n[4],n[5],n[6],n[0]==="in")}).join("")+labs+'</div>'}
+function rcPalette(){var G=[["Filter","filter_list","flt",["alarm status filter","asset profile switch","check fields presence","check relation presence","device profile switch","entity type filter","entity type switch","gps geofencing filter","message type filter","message type switch","script","switch"]],
+    ["Enrichment","playlist_add","enr",["calculate delta","customer attributes","customer details","fetch device credentials","originator attributes","originator fields","originator telemetry","related device attributes","related entity data","tenant attributes","tenant details"]],
+    ["Transformation","transform","trn",["change originator","copy key-value pairs","deduplication","delete key-value pairs","duplicate to group","duplicate to group by name","duplicate to related","json path","rename keys","script","split array msg","to email"]],
+    ["Action","flash_on","act",["add to group","calculated fields and alarm rules","change owner","clear alarm","copy to view","create alarm","create relation","delay (deprecated)","delete attributes","delete relation","device profile (deprecated)","device state","generate dashboard report","generate report","generator","gps geofencing events","integration downlink","log","math function","message count","push to edge","remove from group","rest call reply","rpc call reply","rpc call request","save attributes","save time series","save to custom table","synchronization end","synchronization start"]],
+    ["Analytics","timeline","ana",["aggregate latest","aggregate latest (deprecated)","aggregate stream","alarms count","alarms count (deprecated)"]],
+    ["External","cloud_upload","ext",["AI request","aws lambda","aws sns","aws sqs","azure iot hub","gcp pubsub","kafka","mqtt","rabbitmq","rest api call","send email","send notification","send sms","send to slack","twilio sms","twilio voice"]],
+    ["Flow","settings_ethernet","flw",["acknowledge","checkpoint","output","rule chain"]]];
+  return G.map(function(g){return '<div class="rcgrp">'+mi(g[1])+'<span>'+g[0]+'</span><span class="sp"></span><span class="chev">'+mi("expand_less")+'</span></div><div class="rcitems">'+g[3].map(function(t){return rcNode(g[2],g[1],t,"")}).join("")+'</div>'}).join("")}
+function rcCtx(){return [S.ent,S.row,S.screen].join("|")}
+function rcClose(){var o=document.getElementById("epRC");if(o)o.remove();var m=document.querySelector(".tb-main");if(m)m.classList.remove("ep-rcopen");RCP=null}
+function rcOpen(name){rcClose();var m=document.querySelector(".tb-main");if(!m)return;var r=rec()||{},from=r.n||(E().name||"entity"),ttl=q(name)+(name==="Root Rule Chain"?" (Root)":"");
+  var ib=function(ic,t,x){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-unthemed"'+(x||"")+' title="'+t+'">'+mi(ic)+'</button>'};
+  var o=document.createElement("div");o.id="epRC";o.className="ep-rcpage";
+  o.innerHTML='<mat-toolbar class="mat-toolbar tb-main-toolbar mat-toolbar-single-row mat-tb-primary tb-bottom-border"><div class="mat-toolbar-tools">'+ib("arrow_back","Back to "+q(from)," data-rcx")+
+      '<span class="eph-entic eph-pentic">'+mi("settings_ethernet")+'</span><div class="tb-breadcrumb flex flex-col"><h1 class="tb-page-title ep-rct">'+ttl+'</h1></div>'+
+      '<span class="flex-1"></span>'+ib("fullscreen","Fullscreen")+ib("notifications_none","Notifications")+'</div></mat-toolbar>'+
+    '<div class="eg-rcp"><div class="rcpal"><div class="rcsel">'+mi("settings_ethernet")+'<span class="nm">'+q(name)+'</span>'+mi("arrow_drop_down")+'</div><label class="rcsrch">'+mi("search")+'<input placeholder="Search nodes" aria-label="Search nodes"></label><div class="rclist">'+rcPalette()+'</div><span class="rccol">'+mi("chevron_left")+'</span></div>'+
+      '<div class="rcwrap"><div class="rccv">'+rcCanvas()+'</div><div class="rcfab tr">'+['sticky_note_2|Notes','history|Version control','fullscreen|Fullscreen'].map(function(x){x=x.split("|");return '<button title="'+x[1]+'">'+mi(x[0])+'</button>'}).join("")+'</div>'+
+      '<div class="rcfab br">'+['bug_report|Debug','done|Apply changes','close|Decline changes'].map(function(x){x=x.split("|");return '<button title="'+x[1]+'" disabled>'+mi(x[0])+'</button>'}).join("")+'</div></div></div>';
+  m.classList.add("ep-rcopen");m.appendChild(o);RCP={name:name,ctx:rcCtx()}}
+window.epRcOpen=rcOpen;
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{if(RCP&&RCP.ctx!==rcCtx())rcClose()}catch(e){}return x}})();
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!RCP)return;
+  if(t.closest("#epRC [data-rcx]")){ev.preventDefault();ev.stopPropagation();rcClose();return}
+  var g=t.closest("#epRC .rcgrp");if(g){ev.stopPropagation();g.classList.toggle("closed");return}
+  if(t.closest("#epRC")&&t.closest("button,.rcsel,.rccol,a")){ev.preventDefault();ev.stopPropagation()}},true);
+window.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&RCP&&!document.querySelector(".ep-dlg-bd,.ep-menu,.ep-mselp")){rcClose()}},true);

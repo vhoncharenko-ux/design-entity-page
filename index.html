@@ -13467,6 +13467,80 @@ html body .tb-root.tb-root.tb-root .ep-tdselbar .mdc-button.ep-selm-ok{backgroun
 html body .tb-root.tb-root.tb-root .ep-tdselbar .mdc-button.ep-selm-ok .mdc-button__label{color:#00695c!important}
 html body .tb-root.tb-root.tb-root .ep-tdselbar .mdc-button.ep-selm-ok[disabled]{background:rgba(255,255,255,.3)!important;cursor:default}
 html body .tb-root.tb-root.tb-root .ep-tdselbar .mdc-button.ep-selm-ok[disabled] .mdc-button__label{color:rgba(255,255,255,.75)!important}
+
+/* ===== 21.12 review (3) ===== */
+/* Details: a little air under the last row of the block */
+html body .tb-root :is(#egDrawer,#epPage) .epd-sec.eph-detsec{padding-bottom:8px!important}
+/* inline edit: the row in edit keeps 8px on the right */
+html body .tb-root :is(#egDrawer,#epPage) .eph-fedit .epd-row:has(>.epd-v>.eph-facts){padding-right:8px!important}
+/* credentials in edit: every field is its own line with the label in the key column (Credentials type, Client ID, User Name, Password…) */
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred{display:grid!important;grid-template-columns:200px minmax(0,1fr) auto;column-gap:16px;row-gap:10px;align-items:center;padding:10px 8px 10px 20px!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred>.epd-k{display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred>.epd-v,html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-ecol,html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-efield{display:contents!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-elab{grid-column:1;margin:0!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important;letter-spacing:normal!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred :is(.ep-credtg,.eph-erow,.eph-eerr,.eph-ehint){grid-column:2;margin-top:0!important;margin-bottom:0!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .ep-credtg{justify-self:start}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-erow:has(textarea){align-self:stretch}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-eerr:empty{display:none}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-facts{grid-column:3;grid-row:1;align-self:center}
+/* relation tables: names are plain text, the whole row opens the entity */
+html body .tb-root .eph-rtbl tbody tr[data-rnode]{cursor:pointer}
+html body .tb-root .eph-rtbl .eph-rtn{color:rgba(0,0,0,.87)}
+/* relation tables: no pill around the entity name */
+html body .tb-root.ep-lkpill .eph-rtbl .eph-rtname{border:0!important;padding:0!important;height:auto!important;background:none!important;border-radius:0!important;gap:8px}
+html body .tb-root.ep-lkpill .eph-rtbl .eph-rtname:hover>*{color:inherit!important}
+html body .tb-root .eph-rtbl tbody tr[data-rnode]:hover{background:rgba(0,0,0,.04)}
+/* panel: Organization rows are part of Details; groups in the lower block get the same 8px under their last row */
+html body .tb-root #egDrawer .eph-dsub.eph-orghide{display:none!important}
+html body .tb-root #egDrawer .eph-dsecs2>.epd-sec>:is(.epd-row,.epd-sec):has(+.eph-dsub:not(.eph-orghide)){margin-bottom:8px}
+html body .tb-root #egDrawer .eph-dsecs2{padding-bottom:8px!important}
+/* page side column: four sections built the same way, each with 12px under its last row */
+html body .tb-root #epPage .eph-side .eph-dsecs>.epd-sec{padding-bottom:12px!important}
+html body .tb-root #epPage .eph-side .eph-sgrp>.epd-sec>.eph-dsub{border-top:0!important;padding:16px 16px 6px 20px!important;min-height:50px;height:auto!important;box-sizing:border-box;align-items:center}
+html body .tb-root #epPage .eph-side .eph-sgrp>.epd-sec>.eph-dsub .epd-edit{height:28px!important;padding:0 12px!important;margin:0!important}
+/* ===== rule chain page (static mock of the platform editor; styles from the Edge prototype, sizes as on the platform) ===== */
+.tb-main.ep-rcopen{position:relative}
+.ep-rcpage{position:absolute;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;min-height:0}
+.ep-rcpage>mat-toolbar{flex:none}
+.ep-rcpage .eg-rcp{flex:1;min-height:0;display:flex;flex-direction:row;overflow:hidden;background:#fff}
+.eg-rcp .rcpal{flex:0 0 250px;width:250px;border-right:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;min-height:0;background:#fff;position:relative}
+.eg-rcp .rcsel{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.12);font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;flex:none}
+.eg-rcp .rcsel .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eg-rcp .rcsel .mat-icon{color:rgba(0,0,0,.6)}
+.eg-rcp .rcsrch{display:flex;align-items:center;gap:12px;margin:0 16px;height:48px;border-bottom:1px solid rgba(0,0,0,.42);font:400 14px Roboto,sans-serif;color:rgba(0,0,0,.6);flex:none}
+.eg-rcp .rcsrch input{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0}
+.eg-rcp .rclist{flex:1;overflow:auto;min-height:0;padding-bottom:16px}
+.eg-rcp .rcgrp{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;background:rgba(0,0,0,.04);font:500 14px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;user-select:none;margin-top:8px}
+.eg-rcp .rcgrp .sp{flex:1}
+.eg-rcp .rcgrp.closed .chev{transform:rotate(180deg)}
+.eg-rcp .rcgrp.closed+.rcitems{display:none}
+.eg-rcp .rcitems{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 4px}
+.eg-rcp .rcitems .rcn{position:relative}
+.eg-rcp .rccol{position:absolute;right:-14px;top:50%;width:14px;height:56px;margin-top:-28px;border-radius:0 14px 14px 0;background:#fff;box-shadow:2px 0 4px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.6);z-index:2}
+.eg-rcp .rccol .mat-icon{font-size:16px;width:16px;height:16px}
+.eg-rcp .rcwrap{flex:1;min-width:0;position:relative;display:flex}
+.eg-rcp .rccv{flex:1;min-width:0;position:relative;overflow:auto;background-color:#fafafa;background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);background-size:16px 16px}
+.eg-rcp .rcin{position:relative;width:1240px;height:700px}
+.eg-rcp .rcin svg{position:absolute;inset:0;overflow:visible}
+.eg-rcp .rcn{position:absolute;width:172px;height:44px;box-sizing:border-box;border:1px solid #777;border-radius:5px;display:flex;align-items:center;gap:6px;padding:0 10px 0 8px;font:400 12px/15px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:default}
+.eg-rcp .rcn .mat-icon{font-size:18px;width:18px;height:18px;line-height:18px;flex:none;color:rgba(0,0,0,.87)}
+.eg-rcp .rcn .tx{min-width:0;display:flex;flex-direction:column}
+.eg-rcp .rcn .k,.eg-rcp .rcn .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eg-rcp .rcn .n{font-weight:500}
+.eg-rcp .rcn.flt{background:#f1e861}.eg-rcp .rcn.enr{background:#cdf14e}.eg-rcp .rcn.trn{background:#79cef1}.eg-rcp .rcn.act{background:#f1928f}.eg-rcp .rcn.inp{background:#a3eaa9}.eg-rcp .rcn.ext{background:#fbc766}.eg-rcp .rcn.flw{background:#d6c4f1}.eg-rcp .rcn.ana{background:#31d2cc}
+.eg-rcp .rcn i.p{position:absolute;top:50%;width:10px;height:10px;margin-top:-6px;border-radius:50%;background:#ddd;border:1px solid #777}
+.eg-rcp .rcn i.p.l{left:-7px}.eg-rcp .rcn i.p.r{right:-7px}
+.eg-rcp .rclab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #0d3c87;border-radius:10px;padding:0 6px;font:500 11px/16px Roboto,sans-serif;color:#0d3c87;white-space:nowrap}
+.eg-rcp .rcfab{position:absolute;display:flex;gap:12px;z-index:3}
+.eg-rcp .rcfab.tr{top:12px;right:16px}.eg-rcp .rcfab.br{bottom:16px;right:16px}
+.eg-rcp .rcfab button{width:44px;height:44px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.eg-rcp .rcfab.tr button{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);color:rgba(0,0,0,.76)}
+.eg-rcp .rcfab.br button{background:rgba(0,0,0,.12);color:rgba(0,0,0,.38);cursor:default}
+html body .tb-root #egDrawer .epd-row.eph-orgrow>.epd-v>.eph-fpen{display:inline-flex!important}
+html body .tb-root .ep-rcpage .tb-main-toolbar .ep-rct{margin:0!important;font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px;color:rgba(0,0,0,.87)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tb-root #epPage .eph-side{padding-bottom:0!important}
+html body .tb-root .eph-emptygrp{display:none!important}
+html body .tb-root #epPage .eph-side>.eph-sgrp{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
 </style>
 </head>
 <body>
@@ -15270,7 +15344,7 @@ function relTab(r){var up=[],down=[],path=[];
     '<div class="eg-tdfoot">1 – '+rows.length+' of '+rows.length+'</div></div>'}
 /* 14.12 review: "Tables" variant — the same parents → this → children flow, but parents and children are small tables (scales to many relations) */
 function relTables(r,up,down){var IC={Asset:"domain",Device:"devices_other",Customer:"supervisor_account"},me=S.ent==="device"?"This device":"This asset";
-  var tbl=function(dir,ic,ttl,rows,add){var body=rows.length?rows.map(function(x){return '<tr data-rnode="'+x[1]+'|'+x[2]+'"><td><span class="eph-rtname">'+mi(IC[x[1]]||"category")+'<a class="ep-link">'+x[2]+'</a></span></td><td>'+x[1]+'</td><td>'+x[0]+'</td><td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></td></tr>'}).join(""):'<tr class="eph-rtempty"><td colspan="4">No '+ttl.toLowerCase()+'</td></tr>';
+  var tbl=function(dir,ic,ttl,rows,add){var body=rows.length?rows.map(function(x){return '<tr data-rnode="'+x[1]+'|'+x[2]+'"><td><span class="eph-rtname">'+mi(IC[x[1]]||"category")+'<span class="eph-rtn">'+x[2]+'</span></span></td><td>'+x[1]+'</td><td>'+x[0]+'</td><td class="eg-tdact"><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-rmore" title="More" data-rmore="'+dir+'">'+mi("more_vert")+'</button></td></tr>'}).join(""):'<tr class="eph-rtempty"><td colspan="4">No '+ttl.toLowerCase()+'</td></tr>';
     return '<div class="eph-rtbl"><div class="eph-rth">'+mi(ic)+'<b>'+ttl+'</b><span class="eph-dim">'+rows.length+'</span><span class="flex-1"></span><button class="mdc-button eph-rtadd" data-reladd>'+mi("add")+'<span>'+add+'</span></button></div>'+
       '<div class="eph-rtsc"><table><thead><tr><th>Entity</th><th>Type</th><th>Relation</th><th></th></tr></thead><tbody>'+body+'</tbody></table></div></div>'};
   return '<div class="eph-rflow eph-rtflow">'+tbl("up","hub","Parents",up,"Add parent")+'<i class="eph-rv eph-rarr"></i>'+
@@ -16149,7 +16223,7 @@ var favCardRM=favCard;favCard=function(r){var h=favCardRM(r);if(!h||(S.pinv||"pl
     return pre+'<span class="r"><span class="rv">'+inner+'</span><button class="mdc-icon-button mat-mdc-icon-button eph-rowmore" title="More" data-menu="tlRow" data-key="'+k+'" data-kind="'+(attr?"a":"t")+'">'+mi("more_vert")+'</button></span>'+end})};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-menu="tlRow"]');if(b)window.__tlRow={k:b.getAttribute("data-key"),kind:b.getAttribute("data-kind"),lane:b.closest(".eph-tl-lane")}},true);
 var menuItemsRM=menuItems;menuItems=function(k){if(k!=="tlRow")return menuItemsRM(k);var t=(window.__tlRow||{}).kind==="t";
-  return (t?[{t:"Show history",ic:"show_chart"}]:[]).concat([{t:"Copy value",ic:"content_copy"},{t:t?"Open in Latest telemetry":"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"}])};
+  return (t?[{t:"Show history",ic:"show_chart"}]:[]).concat([{t:"Copy value",ic:"content_copy"}]).concat(t?[]:[{t:"Open in Attributes",ic:"open_in_new"}]).concat(["-",{t:"Unpin from Overview",ic:"star_border"}])};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");var R=window.__tlRow;if(!b||!R)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim();
   var known=["Show history","Copy value","Open in Latest telemetry","Open in Attributes","Unpin from Overview"];if(known.indexOf(lab)<0)return;ev.stopPropagation();ev.preventDefault();closeMenu();var r=rec();
   if(lab==="Show history"){dlgKChart(R.k);return}
@@ -16952,6 +17026,7 @@ var overviewHTok=overviewH;overviewH=function(r){var h=overviewHTok(r);if(S.ent!
 function lkOpen(kind,name){if(kind==="Device profile"||kind==="Asset profile"||kind==="Profile"){var ent=S.ent==="asset"||kind==="Asset profile"?"assetProfile":"deviceProfile";if(!ENT[ent]){dlgToast("Open profile “"+name+"”");return}
     S.ent=ent;var e=E(),i=-1;e.rows.forEach(function(x,j){if(i<0&&x.n===name)i=j});if(i<0){e.rows.push({n:name,c:"2026-06-30 13:47:08",gr:[]});i=e.rows.length-1}S.row=i;S.sub="";if(S.screen==="list")S.screen="panel";save();show();return}
   if(kind==="Groups"||kind==="Group"){S.screen="list";gSelect("",name);dlgToast("Group “"+name+"”");return}
+  if(/rule chain/i.test(kind)){rcOpen(name);return}
   dlgToast("Opens "+kind.toLowerCase()+" “"+name+"” in a new tab")}
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a.eph-lkp");if(!a)return;ev.stopPropagation();ev.preventDefault();
   var row=a.closest(".epd-row"),k=row&&row.querySelector(".epd-k")?row.querySelector(".epd-k").firstChild.textContent.trim():"",n=(a.querySelector(".t")||a).textContent.trim();lkOpen(k,n)},true);
@@ -17355,7 +17430,7 @@ if(!S.tlsubDef){S.tlsub="grey";S.tlsubDef=1}
 function lkDots(){try{var st={},gw={};(((ENT.device||{}).rows)||[]).forEach(function(x){if(!(x.n in st)){st[x.n]=x.st!==0;gw[x.n]=!!x.gw}});
   $$("a.eph-lkp,.eph-rtname").forEach(function(a){if(a.querySelector(".eph-lkdot"))return;var ic=a.querySelector(".mat-icon");if(!ic)return;
     var tr=a.closest("tr[data-rnode]"),row=a.closest(".epd-row"),k=row&&row.querySelector(".epd-k"),dev=(a.hasAttribute("data-pdev")&&S.ent==="deviceProfile")||(tr&&/^Device\|/.test(tr.getAttribute("data-rnode")||""))||(k&&/^(Gateway|Parent gateway)/.test(k.textContent.trim()));
-    if(!dev)return;var t=a.querySelector(".t")||a.querySelector("a.ep-link")||a,n=t.textContent.trim();if(!(n in st))return;
+    if(!dev)return;var t=a.querySelector(".t")||a.querySelector("a.ep-link")||a.querySelector(".eph-rtn")||a,n=t.textContent.trim();if(!(n in st))return;
     var d=document.createElement("i");d.className="eph-lkdot "+(st[n]?"on":"off");d.setAttribute("role","img");d.setAttribute("aria-label",st[n]?"Active":"Inactive");d.title=st[n]?"Active":"Inactive";ic.parentNode.insertBefore(d,ic.nextSibling);
     /* a gateway keeps its mark after the name, as in the list — a plain icon, no circle */
     if(gw[n]&&!a.querySelector(".eph-lkgw")){var g=document.createElement("span");g.className="ep-gwtag eph-lkgw";g.title="Gateway: other devices connect through it";g.setAttribute("aria-label","Gateway");g.innerHTML=mi("router");(t===a?a:t.parentNode).insertBefore(g,t===a?null:t.nextSibling)}})}catch(e){}}
@@ -18554,7 +18629,7 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
     "widget-add":{s:[tab("Latest telemetry"),rows(2),"#egDrawer .ep-selwid",600,'.ep-wm [data-wm="next"]','.ep-wm [data-wm="add"]']},
     "rel-add":{s:[tab("Relations"),"#egDrawer [data-reladd]"]},
     "check-conn":{s:['#egDrawer [data-act="Check connectivity"]']},"delete":{s:["#egDrawer .eph-delmore",".mat-mdc-menu-item.ep2-danger"]},"header-menu":{s:["#egDrawer .eph-delmore"]},
-    "dev-page":{b:{screen:"page"}},
+    "dev-page":{b:{screen:"page"}},"rule-chain":{b:{screen:"page"},s:[function(){rcOpen("Root Rule Chain")}]},
     "prof-list":{b:PROF},"prof-addmenu":{b:PROF,s:[".ep-addbtn"]},"prof-add":{b:PROF,s:add("Create new device profile")},
     "prof-panel":{b:PPAN},"prof-proc":{b:PPAN,s:[function(){var e=QA("#egDrawer .epd-sec").filter(function(x){return /Processing/.test((x.querySelector(".epd-sech,.epd-head,h3")||x).textContent.slice(0,40))})[0];if(e)e.scrollIntoView({block:"start"})}]}
   };
@@ -18775,12 +18850,19 @@ var dlgOpenDel=dlgOpen;dlgOpen=function(){var r=dlgOpenDel.apply(this,arguments)
 /* ===== 21.12 review: Details of a device — State comes first (above Device profile), Is gateway goes under the credentials,
    and the credentials row is named by its type ("Access token", "X.509", "MQTT Basic") instead of "Credentials" + the type as a
    line of the value. Done on the rendered rows, inside one block only (on the page State and Credentials live in their own card). ===== */
-function detOrder(){try{$$("#egDrawer .eph-crrow,#epPage .eph-crrow").forEach(function(cr){var sec=cr.parentElement;if(!sec||cr.closest(".editing:not(.eph-fedit)"))return;
-    var ed=!!cr.querySelector(".eph-ecred,.ep-credtg"),k=cr.querySelector(".epd-k"),sp=cr.querySelector(".eph-cnv>span"),tn=sp&&sp.firstChild;
-    if(!ed&&k&&tn&&tn.nodeType===3&&tn.textContent.trim()&&k.firstChild&&k.firstChild.nodeType===3&&/^Credentials/.test(k.firstChild.textContent)){k.firstChild.textContent=tn.textContent.trim();tn.textContent="";cr.classList.add("eph-crnamed")}
+function detOrder(){try{var anchors=$$("#egDrawer .eph-crrow,#epPage .eph-crrow");$$("#egDrawer .eph-ecred,#epPage .eph-ecred").forEach(function(e){var b=e.closest(".epd-sec.editing");if(b&&b.parentElement&&anchors.indexOf(b)<0)anchors.push(b)});
+  anchors.forEach(function(cr){var sec=cr.parentElement,view=cr.classList.contains("eph-crrow");if(!sec||(view&&cr.closest(".editing:not(.eph-fedit)")))return;(sec.classList.contains("editing")&&sec.parentElement?sec.parentElement:sec).classList.add("eph-detsec");
+    var ed=!view||!!cr.querySelector(".eph-ecred,.ep-credtg"),k=cr.querySelector(".epd-k"),sp=cr.querySelector(".eph-cnv>span"),tn=sp&&sp.firstChild,ty=sec.querySelector(":scope>.eph-crtype");
+    if(!ed&&k&&tn&&tn.nodeType===3&&tn.textContent.trim()&&k.firstChild&&k.firstChild.nodeType===3&&/^Credentials/.test(k.firstChild.textContent)){var name=tn.textContent.trim();
+      k.firstChild.textContent=name==="X.509"?"Certificate":name==="MQTT Basic"?"Credentials":name;tn.textContent="";cr.classList.add("eph-crnamed");cr.setAttribute("data-crt",name)}
+    if(!ed&&!ty&&cr.getAttribute("data-crt")){var name=cr.getAttribute("data-crt");
+      {cr.insertAdjacentHTML("beforebegin",'<div class="epd-row epd-hrow eph-crtype"><span class="epd-k">Credentials type</span><span class="epd-v"><span class="eph-cnv"><span>'+q(name)+'</span></span></span></div>');ty=cr.previousElementSibling}}
+    if(ed&&ty){ty.remove();ty=null}
+    if(ty)ty.classList.toggle("eph-fview",sec.classList.contains("editing"));
     var rows=[].slice.call(sec.children),lab=function(x){var kk=x.querySelector&&x.querySelector(":scope>.epd-k");return kk&&kk.firstChild?String(kk.firstChild.textContent||"").trim():""},
       prof=rows.filter(function(x){return lab(x)==="Device profile"})[0],gw=rows.filter(function(x){return lab(x)==="Is gateway"})[0],ow=rows.filter(function(x){return x.classList&&x.classList.contains("eph-owat")})[0],st=sec.querySelector(":scope>.eph-cnrow");
     if(st&&prof&&prof.previousElementSibling!==st)sec.insertBefore(st,prof);
+    if(ty&&cr.previousElementSibling!==ty)sec.insertBefore(ty,cr);
     if(gw&&cr.nextElementSibling!==gw)cr.insertAdjacentElement("afterend",gw);
     if(gw&&ow&&gw.nextElementSibling!==ow)gw.insertAdjacentElement("afterend",ow)})}catch(e){}}
 epStep(detOrder);
@@ -18825,6 +18907,83 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
   if(b.getAttribute("data-selm")==="cancel"){selCancel(fr2);return}
   if(b.disabled||!m)return;SELM=null;tdSel(fr2);var go=fr2.querySelector(m.act==="ai"?".ep-tdselbar .ep-selai":".ep-tdselbar .ep-selwid");if(go)go.click();else selCancel(fr2)},true);
 document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||!SELM||document.querySelector(".ep-dlg-bd")||(typeof MSEL!=="undefined"&&MSEL))return;var fr=document.querySelector(".eg-tdframe.ep-selm");if(!fr)return;ev.preventDefault();ev.stopPropagation();selCancel(fr)},true);
+
+
+/* ===== 21.12 review (3) ===== */
+/* Panel: Owner and Groups are rows of the general Details block — no separate Organization group. The (hidden) sub-header stays right
+   before its rows, so the block / field edit that walks from the header to its rows keeps working. */
+function orgMerge(){try{var dr=document.getElementById("egDrawer");if(!dr)return;
+  var txt=function(h){return ((h.querySelector("span")||h).textContent||"").trim()};
+  var hd=[].filter.call(dr.querySelectorAll(".epd-sech"),function(h){return /^(General details|Details)/.test(txt(h))})[0],det=hd&&hd.parentElement;if(!det)return;
+  [].filter.call(dr.querySelectorAll(".eph-dsub"),function(d){return /^Organization/.test(txt(d))}).forEach(function(d){
+    var grp=[d],n=d.nextElementSibling;while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){grp.push(n);n=n.nextElementSibling}
+    var first=[].filter.call(det.children,function(c){return c.classList.contains("eph-dsub")})[0];
+    if(first!==d){grp.forEach(function(x){if(first)det.insertBefore(x,first);else det.appendChild(x)})}
+    d.classList.add("eph-orghide");det.classList.add("eph-detsec");
+    grp.forEach(function(x){if(x.classList.contains("epd-row"))x.classList.toggle("eph-orgrow",S.racth!=="head"&&!!d.querySelector("[data-dblk]"))})})}catch(e){}}
+epStep(orgMerge);
+/* "By sections" edit: Details › Edit covers the general fields; Owner and Groups keep their own pencil, which opens their block edit */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eph-orgrow .eph-fpen");if(!b||S.racth==="head")return;ev.preventDefault();ev.stopPropagation();
+  var e=document.querySelector('#egDrawer .eph-orghide [data-dblk]');if(e)e.click()},true);
+
+/* Page: every group of the side column is its own section built the same way (Details · Organization · Processing · Firmware & software) —
+   Organization was a sub-block inside the Details section. */
+function sideGroups(){try{var sd=document.querySelector("#epPage .eph-side");if(!sd)return;var p2=sd.querySelector(".eph-p2side");
+  [].slice.call(sd.querySelectorAll(".eph-dsecs:not(.eph-dvw)>.epd-sec>.eph-dsub")).forEach(function(d){var outer=d.parentElement.parentElement,grp=[d],n=d.nextElementSibling;
+    while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){grp.push(n);n=n.nextElementSibling}
+    var w=document.createElement("div"),inr=document.createElement("div");w.className="epd-sec eph-dsecs eph-pcard eph-dvw eph-sgrp";inr.className="epd-sec";w.appendChild(inr);grp.forEach(function(x){inr.appendChild(x)});
+    var at=outer;while(at.nextElementSibling&&at.nextElementSibling.classList.contains("eph-sgrp"))at=at.nextElementSibling;at.insertAdjacentElement("afterend",w)});
+  if(p2){var ws=[].filter.call(sd.querySelectorAll(".eph-sgrp"),function(w){return w.parentElement!==p2});for(var i=ws.length-1;i>=0;i--)p2.insertBefore(ws[i],p2.firstChild)}}catch(e){}}
+epStep(sideGroups);
+/* a group that has a title but no rows is not shown (assets had an empty "Processing") */
+function emptyGroups(){try{$$("#egDrawer .eph-dsub,#epPage .eph-dsub").forEach(function(d){var n=d.nextElementSibling,emp=!n||n.classList.contains("eph-dsub")||n.classList.contains("epd-sech");
+  d.classList.toggle("eph-emptygrp",emp);var w=d.closest(".eph-sgrp");if(w)w.classList.toggle("eph-emptygrp",emp)})}catch(e){}}
+epStep(emptyGroups);
+
+/* Rule chain page: opens from a rule chain link (device → Processing, profile → Default rule chain). A static mock of the platform rule chain
+   editor, taken from the Edge prototype (30.11). The chain is the tenant's Root Rule Chain as it is on thingsboard.cloud (checked 21.12):
+   node names, types, colours, positions, link labels and the node library groups. */
+var RCP=null;
+function rcNode(c,ic,k,n,x,y,inp){return '<div class="rcn '+c+'"'+(x!=null?' style="left:'+x+'px;top:'+y+'px"':'')+'>'+(inp?'':'<i class="p l"></i>')+mi(ic)+'<div class="tx"><span class="k">'+k+'</span>'+(n?'<span class="n">'+n+'</span>':'')+'</div><i class="p r"></i></div>'}
+function rcCanvas(){var N=[["in","inp","input","Input","",50,150],["mtf","flt","filter_list","message type filter","Post attributes or RPC request",319,109],["dup","trn","call_split","duplicate to group","Duplicate To Group Entities",627,108],
+    ["etf","flt","filter_list","entity type filter","Is Entity Group",255,301],["mts","flt","filter_list","message type switch","Message Type Switch",566,302],
+    ["sa","act","file_upload","save attributes","Save Attributes",1000,167],["sts","act","file_upload","save time series","Save Timeseries",999,271],
+    ["lr","act","menu","log","Log RPC from Device",1000,381],["lo","act","menu","log","Log Other",1000,494],["rpc","act","call_made","rpc call request","RPC Call Request",1000,583]],
+    E=[["in","etf",""],["etf","mtf","True"],["etf","mts","False"],["mtf","dup","True"],["mtf","mts","False"],["dup","mts","Success"],["mts","sa","Post attributes"],["mts","sts","Post telemetry"],
+      ["mts","lr","RPC Request from Device"],["mts","lo","Other"],["mts","rpc","RPC Request to Device"]],W=172,H=44,P={},paths="",labs="";
+  N.forEach(function(n){n[5]=Math.round(n[5]*.86);P[n[0]]=n});
+  E.forEach(function(e){var a=P[e[0]],b=P[e[1]],back=b[5]<a[5]+W,x1=a[5]+W+6,y1=a[6]+H/2,x2=b[5]-8,y2=b[6]+H/2,d=Math.max(50,Math.abs(x2-x1)/2),c1x=x1+d,c2x=x2-d;
+    paths+='<path d="M'+x1+','+y1+' C'+c1x+','+y1+' '+c2x+','+y2+' '+x2+','+y2+'" fill="none" stroke="#8c8c8c" stroke-width="2" marker-end="url(#epRcArr)"/>';
+    if(e[2]){var mx=.125*x1+.375*c1x+.375*c2x+.125*x2,my=.5*y1+.5*y2;labs+='<span class="rclab" style="left:'+mx.toFixed(0)+'px;top:'+my.toFixed(0)+'px">'+e[2]+'</span>'}});
+  return '<div class="rcin"><svg width="1240" height="700"><defs><marker id="epRcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c8c8c"/></marker></defs>'+paths+'</svg>'+
+    N.map(function(n){return rcNode(n[1],n[2],n[3],n[4],n[5],n[6],n[0]==="in")}).join("")+labs+'</div>'}
+function rcPalette(){var G=[["Filter","filter_list","flt",["alarm status filter","asset profile switch","check fields presence","check relation presence","device profile switch","entity type filter","entity type switch","gps geofencing filter","message type filter","message type switch","script","switch"]],
+    ["Enrichment","playlist_add","enr",["calculate delta","customer attributes","customer details","fetch device credentials","originator attributes","originator fields","originator telemetry","related device attributes","related entity data","tenant attributes","tenant details"]],
+    ["Transformation","transform","trn",["change originator","copy key-value pairs","deduplication","delete key-value pairs","duplicate to group","duplicate to group by name","duplicate to related","json path","rename keys","script","split array msg","to email"]],
+    ["Action","flash_on","act",["add to group","calculated fields and alarm rules","change owner","clear alarm","copy to view","create alarm","create relation","delay (deprecated)","delete attributes","delete relation","device profile (deprecated)","device state","generate dashboard report","generate report","generator","gps geofencing events","integration downlink","log","math function","message count","push to edge","remove from group","rest call reply","rpc call reply","rpc call request","save attributes","save time series","save to custom table","synchronization end","synchronization start"]],
+    ["Analytics","timeline","ana",["aggregate latest","aggregate latest (deprecated)","aggregate stream","alarms count","alarms count (deprecated)"]],
+    ["External","cloud_upload","ext",["AI request","aws lambda","aws sns","aws sqs","azure iot hub","gcp pubsub","kafka","mqtt","rabbitmq","rest api call","send email","send notification","send sms","send to slack","twilio sms","twilio voice"]],
+    ["Flow","settings_ethernet","flw",["acknowledge","checkpoint","output","rule chain"]]];
+  return G.map(function(g){return '<div class="rcgrp">'+mi(g[1])+'<span>'+g[0]+'</span><span class="sp"></span><span class="chev">'+mi("expand_less")+'</span></div><div class="rcitems">'+g[3].map(function(t){return rcNode(g[2],g[1],t,"")}).join("")+'</div>'}).join("")}
+function rcCtx(){return [S.ent,S.row,S.screen].join("|")}
+function rcClose(){var o=document.getElementById("epRC");if(o)o.remove();var m=document.querySelector(".tb-main");if(m)m.classList.remove("ep-rcopen");RCP=null}
+function rcOpen(name){rcClose();var m=document.querySelector(".tb-main");if(!m)return;var r=rec()||{},from=r.n||(E().name||"entity"),ttl=q(name)+(name==="Root Rule Chain"?" (Root)":"");
+  var ib=function(ic,t,x){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-unthemed"'+(x||"")+' title="'+t+'">'+mi(ic)+'</button>'};
+  var o=document.createElement("div");o.id="epRC";o.className="ep-rcpage";
+  o.innerHTML='<mat-toolbar class="mat-toolbar tb-main-toolbar mat-toolbar-single-row mat-tb-primary tb-bottom-border"><div class="mat-toolbar-tools">'+ib("arrow_back","Back to "+q(from)," data-rcx")+
+      '<span class="eph-entic eph-pentic">'+mi("settings_ethernet")+'</span><div class="tb-breadcrumb flex flex-col"><h1 class="tb-page-title ep-rct">'+ttl+'</h1></div>'+
+      '<span class="flex-1"></span>'+ib("fullscreen","Fullscreen")+ib("notifications_none","Notifications")+'</div></mat-toolbar>'+
+    '<div class="eg-rcp"><div class="rcpal"><div class="rcsel">'+mi("settings_ethernet")+'<span class="nm">'+q(name)+'</span>'+mi("arrow_drop_down")+'</div><label class="rcsrch">'+mi("search")+'<input placeholder="Search nodes" aria-label="Search nodes"></label><div class="rclist">'+rcPalette()+'</div><span class="rccol">'+mi("chevron_left")+'</span></div>'+
+      '<div class="rcwrap"><div class="rccv">'+rcCanvas()+'</div><div class="rcfab tr">'+['sticky_note_2|Notes','history|Version control','fullscreen|Fullscreen'].map(function(x){x=x.split("|");return '<button title="'+x[1]+'">'+mi(x[0])+'</button>'}).join("")+'</div>'+
+      '<div class="rcfab br">'+['bug_report|Debug','done|Apply changes','close|Decline changes'].map(function(x){x=x.split("|");return '<button title="'+x[1]+'" disabled>'+mi(x[0])+'</button>'}).join("")+'</div></div></div>';
+  m.classList.add("ep-rcopen");m.appendChild(o);RCP={name:name,ctx:rcCtx()}}
+window.epRcOpen=rcOpen;
+(function(){var sh=show;show=function(){var x=sh.apply(this,arguments);try{if(RCP&&RCP.ctx!==rcCtx())rcClose()}catch(e){}return x}})();
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!RCP)return;
+  if(t.closest("#epRC [data-rcx]")){ev.preventDefault();ev.stopPropagation();rcClose();return}
+  var g=t.closest("#epRC .rcgrp");if(g){ev.stopPropagation();g.classList.toggle("closed");return}
+  if(t.closest("#epRC")&&t.closest("button,.rcsel,.rccol,a")){ev.preventDefault();ev.stopPropagation()}},true);
+window.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&RCP&&!document.querySelector(".ep-dlg-bd,.ep-menu,.ep-mselp")){rcClose()}},true);
 
 
 /* ================================================================

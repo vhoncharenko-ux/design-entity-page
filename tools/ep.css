@@ -4888,3 +4888,77 @@ html body .tb-root.tb-root.tb-root .ep-tdselbar .mdc-button.ep-selm-ok{backgroun
 html body .tb-root.tb-root.tb-root .ep-tdselbar .mdc-button.ep-selm-ok .mdc-button__label{color:#00695c!important}
 html body .tb-root.tb-root.tb-root .ep-tdselbar .mdc-button.ep-selm-ok[disabled]{background:rgba(255,255,255,.3)!important;cursor:default}
 html body .tb-root.tb-root.tb-root .ep-tdselbar .mdc-button.ep-selm-ok[disabled] .mdc-button__label{color:rgba(255,255,255,.75)!important}
+
+/* ===== 21.12 review (3) ===== */
+/* Details: a little air under the last row of the block */
+html body .tb-root :is(#egDrawer,#epPage) .epd-sec.eph-detsec{padding-bottom:8px!important}
+/* inline edit: the row in edit keeps 8px on the right */
+html body .tb-root :is(#egDrawer,#epPage) .eph-fedit .epd-row:has(>.epd-v>.eph-facts){padding-right:8px!important}
+/* credentials in edit: every field is its own line with the label in the key column (Credentials type, Client ID, User Name, Password…) */
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred{display:grid!important;grid-template-columns:200px minmax(0,1fr) auto;column-gap:16px;row-gap:10px;align-items:center;padding:10px 8px 10px 20px!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred>.epd-k{display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred>.epd-v,html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-ecol,html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-efield{display:contents!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-elab{grid-column:1;margin:0!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important;letter-spacing:normal!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred :is(.ep-credtg,.eph-erow,.eph-eerr,.eph-ehint){grid-column:2;margin-top:0!important;margin-bottom:0!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .ep-credtg{justify-self:start}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-erow:has(textarea){align-self:stretch}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-eerr:empty{display:none}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row.eph-ecred .eph-facts{grid-column:3;grid-row:1;align-self:center}
+/* relation tables: names are plain text, the whole row opens the entity */
+html body .tb-root .eph-rtbl tbody tr[data-rnode]{cursor:pointer}
+html body .tb-root .eph-rtbl .eph-rtn{color:rgba(0,0,0,.87)}
+/* relation tables: no pill around the entity name */
+html body .tb-root.ep-lkpill .eph-rtbl .eph-rtname{border:0!important;padding:0!important;height:auto!important;background:none!important;border-radius:0!important;gap:8px}
+html body .tb-root.ep-lkpill .eph-rtbl .eph-rtname:hover>*{color:inherit!important}
+html body .tb-root .eph-rtbl tbody tr[data-rnode]:hover{background:rgba(0,0,0,.04)}
+/* panel: Organization rows are part of Details; groups in the lower block get the same 8px under their last row */
+html body .tb-root #egDrawer .eph-dsub.eph-orghide{display:none!important}
+html body .tb-root #egDrawer .eph-dsecs2>.epd-sec>:is(.epd-row,.epd-sec):has(+.eph-dsub:not(.eph-orghide)){margin-bottom:8px}
+html body .tb-root #egDrawer .eph-dsecs2{padding-bottom:8px!important}
+/* page side column: four sections built the same way, each with 12px under its last row */
+html body .tb-root #epPage .eph-side .eph-dsecs>.epd-sec{padding-bottom:12px!important}
+html body .tb-root #epPage .eph-side .eph-sgrp>.epd-sec>.eph-dsub{border-top:0!important;padding:16px 16px 6px 20px!important;min-height:50px;height:auto!important;box-sizing:border-box;align-items:center}
+html body .tb-root #epPage .eph-side .eph-sgrp>.epd-sec>.eph-dsub .epd-edit{height:28px!important;padding:0 12px!important;margin:0!important}
+/* ===== rule chain page (static mock of the platform editor; styles from the Edge prototype, sizes as on the platform) ===== */
+.tb-main.ep-rcopen{position:relative}
+.ep-rcpage{position:absolute;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;min-height:0}
+.ep-rcpage>mat-toolbar{flex:none}
+.ep-rcpage .eg-rcp{flex:1;min-height:0;display:flex;flex-direction:row;overflow:hidden;background:#fff}
+.eg-rcp .rcpal{flex:0 0 250px;width:250px;border-right:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;min-height:0;background:#fff;position:relative}
+.eg-rcp .rcsel{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-bottom:1px solid rgba(0,0,0,.12);font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;flex:none}
+.eg-rcp .rcsel .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eg-rcp .rcsel .mat-icon{color:rgba(0,0,0,.6)}
+.eg-rcp .rcsrch{display:flex;align-items:center;gap:12px;margin:0 16px;height:48px;border-bottom:1px solid rgba(0,0,0,.42);font:400 14px Roboto,sans-serif;color:rgba(0,0,0,.6);flex:none}
+.eg-rcp .rcsrch input{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0}
+.eg-rcp .rclist{flex:1;overflow:auto;min-height:0;padding-bottom:16px}
+.eg-rcp .rcgrp{display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;background:rgba(0,0,0,.04);font:500 14px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;user-select:none;margin-top:8px}
+.eg-rcp .rcgrp .sp{flex:1}
+.eg-rcp .rcgrp.closed .chev{transform:rotate(180deg)}
+.eg-rcp .rcgrp.closed+.rcitems{display:none}
+.eg-rcp .rcitems{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 4px}
+.eg-rcp .rcitems .rcn{position:relative}
+.eg-rcp .rccol{position:absolute;right:-14px;top:50%;width:14px;height:56px;margin-top:-28px;border-radius:0 14px 14px 0;background:#fff;box-shadow:2px 0 4px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.6);z-index:2}
+.eg-rcp .rccol .mat-icon{font-size:16px;width:16px;height:16px}
+.eg-rcp .rcwrap{flex:1;min-width:0;position:relative;display:flex}
+.eg-rcp .rccv{flex:1;min-width:0;position:relative;overflow:auto;background-color:#fafafa;background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);background-size:16px 16px}
+.eg-rcp .rcin{position:relative;width:1240px;height:700px}
+.eg-rcp .rcin svg{position:absolute;inset:0;overflow:visible}
+.eg-rcp .rcn{position:absolute;width:172px;height:44px;box-sizing:border-box;border:1px solid #777;border-radius:5px;display:flex;align-items:center;gap:6px;padding:0 10px 0 8px;font:400 12px/15px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:default}
+.eg-rcp .rcn .mat-icon{font-size:18px;width:18px;height:18px;line-height:18px;flex:none;color:rgba(0,0,0,.87)}
+.eg-rcp .rcn .tx{min-width:0;display:flex;flex-direction:column}
+.eg-rcp .rcn .k,.eg-rcp .rcn .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eg-rcp .rcn .n{font-weight:500}
+.eg-rcp .rcn.flt{background:#f1e861}.eg-rcp .rcn.enr{background:#cdf14e}.eg-rcp .rcn.trn{background:#79cef1}.eg-rcp .rcn.act{background:#f1928f}.eg-rcp .rcn.inp{background:#a3eaa9}.eg-rcp .rcn.ext{background:#fbc766}.eg-rcp .rcn.flw{background:#d6c4f1}.eg-rcp .rcn.ana{background:#31d2cc}
+.eg-rcp .rcn i.p{position:absolute;top:50%;width:10px;height:10px;margin-top:-6px;border-radius:50%;background:#ddd;border:1px solid #777}
+.eg-rcp .rcn i.p.l{left:-7px}.eg-rcp .rcn i.p.r{right:-7px}
+.eg-rcp .rclab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #0d3c87;border-radius:10px;padding:0 6px;font:500 11px/16px Roboto,sans-serif;color:#0d3c87;white-space:nowrap}
+.eg-rcp .rcfab{position:absolute;display:flex;gap:12px;z-index:3}
+.eg-rcp .rcfab.tr{top:12px;right:16px}.eg-rcp .rcfab.br{bottom:16px;right:16px}
+.eg-rcp .rcfab button{width:44px;height:44px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.eg-rcp .rcfab.tr button{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);color:rgba(0,0,0,.76)}
+.eg-rcp .rcfab.br button{background:rgba(0,0,0,.12);color:rgba(0,0,0,.38);cursor:default}
+html body .tb-root #egDrawer .epd-row.eph-orgrow>.epd-v>.eph-fpen{display:inline-flex!important}
+html body .tb-root .ep-rcpage .tb-main-toolbar .ep-rct{margin:0!important;font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px;color:rgba(0,0,0,.87)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .tb-root #epPage .eph-side{padding-bottom:0!important}
+html body .tb-root .eph-emptygrp{display:none!important}
+html body .tb-root #epPage .eph-side>.eph-sgrp{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
