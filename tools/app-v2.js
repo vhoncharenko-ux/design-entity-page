@@ -4921,3 +4921,51 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
 var tokSetMq=tokSet;tokSet=function(t,on){tokSetMq(t,on);try{if(t.closest(".eph-mqpw")){var b=t.querySelector(".eph-tokeye"),tt=on?"Hide password":"Show password";if(b){b.title=tt;b.setAttribute("aria-label",tt)}}}catch(e){}};
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-copymqtt]");if(!b)return;ev.stopPropagation();ev.preventDefault();var m=mqc(rec()),o={};if(m.c)o.clientId=m.c;if(m.u)o.userName=m.u;if(m.p)o.password=m.p;
   try{var pr=navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(o).replace(/"([^"]+)":/g,"$1:"));if(pr&&pr.catch)pr.catch(function(){})}catch(e){}dlgToast("Device MQTT authentication has been copied to clipboard")},true);
+
+/* ===== 21.12 review (12) ===== */
+/* Access token mask as the AI block's (ai-hand-over.component.ts, masked()): first 4 + 8 bullets + last 4; a password shows bullets only */
+function tokMaskFmt(){try{$$("#egDrawer .eph-tok,#epPage .eph-tok").forEach(function(t){var c=t.querySelector("code"),m=t.querySelector(".eph-tokm");if(!c||!m)return;var v=c.textContent.trim(),pw=!!t.closest(".eph-mqpw"),
+    s=pw?"••••••••":(v.length>8?v.slice(0,4)+"••••••••"+v.slice(-4):"••••••••");if(m.textContent!==s)m.textContent=s})}catch(e){}}
+epStep(tokMaskFmt);
+/* Entity icon in the header: the AI block's icon and palette for the kind (ai-action.models.ts, ENTITY_KINDS: DEVICE memory, GATEWAY lan; palette "device") */
+function entIcon(){try{var dev=S.ent==="device",r=dev?rec():null,ic=dev?(r&&r.gw?"lan":"memory"):"";$$("#egDrawer .eph-entic,#epPage .eph-entic,.tb-main .eph-pentic").forEach(function(e){if(e.closest("#epRC"))return;
+    if(!e.classList.contains("eph-entpal"))e.classList.add("eph-entpal");var m=e.querySelector(".mat-icon");if(ic&&m&&!m.firstElementChild&&m.textContent.trim()!==ic)m.textContent=ic})}catch(e){}}
+epStep(entIcon);
+/* Details: an icon in front of every field label. Drawn by CSS from data-ki, so the label's own text node stays first. */
+var KICON={"State":"sensors","Device profile":"developer_board","Asset profile":"developer_board","Credentials type":"security","Access token":"vpn_key","Certificate":"verified_user","Client ID":"fingerprint","User name":"person","Password":"password",
+  "Is gateway":"lan","Overwrite activity time for connected device":"update","Owner":"domain","Groups":"folder","Customer":"supervisor_account","Rule chain":"settings_ethernet","Queue":"low_priority","Label":"label","Description":"notes","Created":"schedule",
+  "Assigned firmware":"system_update_alt","Assigned software":"apps","Reported firmware":"memory","Reported software":"apps","Edge":"router","Name":"badge","Type":"category","Profile type":"category","Transport type":"swap_horiz","Devices":"memory","Credentials":"security","Edge rule chain":"settings_ethernet","Mobile dashboard":"smartphone","Default dashboard":"dashboard"};
+function keyIcons(){try{$$("#egDrawer .epd-row>.epd-k,#epPage .epd-row>.epd-k").forEach(function(k){var n=k.firstChild,t=n&&n.nodeType===3?n.textContent.trim():(k.textContent||"").trim().replace(/\s*\*$/,""),ic=KICON[t]||KICON[t.replace(/\s*\*$/,"")]||"";
+    if((k.getAttribute("data-ki")||"")!==ic){if(ic)k.setAttribute("data-ki",ic);else k.removeAttribute("data-ki")}})}catch(e){}}
+epStep(keyIcons);
+/* Time column: one width in every table of the page (as in Attributes) */
+function timeCols(){try{$$("#egDrawer table thead th,#epPage table thead th").forEach(function(th){if(/^(Last update time|Created time|Event time|Timestamp|Time|Start time|Updated time)$/.test(th.textContent.trim())&&!th.classList.contains("eph-tcol"))th.classList.add("eph-tcol")})}catch(e){}}
+epStep(timeCols);
+
+/* New widget, step 2: existing dashboards are a table with radio buttons; "Create new dashboard" is the first choice, above it */
+var NWDASH=[["Smart home overview","2026-11-12 09:41:07"],["Energy monitoring","2026-10-28 14:05:52"],["Cold chain","2026-10-03 11:17:30"],["Office air quality","2026-09-19 16:48:11"],["Fleet tracking","2026-08-30 08:22:45"],["Water metering","2026-07-14 13:09:26"]];
+var dlgNW1=dlgNW;dlgNW=function(){var d=GD.nw;if(!d||!S.wm||d.step!==2)return dlgNW1.apply(this,arguments);
+  var keys=S.wm.keys||[],L=WMW[S.wbundle]||[],w=L[Math.max(0,Math.min(L.length-1,S.wm.i||0))]||"";if(d.dm===undefined){d.dm="ex";d.dsel="";d.dnew="";d.dq="";d.dopen=false}
+  var qq=(d.dq||"").toLowerCase(),rows=NWDASH.filter(function(x){return x[0].toLowerCase().indexOf(qq)>=0});
+  var body='<div class="ep-nwsum">'+mi("widgets")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
+    '<label class="ep-nwnew'+(d.dm==="new"?" on":"")+'"><input type="radio" name="nwd" data-nwd="new"'+(d.dm==="new"?" checked":"")+'><span class="t">Create new dashboard</span><input class="epd-in" data-nwdnew placeholder="New dashboard title" data-ph="2" value="'+q(d.dnew||"")+'" aria-label="New dashboard title"></label>'+
+    '<div class="ep-nwdh"><span class="t">Existing dashboards</span><label class="eg-search ep-nwds">'+mi("search")+'<input type="text" data-nwdq placeholder="Search dashboards" data-ph="2" value="'+q(d.dq||"")+'" aria-label="Search dashboards"></label></div>'+
+    '<div class="ep-nwdt" role="radiogroup" aria-label="Existing dashboards"><div class="ep-nwdr h"><span></span><span>Title</span><span>Created time</span></div>'+
+    (rows.length?rows.map(function(x){var on=d.dm==="ex"&&d.dsel===x[0];return '<label class="ep-nwdr'+(on?" on":"")+'"><span><input type="radio" name="nwd" data-nwd="ex" value="'+q(x[0])+'"'+(on?" checked":"")+'></span><span class="n">'+q(x[0])+'</span><span class="c">'+x[1]+'</span></label>'}).join(""):'<div class="ep-nwde">No dashboards found</div>')+'</div>'+
+    '<label class="ep-awdc"><input type="checkbox" data-nwdopen'+(d.dopen?" checked":"")+'> Open dashboard</label>';
+  var ok=d.dm==="new"?!!(d.dnew||"").trim():!!d.dsel;
+  var foot=dlgBtn("Back","nwback")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Add","nwadd",1,!ok);
+  nwAcClose();dlgOpen("New widget",body,foot,"ep-dlg-nw ep-dlg-nw2 ep-dlg-nwd")};
+function nwdSync(){var d=GD.nw,dl=$(".ep-dlg-nwd");if(!d||!dl)return;var ok=d.dm==="new"?!!(d.dnew||"").trim():!!d.dsel,b=dl.querySelector('[data-dlg="nwadd"]');if(b)b.disabled=!ok;
+  var nl=dl.querySelector(".ep-nwnew");if(nl)nl.classList.toggle("on",d.dm==="new");var nr=dl.querySelector('[data-nwd="new"]');if(nr)nr.checked=d.dm==="new";
+  [].forEach.call(dl.querySelectorAll("label.ep-nwdr"),function(l){var i=l.querySelector("input"),on=d.dm==="ex"&&i&&i.value===d.dsel;l.classList.toggle("on",on);if(i)i.checked=on})}
+document.addEventListener("change",function(ev){var t=ev.target,d=GD.nw;if(!d||!t.closest||!t.closest(".ep-dlg-nwd"))return;
+  if(t.matches('[data-nwd="new"]')){d.dm="new";nwdSync();var i=$(".ep-dlg-nwd [data-nwdnew]");if(i)try{i.focus()}catch(e){}}
+  else if(t.matches('[data-nwd="ex"]')){d.dm="ex";d.dsel=t.value;nwdSync()}
+  else if(t.matches("[data-nwdopen]"))d.dopen=t.checked},true);
+document.addEventListener("input",function(ev){var t=ev.target,d=GD.nw;if(!d||!t.closest||!t.closest(".ep-dlg-nwd"))return;
+  if(t.matches("[data-nwdnew]")){d.dnew=t.value;d.dm="new";nwdSync()}
+  else if(t.matches("[data-nwdq]")){d.dq=t.value;var p=t.selectionStart;dlgNW();var i=$(".ep-dlg-nwd [data-nwdq]");if(i)try{i.focus();i.setSelectionRange(p,p)}catch(e){}}},true);
+document.addEventListener("focusin",function(ev){var t=ev.target,d=GD.nw;if(d&&t.matches&&t.matches(".ep-dlg-nwd [data-nwdnew]")&&d.dm!=="new"){d.dm="new";nwdSync()}},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-nwd [data-dlg="nwadd"]'),d=GD.nw;if(!b||!d)return;ev.preventDefault();ev.stopPropagation();if(b.disabled)return;
+  var n=d.dm==="new"?(d.dnew||"").trim():d.dsel,op=d.dopen;GD.nw=null;S.wm=null;save();dlgClose();dlgToast((d.dm==="new"?"Dashboard “"+n+"” created, widget added":"Widget added to dashboard “"+n+"”")+(op?" — opening the dashboard":""))},true);

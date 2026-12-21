@@ -5358,3 +5358,116 @@ html body .tb-root :is(#egDrawer,#epPage) .eph-crtype .eph-cnv>span{display:inli
 /* severity mark keeps its 12px size wherever the chip sits (the timeline's svg rules stretched it) */
 html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark{display:inline-block!important;width:12px!important;height:12px!important;flex:none;position:static!important}
 html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark svg{display:block!important;width:12px!important;height:12px!important;position:static!important;inset:auto!important;transform:none!important}
+
+/* ===== 21.12 review (12): controls as the AI block / Uplink kit ===== */
+/* One spec on the entity page, taken from the kit (components.css, ai-theme.scss .k-actions, _ai-icon-button.scss):
+   control height 32 (--chat-control); a button with text is outlined: surface, 1px --k-stroke, ink .76, 500 14/20, 18px icon;
+   filled = --ai-deep; icon button 32x32, radius 8, 20px icon, ink .54. */
+.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_){align-items:center!important;justify-content:center!important;height:32px!important;min-height:32px!important;width:auto!important;min-width:0!important;padding:0 12px!important;gap:6px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:4px!important;background:#fff!important;box-shadow:none!important;flex:none;white-space:nowrap;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:rgba(0,0,0,.76)!important;cursor:pointer}
+.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):not(#_):not(#_):has(.mat-icon){padding:0 12px 0 8px!important}
+.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important;color:rgba(0,0,0,.87)!important}
+.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_) .mdc-button__label{display:inline!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:inherit!important}
+.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important;color:rgba(0,0,0,.6)!important}
+.tb-root :is(#egDrawer,#epPage) .eph-copyid.done:not(#_):not(#_){color:#00695c!important}
+/* filled */
+.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 16px!important;border:0!important;border-radius:4px!important;background:#033633!important;box-shadow:none!important}
+.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_) .mdc-button__label{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:#fff!important}
+.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_):is(:hover,:focus-visible):not([disabled]){background:#23504e!important}
+.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_)[disabled]{background:rgba(0,0,0,.12)!important;cursor:default}
+.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_)[disabled] .mdc-button__label{color:rgba(0,0,0,.38)!important}
+/* icon buttons of the header and the toolbars */
+.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_),.tb-root :is(#egDrawer,#epPage) .ep-tdselbar .mdc-button.ep-selbtn:not(.ep-seltx):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important;color:rgba(0,0,0,.54)!important}
+.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:inherit!important}
+.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.87)!important}
+/* small icon buttons inside rows (edit, copy, show, row menu, chart): 24px, the same ink */
+.tb-root :is(#egDrawer,#epPage) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_){border-radius:6px!important;color:rgba(0,0,0,.54)!important}
+.tb-root :is(#egDrawer,#epPage) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){color:inherit!important}
+.tb-root :is(#egDrawer,#epPage) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){color:rgba(0,0,0,.87)!important}
+/* search, switches, tab pills: 32 */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead :is(.eg-tdsearch,.eg-tdsel){height:32px!important;min-height:32px!important;padding:0 10px!important;border-color:rgba(0,0,0,.2)!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead .eg-tdsearch input{font:400 14px/20px Roboto,sans-serif!important}
+html body .tb-root :is(#egDrawer,#epPage) .tb-toggle-header{height:32px!important;min-height:32px!important;padding:3px!important}
+html body .tb-root :is(#egDrawer,#epPage) .tb-toggle-header .tb-toggle{height:26px!important;min-height:26px!important;padding:0 12px!important;line-height:26px!important}
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a{height:32px!important;min-height:32px!important;padding:0 14px!important}
+
+/* ===== checkbox: one style everywhere (16px, 1.5px ink .54, radius 3; checked = --ai-deep with a white check) ===== */
+html body input[type=checkbox]:not(.mdc-checkbox__native-control){-webkit-appearance:none!important;appearance:none!important;width:16px!important;height:16px!important;min-width:16px;flex:none;margin:0;padding:0;box-sizing:border-box;border:1.5px solid rgba(0,0,0,.54)!important;border-radius:3px!important;background:#fff center/12px 12px no-repeat!important;cursor:pointer;vertical-align:middle;transition:background-color .1s,border-color .1s;outline-offset:1px}
+html body input[type=checkbox]:not(.mdc-checkbox__native-control):hover{border-color:rgba(0,0,0,.87)!important}
+html body input[type=checkbox]:not(.mdc-checkbox__native-control):checked{background-color:#033633!important;border-color:#033633!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5.2' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+html body input[type=checkbox]:not(.mdc-checkbox__native-control):indeterminate{background-color:#033633!important;border-color:#033633!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' stroke='%23fff' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E")!important}
+html body input[type=checkbox]:not(.mdc-checkbox__native-control):disabled{opacity:.38;cursor:default}
+html body input[type=checkbox]:not(.mdc-checkbox__native-control):focus-visible{outline:2px solid #00897b}
+/* Material checkbox (lists) */
+html body .mat-mdc-checkbox .mdc-checkbox__background{width:16px!important;height:16px!important;margin:1px!important;box-sizing:border-box!important;border:1.5px solid rgba(0,0,0,.54)!important;border-radius:3px!important;background-color:#fff!important}
+html body .mat-mdc-checkbox .mdc-checkbox__native-control:is(:checked,:indeterminate)~.mdc-checkbox__background{background-color:#033633!important;border-color:#033633!important}
+html body .mat-mdc-checkbox .mdc-checkbox__checkmark{inset:1px!important;width:auto!important;height:auto!important}
+html body .mat-mdc-checkbox .mdc-checkbox__checkmark-path{stroke:#fff!important;stroke-width:3px!important}
+html body .mat-mdc-checkbox:hover .mdc-checkbox__native-control:not(:checked):not(:indeterminate)~.mdc-checkbox__background{border-color:rgba(0,0,0,.87)!important}
+/* table checkbox of the tabs */
+html body .tb-root .eg-tdbox{width:16px!important;height:16px!important;box-sizing:border-box!important;border:1.5px solid rgba(0,0,0,.54)!important;border-radius:3px!important;background:#fff center/12px 12px no-repeat!important}
+html body .tb-root .eg-tdbox::before,html body .tb-root .eg-tdbox::after{content:none!important;display:none!important}
+html body .tb-root :is(td,th).eg-tdcb:hover .eg-tdbox:not(.on):not(.ind){border-color:rgba(0,0,0,.87)!important}
+html body .tb-root .eg-tdbox.on{background-color:#033633!important;border-color:#033633!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5.2' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+html body .tb-root .eg-tdbox.ind{background-color:#033633!important;border-color:#033633!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' stroke='%23fff' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E")!important}
+
+/* ===== inline edit: no rounding anywhere; the footer's buttons end where the field ends ===== */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit,html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>:is(.epd-row,.epd-sfoot){border-radius:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-fedit>.epd-sfoot.eph-ffoot{padding-right:20px!important}
+
+/* ===== facts strip: larger radius, values in medium ===== */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc{border-radius:12px!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc .eph-fchip,html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc .eph-fchip a{font-weight:500!important}
+
+/* ===== header entity icon: the AI block's "device" palette ===== */
+html body .tb-root .eph-entic.eph-entpal{background:#e9efff!important}
+html body .tb-root .eph-entic.eph-entpal :is(.mat-icon,.material-icons){color:#535eb8!important}
+
+/* ===== severity chip: the mark takes the text's colour; text as the other cells ===== */
+html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark{color:inherit!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root .eg-tdtbl .eg-tdchip.eph-sev.k-sev{font:400 13px/18px Roboto,sans-serif!important}
+
+/* ===== time column ===== */
+html body .tb-root :is(#egDrawer,#epPage) table thead th.eph-tcol{width:180px!important;min-width:180px!important;max-width:180px!important;box-sizing:border-box}
+
+/* ===== access token mask: mono, as the token ===== */
+html body .tb-root .eph-tok>.eph-tokm{font:400 13px/20px "Roboto Mono",SFMono-Regular,Menlo,monospace!important;letter-spacing:0!important}
+
+/* ===== field icons in Details ===== */
+html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]::before{content:attr(data-ki);font-family:"Material Icons Round";font-weight:400;font-style:normal;font-size:16px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;display:inline-block;width:16px;height:16px;overflow:hidden;margin-right:8px;vertical-align:-3px;color:rgba(0,0,0,.54);flex:none}
+
+/* ===== New widget dialog: tinted preview zone; step 2 = dashboards table ===== */
+.ep-dlg-nw2 .ep-wm.ep-nwpvw{margin:0 -24px -8px!important;padding:16px 24px 20px!important;background:#f1f8f7!important}
+.ep-dlg-nw2 .ep-nwcar .ep-wmcard{background:#fff}
+.ep-dlg-nw2 .ep-nwnone{background:#fff!important}
+.ep-dlg-nwd .ep-nwnew{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(0,0,0,.1);border-radius:8px;cursor:pointer}
+.ep-dlg-nwd .ep-nwnew.on{border-color:#00695c;background:rgba(0,105,92,.04)}
+.ep-dlg-nwd .ep-nwnew .t{flex:none;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-dlg-nwd .ep-nwnew .epd-in{flex:1;min-width:0;height:36px}
+.ep-dlg-nwd input[type=radio]{accent-color:#033633;width:16px;height:16px;margin:0;flex:none;cursor:pointer}
+.ep-dlg-nwd .ep-nwdh{display:flex;align-items:center;gap:12px;margin:16px 0 8px}
+.ep-dlg-nwd .ep-nwdh .t{flex:1;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-dlg-nwd .ep-nwds{display:flex;align-items:center;gap:6px;width:240px;height:32px;box-sizing:border-box;padding:0 10px;border:1px solid rgba(0,0,0,.2);border-radius:4px;background:#fff}
+.ep-dlg-nwd .ep-nwds .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.54)}
+.ep-dlg-nwd .ep-nwds input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-dlg-nwd .ep-nwdt{border:1px solid rgba(0,0,0,.1);border-radius:8px;overflow:auto;max-height:248px}
+.ep-dlg-nwd .ep-nwdr{display:grid;grid-template-columns:40px 1fr 180px;align-items:center;min-height:40px;border-bottom:1px solid rgba(0,0,0,.12);font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+.ep-dlg-nwd .ep-nwdr:last-child{border-bottom:0}
+.ep-dlg-nwd .ep-nwdr>span:first-child{display:flex;justify-content:center}
+.ep-dlg-nwd .ep-nwdr.h{min-height:36px;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);cursor:default;position:sticky;top:0;background:#fff;z-index:1}
+.ep-dlg-nwd .ep-nwdr .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:12px}
+.ep-dlg-nwd .ep-nwdr .c{color:rgba(0,0,0,.6)}
+.ep-dlg-nwd label.ep-nwdr:hover{background:rgba(0,0,0,.03)}
+.ep-dlg-nwd label.ep-nwdr.on{background:rgba(0,0,0,.06)}
+.ep-dlg-nwd .ep-nwde{padding:20px;text-align:center;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.ep-dlg-nwd .ep-awdc{margin-top:14px}
+.tb-root :is(#egDrawer,#epPage) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:is(.on,.eph-favon,[aria-pressed="true"]):not(.eph-tokeye):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#00695c!important}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]{display:inline-flex!important;align-items:center;column-gap:4px}
+html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]::before{margin-right:4px!important;vertical-align:0}
+.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead) .mdc-icon-button:not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important}
+/* Copy ID in the full page's top bar: the same outlined button */
+.tb-root .eph-copyid:not(#_):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 12px 0 8px!important;gap:6px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:4px!important;background:#fff!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:rgba(0,0,0,.76)!important}
+.tb-root .eph-copyid:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important;color:rgba(0,0,0,.87)!important}
+.tb-root .eph-copyid:not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important}
+.tb-root .eph-copyid.done:not(#_):not(#_):not(#_):not(#_){color:#00695c!important}
+.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead) :is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important}
+.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead,.epd-sech) :is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:32px!important;max-height:32px!important;min-height:32px!important}
