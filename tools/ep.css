@@ -5179,7 +5179,7 @@ html body .tb-root.tb-root.tb-root #epTbRight>.ep-addbtn :is(.mat-mdc-button-tou
 html body :is(.ep-ib,.mdc-button,.tb-toggle,.mat-mdc-menu-item,.ep-mselo):focus-visible{outline:2px solid #00897b;outline-offset:1px}
 /* menus (.tb-ai-chat-menu): radius 12px, 6px inset, 34px items with 8px radius, 13.5px text, 18px icons, hover 5% ink; the danger item sits under a hairline */
 @keyframes epMenuIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
-html body .ep2-menu.ep2-menu,html body .ep-mselp.ep-mselp,html body .ep-wmmenu.ep-wmmenu,html body .ep-kvac.ep-kvac{border-radius:12px!important;padding:0!important;background:#fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(16,24,40,.1),0 12px 32px rgba(16,24,40,.1)!important;min-width:200px;transform-origin:top left;animation:epMenuIn .12s cubic-bezier(0,0,.2,1)}
+html body .ep2-menu.ep2-menu,html body .ep-mselp.ep-mselp,html body .ep-wmmenu.ep-wmmenu,html body .ep-kvac.ep-kvac{border-radius:12px!important;padding:0!important;background:#fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(16,24,40,.1),0 12px 32px rgba(16,24,40,.1)!important;min-width:200px;transform-origin:top left}
 html body .ep-mselp.ep-mselp,html body .ep-wmmenu.ep-wmmenu,html body .ep-kvac.ep-kvac{padding:6px!important}
 html body .ep2-menu .mat-mdc-menu-content{padding:6px!important}
 html body .ep2-menu .mat-mdc-menu-item{min-height:34px!important;height:34px!important;padding:0 10px!important;border-radius:8px!important;gap:10px;display:flex!important;align-items:center}
@@ -5248,3 +5248,20 @@ html body .tb-root .eph-tl .lt>.eg-tdchip.k-sev{margin-left:8px;font-size:12px!i
 .ep-wp-qr{width:96px;height:96px;background:repeating-conic-gradient(#212121 0 25%,#fff 0 50%) 0 0/16px 16px;border:6px solid #fff;outline:1px solid rgba(0,0,0,.12)}
 .ep-wp-sym{width:72px;height:72px;border-radius:12px;background:#e0f2f1;display:flex;align-items:center;justify-content:center}
 .ep-wp-sym .mat-icon{font-size:36px!important;width:36px!important;height:36px!important;color:#004d40}
+
+/* ===== 21.12 review (8) ===== */
+/* a menu shows once it is in place; then it opens with the Material scale + fade */
+html body :is(.ep2-menu,.ep-mselp,.ep-wmmenu,.ep-kvac).ep-mpre{opacity:0!important}
+html body :is(.ep2-menu,.ep-mselp,.ep-wmmenu,.ep-kvac).ep-min{animation:epMenuIn .12s cubic-bezier(0,0,.2,1)}
+@media (prefers-reduced-motion:reduce){html body :is(.ep2-menu,.ep-mselp,.ep-wmmenu,.ep-kvac).ep-min{animation:none!important}}
+/* no group name on top of the list menus */
+html body .ep2-menu .ep-gtbm-h{display:none!important}
+/* divider inside a menu: a hairline with air on both sides; the danger item does not draw a second line */
+html body .ep2-menu :is(mat-divider,.mat-divider,.tb-hmenu-sep){display:block;height:0!important;margin:4px 4px!important;border:0!important;border-top:1px solid rgba(0,0,0,.08)!important}
+html body .ep2-menu .mat-mdc-menu-item.ep2-danger{margin-top:0!important}
+html body .ep2-menu .mat-mdc-menu-item.ep2-danger::before{content:none!important;display:none!important}
+html body .ep2-menu :not(mat-divider):not(.mat-divider):not(.tb-hmenu-sep)+.mat-mdc-menu-item.ep2-danger{margin-top:9px!important}
+html body .ep2-menu :not(mat-divider):not(.mat-divider):not(.tb-hmenu-sep)+.mat-mdc-menu-item.ep2-danger::before{content:""!important;display:block!important;position:absolute;left:4px;right:4px;top:-5px;height:1px;background:rgba(0,0,0,.08)}
+/* tab pills: the same side inset as the content under them */
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs{padding:8px 16px!important;box-sizing:border-box}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-tabs{padding:8px 16px!important}

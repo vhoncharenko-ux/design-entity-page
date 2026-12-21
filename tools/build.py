@@ -198,6 +198,9 @@ html = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name
         '\n<script>\n' + APP + '\n</script>\n<script>\n' + V5 + '\n</script>\n<script>\n' + NAV + '\n</script>\n<script id="pd-fx30-js">' + CHECKBOXES +
         '</script>\n<script>\n' + STICKY + '\n</script>\n</body></html>\n')
 # 21.12: the AI section of the platform uses Material Icons Round (fontSet="material-icons-round"); the prototype follows it.
-html = html.replace('<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">', '<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"><link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Round">', 1)
+# The font is embedded (tools/kit/material-icons-round.woff2, Apache 2.0), so the icons do not depend on a network request.
+import base64 as _b64
+_rf = _b64.b64encode(open(os.path.join(HERE, 'kit', 'material-icons-round.woff2'), 'rb').read()).decode('ascii')
+html = html.replace('</head>', '<style id="ep-icons-round">@font-face{font-family:"Material Icons Round";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,' + _rf + ') format("woff2")}</style></head>', 1)
 open(OUT, 'w', encoding='utf8').write(html)
 print('wrote', OUT, len(html), 'chars')
