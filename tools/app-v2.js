@@ -4950,8 +4950,8 @@ var dlgNW1=dlgNW;dlgNW=function(){var d=GD.nw;if(!d||!S.wm||d.step!==2)return dl
   var body='<div class="ep-nwsum">'+mi("show_chart")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
     '<label class="ep-nwnew'+(d.dm==="new"?" on":"")+'"><input type="radio" name="nwd" data-nwd="new"'+(d.dm==="new"?" checked":"")+'><span class="t">Create new dashboard</span><input class="epd-in" data-nwdnew placeholder="New dashboard title" data-ph="2" value="'+q(d.dnew||"")+'" aria-label="New dashboard title"></label>'+
     '<div class="ep-nwdh"><span class="t">Existing dashboards</span><label class="eg-search ep-nwds">'+mi("search")+'<input type="text" data-nwdq placeholder="Search dashboards" data-ph="2" value="'+q(d.dq||"")+'" aria-label="Search dashboards"></label></div>'+
-    '<div class="ep-nwdt" role="radiogroup" aria-label="Existing dashboards"><div class="ep-nwdr h"><span></span><span>Title</span><span>Created time</span></div>'+
-    (rows.length?rows.map(function(x){var on=d.dm==="ex"&&d.dsel===x[0];return '<label class="ep-nwdr'+(on?" on":"")+'"><span><input type="radio" name="nwd" data-nwd="ex" value="'+q(x[0])+'"'+(on?" checked":"")+'></span><span class="n">'+q(x[0])+'</span><span class="c">'+x[1]+'</span></label>'}).join(""):'<div class="ep-nwde">No dashboards found</div>')+'</div>'+
+    '<div class="ep-nwdt ep-nwgal" role="radiogroup" aria-label="Existing dashboards">'+
+    (rows.length?rows.map(function(x){var on=d.dm==="ex"&&d.dsel===x[0];return '<label class="ep-nwdr ep-nwdc'+(on?" on":"")+'"><input type="radio" name="nwd" data-nwd="ex" value="'+q(x[0])+'"'+(on?" checked":"")+'><span class="th">'+dashThumb(x[0],NWDASH.indexOf(x))+'</span><span class="n">'+q(x[0])+'</span><span class="c">'+x[1]+'</span></label>'}).join(""):'<div class="ep-nwde">No dashboards found</div>')+'</div>'+
     '<label class="ep-awdc"><input type="checkbox" data-nwdopen'+(d.dopen?" checked":"")+'> Open dashboard</label>';
   var ok=d.dm==="new"?!!(d.dnew||"").trim():!!d.dsel;
   var foot=dlgBtn("Back","nwback")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Add","nwadd",1,!ok);
@@ -5239,3 +5239,54 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
 /* "1 attributes selected" → "1 attribute selected" (singular for one row, as the platform's plural forms) */
 function selSing(){[].forEach.call(document.querySelectorAll(".ep-tdselbar .ep-selt,.ep-selbar .ep-selt"),function(e){var n=e.querySelector(".t")||e;if(n.children.length)return;var t=n.textContent,m=/^1 (.+)s selected$/.exec(t.trim());if(m)n.textContent="1 "+m[1]+" selected"})}
 epStep(selSing);
+
+/* ===== 22.12 review (23) ===== */
+/* New widget, step 2: existing dashboards are a gallery of cards with a schematic preview (a drawing of a layout, not a real screenshot) */
+function dashThumb(name,ix){var h=0,i;for(i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))%9973;var v=(ix>=0?ix:h)%3,B='fill="#fff" stroke="rgba(0,0,0,.1)" stroke-width="1" rx="3"',L='fill="none" stroke="#00695c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"',G='fill="rgba(3,54,51,.18)"',o='<svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="96" fill="#f3f4f6"/>';
+  if(v===0)o+='<rect x="8" y="8" width="58" height="24" '+B+'/><rect x="71" y="8" width="58" height="24" '+B+'/><rect x="134" y="8" width="58" height="24" '+B+'/><rect x="14" y="14" width="22" height="4" rx="2" '+G+'/><rect x="77" y="14" width="22" height="4" rx="2" '+G+'/><rect x="140" y="14" width="22" height="4" rx="2" '+G+'/><rect x="14" y="22" width="34" height="5" rx="2" fill="rgba(0,0,0,.38)"/><rect x="77" y="22" width="28" height="5" rx="2" fill="rgba(0,0,0,.38)"/><rect x="140" y="22" width="38" height="5" rx="2" fill="rgba(0,0,0,.38)"/><rect x="8" y="37" width="184" height="51" '+B+'/><polyline points="16,76 40,64 62,70 86,52 110,58 134,46 158,56 184,44" '+L+'/>';
+  else if(v===1)o+='<rect x="8" y="8" width="112" height="80" '+B+'/><polyline points="16,70 34,60 52,66 70,44 88,52 110,36" '+L+'/><rect x="125" y="8" width="67" height="37" '+B+'/><rect x="125" y="51" width="67" height="37" '+B+'/><rect x="133" y="28" width="8" height="10" '+G+'/><rect x="145" y="22" width="8" height="16" '+G+'/><rect x="157" y="18" width="8" height="20" '+G+'/><rect x="169" y="25" width="8" height="13" '+G+'/><circle cx="158" cy="70" r="11" fill="none" stroke="rgba(3,54,51,.18)" stroke-width="5"/><path d="M158 59a11 11 0 0 1 11 11" fill="none" stroke="#00695c" stroke-width="5"/>';
+  else o+='<rect x="8" y="8" width="184" height="42" '+B+'/><rect x="16" y="34" width="10" height="10" '+G+'/><rect x="30" y="26" width="10" height="18" '+G+'/><rect x="44" y="20" width="10" height="24" '+G+'/><rect x="58" y="30" width="10" height="14" '+G+'/><rect x="72" y="16" width="10" height="28" '+G+'/><polyline points="100,40 118,30 136,34 154,20 184,26" '+L+'/><rect x="8" y="55" width="184" height="33" '+B+'/><rect x="16" y="62" width="60" height="3" rx="1.5" fill="rgba(0,0,0,.3)"/><rect x="16" y="70" width="168" height="2" rx="1" fill="rgba(0,0,0,.1)"/><rect x="16" y="76" width="168" height="2" rx="1" fill="rgba(0,0,0,.1)"/><rect x="16" y="82" width="120" height="2" rx="1" fill="rgba(0,0,0,.1)"/>';
+  return o+'</svg>'}
+
+/* designer panel: one helper for new switches (they go to the top of the list) */
+function pdAdd(key,label,title,opts){PD_NEW.unshift(key);var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="'+key+'"]'))return;
+    host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="'+title+'"><span class="k">'+label+'</span><span class="pd-segs">'+opts.map(function(o){return '<button data-pd="'+key+'" data-val="'+o[0]+'" class="'+(S[key]===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)}
+
+/* Groups of fields under Details (Organization, Processing, Firmware & software, Mobile app) as accordions:
+   collapsed they show a short summary next to the title; a click on the header opens the rows as before. A/B: "Field groups" in the designer panel. */
+if(!S.dfoldDef){S.dfold="fold";S.dfoldDef=1;try{save()}catch(e){}}
+pdAdd("dfold","Field groups","Groups of fields under Details: collapsed with a summary, or always open",[["fold","Collapsed"],["open","Open"]]);
+function foldVal(row){var v=row.querySelector(":scope>.epd-v");if(!v)return "";var pills=v.querySelectorAll("a.eph-lkp");
+  var txt=function(n){var c=n.cloneNode(true);[].forEach.call(c.querySelectorAll(".mat-icon,.material-icons,button,.eph-help,.eph-fmore"),function(x){x.remove()});[].forEach.call(c.querySelectorAll("*"),function(x){x.insertAdjacentText("afterend"," ")});return c.textContent.replace(/\s+/g," ").trim()};
+  if(pills.length){var o="";[].forEach.call(pills,function(pl,i){var t=txt(pl);if(!t)return;o+=(o?(pl.classList.contains("eph-qpill")?" \u00b7 ":", "):"")+t});return o}return txt(v)}
+function foldSum(rows){var parts=[],empty=/^(\u2014|-|None assigned|Not set|No)?$/;rows.forEach(function(r){if(!r.matches(".epd-row"))return;var k=r.querySelector(":scope>.epd-k"),kt=k&&k.firstChild?String(k.firstChild.textContent).trim():"",v=foldVal(r);if(empty.test(v))return;
+    if(/^Reported/.test(kt))v=kt+" "+v;else if(/^Assigned/.test(kt)){var n=kt.replace(/^Assigned /,"");v=n.charAt(0).toUpperCase()+n.slice(1)+" "+v}parts.push(v)});return parts.length?parts.join(" \u00b7 "):"Not set"}
+function secFold(){try{var on=S.dfold!=="open";S.sfold=S.sfold||{};[].forEach.call(document.querySelectorAll("#egDrawer .eph-dsub,#epPage .eph-dsub"),function(h){var inPage=!!h.closest("#epPage");
+    if(inPage){if(h.classList.contains("ep-fold")){h.classList.remove("ep-fold","ep-foldopen");[].forEach.call(h.querySelectorAll(".ep-foldsum,.ep-foldchev"),function(x){x.remove()});var m=h.nextElementSibling;while(m&&!m.matches(".eph-dsub,.epd-sech")){m.classList.remove("ep-foldhid");m=m.nextElementSibling}}return}
+    var rows=[],n=h.nextElementSibling;while(n&&!n.matches(".eph-dsub,.epd-sech")){rows.push(n);n=n.nextElementSibling}
+    var t=h.firstElementChild,key=t?t.textContent.trim():"";if(!key)return;
+    if(!on){if(h.classList.contains("ep-fold")){h.classList.remove("ep-fold","ep-foldopen");var s0=h.querySelector(".ep-foldsum"),c0=h.querySelector(".ep-foldchev");if(s0)s0.remove();if(c0)c0.remove();rows.forEach(function(r){r.classList.remove("ep-foldhid")})}return}
+    var editing=rows.some(function(r){return r.matches(".eph-ffoot,.epd-sfoot,.eph-enote")||r.querySelector(".epd-in,.ep-msel,.eph-chipin,textarea,select")}),open=!!S.sfold[key]||editing;
+    if(!h.classList.contains("ep-fold")){h.classList.add("ep-fold");h.setAttribute("role","button");h.setAttribute("tabindex","0")}
+    if(h.classList.contains("ep-foldopen")!==open)h.classList.toggle("ep-foldopen",open);if(h.getAttribute("aria-expanded")!==String(open))h.setAttribute("aria-expanded",String(open));
+    var sum=h.querySelector(".ep-foldsum");if(!sum){sum=document.createElement("span");sum.className="ep-foldsum";t.insertAdjacentElement("afterend",sum)}
+    var st=open?"":foldSum(rows);if(sum.textContent!==st){sum.textContent=st;sum.title=st}
+    if(!h.querySelector(".ep-foldchev"))h.insertAdjacentHTML("beforeend",'<span class="ep-foldchev">'+mi("expand_more")+'</span>');
+    rows.forEach(function(r){var hid=!open;if(r.classList.contains("ep-foldhid")!==hid)r.classList.toggle("ep-foldhid",hid)})})}catch(e){}}
+epStep(secFold);
+function foldToggle(h){var t=h.firstElementChild,key=t?t.textContent.trim():"";S.sfold=S.sfold||{};S.sfold[key]=!S.sfold[key];try{save()}catch(e){}secFold()}
+window.addEventListener("click",function(ev){var h=ev.target.closest&&ev.target.closest(".eph-dsub.ep-fold");if(!h||ev.target.closest("button,a"))return;ev.preventDefault();foldToggle(h)},true);
+window.addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!==" ")return;var h=ev.target&&ev.target.matches&&ev.target.matches(".eph-dsub.ep-fold")?ev.target:null;if(!h)return;ev.preventDefault();foldToggle(h)},true);
+
+/* Groups panel in the style of the AI assistant's chats rail (ai-assistant.component.scss: .ai-rail-head, .ai-nav, .ai-find, .ai-sect, .ai-row):
+   no card — it sits on the page ground; title + collapse, "New group" row, search row, list rows. A/B: "Groups panel" in the designer panel. */
+if(!S.gnavDef){S.gnav="card";S.gnavDef=1;try{save()}catch(e){}}
+pdAdd("gnav","Groups panel","Groups panel: the white card, or the AI assistant's chats rail",[["card","Card"],["ai","AI rail"]]);
+function gnavAI(){try{var on=S.gnav==="ai",rt=document.querySelector(".tb-root"),nav=document.getElementById("epGrpNav");if(rt&&rt.classList.contains("ep-gnai")!==on)rt.classList.toggle("ep-gnai",on);if(!nav)return;
+  var head=nav.querySelector(".ep-gtitle"),add=nav.querySelector(".ep-tgadd"),col=nav.querySelector(".ep-gtcbtn");if(!head)return;var h2=head.querySelector(".ep-gnh");
+  if(on){if(!h2&&add){var tt=(add.title||"").replace(/^Add /,"");tt=tt?tt.charAt(0).toUpperCase()+tt.slice(1)+"s":"Groups";head.insertAdjacentHTML("afterbegin",'<h2 class="ep-gnh">'+q(tt)+'</h2>')}
+    if(add){if(!add.classList.contains("ep-gnx"))add.classList.add("ep-gnx");var ic=add.querySelector(".mat-icon");if(ic&&ic.textContent.trim()!=="add"){add.dataset.ic=ic.textContent.trim();ic.textContent="add"}if(!add.querySelector(".ep-gnl"))add.insertAdjacentHTML("beforeend",'<span class="ep-gnl">New group</span>')}
+    if(col&&!col.classList.contains("ep-gnx"))col.classList.add("ep-gnx")}
+  else{if(h2)h2.remove();if(add){add.classList.remove("ep-gnx");var l=add.querySelector(".ep-gnl");if(l)l.remove();var ic2=add.querySelector(".mat-icon");if(ic2&&add.dataset.ic){ic2.textContent=add.dataset.ic;delete add.dataset.ic}}if(col)col.classList.remove("ep-gnx")}}catch(e){}}
+epStep(gnavAI);
