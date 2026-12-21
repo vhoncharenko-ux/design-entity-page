@@ -5999,3 +5999,7 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody 
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_){margin:-6px 0 -6px auto!important;padding:0 12px!important;opacity:0;transition:opacity .12s;flex:none}
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row:hover>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_),html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_):focus-visible{opacity:1}
 @media (hover:none){html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_){opacity:1}}
+/* table toolbars get more air: 56px instead of 48px (tab tables, group details, Relations headers, Overview table headers) */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdframe>.eg-tdhead:not(#_):not(#_){min-height:56px!important;height:auto!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-rth:not(#_):not(#_){min-height:56px!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech.eph-ovth:not(#_):not(#_){min-height:56px!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box!important}
