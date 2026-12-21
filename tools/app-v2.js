@@ -4829,3 +4829,10 @@ var wmPreviewSc=wmPreview;wmPreview=function(w,keys,r){if(WMW_SC["~"+w]&&!WM_KNO
       var r=m.getBoundingClientRect();m.style.transformOrigin=(r.left+r.width/2>innerWidth/2?"top right":"top left")}catch(e){}m.classList.remove("ep-mpre");m.classList.add("ep-min")};
     requestAnimationFrame(function(){requestAnimationFrame(done)});setTimeout(done,160)};
   try{new MutationObserver(function(ms){ms.forEach(function(x){[].forEach.call(x.addedNodes,function(n){if(n.nodeType===1&&n.matches&&n.matches(SEL))fix(n)})})}).observe(document.body,{childList:true})}catch(e){}})();
+
+/* Icon variants as in the platform's AI block: it draws delete, info and error as the outlined glyphs of the Round set (delete_outline, info_outline, error_outline). */
+var EP_ICALIAS={"delete":"delete_outline","info":"info_outline","error":"error_outline"};
+var miAl=mi;mi=function(n){return miAl(EP_ICALIAS[n]||n)};
+function icAlias(root){try{[].forEach.call((root||document).querySelectorAll(".mat-icon,.material-icons"),function(e){if(e.firstElementChild)return;var t=e.textContent.trim(),a=EP_ICALIAS[t];if(a)e.textContent=a})}catch(e){}}
+epStep(function(){icAlias(document)});
+try{new MutationObserver(function(ms){ms.forEach(function(x){[].forEach.call(x.addedNodes,function(n){if(n.nodeType===1)icAlias(n)})})}).observe(document.body,{childList:true})}catch(e){}

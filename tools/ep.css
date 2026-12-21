@@ -5265,3 +5265,5 @@ html body .ep2-menu :not(mat-divider):not(.mat-divider):not(.tb-hmenu-sep)+.mat-
 /* tab pills: the same side inset as the content under them */
 html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs{padding:8px 16px!important;box-sizing:border-box}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-tabs{padding:8px 16px!important}
+/* the row chevron is drawn by a pseudo-element: the same Round set */
+html body .tb-root .ep-p3::after{font-family:"Material Icons Round"!important}
