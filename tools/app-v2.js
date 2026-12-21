@@ -782,7 +782,7 @@ var tdSelPlat=tdSel;tdSel=function(fr){tdSelPlat(fr);var bar=fr.querySelector(".
   var n=fr.querySelectorAll("tbody tr.ep-tdchk").length;bar.querySelector(".ep-selt").textContent=n+(kind==="t"?" telemetry units selected":" attributes selected");
   if(!bar.querySelector(".ep-favsel")){var del=bar.querySelector('[title="Delete selected"]');
     var fav=(V()==="h"&&["device","asset"].indexOf(S.ent)>=0)?'<button class="mdc-button ep-selbtn ep-favsel" data-favsel="'+kind+'">'+mi("star_border")+'<span class="mdc-button__label">Pin to Overview</span></button>':'';
-    (del||bar.lastChild).insertAdjacentHTML("afterend",fav+'<button class="mdc-button ep-selbtn ep-selwid">'+mi("widgets")+'<span class="mdc-button__label">Show on widget</span></button>'+(kind==="t"?'<button class="mdc-button ep-selbtn ep-selai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>':''))}};
+    (del||bar.lastChild).insertAdjacentHTML("afterend",fav+'<button class="mdc-button ep-selbtn ep-selwid">'+mi("show_chart")+'<span class="mdc-button__label">Show on widget</span></button>'+(kind==="t"?'<button class="mdc-button ep-selbtn ep-selai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>':''))}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-favsel]");if(!b)return;ev.stopPropagation();ev.preventDefault();var kind=b.getAttribute("data-favsel"),fr=b.closest(".eg-tdframe"),r=rec(),f=favOf(r),c={t:f.t.slice(),a:f.a.slice()};
   fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(s){var k=s.getAttribute("data-fav").split("|").slice(1).join("|");if(c[kind].indexOf(k)<0)c[kind].push(k)});S.fav=S.fav||{};S.fav[favKey(r)]=c;save();show()},true);
 /* favourites: a 24 h sparkline per pinned telemetry key (few keys → charts make sense, unlike 20 mini-charts for every key) */
@@ -1946,7 +1946,7 @@ var tabDemoRA=tabDemo;tabDemo=function(name,r){var h=tabDemoRA(name,r),T=String(
     return '<tr'+attrs+'>'+inner.replace(/data-kchart="([^"]*)" title="[^"]*"/,'data-kchart="$1" title="Show on widget"')+'</tr>'})};
 ["pointerdown","mousedown","click"].forEach(function(t){document.addEventListener(t,function(ev){var b=ev.target.closest&&ev.target.closest('[data-menu="tblRow"]');if(b)window.__tblRow={k:b.getAttribute("data-key"),kind:b.getAttribute("data-kind"),row:b.closest("tr")}},true)});
 var menuItemsTR=menuItems;menuItems=function(k){if(k==="tblRow"){var t=(window.__tblRow||{}).kind!=="a";
-    return [{t:"Show on widget",ic:"now_widgets"}].concat(t?[]:[{t:"Edit value",ic:"edit"}]).concat([{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},"-",{t:t?"Delete time series":"Delete attribute",ic:"delete"}])}
+    return [{t:"Show on widget",ic:"show_chart"}].concat(t?[]:[{t:"Edit value",ic:"edit"}]).concat([{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},"-",{t:t?"Delete time series":"Delete attribute",ic:"delete"}])}
   if(k==="wbundle")return WBUNDLES.map(function(b){return {t:b,ic:WBIC[b]}});return menuItemsTR(k)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b).textContent.trim().replace(/^(now_widgets|edit|content_copy|delete|show_chart|dashboard|speed)/,"");
   if(WBUNDLES.indexOf(lab)>=0&&$(".ep-dlg-wid")){ev.stopPropagation();ev.preventDefault();closeMenu();S.wbundle=lab;save();dlgKChart($(".ep-dlg").getAttribute("data-k"),$(".ep-dlg").getAttribute("data-tw"),0);return}
@@ -1981,7 +1981,7 @@ var dlgKChartW=dlgKChart;dlgKChart=function(k,tw,wi){tw=ktwOf(tw);var r=rec(),B=
   var prev="";if(B){if(w==="Time series chart")prev=kChart(k,tw);else if(w==="Bar chart")prev=wBars(kChart(k,tw));else if(w==="State chart")prev=wState(k,r);else if(w==="Value card")prev=wCard(k,r);else if(w==="Simple card")prev=wCard(k,r,1);else if(w==="Radial gauge")prev=wGauge(k,r);else prev=wGauge(k,r,1)}
   var body='<div class="eph-wbar">'+sel+'<span class="flex-1"></span>'+tg+'</div>'+(B?'<div class="eph-wcar"><button class="mdc-icon-button mat-mdc-icon-button eph-wnav" data-wnav="-1" title="Previous widget"'+(i>0?'':' disabled')+'>'+mi("chevron_left")+'</button>'+
       '<div class="eph-wslide"><div class="eph-wtitle">'+w+'<span class="eph-dim"> · '+k+'</span></div><div class="eph-wprev">'+prev+'</div></div><button class="mdc-icon-button mat-mdc-icon-button eph-wnav" data-wnav="1" title="Next widget"'+(i<L.length-1?'':' disabled')+'>'+mi("chevron_right")+'</button></div>'+
-      '<div class="eph-wdots">'+L.map(function(x,j){return '<i class="'+(j===i?'on':'')+'"></i>'}).join("")+'</div>':'<div class="eph-wempty">'+mi("now_widgets")+'<span>Select widgets bundle</span><small>Choose a bundle to see '+k+' on its widgets</small></div>');
+      '<div class="eph-wdots">'+L.map(function(x,j){return '<i class="'+(j===i?'on':'')+'"></i>'}).join("")+'</div>':'<div class="eph-wempty">'+mi("show_chart")+'<span>Select widgets bundle</span><small>Choose a bundle to see '+k+' on its widgets</small></div>');
   dlgOpen("Show on widget",body,'<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close"'+(B?'':' disabled')+'>'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart ep-dlg-wid");
   var d=$(".ep-dlg");d.setAttribute("data-k",k);d.setAttribute("data-tw",tw);d.setAttribute("data-wi",i)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-dlg-wid [data-wnav]");if(!b||b.disabled)return;ev.stopPropagation();ev.preventDefault();var d=$(".ep-dlg");dlgKChart(d.getAttribute("data-k"),d.getAttribute("data-tw"),+d.getAttribute("data-wi")+ +b.getAttribute("data-wnav"))},true);
@@ -3508,7 +3508,7 @@ document.addEventListener("keydown",function(ev){var pp=ev.target.closest&&ev.ta
 /* 16.12 review: attribute actions live in ⋮ — Edit value, Copy key, Copy value, Show on widget, Open in Attributes, Unpin from Overview, Delete attribute
    (the actions of the platform's Attributes table plus the Overview ones) */
 var menuItemsAT=menuItems;menuItems=function(k){var it=menuItemsAT(k);if(k!=="tlRow"||(window.__tlRow||{}).kind!=="a")return it;
-  return [{t:"Edit value",ic:"edit"},{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},{t:"Show on widget",ic:"now_widgets"},{t:"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"},{t:"Delete attribute",ic:"delete"}]};
+  return [{t:"Edit value",ic:"edit"},{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},{t:"Show on widget",ic:"show_chart"},{t:"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"},{t:"Delete attribute",ic:"delete"}]};
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-acard [data-menu="tlRow"]');if(b)window.__tlCard={card:b.closest(".eph-acard"),btn:b,k:b.getAttribute("data-key")}},true);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");var R=window.__tlRow,C=window.__tlCard;if(!b||!R||R.kind!=="a"||!C||C.k!==R.k)return;
   var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim(),k=R.k,v=(C.card.dataset.raw||((C.card.querySelector(".v")||{}).textContent||"")).trim();
@@ -4467,7 +4467,7 @@ function selHeadBtns(){try{if(SELM&&!document.querySelector(".eg-tdframe.ep-selm
   $$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){var kind=selKind(fr);if(!kind)return;var hd=fr.querySelector(".eg-tdhead");if(!hd||hd.querySelector("[data-selact]"))return;
     var add=hd.querySelector('button[title="Add attribute"],button[title="Add telemetry"]');if(!add)return;
       var btn=function(act,ic,tt){return '<button class="mdc-button mdc-button--outlined eg-tdbtn eph-selnew" type="button" data-selact="'+act+'">'+mi(ic)+'<span class="mdc-button__label">'+tt+'</span></button>'};
-    var h=btn("widget","widgets","New widget")+(kind==="t"?btn("ai","auto_awesome","New AI dashboard"):""),se=hd.querySelector(".eg-tdsearch"),sl=hd.querySelector(".eg-tdsel");
+    var h=btn("widget","show_chart","New widget")+(kind==="t"?btn("ai","auto_awesome","New AI dashboard"):""),se=hd.querySelector(".eg-tdsearch"),sl=hd.querySelector(".eg-tdsel");
     add.insertAdjacentHTML("beforebegin",h)})}catch(e){}}
 epStep(selHeadBtns);
 function selCancel(fr){SELM=null;selClear(fr);tdSel(fr);try{selSync()}catch(e){}}
@@ -4734,7 +4734,7 @@ function dlgNW(){var d=GD.nw;if(!d||!S.wm)return;var keys=S.wm.keys||[],body,foo
       (rest.length?'<select class="epd-in ep-nwadd" aria-label="Add key"><option value="" selected disabled hidden>Add key</option>'+rest.map(function(k){return '<option>'+q(k)+'</option>'}).join("")+'</select>':'')+'</div></div>'+
       (keys.length?wmHTML():'<div class="ep-wmempty ep-nwnone">Add at least one key to see the widget</div>');
     foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Next","nwnext",1,!(keys.length&&w))}
-  else{cls+=" ep-dlg-awd";body=steps+'<div class="ep-nwsum">'+mi("widgets")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
+  else{cls+=" ep-dlg-awd";body=steps+'<div class="ep-nwsum">'+mi("show_chart")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
       '<div class="ep-awd"><label class="ep-awdo"><input type="radio" name="awd" value="0" checked><span>Select existing dashboard</span><input class="epd-in" data-awd="dash" placeholder="Dashboard*" list="ep-awdl"><datalist id="ep-awdl"><option>Smart home overview</option><option>Energy monitoring</option><option>Cold chain</option></datalist></label>'+
       '<label class="ep-awdo"><input type="radio" name="awd" value="1"><span>Create new dashboard</span><input class="epd-in" data-awd="new" placeholder="New dashboard title" disabled></label></div><label class="ep-awdc"><input type="checkbox" data-awd="open"> Open dashboard</label>';
     foot=dlgBtn("Back","nwback")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Add","awdadd",1,1)}
@@ -4863,7 +4863,7 @@ dlgNW=function(){var d=GD.nw;if(!d||!S.wm)return;WMW=d.kind==="a"?WMW_A:WMW_T;if
       '<div class="ep-nwrow"><span class="k" id="ep-nwbl">Widgets bundle</span><button type="button" class="ep-msel ep-nwb" data-nwb aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ep-nwbl ep-nwbv"><span class="v" id="ep-nwbv">'+q(B)+'</span>'+mi("arrow_drop_down")+'</button></div></div>'+
       '<div class="ep-nwdiv" role="separator"></div><div class="ep-wm ep-nwpvw"><div class="ep-nwpvh">Preview</div>'+pv+'</div>';
     foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Next","nwnext",1,!(keys.length&&w))}
-  else{cls+=" ep-dlg-awd";body='<div class="ep-nwsum">'+mi("widgets")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
+  else{cls+=" ep-dlg-awd";body='<div class="ep-nwsum">'+mi("show_chart")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
       '<div class="ep-awd"><label class="ep-awdo"><input type="radio" name="awd" value="0" checked><span>Select existing dashboard</span><input class="epd-in" data-awd="dash" placeholder="Dashboard*" list="ep-awdl"><datalist id="ep-awdl"><option>Smart home overview</option><option>Energy monitoring</option><option>Cold chain</option></datalist></label>'+
       '<label class="ep-awdo"><input type="radio" name="awd" value="1"><span>Create new dashboard</span><input class="epd-in" data-awd="new" placeholder="New dashboard title" disabled></label></div><label class="ep-awdc"><input type="checkbox" data-awd="open"> Open dashboard</label>';
     foot=dlgBtn("Back","nwback")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Add","awdadd",1,1)}
@@ -4947,7 +4947,7 @@ var NWDASH=[["Smart home overview","2026-11-12 09:41:07"],["Energy monitoring","
 var dlgNW1=dlgNW;dlgNW=function(){var d=GD.nw;if(!d||!S.wm||d.step!==2)return dlgNW1.apply(this,arguments);
   var keys=S.wm.keys||[],L=WMW[S.wbundle]||[],w=L[Math.max(0,Math.min(L.length-1,S.wm.i||0))]||"";if(d.dm===undefined){d.dm="ex";d.dsel="";d.dnew="";d.dq="";d.dopen=false}
   var qq=(d.dq||"").toLowerCase(),rows=NWDASH.filter(function(x){return x[0].toLowerCase().indexOf(qq)>=0});
-  var body='<div class="ep-nwsum">'+mi("widgets")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
+  var body='<div class="ep-nwsum">'+mi("show_chart")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
     '<label class="ep-nwnew'+(d.dm==="new"?" on":"")+'"><input type="radio" name="nwd" data-nwd="new"'+(d.dm==="new"?" checked":"")+'><span class="t">Create new dashboard</span><input class="epd-in" data-nwdnew placeholder="New dashboard title" data-ph="2" value="'+q(d.dnew||"")+'" aria-label="New dashboard title"></label>'+
     '<div class="ep-nwdh"><span class="t">Existing dashboards</span><label class="eg-search ep-nwds">'+mi("search")+'<input type="text" data-nwdq placeholder="Search dashboards" data-ph="2" value="'+q(d.dq||"")+'" aria-label="Search dashboards"></label></div>'+
     '<div class="ep-nwdt" role="radiogroup" aria-label="Existing dashboards"><div class="ep-nwdr h"><span></span><span>Title</span><span>Created time</span></div>'+
@@ -5065,7 +5065,7 @@ epStep(mqCopyBtns);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-mqcopy]");if(!b)return;ev.preventDefault();ev.stopPropagation();var m=mqc(rec()),k=b.getAttribute("data-mqcopy"),v=m[k]||"";
   try{var pr=navigator.clipboard&&navigator.clipboard.writeText(v);if(pr&&pr.catch)pr.catch(function(){})}catch(e){}dlgToast((k==="p"?"Password":k==="u"?"User name":"Client ID")+" copied to clipboard")},true);
 /* selection mode: Create widget / Create dashboard carry their icon */
-var tdSelModeBarIc=tdSelModeBar;tdSelModeBar=function(fr){var x=tdSelModeBarIc.apply(this,arguments);try{var b=fr.querySelector('.ep-tdselbar [data-selm="done"]');if(b&&SELM){var ic=SELM.act==="ai"?"auto_awesome":"widgets",cur=b.querySelector(".mat-icon");
+var tdSelModeBarIc=tdSelModeBar;tdSelModeBar=function(fr){var x=tdSelModeBarIc.apply(this,arguments);try{var b=fr.querySelector('.ep-tdselbar [data-selm="done"]');if(b&&SELM){var ic=SELM.act==="ai"?"auto_awesome":"show_chart",cur=b.querySelector(".mat-icon");
     if(!cur||cur.getAttribute("data-sic")!==ic){if(cur)cur.remove();b.insertAdjacentHTML("afterbegin",mi(ic));var n=b.querySelector(".mat-icon");if(n)n.setAttribute("data-sic",ic)}}}catch(e){}return x};
 
 
@@ -5092,7 +5092,7 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
 var tdSelModeBarT=tdSelModeBar;tdSelModeBar=function(fr){var x=tdSelModeBarT.apply(this,arguments);try{var bar=fr.querySelector(".ep-tdselbar.ep-selm-act"),t=bar&&bar.querySelector(".ep-selt");if(t&&SELM){var kind=selKind(fr),n=fr.querySelectorAll("tbody tr.ep-tdchk").length,what=kind==="t"?"telemetry":"attributes",ai=SELM.act==="ai";
     var s=n?(n+" selected for the "+(ai?"dashboard":"widget")):("Select "+what+" for the "+(ai?"dashboard":"widget")),h='<span class="t">'+s+'</span>';if(t.innerHTML!==h)t.innerHTML=h}}catch(e){}return x};
 /* row chart button carries the widget icon; "+N more" groups show on hover */
-function smallFix(){try{$$("#egDrawer [data-kchart] .mat-icon,#epPage [data-kchart] .mat-icon").forEach(function(i){if(!i.firstElementChild&&i.textContent.trim()!=="widgets")i.textContent="widgets"});
+function smallFix(){try{$$("#egDrawer [data-kchart] .mat-icon,#epPage [data-kchart] .mat-icon").forEach(function(i){if(!i.firstElementChild&&i.textContent.trim()!=="show_chart")i.textContent="show_chart"});
   $$("#egDrawer .eph-fmore[data-more],#epPage .eph-fmore[data-more]").forEach(function(m){var t=m.getAttribute("data-more").split("\n").join(", ");if(m.title!==t)m.title=t})}catch(e){}}
 epStep(smallFix);
 
