@@ -4932,7 +4932,7 @@ function entIcon(){try{var dev=S.ent==="device",r=dev?rec():null,ic=dev?(r&&r.gw
     if(!e.classList.contains("eph-entpal"))e.classList.add("eph-entpal");var m=e.querySelector(".mat-icon");if(ic&&m&&!m.firstElementChild&&m.textContent.trim()!==ic)m.textContent=ic})}catch(e){}}
 epStep(entIcon);
 /* Details: an icon in front of every field label. Drawn by CSS from data-ki, so the label's own text node stays first. */
-var KICON={"State":"sensors","Device profile":"developer_board","Asset profile":"developer_board","Credentials type":"security","Access token":"vpn_key","Certificate":"verified_user","Client ID":"fingerprint","User name":"person","Password":"password",
+var KICON={"State":"sensors","Device profile":"mdi:alpha-d-box","Asset profile":"mdi:alpha-a-box","Credentials type":"security","Access token":"vpn_key","Certificate":"verified_user","Client ID":"fingerprint","User name":"person","Password":"password",
   "Is gateway":"lan","Overwrite activity time for connected device":"update","Owner":"domain","Groups":"folder","Customer":"supervisor_account","Rule chain":"settings_ethernet","Queue":"low_priority","Label":"label","Description":"notes","Created":"schedule",
   "Assigned firmware":"system_update_alt","Assigned software":"apps","Reported firmware":"memory","Reported software":"apps","Edge":"router","Name":"badge","Type":"category","Profile type":"category","Transport type":"swap_horiz","Devices":"memory","Credentials":"security","Edge rule chain":"settings_ethernet","Mobile dashboard":"smartphone","Default dashboard":"dashboard"};
 function keyIcons(){try{$$("#egDrawer .epd-row>.epd-k,#epPage .epd-row>.epd-k").forEach(function(k){var n=k.firstChild,t=n&&n.nodeType===3?n.textContent.trim():(k.textContent||"").trim().replace(/\s*\*$/,""),ic=KICON[t]||KICON[t.replace(/\s*\*$/,"")]||"";
@@ -4977,3 +4977,26 @@ function ffootFix(){try{$$("#egDrawer .epd-sec.editing.eph-fedit,#epPage .epd-se
     var tgt=[].filter.call(ed.children,function(c){return c.classList.contains("epd-row")&&!c.classList.contains("eph-fview")&&!c.classList.contains("eph-enote")&&c.style.display!=="none"&&c.offsetHeight>0})[0];if(!tgt)return;
     var last=tgt;while(last.nextElementSibling&&last.nextElementSibling.classList.contains("eph-enote"))last=last.nextElementSibling;if(last.nextElementSibling!==ft)last.insertAdjacentElement("afterend",ft)})}catch(e){}}
 epStep(ffootFix);
+
+
+/* ===== 21.12 review (15) ===== */
+/* Entity pills: a variant with a coloured icon and no plate (the AI block's entity palettes). Default stays the plate. */
+if(!S.pilliDef){S.pilli="plate";S.pilliDef=1}
+PD_NEW.unshift("pilli");
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="pilli"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Entity pills (device profile, groups, rule chain): the icon on a grey plate, or a coloured icon without a plate — colours are the entity palettes of the AI block"><span class="k">Pill icon</span><span class="pd-segs">'+[["plate","Plate"],["color","Coloured"]].map(function(o){return '<button data-pd="pilli" data-val="'+o[0]+'" class="'+(S.pilli===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
+var PILLPAL={memory:"device",lan:"device",router:"device",domain:"device",devices_other:"device",view_quilt:"device",system_update_alt:"device",folder:"device",folder_open:"device",settings_ethernet:"chain",account_tree:"chain",schedule:"chain",
+  supervisor_account:"people",account_circle:"people",business:"people",badge:"people",group:"people",dashboard:"view",dashboards:"view",widgets:"view",input:"path",transform:"path",notification_important:"rule"};
+function pillIcons(){try{var on=S.pilli==="color",rt=document.querySelector(".tb-root");if(rt&&rt.classList.contains("ep-pillc")!==on)rt.classList.toggle("ep-pillc",on);
+  $$("a.ep-link.eph-lkp").forEach(function(a){var i=a.querySelector(":scope>.mat-icon,:scope>.material-icons");if(!i||i.firstElementChild)return;var pal=PILLPAL[i.textContent.trim()]||"device";if(a.getAttribute("data-pal")!==pal)a.setAttribute("data-pal",pal)})}catch(e){}}
+epStep(pillIcons);
+/* Code blocks: light highlighting of shell commands (command, flags, strings), as the AI block's code palette. Read-only blocks only. */
+function codeHl(){try{$$(".epx .epx-var").forEach(function(v){if(v.closest(".epx-ed")||!/^(Shell|Bash|sh)$/i.test(v.getAttribute("data-lang")||""))return;[].forEach.call(v.querySelectorAll(".epx-ln>.c"),function(c){if(c.querySelector(".hl-cmd,.hl-flag,.hl-str"))return;
+    var first=true;[].slice.call(c.childNodes).forEach(function(n){if(n.nodeType!==3){first=false;return}var t=n.textContent,re=first?/("(?:[^"\\]|\\.)*"|'[^']*')|((?:^|\s)-{1,2}[A-Za-z][\w-]*)|(^\s*(?:sudo\s+)?[\w./-]+)/g:/("(?:[^"\\]|\\.)*"|'[^']*')|((?:^|\s)-{1,2}[A-Za-z][\w-]*)/g,last=0,m,fr=document.createDocumentFragment(),hit=false;
+      while((m=re.exec(t))){hit=true;if(m.index>last)fr.appendChild(document.createTextNode(t.slice(last,m.index)));var sp=document.createElement("span");sp.className=m[1]?"hl-str":m[2]?"hl-flag":"hl-cmd";sp.textContent=m[0];fr.appendChild(sp);last=m.index+m[0].length}
+      first=false;if(!hit)return;if(last<t.length)fr.appendChild(document.createTextNode(t.slice(last)));c.replaceChild(fr,n)})})})}catch(e){}}
+epStep(codeHl);
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){if(a[j].nodeType===1&&(a[j].classList.contains("ep-dlg-bd")||a[j].querySelector&&a[j].querySelector(".epx"))){codeHl();pillIcons();return}}}}).observe(document.body,{childList:true})}catch(e){}
+/* section icons from the Round set (no custom svg): Alarms = the AI block's alarm icon */
+tlGroupIcon=function(n){return n==="Telemetry"?mi("timeline"):n==="Alarms"?mi("notification_important"):n==="Attributes"?mi("data_object"):/^Assets/.test(n)?mi("domain"):/devices/i.test(n)?mi("memory"):""};
