@@ -4962,3 +4962,42 @@ html body .tb-root .ep-rcpage .tb-main-toolbar .ep-rct{margin:0!important;font:5
 html body .tb-root #epPage .eph-side{padding-bottom:0!important}
 html body .tb-root .eph-emptygrp{display:none!important}
 html body .tb-root #epPage .eph-side>.eph-sgrp{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+
+/* ===== 21.12 review (4) ===== */
+.ep-kvac .ep-mselo.act{background:rgba(29,27,32,.12)!important}
+/* alarm state in a lane: the page-title size, not a display number */
+html body .tb-root .eph-tl-lane b.v-al,html body .tb-root .eph-tl-lane .r>b.al{font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px!important}
+/* Queue next to the rule chain */
+html body .tb-root .eph-qinl{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);white-space:nowrap}
+html body .tb-root .eph-qinl>.k{display:inline-flex;align-items:center;gap:4px;color:rgba(0,0,0,.6)}
+/* tables: name column 500, Unassigned dimmed */
+html body .tb-root .eg-tdframe table[data-strong="2"] tbody td:nth-child(2),html body .tb-root .eg-tdframe table[data-strong="3"] tbody td:nth-child(3),html body .tb-root .eg-tdframe table[data-strong="4"] tbody td:nth-child(4),html body .tb-root .eg-tdframe table[data-strong="5"] tbody td:nth-child(5){font-weight:500!important}
+html body .tb-root .eg-tdframe td.eph-dimtd{color:rgba(0,0,0,.38)!important}
+/* severity: icon + plain text */
+html body .tb-root .eg-tdchip.eph-sev{display:inline-flex!important;align-items:center;gap:6px;padding:0!important;background:none!important;border:0!important;border-radius:0!important;color:rgba(0,0,0,.87)!important;font-weight:400!important;--sc:rgba(0,0,0,.54)}
+html body .tb-root .eg-tdchip.eph-sev::before{content:"";flex:none;width:16px;height:16px;background:var(--sc);-webkit-mask:var(--si) center/16px 16px no-repeat;mask:var(--si) center/16px 16px no-repeat}
+html body .tb-root .eph-sev-critical{--sc:#d12730!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8l4-4 4 4M4 12.5l4-4 4 4'/%3E%3C/svg%3E")}
+html body .tb-root .eph-sev-major{--sc:#f36900!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10l4-4 4 4'/%3E%3C/svg%3E")}
+html body .tb-root .eph-sev-minor{--sc:#e69500!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3.5 6h9M3.5 10h9'/%3E%3C/svg%3E")}
+html body .tb-root .eph-sev-warning{--sc:#b26500!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")}
+html body .tb-root .eph-sev-indeterminate{--sc:rgba(0,0,0,.54)!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E")}
+/* Overview data · Tables */
+html body .tb-root.ep-ovt .eph-pinwrap:has(.eph-ovt) :is(.eph-pinh,.eph-tl,.eph-tl-nav,.eph-attrcard){display:none!important}
+html body .tb-root .eph-ovt .eph-ovts+.eph-ovts{border-top:6px solid #f5f5f5}
+html body .tb-root .eph-ovt .eph-ovts{padding-bottom:8px}
+html body .tb-root .eph-ovt .eph-ovtf{border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;background:none!important}
+html body .tb-root .eph-ovt .eph-ovth .eph-axttl{display:inline-flex;align-items:center;gap:8px}
+html body .tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>b{font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px!important}
+html body .tb-root .eph-ovt .eph-ovth{padding:16px 16px 6px 20px!important;display:flex;align-items:center}
+html body .tb-root .eph-ovt .eph-ovth .eph-axttl{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:.1px!important;text-transform:none!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root .eph-ovt .eph-ovth .eph-subic{display:inline-flex;font-style:normal;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-ovt .eph-ovth .eph-subic :is(.mat-icon,svg){width:20px!important;height:20px!important;font-size:20px!important}
+html body .tb-root .eph-ovt .eph-ovtf :is(th,td):first-child{padding-left:20px!important}
+html body .tb-root .eph-ovt .eph-ovtf .eg-tdtbl{overflow-x:auto}
+html body .tb-root .eph-pinh>.eph-altl .eph-axttl{display:inline-flex;align-items:center;gap:8px}
+html body .tb-root .eph-pinh>.eph-altl .eph-subic{display:inline-flex;font-style:normal;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-pinh>.eph-altl .eph-subic :is(.mat-icon,svg){width:20px!important;height:20px!important;font-size:20px!important}
+html body .tb-root .eph-pinh>.eph-subla{margin-right:8px}
+html body .tb-root.tb-root.tb-root .eph-tl .eg-tdchip.eph-sev{color:rgba(0,0,0,.87)!important;background:none!important;padding:0!important}
+html body .tb-root .eg-tdframe table[data-strong="1"] tbody td:nth-child(1){font-weight:500!important}
+html body .tb-root .eph-ovt tr[data-ovgo]{cursor:pointer}

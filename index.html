@@ -13541,6 +13541,45 @@ html body .tb-root .ep-rcpage .tb-main-toolbar .ep-rct{margin:0!important;font:5
 html body .tb-root #epPage .eph-side{padding-bottom:0!important}
 html body .tb-root .eph-emptygrp{display:none!important}
 html body .tb-root #epPage .eph-side>.eph-sgrp{border:0!important;border-top:6px solid #f5f5f5!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+
+/* ===== 21.12 review (4) ===== */
+.ep-kvac .ep-mselo.act{background:rgba(29,27,32,.12)!important}
+/* alarm state in a lane: the page-title size, not a display number */
+html body .tb-root .eph-tl-lane b.v-al,html body .tb-root .eph-tl-lane .r>b.al{font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px!important}
+/* Queue next to the rule chain */
+html body .tb-root .eph-qinl{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);white-space:nowrap}
+html body .tb-root .eph-qinl>.k{display:inline-flex;align-items:center;gap:4px;color:rgba(0,0,0,.6)}
+/* tables: name column 500, Unassigned dimmed */
+html body .tb-root .eg-tdframe table[data-strong="2"] tbody td:nth-child(2),html body .tb-root .eg-tdframe table[data-strong="3"] tbody td:nth-child(3),html body .tb-root .eg-tdframe table[data-strong="4"] tbody td:nth-child(4),html body .tb-root .eg-tdframe table[data-strong="5"] tbody td:nth-child(5){font-weight:500!important}
+html body .tb-root .eg-tdframe td.eph-dimtd{color:rgba(0,0,0,.38)!important}
+/* severity: icon + plain text */
+html body .tb-root .eg-tdchip.eph-sev{display:inline-flex!important;align-items:center;gap:6px;padding:0!important;background:none!important;border:0!important;border-radius:0!important;color:rgba(0,0,0,.87)!important;font-weight:400!important;--sc:rgba(0,0,0,.54)}
+html body .tb-root .eg-tdchip.eph-sev::before{content:"";flex:none;width:16px;height:16px;background:var(--sc);-webkit-mask:var(--si) center/16px 16px no-repeat;mask:var(--si) center/16px 16px no-repeat}
+html body .tb-root .eph-sev-critical{--sc:#d12730!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8l4-4 4 4M4 12.5l4-4 4 4'/%3E%3C/svg%3E")}
+html body .tb-root .eph-sev-major{--sc:#f36900!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10l4-4 4 4'/%3E%3C/svg%3E")}
+html body .tb-root .eph-sev-minor{--sc:#e69500!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3.5 6h9M3.5 10h9'/%3E%3C/svg%3E")}
+html body .tb-root .eph-sev-warning{--sc:#b26500!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E")}
+html body .tb-root .eph-sev-indeterminate{--sc:rgba(0,0,0,.54)!important;--si:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E")}
+/* Overview data · Tables */
+html body .tb-root.ep-ovt .eph-pinwrap:has(.eph-ovt) :is(.eph-pinh,.eph-tl,.eph-tl-nav,.eph-attrcard){display:none!important}
+html body .tb-root .eph-ovt .eph-ovts+.eph-ovts{border-top:6px solid #f5f5f5}
+html body .tb-root .eph-ovt .eph-ovts{padding-bottom:8px}
+html body .tb-root .eph-ovt .eph-ovtf{border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;background:none!important}
+html body .tb-root .eph-ovt .eph-ovth .eph-axttl{display:inline-flex;align-items:center;gap:8px}
+html body .tb-root.tb-root .eph-tl .eph-tl-alarms.eph-tl-vleft>.l>.eph-tlnow>b{font:500 20px/28px Roboto,sans-serif!important;letter-spacing:.15px!important}
+html body .tb-root .eph-ovt .eph-ovth{padding:16px 16px 6px 20px!important;display:flex;align-items:center}
+html body .tb-root .eph-ovt .eph-ovth .eph-axttl{font:500 16px/24px Roboto,sans-serif!important;letter-spacing:.1px!important;text-transform:none!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root .eph-ovt .eph-ovth .eph-subic{display:inline-flex;font-style:normal;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-ovt .eph-ovth .eph-subic :is(.mat-icon,svg){width:20px!important;height:20px!important;font-size:20px!important}
+html body .tb-root .eph-ovt .eph-ovtf :is(th,td):first-child{padding-left:20px!important}
+html body .tb-root .eph-ovt .eph-ovtf .eg-tdtbl{overflow-x:auto}
+html body .tb-root .eph-pinh>.eph-altl .eph-axttl{display:inline-flex;align-items:center;gap:8px}
+html body .tb-root .eph-pinh>.eph-altl .eph-subic{display:inline-flex;font-style:normal;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-pinh>.eph-altl .eph-subic :is(.mat-icon,svg){width:20px!important;height:20px!important;font-size:20px!important}
+html body .tb-root .eph-pinh>.eph-subla{margin-right:8px}
+html body .tb-root.tb-root.tb-root .eph-tl .eg-tdchip.eph-sev{color:rgba(0,0,0,.87)!important;background:none!important;padding:0!important}
+html body .tb-root .eg-tdframe table[data-strong="1"] tbody td:nth-child(1){font-weight:500!important}
+html body .tb-root .eph-ovt tr[data-ovgo]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -18984,6 +19023,85 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!RCP
   var g=t.closest("#epRC .rcgrp");if(g){ev.stopPropagation();g.classList.toggle("closed");return}
   if(t.closest("#epRC")&&t.closest("button,.rcsel,.rccol,a")){ev.preventDefault();ev.stopPropagation()}},true);
 window.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&RCP&&!document.querySelector(".ep-dlg-bd,.ep-menu,.ep-mselp")){rcClose()}},true);
+
+
+/* ===== 21.12 review (4) ===== */
+/* Add telemetry › Key is an autocomplete with the entity's telemetry keys, as on the platform (ui-ngx add-attribute-dialog:
+   tb-string-autocomplete, fetchOptionsFn only when isTelemetry). Attributes keep a plain input there. Picking an existing key is allowed:
+   telemetry gets a new data point with the current time (it becomes the latest value, the history stays), an attribute is overwritten. */
+var KVAC=null;
+function kvAcClose(){if(KVAC){KVAC.remove();KVAC=null}}
+function kvAcShow(inp){var d=GD.kv;if(!d||d.mode!=="add"||d.kind!=="t"||!d.keys||!d.keys.length||!inp||!inp.isConnected){kvAcClose();return}
+  var s=inp.value.trim().toLowerCase(),list=d.keys.filter(function(k){return k.toLowerCase().indexOf(s)>=0});if(!list.length){kvAcClose();return}
+  if(!KVAC){KVAC=document.createElement("div");KVAC.className="ep-mselp ep-kvac";KVAC.setAttribute("role","listbox");document.body.appendChild(KVAC)}
+  KVAC.innerHTML=list.map(function(k){return '<button type="button" tabindex="-1" class="ep-mselo'+(k===inp.value.trim()?' sel':'')+'" role="option" data-kvac="'+q(k)+'">'+q(k)+'</button>'}).join("");
+  var r=inp.getBoundingClientRect();KVAC.style.cssText="position:fixed;left:"+r.left+"px;top:"+(r.bottom+2)+"px;width:"+r.width+"px;max-height:"+Math.max(120,Math.min(256,innerHeight-r.bottom-12))+"px;overflow:auto"}
+function kvAcPick(k){var d=GD.kv,inp=$('.ep-dlg-kv [data-kv="key"]');if(!d||!inp)return;inp.value=k;d.key=k;d.tk=1;kvAcClose();kvSync();try{inp.focus()}catch(e){}}
+var kvAddOpenK=kvAddOpen;kvAddOpen=function(kind){kvAddOpenK(kind);try{if(GD.kv&&kind==="t"){var ks=[];$$('#egDrawer .eg-tdframe,#epPage .eg-tdframe').forEach(function(fr){if(!fr.offsetParent)return;
+  [].forEach.call(fr.querySelectorAll('[data-menu="tblRow"][data-kind="t"]'),function(b){var k=b.getAttribute("data-key");if(k&&ks.indexOf(k)<0)ks.push(k)})});GD.kv.keys=ks.sort();var i=$('.ep-dlg-kv [data-kv="key"]');if(i){i.setAttribute("role","combobox");i.setAttribute("aria-autocomplete","list");kvAcShow(i)}}}catch(e){}};
+document.addEventListener("focusin",function(ev){var t=ev.target;if(t&&t.matches&&t.matches('.ep-dlg-kv [data-kv="key"]'))kvAcShow(t)},true);
+document.addEventListener("input",function(ev){var t=ev.target;if(t&&t.matches&&t.matches('.ep-dlg-kv [data-kv="key"]'))kvAcShow(t)},true);
+document.addEventListener("focusout",function(ev){var t=ev.target;if(t&&t.matches&&t.matches('.ep-dlg-kv [data-kv="key"]'))setTimeout(kvAcClose,120)},true);
+window.addEventListener("mousedown",function(ev){var b=ev.target.closest&&ev.target.closest("[data-kvac]");if(b){ev.preventDefault();ev.stopPropagation();kvAcPick(b.getAttribute("data-kvac"));return}
+  if(KVAC&&!(ev.target.matches&&ev.target.matches('.ep-dlg-kv [data-kv="key"]')))kvAcClose()},true);
+window.addEventListener("keydown",function(ev){if(!KVAC)return;var t=ev.target;if(!t.matches||!t.matches('.ep-dlg-kv [data-kv="key"]'))return;var os=[].slice.call(KVAC.querySelectorAll(".ep-mselo")),cur=KVAC.querySelector(".ep-mselo.act"),i=os.indexOf(cur);
+  if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();kvAcClose();return}
+  if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();ev.stopPropagation();i=ev.key==="ArrowDown"?(i+1)%os.length:(i<=0?os.length-1:i-1);os.forEach(function(o,j){o.classList.toggle("act",j===i)});try{os[i].scrollIntoView({block:"nearest"})}catch(e){}return}
+  if(ev.key==="Enter"&&cur){ev.preventDefault();ev.stopPropagation();kvAcPick(cur.getAttribute("data-kvac"))}},true);
+var dlgCloseKv=dlgClose;dlgClose=function(){kvAcClose();return dlgCloseKv.apply(this,arguments)};
+
+/* Overview data block with nothing but alarms (no telemetry pinned): its title is "Alarms", not "Connection & data" */
+function tlAlarmsTitle(){try{$$("#egDrawer .eph-pinwrap,#epPage .eph-pinwrap").forEach(function(w){var h=w.querySelector(".eph-pinh");if(!h||h.querySelector(".eph-dsttl,.eph-altl"))return;
+  var sp=h.firstElementChild;if(!sp||sp.tagName!=="SPAN"||!/^Connection (&|&amp;) data$/.test(sp.textContent.trim()))return;
+  var lanes=[].filter.call(w.querySelectorAll(".eph-tl-lane"),function(l){return l.offsetParent&&!l.classList.contains("eph-tl-conn")});
+  if(!lanes.length||lanes.some(function(l){return !l.classList.contains("eph-tl-alarms")}))return;
+  sp.classList.add("eph-altl","eph-dsttl");sp.innerHTML='<span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon("Alarms")+'</i>Alarms</span>';
+  var sub=w.querySelector('.eph-tl-sub[data-tlg="Alarms"]'),va=sub&&sub.querySelector("[data-gtab]");if(va){var fx=h.querySelector(".flex-1");if(fx)fx.insertAdjacentElement("afterend",va)}
+  if(sub)sub.classList.add("eph-emptygrp")})}catch(e){}}
+epStep(tlAlarmsTitle);
+
+/* device › Processing: Queue sits in the Rule chain row — neither is edited here (both come from the device profile) */
+function qInline(){try{if(S.ent!=="device")return;$$("#egDrawer .epd-row,#epPage .epd-row").forEach(function(row){var k=row.querySelector(":scope>.epd-k");if(!k||!k.firstChild||String(k.firstChild.textContent).trim()!=="Queue")return;
+  var rc=row.nextElementSibling,rk=rc&&rc.querySelector(":scope>.epd-k");if(!rk||!rk.firstChild||String(rk.firstChild.textContent).trim()!=="Rule chain")return;
+  var v=rc.querySelector(":scope>.epd-v"),qv=row.querySelector(":scope>.epd-v .eph-q")||row.querySelector(":scope>.epd-v");if(!v||!qv||v.querySelector(".eph-qinl"))return;
+  var s=document.createElement("span");s.className="eph-qinl";s.innerHTML='<span class="k">Queue</span>';var hp=k.querySelector(".eph-help");if(hp)s.firstChild.appendChild(hp);
+  var val=document.createElement("span");val.className="eph-q";val.textContent=qv.textContent.trim();s.appendChild(val);
+  var pen=v.querySelector(".eph-fpen");if(pen)v.insertBefore(s,pen);else v.appendChild(s);row.remove()})}catch(e){}}
+epStep(qInline);
+
+/* tables: the name column (Key / Name / alarm Type) is 500; "Unassigned" is dimmed; a severity carries an icon (as Jira priority) instead of coloured text */
+var SEVS={critical:1,major:1,minor:1,warning:1,indeterminate:1};
+function tblMarks(){try{$$(".eg-tdframe table").forEach(function(t){var ths=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.replace(/[↑↓]/g,"").trim()});if(!ths.length)return;
+    var al=ths.indexOf("Severity")>=0,i=al?ths.indexOf("Type"):Math.max(ths.indexOf("Key"),ths.indexOf("Name")),want=i>=0?String(i+1):"";if((t.getAttribute("data-strong")||"")!==want){if(want)t.setAttribute("data-strong",want);else t.removeAttribute("data-strong")}
+    var a=ths.indexOf("Assignee");if(a>=0)[].forEach.call(t.querySelectorAll("tbody tr"),function(tr){var td=tr.children[a];if(td){var un=td.textContent.trim()==="Unassigned";if(td.classList.contains("eph-dimtd")!==un)td.classList.toggle("eph-dimtd",un)}})});
+  $$(".eg-tdchip:not(.eph-sev)").forEach(function(c){var s=c.textContent.trim().toLowerCase();if(SEVS[s]&&c.children.length===0)c.classList.add("eph-sev","eph-sev-"+s)})}catch(e){}}
+epStep(tblMarks);
+
+/* A/B "Overview data": Timeline (today) or Tables — no time axis and no charts; pinned telemetry, alarms and pinned attributes are plain tables,
+   the same ones as in the Latest telemetry, Alarms and Attributes tabs (built by the same tabDemo) */
+if(!S.ovdDef){S.ovd="timeline";S.ovdDef=1}
+PD_NEW.unshift("ovd");
+(function(){var hostAdd=function(){var host=document.querySelector("#pd .pd-left");if(!host||host.querySelector('[data-pd="ovd"]'))return;
+  host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Data on the Overview: the timeline with charts, or plain tables with the latest values — as the Latest telemetry, Alarms and Attributes tabs"><span class="k">Overview data</span><span class="pd-segs">'+[["timeline","Timeline"],["tables","Tables"]].map(function(o){return '<button data-pd="ovd" data-val="'+o[0]+'" class="'+(S.ovd===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
+  var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
+function ovtFrame(name,r,keys,max){var d=document.createElement("div");try{d.innerHTML=tabDemo(name,r)}catch(e){return ""}var fr=d.querySelector(".eg-tdframe");if(!fr)return "";
+  if(keys)[].slice.call(fr.querySelectorAll("tbody tr")).forEach(function(tr){var k=tr.children[2]?tr.children[2].textContent.trim():"";if(keys.indexOf(k)<0)tr.remove()});
+  if(!fr.querySelector("tbody tr"))return "";if(max)[].slice.call(fr.querySelectorAll("tbody tr")).slice(max).forEach(function(tr){tr.remove()});[].slice.call(fr.querySelectorAll(".eg-tdhead,.eg-tdfoot,.eg-tdcb")).forEach(function(x){x.remove()});fr.classList.add("eph-ovtf");return fr.outerHTML}
+function ovTables(){try{var on=S.ovd==="tables",rt=document.querySelector(".tb-root");if(rt&&rt.classList.contains("ep-ovt")!==on)rt.classList.toggle("ep-ovt",on);if(!on)return;
+  ["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc),w=root&&root.querySelector(".eph-pinwrap");if(!w||w.querySelector(".eph-ovt"))return;var r=rec();if(!r)return;
+    var keys=function(kind){var o=[];[].forEach.call(w.querySelectorAll('[data-menu="tlRow"][data-kind="'+kind+'"]'),function(b){var k=b.getAttribute("data-key");if(k&&o.indexOf(k)<0)o.push(k)});return o},tk=keys("t"),ak=keys("a");
+    var sec=function(name,tab,html){return html?'<div class="eph-ovts"><div class="epd-sech eph-ovth"><span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(name)+'</i>'+name+'</span><span class="flex-1"></span><button class="mdc-button epd-edit eph-subla" data-gtab="'+tab+'"><span class="mdc-button__label">View all</span>'+mi("chevron_right")+'</button></div>'+html+'</div>':""};
+    /* other groups of the timeline (an asset's related devices / assets): Name · State */
+    var rel="";[].forEach.call(w.querySelectorAll(".eph-tl-sub[data-tlg]"),function(sub){var g=sub.getAttribute("data-tlg");if(g==="Alarms"||g==="Telemetry"||g==="Attributes")return;var rows=[],n=sub.nextElementSibling;
+      while(n&&!n.classList.contains("eph-tl-sub")){if(n.classList.contains("eph-tl-lane")){var l=n.querySelector(".l"),b=n.querySelector(".eph-tlnow b"),nm=l?(l.getAttribute("title")||""):"";if(nm)rows.push('<tr data-ovgo="'+q(nm)+'"><td>'+q(nm)+'</td><td>'+q(b?b.textContent.trim():"")+'</td></tr>')}n=n.nextElementSibling}
+      if(!rows.length)return;var va=sub.querySelector(".eph-subla");
+      rel+='<div class="eph-ovts"><div class="epd-sech eph-ovth"><span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(g)+'</i>'+q(g)+'</span><span class="flex-1"></span>'+(va?va.outerHTML:"")+'</div><div class="eg-tdframe eph-ovtf"><div class="eg-tdtbl"><table data-strong="1"><thead><tr><th>Name</th><th>State</th></tr></thead><tbody>'+rows.join("")+'</tbody></table></div></div></div>'});
+    var h=sec("Telemetry","Latest telemetry",tk.length?ovtFrame("Latest telemetry",r,tk):"")+rel+sec("Alarms","Alarms",ovtFrame("Alarms",r,null,5))+sec("Attributes","Attributes",ak.length?ovtFrame("Attributes",r,ak):"");if(!h)return;
+    var box=document.createElement("div");box.className="eph-ovt";box.innerHTML=h;(w.querySelector(".eph-pinsec")||w).appendChild(box)})}catch(e){}}
+epStep(ovTables);
+
+window.addEventListener("click",function(ev){var tr=ev.target.closest&&ev.target.closest(".eph-ovt tr[data-ovgo]");if(!tr)return;var w=tr.closest(".eph-pinwrap"),nm=tr.getAttribute("data-ovgo");
+  var l=w&&[].filter.call(w.querySelectorAll(".eph-tl-lane .l.eph-tl-go"),function(x){return x.getAttribute("title")===nm})[0];if(l){ev.preventDefault();ev.stopPropagation();l.click()}},true);
 
 
 /* ================================================================
