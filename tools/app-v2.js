@@ -4435,3 +4435,35 @@ function profSelFix(){try{var ch=0;$$("#egDrawer .epd-sec.editing .epd-row,#epPa
   if(ch)try{mselEnhance()}catch(e){}}catch(e){}}
 epStep(profSelFix);
 document.addEventListener("change",function(ev){var t=ev.target;if(!t||!t.hasAttribute||!t.hasAttribute("data-eprof"))return;var ed=t.closest(".epd-sec.editing");var sv=ed&&ed.querySelector('[data-dmode="save"]');if(sv){sv.disabled=false;sv.classList.remove("mat-mdc-button-disabled")}},true);
+
+/* ===== 21.12 review: selection in Attributes / Latest telemetry.
+   (1) An action button in the table header — Show on widget, Generate dashboard with AI — turns on selection for that action: the bar
+       says what to select and has Cancel / Done; Done runs the action with the checked keys.
+   (2) Row checkboxes stay and work as before; the bar then offers the actions as icon buttons with tooltips (their text labels
+       wrapped on narrow panels). ===== */
+var SELM=null;
+function selKind(fr){return fr.querySelector('.eg-tdhead button[title="Add telemetry"]')?"t":fr.querySelector('.eg-tdhead button[title="Add attribute"]')?"a":""}
+function selClear(fr){[].forEach.call(fr.querySelectorAll("tbody tr.ep-tdchk"),function(r){r.classList.remove("ep-tdchk");var b=r.querySelector(".eg-tdbox");if(b)b.classList.remove("on")})}
+function tdSelModeBar(fr){var kind=selKind(fr);if(!kind)return;var hd=fr.querySelector(".eg-tdhead"),bar=hd&&hd.querySelector(".ep-tdselbar"),n=fr.querySelectorAll("tbody tr.ep-tdchk").length,m=SELM;if(!hd)return;
+  fr.classList.toggle("ep-selm",!!m);
+  if(bar)[].forEach.call(bar.querySelectorAll(".ep-selbtn"),function(b){if(!b.title){var l=b.querySelector(".mdc-button__label");b.title=l?l.textContent:"";b.setAttribute("aria-label",b.title)}});
+  if(!m){if(bar){bar.classList.remove("ep-selm-act");[].forEach.call(bar.querySelectorAll(".ep-selmb"),function(x){x.remove()})}return}
+  if(!bar){hd.insertAdjacentHTML("beforeend",'<div class="ep-selbar ep-tdselbar"><span class="ep-selt"></span><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Delete selected">'+mi("delete")+'</button></div>');bar=hd.querySelector(".ep-tdselbar")}
+  bar.classList.add("ep-selm-act");var what=kind==="t"?"telemetry":"attributes";
+  bar.querySelector(".ep-selt").innerHTML='<span class="t">'+(m.act==="ai"?"Select "+what+" for the dashboard":"Select "+what+" to show on widget")+'</span><small>'+(n?n+" selected":"Nothing selected yet")+'</small>';
+  if(!bar.querySelector(".ep-selmb"))bar.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-button ep-selmb ep-selm-x" data-selm="cancel"><span class="mdc-button__label">Cancel</span></button><button type="button" class="mdc-button ep-selmb ep-selm-ok" data-selm="done"><span class="mdc-button__label">Done</span></button>');
+  var ok=bar.querySelector(".ep-selm-ok");if(ok)ok.disabled=!n}
+var tdSelM=tdSel;tdSel=function(fr){tdSelM(fr);try{tdSelModeBar(fr)}catch(e){}};
+function selHeadBtns(){try{if(SELM&&!document.querySelector(".eg-tdframe.ep-selm"))SELM=null;
+  $$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){var kind=selKind(fr);if(!kind)return;var hd=fr.querySelector(".eg-tdhead");if(!hd||hd.querySelector("[data-selact]"))return;
+    var add=hd.querySelector('button[title="Add attribute"],button[title="Add telemetry"]');if(!add)return;var a='<span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span>',z='<span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span>',
+      btn=function(act,ic,tt){return '<button class="'+add.className+'" title="'+tt+'" aria-label="'+tt+'" data-selact="'+act+'">'+a+mi(ic)+z+'</button>'};
+    add.insertAdjacentHTML("beforebegin",btn("widget","widgets","Show on widget")+(kind==="t"?btn("ai","auto_awesome","Generate dashboard with AI"):""))})}catch(e){}}
+epStep(selHeadBtns);
+function selCancel(fr){SELM=null;selClear(fr);tdSel(fr);try{selSync()}catch(e){}}
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  var a=t.closest(".eg-tdhead [data-selact]");if(a){ev.stopPropagation();ev.preventDefault();var fr=a.closest(".eg-tdframe");SELM={act:a.getAttribute("data-selact")};tdSel(fr);try{selSync()}catch(e){}return}
+  var b=t.closest(".ep-tdselbar [data-selm]");if(!b)return;ev.stopPropagation();ev.preventDefault();var fr2=b.closest(".eg-tdframe"),m=SELM;
+  if(b.getAttribute("data-selm")==="cancel"){selCancel(fr2);return}
+  if(b.disabled||!m)return;SELM=null;tdSel(fr2);var go=fr2.querySelector(m.act==="ai"?".ep-tdselbar .ep-selai":".ep-tdselbar .ep-selwid");if(go)go.click();else selCancel(fr2)},true);
+document.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||!SELM||document.querySelector(".ep-dlg-bd")||(typeof MSEL!=="undefined"&&MSEL))return;var fr=document.querySelector(".eg-tdframe.ep-selm");if(!fr)return;ev.preventDefault();ev.stopPropagation();selCancel(fr)},true);
