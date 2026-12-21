@@ -5785,3 +5785,9 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-f
 /* Check connectivity: a wide divider above Latest telemetry */
 html body .ep-dlg-conn .ep-fpanel:has(>.ep-fpanel-x){border-top:6px solid #f5f5f5!important}
 html body .ep-dlg-conn .ep-fpanel>.ep-fpanel-x{padding-top:12px!important}
+
+/* ===== 21.12 review (19) ===== */
+/* Relations as tables: no empty toolbar row; the "this entity" card does not react to hover */
+html body .tb-root :is(#egDrawer,#epPage) .eph-relframe:has(.eph-rtbl)>.eg-tdhead{display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) .eph-rnode.eph-rself,html body .tb-root :is(#egDrawer,#epPage) .eph-rnode.eph-rself:hover{cursor:default!important;border-color:#033633!important;box-shadow:none!important;background:#fff!important}
+html body .tb-root :is(#egDrawer,#epPage) .eph-rnode.eph-rself:hover .t>*{text-decoration:none!important}

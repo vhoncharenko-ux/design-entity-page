@@ -843,7 +843,7 @@ function dlgOwner(r){var own=r.cust||"Tenant",gr=(r.gr&&r.gr.length?r.gr:[]);
   var body=dlgField("Owner*",own,mi("arrow_drop_down"))+'<label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+gr.map(function(g){return '<span class="ep-chip">'+g+mi("cancel")+'</span>'}).join("")+'<input placeholder="'+(gr.length?'':'Enter group name')+'"></span></label>';
   dlgOpen("Manage owner and groups",body,dlgBtn("Cancel","close")+dlgBtn("Update","save",1,1),"ep-dlg-owner")}
 /* Generate dashboard with AI: no telemetry → the platform's modal; otherwise the assistant gets the prompt */
-function dlgAi(r){var has=r.st!==0&&telOf(r).length;if(has){dlgClose();S.ai=1;save();renderAI();var ta=$("#epAi textarea");if(ta){ta.value="Generate a dashboard for the device "+r.n;ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus()}return}
+function dlgAi(r){var has=r.st!==0&&telOf(r).length;if(has){dlgClose();S.ai=1;save();renderAI();var ta=$("#epAi textarea");try{aiSend("Build a dashboard for "+r.n)}catch(e){if(ta){ta.value="Build a dashboard for "+r.n;ta.dispatchEvent(new Event("input",{bubbles:true}));ta.focus()}}return}
   dlgOpen("No telemetry data found",'<div class="ep-nodata">'+mi("sensors_off")+'<span>This device has not sent any telemetry yet.<br>Please send telemetry from the device first, then generate the dashboard.</span></div>',dlgBtn("Cancel","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="conn">'+mi("send")+'<span class="mdc-button__label">Send telemetry</span></button>',"ep-dlg-small")}
 /* Delete device: the confirm dialog */
 function dlgDel(r){dlgOpen("Are you sure you want to delete the device '"+r.n+"'?",'<div class="ep-dlg-x2">Be careful, after the confirmation the device and all related data will become unrecoverable.</div>',dlgBtn("No","close")+dlgBtn("Yes","del",1),"ep-dlg-small ep-dlg-confirm")}
@@ -5095,3 +5095,13 @@ var tdSelModeBarT=tdSelModeBar;tdSelModeBar=function(fr){var x=tdSelModeBarT.app
 function smallFix(){try{$$("#egDrawer [data-kchart] .mat-icon,#epPage [data-kchart] .mat-icon").forEach(function(i){if(!i.firstElementChild&&i.textContent.trim()!=="widgets")i.textContent="widgets"});
   $$("#egDrawer .eph-fmore[data-more],#epPage .eph-fmore[data-more]").forEach(function(m){var t=m.getAttribute("data-more").split("\n").join(", ");if(m.title!==t)m.title=t})}catch(e){}}
 epStep(smallFix);
+
+
+/* ===== 21.12 review (19) ===== */
+/* Defaults as agreed: Overview data = Tables (the rest already matches) */
+if(!S.ovdDef2){S.ovd="tables";S.ovdDef2=1;try{save()}catch(e){}}
+/* New AI dashboard: as on the platform (attribute-table generateDashboard → AiDashboardGenerationService.askInChat) the assistant opens
+   and gets "Build a dashboard for {name} showing {keys}"; the selection is cleared */
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-tdselbar .ep-selai");if(!b)return;ev.preventDefault();ev.stopPropagation();var fr=b.closest(".eg-tdframe"),r=rec();if(!fr||!r)return;
+  var keys=nwChecked(fr);[].forEach.call(fr.querySelectorAll("tr.ep-tdchk"),function(tr){tr.classList.remove("ep-tdchk")});[].forEach.call(fr.querySelectorAll(".eg-tdbox.on,.eg-tdbox.ind"),function(x){x.classList.remove("on","ind")});SELM=null;try{tdSel(fr)}catch(e){}
+  S.ai=1;try{save()}catch(e){}renderAI();try{aiSend(keys.length?"Build a dashboard for "+r.n+" showing "+keys.join(", "):"Build a dashboard for "+r.n)}catch(e){}},true);
