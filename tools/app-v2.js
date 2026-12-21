@@ -830,7 +830,7 @@ function dlgConn(r){var t=dlgTok(r),host="thingsboard.cloud",p=DLG.proto,os=DLG.
     MQTT:{Windows:"Use the instructions to download, install, setup and run mosquitto_pub",MacOS:"$brew install mosquitto",Linux:"$sudo apt-get install mosquitto-clients"},
     CoAP:{Windows:"Use the instructions to download, install, setup and run coap-client",MacOS:"$brew install libcoap",Linux:"$sudo apt-get install -y libcoap-1-0-bin"}};
   var ins=INST[p][os],c=CMD[p];
-  body+=dlgToggle("proto",["HTTP","MQTT","CoAP"],p)+'<div class="ep-dlg-hint">Use the following instructions for sending telemetry on behalf of the device using shell</div>'+
+  body+=dlgToggle("proto",["HTTP","MQTT","CoAP"],p)+
     '<div class="ep-ostabs">'+["Windows","MacOS","Linux"].map(function(o){return '<button class="'+(o===os?'on':'')+'" data-dlgset="os|'+o+'">'+mi(o==="Windows"?"window":o==="MacOS"?"laptop_mac":"terminal")+o+'</button>'}).join("")+'</div>'+
     '<div class="ep-fpanel"><div class="ep-fpanel-t">Step 1. Install necessary client tools</div>'+(ins[0]==="$"?dlgCode(ins.slice(1)):'<div class="ep-fpanel-x">'+ins+'</div>')+'</div>'+
     '<div class="ep-fpanel"><div class="ep-fpanel-row"><div class="ep-fpanel-t">Step 2. Execute the following command</div>'+dlgToggle("sec",c.l,DLG.sec==="sec"?c.l[1]:c.l[0])+'</div>'+dlgCode(DLG.sec==="sec"?c.sec:c.noSec)+'</div>';
