@@ -5316,45 +5316,45 @@ html body .tb-root.tb-root.tb-root .eg-tdframe .eg-tdhead>.ep-tdselbar{container
 /* ===== 21.12 review (10): one control size on the entity page ===== */
 /* The header's actions (Copy ID, the icon buttons) are the base: 28px high, radius 4, 13/20 medium, 16px icon, ink, no stroke.
    Toolbars of the tabs follow it: the buttons with text, the search, the switches, the tab pills. */
-html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx){height:28px!important;min-height:28px!important;width:auto!important;min-width:0!important;padding:0 8px!important;gap:4px!important;border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important;flex:none;white-space:nowrap}
-html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):has(.mat-icon){padding:0 8px 0 6px!important}
-html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):is(:hover,:focus-visible){background:rgba(0,0,0,.05)!important}
-html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx) .mdc-button__label{display:inline!important;font:500 13px/20px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.7)!important}
-html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx) :is(.mat-icon,.material-icons){font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;margin:0!important;color:rgba(0,0,0,.6)!important}
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdbtn[disabled] .mdc-button__label{color:rgba(0,0,0,.38)!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx){height:28px!important;min-height:28px!important;width:auto!important;min-width:0!important;padding:0 8px!important;gap:4px!important;border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important;flex:none;white-space:nowrap}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):has(.mat-icon){padding:0 8px 0 6px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):is(:hover,:focus-visible){background:rgba(0,0,0,.05)!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx) .mdc-button__label{display:inline!important;font:500 13px/20px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.7)!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx) :is(.mat-icon,.material-icons){font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;margin:0!important;color:rgba(0,0,0,.6)!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdbtn[disabled] .mdc-button__label{color:rgba(0,0,0,.38)!important}
 /* filled and outlined buttons of the page keep their fill, at the same height */
-html body .tb-root :is(#egDrawer,#epPage) :is(.ep-vcsave,.ep-tdselbar .mdc-button.ep-selmb){height:28px!important;min-height:28px!important;padding:0 12px!important;border-radius:4px!important}
-html body .tb-root :is(#egDrawer,#epPage) :is(.ep-vcsave,.ep-tdselbar .mdc-button.ep-selmb) .mdc-button__label{font:500 13px/20px Roboto,sans-serif!important;letter-spacing:normal!important}
-html body .tb-root :is(#egDrawer,#epPage) .eph-rowact{padding:0 8px 0 6px!important;gap:4px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.ep-vcsave,.ep-tdselbar .mdc-button.ep-selmb){height:28px!important;min-height:28px!important;padding:0 12px!important;border-radius:4px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.ep-vcsave,.ep-tdselbar .mdc-button.ep-selmb) .mdc-button__label{font:500 13px/20px Roboto,sans-serif!important;letter-spacing:normal!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-rowact{padding:0 8px 0 6px!important;gap:4px!important}
 /* search and selects of a toolbar */
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead :is(.eg-tdsearch,.eg-tdsel){height:28px!important;min-height:28px!important;padding:0 8px!important;border-radius:4px!important;gap:6px}
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead .eg-tdsearch :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important}
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead .eg-tdsearch input{font:400 13px/20px Roboto,sans-serif!important;height:20px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead :is(.eg-tdsearch,.eg-tdsel){height:28px!important;min-height:28px!important;padding:0 8px!important;border-radius:4px!important;gap:6px}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead .eg-tdsearch :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead .eg-tdsearch input{font:400 13px/20px Roboto,sans-serif!important;height:20px!important}
 /* switches: a 28px track, 24px options */
-html body .tb-root :is(#egDrawer,#epPage) .tb-toggle-header{height:28px!important;min-height:28px!important;padding:2px!important;box-sizing:border-box!important}
-html body .tb-root :is(#egDrawer,#epPage) .tb-toggle-header .tb-toggle{height:24px!important;min-height:24px!important;padding:0 10px!important;line-height:24px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .tb-toggle-header{height:28px!important;min-height:28px!important;padding:2px!important;box-sizing:border-box!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .tb-toggle-header .tb-toggle{height:24px!important;min-height:24px!important;padding:0 10px!important;line-height:24px!important}
 /* tab pills */
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a{height:28px!important;min-height:28px!important;padding:0 12px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) nav.ep2-tabs a{height:28px!important;min-height:28px!important;padding:0 12px!important}
 /* the toolbar row follows its controls: 48px instead of 64 */
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead{min-height:48px!important;height:auto!important}
-html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .ep-tdselbar .mdc-button.ep-selbtn:not(.ep-seltx){width:28px!important;min-width:28px!important;height:28px!important;border-radius:4px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdframe>.eg-tdhead{min-height:48px!important;height:auto!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .ep-tdselbar .mdc-button.ep-selbtn:not(.ep-seltx){width:28px!important;min-width:28px!important;height:28px!important;border-radius:4px!important}
 
 /* ===== 21.12 review (11) ===== */
 /* inline edit: a line on the left of what is being edited */
-html body .tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>:is(.epd-row:not(.eph-fview),.eph-ffoot){box-shadow:inset 2px 0 0 #00695c!important}
-html body .tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit.eph-nohd{overflow:hidden}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-sec.editing.eph-fedit>:is(.epd-row:not(.eph-fview),.eph-ffoot){box-shadow:inset 2px 0 0 #00695c!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-sec.editing.eph-fedit.eph-nohd{overflow:hidden}
 /* toolbar: the switch next to the search; icons as the header's (20px, ink .54) */
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead>.eg-tdsearch+.tb-toggle-header{margin-left:12px!important}
-.tb-root :is(#egDrawer,#epPage) .eg-tdhead .ep-ib:not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){color:rgba(0,0,0,.54)!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead .eg-tdsearch :is(.mat-icon,.material-icons){color:rgba(0,0,0,.54)!important}
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead>.eph-selnew{margin-left:0!important;margin-right:4px}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead>.eg-tdsearch+.tb-toggle-header{margin-left:12px!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead .ep-ib:not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){color:rgba(0,0,0,.54)!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead .eg-tdsearch :is(.mat-icon,.material-icons){color:rgba(0,0,0,.54)!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead>.eph-selnew{margin-left:0!important;margin-right:4px}
 /* MQTT rows */
-html body .tb-root :is(#egDrawer,#epPage) .eph-crtype [data-copymqtt]{margin-left:6px}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-crtype [data-copymqtt]{margin-left:6px}
 /* facts strip: a light outline instead of a grey plate */
-html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc{background:none!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:none!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>:is(.epd-row:not(.eph-fview),.epd-sfoot.eph-ffoot){box-shadow:inset 2px 0 0 #00695c!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit.eph-nohd{border-radius:0!important}
-html body .tb-root :is(#egDrawer,#epPage) .eph-crtype .eph-cnv>span{display:inline-flex;align-items:center}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-facts.eph-fc{background:none!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-sec.editing.eph-fedit>:is(.epd-row:not(.eph-fview),.epd-sfoot.eph-ffoot){box-shadow:inset 2px 0 0 #00695c!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-sec.editing.eph-fedit.eph-nohd{border-radius:0!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-crtype .eph-cnv>span{display:inline-flex;align-items:center}
 /* severity mark keeps its 12px size wherever the chip sits (the timeline's svg rules stretched it) */
 html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark{display:inline-block!important;width:12px!important;height:12px!important;flex:none;position:static!important}
 html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark svg{display:block!important;width:12px!important;height:12px!important;position:static!important;inset:auto!important;transform:none!important}
@@ -5363,32 +5363,32 @@ html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark svg{display:block!importa
 /* One spec on the entity page, taken from the kit (components.css, ai-theme.scss .k-actions, _ai-icon-button.scss):
    control height 32 (--chat-control); a button with text is outlined: surface, 1px --k-stroke, ink .76, 500 14/20, 18px icon;
    filled = --ai-deep; icon button 32x32, radius 8, 20px icon, ink .54. */
-.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_){align-items:center!important;justify-content:center!important;height:32px!important;min-height:32px!important;width:auto!important;min-width:0!important;padding:0 12px!important;gap:6px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:4px!important;background:#fff!important;box-shadow:none!important;flex:none;white-space:nowrap;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:rgba(0,0,0,.76)!important;cursor:pointer}
-.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):not(#_):not(#_):has(.mat-icon){padding:0 12px 0 8px!important}
-.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important;color:rgba(0,0,0,.87)!important}
-.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_) .mdc-button__label{display:inline!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:inherit!important}
-.tb-root :is(#egDrawer,#epPage) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important;color:rgba(0,0,0,.6)!important}
-.tb-root :is(#egDrawer,#epPage) .eph-copyid.done:not(#_):not(#_){color:#00695c!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_){align-items:center!important;justify-content:center!important;height:32px!important;min-height:32px!important;width:auto!important;min-width:0!important;padding:0 12px!important;gap:6px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:4px!important;background:#fff!important;box-shadow:none!important;flex:none;white-space:nowrap;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:rgba(0,0,0,.76)!important;cursor:pointer}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):not(#_):not(#_):has(.mat-icon){padding:0 12px 0 8px!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important;color:rgba(0,0,0,.87)!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx,.ep-tdselbar .mdc-button.ep-selm-x,.eph-ffoot .mdc-button:not(.epd-save)):not(#_):not(#_) .mdc-button__label{display:inline!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:inherit!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-copyid,.eph-rowact,.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important;color:rgba(0,0,0,.6)!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-copyid.done:not(#_):not(#_){color:#00695c!important}
 /* filled */
-.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 16px!important;border:0!important;border-radius:4px!important;background:#033633!important;box-shadow:none!important}
-.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_) .mdc-button__label{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:#fff!important}
-.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_):is(:hover,:focus-visible):not([disabled]){background:#23504e!important}
-.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_)[disabled]{background:rgba(0,0,0,.12)!important;cursor:default}
-.tb-root :is(#egDrawer,#epPage) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_)[disabled] .mdc-button__label{color:rgba(0,0,0,.38)!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 16px!important;border:0!important;border-radius:4px!important;background:#033633!important;box-shadow:none!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_) .mdc-button__label{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:#fff!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_):is(:hover,:focus-visible):not([disabled]){background:#23504e!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_)[disabled]{background:rgba(0,0,0,.12)!important;cursor:default}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.eph-ffoot .mdc-button.epd-save,.ep-tdselbar .mdc-button.ep-selm-ok,.ep-vcsave):not(#_):not(#_)[disabled] .mdc-button__label{color:rgba(0,0,0,.38)!important}
 /* icon buttons of the header and the toolbars */
-.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_),.tb-root :is(#egDrawer,#epPage) .ep-tdselbar .mdc-button.ep-selbtn:not(.ep-seltx):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important;color:rgba(0,0,0,.54)!important}
-.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:inherit!important}
-.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.87)!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_),.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .ep-tdselbar .mdc-button.ep-selbtn:not(.ep-seltx):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important;color:rgba(0,0,0,.54)!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:inherit!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-acts,.eg-tdhead,.epd-sech) .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.87)!important}
 /* small icon buttons inside rows (edit, copy, show, row menu, chart): 24px, the same ink */
-.tb-root :is(#egDrawer,#epPage) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_){border-radius:6px!important;color:rgba(0,0,0,.54)!important}
-.tb-root :is(#egDrawer,#epPage) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){color:inherit!important}
-.tb-root :is(#egDrawer,#epPage) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){color:rgba(0,0,0,.87)!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_){border-radius:6px!important;color:rgba(0,0,0,.54)!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){color:inherit!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:not(.ep-ib-md):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){color:rgba(0,0,0,.87)!important}
 /* search, switches, tab pills: 32 */
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead :is(.eg-tdsearch,.eg-tdsel){height:32px!important;min-height:32px!important;padding:0 10px!important;border-color:rgba(0,0,0,.2)!important}
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead .eg-tdsearch input{font:400 14px/20px Roboto,sans-serif!important}
-html body .tb-root :is(#egDrawer,#epPage) .tb-toggle-header{height:32px!important;min-height:32px!important;padding:3px!important}
-html body .tb-root :is(#egDrawer,#epPage) .tb-toggle-header .tb-toggle{height:26px!important;min-height:26px!important;padding:0 12px!important;line-height:26px!important}
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a{height:32px!important;min-height:32px!important;padding:0 14px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead :is(.eg-tdsearch,.eg-tdsel){height:32px!important;min-height:32px!important;padding:0 10px!important;border-color:rgba(0,0,0,.2)!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead .eg-tdsearch input{font:400 14px/20px Roboto,sans-serif!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .tb-toggle-header{height:32px!important;min-height:32px!important;padding:3px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .tb-toggle-header .tb-toggle{height:26px!important;min-height:26px!important;padding:0 12px!important;line-height:26px!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) nav.ep2-tabs a{height:32px!important;min-height:32px!important;padding:0 14px!important}
 
 /* ===== checkbox: one style everywhere (16px, 1.5px ink .54, radius 3; checked = --ai-deep with a white check) ===== */
 html body input[type=checkbox]:not(.mdc-checkbox__native-control){-webkit-appearance:none!important;appearance:none!important;width:16px!important;height:16px!important;min-width:16px;flex:none;margin:0;padding:0;box-sizing:border-box;border:1.5px solid rgba(0,0,0,.54)!important;border-radius:3px!important;background:#fff center/12px 12px no-repeat!important;cursor:pointer;vertical-align:middle;transition:background-color .1s,border-color .1s;outline-offset:1px}
@@ -5411,12 +5411,12 @@ html body .tb-root .eg-tdbox.on{background-color:#033633!important;border-color:
 html body .tb-root .eg-tdbox.ind{background-color:#033633!important;border-color:#033633!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' stroke='%23fff' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E")!important}
 
 /* ===== inline edit: no rounding anywhere; the footer's buttons end where the field ends ===== */
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit,html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sec.editing.eph-fedit>:is(.epd-row,.epd-sfoot){border-radius:0!important}
-html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-fedit>.epd-sfoot.eph-ffoot{padding-right:20px!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-sec.editing.eph-fedit,html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-sec.editing.eph-fedit>:is(.epd-row,.epd-sfoot){border-radius:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-fedit>.epd-sfoot.eph-ffoot{padding-right:20px!important}
 
 /* ===== facts strip: larger radius, values in medium ===== */
-html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc{border-radius:12px!important}
-html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc .eph-fchip,html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts.eph-fc .eph-fchip a{font-weight:500!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-facts.eph-fc{border-radius:12px!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-facts.eph-fc .eph-fchip,html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eph-facts.eph-fc .eph-fchip a{font-weight:500!important}
 
 /* ===== header entity icon: the AI block's "device" palette ===== */
 html body .tb-root .eph-entic.eph-entpal{background:#e9efff!important}
@@ -5427,13 +5427,13 @@ html body .tb-root.tb-root.tb-root .k-sev .tb-sev-mark{color:inherit!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root .eg-tdtbl .eg-tdchip.eph-sev.k-sev{font:400 13px/18px Roboto,sans-serif!important}
 
 /* ===== time column ===== */
-html body .tb-root :is(#egDrawer,#epPage) table thead th.eph-tcol{width:180px!important;min-width:180px!important;max-width:180px!important;box-sizing:border-box}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) table thead th.eph-tcol{width:180px!important;min-width:180px!important;max-width:180px!important;box-sizing:border-box}
 
 /* ===== access token mask: mono, as the token ===== */
 html body .tb-root .eph-tok>.eph-tokm{font:400 13px/20px "Roboto Mono",SFMono-Regular,Menlo,monospace!important;letter-spacing:0!important}
 
 /* ===== field icons in Details ===== */
-html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]::before{content:attr(data-ki);font-family:"Material Icons Round";font-weight:400;font-style:normal;font-size:16px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;display:inline-block;width:16px;height:16px;overflow:hidden;margin-right:8px;vertical-align:-3px;color:rgba(0,0,0,.54);flex:none}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-row>.epd-k[data-ki]::before{content:attr(data-ki);font-family:"Material Icons Round";font-weight:400;font-style:normal;font-size:16px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;display:inline-block;width:16px;height:16px;overflow:hidden;margin-right:8px;vertical-align:-3px;color:rgba(0,0,0,.54);flex:none}
 
 /* ===== New widget dialog: tinted preview zone; step 2 = dashboards table ===== */
 .ep-dlg-nw2 .ep-wm.ep-nwpvw{margin:0 -24px -8px!important;padding:16px 24px 20px!important;background:#f1f8f7!important}
@@ -5460,14 +5460,34 @@ html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]::before{conte
 .ep-dlg-nwd label.ep-nwdr.on{background:rgba(0,0,0,.06)}
 .ep-dlg-nwd .ep-nwde{padding:20px;text-align:center;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 .ep-dlg-nwd .ep-awdc{margin-top:14px}
-.tb-root :is(#egDrawer,#epPage) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:is(.on,.eph-favon,[aria-pressed="true"]):not(.eph-tokeye):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#00695c!important}
-html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]{display:inline-flex!important;align-items:center;column-gap:4px}
-html body .tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]::before{margin-right:4px!important;vertical-align:0}
-.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead) .mdc-icon-button:not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-row,.eg-tdtbl tbody,.eph-tl) .ep-ib:is(.on,.eph-favon,[aria-pressed="true"]):not(.eph-tokeye):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#00695c!important}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-row>.epd-k[data-ki]{display:inline-flex!important;align-items:center;column-gap:4px}
+html body .tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .epd-row>.epd-k[data-ki]::before{margin-right:4px!important;vertical-align:0}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-acts,.eg-tdhead) .mdc-icon-button:not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important}
 /* Copy ID in the full page's top bar: the same outlined button */
 .tb-root .eph-copyid:not(#_):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 12px 0 8px!important;gap:6px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:4px!important;background:#fff!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:rgba(0,0,0,.76)!important}
 .tb-root .eph-copyid:not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important;color:rgba(0,0,0,.87)!important}
 .tb-root .eph-copyid:not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important}
 .tb-root .eph-copyid.done:not(#_):not(#_):not(#_):not(#_){color:#00695c!important}
-.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead) :is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important}
-.tb-root :is(#egDrawer,#epPage) :is(.epd-acts,.eg-tdhead,.epd-sech) :is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:32px!important;max-height:32px!important;min-height:32px!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-acts,.eg-tdhead) :is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;border-radius:8px!important}
+.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) :is(.epd-acts,.eg-tdhead,.epd-sech) :is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:32px!important;max-height:32px!important;min-height:32px!important}
+
+/* ===== 21.12 review (13): Entity group details panel takes the same style ===== */
+html body .ep-gdpanel nav.ep-gdtabs{display:flex!important;flex-wrap:wrap;gap:4px!important;padding:8px 16px!important;border-bottom:1px solid rgba(0,0,0,.12)!important;background:#fff}
+html body .ep-gdpanel nav.ep-gdtabs>button{height:32px!important;min-height:32px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:none!important;box-shadow:none!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px;color:rgba(0,0,0,.6)!important;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+html body .ep-gdpanel nav.ep-gdtabs>button::after,html body .ep-gdpanel nav.ep-gdtabs>button::before{content:none!important;display:none!important}
+html body .ep-gdpanel nav.ep-gdtabs>button:is(:hover,:focus-visible):not(.on){background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.87)!important}
+html body .ep-gdpanel nav.ep-gdtabs>button.on{background:#033633!important;color:#fff!important}
+.ep-gdpanel :is(.ep-gdhb,.eph-copyid,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center!important;justify-content:center!important;height:32px!important;min-height:32px!important;width:auto!important;min-width:0!important;padding:0 12px 0 8px!important;gap:6px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:4px!important;background:#fff!important;box-shadow:none!important;white-space:nowrap;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:rgba(0,0,0,.76)!important;cursor:pointer}
+.ep-gdpanel :is(.ep-gdhb,.eph-copyid,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_):not(:has(.mat-icon)){padding:0 12px!important}
+.ep-gdpanel :is(.ep-gdhb,.eph-copyid,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#f7f7f7!important;border-color:rgba(0,0,0,.2)!important;color:rgba(0,0,0,.87)!important}
+.ep-gdpanel :is(.ep-gdhb,.eph-copyid,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_) .mdc-button__label{font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:inherit!important}
+.ep-gdpanel :is(.ep-gdhb,.eph-copyid,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important;color:rgba(0,0,0,.6)!important}
+.ep-gdpanel .ep-dlg-head .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;min-height:32px!important;max-height:32px!important;padding:0!important;border-radius:8px!important;color:rgba(0,0,0,.54)!important}
+.ep-gdpanel .ep-dlg-head .ep-ib:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:inherit!important}
+.ep-gdpanel .ep-dlg-head :is(.ep-gdhb,.eph-copyid):not(#_):not(#_){margin-left:8px!important}
+.ep-gdpanel .ep-gdtb:not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;height:32px!important;min-height:32px!important;padding:0 12px 0 8px!important;gap:6px;border:1px solid rgba(0,0,0,.1)!important;border-radius:4px!important;background:#fff!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.25px!important;color:rgba(0,0,0,.76)!important}
+.ep-gdpanel .ep-gdtb:not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important;color:rgba(0,0,0,.6)!important}
+.ep-gdpanel .ep-gdtb:not(#_):not(#_):not(#_):not(#_) .mdc-button__label{color:inherit!important;font:inherit!important}
+.ep-gdpanel .ep-gdsave:not(#_):not(#_):not(#_):not(#_){height:32px!important;min-height:32px!important;padding:0 16px!important;border-radius:4px!important;background:#033633!important}
+.ep-gdpanel .ep-gdsave:not(#_):not(#_):not(#_):not(#_)[disabled]{background:rgba(0,0,0,.12)!important}

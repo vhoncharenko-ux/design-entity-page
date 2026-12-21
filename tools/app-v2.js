@@ -4433,7 +4433,7 @@ function detOrder(){try{var anchors=$$("#egDrawer .eph-crrow,#epPage .eph-crrow"
     if(st&&prof&&prof.previousElementSibling!==st)sec.insertBefore(st,prof);
     if(ty&&cr.previousElementSibling!==ty)sec.insertBefore(ty,cr);
     var tail=cr;while(tail.nextElementSibling&&tail.nextElementSibling.classList.contains("eph-mqrow"))tail=tail.nextElementSibling;if(gw&&tail.nextElementSibling!==gw)tail.insertAdjacentElement("afterend",gw);
-    if(gw&&ow&&gw.nextElementSibling!==ow)gw.insertAdjacentElement("afterend",ow)})}catch(e){}}
+    if(gw&&ow){var ga=gw;if(ga.nextElementSibling&&ga.nextElementSibling.classList.contains("eph-ffoot"))ga=ga.nextElementSibling;if(ga.nextElementSibling!==ow)ga.insertAdjacentElement("afterend",ow)}})}catch(e){}}
 epStep(detOrder);
 
 
@@ -4969,3 +4969,11 @@ document.addEventListener("input",function(ev){var t=ev.target,d=GD.nw;if(!d||!t
 document.addEventListener("focusin",function(ev){var t=ev.target,d=GD.nw;if(d&&t.matches&&t.matches(".ep-dlg-nwd [data-nwdnew]")&&d.dm!=="new"){d.dm="new";nwdSync()}},true);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-nwd [data-dlg="nwadd"]'),d=GD.nw;if(!b||!d)return;ev.preventDefault();ev.stopPropagation();if(b.disabled)return;
   var n=d.dm==="new"?(d.dnew||"").trim():d.dsel,op=d.dopen;GD.nw=null;S.wm=null;save();dlgClose();dlgToast((d.dm==="new"?"Dashboard “"+n+"” created, widget added":"Widget added to dashboard “"+n+"”")+(op?" — opening the dashboard":""))},true);
+
+
+/* ===== 21.12 review (13) ===== */
+/* Inline edit: Cancel / Save always sit right under the row being edited (rows are re-ordered after the footer is placed) */
+function ffootFix(){try{$$("#egDrawer .epd-sec.editing.eph-fedit,#epPage .epd-sec.editing.eph-fedit").forEach(function(ed){var ft=ed.querySelector(":scope>.epd-sfoot.eph-ffoot");if(!ft)return;
+    var tgt=[].filter.call(ed.children,function(c){return c.classList.contains("epd-row")&&!c.classList.contains("eph-fview")&&!c.classList.contains("eph-enote")&&c.style.display!=="none"&&c.offsetHeight>0})[0];if(!tgt)return;
+    var last=tgt;while(last.nextElementSibling&&last.nextElementSibling.classList.contains("eph-enote"))last=last.nextElementSibling;if(last.nextElementSibling!==ft)last.insertAdjacentElement("afterend",ft)})}catch(e){}}
+epStep(ffootFix);
