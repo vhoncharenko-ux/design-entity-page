@@ -5995,3 +5995,7 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody 
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>.ep-tdselbar:not(#_):not(#_)>button{flex:0 0 auto!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_)>input{min-width:0!important;width:100%!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>.ep-tdselbar:not(#_):not(#_) .ep-selt{flex:0 0 auto!important;white-space:nowrap!important;overflow:visible!important;margin-left:8px!important}
+/* Is gateway: Enable / Disable sits at the end of the row and shows on hover, as the edit pencils; no icon */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_){margin:-6px 0 -6px auto!important;padding:0 12px!important;opacity:0;transition:opacity .12s;flex:none}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row:hover>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_),html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_):focus-visible{opacity:1}
+@media (hover:none){html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-v>.eph-gwbtn:not(#_):not(#_):not(#_){opacity:1}}

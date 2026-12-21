@@ -5083,7 +5083,7 @@ epStep(tabIc);
 /* Is gateway: a button with a confirmation instead of an inline edit (a proposal beyond the platform, where it is a checkbox in the device form) */
 function gwBtn(){try{if(S.ent!=="device")return;$$("#egDrawer .epd-row,#epPage .epd-row").forEach(function(row){var k=row.querySelector(":scope>.epd-k");if(!k||!k.firstChild||String(k.firstChild.textContent).trim()!=="Is gateway")return;
     if(row.closest(".editing")&&!row.classList.contains("eph-fview"))return;var v=row.querySelector(":scope>.epd-v");if(!v)return;var pen=v.querySelector(".eph-fpen");if(pen)pen.remove();if(v.querySelector(".eph-gwbtn"))return;var r=rec(),on=!!(r&&r.gw);
-    v.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-button eg-tdbtn eph-gwbtn" data-gwset="'+(on?0:1)+'">'+mi(on?"link_off":"lan")+'<span class="mdc-button__label">'+(on?"Disable":"Enable")+'</span></button>')})}catch(e){}}
+    v.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-button eg-tdbtn eph-gwbtn" data-gwset="'+(on?0:1)+'"><span class="mdc-button__label">'+(on?"Disable":"Enable")+'</span></button>')})}catch(e){}}
 epStep(gwBtn);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gwset]");if(!b)return;ev.preventDefault();ev.stopPropagation();var on=b.getAttribute("data-gwset")==="1",r=rec();if(!r)return;GD.gw={on:on};
   dlgOpen(on?"Make this device a gateway?":"Stop using this device as a gateway?",'<div class="ep-dlg-text">'+(on?"A gateway connects other devices to ThingsBoard and sends their data on their behalf.":"Devices that connect through “"+q(r.n)+"” will stop sending data until they get another gateway.")+'</div>',dlgBtn("Cancel","close")+dlgBtn(on?"Enable":"Disable","gwyes",1),"ep-dlg-confirm")},true);
