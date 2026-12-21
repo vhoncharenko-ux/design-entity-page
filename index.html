@@ -14838,7 +14838,7 @@ function overviewH(r){var i=S.row||0,e=E(),k=S.ent,st=[],cards=[],D=(ENT.device|
   var al=activeAlarms(r),alRows=al.map(function(a){return [a[0],'<span class="eg-tdchip eg-td-'+a[1]+'">'+a[2]+'</span>',"12 h ago"]});
   if(k==="device"){st=[["Status",r.st?"Active":"Inactive",r.st?"Last activity 2 min ago":"Inactive for 3 days",r.st?"ok":"off"],["Active alarms",al.length?hSevPills(al):"0",al.length?"":"All clear",""],["Device profile",r.p||"default"],["Customer",r.cust||"—","Owner: Tenant"]];
     var tel=r.st!==0?telOf(r):[];cards=[hCard("Latest telemetry",hRows(tel.map(function(t,j){return [t[0],t[1],hAgo(j+1)]}),"No telemetry yet"),"Latest telemetry"),hCard("Active alarms",hRows(alRows,"No active alarms"),"Alarms"),
-      hCard("Recent activity",hAct(r.st?["Telemetry received","Attributes updated","Connected","Credentials updated"]:["Disconnected","Alarm created: Device inactive","Attributes updated"]),"Audit logs")]}
+      hCard("Recent activity",hAct(r.st?["Telemetry received","Attributes updated","Credentials updated"]:["Alarm created: Device inactive","Attributes updated"]),"Audit logs")]}
   else if(k==="asset"){var rel=D.slice(i%3,i%3+3);st=[["Related devices",String(rel.length),rel.filter(function(d){return d.st}).length+" active"],["Active alarms","0","All clear"],["Asset profile",r.p||"default"],["Customer","—","Owner: Tenant"]];
     cards=[hCard("Related devices",hRows(rel.map(function(d){return [d.n,hSt(d.st)]}),"No related devices"),"Relations"),hCard("Latest telemetry",hRows(telOf(r).map(function(t,j){return [t[0],t[1],hAgo(j+2)]}),"No telemetry yet"),"Latest telemetry"),hCard("Recent activity",hAct(["Relation added","Attributes updated","Created"]),"Audit logs")]}
   else if(k==="deviceProfile"||k==="assetProfile"){var src=k==="deviceProfile"?D:A,us=src.filter(function(x){return x.p===r.n});if(!us.length)us=src.slice(0,2);
@@ -15145,7 +15145,7 @@ var overviewHDedup=overviewH;overviewH=function(r){var h=overviewHDedup(r);if(["
    Together they show "connected but sends no data". The Connection block keeps the rest (connect / disconnect, timeout, credentials). */
 function hHealth(r){if(S.ent!=="device")return "";var on=r.st!==0,nodata=on&&r.kind==="gw";
   var la=on?"2 min ago":"3 days ago",lt=on?(nodata?"1 h ago":"2 min ago"):"3 days ago";
-  return '<span class="eph-health"><span>Last activity <b'+(on?'':' class="warn"')+'>'+la+'</b></span><span class="sep">·</span><span>Last telemetry <b'+(on&&!nodata?'':' class="warn"')+'>'+lt+'</b></span>'+(nodata?'<span class="eph-hwarn" title="The device is connected (keepalive) but has not sent telemetry for 1 h">'+mi("warning")+'Connected, no data</span>':'')+'</span>'}
+  return '<span class="eph-health"><span>Last activity <b'+(on?'':' class="warn"')+'>'+la+'</b></span><span class="sep">·</span><span>Last telemetry <b'+(on&&!nodata?'':' class="warn"')+'>'+lt+'</b></span>'+(nodata?'<span class="eph-hwarn" title="The device is active (keepalive) but has not sent telemetry for 1 h">'+mi("warning")+'Active, no telemetry</span>':'')+'</span>'}
 var headHHealth=headH;headH=function(r,page){var h=headHHealth(r,page);if(S.ent!=="device"||!h)return h;return h.replace(/<span class="epd-sub">[^<]*<\/span>/,'<span class="epd-sub">'+hHealth(r)+'</span>')};
 var hTopBarHealth=hTopBar;hTopBar=function(){hTopBarHealth();var st=$("#epTopH");if(st&&S.ent==="device"&&V()==="h"&&S.screen==="page"&&!st.querySelector(".eph-health"))st.insertAdjacentHTML("beforeend",hHealth(rec()))};
 /* tech support: Details shows what the device gets from its profile (rule chain, queue, rules) */
@@ -15437,7 +15437,7 @@ var favCardVariants=favCard;favCard=function(r){var v=S.pinv||"plain";if(v==="ro
    1 Healthy · 2 One outage earlier · 3 Connected, no data (keepalive only for 3 h) · 4 Flapping (3 short outages) · 5 Offline for 3 days */
 var SCN={1:{name:"Healthy",la:2,lt:2,out:[]},
   2:{name:"One outage",la:2,lt:2,out:[[.25,.3125]]},
-  3:{name:"Connected, no data",la:1,lt:180,out:[],stop:1-180/1440},
+  3:{name:"Active, no telemetry",la:1,lt:180,out:[],stop:1-180/1440},
   4:{name:"Flapping",la:2,lt:2,out:[[.2083,.2292],[.5208,.5417],[.8125,.8333]]},
   5:{name:"Offline",la:4260,lt:4262,off:1}};
 function scnOf(r){if(r.st===0)return 5;var n=r.n||"";if(/^Thermostat/.test(n))return 1;if(/^AM308/.test(n))return 2;if(/^Gateway/.test(n))return 3;if(/^CO2/.test(n))return 4;
@@ -15450,7 +15450,7 @@ function durTxt(m){return m<60?m+" min":(Math.round(m/30)/2)+" h"}
 /* header */
 hHealth=function(r){if(S.ent!=="device")return "";var s=SCN[scnOf(r)],nodata=scnOf(r)===3;
   return '<span class="eph-health"><span>Last activity <b'+(s.off?' class="warn"':'')+'>'+agoTxt(s.la)+'</b></span><span class="sep">·</span><span>Last telemetry <b'+(s.off||nodata?' class="warn"':'')+'>'+agoTxt(s.lt)+'</b></span>'+
-    (nodata?'<span class="eph-hwarn" title="The device is connected (keepalive) but has sent no telemetry for 3 h">'+mi("warning")+'Connected, no data</span>':'')+'</span>'};
+    (nodata?'<span class="eph-hwarn" title="The device is active (keepalive) but has sent no telemetry for 3 h">'+mi("warning")+'Active, no telemetry</span>':'')+'</span>'};
 /* Connection: segments for 24 h / 7 d */
 connSegs=function(r,tw){var s=SCN[scnOf(r)],seven=tw==="7 d";
   if(s.off){var f=seven?1-s.la/(7*1440):0;return f>0?[[0,f,1],[f,1,0]]:[[0,1,0]]}
@@ -15505,7 +15505,7 @@ function tlLane(r,k){var a=arrivalOf(r,k),N=a.c.length,v=telValue(r,k),num=v!=nu
   return '<div class="eph-tl-lane" data-vals="'+q(vals.map(function(x){return x==null?"":x}).join("|"))+'"><span class="l" title="'+q(k)+'">'+k+'</span><div class="pl">'+
     (empty?'<span class="eph-tl-none">No data in the last 24 h</span>':'<svg viewBox="0 0 100 28" preserveAspectRatio="none">'+path+'</svg>'+dots)+gaps+
     '</div><span class="r"><b>'+(v==null?"—":v)+'</b><small'+((!a.act||(a.iv&&mins>a.iv*2.5))?' class="stale"':'')+'>'+agoTxt(mins)+'</small></span></div>'}
-function tlConn(r){var g=connSegs(r,"24 h");return '<div class="eph-tl-lane eph-tl-conn"><span class="l">Connection</span><div class="pl">'+g.map(function(x){return '<em class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%"></em>'}).join("")+'</div><span class="r"><b class="'+(r.st!==0?'ok':'off')+'">'+(r.st!==0?'Active':'Inactive')+'</b></span></div>'}
+function tlConn(r){var g=connSegs(r,"24 h");return '<div class="eph-tl-lane eph-tl-conn"><span class="l">State</span><div class="pl">'+g.map(function(x){return '<em class="'+(x[2]?'on':'off')+'" style="left:'+(x[0]*100)+'%;width:'+((x[1]-x[0])*100)+'%"></em>'}).join("")+'</div><span class="r"><b class="'+(r.st!==0?'ok':'off')+'">'+(r.st!==0?'Active':'Inactive')+'</b></span></div>'}
 function tlAxis(){var t="";for(var hh=4;hh<24;hh+=4){var d=tAt(hh/24),lbl=String(d.getHours()).padStart(2,"0")+":00";if(d.getHours()===0)lbl=d.toLocaleString("en-US",{month:"short",day:"numeric"});t+='<span style="left:'+(hh/24*100)+'%">'+lbl+'</span>'}
   return '<div class="eph-tl-axis"><span class="l"></span><div class="pl">'+t+'<span class="now" style="left:100%">now</span><span class="cur"></span></div><span class="r"></span></div>'}
 var favCardTL=favCard;favCard=function(r){if((S.pinv||"plain")!=="timeline")return favCardTL(r);var keep=S.pinv;S.pinv="rows";var h=isProfEnt()?"":favCardTL(r);S.pinv=keep;
@@ -16358,10 +16358,10 @@ var favCardRL=favCard;favCard=function(r){var h=favCardRL(r);if(!h||!tlReal()||h
   var ci=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');
   if(ci>=0&&S.ent==="device"){var ce=blockEnd(h,ci),lane=h.slice(ci,ce),s=SCN[scnOf(r)];
     if(!hasInact(r)){lane=lane.replace(/<em [^>]*><\/em>/g,"").replace(/(<div class="pl">(?:<div class="eph-tl-lgrid">[\s\S]*?<\/div>)?)/,'$1<span class="eph-tl-none eph-tl-nohist">No history — add an Inactivity alarm rule to the profile</span><em class="'+(r.st!==0?"on":"off")+' eph-tl-now" style="left:99%;width:1%"></em>')
-        .replace(/<span class="l">Connection<\/span>/,'<span class="l">Connection<small>now only</small></span>').replace(/(<\/b>)(<\/span><\/div>)$/,'$1<small>'+(r.st!==0?"connected "+agoTxt(540+hN(r.n)%600):"silent "+minTxt(s.la))+'</small>$2');
+        .replace(/<span class="l">State<\/span>/,'<span class="l">State<small>now only</small></span>').replace(/(<\/b>)(<\/span><\/div>)$/,'$1<small>'+(r.st!==0?"connected "+agoTxt(540+hN(r.n)%600):"silent "+minTxt(s.la))+'</small>$2');
       h=h.slice(0,ci)+lane+h.slice(ce);
       ["eph-tl-offc","eph-tl-loff"].forEach(function(c){var re='<div class="'+c+'"',i;while((i=h.indexOf(re))>=0)h=h.slice(0,i)+h.slice(blockEnd(h,i))})}
-    else{lane=lane.replace(/<span class="l">Connection<\/span>/,'<span class="l" title="Built from the episodes of the &quot;Device inactive&quot; alarm">Connection<small>from inactivity alarms</small></span>');
+    else{lane=lane.replace(/<span class="l">State<\/span>/,'<span class="l" title="Built from the episodes of the &quot;Device inactive&quot; alarm">Connection<small>from inactivity alarms</small></span>');
       if(r.st===0)lane=lane.replace(/(<\/b>)(<\/span><\/div>)$/,'$1<small class="eph-why">silent '+minTxt(s.la)+'</small>$2');h=h.slice(0,ci)+lane+h.slice(ce)}}
   /* Telemetry group: what the bars mean */
   h=h.replace(/(<div class="eph-tl-sub"[^>]*>(?:(?!<div class="eph-tl-sub)[\s\S])*?Telemetry<\/span>)/,'$1<span class="eph-subhint"><em class="c">messages per '+binTxt(tlBin(TLWS[S.tlw||"24 h"]||1440))+' · zoom to 2 h for values</em><em class="v">raw values</em></span>');
@@ -16398,7 +16398,7 @@ function hsRows(r){var key=S.ent+"|"+(r&&r.n);if(hsCache[key])return hsCache[key
   catch(e){}finally{window.__aiHead=keep;S.dEdit=kd;S.gtab=kg;hsBusy=false}
   if(r&&r.c&&!rows.some(function(x){return x.k==="Created"}))rows.push({k:"Created",v:r.c.slice(0,16),t:r.c});
   /* review 10.12: what people look for first — profile, owner, gateway; inherited / technical and dates last */
-  var ORD=["Device profile","Asset profile","Owner","Connectivity","Credentials","Customer","Label","Is gateway","Type","Edge type","Entity view type","Rule chain","Queue","Created"];
+  var ORD=["Device profile","Asset profile","Owner","State","Credentials","Customer","Label","Is gateway","Type","Edge type","Entity view type","Rule chain","Queue","Created"];
   var rk=function(k){var i=ORD.indexOf(k);return i<0?ORD.length-2:i};rows=rows.map(function(x,i){x.i=i;return x}).sort(function(a,b){return rk(a.k)-rk(b.k)||a.i-b.i});
   hsCache[key]=rows;return rows}
 function hsHTML(r){var rows=hsRows(r);if(!rows.length)return "";var open=!!S.hsx;
@@ -16423,12 +16423,12 @@ function connWhy(r){if(!r||r.st!==0||S.ent!=="device")return null;var s=SCN[scnO
   if(/SNMP/i.test(tt))return {t:"No messages since "+since,tip:"SNMP has no sessions — only the time of the last message is known. Polling errors are in Events."+tail};
   if(/HTTP/i.test(tt))return {t:"No messages since "+since,tip:"HTTP has no sessions — only the time of the last message is known."+tail};
   var k=hN(r.n)%4;
-  return [{t:"Disconnected "+since,tip:"The session closed: the device disconnected or its network dropped."+tail},
-    {t:"Connected, no messages",tip:"The connection is open, but nothing arrived for longer than the inactivity timeout."+tail},
-    {t:"Gateway offline",tip:"The device works through a gateway. When a gateway disconnects, the platform disconnects all its devices — check the gateway first."},
-    {t:"Connected, no messages",tip:"The connection is open, but nothing arrived for longer than the inactivity timeout."+tail,rate:1}][k]}
+  return [{t:"Last disconnect "+since,tip:"The platform recorded a disconnect then (lastDisconnectTime)."+tail},
+    {t:"No messages since "+since,tip:"Nothing arrived for longer than the inactivity timeout."+tail},
+    {t:"Gateway inactive",tip:"The device sends data through a gateway and the gateway is Inactive — check the gateway first."},
+    {t:"No messages since "+since,tip:"Nothing arrived for longer than the inactivity timeout."+tail,rate:1}][k]}
 /* review 10.12: the reason is a banner in the Connection & data block, not a line under the lane label */
-var CWIC={"Disconnected":"link_off","No messages":"schedule","Connected,":"sms_failed","Gateway":"router","Rate":"speed"};
+var CWIC={"Last disconnect":"link_off","No messages":"schedule","Gateway":"router","Rate":"speed"};
 var favCardWhy=favCard;favCard=function(r){var h=favCardWhy(r);if(!h||(S.pinv||"plain")!=="timeline")return h;var w=connWhy(r);if(!w)return h;
   var s=SCN[scnOf(r)],tail=" Power, network, SIM or firmware problems look the same from the platform.",main=w.tip.replace(tail,""),ic="link_off";
   Object.keys(CWIC).forEach(function(k){if(w.t.indexOf(k)===0)ic=CWIC[k]});
@@ -16596,13 +16596,13 @@ epStep(function(){tlAreas()});
 if(document.readyState==="complete")tlAreas();else addEventListener("load",function(){tlAreas()},{once:true});
 if(!S.tlChDef){S.tlm="chart";S.tlChDef=1;try{save()}catch(e){}}
 /* 14.12 review: Details gets a Connectivity row — connection state, transport and credentials type, inactivity timeout; Check connectivity next to it */
-var overviewHCN=overviewH;overviewH=function(r){var h=overviewHCN(r);if(S.ent!=="device"||!r||h.indexOf('<span class="epd-k">Connectivity')>=0)return h;
+var overviewHCN=overviewH;overviewH=function(r){var h=overviewHCN(r);if(S.ent!=="device"||!r||h.indexOf('<span class="epd-k">State')>=0)return h;
   var i=h.indexOf('<span class="epd-k">Owner</span>');if(i<0)i=h.indexOf('<span class="epd-k">Rule chain');if(i<0)return h;var s0=h.lastIndexOf('<div class="epd-row',i),e0=blockEnd(h,s0);if(e0<0)return h;
-  var on=r.st!==0,tr=r.gw?"MQTT · gateway API":"MQTT",st='<span>'+(on?'<b class="eph-cn-on">Connected</b> <span class="eph-dim">since 08:12</span>':'<b class="eph-cn-off">Disconnected</b> <span class="eph-dim">3 days ago</span>')+'</span>';
-  var row='<div class="epd-row epd-hrow eph-cnrow"><span class="epd-k">Connectivity<span class="epd-hint">Inactive after 10 min without data</span></span><span class="epd-v"><span class="eph-cnv">'+st+'</span><button class="eph-rowact" data-act="Check connectivity" title="Check connectivity">Check connectivity</button></span></div>'+
+  var on=r.st!==0,tr=r.gw?"MQTT · gateway API":"MQTT",st='<span>'+(on?'<b class="eph-cn-on">Active</b>':'<b class="eph-cn-off">Inactive</b>')+'</span>';
+  var row='<div class="epd-row epd-hrow eph-cnrow"><span class="epd-k">State<span class="epd-hint">Inactive after 10 min without data</span></span><span class="epd-v"><span class="eph-cnv">'+st+'</span><button class="eph-rowact" data-act="Check connectivity" title="Check connectivity">Check connectivity</button></span></div>'+
     '<div class="epd-row epd-hrow eph-crrow"><span class="epd-k">Credentials<span class="epd-hint">Transport set by the device profile</span></span><span class="epd-v"><span class="eph-cnv"><span>Access token <span class="eph-dim">· '+tr+'</span></span></span><button class="eph-rowact" data-act="Manage credentials" title="Manage credentials">Manage credentials</button></span></div>';
   return h.slice(0,e0)+row+h.slice(e0)};
-if(typeof HSIC!=="undefined"){HSIC.Connectivity="network_check";HSIC.Credentials="security"}
+if(typeof HSIC!=="undefined"){HSIC.State="network_check";HSIC.Credentials="security"}
 /* 14.12 review: no ⋮ in the Connection & data header — Check connectivity and Credentials live in Details */
 var favCardNoMore=favCard;favCard=function(r){var h=favCardNoMore(r);return h?h.replace(/<button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-tlmore"[\s\S]*?<\/button>/,""):h};
 /* 14.12 review: Add entity group in one step — name, description and a "Make public" switch; sharing stays in the group's ⋮ (Share entity group) */
@@ -16761,7 +16761,7 @@ var overviewHSec=overviewH;overviewH=function(r){if(S.dvar!=="sections"||!r||["d
   var hdr=hd[0].replace(/<span>Details<\/span>/,"<span>General details</span>").replace(/<button[^>]*data-dmode="edit"[\s\S]*?<\/button>/,blk?'':edb("general"));
   if(isG)hdr=hdr.replace(/<span class="flex-1"><\/span>/,'<span class="flex-1"></span><span class="eph-bmode">'+mi("edit")+'Edit mode</span>');
   var out=hdr+blkWrap("general",gen);
-  if(S.ent==="device"){var cnV=pick("Connectivity"),crV=pick("Credentials");out+=sub("Connection","conn")+(blk==="conn"?blkWrap("conn",cnV+credEditRow(r)):cnV+crV)}
+  if(S.ent==="device"){var cnV=pick("State"),crV=pick("Credentials");out+=sub("Connection","conn")+(blk==="conn"?blkWrap("conn",cnV+credEditRow(r)):cnV+crV)}
   var ownV=pick("Owner");if(r.cust)ownV=ownV.replace(/(<span class="epd-v">)[\s\S]*?(<button|<\/span><\/div>$)/,function(m,a,b){return a+'<a class="ep-link">'+q(r.cust)+'</a>'+(b==="<button"?"<button":"</span></div>")});out+=sub("Organization","org")+(blk==="org"?blkWrap("org",orgEditRows(r)):ownV+row("Groups",(r.gr&&r.gr.length)?r.gr.map(function(g){return '<a class="ep-link">'+q(g)+'</a>'}).join('<span class="eph-dim">,&nbsp;</span>'):'<span class="eph-dim">Not in any group</span>'));
   out=out.replace(/<button class="eph-rowact"[^>]*data-act="(Manage owner and groups|Manage credentials)"[^>]*>[\s\S]*?<\/button>/g,""); /* review: edited inline from the block's Edit */
   var otaS=(S.ota||{})[r.n]||{};
@@ -16805,8 +16805,7 @@ var KTIP={
   "Device profile":"A template shared by many devices: transport, alarm rules, rule chain and queue, OTA packages. Changing it changes how this device is processed.",
   "Asset profile":"A template shared by many assets: rule chain, queue and dashboard. Changing it changes how this asset is processed.",
   "Is gateway":"A gateway connects other devices (e.g. Modbus, BLE, OPC-UA) to the platform and sends their data on their behalf.",
-  "Connectivity":"Whether the device is talking to the platform now. It turns Inactive after 10 min without any data (inactivity timeout).",
-  "Connection":"Whether the device holds an open connection (session) to the platform. Known for MQTT, LwM2M and CoAP devices, from the last connect and disconnect times. It is separate from Active / Inactive, which looks at the last activity: a device can be disconnected and still Active, or connected and Inactive.",
+  "State":"Active or Inactive. The platform marks a device Inactive when nothing has arrived from it for longer than the inactivity timeout (10 min by default).",
   "Credentials":"How the device proves who it is when it connects: access token, X.509 certificate or MQTT username / password. The transport (MQTT, HTTP, CoAP…) comes from the device profile.",
   "Rule chain":"The processing flow for this device’s messages: saves telemetry, raises alarms, forwards data. The queue sets how messages wait for processing. Both come from the device profile.",
   "Assigned firmware":"A firmware update planned for this device. The device downloads and installs it over the network — no one needs to touch it. Set it here for this device only, or in the device profile for all its devices.",
@@ -17370,7 +17369,7 @@ var overviewHRF=overviewH;overviewH=function(r){var h=overviewHRF(r);if(!h||S.en
    hdr   — Save / Cancel take the place of Edit in the block header; no footer
    field — a pencil on each editable row; only that row turns into a field, ✓ / ✕ next to it; Enter saves, Esc cancels */
 if(!S.edstDef){S.edst="block";S.edstDef=1}
-var FNOEDIT=/^(Connectivity|Connection|Reported firmware|Profile type|Transport type|Created|Devices)$/;
+var FNOEDIT=/^(State|Reported firmware|Profile type|Transport type|Created|Devices)$/;
 function rowKey(row){var k=row.querySelector(".epd-k");if(!k)return"";var t=k.firstChild&&k.firstChild.nodeType===3?k.firstChild.textContent:k.textContent;return (t||"").replace(/\*/g,"").trim()}
 var FSNAP={};
 function edStyleApply(){try{var rt=document.querySelector(".tb-root");if(rt){rt.classList.toggle("ep-edst-hdr",S.edst==="hdr");rt.classList.toggle("ep-edst-field",S.edst==="field")}
@@ -17581,7 +17580,7 @@ if(!S.def1612d){S.pinl="lanes";S.tlm="chart";S.def1612d=1}
 function healthToStrip(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;
     var hl=root.querySelector(".eph-pinwrap .eph-health");if(!hl)return;hl.classList.add("eph-hmoved");
     /* 16.12 review (2): not in the strip — two rows of the Connection block, right after Connectivity */
-    var cr=[].filter.call(root.querySelectorAll(".epd-row"),function(r){var k=r.querySelector(".epd-k");return k&&/^Connectivity/.test(k.textContent.trim())&&!r.closest(".editing")})[0];if(!cr||cr.parentElement.querySelector(".eph-hrow"))return;
+    var cr=[].filter.call(root.querySelectorAll(".epd-row"),function(r){var k=r.querySelector(".epd-k");return k&&/^State/.test(k.textContent.trim())&&!r.closest(".editing")})[0];if(!cr||cr.parentElement.querySelector(".eph-hrow"))return;
     var after=cr;[].forEach.call(hl.querySelectorAll(":scope>span"),function(s){var b=s.querySelector("b");if(!b)return;var k=s.textContent.replace(b.textContent,"").replace(/sensors|timeline/g,"").trim();return; /* 17.12 review: the Last activity row is removed too (Last telemetry sits under the Telemetry title) */
       var row=document.createElement("div");row.className="epd-row eph-hrow";row.innerHTML='<span class="epd-k">'+k+'</span><span class="epd-v'+(b.classList.contains("warn")?' eph-fwarn':'')+'">'+b.textContent+'</span>';after.insertAdjacentElement("afterend",row);after=row})})}catch(e){}}
 var showHealth=show;show=function(){var r=showHealth.apply(this,arguments);healthToStrip();return r};setTimeout(healthToStrip,0);
@@ -18200,7 +18199,7 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
    (Profile, Groups and Connection are in Details / Organization right below). Other entities keep their facts. */
 var factsHTMLH=factsHTML;factsHTML=function(r){if(S.ent!=="device"||!r||V()!=="h")return factsHTMLH(r);
   var n=scnOf(r),s=SCN[n]||{},off=r.st===0||!!s.off,nodata=n===3,ord=["critical","major","minor","warning","indeterminate"],al=alarmsOf24(r).filter(function(a){return a.b==null}).sort(function(a,b){return ord.indexOf(a.sev)-ord.indexOf(b.sev)}),top=al[0];
-  var f=[["Connectivity",'<span class="eph-fchip eph-fhc'+(off?" off":"")+'"><b>'+(off?"Disconnected":"Connected")+'</b>'+(s.la!=null?'<i> · last activity '+agoTxt(s.la)+'</i>':'')+'</span>'],
+  var f=[["State",'<span class="eph-fchip eph-fhc'+(off?" off":"")+'"><b>'+(off?"Inactive":"Active")+'</b>'+(s.la!=null?'<i> · last activity '+agoTxt(s.la)+'</i>':'')+'</span>'],
     ["Last telemetry",'<span class="eph-fchip'+(off||nodata?" eph-fhw":"")+'">'+(s.lt!=null?agoTxt(s.lt):"No telemetry yet")+'</span>'],
     ["Alarms",top?'<a class="eph-fchip eph-fha sev-'+top.sev+'" data-gtab="Alarms" role="link" tabindex="0" title="Open the Alarms tab">'+al.length+' active · '+top.sev.charAt(0).toUpperCase()+top.sev.slice(1)+'</a>':'<span class="eph-fchip eph-fhd">No active alarms</span>']];
   return '<div class="eph-facts eph-fstrip eph-fhealth">'+f.map(function(x){return '<span class="eph-fact"><span class="k">'+x[0]+'</span>'+x[1]+'</span>'}).join("")+'</div>'};
@@ -18585,32 +18584,14 @@ var favCardChartCls=favCard;favCard=function(r){var h=favCardChartCls(r);if(!h||
   return h.replace(/<div class="eph-tl((?: [\w-]+)*)"/g,function(m,c){return /(^| )eph-tl-chart( |$)/.test(c)?m:'<div class="eph-tl'+c+' eph-tl-chart"'})};
 
 
-/* ===== 21.12: Active / Inactive and Connected / Disconnected are two independent states (checked against the platform's device state
-   service and docs, 21.12). State = was there any activity within the inactivity timeout; it is in the header strip, the list and
-   the title. Connection = is a session open, derived from lastConnectTime / lastDisconnectTime; it is a row in Details and exists
-   only for devices that keep a session. Before this both places showed one flag under two names (Connected = Active). ===== */
+/* ===== 21.12: the device shows only what the platform has — State: Active / Inactive (the "active" flag of the device state service).
+   There is no Connected / Disconnected status in the product, so the prototype does not show one. A device added in this session has
+   had no activity yet. ===== */
 function devIsNew(r){try{return ((S.added||{}).device||[]).some(function(x){return x.n===r.n})}catch(e){return false}}
-function connOf(r){if(!r||devIsNew(r))return {k:"never"};
-  var prof=((ENT.deviceProfile||{}).rows||[]).filter(function(p){return p.n===r.p})[0],tt=(prof&&prof.tt)||"Default",h=hN(r.n);
-  if(/HTTP|SNMP/i.test(tt))return {k:"none"};
-  if(r.st===0){var w=null,la=(SCN[scnOf(r)]||{}).la||0;try{w=connWhy(r)}catch(e){}
-    if(w&&/^No messages/.test(w.t))return {k:"none"};
-    if(w&&/^Connected/.test(w.t))return {k:"on",t:"since "+sinceTxt(la+1440)}; /* session open, silent for longer than the timeout */
-    return {k:"off",t:agoTxt(la)}}
-  if(/^default$/i.test(tt)&&!r.gw&&h%6===1)return {k:"none"};            /* sends over HTTP: no session to speak of */
-  if(!r.gw&&(h%9===4||r.n==="AM308 Room 101"))return {k:"off",t:"1 min ago"};                       /* just disconnected, still within the timeout */
-  return {k:"on",t:"since 08:12"}}
-function connHtml(c){return c.k==="on"?'<b class="eph-cn-on">Connected</b><span class="eph-cnt">'+c.t+'</span>':
-  c.k==="off"?'<b class="eph-cn-off eph-cn-ntr">Disconnected</b><span class="eph-cnt">'+c.t+'</span>':
-  c.k==="none"?'<span class="eph-cnn">No session</span><span class="eph-cnt">data arrives as separate requests, e.g. over HTTP</span>':
-  '<span class="eph-cnn">Never connected</span>'}
-var overviewHConn=overviewH;overviewH=function(r){var h=overviewHConn(r);if(!h||S.ent!=="device"||!r||h.indexOf("eph-cnrow")<0)return h;
-  try{var box=document.createElement("div");box.innerHTML=h;[].forEach.call(box.querySelectorAll(".eph-cnrow"),function(row){
-      var k=row.querySelector(".epd-k"),v=row.querySelector(".eph-cnv");if(k&&k.firstChild&&k.firstChild.nodeType===3)k.firstChild.textContent="Connection";
-      if(v)v.innerHTML='<span>'+connHtml(connOf(r))+'</span>'});return box.innerHTML}catch(e){return h}};
-var factsHTMLState=factsHTML;factsHTML=function(r){var h=factsHTMLState(r);if(!h||S.ent!=="device"||!r)return h;
-  return h.replace('<span class="k">Connectivity</span>','<span class="k">State</span>')
-    .replace(/(<span class="eph-fchip eph-fhc[^"]*"><b>)(Connected|Disconnected)(<\/b>)(<i>[^<]*<\/i>)?/,function(m,a,w,c,i){return a+(w==="Connected"?"Active":"Inactive")+c+(devIsNew(r)?'<i> · no activity yet</i>':(i||""))})};
+var overviewHState=overviewH;overviewH=function(r){var h=overviewHState(r);if(!h||S.ent!=="device"||!r||!devIsNew(r)||h.indexOf("eph-cnrow")<0)return h;
+  return h.replace(/(<span class="eph-cnv"><span>)<b class="eph-cn-(?:on|off)">(?:Active|Inactive)<\/b>/,'$1<b class="eph-cn-off">Inactive</b> <span class="eph-dim">no activity yet</span>')};
+var factsHTMLState=factsHTML;factsHTML=function(r){var h=factsHTMLState(r);if(!h||S.ent!=="device"||!r||!devIsNew(r))return h;
+  return h.replace(/(<span class="eph-fchip eph-fhc[^"]*"><b>)(?:Active|Inactive)(<\/b>)(<i>[^<]*<\/i>)?/,function(m,a,c){return a+"Inactive"+c+'<i> · no activity yet</i>'})};
 
 
 /* ================================================================
