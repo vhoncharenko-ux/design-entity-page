@@ -4836,3 +4836,62 @@ var miAl=mi;mi=function(n){return miAl(EP_ICALIAS[n]||n)};
 function icAlias(root){try{[].forEach.call((root||document).querySelectorAll(".mat-icon,.material-icons"),function(e){if(e.firstElementChild)return;var t=e.textContent.trim(),a=EP_ICALIAS[t];if(a)e.textContent=a})}catch(e){}}
 epStep(function(){icAlias(document)});
 try{new MutationObserver(function(ms){ms.forEach(function(x){[].forEach.call(x.addedNodes,function(n){if(n.nodeType===1)icAlias(n)})})}).observe(document.body,{childList:true})}catch(e){}
+
+/* ===== 21.12 review (9) ===== */
+/* New widget dialog: no stepper; the keys are chips inside one input, typing in it offers the device's other keys; the bundle is a plain dropdown;
+   under a divider there is a Preview section (no coloured header, no tinted ground). */
+var NWAC=null,NWFOC=0;
+function nwAcClose(){if(NWAC){NWAC.remove();NWAC=null}}
+function nwAcShow(inp){var d=GD.nw;if(!d||!S.wm||!inp||!inp.isConnected){nwAcClose();return}
+  var s=inp.value.trim().toLowerCase(),keys=S.wm.keys||[],list=d.all.filter(function(k){return keys.indexOf(k)<0&&k.toLowerCase().indexOf(s)>=0});
+  if(!list.length&&!s){nwAcClose();return}
+  if(!NWAC){NWAC=document.createElement("div");NWAC.className="ep-mselp ep-kvac ep-nwac";NWAC.setAttribute("role","listbox");NWAC.id="ep-nwac";document.body.appendChild(NWAC)}
+  NWAC.innerHTML=list.length?list.map(function(k,j){return '<button type="button" tabindex="-1" class="ep-mselo'+(s&&j===0?' act':'')+'" role="option" data-nwac="'+q(k)+'">'+q(k)+'</button>'}).join(""):'<div class="ep-msele">No matches</div>';
+  var box=inp.closest(".ep-nwci")||inp,r=box.getBoundingClientRect();NWAC.style.cssText="position:fixed;left:"+Math.round(r.left)+"px;top:"+Math.round(r.bottom+4)+"px;width:"+Math.round(r.width)+"px;max-height:"+Math.max(120,Math.min(256,innerHeight-r.bottom-12))+"px;overflow:auto";
+  inp.setAttribute("aria-expanded","true")}
+function nwAcPick(k){if(!GD.nw||!S.wm)return;if(S.wm.keys.indexOf(k)<0)S.wm.keys.push(k);nwAcClose();save();NWFOC=1;dlgNW()}
+dlgNW=function(){var d=GD.nw;if(!d||!S.wm)return;WMW=d.kind==="a"?WMW_A:WMW_T;if(!S.wbundle||WMB.indexOf(S.wbundle)<0)S.wbundle="Tables";
+  var keys=S.wm.keys||[],B=S.wbundle,L=WMW[B]||[],i=Math.max(0,Math.min(L.length-1,S.wm.i||0)),w=L[i]||"",body,foot,cls="ep-dlg-nw ep-dlg-nw2",lab=d.kind==="a"?"Attributes":"Telemetry keys";
+  if(d.step===1){
+    var chips=keys.map(function(k){return '<span class="ep-nwchip">'+q(k)+'<button type="button" data-nwrm="'+q(k)+'" title="Remove '+q(k)+'" aria-label="Remove '+q(k)+'">'+mi("close")+'</button></span>'}).join("");
+    var pv=!keys.length?'<div class="ep-nwnone">Add at least one key to see the widget</div>':!L.length?'<div class="ep-nwnone">Widgets bundle is empty</div>':
+      '<div class="ep-nwcar">'+(L.length>1?'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-nwnav" data-wm="prev" title="Previous widget" aria-label="Previous widget"'+(i>0?'':' disabled')+'>'+mi("keyboard_arrow_left")+'</button>':'')+
+      '<div class="ep-wmcard"><div class="ep-wmct"><span>'+q(w)+'</span>'+(WMTS[w]?'<small>'+mi("schedule")+'Realtime - last 1 hour</small>':'')+'</div><div class="ep-wmpv">'+wmPreview(w,keys,rec())+'</div></div>'+
+      (L.length>1?'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-nwnav" data-wm="next" title="Next widget" aria-label="Next widget"'+(i<L.length-1?'':' disabled')+'>'+mi("keyboard_arrow_right")+'</button>':'')+'</div>'+
+      (L.length>1?'<div class="ep-wmdots">'+L.map(function(x,j){return '<i class="'+(j===i?'on':'')+'" data-wm="dot" data-wi="'+j+'" title="'+q(x)+'"></i>'}).join("")+'</div>':'');
+    body='<div class="ep-nwf"><div class="ep-nwrow"><label class="k" for="ep-nwin">'+lab+'</label><div class="ep-nwci">'+chips+'<input id="ep-nwin" class="ep-nwin" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ep-nwac" placeholder="'+(keys.length?"Add key":"Type to find a key")+'" data-ph="2"></div></div>'+
+      '<div class="ep-nwrow"><span class="k" id="ep-nwbl">Widgets bundle</span><button type="button" class="ep-msel ep-nwb" data-nwb aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ep-nwbl ep-nwbv"><span class="v" id="ep-nwbv">'+q(B)+'</span>'+mi("arrow_drop_down")+'</button></div></div>'+
+      '<div class="ep-nwdiv" role="separator"></div><div class="ep-wm ep-nwpvw"><div class="ep-nwpvh">Preview</div>'+pv+'</div>';
+    foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Next","nwnext",1,!(keys.length&&w))}
+  else{cls+=" ep-dlg-awd";body='<div class="ep-nwsum">'+mi("widgets")+'<span><b>'+q(w)+'</b> · '+keys.map(q).join(", ")+'</span></div>'+
+      '<div class="ep-awd"><label class="ep-awdo"><input type="radio" name="awd" value="0" checked><span>Select existing dashboard</span><input class="epd-in" data-awd="dash" placeholder="Dashboard*" list="ep-awdl"><datalist id="ep-awdl"><option>Smart home overview</option><option>Energy monitoring</option><option>Cold chain</option></datalist></label>'+
+      '<label class="ep-awdo"><input type="radio" name="awd" value="1"><span>Create new dashboard</span><input class="epd-in" data-awd="new" placeholder="New dashboard title" disabled></label></div><label class="ep-awdc"><input type="checkbox" data-awd="open"> Open dashboard</label>';
+    foot=dlgBtn("Back","nwback")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Add","awdadd",1,1)}
+  nwAcClose();dlgOpen("New widget",body,foot,cls);
+  if(d.step===2){var f=$('.ep-dlg-nw [data-awd="dash"]');if(f)try{f.focus()}catch(e){}}
+  else if(NWFOC){var f1=$(NWFOC===2?".ep-dlg-nw [data-nwb]":".ep-dlg-nw .ep-nwin");NWFOC=0;if(f1)try{f1.focus()}catch(e){}}};
+window.addEventListener("click",function(ev){var t=ev.target;if(!GD.nw||!t.closest)return;
+  var nb=t.closest(".ep-dlg-nw [data-nwb]");if(nb){ev.preventDefault();ev.stopPropagation();if(MSEL&&MSEL.b===nb){mselClose();return}
+    mselOpen(nb,WMB.map(function(n){return {v:n,t:n}}),S.wbundle,function(v){S.wbundle=v;if(S.wm)S.wm.i=0;mselClose();save();NWFOC=2;dlgNW()});var f=MSEL.p.querySelector(".sel")||MSEL.p.querySelector(".ep-mselo");if(f)try{f.focus()}catch(e){}return}
+  var ci=t.closest(".ep-dlg-nw .ep-nwci");if(ci&&!t.closest("button")){var inp=ci.querySelector(".ep-nwin");if(inp&&document.activeElement!==inp)try{inp.focus()}catch(e){}}},true);
+window.addEventListener("click",function(ev){var rm=ev.target.closest&&ev.target.closest(".ep-dlg-nw2 [data-nwrm]");if(rm&&GD.nw)NWFOC=1},true);
+document.addEventListener("focusin",function(ev){var t=ev.target;if(t&&t.matches&&t.matches(".ep-dlg-nw .ep-nwin"))nwAcShow(t)},true);
+document.addEventListener("input",function(ev){var t=ev.target;if(t&&t.matches&&t.matches(".ep-dlg-nw .ep-nwin"))nwAcShow(t)},true);
+document.addEventListener("focusout",function(ev){var t=ev.target;if(t&&t.matches&&t.matches(".ep-dlg-nw .ep-nwin"))setTimeout(function(){if(document.activeElement!==t||!t.isConnected)nwAcClose()},140)},true);
+window.addEventListener("mousedown",function(ev){var b=ev.target.closest&&ev.target.closest("[data-nwac]");if(b){ev.preventDefault();ev.stopPropagation();nwAcPick(b.getAttribute("data-nwac"));return}
+  if(NWAC&&!(ev.target.closest&&ev.target.closest(".ep-nwci,.ep-nwac")))nwAcClose()},true);
+window.addEventListener("keydown",function(ev){var t=ev.target;if(!GD.nw||!t.matches||!t.matches(".ep-dlg-nw .ep-nwin"))return;
+  if(ev.key==="Backspace"&&!t.value&&S.wm&&S.wm.keys.length){ev.preventDefault();ev.stopPropagation();S.wm.keys.pop();save();NWFOC=1;dlgNW();return}
+  if(!NWAC){if(ev.key==="ArrowDown"){ev.preventDefault();nwAcShow(t)}return}
+  var os=[].slice.call(NWAC.querySelectorAll(".ep-mselo")),cur=NWAC.querySelector(".ep-mselo.act"),i=os.indexOf(cur);
+  if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();nwAcClose();t.setAttribute("aria-expanded","false");return}
+  if((ev.key==="ArrowDown"||ev.key==="ArrowUp")&&os.length){ev.preventDefault();ev.stopPropagation();i=ev.key==="ArrowDown"?(i+1)%os.length:(i<=0?os.length-1:i-1);os.forEach(function(o,j){o.classList.toggle("act",j===i)});try{os[i].scrollIntoView({block:"nearest"})}catch(e){}return}
+  if(ev.key==="Enter"){ev.preventDefault();ev.stopPropagation();if(cur)nwAcPick(cur.getAttribute("data-nwac"))}},true);
+var dlgCloseNw=dlgClose;dlgClose=function(){nwAcClose();return dlgCloseNw.apply(this,arguments)};
+
+/* Selection toolbar: the widget and dashboard actions are buttons with text (the same names as the buttons next to the search); Pin and Delete stay icons */
+function selBarText(){try{$$(".eg-tdframe .ep-tdselbar").forEach(function(bar){[[".ep-selwid","New widget"],[".ep-selai","New AI dashboard"]].forEach(function(x){var b=bar.querySelector(x[0]);if(!b)return;var l=b.querySelector(".mdc-button__label");
+    if(l&&l.textContent!==x[1])l.textContent=x[1];if(b.title!==x[1]){b.title=x[1];b.setAttribute("aria-label",x[1])}b.classList.add("ep-seltx")})})}catch(e){}}
+epStep(selBarText);
+var tdSelTx=tdSel;tdSel=function(fr){var x=tdSelTx.apply(this,arguments);selBarText();return x};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-tdselbar .ep-selwid");if(!b)return;ev.preventDefault();ev.stopPropagation();var fr=b.closest(".eg-tdframe");nwOpen(nwChecked(fr),selKind(fr))},true);

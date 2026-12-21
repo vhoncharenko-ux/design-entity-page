@@ -5267,3 +5267,74 @@ html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs{padding:8px 16px!importan
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-tabs{padding:8px 16px!important}
 /* the row chevron is drawn by a pseudo-element: the same Round set */
 html body .tb-root .ep-p3::after{font-family:"Material Icons Round"!important}
+
+/* ===== 21.12 review (9) ===== */
+/* New widget dialog: fields, a divider, a Preview section */
+.ep-dlg-nw2 .ep-nwf{display:flex;flex-direction:column;gap:12px;padding:4px 0 16px}
+.ep-dlg-nw2 .ep-nwrow{display:flex;align-items:flex-start;gap:16px}
+.ep-dlg-nw2 .ep-nwrow>.k{flex:0 0 120px;padding-top:10px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+/* chips live inside the input */
+.ep-dlg-nw2 .ep-nwci{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:40px;box-sizing:border-box;padding:5px 8px;border:1px solid rgba(0,0,0,.38);border-radius:4px;background:#fff;cursor:text}
+.ep-dlg-nw2 .ep-nwci:hover{border-color:rgba(0,0,0,.87)}
+.ep-dlg-nw2 .ep-nwci:focus-within{border:2px solid #00695c;padding:4px 7px}
+.ep-dlg-nw2 .ep-nwci .ep-nwchip{height:28px;padding:0 2px 0 10px;border-radius:14px;max-width:100%}
+.ep-dlg-nw2 .ep-nwci .ep-nwin{flex:1 1 120px;min-width:120px;height:28px;padding:0 4px;border:0!important;outline:0!important;background:none!important;box-shadow:none!important;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-dlg-nw2 .ep-nwci .ep-nwin::placeholder{color:rgba(0,0,0,.38)}
+/* bundle: the dropdown the prototype already has */
+.ep-dlg-nw2 .ep-msel.ep-nwb{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:40px;box-sizing:border-box;padding:0 4px 0 12px;border:1px solid rgba(0,0,0,.38);border-radius:4px;background:#fff;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);text-align:left;cursor:pointer;outline:0}
+.ep-dlg-nw2 .ep-msel.ep-nwb:hover{border-color:rgba(0,0,0,.87)}
+.ep-dlg-nw2 .ep-msel.ep-nwb:is(:focus-visible,[aria-expanded="true"]){border:2px solid #00695c;padding:0 3px 0 11px}
+.ep-dlg-nw2 .ep-msel.ep-nwb .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ep-dlg-nw2 .ep-msel.ep-nwb .mat-icon{flex:none;width:24px;height:24px;font-size:24px;line-height:24px;color:rgba(0,0,0,.54);transition:transform .15s}
+.ep-dlg-nw2 .ep-msel.ep-nwb[aria-expanded="true"] .mat-icon{transform:rotate(180deg)}
+.ep-dlg-nw2 .ep-nwdiv{height:1px;margin:0 -24px;background:rgba(0,0,0,.12)}
+/* Preview: plain section, no coloured header or ground */
+.ep-dlg-nw2 .ep-wm.ep-nwpvw{display:block!important;min-height:0!important;border:0!important;border-radius:0!important;overflow:visible!important;padding:16px 0 4px;background:none!important}
+.ep-dlg-nw2 .ep-nwpvh{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);margin:0 0 12px}
+.ep-dlg-nw2 .ep-nwcar{display:flex;align-items:center;justify-content:center;gap:12px;min-height:236px}
+.ep-dlg-nw2 .ep-nwcar .ep-wmcard{flex:0 1 460px;min-width:0;width:auto;box-shadow:none;border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:12px 14px}
+.ep-dlg-nw2 .ep-nwnav{flex:none;width:32px!important;height:32px!important;padding:0!important;border:0;border-radius:8px!important;background:none;color:rgba(0,0,0,.54);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ep-dlg-nw2 .ep-nwnav:is(:hover,:focus-visible):not([disabled]){background:rgba(0,0,0,.06)}
+.ep-dlg-nw2 .ep-nwnav[disabled]{opacity:.3;cursor:default}
+.ep-dlg-nw2 .ep-nwnav .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+.ep-dlg-nw2 .ep-nwpvw .ep-wmdots{position:static;margin:12px 0 0;flex-wrap:wrap;gap:6px}
+.ep-dlg-nw2 .ep-nwpvw .ep-wmdots i{width:6px;height:6px;background:rgba(0,0,0,.2)}
+.ep-dlg-nw2 .ep-nwpvw .ep-wmdots i.on{background:#033633;background:var(--ai-deep,#033633)}
+.ep-dlg-nw2 .ep-nwnone{min-height:200px;display:flex;align-items:center;justify-content:center;border:1px dashed rgba(0,0,0,.2);border-radius:8px;background:none!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.54)}
+.ep-nwac .ep-msele{padding:8px 10px}
+@media (max-width:640px){.ep-dlg-nw2 .ep-nwrow{flex-direction:column;gap:4px}.ep-dlg-nw2 .ep-nwrow>.k{flex:none;padding-top:0}.ep-dlg-nw2 .ep-nwrow>:is(.ep-nwci,.ep-msel){width:100%;flex:none}}
+/* selection toolbar: New widget / New AI dashboard are outlined buttons with text, as the two buttons next to the search */
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selbtn.ep-seltx{width:auto!important;min-width:0!important;height:32px!important;padding:0 12px 0 10px!important;gap:6px;border:1px solid rgba(0,0,0,.1)!important;border-radius:4px!important;background:#fff!important;flex:none;white-space:nowrap}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selbtn.ep-seltx:is(:hover,:focus-visible){background:rgba(0,0,0,.04)!important;border-color:rgba(0,0,0,.2)!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selbtn.ep-seltx .mdc-button__label{display:inline!important;font:500 13px/20px Roboto,sans-serif!important;color:#00695c!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selbtn.ep-seltx :is(.mat-icon,.material-icons){color:#00695c!important;margin:0!important}
+html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .ep-selt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* selection toolbar in a narrow drawer: the count gives way first, then the buttons lose their text */
+html body .tb-root.tb-root.tb-root .eg-tdframe .eg-tdhead>.ep-tdselbar{container-type:inline-size}
+@container (max-width:430px){html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selbtn.ep-seltx{width:32px!important;padding:0!important;justify-content:center!important}html body .tb-root.tb-root.tb-root .eg-tdframe .ep-tdselbar .mdc-button.ep-selbtn.ep-seltx .mdc-button__label{display:none!important}}
+
+/* ===== 21.12 review (10): one control size on the entity page ===== */
+/* The header's actions (Copy ID, the icon buttons) are the base: 28px high, radius 4, 13/20 medium, 16px icon, ink, no stroke.
+   Toolbars of the tabs follow it: the buttons with text, the search, the switches, the tab pills. */
+html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx){height:28px!important;min-height:28px!important;width:auto!important;min-width:0!important;padding:0 8px!important;gap:4px!important;border:0!important;border-radius:4px!important;background:none!important;box-shadow:none!important;flex:none;white-space:nowrap}
+html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):has(.mat-icon){padding:0 8px 0 6px!important}
+html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx):is(:hover,:focus-visible){background:rgba(0,0,0,.05)!important}
+html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx) .mdc-button__label{display:inline!important;font:500 13px/20px Roboto,sans-serif!important;letter-spacing:normal!important;color:rgba(0,0,0,.7)!important}
+html body .tb-root :is(#egDrawer,#epPage) :is(.eg-tdbtn,.ep-tdselbar .mdc-button.ep-seltx) :is(.mat-icon,.material-icons){font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;margin:0!important;color:rgba(0,0,0,.6)!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdbtn[disabled] .mdc-button__label{color:rgba(0,0,0,.38)!important}
+/* filled and outlined buttons of the page keep their fill, at the same height */
+html body .tb-root :is(#egDrawer,#epPage) :is(.ep-vcsave,.ep-tdselbar .mdc-button.ep-selmb){height:28px!important;min-height:28px!important;padding:0 12px!important;border-radius:4px!important}
+html body .tb-root :is(#egDrawer,#epPage) :is(.ep-vcsave,.ep-tdselbar .mdc-button.ep-selmb) .mdc-button__label{font:500 13px/20px Roboto,sans-serif!important;letter-spacing:normal!important}
+html body .tb-root :is(#egDrawer,#epPage) .eph-rowact{padding:0 8px 0 6px!important;gap:4px!important}
+/* search and selects of a toolbar */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead :is(.eg-tdsearch,.eg-tdsel){height:28px!important;min-height:28px!important;padding:0 8px!important;border-radius:4px!important;gap:6px}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead .eg-tdsearch :is(.mat-icon,.material-icons){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead .eg-tdsearch input{font:400 13px/20px Roboto,sans-serif!important;height:20px!important}
+/* switches: a 28px track, 24px options */
+html body .tb-root :is(#egDrawer,#epPage) .tb-toggle-header{height:28px!important;min-height:28px!important;padding:2px!important;box-sizing:border-box!important}
+html body .tb-root :is(#egDrawer,#epPage) .tb-toggle-header .tb-toggle{height:24px!important;min-height:24px!important;padding:0 10px!important;line-height:24px!important}
+/* tab pills */
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-tabs a{height:28px!important;min-height:28px!important;padding:0 12px!important}
+/* the toolbar row follows its controls: 48px instead of 64 */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead{min-height:48px!important;height:auto!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .ep-tdselbar .mdc-button.ep-selbtn:not(.ep-seltx){width:28px!important;min-width:28px!important;height:28px!important;border-radius:4px!important}
