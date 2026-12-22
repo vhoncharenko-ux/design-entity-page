@@ -5727,3 +5727,8 @@ epStep(skKeep);
 /* Hold switched on: show the skeleton right away on the open entity */
 var skWas=S.skhold;function skHoldWatch(){try{if(S.skhold===skWas)return;skWas=S.skhold;if(S.skhold==="hold"){var b=[].filter.call(document.querySelectorAll("#egDrawer .ep-body, #egDrawer .ep2-cbody, .eg-pagecard .ep-body, .eg-pagecard .tb-page-body"),function(x){return x.offsetParent})[0];if(b)window.epSkelShow(b)}else skEnd()}catch(e){}}
 epStep(skHoldWatch);
+/* 22.12: full page, Overview — the facts strip is shown at the top of the side card (a copy; the strip under the header is hidden by CSS
+   while the copy is there). Other tabs have no side card, the strip stays under the header. */
+function factsSide(){try{var pg=document.getElementById("epPage");if(!pg)return;var a=pg.querySelector("aside.eph-side"),top=pg.querySelector(".eph-pgfacts");if(!a||!top)return;var c=a.querySelector(":scope>.ep-fside");
+  if(!c){c=document.createElement("div");c.className="eph-facts eph-fstrip eph-fhealth eph-fc ep-fside";a.insertBefore(c,a.firstChild)}if(c.innerHTML!==top.innerHTML)c.innerHTML=top.innerHTML}catch(e){}}
+epStep(factsSide);
