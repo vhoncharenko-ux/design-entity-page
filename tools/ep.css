@@ -6547,3 +6547,47 @@ html body .ep-dlg.ep-aw .ep-chips .ep-awchx .mat-icon{font-size:16px!important;w
 html body .ep-dlg.ep-aw .ep-chips input::-webkit-calendar-picker-indicator{display:none!important}
 /* selection modes: the title takes the place of the search field (a temporary decision) */
 html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:is(.ep-selm,:has(tbody tr.ep-tdchk))>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+
+/* ===== 22.12 review (40) ===== */
+/* delete confirmation: red confirming button */
+html body .ep-dlg.ep-dlg-danger .ep-dlg-foot .mdc-button.ep-dlg-pri:not([disabled]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:#D12730!important;border-color:#D12730!important;color:#fff!important}
+html body .ep-dlg.ep-dlg-danger .ep-dlg-foot .mdc-button.ep-dlg-pri:not([disabled]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover{background:#b3212a!important}
+/* alarm details: fields on the left, Activity on the right; Details is open */
+html body .ep-dlg.ep-dlg-ald{width:min(980px,calc(100vw - 48px))!important}
+html body .ep-dlg.ep-dlg-ald .ep-dlg-body{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:420px}
+html body .ep-dlg.ep-dlg-ald .ep-ald2 .ep-ald-det{border-bottom:0!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald2 .ep-ald-det>summary{list-style:none;pointer-events:none;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .ep-dlg.ep-dlg-ald .ep-ald2 .ep-ald-det>summary::-webkit-details-marker{display:none}
+html body .ep-dlg.ep-dlg-ald .ep-alc.ep-alc{border-left:1px solid rgba(0,0,0,.08)!important;padding:8px 20px 16px!important;display:flex;flex-direction:column;min-height:0}
+html body .ep-dlg.ep-dlg-ald .ep-alc .ep-alc-list{flex:1 1 auto;max-height:none!important;min-height:120px;overflow:auto}
+@media (max-width:760px){html body .ep-dlg.ep-dlg-ald .ep-dlg-body{grid-template-columns:minmax(0,1fr)}html body .ep-dlg.ep-dlg-ald .ep-alc.ep-alc{border-left:0!important;border-top:6px solid #f5f5f5!important}}
+/* step 2 footer: no line above Open dashboard */
+html body .ep-dlg.ep-dlg-nwd .ep-dlg-foot label.ep-awdc{border-top:0!important;padding:0!important}
+/* tab tables: the toolbar stays on top while the rows scroll; the column header sticks under it */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead{position:sticky!important;top:0;z-index:4;background-color:#fff}
+/* value type switcher: 32px high */
+html body .ep-dlg .ep-rad[role=radiogroup]{height:32px!important;min-height:0!important;align-content:center}
+html body .ep-dlg .ep-gform:not(.ep-rdet) .ep-gfr:has(>.v>.ep-rad:first-child)>.k:not(#_):not(#_):not(#_){padding-top:6px!important}
+html body .ep-dlg .ep-gform .ep-gfr:has(>.v>.ep-rad:first-child):not(#_):not(#_):not(#_){padding-top:10px!important;padding-bottom:10px!important}
+/* collapsed AI rail: centred between the edge and the list */
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai.ep-gtc nav#epGrpNav:not(#_):not(#_):not(#_):not(#_):not(#_){margin-left:-8px!important;width:56px!important;min-width:56px!important;max-width:56px!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai.ep-gtc nav#epGrpNav .ep-gtcrail:not(#_):not(#_):not(#_):not(#_){width:56px!important;min-width:56px!important}
+/* native selects (filters, alarm assignee): the common field with the common arrow */
+html body :is(.ep-fltp,.ep-dlg,.tb-root) select:is(.epd-in,.ep-ald-sel,.ep-flts),html body .ep-fltp select{-webkit-appearance:none!important;appearance:none!important;height:40px;padding:0 36px 0 12px!important;border:1px solid rgba(0,0,0,.24)!important;border-radius:4px!important;background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='rgba(0,0,0,.54)'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 6px center!important;background-size:24px 24px!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;cursor:pointer}
+html body :is(.ep-fltp,.ep-dlg,.tb-root) select:is(.epd-in,.ep-ald-sel):focus,html body .ep-fltp select:focus{border-color:#00695c!important;box-shadow:inset 0 0 0 1px #00695c!important;outline:0!important}
+/* main list selection bar: buttons show their text when the toolbar has room */
+html body .tb-root .eg-screen[data-eg="list"] mat-toolbar.mat-mdc-table-toolbar{container-type:inline-size;container-name:eplt}
+@container eplt (min-width:760px){html body .tb-root.tb-root.tb-root .eg-screen[data-eg="list"] .ep-selbar button[title]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:auto!important;max-width:none!important;min-width:0!important;padding:0 12px 0 8px!important;gap:6px;display:inline-flex!important;align-items:center;border:1px solid rgba(0,0,0,.1)!important;background:#fff!important;border-radius:var(--ep-btn-r)!important}
+html body .tb-root .eg-screen[data-eg="list"] .ep-selbar button[title]::after{content:attr(title);font:500 14px/20px Roboto,sans-serif;letter-spacing:0;color:rgba(0,0,0,.76);white-space:nowrap}}
+/* stale settings notice */
+#epStale{position:fixed;z-index:100001;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(920px,calc(100vw - 32px));padding:8px 8px 8px 14px;border-radius:12px;background:#fff8e6;box-shadow:0 0 0 1px rgba(180,118,4,.3),0 8px 24px rgba(16,24,40,.16);font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+#epStale .mat-icon,#epStale .material-icons{flex:none;font-size:20px;width:20px;height:20px;line-height:20px;color:#8A5A02}
+#epStale b{font-weight:500;color:rgba(0,0,0,.87)}
+#epStale button{flex:none;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(0,0,0,.14);background:#fff;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);cursor:pointer;white-space:nowrap}
+#epStale button[data-stale="reset"]{background:#033633;border-color:#033633;color:#fff}
+/* sticky toolbar needs the frame not to clip; the column header sticks right under the toolbar */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(>.eg-tdhead){overflow:visible!important}
+/* lighter strokes of the list and the entity panel */
+html body .tb-root.tb-root.tb-root #egDrawer:not(#_):not(#_){border-color:rgba(0,0,0,.07)!important}
+html body .tb-root.tb-root.tb-root .eg-screen[data-eg="list"] .eg-fill:not(#_):not(#_){border-color:rgba(0,0,0,.07)!important}
+html body .tb-root.tb-root.tb-root:not(.ep-gnai) nav#epGrpNav:not(#_):not(#_){border-color:rgba(0,0,0,.07)!important}

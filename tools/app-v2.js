@@ -3208,7 +3208,7 @@ function alDetails(x){var r=E().rows[S.row]||{},sv=ALSEV[x.sev]||ALSEV.warning,W
   var fld=function(l,v,style){return '<label class="ep-ald-f"><span class="ep-ald-l">'+l+'</span><input class="epd-in" readonly value="'+q(v)+'"'+(style?' style="'+style+'"':'')+'></label>'};
   var body='<div class="ep-ald">'+fld("Originator",r.n||"")+fld("Severity",sv[0],"color:"+sv[2]+";font-weight:500")+
     '<div class="ep-ald-2">'+fld("Start time",tsFmt(st))+fld("Duration",msDur(end-st))+'</div>'+fld("Type",x.n)+fld("Status",act?"Active Unacknowledged":"Cleared Unacknowledged")+
-    '<details class="ep-ald-det"><summary>Details</summary><pre>{}</pre></details></div>';
+    '<details class="ep-ald-det" open><summary>Details</summary><pre>{}</pre></details></div>';
   dlgOpen("Alarm details",body,'<span class="flex-1"></span>'+dlgBtn("Acknowledge","alack")+(act?dlgBtn("Clear","alclr",1):""),"ep-dlg-ald")}
 function alParse(l){return (l.getAttribute("data-al")||"").split("|").filter(Boolean).map(function(s){var p=s.split("~");return {a:parseFloat(p[0]),b:p[1]===""?null:parseFloat(p[1]),n:p[2],sev:p[3]}})}
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
@@ -4246,7 +4246,7 @@ alDetails=function(x){var r=E().rows[S.row]||{},sv=ALSEV[x.sev]||ALSEV.warning,s
   var body='<div class="ep-ald2">'+row("Originator",q(r.n||""))+row("Severity",'<span class="ep-ald-chip" style="color:'+sc[0]+';background:'+sc[1]+'">'+sv[0]+'</span>')+
     row("Start time",tsFmt(st))+row("Duration",msDur(end-st))+row("Type",q(x.n))+row("Status",act?"Active Unacknowledged":"Cleared Unacknowledged")+
     row("Assignee",'<select class="ep-ald-sel" data-aldas aria-label="Assignee">'+ALDUSERS.map(function(u){return '<option value="'+q(u[0])+'"'+(u[0]===d.as?" selected":"")+'>'+q(u[1])+'</option>'}).join("")+'</select>',"ctl")+
-    '<details class="ep-ald-det"><summary>Details</summary><pre>{}</pre></details></div>'+
+    '<details class="ep-ald-det" open><summary>Details</summary><pre>{}</pre></details></div>'+
     '<div class="ep-alc"><div class="ep-alc-h"><span>Activity</span><span class="flex-1"></span><button type="button" class="ep-ib ep-ib-md" data-aldsort>'+mi("sort")+'</button></div>'+
     '<div class="ep-alc-list" aria-live="polite">'+aldListH()+'</div>'+
     '<div class="ep-alc-add"><span class="ep-alc-av">'+aldInit("Tenant Admin")+'</span><input class="ep-alc-in" data-aldin data-ph="1" placeholder="Add a comment…" aria-label="Add a comment" autocomplete="off"><button type="button" class="ep-ib ep-ib-md" data-aldsend title="Send comment" aria-label="Send comment" disabled>'+mi("send")+'</button></div></div>';
@@ -4638,7 +4638,7 @@ window.addEventListener("click",function(ev){var tr=ev.target.closest&&ev.target
    wider than the names), next to the expanded groups tree it does not shrink below 300px (the names were cut to a few letters). */
 var setDWfix=setDW;
 function listDW(){try{if(!NEW()||S.screen!=="panel"||S.splitW||PGLIST())return 0;var wa=$(".tb-workarea"),sc=$('.eg-screen[data-eg="list"]'),fill=sc&&sc.querySelector(".eg-fill");if(!wa||!fill)return 0;
-  var W=wa.clientWidth,left=fill.offsetLeft;if(!W)return 0;var T=Math.max(left>150?302:362,Math.min(442,Math.round(W/3)-left));return Math.max(DRAWERMIN,W-left-6-T)}catch(e){return 0}}
+  var W=wa.clientWidth,left=fill.offsetLeft;if(!W)return 0;var T=Math.max(300,Math.min(442,Math.round(W/3)-left)); /* 22.12: the list may be as narrow as 300px */return Math.max(DRAWERMIN,W-left-6-T)}catch(e){return 0}}
 setDW=function(v){if(v==="100%"||v==="66.667%"){try{fitLayout()}catch(e){}var dw=listDW();if(dw){var root=$(".tb-root");root.style.setProperty("--ep-dw",dw+"px");clearTimeout(window.__epLDW);
     window.__epLDW=setTimeout(function(){var d2=listDW();if(d2&&d2!==dw)$(".tb-root").style.setProperty("--ep-dw",d2+"px")},460);return}}
   return setDWfix(v)};
@@ -5323,7 +5323,7 @@ function alDetailsRow(fr,tr,ths,un,ac){var r=rec()||{},cell=function(n){var i=th
   var row=function(l,v,cls){return '<div class="ep-ald-r'+(cls?" "+cls:"")+'"><span class="k">'+l+'</span><span class="v">'+v+'</span></div>'};
   var body='<div class="ep-ald2">'+row("Originator",q(tx("Originator")||r.n||""))+row("Severity",(cell("Severity")&&cell("Severity").firstElementChild)?styClone(cell("Severity").firstElementChild):hx("Severity"))+row("Created time",q(tx("Created time")))+row("Type",q(tx("Type")))+row("Status",q(tx("Status")))+
     row("Assignee",'<select class="ep-ald-sel" data-aldas aria-label="Assignee">'+ALDUSERS.map(function(u){return '<option value="'+q(u[0])+'"'+(u[0]===d.as?" selected":"")+'>'+q(u[1])+'</option>'}).join("")+'</select>',"ctl")+
-    '<details class="ep-ald-det"><summary>Details</summary><pre>{}</pre></details></div>'+
+    '<details class="ep-ald-det" open><summary>Details</summary><pre>{}</pre></details></div>'+
     '<div class="ep-alc"><div class="ep-alc-h"><span>Activity</span><span class="flex-1"></span><button type="button" class="ep-ib ep-ib-md" data-aldsort>'+mi("sort")+'</button></div>'+
     '<div class="ep-alc-list" aria-live="polite">'+aldListH()+'</div>'+
     '<div class="ep-alc-add"><span class="ep-alc-av">'+aldInit("Tenant Admin")+'</span><input class="ep-alc-in" data-aldin data-ph="1" placeholder="Add a comment…" aria-label="Add a comment" autocomplete="off"><button type="button" class="ep-ib ep-ib-md" data-aldsend title="Send comment" aria-label="Send comment" disabled>'+mi("send")+'</button></div></div>';
@@ -5565,7 +5565,7 @@ subEditEnd=function(ok){var t=SEDIT;if(!t)return;SEDIT=null;var w=t.h.querySelec
 /* side panel is at most 800px wide */
 try{var listDW37=listDW;listDW=function(){var d=listDW37.apply(this,arguments);return d?Math.min(d,800):d}}catch(e){}
 /* split list (an entity is open): the state is a marker in front of the name, the State column is not shown */
-var fitCols37=fitCols;fitCols=function(){fitCols37.apply(this,arguments);try{var t=$("#egTable .ep-tbl");if(!t)return;var on=NEW()&&S.screen==="panel"&&!!t.querySelector("mat-row .mat-column-st");if(t.classList.contains("ep-stdot")!==on)t.classList.toggle("ep-stdot",on);if(!on)return;
+var fitCols37=fitCols;fitCols=function(){fitCols37.apply(this,arguments);try{var t=$("#egTable .ep-tbl");if(!t)return;/* only when the list is so narrow that the name would get less than 220px next to the State chip */var r0=t.querySelector("mat-row"),on=NEW()&&S.screen==="panel"&&!!(r0&&r0.querySelector(".mat-column-st"))&&(r0.getBoundingClientRect().width-52-108-40)<220;if(t.classList.contains("ep-stdot")!==on)t.classList.toggle("ep-stdot",on);if(!on)return;
   $$("#egTable mat-row").forEach(function(r){var st=r.querySelector(".mat-column-st"),n=r.querySelector(".mat-column-n");if(!st||!n)return;var v=/Inactive/i.test(st.textContent)?"off":/Active/i.test(st.textContent)?"on":"";if(n.getAttribute("data-st")!==v){n.setAttribute("data-st",v);n.title=v==="on"?"Active":v==="off"?"Inactive":""}})}catch(e){}};
 /* Alarm filter opens as a popover under its button (as on the platform), not as a modal */
 var dlgALM37=dlgALM;dlgALM=function(){dlgALM37.apply(this,arguments);try{var d=document.querySelector(".ep-dlg.ep-dlg-almf");if(!d)return;var bd=d.parentElement;bd.classList.add("ep-dlg-bd-pop");
@@ -5634,3 +5634,15 @@ function colTimeLast(){try{$$("#egDrawer .eg-tdframe table").forEach(function(tb
     hr.insertBefore(ths[i],ths[l].nextSibling);hr.dataset.cm=i+">"+l;var ds=+tb.getAttribute("data-strong");if(ds>i+1&&ds<=l+1)tb.setAttribute("data-strong",ds-1)}
   var p=hr.dataset.cm.split(">");i=+p[0];l=+p[1];[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){if(tr.dataset.cm||tr.children.length<=l)return;var c=tr.children;tr.insertBefore(c[i],c[l].nextSibling);tr.dataset.cm="1"})})}catch(e){}}
 epStep(colTimeLast);
+
+
+/* ===== 22.12 review (40) ===== */
+/* delete confirmations: the confirming button is red */
+var dlgOpen40=dlgOpen;dlgOpen=function(title,body,foot,cls){var x=dlgOpen40.apply(this,arguments);try{if(/\bdelete\b/i.test(String(title).replace(/<[^>]*>/g,""))&&/Are you sure|\?/.test(String(title))){var d=document.querySelector(".ep-dlg-bd:last-of-type .ep-dlg")||document.querySelector(".ep-dlg");if(d)d.classList.add("ep-dlg-danger")}}catch(e){}return x};
+/* saved settings from an earlier build: tell the viewer and offer a reset */
+(function(){try{var had=!!window.__epHadState;if(!had||S.build===EP_BUILD){if(S.build!==EP_BUILD){S.build=EP_BUILD;save()}return}
+  var show1=function(){if(document.getElementById("epStale"))return;var b=document.createElement("div");b.id="epStale";b.setAttribute("role","status");
+    b.innerHTML=mi("history")+'<span><b>The prototype was updated.</b> You see it with view settings saved from an earlier version, so some variants may be old.</span><button type="button" data-stale="reset">Reset to defaults</button><button type="button" data-stale="keep">Keep mine</button>';document.body.appendChild(b)};
+  if(document.body)show1();else document.addEventListener("DOMContentLoaded",show1);
+  window.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epStale [data-stale]");if(!t)return;ev.preventDefault();ev.stopPropagation();
+    if(t.getAttribute("data-stale")==="reset"){try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}S.build=EP_BUILD;try{save()}catch(e){}var b=document.getElementById("epStale");if(b)b.remove()},true)}catch(e){}})();

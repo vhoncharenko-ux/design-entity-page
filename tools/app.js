@@ -16,7 +16,7 @@ Object.keys(ENT).forEach(function(k){ENT[k].rows.forEach(function(r,i){r.id=k+"-
 var KEY="entity-page-proto-v3"; /* review 02.12: new key — everyone starts from the current defaults, old saved settings are ignored */
 var DEF={dtw:"lbl",pinv:"timeline",tlm:"pts",tlw:"24 h",pvDef:1,actpos:"ov",aoDef:1,ent:"device",preset:"3",ver:"h",pver:"h",p3Def:1,mng:"menu",mDef:1,gaDef:1,body:"cards",bcDef:1,pstyle:"card",rad:"12",data:"stress",gview:"title",layout:"cards",fDef:1,lcDef:1,gDef:1,dDef:1,eDef:1,cDef:1,entOpen:1,screen:"panel",row:0,tab:0,edit:"0",gtab:"Details",sub:"",editSec:-1,insp:"",fold:0,size:"full"};
 function clone(o){return JSON.parse(JSON.stringify(o))}
-function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
+function load(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");window.__epHadState=!!j;if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var S=load();if(!ENT[S.ent])S.ent="device";
 /* every load opens on the entity: side panel of the first record, Details tab, view mode */

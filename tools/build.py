@@ -189,7 +189,11 @@ APP = APP.replace('/* @@ENTITIES@@ */', open(os.path.join(HERE, 'entities.js'), 
 # icon of the Check connectivity dialog (ui-ngx/src/assets/docker.svg) live in tools/kit/widget-images.json: { widget name: data URI }.
 _wi = os.path.join(HERE, 'kit', 'widget-images.json')
 _wij = open(_wi, encoding='utf8').read() if os.path.exists(_wi) else '{}'
-APP = APP.replace('/* @@V2@@ */', 'var EP_WIMG=' + _wij + ';\n' + open(os.path.join(HERE, 'app-v2.js'), encoding='utf8').read())
+# build id: changes with every change of the app layer; the page compares it with the one saved next to the viewer's settings
+import hashlib as _hl
+_v2 = open(os.path.join(HERE, 'app-v2.js'), encoding='utf8').read()
+_bid = _hl.md5((APP + _v2 + open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()).encode('utf8')).hexdigest()[:10]
+APP = APP.replace('/* @@V2@@ */', 'var EP_BUILD="' + _bid + '";var EP_WIMG=' + _wij + ';\n' + _v2)
 APP = APP.replace('/* @@HELPERS@@ */', HELPERS).replace('/* @@INSPECTORS@@ */', INSPECTORS)
 EPCSS = open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()
 # AI assistant panel styles, shared with the Edge management prototype (the platform side panel ported from ui-ngx)
