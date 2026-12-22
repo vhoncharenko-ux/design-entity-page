@@ -3711,15 +3711,17 @@ function awProfOf(n){return awProfList().filter(function(r){return r.n===n})[0]}
 function awIsLw(){var p=awProfOf(AW.f.profile);return !!p&&p.tt==="LWM2M"}
 function awDevOpen(){var def=awProfList().filter(function(r){return r.def})[0],own=(typeof OWN==="function"&&OWN())||"";
   AW={kind:"dev",step:0,seen:{},err:{},loading:0,f:{name:"",label:"",profile:def?def.n:"default",gw:false,owner:own||"Tenant",groups:S.grp?[S.grp]:[],desc:"",cred:"token",token:awRand(20),pem:"",cid:"",user:"",pass:"",ep:"",lwmode:"No Security"}};awRender()}
-function awDevKeys(step){var f=AW.f;if(step===0)return ["name","label"];if(awIsLw())return ["ep"];return f.cred==="token"?["token"]:f.cred==="x509"?["pem"]:[]}
-function awDevCheck(step){var ok=awCheckKeys(awDevKeys(step));if(step===1&&!awIsLw()&&AW.f.cred==="mqtt"){if(!AW.f.cid.trim()&&!AW.f.user.trim()){AW.err.mqtt=1;ok=false}else delete AW.err.mqtt}return ok}
+function awDevKeys(step){var f=AW.f;if(step===0)return ["name","label"];if(step===1)return [];if(awIsLw())return ["ep"];return f.cred==="token"?["token"]:f.cred==="x509"?["pem"]:[]}
+function awDevCheck(step){var ok=awCheckKeys(awDevKeys(step));if(step===2&&!awIsLw()&&AW.f.cred==="mqtt"){if(!AW.f.cid.trim()&&!AW.f.user.trim()){AW.err.mqtt=1;ok=false}else delete AW.err.mqtt}return ok}
 function awChips(){var f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(function(g){return g[0]}).filter(function(g){return f.groups.indexOf(g)<0});
   return '<div class="ep-awf"><label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+f.groups.map(function(g,i){return '<span class="ep-chip">'+awEsc(g)+'<button type="button" class="ep-awchx" data-awchip="'+i+'" aria-label="Remove '+awEsc(g)+'">'+mi("close")+'</button></span>'}).join("")+
     '<input data-awgrp placeholder="Entity group list" autocomplete="off" aria-label="Groups" role="combobox" aria-haspopup="listbox">'+mi("arrow_drop_down")+'</span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
 function awDev(){var f=AW.f,lw=awIsLw(),h="";
   if(AW.step===0)h=awF("name","Name*")+awF("label","Label")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+
     '<div class="ep-awtrow"><span class="l" id="awGwL">Is gateway</span>'+'<label class="ep-awcb ep-awcb-in"><input type="checkbox" data-awc="gw" aria-labelledby="awGwL"'+(f.gw?" checked":"")+'></label>'+'</div>'+
-    '<div class="ep-awpanel"><div class="ep-awpanel-t">Owner and groups</div>'+awSel("owner","Owner*",["Tenant"].concat(gCustList()))+awChips()+'</div>'+awF("desc","Description",{area:1});
+    awF("desc","Description",{area:1});
+  /* 22.12: Owner and groups is its own step after Device details */
+  else if(AW.step===1)h=awSel("owner","Owner*",["Tenant"].concat(gCustList()))+awChips();
   else if(lw)h='<div class="ep-awgt">Client Security Config</div>'+awF("ep","Endpoint Client Name*")+awSel("lwmode","Security config mode",["No Security"]);
   else{h='<div class="ep-awtrow ep-awtrow-cards"><span class="l" id="awCredL">Credentials type</span>'+awCards("cred",[["token","Access token","key","One secret string. Works with MQTT, HTTP and CoAP"],["x509","X.509","verified_user","A certificate in PEM format. MQTT and CoAP, not HTTP"],["mqtt","MQTT Basic","password","Client ID, user name and password. MQTT only"]],"awCredL")+'</div>';
     if(f.cred==="token")h+=awF("token","Access token*",{suffix:awGenCopy("token","Generate","Copy access token")});
@@ -3727,13 +3729,13 @@ function awDev(){var f=AW.f,lw=awIsLw(),h="";
     if(f.cred==="mqtt")h+=awF("cid","Client ID",{suffix:awGenCopy("cid","Generate Client ID","Copy Client ID")})+awF("user","User Name",{suffix:awGenCopy("user","Generate User name","Copy User Name")})+
       awF("pass","Password",{type:AW.showPass?"text":"password",suffix:awIc("showpass","pass",AW.showPass?"visibility_off":"visibility",AW.showPass?"Hide password":"Show password")+awIc("gen","pass","autorenew","Generate Password","if-empty")})+
       '<div class="ep-awnote'+(AW.err.mqtt?" err":"")+'"'+(AW.err.mqtt?' role="alert"':'')+'>Client ID and/or User Name are necessary</div>'}
-  var L=["Device details","Credentials"];
-  awShell({title:"Add new device",cls:"ep-aw-dev",help:1,loading:AW.loading,top:awSteps([[L[0]],[L[1],!lw]],AW.step),body:h,foot:awFoot2(L)})}
-function awDevAdd(){if(!awDevCheck(0)){AW.step=0;AW.errFocus=1;awRender();return}if(!awDevCheck(1)){AW.seen[0]=1;AW.step=1;AW.errFocus=1;if(AW.err.mqtt)AW.focus='[data-awf="cid"]';awRender();return}
+  var L=["Device details","Owner and groups","Credentials"];
+  awShell({title:"Add new device",cls:"ep-aw-dev",help:1,loading:AW.loading,top:awSteps([[L[0]],[L[1],1],[L[2],!lw]],AW.step),body:h,foot:awFoot2(L)})}
+function awDevAdd(){if(!awDevCheck(0)){AW.step=0;AW.errFocus=1;awRender();return}if(!awDevCheck(2)){AW.seen[0]=1;AW.seen[1]=1;AW.step=2;AW.errFocus=1;if(AW.err.mqtt)AW.focus='[data-awf="cid"]';awRender();return}
   AW.loading=1;awRender();setTimeout(function(){if(!AW||AW.kind!=="dev")return;AW.loading=0;
     if(S.addres==="limit"){AW.step=0;AW.focus='[data-awf="name"]';awRender();awErrToast("Maximum allowed devices limit reached!");return}
     var f=AW.f,row={n:f.name.trim(),p:f.profile,c:awNow(),st:0,gr:f.groups.slice(),gw:f.gw?1:0};if(f.label.trim())row.lbl=f.label.trim();if(f.desc.trim())row.desc=f.desc.trim();if(f.owner!=="Tenant")row.cust=f.owner;
-    if((AW.seen[1]||AW.step===1)&&!awIsLw()&&f.cred==="token")row.tok=f.token.trim();
+    if((AW.seen[2]||AW.step===2)&&!awIsLw()&&f.cred==="token")row.tok=f.token.trim();
     awAddRow("device",row);awClose();save();show();if(S.addres!=="quiet"){AWNEW=row;dlgConn(row)}},900)}
 /* after create: the platform opens Check connectivity titled "Device created. Let's check connectivity!" with a "Do not show again" slide toggle */
 var dlgConnAW=dlgConn;dlgConn=function(r){var n=AWNEW;dlgConnAW(n||r);if(!n)return;var d=$(".ep-dlg-conn");if(!d)return;var h=d.querySelector(".ep-dlg-head h2");if(h)h.textContent="Device created. Let's check connectivity!";
