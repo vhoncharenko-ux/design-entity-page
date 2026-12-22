@@ -6632,3 +6632,46 @@ html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody tr td:no
 html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody tr td:not(#_)::after{display:none!important}
 /* Last update time: quiet, like the created time in the Logic lists */
 html body .tb-root.tb-root.tb-root td.ep-tq:not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root td.ep-tq:not(#_):not(#_):not(#_) *{font-size:12px!important;font-weight:400!important;color:rgba(0,0,0,.54)!important;white-space:nowrap!important}
+/* list rows, round 2: no icons before names; type / severity / assignee stand in their own columns */
+html body .tb-root #egDrawer .eg-tdframe.ep-lrows tbody td:nth-child(3):not(#_)::before,html body .tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(4):not(#_)::before,html body .tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(6):not(#_)::before{content:none!important;display:none!important}
+html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 200px auto 44px!important}
+html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(2):not(#_):not(#_):not(#_){grid-column:4}
+html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td.eg-tdact:not(#_):not(#_):not(#_){grid-column:5}
+html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(4):not(#_):not(#_):not(#_){display:contents!important}
+html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows .ep-lr-d:not(#_),html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows .ep-lr-cond:not(#_){grid-column:2;grid-row:2;justify-self:start;margin:2px 8px 0 8px;max-width:calc(100% - 16px);box-sizing:border-box}
+html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows .ep-lr-ty:not(#_),html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-ar tbody td:nth-child(4)>.eg-tdchip:not(#_){grid-column:3;grid-row:1;justify-self:start;align-self:start;margin:2px 8px 0 0}
+html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(5):not(.eg-tdact):not(#_):not(#_):not(#_){grid-column:2;padding:4px 8px 0 8px!important}
+/* Alarms: type + status | severity | assignee | created time | details */
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows.ep-lr-al tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:40px minmax(0,1fr) 110px 150px auto 44px!important;row-gap:0}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:not(#_):not(#_):not(#_){margin:0!important}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td.eg-tdcb:not(#_):not(#_):not(#_){grid-column:1;grid-row:1}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(4):not(#_):not(#_):not(#_){grid-column:2;grid-row:1;padding:0 8px!important}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(7):not(.eg-tdact):not(#_):not(#_):not(#_){grid-column:2;grid-row:2;padding:0 8px!important;color:rgba(0,0,0,.6)!important}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(5):not(#_):not(#_):not(#_){grid-column:3;grid-row:1;padding:2px 8px 0 0!important}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(6):not(#_):not(#_):not(#_){grid-column:4;grid-row:1;padding:0 8px 0 0!important;font:400 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(2):not(#_):not(#_):not(#_){grid-column:5;grid-row:1}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td.eg-tdact:not(#_):not(#_):not(#_){grid-column:6;grid-row:1}
+/* 22.12: Overview sections — more room above every section after the first */
+html body .tb-root .eph-ovt .eph-ovts:not(:first-child)>.eph-ovth:not(#_):not(#_){padding-top:28px!important}
+html body .tb-root .eph-ovt .eph-subic .eph-mdi{width:20px;height:20px;fill:currentColor;display:block}
+/* full page: every section card has the stroke of the side card */
+html body .tb-root #epPage .eph-ovts:not(#_):not(#_),html body .tb-root #epPage .eph-pcard:not(#_):not(#_),html body .tb-root #epPage aside.eph-side:not(#_):not(#_){border:1px solid rgb(224,224,224)!important;box-shadow:none!important;outline:0!important}
+html body .tb-root #epPage aside.eph-side .eph-pcard:not(#_):not(#_):not(#_){border:0!important}
+/* alarm details: no footer with a lone Close; Activity on a light grey ground */
+.ep-dlg.ep-dlg-ald.ep-ald-nofoot>.ep-dlg-foot{display:none!important}
+.ep-dlg.ep-dlg-ald .ep-dlg-body>.ep-alc{background:#f7f8fa!important}
+html body .tb-root .eph-qrow .eph-qpill:not(#_):not(#_){margin-left:0!important}
+.ep-dlg.ep-dlg-ald .ep-dlg-body>.ep-alc:not(#_){background:#f5f6f7!important}
+/* Overview › Alarms in the list style of the Alarms tab: type + status | severity | assignee | created time | details */
+html body .tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead:not(#_){display:none!important}
+html body .tb-root.tb-root.tb-root .eph-ovtf.ep-lrov table:not(#_),html body .tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody:not(#_){display:block!important;width:100%!important;min-width:0!important}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody tr:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) 110px 150px auto 44px;align-items:start;height:auto!important;padding:10px 0 12px 20px!important;border-bottom:1px solid rgba(0,0,0,.08)}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody tr:last-child:not(#_):not(#_):not(#_){border-bottom:0}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:not(#_):not(#_):not(#_){display:block!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;width:auto!important;max-width:none!important;background:transparent!important;box-shadow:none!important;grid-row:1}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(2):not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(3):not(#_):not(#_):not(#_){grid-column:1;font:500 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;padding-right:8px!important}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(6):not(#_):not(#_):not(#_){grid-column:1;grid-row:2;font:400 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(4):not(#_):not(#_):not(#_){grid-column:2;padding:2px 8px 0 0!important}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(5):not(#_):not(#_):not(#_){grid-column:3;font:400 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;padding-right:8px!important}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(1):not(#_):not(#_):not(#_){grid-column:4;font:400 12px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important;white-space:nowrap!important;padding:0 8px!important}
+html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(7):not(#_):not(#_):not(#_){grid-column:5;justify-self:end;padding-right:8px!important}

@@ -4625,7 +4625,7 @@ function ovTables(){try{if(!S.ovd)S.ovd="tables";var on=S.ovd==="tables",rt=docu
       while(n&&!n.classList.contains("eph-tl-sub")){if(n.classList.contains("eph-tl-lane")){var l=n.querySelector(".l"),b=n.querySelector(".eph-tlnow b"),nm=l?(l.getAttribute("title")||""):"";if(nm)rows.push('<tr data-ovgo="'+q(nm)+'"><td>'+q(nm)+'</td><td>'+q(b?b.textContent.trim():"")+'</td></tr>')}n=n.nextElementSibling}
       if(!rows.length)return;var va=sub.querySelector(".eph-subla");
       rel+='<div class="eph-ovts"><div class="epd-sech eph-ovth"><span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(g)+'</i>'+q(g)+'</span><span class="flex-1"></span>'+(va?va.outerHTML:"")+'</div><div class="eg-tdframe eph-ovtf"><div class="eg-tdtbl"><table data-strong="1"><thead><tr><th>Name</th><th>State</th></tr></thead><tbody>'+rows.join("")+'</tbody></table></div></div></div>'});
-    var h=sec("Telemetry","Latest telemetry",tk.length?ovtFrame("Latest telemetry",r,tk):"")+rel+sec("Alarms","Alarms",ovtFrame("Alarms",r,null,5))+sec("Attributes","Attributes",ak.length?ovtFrame("Attributes",r,ak):"");if(!h)return;
+    var h=sec("Telemetry","Latest telemetry",tk.length?ovtFrame("Latest telemetry",r,tk):"")+sec("Attributes","Attributes",ak.length?ovtFrame("Attributes",r,ak):"")+rel+sec("Alarms","Alarms",ovtFrame("Alarms",r,null,5));if(!h)return;
     var box=document.createElement("div");box.className="eph-ovt";box.innerHTML=h;(w.querySelector(".eph-pinsec")||w).appendChild(box)})}catch(e){}}
 epStep(ovTables);
 
@@ -5006,7 +5006,7 @@ function codeHl(){try{$$(".epx .epx-var").forEach(function(v){if(v.closest(".epx
 epStep(codeHl);
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){if(a[j].nodeType===1&&(a[j].classList.contains("ep-dlg-bd")||a[j].querySelector&&a[j].querySelector(".epx"))){codeHl();pillIcons();return}}}}).observe(document.body,{childList:true})}catch(e){}
 /* section icons from the Round set (no custom svg): Alarms = the AI block's alarm icon */
-tlGroupIcon=function(n){return n==="Telemetry"?mi("timeline"):n==="Alarms"?mi("notification_important"):n==="Attributes"?mi("list_alt"):/^Assets/.test(n)?mi("domain"):/devices/i.test(n)?mi("memory"):""};
+tlGroupIcon=function(n){return n==="Telemetry"?mi("timeline"):n==="Alarms"?mi("notification_important"):n==="Attributes"?ICON_ATTR:/^Assets/.test(n)?mi("domain"):/devices/i.test(n)?mi("memory"):""};
 
 
 /* ===== 21.12 review (16) ===== */
@@ -5666,7 +5666,7 @@ epStep(sdivApply);sdivApply();
 if(!S.lrow){S.lrow="list"}
 pdAdd("lrow","Logic rows","Calculated fields and Alarm rules: a table, or list rows with what each one does",[["list","List"],["table","Table"]]);
 var CFDESC={"Comfort index":"Calculate comfortIndex from temperature and humidity","Battery level percent":"Calculate batteryLevelPercent from voltage","Dew point":"Calculate dewPoint from temperature and humidity","Hourly average temperature":"Hourly AVG of temperature as temperatureHourlyAvg","Site zone presence":"Check the position against the zone group Sites","Room air quality to asset":"Propagate co2 and tvoc to the parent asset","TVOC index":"Calculate tvoc from rawVoc","Maintenance due date":"Calculate maintenanceDue from lastServiceDate"};
-function logicRows(){try{var on=S.lrow!=="table";$$("#egDrawer .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),sig=ths.join("|"),cf=/Created time\|Name\|Type/.test(sig),ar=/Alarm type\|Severities\|Clear condition/.test(sig),al=/Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig)&&!!fr.querySelector("tbody td.eg-tdcb");if(!cf&&!ar&&!al)return;
+function logicRows(){try{var on=S.lrow!=="table";$$("#egDrawer .eg-tdframe, #epPage .eph-ovtf").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),sig=ths.join("|");if(fr.classList.contains("eph-ovtf")){var ov=/^Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig);if(ov&&fr.classList.contains("ep-lrov")!==on)fr.classList.toggle("ep-lrov",on);return}var cf=/Created time\|Name\|Type/.test(sig),ar=/Alarm type\|Severities\|Clear condition/.test(sig),al=/Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig)&&!!fr.querySelector("tbody td.eg-tdcb");if(!cf&&!ar&&!al)return;
   var cls=cf?"ep-lr-cf":ar?"ep-lr-ar":"ep-lr-al";if(al){if(fr.classList.contains("ep-lrows")!==on){fr.classList.toggle("ep-lrows",on);fr.classList.toggle(cls,on)}return}if(fr.classList.contains("ep-lrows")!==on){fr.classList.toggle("ep-lrows",on);fr.classList.toggle(cls,on)}if(!on)return;var r=rec()||{},rules={};try{(AL_RULES[r.kind]||[]).forEach(function(x){rules[x[0]]=x[2]})}catch(e){}
   [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){if(tr.dataset.lr||tr.children.length<4)return;tr.dataset.lr="1";
     if(cf){var n=tr.children[ths.indexOf("Name")],ty=tr.children[ths.indexOf("Type")],nm=n.textContent.trim().replace(/_\d+$/,""),t=ty.textContent.trim();ty.innerHTML=(CFDESC[nm]?'<span class="ep-lr-d">'+q(CFDESC[nm])+'</span>':'')+'<span class="ep-lr-ty">'+q(t)+'</span>'}
@@ -5675,3 +5675,11 @@ epStep(logicRows);
 /* Last update time in the key tables: the same quiet style as the created time in the Logic lists */
 function timeQuiet(){try{$$("#egDrawer .eg-tdframe table, .ep-ovt table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i=-1;[].forEach.call(hr.children,function(t,j){if(t.textContent.trim()==="Last update time")i=j});if(i<0)return;[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var c=tr.children[i];if(c&&!c.classList.contains("ep-tq"))c.classList.add("ep-tq")})})}catch(e){}}
 epStep(timeQuiet);
+
+/* 22.12: Processing — Rule chain and Queue are two rows (the queue pill used to follow the rule chain pill in one row) */
+function procRows(){try{$$("#egDrawer .epd-row .eph-qpill, #epPage .epd-row .eph-qpill").forEach(function(qp){var row=qp.closest(".epd-row");if(!row||row.classList.contains("eph-qrow"))return;var sm=qp.querySelector("small");if(sm)sm.remove();
+  var nr=document.createElement("div");nr.className="epd-row epd-hrow eph-qrow";nr.innerHTML='<span class="epd-k">Queue</span><span class="epd-v eph-fromprof"></span>';nr.lastChild.appendChild(qp);row.parentNode.insertBefore(nr,row.nextSibling)})}catch(e){}}
+epStep(procRows);
+/* alarm details: a footer that holds only Close is not shown (the header has the close button) */
+function aldFoot(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)return;var f=d.querySelector(":scope>.ep-dlg-foot");if(!f)return;var bs=f.querySelectorAll("button"),only=bs.length===1&&/^\s*Close\s*$/.test(bs[0].textContent);if(d.classList.contains("ep-ald-nofoot")!==only)d.classList.toggle("ep-ald-nofoot",only)}catch(e){}}
+epStep(aldFoot);var dlgOpenAF=dlgOpen;dlgOpen=function(){var r=dlgOpenAF.apply(this,arguments);aldFoot();return r};
