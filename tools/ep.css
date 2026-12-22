@@ -6587,8 +6587,7 @@ html body .tb-root .eg-screen[data-eg="list"] .ep-selbar button[title]::after{co
 #epStale button[data-stale="reset"]{background:#033633;border-color:#033633;color:#fff}
 /* sticky toolbar needs the frame not to clip; the column header sticks right under the toolbar */
 html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(>.eg-tdhead){overflow:visible!important}
-/* lighter strokes of the list and the entity panel */
-html body .tb-root.tb-root.tb-root #egDrawer:not(#_):not(#_){border-color:rgba(0,0,0,.07)!important}
-html body .tb-root.tb-root.tb-root .eg-screen[data-eg="list"] .eg-fill:not(#_):not(#_){border-color:rgba(0,0,0,.07)!important}
-html body .tb-root.tb-root.tb-root:not(.ep-gnai) nav#epGrpNav:not(#_):not(#_){border-color:rgba(0,0,0,.07)!important}
 #epVer{position:fixed;right:8px;bottom:6px;z-index:99990;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.08);font:400 11px/16px "Roboto Mono",ui-monospace,Menlo,monospace;color:rgba(0,0,0,.54);pointer-events:none;user-select:none}
+/* entity switcher sits in the bottom-left corner; the build label is next to it */
+html body .pd .pd-btn.ep-entbtn.ep-entbtn.ep-entbtn:not(#_):not(#_){left:62px!important;right:auto!important;bottom:12px!important;transform:none!important;margin:0!important}
+#epVer{left:178px!important;right:auto!important;bottom:20px!important;z-index:2147482400!important;padding:2px 8px!important;background:#1f2024!important;box-shadow:none!important;color:rgba(255,255,255,.82)!important;font:400 10px/16px "Roboto Mono",ui-monospace,Menlo,monospace!important}

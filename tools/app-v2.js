@@ -5649,3 +5649,8 @@ var dlgOpen40=dlgOpen;dlgOpen=function(title,body,foot,cls){var x=dlgOpen40.appl
 
 /* build label in the corner: which version of the prototype is on the screen */
 (function(){try{var add=function(){if(document.getElementById("epVer"))return;var v=document.createElement("div");v.id="epVer";v.title="Prototype build";v.textContent="Build "+EP_BUILD+(typeof EP_BUILT!=="undefined"?" · "+EP_BUILT:"");document.body.appendChild(v)};if(document.body)add();else document.addEventListener("DOMContentLoaded",add)}catch(e){}})();
+
+/* the entity switcher sits in the bottom-left corner (the build label is next to it) */
+function entBtnCorner(){try{var eb=document.querySelector(".pd .ep-entbtn");if(!eb)return;if(eb.style.getPropertyValue("left")!=="62px"){eb.style.setProperty("left","62px","important");eb.style.setProperty("right","auto","important");eb.style.setProperty("bottom","12px","important");eb.style.setProperty("transform","none","important")}}catch(e){}}
+try{var preLayout41=preLayout;preLayout=function(){var x=preLayout41.apply(this,arguments);entBtnCorner();return x}}catch(e){}
+epStep(entBtnCorner);setTimeout(entBtnCorner,0);setTimeout(entBtnCorner,600);window.addEventListener("resize",function(){setTimeout(entBtnCorner,0)});
