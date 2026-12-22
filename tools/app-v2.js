@@ -4622,7 +4622,7 @@ function ovTables(){try{if(!S.ovd)S.ovd="tables";var on=S.ovd==="tables",rt=docu
     var sec=function(name,tab,html){return html?'<div class="eph-ovts"><div class="epd-sech eph-ovth"><span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(name)+'</i>'+name+'</span><span class="flex-1"></span><button class="mdc-button epd-edit eph-subla" data-gtab="'+tab+'"><span class="mdc-button__label">View all</span>'+mi("chevron_right")+'</button></div>'+html+'</div>':""};
     /* other groups of the timeline (an asset's related devices / assets): Name · State */
     var rel="";[].forEach.call(w.querySelectorAll(".eph-tl-sub[data-tlg]"),function(sub){var g=sub.getAttribute("data-tlg");if(g==="Alarms"||g==="Telemetry"||g==="Attributes")return;var rows=[],n=sub.nextElementSibling;
-      while(n&&!n.classList.contains("eph-tl-sub")){if(n.classList.contains("eph-tl-lane")){var l=n.querySelector(".l"),b=n.querySelector(".eph-tlnow b"),nm=l?(l.getAttribute("title")||""):"";if(nm)rows.push('<tr data-ovgo="'+q(nm)+'"><td>'+q(nm)+'</td><td>'+q(b?b.textContent.trim():"")+'</td></tr>')}n=n.nextElementSibling}
+      while(n&&!n.classList.contains("eph-tl-sub")){if(n.classList.contains("eph-tl-lane")){var l=n.querySelector(".l"),b=n.querySelector(".eph-tlnow b"),nm=l?(l.getAttribute("title")||""):"";if(nm)rows.push('<tr data-ovgo="'+q(nm)+'"><td>'+q(nm)+'</td><td>'+ovSt(b?b.textContent.trim():"")+'</td></tr>')}n=n.nextElementSibling}
       if(!rows.length)return;var va=sub.querySelector(".eph-subla");
       rel+='<div class="eph-ovts"><div class="epd-sech eph-ovth"><span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(g)+'</i>'+q(g)+'</span><span class="flex-1"></span>'+(va?va.outerHTML:"")+'</div><div class="eg-tdframe eph-ovtf"><div class="eg-tdtbl"><table data-strong="1"><thead><tr><th>Name</th><th>State</th></tr></thead><tbody>'+rows.join("")+'</tbody></table></div></div></div>'});
     var h=sec("Telemetry","Latest telemetry",tk.length?ovtFrame("Latest telemetry",r,tk):"")+sec("Attributes","Attributes",ak.length?ovtFrame("Attributes",r,ak):"")+rel+sec("Alarms","Alarms",ovtFrame("Alarms",r,null,5));if(!h)return;
@@ -5321,7 +5321,7 @@ epStep(ownIcon);
 function alDetailsRow(fr,tr,ths,un,ac){var r=rec()||{},cell=function(n){var i=ths.indexOf(n);return i>=0&&tr.children[i]?tr.children[i]:null},tx=function(n){var c=cell(n);return c?c.textContent.trim():""},hx=function(n){var c=cell(n);return c?c.innerHTML:""};
   ALDK=(r.n||"")+"|"+tx("Type")+"|"+tx("Created time");var d=ALDC[ALDK]=ALDC[ALDK]||{as:/^Unassigned$/.test(tx("Assignee"))?"":"Tenant Admin",cm:aldSeed(ALDK,tx("Type"),tx("Status"),tx("Assignee")),asc:false};
   var row=function(l,v,cls){return '<div class="ep-ald-r'+(cls?" "+cls:"")+'"><span class="k">'+l+'</span><span class="v">'+v+'</span></div>'};
-  var body='<div class="ep-ald2">'+row("Originator",q(tx("Originator")||r.n||""))+row("Severity",(cell("Severity")&&cell("Severity").firstElementChild)?styClone(cell("Severity").firstElementChild):hx("Severity"))+row("Created time",q(tx("Created time")))+row("Type",q(tx("Type")))+row("Status",q(tx("Status")))+
+  var body='<div class="ep-ald2">'+row("Originator",aldEnt(tx("Originator")||r.n||""))+row("Severity",(cell("Severity")&&cell("Severity").firstElementChild)?styClone(cell("Severity").firstElementChild):hx("Severity"))+row("Created time",q(tx("Created time")))+row("Type",q(tx("Type")))+row("Status",q(tx("Status")))+
     row("Assignee",'<select class="ep-ald-sel" data-aldas aria-label="Assignee">'+ALDUSERS.map(function(u){return '<option value="'+q(u[0])+'"'+(u[0]===d.as?" selected":"")+'>'+q(u[1])+'</option>'}).join("")+'</select>',"ctl")+
     '<details class="ep-ald-det" open><summary>Details</summary><pre>{}</pre></details></div>'+
     '<div class="ep-alc"><div class="ep-alc-h"><span>Activity</span><span class="flex-1"></span><button type="button" class="ep-ib ep-ib-md" data-aldsort>'+mi("sort")+'</button></div>'+
@@ -5683,3 +5683,9 @@ epStep(procRows);
 /* alarm details: a footer that holds only Close is not shown (the header has the close button) */
 function aldFoot(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)return;var f=d.querySelector(":scope>.ep-dlg-foot");if(!f)return;var bs=f.querySelectorAll("button"),only=bs.length===1&&/^\s*Close\s*$/.test(bs[0].textContent);if(d.classList.contains("ep-ald-nofoot")!==only)d.classList.toggle("ep-ald-nofoot",only)}catch(e){}}
 epStep(aldFoot);var dlgOpenAF=dlgOpen;dlgOpen=function(){var r=dlgOpenAF.apply(this,arguments);aldFoot();return r};
+
+/* alarm details: the originator is an entity, shown as the entity pill */
+function aldEnt(n){var e={};try{e=E()||{}}catch(x){}var as=/asset/i.test(String(e.id||e.key||e.name||e.t||""));return '<span class="ep-ald-ent" data-pal="'+(as?"asset":"device")+'">'+mi(as?"domain":"memory")+'<span class="t">'+q(n)+'</span></span>'}
+
+/* Overview › related devices: the state is a status chip, not plain text */
+function ovSt(t){return /^(Active|Inactive)$/.test(t)?'<span class="eph-ovst '+(t==="Active"?"on":"off")+'">'+t+'</span>':q(t)}

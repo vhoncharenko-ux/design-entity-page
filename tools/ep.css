@@ -6675,3 +6675,50 @@ html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(
 html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(5):not(#_):not(#_):not(#_){grid-column:3;font:400 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis;padding-right:8px!important}
 html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(1):not(#_):not(#_):not(#_){grid-column:4;font:400 12px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important;white-space:nowrap!important;padding:0 8px!important}
 html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody td:nth-child(7):not(#_):not(#_):not(#_){grid-column:5;justify-self:end;padding-right:8px!important}
+/* alarm details (22.12): no dividers between the fields; originator as an entity pill; Activity in the AI chat's language —
+   a comment is a bubble (Uplink .k-msg.user p: 12px 16px, radius 16 with one 4px corner), a system event is a quiet pill */
+html body .ep-dlg.ep-dlg-ald .ep-ald2 .ep-ald-r:not(#_){border-bottom:0!important;padding:6px 24px!important;min-height:36px!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald2>.ep-ald-r:first-child:not(#_){margin-top:8px!important}
+.ep-dlg .ep-ald-ent{display:inline-flex;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;padding:4px 8px 4px 5px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:#fff;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.ep-dlg .ep-ald-ent .mat-icon{font-size:18px;width:18px;height:18px;line-height:18px;color:#535eb8;flex:none}
+.ep-dlg .ep-ald-ent[data-pal="asset"] .mat-icon{color:#2d7b48}
+.ep-dlg .ep-ald-ent .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i:not(.ep-alc-sys) .ep-alc-t:not(#_){display:inline-block;max-width:100%;box-sizing:border-box;margin-top:4px;padding:10px 14px;border-radius:4px 16px 16px 16px;background:#fff;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys:not(#_){display:flex;width:fit-content;max-width:100%;box-sizing:border-box;align-items:center;gap:8px;margin-left:38px;padding:3px 10px!important;border-radius:999px;background:rgba(0,0,0,.06)}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-t:not(#_){font:400 12px/18px Roboto,sans-serif;color:rgba(0,0,0,.76);white-space:normal}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-ago:not(#_){font:400 12px/18px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* alarm details: every time stamp at the right edge; a system event = pill on the left, time on the right */
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys:not(#_):not(#_){display:flex;width:auto;margin-left:38px;padding:0!important;border-radius:0;background:transparent;align-items:center;gap:8px}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-t:not(#_):not(#_){padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.06);min-width:0}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-ago:not(#_):not(#_),html body .ep-dlg.ep-dlg-ald .ep-alc-m>span:not(#_){margin-left:auto;flex:none;white-space:nowrap;font:400 12px/18px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* footer with actions: a divider above; Clear on the left (outlined), Acknowledge on the right (filled) */
+html body .ep-dlg.ep-dlg-ald:not(.ep-ald-nofoot)>.ep-dlg-foot:not(#_){border-top:1px solid rgba(0,0,0,.12)!important;display:flex!important;align-items:center}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>[data-dlg="aldclr"]:not(#_):not(#_){order:-1;background:#fff!important;color:rgba(0,0,0,.76)!important;border:1px solid rgba(0,0,0,.1)!important;box-shadow:none!important}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>[data-dlg="aldclr"]:not(#_):not(#_) *{color:rgba(0,0,0,.76)!important}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>[data-dlg="aldack"]:not(#_):not(#_){background:#033633!important;color:#fff!important;border:1px solid #033633!important}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>[data-dlg="aldack"]:not(#_):not(#_) *{color:#fff!important}
+/* second-level tabs (Logic, Activity): round pills as the tabs above, a lighter fill — picked = 10% of the dark teal, text 100% */
+html body .tb-root.tb-root.tb-root .ep2-subtabs:not(#_):not(#_):not(#_){display:flex!important;gap:4px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;width:auto!important}
+html body .tb-root.tb-root.tb-root .ep2-subtabs>*:not(#_):not(#_):not(#_){height:32px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:rgba(0,0,0,.6)!important;font:500 14px/20px Roboto,sans-serif!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root .ep2-subtabs>*:not(#_):not(#_):not(#_) *{color:inherit!important}
+html body .tb-root.tb-root.tb-root .ep2-subtabs>*:not(.active):hover:not(#_):not(#_):not(#_){background:rgba(0,0,0,.05)!important}
+html body .tb-root.tb-root.tb-root .ep2-subtabs>.active:not(#_):not(#_):not(#_){background:rgba(3,54,51,.1)!important;color:#033633!important}
+/* alarm details footer colours */
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>button[data-dlg="aldclr"]:not(#_):not(#_):not(#_):not(#_){background:#fff!important;background-color:#fff!important;border:1px solid rgba(0,0,0,.1)!important}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>button[data-dlg="aldclr"]:not(#_):not(#_):not(#_):not(#_),html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>button[data-dlg="aldclr"]:not(#_):not(#_):not(#_):not(#_) *{color:rgba(0,0,0,.76)!important}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>button[data-dlg="aldack"]:not(#_):not(#_):not(#_):not(#_){background:#033633!important;background-color:#033633!important;border:1px solid #033633!important}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>button[data-dlg="aldack"]:not(#_):not(#_):not(#_):not(#_),html body .ep-dlg.ep-dlg-ald>.ep-dlg-foot>button[data-dlg="aldack"]:not(#_):not(#_):not(#_):not(#_) *{color:#fff!important}
+html body .tb-root.tb-root.tb-root .ep2-subtabs>.active:not(#_):not(#_):not(#_) :is(.mat-icon,i,svg):not(#_):not(#_):not(#_):not(#_){color:#033633!important;fill:currentColor!important;opacity:1!important}
+html body .tb-root.tb-root.tb-root .ep2-subtabs>.active:not(#_):not(#_):not(#_)::before{color:#033633!important;opacity:1!important}
+html body .tb-root.tb-root.tb-root .ep2-subtabs>*:not(.active):not(#_):not(#_):not(#_)::before{color:rgba(0,0,0,.54)!important}
+.tb-root .eph-ovst{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;border-radius:999px;font:500 13px/20px Roboto,sans-serif}
+.tb-root .eph-ovst::before{content:"";width:8px;height:8px;border-radius:50%;box-sizing:border-box;flex:none}
+.tb-root .eph-ovst.on{color:#198038;background:rgba(25,128,56,.1)}.tb-root .eph-ovst.on::before{background:#198038}
+.tb-root .eph-ovst.off{color:#D12730;background:rgba(209,39,48,.08)}.tb-root .eph-ovst.off::before{border:2px solid #D12730}
+/* Check connectivity: the instruction as the numbered vertical stepper of the CLI guide — outlined number, a line down to the next step */
+html body .ep-dlg.ep-dlg-conn .ep-cstep:not(#_):not(#_){position:relative;border:0!important;box-shadow:none!important;background:transparent!important;padding-top:12px!important;padding-bottom:12px!important;margin:0!important}
+html body .ep-dlg.ep-dlg-conn .ep-cstep::after{display:none!important}
+html body .ep-dlg.ep-dlg-conn .ep-cstep .ep-sn:not(#_):not(#_){width:24px!important;height:24px!important;border-radius:50%!important;box-sizing:border-box;background:#fff!important;border:1px solid rgba(0,0,0,.2)!important;color:rgba(0,0,0,.76)!important;font:500 12px/22px Roboto,sans-serif!important;text-align:center;display:inline-block;flex:none}
+html body .ep-dlg.ep-dlg-conn .ep-cstep .ep-fpanel-t:not(#_):not(#_){font:500 16px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;gap:12px!important}
+html body .ep-dlg.ep-dlg-conn .ep-cstep:has(+ .ep-cstep)::before{content:"";position:absolute;left:31.5px;top:42px;bottom:-10px;width:1px;background:rgba(0,0,0,.14)}
+html body .ep-dlg.ep-dlg-conn .ep-cstep .epx:not(#_):not(#_){border-radius:10px!important}
