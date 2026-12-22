@@ -6093,3 +6093,24 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-mq .eph-cnv>.eph-
 /* ===== 22.12 review (26): button corners are 2px smaller than they were (8 → 6, small row buttons 6 → 4), not 2px flat ===== */
 html body :is(.tb-root,.ep-dlg,.ep-fltp) :is(.ep-ib:not(.ep-ib-md):not(.ep-sqbtn):not(.ep-dlg-x),.eph-ic,.epx-ib,.eph-fpen,.eph-star,.eph-gwbtn):not(.ep-gnx):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-radius:var(--ep-btn-r-sm)!important}
 html body :is(.tb-root,.ep-dlg,.ep-fltp) :is(.ep-ib:not(.ep-ib-md):not(.ep-sqbtn):not(.ep-dlg-x),.eph-ic,.epx-ib,.eph-fpen,.eph-star):not(.ep-gnx):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-mdc-button-touch-target,.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mdc-button__ripple){border-radius:var(--ep-btn-r-sm)!important}
+
+/* ===== 22.12 review (27) ===== */
+/* groups filter row: no shadow under it (both variants) */
+html body .tb-root.tb-root.tb-root #epGrpNav .ep-ttools{box-shadow:none!important}
+/* AI rail: no divider under the filter, room below it */
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-ttools{border:0!important;padding:8px 4px 8px 8px!important}
+html body .tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tbody{margin-top:0!important;padding-top:4px!important}
+/* AI rail: the row's menu button floats over the row, so the hovered row keeps its height (it grew by 4px) */
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem .ep-tmore:not(#_):not(#_){position:absolute!important;top:50%!important;right:4px!important;transform:translateY(-50%)!important;width:26px!important;height:26px!important;min-width:26px!important;margin:0!important;padding:0!important;border-radius:8px!important;background:#fff!important;color:rgba(0,0,0,.6)!important;align-items:center;justify-content:center}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem .ep-tmore:not(#_):not(#_) .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem:hover .t{padding-right:28px}
+/* AI rail, collapsed: the same look as the expanded one — on the page ground, icon buttons as the AI strip */
+html body .tb-root.ep-gnai.ep-gtc nav#epGrpNav.ep-grpnav{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:48px!important;min-width:48px!important;flex:0 0 48px!important}
+html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail{width:48px!important;padding:16px 0 10px!important;gap:4px!important;align-items:center!important;box-sizing:border-box}
+html body .tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gnrx{display:flex;flex-direction:column;align-items:center;gap:4px}
+html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-sqbtn.ep-gnx:not(#_):not(#_):not(#_):not(#_){width:32px!important;height:32px!important;min-width:32px!important;max-width:32px!important;max-height:32px!important;padding:0!important;border:0!important;border-radius:8px!important;background:none!important;color:rgba(0,0,0,.6)!important;display:inline-flex!important;align-items:center;justify-content:center;cursor:pointer}
+html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-sqbtn.ep-gnx:not(#_):not(#_):not(#_):not(#_) .mat-icon{font-size:19px!important;width:20px!important;height:19px!important;line-height:19px!important;color:inherit!important}
+html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-sqbtn.ep-gnx:not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-gtccur{margin-top:6px!important;border-radius:8px!important;color:rgba(0,0,0,.6)!important;font:500 13.5px/20px Roboto,sans-serif!important}
+html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-gtccur:hover{background:rgba(0,0,0,.045)!important}
+html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-gtccur .mat-icon{color:rgba(0,0,0,.6)!important}
