@@ -5660,3 +5660,15 @@ if(!S.sdiv){S.sdiv="none"}
 pdAdd("sdiv","Section dividers","Wide dividers between the groups on the entity page, or spacing only",[["none","Spacing only"],["band","Bands"]]);
 function sdivApply(){try{var rt=document.querySelector(".tb-root"),on=S.sdiv!=="band";if(rt&&rt.classList.contains("ep-nodiv")!==on)rt.classList.toggle("ep-nodiv",on)}catch(e){}}
 epStep(sdivApply);sdivApply();
+
+/* Test (22.12): rows of Calculated fields and Alarm rules as list items, close to the AI assistant's lists — icon, name, what it calculates /
+   the condition as a mono chip, severity chip. Switch "Logic rows" in the designer panel. The cells stay in place (code reads them by index). */
+if(!S.lrow){S.lrow="list"}
+pdAdd("lrow","Logic rows","Calculated fields and Alarm rules: a table, or list rows with what each one does",[["list","List"],["table","Table"]]);
+var CFDESC={"Comfort index":"Calculate comfortIndex from temperature and humidity","Battery level percent":"Calculate batteryLevelPercent from voltage","Dew point":"Calculate dewPoint from temperature and humidity","Hourly average temperature":"Hourly AVG of temperature as temperatureHourlyAvg","Site zone presence":"Check the position against the zone group Sites","Room air quality to asset":"Propagate co2 and tvoc to the parent asset","TVOC index":"Calculate tvoc from rawVoc","Maintenance due date":"Calculate maintenanceDue from lastServiceDate"};
+function logicRows(){try{var on=S.lrow!=="table";$$("#egDrawer .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),sig=ths.join("|"),cf=/Created time\|Name\|Type/.test(sig),ar=/Alarm type\|Severities\|Clear condition/.test(sig);if(!cf&&!ar)return;
+  var cls=cf?"ep-lr-cf":"ep-lr-ar";if(fr.classList.contains("ep-lrows")!==on){fr.classList.toggle("ep-lrows",on);fr.classList.toggle(cls,on)}if(!on)return;var r=rec()||{},rules={};try{(AL_RULES[r.kind]||[]).forEach(function(x){rules[x[0]]=x[2]})}catch(e){}
+  [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){if(tr.dataset.lr||tr.children.length<4)return;tr.dataset.lr="1";
+    if(cf){var n=tr.children[ths.indexOf("Name")],ty=tr.children[ths.indexOf("Type")],nm=n.textContent.trim().replace(/_\d+$/,""),t=ty.textContent.trim();ty.innerHTML=(CFDESC[nm]?'<span class="ep-lr-d">'+q(CFDESC[nm])+'</span>':'')+'<span class="ep-lr-ty">'+q(t)+'</span>'}
+    else{var a=tr.children[ths.indexOf("Alarm type")],sv=tr.children[ths.indexOf("Severities")],cl=tr.children[ths.indexOf("Clear condition")],c=rules[a.textContent.trim()];if(c)sv.insertAdjacentHTML("afterbegin",'<code class="ep-lr-cond">'+q(c)+'</code>');var ct=cl.textContent.trim();if(ct&&!cl.querySelector(".ep-lr-cl"))cl.innerHTML='<span class="ep-lr-cl">Clears when: '+q(ct)+'</span>'}})})}catch(e){}}
+epStep(logicRows);
