@@ -6591,3 +6591,5 @@ html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(>.eg-tdhead){overflow:
 /* entity switcher sits in the bottom-left corner; the build label is next to it */
 html body .pd .pd-btn.ep-entbtn.ep-entbtn.ep-entbtn:not(#_):not(#_){left:62px!important;right:auto!important;bottom:12px!important;transform:none!important;margin:0!important}
 #epVer{left:178px!important;right:auto!important;bottom:20px!important;z-index:2147482400!important;padding:2px 8px!important;background:#1f2024!important;box-shadow:none!important;color:rgba(255,255,255,.82)!important;font:400 10px/16px "Roboto Mono",ui-monospace,Menlo,monospace!important}
+/* test: spacing instead of the wide dividers on the entity page */
+html body .tb-root.tb-root.tb-root.ep-nodiv :is(#egDrawer,#epPage) :is(.eph-dsub,.eph-pinwrap,.eph-ovts,.eph-favcard):not(#_):not(#_):not(#_):not(#_):not(#_){border-top-color:transparent!important}

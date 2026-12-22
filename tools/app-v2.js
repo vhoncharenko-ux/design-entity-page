@@ -5654,3 +5654,9 @@ var dlgOpen40=dlgOpen;dlgOpen=function(title,body,foot,cls){var x=dlgOpen40.appl
 function entBtnCorner(){try{var eb=document.querySelector(".pd .ep-entbtn");if(!eb)return;if(eb.style.getPropertyValue("left")!=="62px"){eb.style.setProperty("left","62px","important");eb.style.setProperty("right","auto","important");eb.style.setProperty("bottom","12px","important");eb.style.setProperty("transform","none","important")}}catch(e){}}
 try{var preLayout41=preLayout;preLayout=function(){var x=preLayout41.apply(this,arguments);entBtnCorner();return x}}catch(e){}
 epStep(entBtnCorner);setTimeout(entBtnCorner,0);setTimeout(entBtnCorner,600);window.addEventListener("resize",function(){setTimeout(entBtnCorner,0)});
+
+/* test (22.12): no wide dividers between the groups of the entity page, spacing only. Switch "Section dividers" in the designer panel. */
+if(!S.sdiv){S.sdiv="none"}
+pdAdd("sdiv","Section dividers","Wide dividers between the groups on the entity page, or spacing only",[["none","Spacing only"],["band","Bands"]]);
+function sdivApply(){try{var rt=document.querySelector(".tb-root"),on=S.sdiv!=="band";if(rt&&rt.classList.contains("ep-nodiv")!==on)rt.classList.toggle("ep-nodiv",on)}catch(e){}}
+epStep(sdivApply);sdivApply();
