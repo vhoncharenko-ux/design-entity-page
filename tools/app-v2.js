@@ -5305,3 +5305,10 @@ try{KICON["Overwrite activity time"]="update"}catch(e){}
 /* collapsed AI rail: Search expands the panel and puts the cursor in the search field */
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gnfind]");if(!b)return;ev.preventDefault();ev.stopPropagation();var x=document.querySelector("#epGrpNav .ep-gtcrail [data-gtc]");if(x)x.click();
   setTimeout(function(){var i=document.querySelector("#epGrpNav input[data-gq]");if(i)i.focus()},120)},true);
+
+/* ===== 22.12 review (30) ===== */
+/* Owner shown as plain text (Tenant) gets a grey entity icon in front, so it reads as an entity like the pills next to it */
+function ownIcon(){try{[].forEach.call(document.querySelectorAll("#egDrawer .epd-row,#epPage .epd-row"),function(row){var k=row.querySelector(":scope>.epd-k");if(!k||!k.firstChild||String(k.firstChild.textContent).trim()!=="Owner")return;
+  var v=row.querySelector(":scope>.epd-v");if(!v||v.querySelector(".eph-eic,a.eph-lkp,.ep-msel,select,input"))return;var n=v.firstChild;if(!n||n.nodeType!==3||!n.textContent.trim())return;
+  v.insertAdjacentHTML("afterbegin",'<span class="eph-eic" aria-hidden="true">'+mi(/^Tenant$/.test(n.textContent.trim())?"domain":"supervisor_account")+'</span>')})}catch(e){}}
+epStep(ownIcon);

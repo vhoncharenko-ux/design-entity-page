@@ -5969,7 +5969,7 @@ html body .tb-root #epPage aside.eph-side>.eph-psecs:has(>.epd-sech:only-child){
 html body .tb-root #epPage .eph-pg:has(>aside.eph-side>.eph-psecs:only-child>.epd-sech:only-child)>aside.eph-side{display:none!important}
 html body .tb-root #epPage .eph-pg:has(>aside.eph-side>.eph-psecs:only-child>.epd-sech:only-child){grid-template-columns:minmax(0,1fr)!important}
 /* rows selected in a narrow panel: the search gives way so the selection text and its actions stay whole */
-html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_){min-width:40px!important;flex:1000 1 40px!important;max-width:280px!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_){min-width:40px!important;flex:1000 1 40px!important;max-width:220px!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>.ep-tdselbar:not(#_):not(#_){display:contents!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>.ep-tdselbar:not(#_):not(#_)>button{flex:0 0 auto!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_)>input{min-width:0!important;width:100%!important}
@@ -6116,3 +6116,51 @@ html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-gtcc
 html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-gtccur .mat-icon{color:rgba(0,0,0,.6)!important}
 /* AI rail: the filter lines up with the rows above and below (no side padding of its own) */
 html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-ttools{padding:8px 4px 8px 0!important}
+
+/* ===== 22.12 review (29): AI rail details ===== */
+/* filter across the full width, equal options */
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-ttools .tb-toggle-header.ep-tpvt{display:flex!important;width:100%!important;align-self:stretch!important;flex:1 1 auto!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-ttools .tb-toggle-header.ep-tpvt .tb-toggle{flex:1 1 0!important;justify-content:center!important;text-align:center}
+/* search: a white field with a stroke */
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) nav#epGrpNav.ep-grpnav.ep-tree label.ep-tsearch.ep-tsearch:not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:8px!important;background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) nav#epGrpNav.ep-grpnav.ep-tree label.ep-tsearch.ep-tsearch:not(#_):not(#_):not(#_):not(#_):not(#_):hover{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.24)!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) nav#epGrpNav.ep-grpnav.ep-tree label.ep-tsearch.ep-tsearch:not(#_):not(#_):not(#_):not(#_):not(#_):focus-within{background:#fff!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.54)!important}
+/* New group: an ordinary filled button across the width */
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding:0 16px 0 12px!important;border-radius:var(--ep-btn-r)!important;background:#033633!important;box-shadow:none!important;color:#fff!important;text-align:center!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:#23504e!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx:not(#_):not(#_):not(#_):not(#_) .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:#fff!important}
+html body .tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx .ep-gnl{font:500 14px/20px Roboto,sans-serif!important;color:#fff!important}
+/* row menu button: the size used in tables (24px, radius 4, 18px icon), and it sits exactly where the chevron of the current row sits */
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem .ep-tmore:not(#_):not(#_):not(#_){right:4px!important;width:24px!important;height:24px!important;min-width:24px!important;border-radius:var(--ep-btn-r-sm)!important;background:transparent!important;color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem .ep-tmore:not(#_):not(#_):not(#_):hover{background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem .ep-tchev{position:absolute!important;top:50%!important;right:4px!important;transform:translateY(-50%)!important;width:24px!important;height:24px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem .ep-tchev .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem:hover .ep-tchev{visibility:hidden!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav a.ep-gitem.active .t{padding-right:28px}
+/* AI rail: a divider under the filter */
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-ttools:not(#_){padding:8px 0 10px!important;margin-right:4px!important;border:0!important;border-bottom:1px solid rgba(0,0,0,.1)!important}
+html body .tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tbody:not(#_){padding-top:8px!important}
+/* search in the tab toolbars: narrower (220px instead of 280px) */
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) .eg-tdhead>label.eg-tdsearch:not(#_):not(#_):not(#_){width:220px!important;min-width:220px!important;max-width:220px!important;flex:0 0 220px!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:has(tbody tr.ep-tdchk)>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_):not(#_){width:auto!important;min-width:40px!important;flex:1000 1 40px!important;max-width:220px!important}
+/* AI rail: the "Groups" caption has an icon */
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gsep{display:flex!important;align-items:center!important;gap:6px!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gsep::before{content:"folder_copy"!important;display:inline-block!important;font-family:"Material Icons Round"!important;font-weight:400!important;font-style:normal;font-size:15px!important;line-height:1!important;width:15px;height:15px;letter-spacing:normal!important;text-transform:none;white-space:nowrap;overflow:hidden;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";-webkit-font-smoothing:antialiased;color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gsep::after{content:"Groups"!important;display:block!important;font:500 12px/16px Roboto,sans-serif!important;letter-spacing:.1px;color:rgba(0,0,0,.54)!important;background:none!important;position:static!important;width:auto!important;height:auto!important}
+
+/* ===== 22.12 review (30) ===== */
+/* entity pills: the same inset on the sides as above and below (5px to the icon and to the end of the text) */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) a.ep-link.eph-lkp:not(#_):not(#_){padding:0 5px 0 4px!important;gap:6px!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) a.ep-link.eph-lkp:not(#_):not(#_)>.mat-icon:first-child{margin-left:0!important}
+/* plain-text entity value (Owner: Tenant): a grey icon in front */
+html body .tb-root :is(#egDrawer,#epPage) .epd-v>.eph-eic{display:inline-flex;align-items:center;margin-right:6px;vertical-align:middle;flex:none}
+html body .tb-root :is(#egDrawer,#epPage) .epd-v>.eph-eic .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.38)!important}
+/* rows under Credentials type (token, certificate, client ID, user name, password): no icon, the label keeps its place — they read as nested */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .epd-row>.epd-k:is([data-ki="vpn_key"],[data-ki="verified_user"],[data-ki="fingerprint"],[data-ki="person"],[data-ki="password"])::before{visibility:hidden!important}
+/* New group (AI rail): no state overlays on top of the button — it is one colour at rest, a lighter one on hover */
+html body .tb-root.ep-gnai #epGrpNav .ep-tgadd.ep-gnx :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mdc-icon-button__ripple,.mat-mdc-button-touch-target){display:none!important}
+html body .tb-root.ep-gnai #epGrpNav .ep-tgadd.ep-gnx::before,html body .tb-root.ep-gnai #epGrpNav .ep-tgadd.ep-gnx::after{content:none!important;display:none!important}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){transition:background-color .12s ease!important;outline-offset:2px}
+html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.ep-gnl){color:#fff!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-mq .eph-cnv>.eph-tok{flex-wrap:nowrap!important;max-width:none!important;white-space:nowrap}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage,.ep-gdpanel) a.ep-link.eph-lkp:not(#_):not(#_){padding:0 4px 0 4px!important}
