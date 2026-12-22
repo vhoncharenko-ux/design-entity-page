@@ -453,9 +453,10 @@ addEventListener("resize",function(){if(S.ai&&!aiFloat()){document.documentEleme
   function run(){var scr=S.screen,k={view:scr+"|"+S.ver,row:S.ent+"|"+S.row,tab:S.tab+"|"+S.gtab,sub:String(S.sub||"")+"|"+(S.relv||""),list:S.ent+"|"+(S.grp||"")+"|"+(S.own||"")+"|"+S.data};
     var root=scr==="panel"?$("#egDrawer"):scr==="page"?$('.eg-screen[data-eg="page"] .eg-pagecard'):null,first=!last.view;
     if(!first&&k.list!==last.list){play($('.eg-screen[data-eg="list"] .ep-tbl')||$('.eg-screen[data-eg="list"] mat-table'))}
+    if(!first&&root&&k.view!==last.view&&window.epSkelShow){var bd0=bodies(root)[0];if(bd0)window.epSkelShow(bd0,function(){play(bd0)})}
     if(!first&&root&&k.view===last.view){
-      if(k.row!==last.row){if(scr==="panel"){var bd=bodies(root)[0];if(bd){bd.classList.add("ep-skel");clearTimeout(window.__epSk);window.__epSk=setTimeout(function(){bd.classList.remove("ep-skel");play(bd)},260)}
-        [].forEach.call(root.children,function(c){if(c.offsetParent&&c!==bd)play(c)})}else{[].forEach.call(root.children,function(c){if(c.offsetParent)play(c)})}}
+      if(k.row!==last.row){var bd=bodies(root)[0];if(bd&&window.epSkelShow){window.epSkelShow(bd,function(){play(bd)})}
+        [].forEach.call(root.children,function(c){if(c.offsetParent&&c!==bd)play(c)})}
       else if(k.tab!==last.tab){bodies(root).forEach(play)}
       else if(k.sub!==last.sub){bodies(root).forEach(function(b){[].forEach.call(b.children,function(c){if(!c.classList.contains("ep2-subs")&&!c.classList.contains("tb-toggle-header"))play(c)})})}}
     last=k}
@@ -5704,3 +5705,25 @@ function protoCards(){try{$$(".ep-dlg select[data-connproto]").forEach(function(
 var osSegPC=osSeg;osSeg=function(){osSegPC();protoCards()};epStep(protoCards);
 var dlgOpenPC=dlgOpen;dlgOpen=function(){var r=dlgOpenPC.apply(this,arguments);try{osSeg()}catch(e){}return r};
 document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest("[data-connproto],[data-connos]"))setTimeout(function(){try{osSeg()}catch(e){}},0)});
+
+/* 22.12: loading skeleton of the entity page — schematic and universal (not a copy of the device page): a block of label / value rows and a
+   table for Overview, a toolbar and a table for the other tabs. Shown when another entity is opened (side panel and full page).
+   Designer switch "Skeleton": Auto (about 0.45 s) / Hold (stays, to look at it). */
+if(!S.skhold)S.skhold="auto";
+pdAdd("skhold","Skeleton","Loading skeleton of the entity page: shown briefly when an entity opens, or held on screen to review it",[["auto","Auto"],["hold","Hold"]]);
+function skB(w,c){return '<i class="ep-sk-b'+(c?" "+c:"")+'" style="width:'+w+'"></i>'}
+function skTable(n){var W=[["46%","30%","52%"],["62%","22%","44%"],["38%","34%","58%"],["54%","26%","40%"]],h='<div class="ep-sk-tr h">'+skB("56px","s")+skB("40px","s")+skB("88px","s")+'</div>';for(var i=0;i<n;i++){var w=W[i%4];h+='<div class="ep-sk-tr">'+skB(w[0])+skB(w[1])+skB(w[2])+'</div>'}return '<div class="ep-sk-tbl">'+h+'</div>'}
+function skH(kind){if(kind==="table")return '<div class="ep-sk-bar">'+skB("220px","f")+'<span class="flex-1"></span>'+skB("32px","q")+skB("32px","q")+'</div>'+skTable(8);
+  var rows="";[["22%","36%"],["18%","52%"],["26%","28%"],["20%","44%"]].forEach(function(w){rows+='<div class="ep-sk-r">'+skB("16px","d")+skB(w[0])+'<span class="ep-sk-v">'+skB(w[1])+'</span></div>'});
+  return '<div class="ep-sk-sec"><div class="ep-sk-h">'+skB("96px","t")+'<span class="flex-1"></span>'+skB("132px","f")+'</div>'+rows+'</div><div class="ep-sk-sec"><div class="ep-sk-h">'+skB("128px","t")+'<span class="flex-1"></span>'+skB("84px","f")+'</div>'+skTable(4)+'</div><div class="ep-sk-sec"><div class="ep-sk-h">'+skB("104px","t")+'</div>'+skTable(3)+'</div>'}
+function skKind(){var t=String((S.screen==="page"?S.tab:S.gtab)||S.gtab||S.tab||"Overview");return /^(Overview|Details)?$/.test(t)?"details":"table"}
+function skPut(bd){if(!bd||bd.querySelector(":scope>.ep-sk"))return;var d=document.createElement("div");d.className="ep-sk";d.setAttribute("aria-hidden","true");d.innerHTML=skH(skKind());bd.appendChild(d)}
+var SKDONE=null,SKT=0;
+function skEnd(){clearTimeout(SKT);SKT=0;$$(".ep-skel").forEach(function(b){b.classList.remove("ep-skel");b.removeAttribute("aria-busy");var d=b.querySelector(":scope>.ep-sk");if(d)d.remove()});var f=SKDONE;SKDONE=null;if(f){try{f()}catch(e){}}}
+window.epSkelShow=function(bd,done){try{if(!bd)return;if(!bd.classList.contains("ep-skel")){bd.classList.add("ep-skel");bd.setAttribute("aria-busy","true")}skPut(bd);SKDONE=done||null;clearTimeout(SKT);SKT=0;if(S.skhold!=="hold")SKT=setTimeout(skEnd,450)}catch(e){}};
+/* a re-render drops the skeleton node: put it back while loading; leaving Hold ends it */
+function skKeep(){try{var bs=$$(".ep-skel");if(!bs.length)return;if(S.skhold!=="hold"&&!SKT){skEnd();return}bs.forEach(skPut)}catch(e){}}
+epStep(skKeep);
+/* Hold switched on: show the skeleton right away on the open entity */
+var skWas=S.skhold;function skHoldWatch(){try{if(S.skhold===skWas)return;skWas=S.skhold;if(S.skhold==="hold"){var b=[].filter.call(document.querySelectorAll("#egDrawer .ep-body, #egDrawer .ep2-cbody, .eg-pagecard .ep-body, .eg-pagecard .tb-page-body"),function(x){return x.offsetParent})[0];if(b)window.epSkelShow(b)}else skEnd()}catch(e){}}
+epStep(skHoldWatch);

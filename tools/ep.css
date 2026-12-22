@@ -6750,3 +6750,24 @@ html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards:has(>button:only-child):not(#_):n
 html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:not(#_):not(#_):not(#_){align-content:start;align-items:start;height:100%!important}
 html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl) .ep-ftbl :is(.h,.r):not(#_):not(#_){display:grid!important;grid-template-columns:150px minmax(0,1fr) minmax(0,80px)!important;column-gap:8px}
 html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl) .ep-ftbl :is(.h,.r)>span:not(#_):not(#_){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto!important;flex:none}
+/* loading skeleton of the entity page (22.12): schematic blocks with a slow light sweep */
+.ep-skel{position:relative!important;overflow:hidden!important}
+.ep-skel>*:not(.ep-sk){visibility:hidden!important}
+.ep-body.ep-skel::before{display:none!important;content:none!important}
+.ep-sk{position:absolute;inset:0;z-index:3;background:#fff;padding:20px;box-sizing:border-box;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;gap:28px}
+.ep-sk .flex-1{flex:1}
+.ep-sk-b{display:block;flex:none;height:12px;max-width:100%;border-radius:6px;background:linear-gradient(90deg,#eceef0 25%,#f6f7f8 37%,#eceef0 63%);background-size:400% 100%;animation:epSkSh 1.6s ease-in-out infinite}
+.ep-sk-b.t{height:16px;border-radius:8px}.ep-sk-b.s{height:8px;border-radius:4px}.ep-sk-b.f{height:32px;border-radius:8px}.ep-sk-b.q{height:32px;border-radius:8px}.ep-sk-b.d{height:16px;border-radius:50%}
+.ep-sk-sec{display:flex;flex-direction:column}
+.ep-sk-h{display:flex;align-items:center;gap:8px;height:32px;margin-bottom:10px}
+.ep-sk-r{display:grid;grid-template-columns:16px minmax(0,200px) minmax(0,1fr);column-gap:8px;align-items:center;height:36px}
+.ep-sk-r>.ep-sk-b:nth-child(2){width:auto!important;max-width:120px;justify-self:start;min-width:64px}
+.ep-sk-v{display:block;min-width:0}
+.ep-sk-bar{display:flex;align-items:center;gap:8px;height:32px;margin-bottom:-12px}
+.ep-sk-tbl{display:flex;flex-direction:column;margin:0 -20px}
+.ep-sk-tr{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;column-gap:24px;align-items:center;height:40px;padding:0 20px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ep-sk-tr.h{height:30px}
+.ep-sk-tr:last-child{border-bottom:0}
+@keyframes epSkSh{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.ep-sk-b{animation:none}}
+.ep-body.ep-skel>.ep-sk,.ep-skel>.ep-sk{visibility:visible!important}
