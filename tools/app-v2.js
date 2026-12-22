@@ -5732,3 +5732,8 @@ epStep(skHoldWatch);
 function factsSide(){try{var pg=document.getElementById("epPage");if(!pg)return;var a=pg.querySelector("aside.eph-side"),top=pg.querySelector(".eph-pgfacts");if(!a||!top)return;var c=a.querySelector(":scope>.ep-fside");
   if(!c){c=document.createElement("div");c.className="eph-facts eph-fstrip eph-fhealth eph-fc ep-fside";a.insertBefore(c,a.firstChild)}if(c.innerHTML!==top.innerHTML)c.innerHTML=top.innerHTML}catch(e){}}
 epStep(factsSide);
+/* Check connectivity: the groups have names — Settings (protocol, operating system), Instructions (the steps), Latest telemetry */
+function connTitles(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(!d)return;var top=d.querySelector(".ep-dlg-body>.ep-ctop");if(top&&!top.querySelector(":scope>.ep-cgt"))top.insertAdjacentHTML("afterbegin",'<div class="ep-fpanel-x ep-cgt">Settings</div>');
+  var st=d.querySelector(".ep-dlg-body>.ep-cstep");if(st&&!d.querySelector(".ep-dlg-body>.ep-cgt-row"))st.insertAdjacentHTML("beforebegin",'<div class="ep-cgt-row"><div class="ep-fpanel-x ep-cgt">Instructions</div></div>')}catch(e){}}
+epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.apply(this,arguments);connTitles();return r};
+var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
