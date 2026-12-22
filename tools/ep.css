@@ -6233,10 +6233,18 @@ html body .tb-root .eph-tin{display:inline-flex;align-items:center;gap:4px;min-w
 html body .tb-root .eph-tin>.eph-tinput{min-width:120px;max-width:100%;height:28px;padding:0;border:0;border-bottom:2px solid #00695c;border-radius:0;outline:0;background:none;font-family:Roboto,sans-serif;line-height:24px;color:rgba(0,0,0,.87);box-sizing:border-box}
 html body .tb-root .eph-tin>.eph-tok1.eph-tok1{flex:none;width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;color:rgba(0,0,0,.54);display:inline-flex!important;align-items:center;justify-content:center}
 html body .tb-root .eph-tin>.eph-tok1 .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
-/* -- AI rail: New group is a square button at the end of the Groups caption row -- */
-html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gsep{min-height:28px!important;margin:14px 0 4px 8px!important;padding-right:4px!important}
-html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gsep::before{order:0}
-html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gsep::after{order:1}
-html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:2!important;flex:0 0 24px!important;width:24px!important;min-width:24px!important;max-width:24px!important;height:24px!important;min-height:24px!important;max-height:24px!important;margin:0 0 0 auto!important;padding:0!important;gap:0!important;border-radius:var(--ep-btn-r-sm)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+/* -- AI rail: New group is a square button next to the collapse button, in the title row -- */
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){order:2!important;flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;max-height:32px!important;margin:0 4px 0 auto!important;padding:0!important;gap:0!important;border-radius:var(--ep-btn-r)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-tgadd.ep-gnx .ep-gnl{display:none!important}
-html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) nav#epGrpNav.ep-grpnav.ep-tree label.ep-tsearch.ep-tsearch:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:2px!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gtcbtn.ep-gnx:not(#_):not(#_):not(#_):not(#_):not(#_){order:3!important}
+
+/* ===== 22.12 review (32) ===== */
+/* selection bar: the count reads as the title of the widget pick mode — one style for both */
+html body .tb-root.tb-root.tb-root :is(.ep-selbar,.ep-tdselbar) .ep-selt:not(#_):not(#_):not(#_):not(#_):not(#_){font:500 16px/24px Roboto,sans-serif!important;letter-spacing:0!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.tb-root .eg-tdframe:not(.ep-selm) .ep-tdselbar .ep-selt:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-left:4px!important}
+/* row in edit: the profile mark keeps its letter (box in the edit colour, white letter) */
+html body .tb-root.tb-root.tb-root .epd-sec.editing .epd-k[data-ki^="mdi:alpha"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before{background:#033633!important;color:#fff!important}
+/* credentials in edit: the same label as any row in edit — icon, 500 13/20, edit colour; the fields below read as nested */
+html body .tb-root.tb-root.tb-root .epd-row.eph-ecred .eph-ecol>.eph-elab:not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root .epd-row.eph-ecred .eph-efield>.eph-elab:not(#_):not(#_):not(#_):not(#_){font:500 13px/20px Roboto,sans-serif!important;letter-spacing:0!important;color:#033633!important;display:inline-flex!important;align-items:center}
+html body .tb-root.tb-root.tb-root .epd-row.eph-ecred .eph-ecol>.eph-elab:not(#_):not(#_)::before{content:"security";font-family:"Material Icons Round";font-weight:400;font-size:16px;line-height:16px;width:16px;height:16px;flex:none;margin-right:8px;color:#033633;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";white-space:nowrap;overflow:hidden}
+html body .tb-root.tb-root.tb-root .epd-row.eph-ecred .eph-efield>.eph-elab:not(#_):not(#_):not(#_):not(#_){padding-left:24px!important;box-sizing:border-box}
