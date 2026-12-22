@@ -6487,3 +6487,30 @@ html body .ep-dlg.ep-aw .ep-awnote2 .mat-icon{flex:none;font-size:18px!important
 html body .tb-root #egTable .ep-tbl.ep-stdot mat-cell.mat-column-n[data-st]{position:relative!important;padding-left:34px!important}
 html body .tb-root #egTable .ep-tbl.ep-stdot mat-cell.mat-column-n[data-st]::before{position:absolute;left:14px;top:50%;margin:-4px 0 0!important}
 html body .ep-dlg.ep-dlg-nwd .ep-dlg-body>*{flex:none!important}
+
+/* ===== 22.12 review (38) ===== */
+/* key as a mono chip + fx mark (variant) */
+html body .tb-root #egDrawer .eg-tdtbl td>.ep-kc{display:inline-block;max-width:calc(100% - 28px);padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.06);font:400 13px/20px "Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(0,0,0,.87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+html body .tb-root #egDrawer .eg-tdtbl td>.ep-kfx{display:inline-block;margin-left:8px;vertical-align:middle;cursor:help;border-radius:4px;outline-offset:2px}
+html body .tb-root #egDrawer .eg-tdtbl td>.ep-kfx::before{content:"fx";font:italic 400 14px/20px Georgia,"Times New Roman",serif;color:#00695c}
+html body .tb-root #egDrawer .eg-tdtbl td>.ep-kfx:focus-visible{outline:2px solid #00897b}
+/* collapsed AI rail sits closer to the left edge */
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai.ep-gtc nav#epGrpNav:not(#_):not(#_):not(#_):not(#_){margin-left:-8px!important;width:44px!important;min-width:44px!important;max-width:44px!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai.ep-gtc nav#epGrpNav .ep-gtcrail:not(#_):not(#_):not(#_){width:44px!important;min-width:44px!important}
+/* label edit field: wider */
+html body .tb-root .eph-sin>.eph-sinput.lb{min-width:260px!important;max-width:60%!important}
+/* explainer banner in Add new device (the Edge prototype's .eg-xban) */
+html body .ep-dlg.ep-aw .ep-xban{position:relative;display:flex;align-items:center;gap:20px;margin:0;padding:20px 16px 20px 20px;border-bottom:1px solid #eee;background:linear-gradient(180deg,#e3f1ee 0%,rgba(227,241,238,.55) 55%,rgba(255,255,255,0) 100%);box-sizing:border-box;overflow:hidden}
+html body .ep-dlg.ep-aw .ep-xban .tx{flex:0 0 46%;min-width:0}
+html body .ep-dlg.ep-aw .ep-xban .t{margin:0 0 10px;font:500 20px/26px Roboto,sans-serif;color:rgba(0,0,0,.87);letter-spacing:0}
+html body .ep-dlg.ep-aw .ep-xban .d{margin:0;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .ep-dlg.ep-aw .ep-xban .d b{font-weight:500;color:rgba(0,0,0,.76)}
+html body .ep-dlg.ep-aw .ep-xban .lnk{margin-top:12px;display:inline-flex;align-items:center;gap:4px;font:500 14px/20px Roboto,sans-serif;color:#00695c!important;text-decoration:none;border:0!important}
+html body .ep-dlg.ep-aw .ep-xban .lnk .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:#00695c!important}
+html body .ep-dlg.ep-aw .ep-xban .pic{flex:1 1 auto;min-width:0;display:flex;justify-content:flex-end;padding-top:16px}
+html body .ep-dlg.ep-aw .ep-xban .pic svg{display:block;width:100%;max-width:380px;height:auto}
+html body .ep-dlg.ep-aw .ep-xban .hide.hide:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute;top:8px;right:8px;height:32px!important;padding:0 12px!important;border:0!important;background:none!important;border-radius:6px!important;color:#00695c!important;font:500 14px/20px Roboto,sans-serif!important;cursor:pointer}
+html body .ep-dlg.ep-aw .ep-xban .hide.hide:hover{background:rgba(0,105,92,.06)!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban{margin:0 -20px!important;padding-left:20px;padding-right:20px}
+html body .ep-dlg.ep-aw .ep-xban .tx{flex:0 0 42%}
+html body .ep-dlg.ep-aw .ep-xban .pic svg{max-width:440px}
