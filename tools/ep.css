@@ -6722,3 +6722,31 @@ html body .ep-dlg.ep-dlg-conn .ep-cstep .ep-sn:not(#_):not(#_){width:24px!import
 html body .ep-dlg.ep-dlg-conn .ep-cstep .ep-fpanel-t:not(#_):not(#_){font:500 16px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;gap:12px!important}
 html body .ep-dlg.ep-dlg-conn .ep-cstep:has(+ .ep-cstep)::before{content:"";position:absolute;left:31.5px;top:42px;bottom:-10px;width:1px;background:rgba(0,0,0,.14)}
 html body .ep-dlg.ep-dlg-conn .ep-cstep .epx:not(#_):not(#_){border-radius:10px!important}
+/* collapsed group summary: reads as a value of Details */
+html body .tb-root #egDrawer .eph-dsub.ep-fold>.ep-foldsum:not(#_){font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important}
+/* Check connectivity: two columns — the instruction | Latest telemetry; Close on the left of the footer; Protocol as cards */
+html body .ep-dlg.ep-dlg-conn:not(#_){width:min(1180px,calc(100vw - 80px))!important;max-width:none!important}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body:not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) 380px;grid-auto-rows:min-content;align-content:start}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>*:not(#_){grid-column:1}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl):not(#_):not(#_){grid-column:2;grid-row:1/span 30;border:0!important;border-left:1px solid rgba(0,0,0,.12)!important;margin:0!important;background:#f5f6f7!important;box-shadow:none!important;min-height:100%;box-sizing:border-box;padding-top:16px!important}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl)::before,html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl)::after{display:none!important}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl) .ep-ftbl :is(.h,.r):not(#_){background:transparent!important}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-foot:not(#_){display:flex!important;align-items:center}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-foot>[data-dlg="close"]:not(.ep-dlg-pri):not(#_):not(#_){order:-1;margin:0 12px 0 0!important}
+html body .ep-dlg.ep-dlg-conn label.ep-pcardl:not(#_){align-items:flex-start!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards:not(#_):not(#_){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important;flex:1 1 auto;min-width:0;height:auto!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:20px minmax(0,1fr);column-gap:8px;row-gap:2px;align-items:center;text-align:left;height:auto!important;min-height:0!important;padding:10px 12px!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:10px!important;background:#fff!important;color:rgba(0,0,0,.87)!important;box-shadow:none!important;white-space:normal!important;opacity:1!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button>.mat-icon:not(#_):not(#_):not(#_){font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:rgba(0,0,0,.54)!important;margin:0!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button>b:not(#_):not(#_){font:500 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button>.d:not(#_):not(#_){grid-column:2;font:400 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button[aria-pressed="true"]:not(#_):not(#_):not(#_){border-color:#033633!important;box-shadow:inset 0 0 0 1px #033633!important;background:rgba(3,54,51,.04)!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button[aria-pressed="true"]>.mat-icon:not(#_):not(#_):not(#_){color:#033633!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:not([aria-pressed="true"]):not(:disabled):hover:not(#_):not(#_):not(#_){border-color:rgba(0,0,0,.25)!important;background:#fafbfb!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards:has(>button:only-child):not(#_):not(#_){grid-template-columns:minmax(0,320px)}
+html body .ep-dlg.ep-dlg-conn label.ep-pcardl:not(#_):not(#_){display:flex!important;width:100%!important;max-width:none!important;box-sizing:border-box}
+html body .ep-dlg.ep-dlg-conn .ep-cfg:has(.ep-pcardl):not(#_){width:100%!important;max-width:none!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards:not(#_):not(#_):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important;flex:1 1 0!important;width:auto!important;max-width:none!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards:has(>button:only-child):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,320px)!important;flex:0 1 320px!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:not(#_):not(#_):not(#_){align-content:start;align-items:start;height:100%!important}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl) .ep-ftbl :is(.h,.r):not(#_):not(#_){display:grid!important;grid-template-columns:150px minmax(0,1fr) minmax(0,80px)!important;column-gap:8px}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl) .ep-ftbl :is(.h,.r)>span:not(#_):not(#_){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:auto!important;flex:none}

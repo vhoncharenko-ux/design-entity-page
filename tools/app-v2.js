@@ -5689,3 +5689,18 @@ function aldEnt(n){var e={};try{e=E()||{}}catch(x){}var as=/asset/i.test(String(
 
 /* Overview › related devices: the state is a status chip, not plain text */
 function ovSt(t){return /^(Active|Inactive)$/.test(t)?'<span class="eph-ovst '+(t==="Active"?"on":"off")+'">'+t+'</span>':q(t)}
+/* 22.12 (evening): collapsed Processing says which is the rule chain and which is the queue; the summary of a collapsed group starts at the value column of Details */
+var foldSumQ=foldSum;foldSum=function(rows){try{if(rows.some(function(r){return r.matches&&r.matches(".epd-row")&&r.querySelector(".eph-qpill")})){var parts=[];rows.forEach(function(r){if(!r.matches||!r.matches(".epd-row"))return;var k=r.querySelector(":scope>.epd-k"),kt=k&&k.firstChild?String(k.firstChild.textContent).trim():"",v=foldVal(r);if(!v)return;
+  if(r.querySelector(".eph-qpill")&&!r.classList.contains("eph-qrow")){var qp=r.querySelector(".eph-qpill .t"),qv=qp?qp.textContent.replace(/^Queue/,"").trim():"",rc=r.querySelector(".eph-lkp:not(.eph-qpill) .t");parts.push("Rule chain: "+(rc?rc.textContent.trim():v));if(qv)parts.push("Queue: "+qv);return}
+  parts.push((kt?kt+": ":"")+v)});return parts.join(" \u00b7 ")}}catch(e){}return foldSumQ(rows)};
+var procRowsB=procRows;procRows=function(){var n=document.querySelectorAll(".eph-qrow").length;procRowsB();if(document.querySelectorAll(".eph-qrow").length!==n){try{secFold()}catch(e){}}};epStep(procRows);
+function foldAlign(){try{var d=document.getElementById("egDrawer");if(!d)return;var v=[].filter.call(d.querySelectorAll(".epd-row:not(.ep-foldhid)>.epd-v"),function(x){return x.getBoundingClientRect().width>0})[0];if(!v)return;var vx=v.getBoundingClientRect().left;
+  [].forEach.call(d.querySelectorAll(".eph-dsub.ep-fold>.ep-foldsum"),function(s){if(!s.textContent)return;var cur=parseFloat(s.style.marginLeft)||0,dx=vx-s.getBoundingClientRect().left;if(Math.abs(dx)>1){var m=Math.max(0,Math.round(cur+dx));if(m!==cur)s.style.marginLeft=m+"px"}})}catch(e){}}
+epStep(foldAlign);
+/* Check connectivity: Protocol as cards (the segmented control becomes a row of cards with a line of meaning) */
+var PROTOC={HTTP:["language","Request and response. The simplest to try"],MQTT:["sync_alt","Publish and subscribe over an open session"],CoAP:["developer_board","Lightweight, over UDP, for constrained devices"]};
+function protoCards(){try{$$(".ep-dlg select[data-connproto]").forEach(function(sel){var lab=sel.closest("label"),g=lab&&lab.querySelector(".k-seg");if(!g||g.classList.contains("ep-pcards"))return;g.classList.add("ep-pcards");lab.classList.add("ep-pcardl");
+  [].forEach.call(g.querySelectorAll("[data-osv]"),function(b){var v=b.getAttribute("data-osv"),c=PROTOC[v]||["settings_ethernet",""];b.innerHTML=mi(c[0])+'<b>'+q(v)+'</b><span class="d">'+q(c[1])+'</span>'})})}catch(e){}}
+var osSegPC=osSeg;osSeg=function(){osSegPC();protoCards()};epStep(protoCards);
+var dlgOpenPC=dlgOpen;dlgOpen=function(){var r=dlgOpenPC.apply(this,arguments);try{osSeg()}catch(e){}return r};
+document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest("[data-connproto],[data-connos]"))setTimeout(function(){try{osSeg()}catch(e){}},0)});
