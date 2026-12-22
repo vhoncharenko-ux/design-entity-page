@@ -5294,7 +5294,7 @@ function gnavAI(){try{var on=S.gnav==="ai",rt=document.querySelector(".tb-root")
   var rail=nav.querySelector(".ep-gtcrail");if(rail){var ex=rail.querySelector(".ep-gnrx");
     if(on&&!ex){var ex0=rail.querySelector("[data-gtc]"),tt2=add?(add.title||"Add group"):"Add group";if(ex0)ex0.insertAdjacentHTML("afterend",'<span class="ep-gnrx"><button type="button" class="ep-sqbtn ep-ib ep-ib-md ep-gnx" data-gadd title="'+q(tt2)+'" aria-label="'+q(tt2)+'">'+mi("add")+'</button><button type="button" class="ep-sqbtn ep-ib ep-ib-md ep-gnx" data-gnfind title="Search groups" aria-label="Search groups">'+mi("search")+'</button></span>');[].forEach.call(rail.querySelectorAll(":scope>.ep-sqbtn"),function(b){b.classList.add("ep-gnx")})}
     if(!on&&ex){ex.remove();[].forEach.call(rail.querySelectorAll(".ep-gnx"),function(b){b.classList.remove("ep-gnx")})}}
-  if(on){if(!h2&&add){var tt=(add.title||"").replace(/^Add /,"");tt=tt?tt.charAt(0).toUpperCase()+tt.slice(1)+"s":"Groups";head.insertAdjacentHTML("afterbegin",'<h2 class="ep-gnh">'+q(tt)+'</h2>')}
+  if(on){if(!h2&&add){var tt="Groups";head.insertAdjacentHTML("afterbegin",'<h2 class="ep-gnh">'+q(tt)+'</h2>')}
     if(add){if(!add.classList.contains("ep-gnx"))add.classList.add("ep-gnx");var ic=add.querySelector(".mat-icon");if(ic&&ic.textContent.trim()!=="add"){add.dataset.ic=ic.textContent.trim();ic.textContent="add"}if(add.parentElement!==head&&col&&col.parentElement===head)head.insertBefore(add,col)}
     if(col&&!col.classList.contains("ep-gnx"))col.classList.add("ep-gnx")}
   else{if(h2)h2.remove();if(add){if(add.parentElement!==head&&col)head.insertBefore(add,col);add.classList.remove("ep-gnx");var l=add.querySelector(".ep-gnl");if(l)l.remove();var ic2=add.querySelector(".mat-icon");if(ic2&&add.dataset.ic){ic2.textContent=add.dataset.ic;delete add.dataset.ic}}if(col)col.classList.remove("ep-gnx")}}catch(e){}}
@@ -5358,3 +5358,15 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
   if(TEDIT&&t.closest(".eph-tin")){ev.stopPropagation()}},true);
 window.addEventListener("dblclick",function(ev){var h=ev.target.closest&&ev.target.closest("#egDrawer header .epd-tline>h2.epd-title,#egTitle .cur>.eph-tname");if(h){ev.preventDefault();titleEditStart(h.parentElement)}},true);
 window.addEventListener("keydown",function(ev){if(!TEDIT||!ev.target.classList||!ev.target.classList.contains("eph-tinput"))return;if(ev.key==="Enter"){ev.preventDefault();ev.stopPropagation();titleEditEnd(1)}else if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();titleEditEnd(0)}},true);
+
+
+/* ===== 22.12 review (33) ===== */
+/* copy buttons: the icon turns into a check mark for a moment (kept through a re-render of the row) */
+var COPIED=null,COPIED_T=0,COPYRE=/^(content_copy|copy_all|file_copy)$/;
+function copyIc(b){return [].filter.call(b.querySelectorAll(".mat-icon,.material-icons"),function(i){return i.dataset.copied||COPYRE.test(i.textContent.trim())})[0]}
+function copyBtns(){return [].filter.call(document.querySelectorAll(".tb-root button,.ep-dlg button"),function(b){return !b.closest(".ep2-menu")&&!!copyIc(b)})}
+function copiedApply(){try{if(!COPIED)return;var b=copyBtns()[COPIED.ix];if(!b)return;var ic=copyIc(b);if(ic&&!ic.dataset.copied){ic.dataset.copied=ic.textContent.trim();ic.textContent="check"}}catch(e){}}
+function copiedClear(){COPIED=null;[].forEach.call(document.querySelectorAll("[data-copied]"),function(i){i.textContent=i.dataset.copied;delete i.dataset.copied})}
+epStep(copiedApply);
+window.addEventListener("click",function(ev){try{var b=ev.target.closest&&ev.target.closest("button");if(!b||b.closest(".ep2-menu")||!copyIc(b))return;var ix=copyBtns().indexOf(b);if(ix<0)return;
+  setTimeout(function(){clearTimeout(COPIED_T);copiedClear();COPIED={ix:ix};copiedApply();COPIED_T=setTimeout(copiedClear,1400)},0)}catch(e){}},true);

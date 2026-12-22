@@ -6045,7 +6045,7 @@ html body .tb-root :is(#egDrawer,#epPage) .eph-dsub.ep-fold:focus-visible{outlin
 html body .tb-root :is(#egDrawer,#epPage) .ep-foldhid{display:none!important}
 html body .tb-root :is(#egDrawer,#epPage) .eph-dsub.ep-fold:not(.ep-foldopen)>.eph-bedit{display:none!important}
 /* groups panel as the AI chats rail */
-html body .tb-root.ep-gnai:not(.ep-gtc) nav#epGrpNav.ep-grpnav{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:8px 6px 10px 10px!important;box-sizing:border-box!important}
+html body .tb-root.ep-gnai:not(.ep-gtc) nav#epGrpNav.ep-grpnav{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:8px 6px 10px 6px!important;box-sizing:border-box!important}
 html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gtitle.ep-tgsearch{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:0!important;padding:0!important;height:auto!important}
 html body .tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gnh{order:1;flex:1 1 auto;min-width:0;min-height:44px;display:flex;align-items:center;margin:0;padding-left:8px;font:500 16px/22px Roboto,sans-serif;letter-spacing:0;color:rgba(0,0,0,.87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-gtcbtn.ep-gnx:not(#_):not(#_):not(#_):not(#_){order:2;margin-right:4px!important;border-radius:8px!important;background:none!important}
@@ -6248,3 +6248,39 @@ html body .tb-root.tb-root.tb-root .epd-sec.editing .epd-k[data-ki^="mdi:alpha"]
 html body .tb-root.tb-root.tb-root .epd-row.eph-ecred .eph-ecol>.eph-elab:not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root .epd-row.eph-ecred .eph-efield>.eph-elab:not(#_):not(#_):not(#_):not(#_){font:500 13px/20px Roboto,sans-serif!important;letter-spacing:0!important;color:#033633!important;display:inline-flex!important;align-items:center}
 html body .tb-root.tb-root.tb-root .epd-row.eph-ecred .eph-ecol>.eph-elab:not(#_):not(#_)::before{content:"security";font-family:"Material Icons Round";font-weight:400;font-size:16px;line-height:16px;width:16px;height:16px;flex:none;margin-right:8px;color:#033633;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";white-space:nowrap;overflow:hidden}
 html body .tb-root.tb-root.tb-root .epd-row.eph-ecred .eph-efield>.eph-elab:not(#_):not(#_):not(#_):not(#_){padding-left:24px!important;box-sizing:border-box}
+
+/* ===== 22.12 review (33) ===== */
+/* -- copy feedback -- */
+@keyframes epCopied{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+html body :is(.tb-root,.ep-dlg) :is(.mat-icon,.material-icons)[data-copied]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#00695c!important;animation:epCopied .24s cubic-bezier(.2,0,0,1)}
+@media (prefers-reduced-motion:reduce){html body [data-copied][data-copied]{animation:none!important}}
+/* -- Check connectivity: no extra room above Protocol; the state chip stands off the title -- */
+html body .ep-dlg.ep-dlg-conn .ep-fpanel.ep-ctop>.ep-cfg{margin-top:0!important}
+html body .ep-dlg.ep-dlg-conn .ep-dlg-head .ep-cstate-h{margin-left:12px!important}
+/* -- form dialogs: the label sits on the middle line of its 40px control -- */
+html body .ep-dlg .ep-gform:not(.ep-rdet) .ep-gfr:not(#_):not(#_){align-items:flex-start!important}
+html body .ep-dlg .ep-gform:not(.ep-rdet) .ep-gfr>.k:not(#_):not(#_){padding-top:10px!important}
+html body .ep-dlg .ep-gform:not(.ep-rdet) .ep-gfr:has(>.v>:is(.tb-toggle-header,.ep-tgl,.k-seg,.ep-alfl):first-child)>.k:not(#_):not(#_){padding-top:6px!important}
+html body .ep-dlg .ep-gform:not(.ep-rdet) .ep-gfr:has(>.v>.ep-gfro:first-child)>.k:not(#_):not(#_){padding-top:0!important}
+html body .ep-dlg .ep-gform .ep-gfr>.v>.ep-gfro{display:block;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)}
+/* -- Add entity group: even rows, no spare room above the footer -- */
+html body .ep-dlg.ep-dlg-gform .ep-gform .ep-gfr:not(#_):not(#_){padding:12px 20px!important;margin:0!important}
+html body .ep-dlg.ep-dlg-gform .ep-gform .ep-gfr:last-child:not(#_):not(#_){border-bottom:0!important}
+/* -- General access: a field like the others (icon, value, arrow), the note under it -- */
+html body .ep-dlg .ep-accwrap{position:relative}
+html body .ep-dlg .ep-accrow2.ep-accrow2{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;position:relative}
+html body .ep-dlg .ep-accrow2>.ep-accic.ep-accic{position:absolute;left:12px;top:10px;width:20px!important;height:20px!important;border-radius:0!important;background:none!important;pointer-events:none;z-index:1}
+html body .ep-dlg .ep-accrow2>.ep-accic .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg .ep-accrow2>.ep-acctx2{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;min-width:0}
+html body .ep-dlg .ep-acctrg.ep-acctrg.ep-acctrg{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%!important;height:40px!important;margin:0!important;padding:0 8px 0 12px!important;box-sizing:border-box;border:1px solid rgba(0,0,0,.24)!important;border-radius:4px!important;background:#fff!important;font:400 14px/20px Roboto,sans-serif!important;letter-spacing:0!important;color:rgba(0,0,0,.87)!important;text-align:left;cursor:pointer}
+html body .ep-dlg .ep-acctrg.ep-acctrg.ep-acctrg:not(.box){padding-left:40px!important}
+html body .ep-dlg .ep-acctrg.ep-acctrg.ep-acctrg:hover{border-color:rgba(0,0,0,.54)!important;background:#fff!important}
+html body .ep-dlg .ep-acctrg.ep-acctrg.ep-acctrg:is(.on,:focus-visible){border-color:#00695c!important;box-shadow:inset 0 0 0 1px #00695c!important;outline:0}
+html body .ep-dlg .ep-acctrg.ep-acctrg.ep-acctrg>.mat-icon:last-child{margin-left:auto!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg .ep-acctrg.ep-acctrg.ep-acctrg>.ep-acctic{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:rgba(0,0,0,.54)!important;margin:0!important}
+html body .ep-dlg .ep-accsub2.ep-accsub2{margin:0!important;padding:0!important;font:400 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg .ep-accrt.ep-accrt{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px!important;margin:0!important;padding:0!important;border:0!important}
+html body .ep-dlg .ep-acclab.ep-acclab{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;min-width:0;margin:0!important}
+html body .ep-dlg .ep-acclabt.ep-acclabt{font:400 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important;margin:0!important;padding:0!important}
+html body .ep-dlg .ep-accmenu.ep-accm-who{left:0!important;right:0!important;top:44px!important}
+html body .ep-dlg .ep-acclab>.ep-acclabt.ep-acclabt{position:static!important;background:none!important;transform:none!important;left:auto!important;top:auto!important}
