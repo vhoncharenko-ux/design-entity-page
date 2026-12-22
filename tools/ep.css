@@ -6802,3 +6802,9 @@ html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel:has(>.ep-ftbl) .ep-ftbl .r
 html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>:is(.ep-ctop,.ep-cgt-row,.ep-cstep):not(#_):not(#_):not(#_){border-top:0!important;border-bottom:0!important;box-shadow:none!important;background:#fff!important}
 html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>:is(.ep-ctop,.ep-cgt-row)::before,html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>:is(.ep-ctop,.ep-cgt-row)::after{display:none!important}
 html body .ep-dlg.ep-dlg-conn>.ep-dlg-body:not(#_):not(#_):not(#_){background:#fff!important;gap:0!important}
+/* Check connectivity: a single protocol is information, not a choice — plain value with the note */
+html body .ep-dlg.ep-dlg-conn label.ep-pcardl:has(.ep-pcards>button:only-child):not(#_):not(#_):not(#_){align-items:center!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards:has(>button:only-child):not(#_):not(#_):not(#_):not(#_){display:inline-flex!important;flex:none!important;width:auto!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:only-child:not(#_):not(#_):not(#_):not(#_){display:inline-flex!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;cursor:default!important;height:auto!important;pointer-events:none}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:only-child>:is(.mat-icon,.d):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:only-child>b:not(#_):not(#_):not(#_){font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
