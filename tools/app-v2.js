@@ -5219,8 +5219,9 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
   if(name)dlgToast("Prototype: "+name)},true);
 
 /* stress-test data: an empty calculated fields table was filled with "Name 1 / Type 1"; it gets realistic rows instead */
-var stressRows21=stressRows;stressRows=function(cols,rows){if(S.data==="stress"&&!rows.length&&cols.join("|")==="Created time|Name|Type")
-  rows=[["2026-11-21 04:32:00","Battery level percent","Simple"],["2026-11-18 10:14:27","Uptime last 24 h","Script"],["2026-11-12 16:45:09","Signal quality index","Simple"]];
+var stressRows21=stressRows;stressRows=function(cols,rows){if(S.data==="stress"&&cols.join("|")==="Created time|Name|Type"){
+  /* calculated fields: a few rows with the platform's types (calculated-fields.type.*), no cloned "name_1" rows */
+  var have=rows.map(function(r){return r[1]});return rows.concat([["2026-11-21 04:32:00","Battery level percent","Simple"],["2026-11-18 10:14:27","Dew point","Script"],["2026-11-12 16:45:09","Hourly average temperature","Time series data aggregation"],["2026-11-05 09:20:41","Site zone presence","Geofencing"],["2026-10-28 13:02:15","Room air quality to asset","Propagation"]].filter(function(r){return have.indexOf(r[1])<0}))}
   return stressRows21(cols,rows)};
 
 /* device / asset profile: the header icon is the same letter mark as in the profile pills (ENTITY_KINDS: mdi:alpha-d-box / alpha-a-box) */
@@ -5249,7 +5250,7 @@ epStep(selSing);
 
 /* ===== 22.12 review (23) ===== */
 /* New widget, step 2: existing dashboards are a gallery of cards with a schematic preview (a drawing of a layout, not a real screenshot) */
-function dashThumb(name,ix){var h=0,i;for(i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))%9973;var v=(ix>=0?ix:h)%3,B='fill="#fff" stroke="rgba(0,0,0,.1)" stroke-width="1" rx="3"',L='fill="none" stroke="#00695c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"',G='fill="rgba(3,54,51,.18)"',o='<svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="96" fill="#f3f4f6"/>';
+function dashThumb(name,ix){var h=0,i;for(i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))%9973;var v=(ix>=0?ix:h)%3,B='fill="#fff" stroke="rgba(0,0,0,.1)" stroke-width="1" rx="3"',L='fill="none" stroke="#00695c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"',G='fill="rgba(3,54,51,.18)"',o='<svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="200" height="96" fill="#f3f4f6"/>';
   if(v===0)o+='<rect x="8" y="8" width="58" height="24" '+B+'/><rect x="71" y="8" width="58" height="24" '+B+'/><rect x="134" y="8" width="58" height="24" '+B+'/><rect x="14" y="14" width="22" height="4" rx="2" '+G+'/><rect x="77" y="14" width="22" height="4" rx="2" '+G+'/><rect x="140" y="14" width="22" height="4" rx="2" '+G+'/><rect x="14" y="22" width="34" height="5" rx="2" fill="rgba(0,0,0,.38)"/><rect x="77" y="22" width="28" height="5" rx="2" fill="rgba(0,0,0,.38)"/><rect x="140" y="22" width="38" height="5" rx="2" fill="rgba(0,0,0,.38)"/><rect x="8" y="37" width="184" height="51" '+B+'/><polyline points="16,76 40,64 62,70 86,52 110,58 134,46 158,56 184,44" '+L+'/>';
   else if(v===1)o+='<rect x="8" y="8" width="112" height="80" '+B+'/><polyline points="16,70 34,60 52,66 70,44 88,52 110,36" '+L+'/><rect x="125" y="8" width="67" height="37" '+B+'/><rect x="125" y="51" width="67" height="37" '+B+'/><rect x="133" y="28" width="8" height="10" '+G+'/><rect x="145" y="22" width="8" height="16" '+G+'/><rect x="157" y="18" width="8" height="20" '+G+'/><rect x="169" y="25" width="8" height="13" '+G+'/><circle cx="158" cy="70" r="11" fill="none" stroke="rgba(3,54,51,.18)" stroke-width="5"/><path d="M158 59a11 11 0 0 1 11 11" fill="none" stroke="#00695c" stroke-width="5"/>';
   else o+='<rect x="8" y="8" width="184" height="42" '+B+'/><rect x="16" y="34" width="10" height="10" '+G+'/><rect x="30" y="26" width="10" height="18" '+G+'/><rect x="44" y="20" width="10" height="24" '+G+'/><rect x="58" y="30" width="10" height="14" '+G+'/><rect x="72" y="16" width="10" height="28" '+G+'/><polyline points="100,40 118,30 136,34 154,20 184,26" '+L+'/><rect x="8" y="55" width="184" height="33" '+B+'/><rect x="16" y="62" width="60" height="3" rx="1.5" fill="rgba(0,0,0,.3)"/><rect x="16" y="70" width="168" height="2" rx="1" fill="rgba(0,0,0,.1)"/><rect x="16" y="76" width="168" height="2" rx="1" fill="rgba(0,0,0,.1)"/><rect x="16" y="82" width="120" height="2" rx="1" fill="rgba(0,0,0,.1)"/>';
@@ -5525,7 +5526,7 @@ var dlgNW36=dlgNW;dlgNW=function(){var d=GD.nw;if(!d||!S.wm)return dlgNW36.apply
   if(d.dm===undefined){d.dm="ex";d.dsel="";d.dnew="";d.dq="";d.dopen=false}
   var qq=(d.dq||"").toLowerCase(),rows=NWDASH.filter(function(x){return x[0].toLowerCase().indexOf(qq)>=0}),ok=d.dm==="new"?!!(d.dnew||"").trim():!!d.dsel;
   var body2='<div class="ep-nwsum2"><span class="th">'+wImg(w)+'</span><span class="tx"><b>'+q(w)+'</b><small>'+(d.kind==="a"?"Attributes":"Telemetry")+': '+keys.map(q).join(", ")+'</small></span></div>'+
-    '<div class="ep-nwdh"><span class="t">Dashboard</span><label class="eg-search ep-nwds">'+mi("search")+'<input type="text" data-nwdq placeholder="Search dashboards" data-ph="2" value="'+q(d.dq||"")+'" aria-label="Search dashboards"></label></div>'+
+    '<div class="ep-nwdh"><span class="t">Select the dashboard to add the widget to</span><label class="eg-search ep-nwds">'+mi("search")+'<input type="text" data-nwdq placeholder="Search dashboards" data-ph="2" value="'+q(d.dq||"")+'" aria-label="Search dashboards"></label></div>'+
     '<div class="ep-nwdt ep-nwgal" role="radiogroup" aria-label="Dashboards">'+
     '<label class="ep-nwdc ep-nwnew ep-nwnewc'+(d.dm==="new"?" on":"")+'"><input type="radio" name="nwd" data-nwd="new"'+(d.dm==="new"?" checked":"")+'><span class="th">'+mi("add")+'<span>New dashboard</span></span><input class="epd-in" data-nwdnew placeholder="New dashboard title" data-ph="2" value="'+q(d.dnew||"")+'" aria-label="New dashboard title"></label>'+
     rows.map(function(x){var on=d.dm==="ex"&&d.dsel===x[0];return '<label class="ep-nwdr ep-nwdc'+(on?" on":"")+'"><input type="radio" name="nwd" data-nwd="ex" value="'+q(x[0])+'"'+(on?" checked":"")+'><span class="th">'+dashThumb(x[0],NWDASH.indexOf(x))+'</span><span class="n">'+q(x[0])+'</span><span class="c">'+x[1]+'</span></label>'}).join("")+
@@ -5558,3 +5559,25 @@ subEditStart=function(h){var r=rec();if(!r||!h||h.classList.contains("eph-sediti
   var l=h.querySelector("[data-sl]");subFit(l);l.focus();l.select()};
 subEditEnd=function(ok){var t=SEDIT;if(!t)return;SEDIT=null;var w=t.h.querySelector(".eph-sin"),l=w&&w.querySelector("[data-sl]"),lv=l?l.value.trim():null;if(w)w.remove();t.h.classList.remove("eph-sediting");
   if(ok&&lv!=null){var r=rec();if(r&&lv!==(r.lbl||"")){r.lbl=lv;try{save()}catch(e){}dlgToast("Label updated")}}show()};
+
+
+/* ===== 22.12 review (37) ===== */
+/* side panel is at most 800px wide */
+try{var listDW37=listDW;listDW=function(){var d=listDW37.apply(this,arguments);return d?Math.min(d,800):d}}catch(e){}
+/* split list (an entity is open): the state is a marker in front of the name, the State column is not shown */
+var fitCols37=fitCols;fitCols=function(){fitCols37.apply(this,arguments);try{var t=$("#egTable .ep-tbl");if(!t)return;var on=NEW()&&S.screen==="panel"&&!!t.querySelector("mat-row .mat-column-st");if(t.classList.contains("ep-stdot")!==on)t.classList.toggle("ep-stdot",on);if(!on)return;
+  $$("#egTable mat-row").forEach(function(r){var st=r.querySelector(".mat-column-st"),n=r.querySelector(".mat-column-n");if(!st||!n)return;var v=/Inactive/i.test(st.textContent)?"off":/Active/i.test(st.textContent)?"on":"";if(n.getAttribute("data-st")!==v){n.setAttribute("data-st",v);n.title=v==="on"?"Active":v==="off"?"Inactive":""}})}catch(e){}};
+/* Alarm filter opens as a popover under its button (as on the platform), not as a modal */
+var dlgALM37=dlgALM;dlgALM=function(){dlgALM37.apply(this,arguments);try{var d=document.querySelector(".ep-dlg.ep-dlg-almf");if(!d)return;var bd=d.parentElement;bd.classList.add("ep-dlg-bd-pop");
+  var fr=almFrame(),b=fr&&[].filter.call(fr.querySelectorAll(".eg-tdhead .eg-tdbtn"),function(x){return /^(Alarm filter|Filter: )/.test((x.querySelector(".mdc-button__label")||x).textContent.trim())})[0];
+  var r=b?b.getBoundingClientRect():{bottom:120,right:innerWidth-24,left:innerWidth-200},W=Math.min(480,innerWidth-32),top=Math.round(r.bottom+6),left=Math.round(Math.max(16,Math.min(r.right-W,innerWidth-W-16)));
+  d.style.cssText+=";position:fixed!important;margin:0!important;width:"+W+"px!important;left:"+left+"px!important;top:"+top+"px!important;max-height:"+Math.max(240,innerHeight-top-16)+"px!important"}catch(e){}};
+window.addEventListener("mousedown",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ep-dlg-bd-pop")&&GD.almf){ev.preventDefault();ev.stopPropagation();GD.almf=null;dlgClose()}},true);
+/* New widget: the stepper under the title (Widget → Dashboard) */
+var dlgNW37=dlgNW;dlgNW=function(){var x=dlgNW37.apply(this,arguments);try{var d=GD.nw,dl=document.querySelector(".ep-dlg.ep-dlg-nwg,.ep-dlg.ep-dlg-nwd");if(!d||!dl||dl.querySelector(":scope>.ep-awst"))return x;var ok=!!((S.wm.keys||[]).length&&nwgCur());
+  var st=function(n,t){var on=d.step===n,done=d.step>n;return '<button type="button" class="st'+(on?" on":"")+(done?" done":"")+'" data-nwstep="'+n+'"'+(on?' aria-current="step"':'')+(n===2&&!ok?" disabled":"")+'><span class="ic">'+(done?mi("check"):n)+'</span><span class="lb">'+t+'</span></button>'};
+  dl.querySelector(".ep-dlg-head").insertAdjacentHTML("afterend",'<div class="ep-awst ep-nwst2" role="list">'+st(1,"Widget")+st(2,"Dashboard")+'</div>')}catch(e){}return x};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-nwst2 [data-nwstep]"),d=GD.nw;if(!b||!d)return;ev.preventDefault();ev.stopPropagation();var n=+b.getAttribute("data-nwstep");if(b.disabled||n===d.step)return;d.step=n;dlgNW()},true);
+window.addEventListener("change",function(ev){if(ev.target.matches&&ev.target.matches('.ep-dlg-nwg input[name="nwgw"]')){var s2=document.querySelector('.ep-nwst2 [data-nwstep="2"]');if(s2)s2.disabled=!((S.wm.keys||[]).length&&nwgCur())}},true);
+/* Add new device: a note at the top, as the dialogs of the Edge prototype have (.pf-note). The fact is the platform's: with no credentials set the server generates an access token. */
+var awShell37=awShell;awShell=function(o){var x=awShell37.apply(this,arguments);try{var dl=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev"),fs=dl&&dl.querySelector(".ep-awfs");if(fs&&!dl.querySelector(".ep-awnote2")&&dl.querySelector(".ep-awst"))fs.insertAdjacentHTML("afterbegin",'<div class="ep-awnote2" role="note">'+mi("info_outline")+'<span>Credentials are optional. If you skip them, the platform generates an access token for the device; you can change it later in Details.</span></div>')}catch(e){}return x};
