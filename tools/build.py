@@ -185,7 +185,11 @@ DOCK = '''<div class="pd" id="pd">
 
 APP = open(os.path.join(HERE, 'app.js'), encoding='utf8').read()
 APP = APP.replace('/* @@ENTITIES@@ */', open(os.path.join(HERE, 'entities.js'), encoding='utf8').read())
-APP = APP.replace('/* @@V2@@ */', open(os.path.join(HERE, 'app-v2.js'), encoding='utf8').read())
+# 22.12: widget preview images of the platform (application/src/main/data/json/system/widget_types, Apache 2.0) and the Docker
+# icon of the Check connectivity dialog (ui-ngx/src/assets/docker.svg) live in tools/kit/widget-images.json: { widget name: data URI }.
+_wi = os.path.join(HERE, 'kit', 'widget-images.json')
+_wij = open(_wi, encoding='utf8').read() if os.path.exists(_wi) else '{}'
+APP = APP.replace('/* @@V2@@ */', 'var EP_WIMG=' + _wij + ';\n' + open(os.path.join(HERE, 'app-v2.js'), encoding='utf8').read())
 APP = APP.replace('/* @@HELPERS@@ */', HELPERS).replace('/* @@INSPECTORS@@ */', INSPECTORS)
 EPCSS = open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()
 # AI assistant panel styles, shared with the Edge management prototype (the platform side panel ported from ui-ngx)
