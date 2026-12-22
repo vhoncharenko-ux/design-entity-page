@@ -4430,7 +4430,9 @@ function detOrder(){try{var anchors=$$("#egDrawer .eph-crrow,#epPage .eph-crrow"
     if(ty&&!ed){var pen=cr.querySelector(":scope>.epd-v>.eph-fpen"),tv=ty.querySelector(".epd-v");if(pen&&tv&&!tv.querySelector(".eph-fpen")){var pc=pen.cloneNode(true);pc.title="Edit credentials";pc.setAttribute("aria-label","Edit credentials");tv.appendChild(pc)}}
     var rows=[].slice.call(sec.children),lab=function(x){var kk=x.querySelector&&x.querySelector(":scope>.epd-k");return kk&&kk.firstChild?String(kk.firstChild.textContent||"").trim():""},
       prof=rows.filter(function(x){return lab(x)==="Device profile"})[0],gw=rows.filter(function(x){return lab(x)==="Is gateway"})[0],ow=rows.filter(function(x){return x.classList&&x.classList.contains("eph-owat")})[0],st=sec.querySelector(":scope>.eph-cnrow");
-    if(st&&prof&&prof.previousElementSibling!==st)sec.insertBefore(st,prof);
+    /* 22.12 (36): the Description row sits between State and Device profile */
+    var pv=prof&&prof.previousElementSibling;if(pv&&pv.classList&&(pv.classList.contains("eph-descrow")||pv.classList.contains("eph-descedit")))pv=pv.previousElementSibling;
+    if(st&&prof&&pv!==st)sec.insertBefore(st,(prof.previousElementSibling&&prof.previousElementSibling.classList&&(prof.previousElementSibling.classList.contains("eph-descrow")||prof.previousElementSibling.classList.contains("eph-descedit")))?prof.previousElementSibling:prof);
     if(ty&&cr.previousElementSibling!==ty)sec.insertBefore(ty,cr);
     var tail=cr;while(tail.nextElementSibling&&tail.nextElementSibling.classList.contains("eph-mqrow"))tail=tail.nextElementSibling;if(gw&&tail.nextElementSibling!==gw)tail.insertAdjacentElement("afterend",gw);
     if(gw&&ow){var ga=gw;if(ga.nextElementSibling&&ga.nextElementSibling.classList.contains("eph-ffoot"))ga=ga.nextElementSibling;if(ga.nextElementSibling!==ow)ga.insertAdjacentElement("afterend",ow)}})}catch(e){}}
@@ -5375,9 +5377,10 @@ window.addEventListener("click",function(ev){try{var b=ev.target.closest&&ev.tar
 /* ===== 22.12 review (34) ===== */
 /* label and description: inline edit in the line under the name — the same pattern as the name (pencil on hover or double click, ✓ / ✕, Enter / Esc) */
 var entDesc34=entDesc;entDesc=function(r){return r&&r.descSet?(r.desc||""):entDesc34(r)};
-var SEDIT=null,SPEN='<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-spen ep-ib" title="Edit label and description" aria-label="Edit label and description">'+mi("edit")+'</button>';
+var SEDIT=null,SPEN='<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-spen ep-ib" title="Edit label" aria-label="Edit label">'+mi("edit")+'</button>';
 function subHosts(){var o=[],a=document.querySelector("#egDrawer header .eph-hsub");if(a&&a.offsetParent)o.push(a);if(S.screen==="page"){var b=document.querySelector(".tb-main-toolbar .eph-hsub");if(b&&b.offsetParent)o.push(b)}return o}
-function subEdit(){try{if(!rec()||["device","asset"].indexOf(S.ent)<0)return;subHosts().forEach(function(h){if(h.classList.contains("eph-sediting")||h.querySelector(":scope>.eph-spen"))return;h.insertAdjacentHTML("beforeend",SPEN)})}catch(e){}}
+function subEdit(){try{if(!rec()||["device","asset"].indexOf(S.ent)<0)return;subHosts().forEach(function(h){if(!h.classList.contains("eph-hsub-lb"))h.classList.add("eph-hsub-lb");if(h.classList.contains("eph-sediting"))return;
+  if(!h.querySelector(":scope>.lb"))h.insertAdjacentHTML("afterbegin",'<span class="lb eph-hadd" title="Label">No label</span>');if(!h.querySelector(":scope>.eph-spen"))h.insertAdjacentHTML("beforeend",SPEN)})}catch(e){}} /* 22.12 (36): the line keeps the label only, the description is a row under State */
 epStep(subEdit);
 function subFit(i){i.style.width=Math.max(i.value.length,i.placeholder.length,4)+1.5+"ch"}
 function subEditStart(h,which){var r=rec();if(!r||!h||h.classList.contains("eph-sediting"))return;if(SEDIT)subEditEnd(0);if(TEDIT)titleEditEnd(0);h=subHosts().filter(function(x){return x===h})[0]||subHosts()[0];if(!h)return;
@@ -5489,3 +5492,69 @@ function wImgIx(n){try{if(!WIMGK){WIMGK=Object.keys(window.EP_WIMG||EP_WIMG||{})
 function wImg(n){var i=wImgIx(n);return i>=0?'<span class="ep-wimg ep-wi-'+i+'" role="img" aria-label="'+q(n)+'"></span>':wThumb(n)}
 /* Check connectivity: Docker has the platform's icon (ui-ngx/src/assets/docker.svg) */
 try{var dk34=EP_WIMG["@docker"];if(dk34){var pth=(dk34.replace(/<defs>[\s\S]*?<\/defs>/g,"").match(/<path[^>]*>/g)||[]);OSICON.Docker='<svg viewBox="0 0 25 24" width="16" height="16" aria-hidden="true">'+pth.map(function(x){return x.replace(/\sfill="[^"]*"/g,"").replace(/\/?>$/,' fill="currentColor"/>')}).join("")+'</svg>'}}catch(e){}
+
+
+/* ===== 22.12 review (36) ===== */
+/* pinning: no limit (set by Vlad) */
+FAVMAX=1e6;
+/* ---- New widget: filter tabs with counts, greyed widgets that the picked data cannot feed, step 2 as a gallery with "New dashboard" first ---- */
+var NWCAT=[["all","All"],["tables","Tables"],["charts","Charts"],["cards","Cards"],["gauges","Gauges"],["maps","Maps"],["control","Control"],["scada","SCADA"],["other","Other"]];
+function nwCatOf(b){if(/SCADA/i.test(b))return "scada";if(b==="Charts")return "charts";if(/^(Tables|Entity admin widgets|Entity widgets)$/.test(b))return "tables";if(/^(Cards|HTML widgets|Count widgets|Status indicators|Home page widgets|Advanced analytics bundle)$/.test(b))return "cards";
+  if(/gauges|Liquid level/i.test(b))return "gauges";if(b==="Maps")return "maps";if(/^(Buttons|Control widgets|Input widgets|GPIO widgets)$/.test(b))return "control";return "other"}
+function nwgOrder(){var first=["Tables","Charts","Cards"];return first.concat(WMB.filter(function(b){return first.indexOf(b)<0})).filter(function(b){return (WMW_T[b]||[]).length})}
+nwgGalH=function(){var d=GD.nw,attr=d&&d.kind==="a",cur=S.wbundle,ci=(S.wm&&S.wm.i)||0;
+  return nwgOrder().map(function(b){var L=WMW_T[b],U=attr?(WMW_A[b]||[]):L;return '<div class="ep-nwgg" data-b="'+q(b)+'" data-cat="'+nwCatOf(b)+'"><div class="ep-nwgc">'+q(b)+'</div><div class="ep-nwggrid" role="radiogroup" aria-label="'+q(b)+'">'+
+    L.map(function(w){var j=U.indexOf(w),off=j<0;return '<label class="ep-nwgw'+(off?" off":"")+'" title="'+q(w)+(off?" — "+(WMTS[w]?"needs time series data, attributes keep only the latest value":"not available for attributes"):"")+'"><input type="radio" name="nwgw" value="'+q(b)+"|"+j+'"'+(off?" disabled":"")+(!off&&b===cur&&j===ci?" checked":"")+'><span class="th">'+wImg(w)+'</span><span class="n">'+q(w)+'</span></label>'}).join("")+'</div></div>'}).join("")+'<div class="ep-nwgnone" hidden>No widgets found</div>'};
+function nwgTabsH(){var d=GD.nw,cnt={all:0};nwgOrder().forEach(function(b){var c=nwCatOf(b),n=WMW_T[b].length;cnt[c]=(cnt[c]||0)+n;cnt.all+=n});var cur=d.gcat||"all";
+  return '<div class="ep-nwgtabs" role="tablist" aria-label="Widget kind">'+NWCAT.filter(function(c){return cnt[c[0]]}).map(function(c){return '<button type="button" role="tab" class="ep-nwgtab" data-nwgcat="'+c[0]+'" aria-selected="'+(c[0]===cur)+'">'+c[1]+'<span class="c">'+cnt[c[0]]+'</span></button>'}).join("")+'</div>'}
+nwgFilter=function(){var d=GD.nw,sc=document.querySelector(".ep-dlg-nwg .ep-nwgsc");if(!d||!sc)return;var t=(d.gq||"").trim().toLowerCase(),cat=d.gcat||"all",any=0;
+  [].forEach.call(sc.querySelectorAll(".ep-nwgg"),function(g){var n=0,inCat=cat==="all"||g.getAttribute("data-cat")===cat,gb=g.getAttribute("data-b").toLowerCase().indexOf(t)>=0;
+    [].forEach.call(g.querySelectorAll(".ep-nwgw"),function(c){var ok=inCat&&(!t||gb||(c.querySelector(".n").textContent||"").toLowerCase().indexOf(t)>=0);c.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});
+  var e=sc.querySelector(".ep-nwgnone");if(e)e.hidden=!!any};
+var dlgNW36=dlgNW;dlgNW=function(){var d=GD.nw;if(!d||!S.wm)return dlgNW36.apply(this,arguments);
+  WMW=d.kind==="a"?WMW_A:WMW_T;if(!S.wbundle||!(WMW[S.wbundle]||[]).length)S.wbundle="Tables";var keys=S.wm.keys||[],w=nwgCur(),lab=d.kind==="a"?"Attributes":"Telemetry keys";
+  if(d.step===1){var first=!document.querySelector(".ep-dlg-nwg");
+    var chips=keys.map(function(k){return '<span class="ep-nwchip">'+q(k)+'<button type="button" data-nwrm="'+q(k)+'" title="Remove '+q(k)+'" aria-label="Remove '+q(k)+'">'+mi("close")+'</button></span>'}).join("");
+    var body='<div class="ep-nwg"><div class="ep-nwgl"><div class="ep-nwgsec"><label class="ep-nwgk" for="ep-nwin">'+lab+'</label><div class="ep-nwci">'+chips+'<input id="ep-nwin" class="ep-nwin" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ep-nwac" placeholder="'+(keys.length?"Add key":"Type to find a key")+'" data-ph="2"></div></div>'+
+      '<div class="ep-nwghd"><span class="ep-nwgk">Widget</span><label class="ep-nwgs">'+mi("search")+'<input type="text" data-nwgq placeholder="Search widgets" aria-label="Search widgets" autocomplete="off" spellcheck="false" value="'+q(d.gq||"")+'"></label></div>'+nwgTabsH()+
+      '<div class="ep-nwgsc">'+nwgGalH()+'</div></div><div class="ep-nwgr"><div class="ep-nwgk">Preview</div><div class="ep-nwgpv" aria-live="polite">'+nwgPvH()+'</div></div></div>';
+    nwAcClose();dlgOpen("New widget",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Next: Dashboard","nwnext",1,!(keys.length&&w)),"ep-dlg-nw ep-dlg-nw2 ep-dlg-nwg");
+    nwgFilter();var sc=document.querySelector(".ep-dlg-nwg .ep-nwgsc");if(sc){if(first||d.gsc==null){var on=sc.querySelector("input:checked");if(on){var c=on.closest(".ep-nwgw");if(!c.hidden)sc.scrollTop=Math.max(0,c.offsetTop-sc.offsetTop-40)}}else sc.scrollTop=d.gsc;
+      sc.addEventListener("scroll",function(){if(GD.nw)GD.nw.gsc=sc.scrollTop},{passive:true})}
+    if(NWFOC){var f1=document.querySelector(".ep-dlg-nw .ep-nwin");NWFOC=0;if(f1)try{f1.focus()}catch(e){}}return}
+  if(d.dm===undefined){d.dm="ex";d.dsel="";d.dnew="";d.dq="";d.dopen=false}
+  var qq=(d.dq||"").toLowerCase(),rows=NWDASH.filter(function(x){return x[0].toLowerCase().indexOf(qq)>=0}),ok=d.dm==="new"?!!(d.dnew||"").trim():!!d.dsel;
+  var body2='<div class="ep-nwsum2"><span class="th">'+wImg(w)+'</span><span class="tx"><b>'+q(w)+'</b><small>'+(d.kind==="a"?"Attributes":"Telemetry")+': '+keys.map(q).join(", ")+'</small></span></div>'+
+    '<div class="ep-nwdh"><span class="t">Dashboard</span><label class="eg-search ep-nwds">'+mi("search")+'<input type="text" data-nwdq placeholder="Search dashboards" data-ph="2" value="'+q(d.dq||"")+'" aria-label="Search dashboards"></label></div>'+
+    '<div class="ep-nwdt ep-nwgal" role="radiogroup" aria-label="Dashboards">'+
+    '<label class="ep-nwdc ep-nwnew ep-nwnewc'+(d.dm==="new"?" on":"")+'"><input type="radio" name="nwd" data-nwd="new"'+(d.dm==="new"?" checked":"")+'><span class="th">'+mi("add")+'<span>New dashboard</span></span><input class="epd-in" data-nwdnew placeholder="New dashboard title" data-ph="2" value="'+q(d.dnew||"")+'" aria-label="New dashboard title"></label>'+
+    rows.map(function(x){var on=d.dm==="ex"&&d.dsel===x[0];return '<label class="ep-nwdr ep-nwdc'+(on?" on":"")+'"><input type="radio" name="nwd" data-nwd="ex" value="'+q(x[0])+'"'+(on?" checked":"")+'><span class="th">'+dashThumb(x[0],NWDASH.indexOf(x))+'</span><span class="n">'+q(x[0])+'</span><span class="c">'+x[1]+'</span></label>'}).join("")+
+    (rows.length?'':'<div class="ep-nwde">No dashboards found</div>')+'</div>';
+  nwAcClose();dlgOpen("New widget",body2,dlgBtn("Cancel","close")+'<span class="flex-1"></span><label class="ep-awdc ep-nwdopen"><input type="checkbox" data-nwdopen'+(d.dopen?" checked":"")+'> Open dashboard</label>'+dlgBtn("Back","nwback")+dlgBtn("Add","nwadd",1,!ok),"ep-dlg-nw ep-dlg-nw2 ep-dlg-nwd")};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-dlg-nwg [data-nwgcat]");if(!b||!GD.nw)return;ev.preventDefault();GD.nw.gcat=b.getAttribute("data-nwgcat");
+  [].forEach.call(b.parentElement.children,function(x){x.setAttribute("aria-selected",String(x===b))});nwgFilter();var sc=document.querySelector(".ep-dlg-nwg .ep-nwgsc");if(sc)sc.scrollTop=0},true);
+
+/* ---- description moves under State (a row of Details with its own inline edit); the header keeps the label ---- */
+var DEDIT=false,DDRAFT=null;
+function descRow(){try{if(["device","asset"].indexOf(S.ent)<0)return;var r=rec();if(!r)return;
+  [].forEach.call(document.querySelectorAll("#egDrawer .eph-detsec"),function(sec){
+    var st=[].filter.call(sec.querySelectorAll(".epd-row"),function(x){return !x.classList.contains("eph-descrow")&&/^State/.test(((x.querySelector(".epd-k")||{}).textContent||"").trim())})[0],ds=entDesc(r)||"",html,have=sec.querySelector(".eph-descrow,.eph-descedit");
+    if(have){/* the State row can arrive after this step: keep the description right under it */if(st&&!st.closest(".epd-sec.editing")&&st.nextElementSibling!==have)st.insertAdjacentElement("afterend",have);return}
+    if(DEDIT)html='<div class="epd-sec editing eph-dblk eph-fedit eph-descedit"><div class="epd-row"><span class="epd-k" data-ki="notes">Description</span><span class="epd-v"><textarea class="epd-in eph-eta" data-desc rows="2" placeholder="What it is, where it is installed, who to contact" data-ph="2" aria-label="Description">'+q(DDRAFT!=null?DDRAFT:ds)+'</textarea></span></div>'+
+      '<div class="epd-sfoot eph-ffoot"><button type="button" class="mdc-button mdc-button--outlined mat-mdc-button-base mat-mdc-outlined-button mat-primary" data-desc-x><span class="mdc-button__label">Cancel</span></button><button type="button" class="mdc-button mdc-button--unelevated epd-save mat-mdc-button-base mat-mdc-unelevated-button mat-primary" data-desc-ok><span class="mdc-button__label">Save</span></button></div></div>';
+    else html='<div class="epd-row eph-descrow"><span class="epd-k" data-ki="notes">Description</span><span class="epd-v"><span class="eph-descv'+(ds?"":" eph-hadd")+'">'+(ds?q(ds):"No description")+'</span><button type="button" class="mdc-icon-button mat-mdc-icon-button eph-fpen eph-dpen ep-ib" title="Edit Description" aria-label="Edit Description">'+mi("edit")+'</button></span></div>';
+    if(st&&!(DEDIT&&st.closest(".epd-sec.editing")))st.insertAdjacentHTML("afterend",html);else{var h=sec.querySelector(":scope>.epd-sech");if(st&&st.closest(".epd-sec.editing"))st.closest(".epd-sec.editing").insertAdjacentHTML("beforebegin",html);else if(h)h.insertAdjacentHTML("afterend",html);else sec.insertAdjacentHTML("afterbegin",html)}
+    if(DEDIT){var ta=sec.querySelector("[data-desc]");if(ta&&document.activeElement!==ta&&!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches("[data-desc]"))){try{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}}}})}catch(e){}}
+epStep(descRow);
+function descEnd(ok){var ta=document.querySelector("#egDrawer [data-desc]"),v=ta?ta.value.trim():(DDRAFT||"").trim(),r=rec();DEDIT=false;DDRAFT=null;
+  if(ok&&r&&v!==(entDesc(r)||"")){r.desc=v;r.descSet=1;try{save()}catch(e){}dlgToast("Description updated")}show()}
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest(".eph-dpen")){ev.preventDefault();ev.stopPropagation();DEDIT=true;DDRAFT=null;show();return}
+  if(t.closest("[data-desc-ok]")){ev.preventDefault();ev.stopPropagation();descEnd(1);return}if(t.closest("[data-desc-x]")){ev.preventDefault();ev.stopPropagation();descEnd(0)}},true);
+window.addEventListener("input",function(ev){if(ev.target.matches&&ev.target.matches("#egDrawer [data-desc]"))DDRAFT=ev.target.value},true);
+window.addEventListener("keydown",function(ev){if(!DEDIT||!ev.target.matches||!ev.target.matches("#egDrawer [data-desc]"))return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();descEnd(0)}else if(ev.key==="Enter"&&(ev.metaKey||ev.ctrlKey)){ev.preventDefault();ev.stopPropagation();descEnd(1)}},true);
+/* header line: the label only */
+subEditStart=function(h){var r=rec();if(!r||!h||h.classList.contains("eph-sediting"))return;if(SEDIT)subEditEnd(0);if(TEDIT)titleEditEnd(0);h=subHosts().filter(function(x){return x===h})[0]||subHosts()[0];if(!h)return;SEDIT={h:h};h.classList.add("eph-sediting");
+  h.insertAdjacentHTML("afterbegin",'<span class="eph-sin"><input class="eph-sinput lb" data-sl value="'+q(r.lbl||"")+'" placeholder="Label" aria-label="Label" spellcheck="false" autocomplete="off"><button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib eph-tok1" data-ssave title="Save" aria-label="Save">'+mi("check")+'</button><button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib eph-tok1" data-scancel title="Cancel" aria-label="Cancel">'+mi("close")+'</button></span>');
+  var l=h.querySelector("[data-sl]");subFit(l);l.focus();l.select()};
+subEditEnd=function(ok){var t=SEDIT;if(!t)return;SEDIT=null;var w=t.h.querySelector(".eph-sin"),l=w&&w.querySelector("[data-sl]"),lv=l?l.value.trim():null;if(w)w.remove();t.h.classList.remove("eph-sediting");
+  if(ok&&lv!=null){var r=rec();if(r&&lv!==(r.lbl||"")){r.lbl=lv;try{save()}catch(e){}dlgToast("Label updated")}}show()};

@@ -6367,3 +6367,81 @@ html body .ep-dlg-nwg .ep-nwgpv .ep-wmpv.ep-nwgsch>svg{width:300px!important;hei
 html body .ep-dlg-nwg .ep-nwgpv .ep-nwnone{max-width:600px!important;min-height:320px!important}
 @media (max-width:1100px){html body .ep-dlg-nwg .ep-nwg{grid-template-columns:minmax(0,460px) minmax(0,1fr)!important}html body .ep-dlg-nwg .ep-nwggrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media (max-width:760px){html body .ep-dlg-nwg .ep-nwg{grid-template-columns:minmax(0,1fr)!important;height:auto!important}html body .ep-dlg-nwg .ep-nwggrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* ===== 22.12 review (36) ===== */
+/* -- New widget: almost full screen (both steps) -- */
+html body .ep-dlg.ep-dlg-nwg,html body .ep-dlg.ep-dlg-nwd{width:calc(100vw - 80px)!important;max-width:1760px!important;height:calc(100vh - 80px)!important;max-height:calc(100vh - 80px)!important;display:flex!important;flex-direction:column!important}
+html body .ep-dlg.ep-dlg-nwg .ep-dlg-body,html body .ep-dlg.ep-dlg-nwd .ep-dlg-body{flex:1 1 auto!important;min-height:0!important;max-height:none!important}
+html body .ep-dlg-nwg .ep-nwg{height:100%!important;min-height:0!important;grid-template-columns:minmax(0,46%) minmax(0,1fr)!important}
+html body .ep-dlg.ep-dlg-nwg .ep-dlg-foot,html body .ep-dlg.ep-dlg-nwd .ep-dlg-foot{border-top:1px solid rgba(0,0,0,.08)!important;flex:none}
+/* gallery: the image fills the top of the card, edge to edge */
+html body .ep-dlg-nwg .ep-nwggrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))!important}
+html body .ep-dlg-nwg label.ep-nwgw.ep-nwgw{padding:0!important;gap:0!important;overflow:hidden}
+html body .ep-dlg-nwg label.ep-nwgw>.th.th{padding:0!important;border-radius:0!important;border-bottom:1px solid rgba(0,0,0,.06);aspect-ratio:5/4}
+html body .ep-dlg-nwg label.ep-nwgw>.th>svg{width:100%!important;height:100%!important}
+html body .ep-dlg-nwg label.ep-nwgw>.n.n{padding:6px 8px 7px!important}
+/* widgets the picked data cannot feed */
+html body .ep-dlg-nwg label.ep-nwgw.off{cursor:not-allowed;background:#fafafa!important;border-color:rgba(0,0,0,.06)!important}
+html body .ep-dlg-nwg label.ep-nwgw.off>.th{filter:grayscale(1);opacity:.35}
+html body .ep-dlg-nwg label.ep-nwgw.off>.n{color:rgba(0,0,0,.38)!important}
+/* filter tabs with counts */
+html body .ep-dlg-nwg .ep-nwgtabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 10px}
+html body .ep-dlg-nwg .ep-nwgtabs>.ep-nwgtab.ep-nwgtab:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;gap:6px;height:28px!important;min-width:0!important;padding:0 10px!important;border:0!important;border-radius:999px!important;background:rgba(0,0,0,.05)!important;font:500 13px/20px Roboto,sans-serif!important;letter-spacing:0!important;color:rgba(0,0,0,.76)!important;cursor:pointer;box-shadow:none!important}
+html body .ep-dlg-nwg .ep-nwgtabs>.ep-nwgtab.ep-nwgtab:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover{background:rgba(0,0,0,.09)!important}
+html body .ep-dlg-nwg .ep-nwgtabs>.ep-nwgtab.ep-nwgtab[aria-selected="true"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:#033633!important;color:#fff!important}
+html body .ep-dlg-nwg .ep-nwgtab>.c{font:400 12px/16px Roboto,sans-serif;opacity:.6}
+/* preview: more room */
+html body .ep-dlg-nwg .ep-nwgpv .ep-wmcard{max-width:720px!important}
+/* -- step 2: widget card, dashboards 4 in a row with 16:9 previews, New dashboard first -- */
+html body .ep-dlg.ep-dlg-nwd .ep-dlg-body{padding:0 0 16px!important;overflow:auto!important}
+html body .ep-dlg-nwd .ep-nwsum2{display:flex;align-items:center;gap:12px;margin:16px 24px 4px;padding:8px 12px 8px 8px;border:1px solid rgba(0,0,0,.1);border-radius:12px;background:#fff;max-width:560px}
+html body .ep-dlg-nwd .ep-nwsum2>.th{flex:none;width:70px;height:56px;border-radius:6px;overflow:hidden;background:#fff;border:1px solid rgba(0,0,0,.06);box-sizing:border-box}
+html body .ep-dlg-nwd .ep-nwsum2>.th>.ep-wimg{display:block;width:100%;height:100%;background-position:center;background-repeat:no-repeat;background-size:contain}
+html body .ep-dlg-nwd .ep-nwsum2>.th>svg{width:100%;height:100%}
+html body .ep-dlg-nwd .ep-nwsum2>.tx{display:flex;flex-direction:column;min-width:0}
+html body .ep-dlg-nwd .ep-nwsum2>.tx b{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .ep-dlg-nwd .ep-nwsum2>.tx small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.56);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .ep-dlg.ep-dlg-nwd .ep-nwdt.ep-nwgal.ep-nwgal{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;padding:4px 24px 0!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdc>.th.th{aspect-ratio:16/9!important;height:auto!important;width:100%!important;display:block;overflow:hidden}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdc>.th>svg{width:100%!important;height:100%!important;display:block}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>.ep-nwde{grid-column:span 3;align-self:center;padding:24px 0;text-align:center;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+html body .ep-dlg.ep-dlg-nwd label.ep-nwnewc{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 0 10px;border:1px dashed rgba(0,0,0,.24);border-radius:8px;background:#fff;cursor:pointer;overflow:hidden;min-width:0;box-sizing:border-box}
+html body .ep-dlg.ep-dlg-nwd label.ep-nwnewc>input[type=radio]{position:absolute;opacity:0;width:0;height:0;margin:0;pointer-events:none}
+html body .ep-dlg.ep-dlg-nwd label.ep-nwnewc>.th.th{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#f5f7f7;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+html body .ep-dlg.ep-dlg-nwd label.ep-nwnewc>.th .mat-icon{font-size:28px!important;width:28px!important;height:28px!important;line-height:28px!important;color:#00695c!important}
+html body .ep-dlg.ep-dlg-nwd label.ep-nwnewc>.epd-in{margin:0 10px!important;width:calc(100% - 20px)!important;height:36px!important;box-sizing:border-box}
+html body .ep-dlg.ep-dlg-nwd label.ep-nwnewc:hover{border-color:rgba(0,0,0,.5)}
+html body .ep-dlg.ep-dlg-nwd label.ep-nwnewc.on{border:1px solid #033633;box-shadow:inset 0 0 0 1px #033633;background:rgba(0,105,92,.04)}
+html body .ep-dlg.ep-dlg-nwd label.ep-nwnewc:has(input[type=radio]:focus-visible){outline:2px solid #00897b;outline-offset:2px}
+html body .ep-dlg.ep-dlg-nwd .ep-dlg-foot label.ep-nwdopen{display:inline-flex;align-items:center;gap:8px;margin:0 12px 0 0!important;padding:0!important;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);cursor:pointer}
+@media (max-width:1100px){html body .ep-dlg.ep-dlg-nwd .ep-nwdt.ep-nwgal.ep-nwgal{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:760px){html body .ep-dlg.ep-dlg-nwd .ep-nwdt.ep-nwgal.ep-nwgal{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .ep-dlg-nwg .ep-nwg{grid-template-columns:minmax(0,1fr)!important}}
+/* -- pinning has no limit: the "n / 4" counter is gone -- */
+html body .tb-root .eph-pincount{display:none!important}
+/* -- header line keeps the label; description is a Details row -- */
+html body .tb-root .eph-hsub.eph-hsub-lb>.ds{display:none!important}
+html body .tb-root #egDrawer .epd-row.eph-descrow>.epd-v{display:flex;align-items:flex-start;gap:4px;min-width:0}
+html body .tb-root #egDrawer .epd-row.eph-descrow .eph-descv{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .tb-root #egDrawer .epd-row.eph-descrow .eph-descv.eph-hadd{color:rgba(0,0,0,.38)!important}
+html body .tb-root.tb-root.tb-root #egDrawer .epd-row.eph-descrow .eph-dpen:not(#_):not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center;justify-content:center;flex:none;opacity:0;margin:-2px -6px -2px auto!important}
+html body .tb-root.tb-root.tb-root #egDrawer .epd-row.eph-descrow:is(:hover,:focus-within) .eph-dpen:not(#_):not(#_):not(#_):not(#_){opacity:1}
+html body .tb-root #egDrawer .eph-descedit textarea.epd-in{width:100%;min-height:64px;padding:8px 12px;box-sizing:border-box;resize:vertical;font:400 14px/20px Roboto,sans-serif}
+/* -- value actions (show, copy) appear with the row hover, as the pencils do -- */
+@media (hover:hover){html body .tb-root.tb-root.tb-root #egDrawer .epd-row:not(:hover):not(:focus-within) .epd-v :is(.eph-ic,.eph-tokeye):not([aria-pressed="true"]):not(:has([data-copied])):not(#_):not(#_):not(#_):not(#_){opacity:0!important}}
+html body .tb-root #egDrawer .epd-row .epd-v :is(.eph-ic,.eph-tokeye){transition:opacity .12s}
+html body .tb-root #egDrawer .eph-descedit>.epd-row{align-items:flex-start!important}
+html body .tb-root #egDrawer .eph-descedit>.epd-row>.epd-k{padding-top:10px}
+/* step 2 cards: one layout for dashboards and "New dashboard" (overrides the older card rules) */
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdc.ep-nwdc:not(#_):not(#_):not(#_){display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;margin:0!important;border-radius:8px!important;overflow:hidden!important;position:relative!important;box-sizing:border-box!important;background:#fff!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdr.ep-nwdc:not(#_):not(#_):not(#_){border:1px solid rgba(0,0,0,.1)!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdr.ep-nwdc:not(#_):not(#_):not(#_):hover{border-color:rgba(0,0,0,.3)!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdr.ep-nwdc.on:not(#_):not(#_):not(#_){border-color:#033633!important;box-shadow:inset 0 0 0 1px #033633!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdc>.th.th:not(#_):not(#_):not(#_){flex:none!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:16/9!important;margin:0!important;border-radius:0!important;border:0!important;border-bottom:1px solid rgba(0,0,0,.06)!important;overflow:hidden!important;position:static!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdc>.n.n:not(#_):not(#_){display:block!important;height:auto!important;margin:0!important;padding:8px 12px 0!important;font:500 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:static!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwdc>.c.c:not(#_):not(#_){display:block!important;height:auto!important;margin:0!important;padding:0 12px 10px!important;font:400 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important;position:static!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwnewc.ep-nwdc:not(#_):not(#_):not(#_){border:1px dashed rgba(0,0,0,.3)!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwnewc.ep-nwdc.on:not(#_):not(#_):not(#_){border:1px solid #033633!important;box-shadow:inset 0 0 0 1px #033633!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwnewc>input[data-nwdnew]:not(#_):not(#_):not(#_){position:static!important;opacity:1!important;display:block!important;flex:none!important;width:auto!important;height:36px!important;margin:10px 12px 12px!important;padding:0 12px!important;pointer-events:auto!important;box-sizing:border-box!important;border:1px solid rgba(0,0,0,.24)!important;border-radius:4px!important;background:#fff!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwnewc>input[data-nwdnew]:focus{border-color:#00695c!important;box-shadow:inset 0 0 0 1px #00695c!important;outline:0!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwdt.ep-nwgal.ep-nwgal:not(#_):not(#_):not(#_){height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;grid-auto-rows:auto!important;grid-template-rows:none!important;align-content:start!important;border:0!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwgal>label.ep-nwnewc>.th.th:not(#_):not(#_):not(#_){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;background:#f5f7f7!important}
