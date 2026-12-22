@@ -5286,9 +5286,9 @@ window.addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!==" "
 
 /* Groups panel in the style of the AI assistant's chats rail (ai-assistant.component.scss: .ai-rail-head, .ai-nav, .ai-find, .ai-sect, .ai-row):
    no card — it sits on the page ground; title + collapse, "New group" row, search row, list rows. A/B: "Groups panel" in the designer panel. */
-if(!S.gnavDef){S.gnav="card";S.gnavDef=1;try{save()}catch(e){}}
+if(S.gnavDef!==2){S.gnav="ai";S.gnavDef=2;try{save()}catch(e){}} /* 22.12: AI rail is the default (set by Vlad) */
 pdAdd("gnav","Groups panel","Groups panel: the white card, or the AI assistant's chats rail",[["card","Card"],["ai","AI rail"]]);
-function gnavAI(){try{var on=S.gnav==="ai",rt=document.querySelector(".tb-root"),nav=document.getElementById("epGrpNav");if(rt&&rt.classList.contains("ep-gnai")!==on)rt.classList.toggle("ep-gnai",on);if(!nav)return;
+function gnavAI(){try{if(!S.gnav)S.gnav="ai";var on=S.gnav==="ai",rt=document.querySelector(".tb-root"),nav=document.getElementById("epGrpNav");if(rt&&rt.classList.contains("ep-gnai")!==on)rt.classList.toggle("ep-gnai",on);if(!nav)return;
   var head=nav.querySelector(".ep-gtitle"),add=nav.querySelector(".ep-tgadd"),col=nav.querySelector(".ep-gtcbtn");if(!head)return;var h2=head.querySelector(".ep-gnh");
   /* collapsed rail in the same style: expand, new group, search — icon buttons as the AI strip */
   var rail=nav.querySelector(".ep-gtcrail");if(rail){var ex=rail.querySelector(".ep-gnrx");
@@ -5316,9 +5316,9 @@ epStep(ownIcon);
 /* ===== 22.12 review (31) ===== */
 /* Alarms table › Details: the full alarm details (fields as rows, Assignee, Details, Activity with comments) — the short version had lost the comments */
 function alDetailsRow(fr,tr,ths,un,ac){var r=rec()||{},cell=function(n){var i=ths.indexOf(n);return i>=0&&tr.children[i]?tr.children[i]:null},tx=function(n){var c=cell(n);return c?c.textContent.trim():""},hx=function(n){var c=cell(n);return c?c.innerHTML:""};
-  ALDK=(r.n||"")+"|"+tx("Type")+"|"+tx("Created time");var d=ALDC[ALDK]=ALDC[ALDK]||{as:/^Unassigned$/.test(tx("Assignee"))?"":"Tenant Admin",cm:[],asc:false};
+  ALDK=(r.n||"")+"|"+tx("Type")+"|"+tx("Created time");var d=ALDC[ALDK]=ALDC[ALDK]||{as:/^Unassigned$/.test(tx("Assignee"))?"":"Tenant Admin",cm:aldSeed(ALDK,tx("Type"),tx("Status"),tx("Assignee")),asc:false};
   var row=function(l,v,cls){return '<div class="ep-ald-r'+(cls?" "+cls:"")+'"><span class="k">'+l+'</span><span class="v">'+v+'</span></div>'};
-  var body='<div class="ep-ald2">'+row("Originator",q(tx("Originator")||r.n||""))+row("Severity",hx("Severity"))+row("Created time",q(tx("Created time")))+row("Type",q(tx("Type")))+row("Status",q(tx("Status")))+
+  var body='<div class="ep-ald2">'+row("Originator",q(tx("Originator")||r.n||""))+row("Severity",(cell("Severity")&&cell("Severity").firstElementChild)?styClone(cell("Severity").firstElementChild):hx("Severity"))+row("Created time",q(tx("Created time")))+row("Type",q(tx("Type")))+row("Status",q(tx("Status")))+
     row("Assignee",'<select class="ep-ald-sel" data-aldas aria-label="Assignee">'+ALDUSERS.map(function(u){return '<option value="'+q(u[0])+'"'+(u[0]===d.as?" selected":"")+'>'+q(u[1])+'</option>'}).join("")+'</select>',"ctl")+
     '<details class="ep-ald-det"><summary>Details</summary><pre>{}</pre></details></div>'+
     '<div class="ep-alc"><div class="ep-alc-h"><span>Activity</span><span class="flex-1"></span><button type="button" class="ep-ib ep-ib-md" data-aldsort>'+mi("sort")+'</button></div>'+
@@ -5370,3 +5370,112 @@ function copiedClear(){COPIED=null;[].forEach.call(document.querySelectorAll("[d
 epStep(copiedApply);
 window.addEventListener("click",function(ev){try{var b=ev.target.closest&&ev.target.closest("button");if(!b||b.closest(".ep2-menu")||!copyIc(b))return;var ix=copyBtns().indexOf(b);if(ix<0)return;
   setTimeout(function(){clearTimeout(COPIED_T);copiedClear();COPIED={ix:ix};copiedApply();COPIED_T=setTimeout(copiedClear,1400)},0)}catch(e){}},true);
+
+
+/* ===== 22.12 review (34) ===== */
+/* label and description: inline edit in the line under the name — the same pattern as the name (pencil on hover or double click, ✓ / ✕, Enter / Esc) */
+var entDesc34=entDesc;entDesc=function(r){return r&&r.descSet?(r.desc||""):entDesc34(r)};
+var SEDIT=null,SPEN='<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-spen ep-ib" title="Edit label and description" aria-label="Edit label and description">'+mi("edit")+'</button>';
+function subHosts(){var o=[],a=document.querySelector("#egDrawer header .eph-hsub");if(a&&a.offsetParent)o.push(a);if(S.screen==="page"){var b=document.querySelector(".tb-main-toolbar .eph-hsub");if(b&&b.offsetParent)o.push(b)}return o}
+function subEdit(){try{if(!rec()||["device","asset"].indexOf(S.ent)<0)return;subHosts().forEach(function(h){if(h.classList.contains("eph-sediting")||h.querySelector(":scope>.eph-spen"))return;h.insertAdjacentHTML("beforeend",SPEN)})}catch(e){}}
+epStep(subEdit);
+function subFit(i){i.style.width=Math.max(i.value.length,i.placeholder.length,4)+1.5+"ch"}
+function subEditStart(h,which){var r=rec();if(!r||!h||h.classList.contains("eph-sediting"))return;if(SEDIT)subEditEnd(0);if(TEDIT)titleEditEnd(0);h=subHosts().filter(function(x){return x===h})[0]||subHosts()[0];if(!h)return;
+  SEDIT={h:h};h.classList.add("eph-sediting");
+  h.insertAdjacentHTML("afterbegin",'<span class="eph-sin"><input class="eph-sinput lb" data-sl value="'+q(r.lbl||"")+'" placeholder="Label" aria-label="Label" spellcheck="false" autocomplete="off"><input class="eph-sinput ds" data-sd value="'+q(entDesc(r)||"")+'" placeholder="Description" aria-label="Description" spellcheck="false" autocomplete="off"><button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib eph-tok1" data-ssave title="Save" aria-label="Save">'+mi("check")+'</button><button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib eph-tok1" data-scancel title="Cancel" aria-label="Cancel">'+mi("close")+'</button></span>');
+  var l=h.querySelector("[data-sl]"),d=h.querySelector("[data-sd]");subFit(l);var f=which==="ds"?d:l;f.focus();f.select()}
+function subEditEnd(ok){var t=SEDIT;if(!t)return;SEDIT=null;var w=t.h.querySelector(".eph-sin"),l=w&&w.querySelector("[data-sl]"),d=w&&w.querySelector("[data-sd]"),lv=l?l.value.trim():null,dv=d?d.value.trim():"";if(w)w.remove();t.h.classList.remove("eph-sediting");
+  if(ok&&lv!=null){var r=rec();if(r&&(lv!==(r.lbl||"")||dv!==(entDesc(r)||""))){r.lbl=lv;r.desc=dv;r.descSet=1;try{save()}catch(e){}dlgToast("Label and description saved")}}show()}
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var pen=t.closest(".eph-spen");if(pen){ev.preventDefault();ev.stopPropagation();subEditStart(pen.parentElement);return}
+  if(t.closest("[data-ssave]")){ev.preventDefault();ev.stopPropagation();subEditEnd(1);return}if(t.closest("[data-scancel]")){ev.preventDefault();ev.stopPropagation();subEditEnd(0);return}
+  if(SEDIT&&t.closest(".eph-sin")){ev.stopPropagation()}},true);
+window.addEventListener("dblclick",function(ev){var s=ev.target.closest&&ev.target.closest(".eph-hsub>.lb,.eph-hsub>.ds");if(s&&s.parentElement.querySelector(":scope>.eph-spen")){ev.preventDefault();subEditStart(s.parentElement,s.classList.contains("ds")?"ds":"lb")}},true);
+window.addEventListener("input",function(ev){var i=ev.target;if(i.classList&&i.classList.contains("eph-sinput")&&i.hasAttribute("data-sl"))subFit(i)},true);
+window.addEventListener("keydown",function(ev){if(!SEDIT||!ev.target.classList||!ev.target.classList.contains("eph-sinput"))return;if(ev.key==="Enter"){ev.preventDefault();ev.stopPropagation();subEditEnd(1)}else if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();subEditEnd(0)}},true);
+
+/* ---- alarm details: severity chip as in the table; demo comments; system comments as on the platform ---- */
+function styClone(src){var c=src.cloneNode(true),A=[src].concat([].slice.call(src.querySelectorAll("*"))),B=[c].concat([].slice.call(c.querySelectorAll("*"))),P=["display","align-items","gap","font","letter-spacing","color","background-color","padding","margin","border-radius","height","line-height","vertical-align","white-space","fill","stroke","stroke-width","stroke-dasharray","stroke-linejoin","box-sizing"];
+  A.forEach(function(e,i){var cs=getComputedStyle(e),t="";P.forEach(function(p){t+=p+":"+cs.getPropertyValue(p)+" !important;"});B[i].setAttribute("style",t.replace(/"/g,"'"))});return c.outerHTML}
+/* platform texts (locale en_US, alarm.activity): "Alarm was acknowledged by user …", "Alarm was cleared by user …", "Alarm was assigned by user … to user …" */
+var ALDNOTE={"High CO2":[["Tenant Admin","2 hours ago","Checked on site: the reading matches the handheld meter."],["Tenant Admin","1 hour ago","Ventilation was off after maintenance. Switched it back on, watching the trend."]],
+  "Device inactive":[["Tenant Admin","1 day ago","Power outage on the floor. The device came back online on its own."]],
+  "High temperature":[["Tenant Admin","3 hours ago","Window was open during cleaning, the spike is expected."]],
+  "Low battery":[["Tenant Admin","2 days ago","Battery replacement is planned for the next visit."]]};
+var ALDGEN=[[],[["Tenant Admin","5 hours ago","Looking into it."]],[["Tenant Admin","1 day ago","Created a ticket for the facility team."],["Tenant Admin","20 hours ago","Ticket is closed, the threshold stays as it is."]],[]];
+function aldSeed(key,type,status,assignee){var h=0,i;for(i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;var out=[],u=(ALDNOTE[type]&&h%3!==0)?ALDNOTE[type]:ALDGEN[h%ALDGEN.length];
+  if(assignee&&!/^Unassigned$/.test(assignee))out.push({sys:1,t:"2 days ago",m:"Alarm was assigned by user Tenant Admin to user "+assignee});
+  u.forEach(function(c){out.push({a:c[0],t:c[1],m:c[2]})});
+  if(/\bAcknowledged/.test(status))out.push({sys:1,t:"40 min ago",m:"Alarm was acknowledged by user Tenant Admin"});
+  if(/Cleared/.test(status)&&h%2===0)out.push({sys:1,t:"25 min ago",m:"Alarm was cleared by user Tenant Admin"});return out}
+aldListH=function(){var d=ALDC[ALDK]||{cm:[]},l=d.cm.slice();if(!d.asc)l.reverse();
+  return l.length?l.map(function(c){return c.sys?'<div class="ep-alc-i ep-alc-sys"><span class="ep-alc-t">'+q(c.m)+'</span><span class="ep-alc-ago">'+q(c.t)+'</span></div>':'<div class="ep-alc-i"><span class="ep-alc-av">'+aldInit(c.a)+'</span><div class="ep-alc-b"><div class="ep-alc-m"><b>'+q(c.a)+'</b><span>'+q(c.t)+'</span></div><div class="ep-alc-t">'+q(c.m)+'</div></div></div>'}).join(""):'<div class="ep-alc-e">No comments yet</div>'};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.ep-dlg-aldrow [data-dlg="aldack"],.ep-dlg-aldrow [data-dlg="aldclr"]');if(!b)return;var d=ALDC[ALDK];if(d)d.cm.push({sys:1,t:"Just now",m:b.getAttribute("data-dlg")==="aldack"?"Alarm was acknowledged by user Tenant Admin":"Alarm was cleared by user Tenant Admin"})},true);
+
+/* ---- New widget, step 1: a gallery of widgets (schematic cards, grouped by bundle) on the left, the preview across the height on the right ---- */
+function wKind(n){if(/Alarms? table/i.test(n))return "atable";if(/table/i.test(n))return "table";if(/Value and chart/i.test(n))return "vchart";if(/Range chart/.test(n))return "range";if(/Time series chart|Line chart|chart statistics/i.test(n))return "line";
+  if(/Point chart/.test(n))return "point";if(/State chart/.test(n))return "state";if(/Bar chart/.test(n))return "bars";if(/^Bars$/.test(n))return "hbars";if(/Horizontal doughnut/.test(n))return "hdonut";if(/Doughnut/.test(n))return "donut";if(/Pie/.test(n))return "pie";
+  if(/Polar/.test(n))return "polar";if(/Radar/.test(n))return "radar";if(/thermometer/i.test(n))return "thermo";if(/Compass/.test(n))return "compass";if(/radial|Speed gauge|speedometer/i.test(n))return "radial";if(/vertical bar/i.test(n))return "vbar";
+  if(/horizontal bar|LCD bar/i.test(n))return "hbar";if(/gauge/i.test(n))return "arc";if(/tank/i.test(n))return "tank";if(/Battery/.test(n))return "battery";if(/Signal/.test(n))return "signal";if(/Progress/.test(n))return "progress";if(/QR/.test(n))return "qr";
+  if(/HTML|Markdown/.test(n))return "code";if(/count/i.test(n))return "count";if(/map/i.test(n))return "map";if(/button/i.test(n))return "button";if(/hierarchy/i.test(n))return "tree";if(/Label widget/.test(n))return "label";if(/GPIO/.test(n))return "gpio";
+  if(/Update|input|camera/i.test(n))return "form";if(/card|value/i.test(n))return "value";return "panel"}
+function wThumb(n){var k=wKind(n),A="#00695c",L="#b7d6d1",G="#d5dbda",M="#8c9997",o="",ax='<path d="M10 8v38h78" fill="none" stroke="'+G+'" stroke-width="1.5"/>',
+  sec=function(cx,cy,r,a0,a1,f){var p=function(a){a=(a-90)*Math.PI/180;return (cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1)};return '<path d="M'+cx+" "+cy+"L"+p(a0)+"A"+r+" "+r+" 0 "+(a1-a0>180?1:0)+" 1 "+p(a1)+'Z" fill="'+f+'"/>'},
+  ring=function(cx,cy,r,w,len,tot,rot,c){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+len+" "+tot+'" transform="rotate('+rot+" "+cx+" "+cy+')" stroke-linecap="butt"/>'};
+  if(k==="table"||k==="atable"){o='<rect x="10" y="9" width="76" height="6" rx="2" fill="'+G+'"/>'+[21,31,41].map(function(y,i){return (k==="atable"?'<circle cx="14" cy="'+(y+2)+'" r="2.5" fill="'+["#D12730","#F35E09","#B47604"][i]+'"/>':"")+'<rect x="'+(k==="atable"?22:10)+'" y="'+y+'" width="'+(k==="atable"?28:30)+'" height="4" rx="2" fill="'+M+'" opacity=".6"/><rect x="58" y="'+y+'" width="'+[22,16,26][i]+'" height="4" rx="2" fill="'+L+'"/>'}).join("")}
+  else if(k==="line")o=ax+'<polyline points="14,40 26,30 38,34 50,20 62,26 74,14 84,18" fill="none" stroke="'+A+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  else if(k==="range")o=ax+'<rect x="11" y="10" width="76" height="10" fill="#F35E09" opacity=".14"/><rect x="11" y="32" width="76" height="13" fill="'+A+'" opacity=".12"/><polyline points="14,38 26,30 38,34 50,22 62,26 74,14 84,18" fill="none" stroke="'+A+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  else if(k==="point")o=ax+[[18,36],[28,28],[36,34],[46,22],[56,27],[66,16],[78,20],[70,32]].map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.6" fill="'+A+'"/>'}).join("");
+  else if(k==="state")o=ax+'<path d="M14 38h14V18h18v20h14V18h24" fill="none" stroke="'+A+'" stroke-width="2" stroke-linejoin="round"/>';
+  else if(k==="bars")o=ax+[[16,22],[30,12],[44,28],[58,18],[72,32]].map(function(p,i){return '<rect x="'+p[0]+'" y="'+(45-p[1])+'" width="9" height="'+p[1]+'" rx="1.5" fill="'+(i%2?L:A)+'"/>'}).join("");
+  else if(k==="hbars")o=[[10,60],[21,40],[32,70],[43,28]].map(function(p,i){return '<rect x="12" y="'+p[0]+'" width="'+p[1]+'" height="7" rx="2" fill="'+(i%2?L:A)+'"/>'}).join("");
+  else if(k==="pie")o='<circle cx="48" cy="28" r="20" fill="'+L+'"/>'+sec(48,28,20,0,130,A)+sec(48,28,20,130,200,M);
+  else if(k==="donut")o=ring(48,28,16,8,101,101,-90,L)+ring(48,28,16,8,40,101,-90,A);
+  else if(k==="hdonut")o=ring(30,28,15,7,95,95,-90,L)+ring(30,28,15,7,36,95,-90,A)+[18,27,36].map(function(y,i){return '<rect x="56" y="'+y+'" width="5" height="5" rx="1" fill="'+[A,L,M][i]+'"/><rect x="64" y="'+(y+1)+'" width="'+[22,16,20][i]+'" height="3" rx="1.5" fill="'+G+'"/>'}).join("");
+  else if(k==="polar")o=sec(48,28,22,0,90,A)+sec(48,28,15,90,180,L)+sec(48,28,19,180,270,M)+sec(48,28,11,270,360,L);
+  else if(k==="radar")o='<polygon points="48,6 69,21 61,46 35,46 27,21" fill="none" stroke="'+G+'" stroke-width="1.5"/><polygon points="48,14 62,24 55,40 39,36 34,23" fill="'+A+'" fill-opacity=".25" stroke="'+A+'" stroke-width="1.5" stroke-linejoin="round"/>';
+  else if(k==="thermo")o='<rect x="43" y="5" width="10" height="34" rx="5" fill="none" stroke="'+M+'" stroke-width="1.5"/><rect x="46" y="20" width="4" height="20" fill="'+A+'"/><circle cx="48" cy="44" r="7" fill="'+A+'"/>'+[12,19,26].map(function(y){return '<path d="M58 '+y+'h6" stroke="'+G+'" stroke-width="1.5"/>'}).join("");
+  else if(k==="compass")o='<circle cx="48" cy="28" r="20" fill="none" stroke="'+G+'" stroke-width="2"/><polygon points="48,12 53,28 48,28 43,28" fill="'+A+'"/><polygon points="48,44 53,28 43,28" fill="'+M+'" opacity=".6"/>';
+  else if(k==="radial")o=ring(48,30,19,5,89.5,119.4,135,G)+ring(48,30,19,5,52,119.4,135,A)+'<path d="M48 30L60 20" stroke="'+M+'" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="30" r="3" fill="'+M+'"/>';
+  else if(k==="arc")o='<path d="M24 42A24 24 0 0 1 72 42" fill="none" stroke="'+G+'" stroke-width="8" stroke-linecap="round"/><path d="M24 42A24 24 0 0 1 58 20.2" fill="none" stroke="'+A+'" stroke-width="8" stroke-linecap="round"/><rect x="39" y="38" width="18" height="6" rx="2" fill="'+M+'" opacity=".6"/>';
+  else if(k==="vbar")o=[0,1,2,3,4,5].map(function(i){return '<rect x="38" y="'+(8+i*7)+'" width="20" height="5" rx="1.5" fill="'+(i<2?G:A)+'"/>'}).join("");
+  else if(k==="hbar")o=[0,1,2,3,4,5,6,7].map(function(i){return '<rect x="'+(14+i*9)+'" y="20" width="6" height="18" rx="1.5" fill="'+(i>5?G:A)+'"/>'}).join("");
+  else if(k==="tank")o='<rect x="30" y="7" width="36" height="42" rx="8" fill="none" stroke="'+M+'" stroke-width="1.5"/><path d="M31.5 28q8.5-5 16.5 0t16.5 0V41a6.5 6.5 0 0 1-6.5 6.5H38A6.5 6.5 0 0 1 31.5 41Z" fill="'+A+'" opacity=".75"/>';
+  else if(k==="battery")o='<rect x="24" y="16" width="44" height="24" rx="4" fill="none" stroke="'+M+'" stroke-width="1.5"/><rect x="69.5" y="23" width="4" height="10" rx="1.5" fill="'+M+'"/>'+[0,1,2].map(function(i){return '<rect x="'+(28+i*9)+'" y="20" width="7" height="16" rx="1.5" fill="'+A+'"/>'}).join("");
+  else if(k==="signal")o=[0,1,2,3].map(function(i){return '<rect x="'+(28+i*11)+'" y="'+(38-i*8)+'" width="7" height="'+(8+i*8)+'" rx="1.5" fill="'+(i<3?A:G)+'"/>'}).join("");
+  else if(k==="progress")o='<rect x="12" y="16" width="30" height="4" rx="2" fill="'+M+'" opacity=".6"/><rect x="12" y="28" width="72" height="8" rx="4" fill="'+G+'"/><rect x="12" y="28" width="46" height="8" rx="4" fill="'+A+'"/>';
+  else if(k==="qr"){var Q="1110111,1010101,1110111,0001000,1011101,0100010,1110101".split(",");o=Q.map(function(r,y){return r.split("").map(function(c,x){return c==="1"?'<rect x="'+(30+x*5.2).toFixed(1)+'" y="'+(10+y*5.2).toFixed(1)+'" width="4.2" height="4.2" fill="'+(x<3&&y<3?A:M)+'"/>':""}).join("")}).join("")}
+  else if(k==="code")o='<path d="M36 18L26 28l10 10M60 18l10 10-10 10M52 14L44 42" fill="none" stroke="'+A+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  else if(k==="count")o='<circle cx="26" cy="28" r="10" fill="'+L+'"/><rect x="42" y="18" width="26" height="12" rx="3" fill="'+A+'"/><rect x="42" y="35" width="36" height="4" rx="2" fill="'+G+'"/>';
+  else if(k==="map")o='<path d="M12 14l22-6 28 6 22-6v34l-22 6-28-6-22 6Z" fill="none" stroke="'+G+'" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 40q14-16 24-8t18-10" fill="none" stroke="'+M+'" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M64 10a7 7 0 0 1 7 7c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 7-7Z" fill="'+A+'"/><circle cx="64" cy="17" r="2.4" fill="#fff"/>';
+  else if(k==="button")o=/Two/.test(n)?'<rect x="14" y="18" width="33" height="20" rx="5" fill="'+A+'"/><rect x="49" y="18" width="33" height="20" rx="5" fill="none" stroke="'+M+'" stroke-width="1.5"/><rect x="22" y="26" width="17" height="4" rx="2" fill="#fff"/><rect x="57" y="26" width="17" height="4" rx="2" fill="'+M+'" opacity=".6"/>':'<rect x="20" y="17" width="56" height="22" rx="6" fill="'+A+'"/><rect x="34" y="26" width="28" height="4" rx="2" fill="#fff"/>';
+  else if(k==="tree")o='<path d="M20 14v28M20 22h12M20 34h12M38 34v10M38 44h10" fill="none" stroke="'+G+'" stroke-width="1.5"/><rect x="14" y="8" width="26" height="6" rx="2" fill="'+A+'"/><rect x="32" y="19" width="30" height="6" rx="2" fill="'+L+'"/><rect x="32" y="31" width="24" height="6" rx="2" fill="'+L+'"/><rect x="48" y="41" width="28" height="6" rx="2" fill="'+G+'"/>';
+  else if(k==="label")o='<rect x="14" y="14" width="44" height="6" rx="3" fill="'+A+'"/><rect x="14" y="26" width="68" height="4" rx="2" fill="'+G+'"/><rect x="14" y="36" width="52" height="4" rx="2" fill="'+G+'"/>';
+  else if(k==="gpio")o=[0,1].map(function(y){return [0,1,2,3,4,5,6].map(function(x){return '<circle cx="'+(18+x*10)+'" cy="'+(22+y*12)+'" r="3.4" fill="'+((x+y*3)%4===0?A:(x+y)%3===0?L:G)+'"/>'}).join("")}).join("");
+  else if(k==="form")o='<rect x="12" y="9" width="72" height="11" rx="3" fill="none" stroke="'+M+'" stroke-width="1.5"/><rect x="12" y="24" width="72" height="11" rx="3" fill="none" stroke="'+G+'" stroke-width="1.5"/><rect x="58" y="39" width="26" height="9" rx="3" fill="'+A+'"/>';
+  else if(k==="value")o='<rect x="14" y="12" width="28" height="4" rx="2" fill="'+M+'" opacity=".6"/><rect x="14" y="22" width="40" height="14" rx="3" fill="'+A+'"/><rect x="58" y="28" width="12" height="8" rx="2" fill="'+L+'"/><rect x="14" y="42" width="34" height="3" rx="1.5" fill="'+G+'"/>';
+  else if(k==="vchart")o='<rect x="12" y="12" width="24" height="4" rx="2" fill="'+M+'" opacity=".6"/><rect x="12" y="24" width="30" height="13" rx="3" fill="'+A+'"/><polyline points="50,36 58,28 64,32 72,20 78,24 86,16" fill="none" stroke="'+A+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  else o='<rect x="12" y="8" width="72" height="40" rx="5" fill="none" stroke="'+G+'" stroke-width="1.5"/><rect x="18" y="14" width="30" height="5" rx="2.5" fill="'+A+'"/><rect x="18" y="26" width="60" height="4" rx="2" fill="'+G+'"/><rect x="18" y="35" width="44" height="4" rx="2" fill="'+G+'"/>';
+  return '<svg class="ep-wth" viewBox="0 0 96 56" aria-hidden="true" focusable="false">'+o+'</svg>'}
+var NWREAL=/^(Value and chart card|Time series chart|Line chart|Point chart|Range chart|State chart|Bar chart|Bar chart with labels|Bars|Time series table|Pie|Doughnut|Horizontal doughnut|Polar area|Radar)$/;
+function nwgCur(){var L=WMW[S.wbundle]||[];return L[Math.max(0,Math.min(L.length-1,(S.wm&&S.wm.i)||0))]||""}
+function nwgPvH(){var keys=(S.wm&&S.wm.keys)||[],w=nwgCur();if(!keys.length)return '<div class="ep-nwnone">Add at least one key to see the widget</div>';if(!w)return '<div class="ep-nwnone">Pick a widget</div>';var real=NWREAL.test(w);
+  return '<div class="ep-wmcard"><div class="ep-wmct"><span>'+q(w)+'</span>'+(WMTS[w]?'<small>'+mi("schedule")+'Realtime - last 1 hour</small>':'')+'</div><div class="ep-wmpv'+(real?'':' ep-nwgsch')+'">'+(real?wmPreview(w,keys,rec()):wThumb(w)+'<div class="ep-nwgkeys">'+keys.map(q).join(" · ")+'</div>')+'</div></div>'+(real?'':'<div class="ep-nwgnote">Schematic preview</div>')}
+function nwgGalH(){var order=["Tables","Charts","Cards"].concat(WMB.filter(function(b){return ["Tables","Charts","Cards"].indexOf(b)<0})),cur=S.wbundle,ci=(S.wm&&S.wm.i)||0;
+  return order.filter(function(b){return (WMW[b]||[]).length}).map(function(b){return '<div class="ep-nwgg" data-b="'+q(b)+'"><div class="ep-nwgc">'+q(b)+'</div><div class="ep-nwggrid" role="radiogroup" aria-label="'+q(b)+'">'+WMW[b].map(function(w,j){return '<label class="ep-nwgw" title="'+q(w)+'"><input type="radio" name="nwgw" value="'+q(b)+"|"+j+'"'+(b===cur&&j===ci?" checked":"")+'><span class="th">'+wThumb(w)+'</span><span class="n">'+q(w)+'</span></label>'}).join("")+'</div></div>'}).join("")+'<div class="ep-nwgnone" hidden>No widgets found</div>'}
+function nwgFilter(){var d=GD.nw,sc=document.querySelector(".ep-dlg-nwg .ep-nwgsc");if(!d||!sc)return;var t=(d.gq||"").trim().toLowerCase(),any=0;
+  [].forEach.call(sc.querySelectorAll(".ep-nwgg"),function(g){var n=0,gb=g.getAttribute("data-b").toLowerCase().indexOf(t)>=0;[].forEach.call(g.querySelectorAll(".ep-nwgw"),function(c){var ok=!t||gb||c.title.toLowerCase().indexOf(t)>=0;c.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});
+  var e=sc.querySelector(".ep-nwgnone");if(e)e.hidden=!!any}
+var dlgNW34=dlgNW;dlgNW=function(){var d=GD.nw;if(!d||!S.wm||d.step!==1)return dlgNW34.apply(this,arguments);
+  WMW=d.kind==="a"?WMW_A:WMW_T;if(!S.wbundle||!(WMW[S.wbundle]||[]).length)S.wbundle="Tables";
+  var keys=S.wm.keys||[],w=nwgCur(),lab=d.kind==="a"?"Attributes":"Telemetry keys",first=!document.querySelector(".ep-dlg-nwg");
+  var chips=keys.map(function(k){return '<span class="ep-nwchip">'+q(k)+'<button type="button" data-nwrm="'+q(k)+'" title="Remove '+q(k)+'" aria-label="Remove '+q(k)+'">'+mi("close")+'</button></span>'}).join("");
+  var body='<div class="ep-nwg"><div class="ep-nwgl"><div class="ep-nwgsec"><label class="ep-nwgk" for="ep-nwin">'+lab+'</label><div class="ep-nwci">'+chips+'<input id="ep-nwin" class="ep-nwin" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ep-nwac" placeholder="'+(keys.length?"Add key":"Type to find a key")+'" data-ph="2"></div></div>'+
+    '<div class="ep-nwghd"><span class="ep-nwgk">Widget</span><label class="ep-nwgs">'+mi("search")+'<input type="text" data-nwgq placeholder="Search widgets" aria-label="Search widgets" autocomplete="off" spellcheck="false" value="'+q(d.gq||"")+'"></label></div>'+
+    '<div class="ep-nwgsc">'+nwgGalH()+'</div></div><div class="ep-nwgr"><div class="ep-nwgk">Preview</div><div class="ep-nwgpv" aria-live="polite">'+nwgPvH()+'</div></div></div>';
+  nwAcClose();dlgOpen("New widget",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Next","nwnext",1,!(keys.length&&w)),"ep-dlg-nw ep-dlg-nw2 ep-dlg-nwg");
+  nwgFilter();var sc=document.querySelector(".ep-dlg-nwg .ep-nwgsc");if(sc){if(first||d.gsc==null){var on=sc.querySelector("input:checked");if(on){var c=on.closest(".ep-nwgw");sc.scrollTop=Math.max(0,c.offsetTop-sc.offsetTop-40)}}else sc.scrollTop=d.gsc;
+    sc.addEventListener("scroll",function(){if(GD.nw)GD.nw.gsc=sc.scrollTop},{passive:true})}
+  if(NWFOC){var f1=document.querySelector(".ep-dlg-nw .ep-nwin");NWFOC=0;if(f1)try{f1.focus()}catch(e){}}};
+window.addEventListener("change",function(ev){var t=ev.target;if(!t.matches||!t.matches('.ep-dlg-nwg input[name="nwgw"]')||!S.wm)return;var v=t.value,i=v.lastIndexOf("|");S.wbundle=v.slice(0,i);S.wm.i=+v.slice(i+1);try{save()}catch(e){}
+  var pv=document.querySelector(".ep-dlg-nwg .ep-nwgpv");if(pv)pv.innerHTML=nwgPvH();var nx=document.querySelector('.ep-dlg-nwg [data-dlg="nwnext"]');if(nx)nx.disabled=!((S.wm.keys||[]).length&&nwgCur())},true);
+window.addEventListener("input",function(ev){var t=ev.target;if(!t.matches||!t.matches(".ep-dlg-nwg [data-nwgq]")||!GD.nw)return;GD.nw.gq=t.value;nwgFilter()},true);
