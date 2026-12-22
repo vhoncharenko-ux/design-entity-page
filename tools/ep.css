@@ -5984,7 +5984,7 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-rth:not(#_):not(#
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-sech.eph-ovth:not(#_):not(#_){min-height:56px!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box!important}
 
 /* ===== 22.12 review (23) ===== */
-:root{--ep-btn-r:2px}
+:root{--ep-btn-r:6px;--ep-btn-r-sm:4px}
 /* round switchers are back (the segmented control stays only where it was asked: OS / protocol, second-level tabs) */
 html body .tb-root.tb-root.tb-root #epGrpNav .tb-toggle-header.ep-tpvt,html body .ep-dlg .ep-tgl.ep-tgl{display:inline-flex!important;align-items:center!important;width:auto!important;height:32px!important;min-height:32px!important;padding:3px!important;gap:0!important;border:0!important;border-radius:999px!important;background:rgba(0,0,0,.06)!important;box-sizing:border-box!important;box-shadow:none!important;overflow:visible!important}
 html body .tb-root.tb-root.tb-root #epGrpNav .tb-toggle-header.ep-tpvt .tb-toggle,html body .ep-dlg .ep-tgl.ep-tgl>button{display:inline-flex!important;align-items:center!important;justify-content:center;flex:0 0 auto!important;height:26px!important;min-height:26px!important;line-height:16px!important;padding:0 12px!important;margin:0!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font:500 12px/16px Roboto,sans-serif!important;letter-spacing:0!important;color:rgba(0,0,0,.76)!important;cursor:pointer}
@@ -6003,7 +6003,7 @@ html body .tb-root :is(#egDrawer,#epPage) .eph-qacts:not(:has(*)){display:none!i
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .epd-row.eph-enote{margin-top:0!important;padding-top:2px!important;background:rgba(0,105,92,.06)!important}
 /* facts strip: an empty value ("No active alarms", "—") is quieter */
 html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-facts .eph-fchip.eph-fhd{color:rgba(0,0,0,.38)!important}
-/* every button: 2px corners (text, filled, icon buttons; not chips, tabs, switchers, menu items, the AI assistant) */
+/* every button: corners 2px smaller than before — 8 → 6, the small 24–28px ones 6 → 4 (not chips, tabs, switchers, menu items, the AI assistant) */
 html body :is(.tb-root,.ep-dlg,.ep-fltp) :is(button,a.mdc-button,.mdc-button,.mdc-icon-button,.ep-ib,.eph-copyid,.eg-tdbtn,.eph-rtadd,.epe-btn):not(.tb-toggle):not(.ep-alfc):not(.ep-ocard):not([data-dlgset]):not(.k-seg>button):not(.ep-gnx):not(.ep-mselo):not(.ep-aibtn):not(.ep-gtccur):not(.tb-sidenav-toggle):not(.tb-user-menu):not([role=tab]):not([data-mi]):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-radius:var(--ep-btn-r)!important}
 html body :is(.tb-root,.ep-dlg,.ep-fltp) :is(button,.mdc-button,.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-mdc-button-touch-target,.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mdc-button__ripple){border-radius:var(--ep-btn-r)!important}
 html body .ep-dlg .ep-tgl.ep-tgl{width:fit-content!important;max-width:100%!important;align-self:flex-start!important;flex:none!important}
@@ -6089,3 +6089,7 @@ html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2>.epd-sec>.eph-dsub:first-child,html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2>.eph-dsub:first-child{margin-top:0!important}
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2>.epd-sec:first-child{margin-top:0!important;padding-top:0!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-mq .eph-cnv>.eph-tok{margin-left:-2px!important}
+
+/* ===== 22.12 review (26): button corners are 2px smaller than they were (8 → 6, small row buttons 6 → 4), not 2px flat ===== */
+html body :is(.tb-root,.ep-dlg,.ep-fltp) :is(.ep-ib:not(.ep-ib-md):not(.ep-sqbtn):not(.ep-dlg-x),.eph-ic,.epx-ib,.eph-fpen,.eph-star,.eph-gwbtn):not(.ep-gnx):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-radius:var(--ep-btn-r-sm)!important}
+html body :is(.tb-root,.ep-dlg,.ep-fltp) :is(.ep-ib:not(.ep-ib-md):not(.ep-sqbtn):not(.ep-dlg-x),.eph-ic,.epx-ib,.eph-fpen,.eph-star):not(.ep-gnx):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-mdc-button-touch-target,.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mdc-button__ripple){border-radius:var(--ep-btn-r-sm)!important}
