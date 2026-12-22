@@ -5646,3 +5646,6 @@ var dlgOpen40=dlgOpen;dlgOpen=function(title,body,foot,cls){var x=dlgOpen40.appl
   if(document.body)show1();else document.addEventListener("DOMContentLoaded",show1);
   window.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epStale [data-stale]");if(!t)return;ev.preventDefault();ev.stopPropagation();
     if(t.getAttribute("data-stale")==="reset"){try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}S.build=EP_BUILD;try{save()}catch(e){}var b=document.getElementById("epStale");if(b)b.remove()},true)}catch(e){}})();
+
+/* build label in the corner: which version of the prototype is on the screen */
+(function(){try{var add=function(){if(document.getElementById("epVer"))return;var v=document.createElement("div");v.id="epVer";v.title="Prototype build";v.textContent="Build "+EP_BUILD+(typeof EP_BUILT!=="undefined"?" · "+EP_BUILT:"");document.body.appendChild(v)};if(document.body)add();else document.addEventListener("DOMContentLoaded",add)}catch(e){}})();
