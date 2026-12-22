@@ -6114,3 +6114,5 @@ html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-sqbt
 html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-gtccur{margin-top:6px!important;border-radius:8px!important;color:rgba(0,0,0,.6)!important;font:500 13.5px/20px Roboto,sans-serif!important}
 html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-gtccur:hover{background:rgba(0,0,0,.045)!important}
 html body .tb-root.tb-root.tb-root.ep-gnai.ep-gtc #epGrpNav .ep-gtcrail .ep-gtccur .mat-icon{color:rgba(0,0,0,.6)!important}
+/* AI rail: the filter lines up with the rows above and below (no side padding of its own) */
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) #epGrpNav .ep-ttools{padding:8px 4px 8px 0!important}
