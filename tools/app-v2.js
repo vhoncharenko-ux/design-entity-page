@@ -1953,7 +1953,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   var R=window.__tblRow,known=["Show on widget","Edit value","Copy key","Copy value","Delete time series","Delete attribute"];if(!R||known.indexOf(lab)<0)return;ev.stopPropagation();ev.preventDefault();closeMenu();
   if(lab==="Show on widget"){dlgKChart(R.k);return}
   if(lab==="Copy key"){dlgToast("Key copied: "+R.k);return}
-  if(lab==="Copy value"){var td=R.row&&R.row.children[3];dlgToast("Value copied: "+(td?(td.dataset.raw||td.childNodes[0].textContent):""));return}
+  if(lab==="Copy value"){var td=R.row&&tdN(R.row,3);dlgToast("Value copied: "+(td?(td.dataset.raw||td.childNodes[0].textContent):""));return}
   if(/^Delete/.test(lab)){dlgOpen(lab+"?",'<div>Delete <b>'+R.k+'</b>'+(R.kind==="a"?"":" and all its history")+'? This cannot be undone.</div>',dlgBtn("Cancel","close")+dlgBtn("Delete","close",true),"ep-dlg-small");return}
   if(lab==="Edit value"){kvEditOpen(R)}},true);
 /* 09.12 review: "Show on widget" works as in the platform (attribute-table "widget mode"): first pick a widgets bundle, then flip through
@@ -3713,8 +3713,8 @@ function awDevOpen(){var def=awProfList().filter(function(r){return r.def})[0],o
 function awDevKeys(step){var f=AW.f;if(step===0)return ["name","label"];if(awIsLw())return ["ep"];return f.cred==="token"?["token"]:f.cred==="x509"?["pem"]:[]}
 function awDevCheck(step){var ok=awCheckKeys(awDevKeys(step));if(step===1&&!awIsLw()&&AW.f.cred==="mqtt"){if(!AW.f.cid.trim()&&!AW.f.user.trim()){AW.err.mqtt=1;ok=false}else delete AW.err.mqtt}return ok}
 function awChips(){var f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(function(g){return g[0]}).filter(function(g){return f.groups.indexOf(g)<0});
-  return '<div class="ep-awf"><label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+f.groups.map(function(g,i){return '<span class="ep-chip">'+awEsc(g)+'<button type="button" class="ep-awchx" data-awchip="'+i+'" aria-label="Remove '+awEsc(g)+'">'+mi("cancel")+'</button></span>'}).join("")+
-    '<input data-awgrp list="epAwGrp" placeholder="Entity group list" autocomplete="off" aria-label="Groups"></span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
+  return '<div class="ep-awf"><label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+f.groups.map(function(g,i){return '<span class="ep-chip">'+awEsc(g)+'<button type="button" class="ep-awchx" data-awchip="'+i+'" aria-label="Remove '+awEsc(g)+'">'+mi("close")+'</button></span>'}).join("")+
+    '<input data-awgrp placeholder="Entity group list" autocomplete="off" aria-label="Groups" role="combobox" aria-haspopup="listbox">'+mi("arrow_drop_down")+'</span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
 function awDev(){var f=AW.f,lw=awIsLw(),h="";
   if(AW.step===0)h=awF("name","Name*")+awF("label","Label")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+
     '<div class="ep-awtrow"><span class="l" id="awGwL">Is gateway</span>'+'<label class="ep-awcb ep-awcb-in"><input type="checkbox" data-awc="gw" aria-labelledby="awGwL"'+(f.gw?" checked":"")+'></label>'+'</div>'+
@@ -4371,7 +4371,7 @@ function dlgKV(focus){var d=GD.kv;if(!d)return;var row=function(k,v,cls){return 
   dlgOpen(d.mode==="add"?(d.kind==="t"?"Add telemetry":"Add "+String(d.scope||"Server").toLowerCase()+" attribute"):"Edit value",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn(d.mode==="add"?"Add":"Update","kvgo",1,!kvValid(d)||(d.mode==="edit"&&!d.dirty)),"ep-dlg-gadd ep-dlg-gform ep-dlg-kv"+(d.full&&d.type==="JSON"?" ep-dlg-kvfull":""));
   var f=$(focus==="val"||d.mode!=="add"?'.ep-dlg-kv [data-kv="val"],.ep-dlg-kv input[name="kvb"]:checked':'.ep-dlg-kv [data-kv="key"]');if(f)try{f.focus();if(f.select&&f.type!=="number"&&f.type!=="checkbox")f.select()}catch(e){}}
 function kvAddOpen(kind){GD.kv={mode:"add",kind:kind,scope:kind==="a"?(S.ascope||"Server"):"",key:"",type:"String",val:"",open:1};dlgKV()}
-function kvEditOpen(R){var td=R.row&&R.row.children[3],v=td?(td.dataset.raw||(td.childNodes[0]?td.childNodes[0].textContent:"")):"";v=String(v).trim();var t=kvGuess(v);
+function kvEditOpen(R){var td=R.row&&tdN(R.row,3),v=td?(td.dataset.raw||(td.childNodes[0]?td.childNodes[0].textContent:"")):"";v=String(v).trim();var t=kvGuess(v);
   GD.kv={mode:"edit",kind:R.kind==="a"?"a":"t",scope:R.kind==="a"?(S.ascope||"Server"):"",key:R.k,type:t,val:t==="Boolean"?v.toLowerCase():v,open:1};dlgKV()}
 function kvSync(){var d=GD.kv;if(!d)return;var b=$('.ep-dlg-kv [data-dlg="kvgo"]');if(b)b.disabled=!kvValid(d)||(d.mode==="edit"&&!d.dirty);
   var ke=$('.ep-dlg-kv [data-kv="key"]'),ve=$('.ep-dlg-kv [data-kv="val"]');if(ke){var e1=ke.closest(".v").querySelector(".ep-kverr"),m1=d.tk?kvKeyErr(d):"";if(e1)e1.textContent=m1;ke.classList.toggle("err",!!m1)}
@@ -4402,10 +4402,10 @@ function kxApply(){try{$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(f
     var sc=kind==="a"?(S.ascope||"Server"):"";if(ba){var hide=sc==="Client";if((ba.style.display==="none")!==hide)ba.style.display=hide?"none":""}
     var list=((S.kx||{})[kvCtxKey()]||[]).filter(function(e){return e.kind===kind&&(e.scope||"")===sc});if(!list.length)return;
     var tb=fr.querySelector("tbody");if(!tb){var em=fr.querySelector(".eg-tdempty");if(!em)return;em.outerHTML='<div class="eg-tdtbl"><table><thead><tr><th class="eg-tdcb"><span class="eg-tdbox"></span></th><th>Last update time</th><th>Key</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>';tb=fr.querySelector("tbody");if(!tb)return}
-    var first=tb.querySelector("tr:not([data-kx])"),time=first&&first.children[1]?first.children[1].textContent.trim():(window.__kxNow=window.__kxNow||kxNowTxt()),added=0;
+    var first=tb.querySelector("tr:not([data-kx])"),time=first&&tdN(first,1)?tdN(first,1).textContent.trim():(window.__kxNow=window.__kxNow||kxNowTxt()),added=0;
     list.forEach(function(e){var btn=[].filter.call(tb.querySelectorAll('[data-menu="tblRow"]'),function(b){return b.getAttribute("data-key")===e.k})[0],tr=btn&&btn.closest("tr");
       if(!tr){tb.insertAdjacentHTML("afterbegin",kxRowHtml(kind,e.k,time));tr=tb.firstElementChild;added++}
-      if(tr.getAttribute("data-kxv")===e.v)return;var td=tr.children[3];if(!td)return;var sys=td.querySelector(".eph-sys");td.textContent=e.v;td.dataset.raw=e.v;if(sys)td.appendChild(sys);if(tr.children[1]&&tr.children[1].textContent.trim()!==time)tr.children[1].textContent=time;tr.setAttribute("data-kxv",e.v)});
+      if(tr.getAttribute("data-kxv")===e.v)return;var td=tdN(tr,3);if(!td)return;var sys=td.querySelector(".eph-sys");td.textContent=e.v;td.dataset.raw=e.v;if(sys)td.appendChild(sys);if(tdN(tr,1)&&tdN(tr,1).textContent.trim()!==time)tdN(tr,1).textContent=time;tr.setAttribute("data-kxv",e.v)});
     if(added){var ft=fr.querySelector(".eg-tdfoot"),n=tb.querySelectorAll("tr").length;if(ft&&/^1 – \d+ of \d+$/.test(ft.textContent.trim()))ft.textContent="1 – "+n+" of "+n}})}catch(e){}}
 epStep(kxApply);
 
@@ -4614,9 +4614,9 @@ PD_NEW.unshift("ovd");
   host.insertAdjacentHTML("beforeend",'<div class="pd-seg ep-wrap" title="Data on the Overview: the timeline with charts, or plain tables with the latest values — as the Latest telemetry, Alarms and Attributes tabs"><span class="k">Overview data</span><span class="pd-segs">'+[["timeline","Timeline"],["tables","Tables"]].map(function(o){return '<button data-pd="ovd" data-val="'+o[0]+'" class="'+(S.ovd===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</span></div>');try{pdNewTop()}catch(e){}};
   var sh=show;show=function(){var r=sh.apply(this,arguments);hostAdd();return r};setTimeout(hostAdd,0)})();
 function ovtFrame(name,r,keys,max){var d=document.createElement("div");try{d.innerHTML=tabDemo(name,r)}catch(e){return ""}var fr=d.querySelector(".eg-tdframe");if(!fr)return "";
-  if(keys)[].slice.call(fr.querySelectorAll("tbody tr")).forEach(function(tr){var k=tr.children[2]?tr.children[2].textContent.trim():"";if(keys.indexOf(k)<0)tr.remove()});
+  if(keys)[].slice.call(fr.querySelectorAll("tbody tr")).forEach(function(tr){var k=tdN(tr,2)?tdN(tr,2).textContent.trim():"";if(keys.indexOf(k)<0)tr.remove()});
   if(!fr.querySelector("tbody tr"))return "";if(max)[].slice.call(fr.querySelectorAll("tbody tr")).slice(max).forEach(function(tr){tr.remove()});[].slice.call(fr.querySelectorAll(".eg-tdhead,.eg-tdfoot,.eg-tdcb")).forEach(function(x){x.remove()});fr.classList.add("eph-ovtf");return fr.outerHTML}
-function ovTables(){try{var on=S.ovd==="tables",rt=document.querySelector(".tb-root");if(rt&&rt.classList.contains("ep-ovt")!==on)rt.classList.toggle("ep-ovt",on);if(!on)return;
+function ovTables(){try{if(!S.ovd)S.ovd="tables";var on=S.ovd==="tables",rt=document.querySelector(".tb-root");if(rt&&rt.classList.contains("ep-ovt")!==on)rt.classList.toggle("ep-ovt",on);if(!on)return;
   ["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc),w=root&&root.querySelector(".eph-pinwrap");if(!w||w.querySelector(".eph-ovt"))return;var r=rec();if(!r)return;
     var keys=function(kind){var o=[];[].forEach.call(w.querySelectorAll('[data-menu="tlRow"][data-kind="'+kind+'"]'),function(b){var k=b.getAttribute("data-key");if(k&&o.indexOf(k)<0)o.push(k)});return o},tk=keys("t"),ak=keys("a");
     var sec=function(name,tab,html){return html?'<div class="eph-ovts"><div class="epd-sech eph-ovth"><span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(name)+'</i>'+name+'</span><span class="flex-1"></span><button class="mdc-button epd-edit eph-subla" data-gtab="'+tab+'"><span class="mdc-button__label">View all</span>'+mi("chevron_right")+'</button></div>'+html+'</div>':""};
@@ -4727,7 +4727,7 @@ window.addEventListener("keydown",function(ev){if(ev.key!=="Escape"||S.edst!=="f
 
 /* "New widget" is a two-step dialog: 1 Widget — the keys, the widgets bundle and the preview (what the platform shows as "widget mode" in place
    of the table); 2 Dashboard — the platform's "Add widget to dashboard" (select existing / create new, Open dashboard). */
-function nwChecked(fr){var ks=[];if(!fr)return ks;[].forEach.call(fr.querySelectorAll("tbody tr.ep-tdchk"),function(tr){var b=tr.querySelector('[data-menu="tblRow"]'),k=b?b.getAttribute("data-key"):(tr.children[2]?tr.children[2].textContent.trim():"");if(k&&ks.indexOf(k)<0)ks.push(k)});return ks}
+function nwChecked(fr){var ks=[];if(!fr)return ks;[].forEach.call(fr.querySelectorAll("tbody tr.ep-tdchk"),function(tr){var b=tr.querySelector('[data-menu="tblRow"]'),k=b?b.getAttribute("data-key"):(tdN(tr,2)?tdN(tr,2).textContent.trim():"");if(k&&ks.indexOf(k)<0)ks.push(k)});return ks}
 function nwKeysAll(kind){var ks=[];$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){if(!fr.offsetParent)return;[].forEach.call(fr.querySelectorAll('[data-menu="tblRow"]'+(kind?'[data-kind="'+kind+'"]':"")),function(b){var k=b.getAttribute("data-key");if(k&&ks.indexOf(k)<0)ks.push(k)})});return ks}
 function nwOpen(keys,kind){if(!kind){var f=[].filter.call(document.querySelectorAll("#egDrawer .eg-tdframe,#epPage .eg-tdframe"),function(x){return x.offsetParent})[0];kind=f?selKind(f):"t"}
   GD.nw={step:1,kind:kind||"t",all:nwKeysAll(kind||"t")};S.wm={keys:(keys||[]).slice(),i:0,ctx:wmCtx()};(keys||[]).forEach(function(k){if(GD.nw.all.indexOf(k)<0)GD.nw.all.push(k)});save();dlgNW()}
@@ -5143,7 +5143,7 @@ var ROWMENU={cf:[{t:"Reprocess calculated field",ic:"autorenew"},{t:"Copy",ic:"c
 var ROWCTX=null;
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var mb=t.closest("[data-rowmenu],[data-rmore]");if(mb&&mb.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();var ty=mb.getAttribute("data-rowmenu")||"rel",tr=mb.closest("tr,[data-rnode]"),nm="";
-    if(ty==="rel"){nm=(tr&&tr.getAttribute("data-rnode")||"").split("|").slice(1).join("|")}else{var c=tr&&tr.children[2];nm=c?c.textContent.trim():""}
+    if(ty==="rel"){nm=(tr&&tr.getAttribute("data-rnode")||"").split("|").slice(1).join("|")}else{var c=tr&&tdN(tr,2);nm=c?c.textContent.trim():""}
     if(ROWCTX&&ROWCTX.btn===mb&&document.querySelector(".ep2-menu")){closeMenu();ROWCTX=null;return}openMenu(mb,ROWMENU[ty]);ROWCTX={type:ty,name:nm,btn:mb};return}
   var it=t.closest(".ep2-menu button,.ep2-menu .mat-mdc-menu-item");if(it&&ROWCTX){ev.preventDefault();ev.stopPropagation();var lx=it.querySelector(".mat-mdc-menu-item-text")||it.querySelector("span:last-child")||it,lab=lx.textContent.trim(),c2=ROWCTX;ROWCTX=null;closeMenu();
     var what=c2.type==="cf"?"calculated field":c2.type==="ar"?"alarm rule":"relation";
@@ -5505,7 +5505,7 @@ function nwCatOf(b){if(/SCADA/i.test(b))return "scada";if(b==="Charts")return "c
 function nwgOrder(){var first=["Tables","Charts","Cards"];return first.concat(WMB.filter(function(b){return first.indexOf(b)<0})).filter(function(b){return (WMW_T[b]||[]).length})}
 nwgGalH=function(){var d=GD.nw,attr=d&&d.kind==="a",cur=S.wbundle,ci=(S.wm&&S.wm.i)||0;
   return nwgOrder().map(function(b){var L=WMW_T[b],U=attr?(WMW_A[b]||[]):L;return '<div class="ep-nwgg" data-b="'+q(b)+'" data-cat="'+nwCatOf(b)+'"><div class="ep-nwgc">'+q(b)+'</div><div class="ep-nwggrid" role="radiogroup" aria-label="'+q(b)+'">'+
-    L.map(function(w){var j=U.indexOf(w),off=j<0;return '<label class="ep-nwgw'+(off?" off":"")+'" title="'+q(w)+(off?" — "+(WMTS[w]?"needs time series data, attributes keep only the latest value":"not available for attributes"):"")+'"><input type="radio" name="nwgw" value="'+q(b)+"|"+j+'"'+(off?" disabled":"")+(!off&&b===cur&&j===ci?" checked":"")+'><span class="th">'+wImg(w)+'</span><span class="n">'+q(w)+'</span></label>'}).join("")+'</div></div>'}).join("")+'<div class="ep-nwgnone" hidden>No widgets found</div>'};
+    L.map(function(w){var j=U.indexOf(w),off=j<0;return '<label class="ep-nwgw'+(off?" off":"")+'" title="'+q(w)+'"'+(off?' data-why="'+(WMTS[w]?"Needs time series data. Attributes keep only the latest value.":"Shows alarms, not attribute values.")+'"':'')+'><input type="radio" name="nwgw" value="'+q(b)+"|"+j+'"'+(off?" disabled":"")+(!off&&b===cur&&j===ci?" checked":"")+'><span class="th">'+wImg(w)+'</span><span class="n">'+q(w)+'</span></label>'}).join("")+'</div></div>'}).join("")+'<div class="ep-nwgnone" hidden>No widgets found</div>'};
 function nwgTabsH(){var d=GD.nw,cnt={all:0};nwgOrder().forEach(function(b){var c=nwCatOf(b),n=WMW_T[b].length;cnt[c]=(cnt[c]||0)+n;cnt.all+=n});var cur=d.gcat||"all";
   return '<div class="ep-nwgtabs" role="tablist" aria-label="Widget kind">'+NWCAT.filter(function(c){return cnt[c[0]]}).map(function(c){return '<button type="button" role="tab" class="ep-nwgtab" data-nwgcat="'+c[0]+'" aria-selected="'+(c[0]===cur)+'">'+c[1]+'<span class="c">'+cnt[c[0]]+'</span></button>'}).join("")+'</div>'}
 nwgFilter=function(){var d=GD.nw,sc=document.querySelector(".ep-dlg-nwg .ep-nwgsc");if(!d||!sc)return;var t=(d.gq||"").trim().toLowerCase(),cat=d.gcat||"all",any=0;
@@ -5581,12 +5581,20 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
 window.addEventListener("change",function(ev){if(ev.target.matches&&ev.target.matches('.ep-dlg-nwg input[name="nwgw"]')){var s2=document.querySelector('.ep-nwst2 [data-nwstep="2"]');if(s2)s2.disabled=!((S.wm.keys||[]).length&&nwgCur())}},true);
 /* Add new device: a note at the top, as the dialogs of the Edge prototype have (.pf-note). The fact is the platform's: with no credentials set the server generates an access token. */
 /* Add new device: the explainer banner at the top, as "What an edge is" in the Edge prototype (title, text, documentation link, picture, Hide; the (?) brings it back) */
-var XDEVSVG='<svg viewBox="0 0 440 176" width="440" height="176" role="img" aria-label="A device sends telemetry and attributes to ThingsBoard and connects with its credentials"><g font-family="Roboto,sans-serif"><rect x="36" y="44" width="150" height="96" rx="8" fill="#fff" stroke="#00695c" stroke-width="1.5"/><path d="M36 52a8 8 0 0 1 8-8h134a8 8 0 0 1 8 8v16H36Z" fill="#00695c"/><text x="50" y="61" font-size="11" font-weight="500" fill="#fff">Device</text>'+
-  [84,102,120].map(function(y,i){return '<circle cx="52" cy="'+y+'" r="2.5" fill="#00695c"/><rect x="62" y="'+(y-2.5)+'" width="'+[52,40,60][i]+'" height="5" rx="2.5" fill="rgba(0,0,0,.14)"/><rect x="'+[146,150,142][i]+'" y="'+(y-2.5)+'" width="'+[26,22,30][i]+'" height="5" rx="2.5" fill="rgba(0,105,92,.28)"/>'}).join("")+
-  '<line x1="186" y1="80" x2="330" y2="80" stroke="rgba(0,105,92,.5)"/><path d="M324 76l6 4-6 4" fill="none" stroke="rgba(0,105,92,.5)"/><text x="258" y="72" font-size="9.5" fill="rgba(0,0,0,.6)" text-anchor="middle">telemetry · attributes</text>'+
-  '<line x1="186" y1="112" x2="330" y2="112" stroke="rgba(0,105,92,.5)" stroke-dasharray="3 3"/><circle cx="258" cy="112" r="10" fill="#00695c"/><path d="M254.5 112a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0Zm5 0h4.5m-1.8 0v2.4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><text x="258" y="136" font-size="9.5" fill="rgba(0,0,0,.6)" text-anchor="middle">credentials</text>'+
-  '<path d="M340 114h58a15 15 0 0 0 1-30 20 20 0 0 0-37-7 14 14 0 0 0-23 9 14 14 0 0 0 1 28z" fill="#fff" stroke="rgba(0,105,92,.5)"/><text x="370" y="102" font-size="10" font-weight="500" fill="#00695c" text-anchor="middle">ThingsBoard</text></g></svg>';
-function xdevH(){return '<div class="ep-xban"><div class="tx"><h3 class="t">What a device is</h3><p class="d">A <b>device</b> is anything that sends data to ThingsBoard: a sensor, a meter, a controller or a gateway. It reports <b>telemetry</b> and <b>attributes</b>; the platform stores them, runs rule chains and raises alarms. Here you create its record; the <b>credentials</b> let the real device connect later.</p><a class="lnk" href="https://thingsboard.io/docs/user-guide/ui/devices/" target="_blank" rel="noopener">Learn more in the documentation'+mi("open_in_new")+'</a></div><div class="pic">'+XDEVSVG+'</div><button type="button" class="hide" data-xdevhide title="Hide this explanation; the (?) brings it back">Hide</button></div>'}
+var XDEVSVG=(function(){var T="#00695c",ar=function(y,lab){return '<line x1="126" y1="'+y+'" x2="276" y2="'+y+'" stroke="rgba(0,105,92,.55)" stroke-width="1.5"/><path d="M270 '+(y-5)+'l7 5-7 5" fill="none" stroke="rgba(0,105,92,.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="160" y="'+(y-12)+'" width="82" height="24" rx="12" fill="#fff" stroke="rgba(0,105,92,.5)"/><text x="201" y="'+(y+4)+'" font-size="11.5" font-weight="500" fill="'+T+'" text-anchor="middle">'+lab+'</text>'};
+  return '<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="A device sends telemetry and attributes to ThingsBoard; ThingsBoard stores the data and raises alarms"><g font-family="Roboto,sans-serif">'+
+  /* device: a sensor with a display and an antenna */
+  '<line x1="96" y1="54" x2="96" y2="34" stroke="'+T+'" stroke-width="1.5" stroke-linecap="round"/><circle cx="96" cy="32" r="2.5" fill="'+T+'"/><path d="M103 25a10 10 0 0 1 0 14M109 19a18 18 0 0 1 0 26" fill="none" stroke="rgba(0,105,92,.5)" stroke-width="1.5" stroke-linecap="round"/>'+
+  '<rect x="22" y="54" width="96" height="84" rx="12" fill="#fff" stroke="'+T+'" stroke-width="1.5"/><rect x="32" y="64" width="76" height="38" rx="5" fill="#e3f1ee"/><text x="70" y="89" font-size="15" font-weight="500" fill="'+T+'" text-anchor="middle">23.1 °C</text>'+
+  '<circle cx="40" cy="120" r="3.5" fill="#198038"/><rect x="54" y="116" width="22" height="8" rx="4" fill="rgba(0,0,0,.14)"/><rect x="82" y="116" width="26" height="8" rx="4" fill="rgba(0,0,0,.14)"/><text x="70" y="158" font-size="11.5" fill="rgba(0,0,0,.6)" text-anchor="middle">Device</text>'+
+  ar(78,"telemetry")+ar(116,"attributes")+
+  /* ThingsBoard: a chart from telemetry, values from attributes, an alarm */
+  '<rect x="284" y="30" width="164" height="128" rx="10" fill="#fff" stroke="'+T+'" stroke-width="1.5"/><path d="M284 40a10 10 0 0 1 10-10h144a10 10 0 0 1 10 10v16H284Z" fill="'+T+'"/><text x="298" y="48" font-size="12" font-weight="500" fill="#fff">ThingsBoard</text>'+
+  '<polyline points="298,96 310,88 322,92 334,78 346,84 358,72 370,80" fill="none" stroke="'+T+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="296" y1="102" x2="372" y2="102" stroke="rgba(0,0,0,.12)"/>'+
+  '<rect x="382" y="68" width="56" height="24" rx="6" fill="rgba(209,39,48,.1)"/><circle cx="394" cy="80" r="6" fill="#D12730"/><rect x="393.2" y="76" width="1.6" height="5" rx=".8" fill="#fff"/><circle cx="394" cy="83.4" r="1" fill="#fff"/><text x="403" y="84" font-size="10.5" font-weight="500" fill="#D12730">Alarm</text>'+
+  [118,134].map(function(y,i){return '<rect x="298" y="'+y+'" width="'+[44,56][i]+'" height="6" rx="3" fill="rgba(0,0,0,.14)"/><rect x="'+[392,380][i]+'" y="'+y+'" width="'+[46,58][i]+'" height="6" rx="3" fill="rgba(0,105,92,.28)"/>'}).join("")+
+  '<text x="366" y="176" font-size="11.5" fill="rgba(0,0,0,.6)" text-anchor="middle">stores data · raises alarms</text></g></svg>'})();
+function xdevH(){return '<div class="ep-xban"><div class="tx"><h3 class="t">What a device is</h3><p class="d">A <b>device</b> sends <b>telemetry</b> and <b>attributes</b> to ThingsBoard. Create its record here; it connects later with its <b>credentials</b>.</p><a class="lnk" href="https://thingsboard.io/docs/user-guide/ui/devices/" target="_blank" rel="noopener">Learn more in the documentation'+mi("open_in_new")+'</a></div><div class="pic">'+XDEVSVG+'</div><button type="button" class="hide" data-xdevhide title="Hide this explanation; the (?) brings it back">Hide</button></div>'}
 var awShell37=awShell;awShell=function(o){var x=awShell37.apply(this,arguments);try{var dl=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev"),bd=dl&&dl.querySelector(".ep-aw-body");if(bd&&!S.xdevHide&&AW.step===0&&dl.querySelector(".ep-awst")&&!dl.querySelector(".ep-xban"))bd.insertAdjacentHTML("afterbegin",xdevH())}catch(e){}return x};
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest("[data-xdevhide]")){ev.preventDefault();ev.stopPropagation();S.xdevHide=1;try{save()}catch(e){}var b=document.querySelector(".ep-dlg.ep-aw .ep-xban");if(b)b.remove();return}
   var h=t.closest('.ep-dlg.ep-aw.ep-aw-dev [data-aw="help"]');if(h&&S.xdevHide){ev.preventDefault();ev.stopPropagation();S.xdevHide=0;try{save()}catch(e){}var bd=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev .ep-aw-body");if(bd&&!bd.querySelector(".ep-xban")){bd.insertAdjacentHTML("afterbegin",xdevH());bd.scrollTop=0}}},true);
@@ -5600,6 +5608,29 @@ pdAdd("kchip","Table keys","Key column of Attributes and Latest telemetry: plain
 var KFX={tvoc:"TVOC index",maintenanceDue:"Maintenance due date",comfortIndex:"Comfort index"};
 function keyChips(){try{var on=S.kchip==="chip";$$("#egDrawer .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ix=ths.indexOf("Key");if(ix<0)return;
   [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var td=tr.children[ix];if(!td)return;var c=td.querySelector(":scope>.ep-kc");
-    if(on&&!c){if(td.children.length)return;var k=td.textContent.trim();if(!k)return;td.innerHTML='<span class="ep-kc">'+q(k)+'</span>'+(KFX[k]?'<i class="ep-kfx" role="img" tabindex="0" title="'+q(KFX[k])+' calculation" aria-label="Calculated field: '+q(KFX[k])+'"></i>':'')}
+    if(on&&!c){if(td.children.length)return;var k=td.textContent.trim();if(!k)return;td.innerHTML='<span class="ep-kc">'+q(k)+'</span>'+(KFX[k]?'<i class="ep-kfx" role="img" tabindex="0" data-why="Calculated field: '+q(KFX[k])+'" aria-label="Calculated field: '+q(KFX[k])+'"></i>':'')}
     else if(!on&&c){td.textContent=c.textContent}})})}catch(e){}}
 epStep(keyChips);
+
+
+/* ===== 22.12 review (39) ===== */
+/* greyed widget: the reason on hover / focus */
+function tipfHide(){var t=document.querySelector(".ep-tipf");if(t)t.remove()}
+window.addEventListener("mouseover",function(ev){var c=ev.target.closest&&ev.target.closest(".ep-dlg-nwg .ep-nwgw.off,.ep-kfx[data-why]");if(!c){tipfHide();return}var t=document.querySelector(".ep-tipf");if(t&&t.__for===c)return;tipfHide();
+  t=document.createElement("div");t.className="ep-tipf";t.setAttribute("role","tooltip");t.textContent=c.getAttribute("data-why")||"";t.__for=c;document.body.appendChild(t);var r=c.getBoundingClientRect();t.style.left=Math.round(Math.max(t.offsetWidth/2+8,Math.min(innerWidth-t.offsetWidth/2-8,r.left+r.width/2)))+"px";t.style.top=Math.round(r.top-6)+"px";if(c.title){c.setAttribute("data-t",c.title);c.removeAttribute("title")}},true);
+window.addEventListener("scroll",tipfHide,true);window.addEventListener("click",tipfHide,true);
+
+/* Add new device › Groups: the common dropdown instead of the browser's own list; typing filters it */
+function awGrpOpen(){try{var i=document.querySelector(".ep-dlg.ep-aw [data-awgrp]");if(!i)return;var cs=i.closest(".cs"),t=i.value.trim().toLowerCase(),f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(function(g){return g[0]}).filter(function(g){return f.groups.indexOf(g)<0&&(!t||g.toLowerCase().indexOf(t)>=0)}).slice(0,60);
+  if(!opts.length){mselClose();return}mselOpen(cs,opts.map(function(g){return {v:g,t:g}}),"",function(v){mselClose();AW.f.groups.push(v);AW.focus="[data-awgrp]";awRender()})}catch(e){}}
+window.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".ep-dlg.ep-aw .ep-chips .cs");if(!c||ev.target.closest("[data-awchip]"))return;setTimeout(awGrpOpen,0)},true);
+window.addEventListener("input",function(ev){if(ev.target.hasAttribute&&ev.target.hasAttribute("data-awgrp"))setTimeout(awGrpOpen,0)},true);
+
+/* Attributes / Latest telemetry (tables with a Key column): Last update time is the last data column. Cells are moved in the DOM;
+   code that reads a cell by its original position goes through tdN(). */
+function tdN(tr,n){if(!tr)return undefined;try{if(tr.dataset&&tr.dataset.cm){var hr=tr.closest("table").querySelector("thead tr"),p=(hr.dataset.cm||"").split(">"),i=+p[0],l=+p[1];if(n===i)n=l;else if(n>i&&n<=l)n=n-1}}catch(e){}return tr.children[n]}
+function colTimeLast(){try{$$("#egDrawer .eg-tdframe table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i,l;
+  if(!hr.dataset.cm){var ths=[].slice.call(hr.children),tx=ths.map(function(t){return t.textContent.trim()});if(tx.indexOf("Key")<0)return;i=tx.indexOf("Last update time");if(i<0)return;l=-1;tx.forEach(function(t,j){if(t)l=j});if(l<=i)return;
+    hr.insertBefore(ths[i],ths[l].nextSibling);hr.dataset.cm=i+">"+l;var ds=+tb.getAttribute("data-strong");if(ds>i+1&&ds<=l+1)tb.setAttribute("data-strong",ds-1)}
+  var p=hr.dataset.cm.split(">");i=+p[0];l=+p[1];[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){if(tr.dataset.cm||tr.children.length<=l)return;var c=tr.children;tr.insertBefore(c[i],c[l].nextSibling);tr.dataset.cm="1"})})}catch(e){}}
+epStep(colTimeLast);

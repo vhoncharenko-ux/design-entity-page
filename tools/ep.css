@@ -6466,14 +6466,6 @@ html body .ep-dlg-bd-pop>.ep-dlg.ep-dlg-almf>.ep-dlg-head h2{font:500 16px/24px 
 html body .ep-dlg-bd-pop>.ep-dlg.ep-dlg-almf>.ep-dlg-body{overflow:auto;min-height:0;flex:1 1 auto}
 html body .ep-dlg-bd-pop>.ep-dlg.ep-dlg-almf .ep-gform .ep-gfr>.k{flex-basis:112px!important}
 /* New widget stepper */
-html body .ep-dlg>.ep-awst.ep-nwst2{flex:none;display:flex;align-items:center;gap:24px;padding:10px 24px;border-bottom:1px solid rgba(0,0,0,.08);background:#fff}
-html body .ep-dlg>.ep-nwst2>.st.st:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center;gap:10px;height:32px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:6px!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important;cursor:pointer}
-html body .ep-dlg>.ep-nwst2>.st[disabled]{cursor:default!important;opacity:.5}
-html body .ep-dlg>.ep-nwst2>.st>.ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;box-sizing:border-box;border:1px solid rgba(0,0,0,.3);font:500 13px/1 Roboto,sans-serif;color:rgba(0,0,0,.6)}
-html body .ep-dlg>.ep-nwst2>.st>.ic .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:inherit!important}
-html body .ep-dlg>.ep-nwst2>.st.on{color:rgba(0,0,0,.87)!important;font-weight:500!important}
-html body .ep-dlg>.ep-nwst2>.st.on>.ic{background:#033633;border-color:#033633;color:#fff}
-html body .ep-dlg>.ep-nwst2>.st.done>.ic{background:#e0f2f1;border-color:#e0f2f1;color:#00695c}
 /* Add new device: credentials type as rows; the note */
 html body .ep-dlg.ep-aw .ep-ocards{display:flex!important;flex-direction:column!important;gap:8px!important}
 html body .ep-dlg.ep-aw .ep-ocard.ep-ocard{position:relative;display:grid!important;grid-template-columns:24px 132px minmax(0,1fr) 20px;align-items:center;column-gap:12px;min-height:0!important;width:100%;padding:10px 14px!important;text-align:left}
@@ -6514,3 +6506,44 @@ html body .ep-dlg.ep-aw .ep-xban .hide.hide:hover{background:rgba(0,105,92,.06)!
 html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban{margin:0 -20px!important;padding-left:20px;padding-right:20px}
 html body .ep-dlg.ep-aw .ep-xban .tx{flex:0 0 42%}
 html body .ep-dlg.ep-aw .ep-xban .pic svg{max-width:440px}
+
+
+/* ===== 22.12 review (39) ===== */
+/* New widget stepper = the Add new device stepper (its rules, copied for this dialog); no divider under the title when a stepper follows */
+.ep-dlg.ep-dlg-nw .ep-awst{border-bottom:1px solid rgba(0,0,0,.12)}.ep-dlg.ep-dlg-nw .ep-awst:not(.bottom) .st:first-child{padding-left:20px}
+.ep-dlg.ep-dlg-nw .ep-awst{border-bottom:0;min-height:0;padding:12px 12px 4px;gap:4px;flex-wrap:wrap;align-items:center}
+.ep-dlg.ep-dlg-nw .ep-awst .st,.ep-dlg.ep-dlg-nw .ep-awst:not(.bottom) .st:first-child{height:40px;padding:0 12px 0 8px;border-radius:8px;gap:8px}
+.ep-dlg.ep-dlg-nw .ep-awst .st.on .lb{font-size:14px;font-weight:500}
+.ep-dlg.ep-dlg-nw .ep-awst .lb{line-height:20px}.ep-dlg.ep-dlg-nw .ep-awst .lb small{display:inline;margin-left:6px;font:400 12px/20px Roboto,sans-serif}
+.ep-dlg.ep-dlg-nw .ep-awst .st+.st::before{content:"";width:16px;height:1px;background:rgba(0,0,0,.24);margin:0 4px 0 -8px;flex:none}
+@media (max-width:640px){.ep-dlg.ep-dlg-nw .ep-awst .st:not(.on) .lb{display:none}.ep-dlg.ep-dlg-nw .ep-awst .st{padding:0 8px}.ep-dlg.ep-dlg-nw .ep-awst .st.on .lb{white-space:nowrap}}
+.ep-dlg.ep-dlg-nw .ep-awst .st+.st::before{display:none}
+.ep-dlg.ep-dlg-nw .ep-awst{gap:0;padding:12px 10px 4px}.ep-dlg.ep-dlg-nw .ep-awst .st,.ep-dlg.ep-dlg-nw .ep-awst:not(.bottom) .st:first-child{padding:0 10px 0 8px}
+.ep-dlg.ep-dlg-nw:has(>.ep-awst) .ep-dlg-head{border-bottom:0!important;min-height:56px}
+.ep-dlg.ep-dlg-nw .ep-awst{padding:0 10px 8px!important;border-bottom:1px solid rgba(0,0,0,.12)!important}
+.ep-dlg-nw:has(>.ep-awst) .ep-aw-prog{order:0}
+.ep-dlg.ep-dlg-nw .ep-awst{flex-wrap:nowrap!important;align-items:stretch!important}
+.ep-dlg.ep-dlg-nw .ep-awst .st,.ep-dlg.ep-dlg-nw .ep-awst:not(.bottom) .st:first-child{flex:0 1 auto!important;min-width:0!important;height:auto!important;min-height:40px;align-items:center}
+.ep-dlg.ep-dlg-nw .ep-awst .st .lb{white-space:normal!important;line-height:16px!important;min-width:0;overflow-wrap:anywhere;text-align:left}
+.ep-dlg.ep-dlg-nw .ep-awst .st .lb small{display:block!important;margin-left:0!important;line-height:14px!important}
+.ep-dlg.ep-dlg-nw .ep-awst .st>:not(.lb){flex:none}
+html body .ep-dlg.ep-dlg-nw:has(>.ep-awst)>.ep-dlg-head{border-bottom:0!important;min-height:56px!important}
+html body .ep-dlg.ep-dlg-nw>.ep-awst{flex:none}
+/* why a widget cannot be picked */
+.ep-tipf{position:fixed;z-index:100000;max-width:260px;padding:6px 8px;border-radius:4px;background:rgba(97,97,97,.95);color:#fff;font:400 12px/16px Roboto,sans-serif;pointer-events:none;transform:translate(-50%,-100%)}
+html body .ep-dlg.ep-aw .ep-aw-body:has(>.ep-xban){padding-top:0!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban{margin-top:0!important;margin-bottom:8px!important}
+html body .ep-dlg.ep-aw .ep-xban .tx{flex:0 0 40%}
+html body .ep-dlg.ep-aw .ep-xban .pic{padding-top:8px}
+html body .ep-dlg.ep-aw .ep-xban .pic svg{max-width:460px}
+.ep-tipf{width:max-content}
+/* Add new device › Groups: chips and arrow as the other fields */
+html body .ep-dlg.ep-aw .ep-chips .cs{position:relative;padding-right:36px!important;gap:6px}
+html body .ep-dlg.ep-aw .ep-chips .cs>.mat-icon{position:absolute;right:8px;top:50%;margin-top:-12px;font-size:24px!important;width:24px!important;height:24px!important;line-height:24px!important;color:rgba(0,0,0,.54)!important;pointer-events:none}
+html body .ep-dlg.ep-aw .ep-chips .ep-chip{display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 2px 0 10px;border-radius:14px;background:rgba(0,0,0,.06);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .ep-dlg.ep-aw .ep-chips .ep-awchx.ep-awchx:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:24px!important;height:24px!important;min-width:24px!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;display:inline-flex!important;align-items:center;justify-content:center;color:rgba(0,0,0,.54)!important;cursor:pointer}
+html body .ep-dlg.ep-aw .ep-chips .ep-awchx:hover{background:rgba(0,0,0,.08)!important}
+html body .ep-dlg.ep-aw .ep-chips .ep-awchx .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg.ep-aw .ep-chips input::-webkit-calendar-picker-indicator{display:none!important}
+/* selection modes: the title takes the place of the search field (a temporary decision) */
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:is(.ep-selm,:has(tbody tr.ep-tdchk))>.eg-tdhead>label.eg-tdsearch:not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
