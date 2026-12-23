@@ -4368,9 +4368,12 @@ function dlgKV(focus){var d=GD.kv;if(!d)return;var row=function(k,v,cls){return 
       '<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib ep-jsfull" data-kvj="full" title="'+(d.full?"Exit fullscreen":"Fullscreen")+'">'+mi(d.full?"fullscreen_exit":"fullscreen")+'</button></div>'+
       '<div class="ep-jsoned-b"><pre class="ep-jsoned-g" aria-hidden="true">'+lines(d.val)+'</pre><textarea class="ep-jsoned-t" data-kv="val" spellcheck="false" wrap="off" aria-label="JSON value">'+q(d.val||"")+'</textarea></div></div>'+err(d.tv?kvValErr(d):""):
     '<input class="ep-gfin" data-kv="val" aria-label="'+d.type+' value" '+(d.type==="String"?'type="text"':'type="number" step="'+(d.type==="Double"?"any":"1")+'"')+' value="'+q(d.val||"")+'" autocomplete="off">'+err(d.tv?kvValErr(d):"");
-  var body='<div class="ep-gform">'+(d.mode==="add"?row("Key*",'<input class="ep-gfin" data-kv="key" aria-label="Key" value="'+q(d.key||"")+'" autocomplete="off">'+err(d.tk?kvKeyErr(d):"")):row("Key",'<b class="ep-kvkey">'+q(d.key)+'</b>'))+
+  /* 23.12: the attribute type is picked in the dialog; Server and Shared can be added by hand (as on the platform), Client comes from the device */
+  var KSC=[["Server","Server attribute","Stored on the platform only. The device does not see it. Use for data that rules and dashboards need: location, model, thresholds."],["Shared","Shared attribute","Set on the platform and delivered to the device. Use to configure the device remotely: reporting interval, target temperature."]];
+  var scp=d.mode==="add"&&d.kind==="a"&&S.ent==="device"?row("Attribute type",'<div class="ep-tcards" role="radiogroup" aria-label="Attribute type">'+KSC.map(function(o){return '<label><input type="radio" name="kvs" value="'+o[0]+'"'+((d.scope||"Server")===o[0]?' checked':'')+'><span class="c"><b>'+o[1]+'</b><span class="d">'+o[2]+'</span></span></label>'}).join("")+'</div><div class="ep-radnote">Client attributes are reported by the device itself, so they cannot be added here.</div>',"ep-kvsc"):"";
+  var body='<div class="ep-gform">'+scp+(d.mode==="add"?row("Key*",'<input class="ep-gfin" data-kv="key" aria-label="Key" value="'+q(d.key||"")+'" autocomplete="off">'+err(d.tk?kvKeyErr(d):"")):row("Key",'<b class="ep-kvkey">'+q(d.key)+'</b>'))+
     row("Value type",types)+row(d.type+" value"+(d.type==="Boolean"?"":"*"),fld,d.type==="JSON"?"ep-kvjrow":"")+'</div>';
-  dlgOpen(d.mode==="add"?(d.kind==="t"?"Add telemetry":"Add "+String(d.scope||"Server").toLowerCase()+" attribute"):"Edit value",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn(d.mode==="add"?"Add":"Update","kvgo",1,!kvValid(d)||(d.mode==="edit"&&!d.dirty)),"ep-dlg-gadd ep-dlg-gform ep-dlg-kv"+(d.full&&d.type==="JSON"?" ep-dlg-kvfull":""));
+  dlgOpen(d.mode==="add"?(d.kind==="t"?"Add telemetry":scp?"Add attribute":"Add "+String(d.scope||"Server").toLowerCase()+" attribute"):"Edit value",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn(d.mode==="add"?"Add":"Update","kvgo",1,!kvValid(d)||(d.mode==="edit"&&!d.dirty)),"ep-dlg-gadd ep-dlg-gform ep-dlg-kv"+(d.full&&d.type==="JSON"?" ep-dlg-kvfull":""));
   var f=$(focus==="val"||d.mode!=="add"?'.ep-dlg-kv [data-kv="val"],.ep-dlg-kv input[name="kvb"]:checked':'.ep-dlg-kv [data-kv="key"]');if(f)try{f.focus();if(f.select&&f.type!=="number"&&f.type!=="checkbox")f.select()}catch(e){}}
 function kvAddOpen(kind){GD.kv={mode:"add",kind:kind,scope:kind==="a"?(S.ascope||"Server"):"",key:"",type:"String",val:"",open:1};dlgKV()}
 function kvEditOpen(R){var td=R.row&&tdN(R.row,3),v=td?(td.dataset.raw||(td.childNodes[0]?td.childNodes[0].textContent:"")):"";v=String(v).trim();var t=kvGuess(v);
@@ -4381,12 +4384,13 @@ function kvSync(){var d=GD.kv;if(!d)return;var b=$('.ep-dlg-kv [data-dlg="kvgo"]
     var g=ve.parentElement.querySelector(".ep-jsoned-g");if(g){var n=ve.value.split("\n").length,o=[];for(var i=1;i<=n;i++)o.push(i);var tx=o.join("\n");if(g.textContent!==tx)g.textContent=tx;g.scrollTop=ve.scrollTop}}}
 function kvGo(){var d=GD.kv;if(!d)return;d.tk=d.tv=1;if(!kvValid(d)){kvSync();return}var v=String(d.val).trim();if(d.type==="JSON"){try{v=JSON.stringify(JSON.parse(v))}catch(e){}}if(d.type==="Boolean")v=d.val==="true"?"true":"false";
   S.kx=S.kx||{};var key=kvCtxKey(),list=S.kx[key]=S.kx[key]||[],k=String(d.key).trim(),hit=list.filter(function(e){return e.k===k&&e.kind===d.kind&&(e.scope||"")===(d.scope||"")})[0];
-  if(hit)hit.v=v;else list.push({kind:d.kind,scope:d.scope||"",k:k,v:v});GD.kv=null;dlgClose();save();show()}
+  if(hit)hit.v=v;else list.push({kind:d.kind,scope:d.scope||"",k:k,v:v});if(d.kind==="a"&&d.mode==="add"&&d.scope&&S.ascope!==d.scope)S.ascope=d.scope;GD.kv=null;dlgClose();save();show()}
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var ab=t.closest('.eg-tdhead button[title="Add attribute"],.eg-tdhead button[title="Add telemetry"]');if(ab){ev.stopPropagation();ev.preventDefault();kvAddOpen(/telemetry/.test(ab.getAttribute("title"))?"t":"a");return}
   var b=t.closest(".ep-dlg-kv [data-dlg]");if(!b||!GD.kv)return;var k=b.getAttribute("data-dlg");if(k==="close"){GD.kv=null;return}if(k==="kvgo"){ev.stopPropagation();ev.preventDefault();kvGo()}},true);
 document.addEventListener("change",function(ev){var t=ev.target,d=GD.kv;if(!d||!t.closest||!t.closest(".ep-dlg-kv"))return;
   if(t.name==="kvt"){ev.stopPropagation();var was=d.type;d.type=t.value;if(d.type==="Boolean")d.val=String(d.val).trim().toLowerCase()==="true"?"true":"false";else if(was==="Boolean")d.val="";if(d.type==="JSON"&&!String(d.val).trim())d.val="{}";d.tv=0;d.dirty=1;dlgKV("val");return}
+  if(t.name==="kvs"){ev.stopPropagation();d.scope=t.value;return}
   if(t.name==="kvb"){ev.stopPropagation();d.val=t.value;d.dirty=1;kvSync()}},true);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-dlg-kv [data-kvj]"),d=GD.kv;if(!b||!d)return;ev.stopPropagation();ev.preventDefault();var a=b.getAttribute("data-kvj"),ta=$('.ep-dlg-kv [data-kv="val"]');if(ta)d.val=ta.value;
   if(a==="full"){d.full=!d.full;dlgKV("val");return}
@@ -5616,13 +5620,17 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
 if(!S.kchipDef){S.kchip="chip";S.kchipDef=1;try{save()}catch(e){}}
 pdAdd("kchip","Table keys","Key column of Attributes and Latest telemetry: plain text, or a mono chip with an fx mark on calculated keys",[["plain","Plain"],["chip","Chip + fx"]]);
 var KFX={tvoc:"TVOC index",maintenanceDue:"Maintenance due date",comfortIndex:"Comfort index"};
-function keyChips(){try{var on=S.kchip==="chip";$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ix=ths.indexOf("Key");if(ix<0)return;
+/* 23.12: the chip starts with the icon of the key's value type (the icons of the Value type choice); time keys are stored as numbers */
+var KTY={lastActivityTime:"Integer",lastConnectTime:"Integer",lastDisconnectTime:"Integer",inactivityAlarmTime:"Integer"};
+function keyVT(tr,vx,k){try{if(KTY[k])return KTY[k];var td=vx>=0?tr.children[vx]:null;if(!td)return "";var v=td.dataset.raw||(td.childNodes[0]?td.childNodes[0].textContent:"");return kvGuess(v)}catch(e){return ""}}
+function keyChips(){try{var on=S.kchip==="chip";$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ix=ths.indexOf("Key"),vx=ths.indexOf("Value");if(ix<0)return;
   [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var td=tr.children[ix];if(!td)return;var c=td.querySelector(":scope>.ep-kc");
     /* 23.12: a server-computed key (active) gets a lock where the fx mark stands; the reason is in the hover hint, not in a chip by the value */
     var sy=tr.querySelector(".eph-sys");if(sy){sy.remove();tr.setAttribute("data-ksys","1")}
     var lk=td.querySelector(":scope>.ep-klock");
     if(on&&!c){if(td.children.length>(lk?1:0))return;var k=td.textContent.trim();if(!k)return;td.innerHTML='<span class="ep-kc">'+q(k)+'</span>'+(KFX[k]?'<i class="ep-kfx" role="img" tabindex="0" data-why="Calculated field: '+q(KFX[k])+'" aria-label="Calculated field: '+q(KFX[k])+'"></i>':'');lk=null}
     else if(!on&&c){td.textContent=c.textContent;lk=null}
+    c=td.querySelector(":scope>.ep-kc");if(c){var vt=keyVT(tr,vx,c.textContent.trim()),ic=KVTIC[vt]||"";if((c.getAttribute("data-vt")||"")!==ic){if(ic){c.setAttribute("data-vt",ic);c.setAttribute("title",vt)}else{c.removeAttribute("data-vt");c.removeAttribute("title")}}}
     if(tr.getAttribute("data-ksys")&&!lk)td.insertAdjacentHTML("beforeend",'<i class="ep-kfx ep-klock" role="img" tabindex="0" data-why="Computed by the server" aria-label="Computed by the server"></i>')})})}catch(e){}}
 epStep(keyChips);
 
@@ -5930,16 +5938,19 @@ epStep(relLine);
    - while rows are being picked, a click anywhere on a row toggles it (there is nothing to open from these rows). */
 if(!S.selbar)S.selbar="island";
 pdAdd("selbar","Selection bar","Picked rows in tab tables: a floating island at the bottom with the count and bulk actions, or a bar in place of the toolbar",[["island","Island"],["top","Top"]]);
+function islBar(){var b=[].filter.call(document.querySelectorAll("#egDrawer .eg-tdframe:not(.eph-ovtf)>.eg-tdhead>.ep-tdselbar, #epPage .eg-tdframe:not(.eph-ovtf)>.eg-tdhead>.ep-tdselbar"),function(b){var fr=b.closest(".eg-tdframe");return fr&&fr.offsetParent&&(fr.querySelector("tbody tr.ep-tdchk")||fr.classList.contains("ep-selm"))})[0];if(b)return b;
+  /* 23.12: the entity list uses the same island */
+  var l=document.querySelector('.eg-screen[data-eg="list"] .mat-mdc-table-toolbar>.ep-selbar');return l&&l.parentNode.offsetParent?l:null}
 function selIsland(){try{var rt=document.querySelector(".tb-root"),on=S.selbar!=="top";if(rt&&rt.classList.contains("ep-selisl")!==on)rt.classList.toggle("ep-selisl",on);var isl=document.getElementById("epSelIsl");
-  var bar=on?[].filter.call(document.querySelectorAll("#egDrawer .eg-tdframe:not(.eph-ovtf)>.eg-tdhead>.ep-tdselbar, #epPage .eg-tdframe:not(.eph-ovtf)>.eg-tdhead>.ep-tdselbar"),function(b){var fr=b.closest(".eg-tdframe");return fr&&fr.offsetParent&&(fr.querySelector("tbody tr.ep-tdchk")||fr.classList.contains("ep-selm"))})[0]:null;
+  var bar=on?islBar():null;
   if(!bar){if(isl)isl.remove();return}
   try{var sr=bar.parentNode.querySelector(":scope>.eg-search");if(sr&&getComputedStyle(sr).display==="none")sr.style.setProperty("display","flex","important")}catch(e){}
-  var host=bar.closest("#egDrawer")||bar.closest("#epPage"),r=host.getBoundingClientRect(),t=bar.querySelector(".ep-selt"),btns=[].filter.call(bar.querySelectorAll("button"),function(b){return !b.classList.contains("ep-pinoff")});
+  var isList=!bar.classList.contains("ep-tdselbar"),host=bar.closest("#egDrawer")||bar.closest("#epPage")||bar.parentNode,r=host.getBoundingClientRect(),t=bar.querySelector(".ep-selt"),btns=[].filter.call(bar.querySelectorAll("button"),function(b){return !b.classList.contains("ep-pinoff")});
   var sig=(t?t.textContent:"")+"|"+btns.map(function(b){return (b.title||"")+b.textContent+(b.disabled?"!":"")}).join("|");
   if(!isl){isl=document.createElement("div");isl.id="epSelIsl";isl.className="ep-selisland";isl.setAttribute("role","toolbar");isl.setAttribute("aria-label","Selected rows");(document.querySelector(".tb-root")||document.body).appendChild(isl)}
-  if(isl.getAttribute("data-sig")!==sig){isl.setAttribute("data-sig",sig);isl.innerHTML='<span class="t">'+q(t?t.textContent.trim():"")+'</span>'+btns.map(function(b,i){var c=b.cloneNode(true);c.setAttribute("data-isl",i);c.removeAttribute("id");return c.outerHTML}).join("")}
+  if(isl.getAttribute("data-sig")!==sig){isl.setAttribute("data-sig",sig);isl.classList.toggle("ep-isl-list",isList);isl.innerHTML='<span class="t">'+q(t?t.textContent.trim():"")+'</span><i class="sep" aria-hidden="true"></i>'+btns.map(function(b,i){var c=b.cloneNode(true);c.setAttribute("data-isl",i);c.removeAttribute("id");return c.outerHTML}).join("")}
   var x=Math.round(r.left+r.width/2)+"px";if(isl.style.left!==x)isl.style.left=x}catch(e){}}
-window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#epSelIsl [data-isl]");if(!b)return;ev.preventDefault();ev.stopPropagation();var bar=[].filter.call(document.querySelectorAll("#egDrawer .eg-tdhead>.ep-tdselbar, #epPage .eg-tdhead>.ep-tdselbar"),function(x){var fr=x.closest(".eg-tdframe");return fr&&fr.offsetParent&&(fr.querySelector("tbody tr.ep-tdchk")||fr.classList.contains("ep-selm"))})[0];if(!bar)return;
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#epSelIsl [data-isl]");if(!b)return;ev.preventDefault();ev.stopPropagation();var bar=islBar();if(!bar)return;
   var real=[].filter.call(bar.querySelectorAll("button"),function(x){return !x.classList.contains("ep-pinoff")})[+b.getAttribute("data-isl")];if(real)real.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}));setTimeout(selIsland,0);setTimeout(selIsland,120)},true);
 window.addEventListener("click",function(){setTimeout(selIsland,0);setTimeout(selIsland,150)},true);
 epStep(selIsland);addEventListener("resize",function(){setTimeout(selIsland,0)});
