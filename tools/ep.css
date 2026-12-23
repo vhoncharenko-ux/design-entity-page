@@ -7400,7 +7400,7 @@ html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-fpanel.ep-cstep-tel:not(#_):not(#
 html body .ep-dlg:not(:has(.ep-awst))>.ep-dlg-head:not(#_):not(#_):not(#_){border-bottom:1px solid rgba(0,0,0,.12)!important}
 html body .ep-dlg>.ep-dlg-head:has(h2):not(#_):not(#_){padding-top:8px!important;padding-bottom:8px!important}
 /* active alarm in the lists: the burgundy of the Overview messages */
-html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_)::before{color:#8c1d18!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-banplain :is(#egDrawer,#epPage) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-banplain :is(#egDrawer,#epPage) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_)::before{color:#8c1d18!important}
 /* Overview: alarm rows are not tinted */
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovtf tbody tr:is(.ep-alackrow,.ep-alunrow):not(:hover):not(#_):not(#_):not(#_){background:transparent!important}
 /* the wide divider above the Overview tables stays even when the other wide dividers are replaced by spacing */
@@ -7446,3 +7446,10 @@ html body .tb-root.tb-root.tb-root.ep-noline :is(#egDrawer,#epPage) .eph-cban:no
 html body .tb-root.tb-root.tb-root.ep-noline :is(#egDrawer,#epPage) .ep-body>:is(.eph-bantop,.epd-sec,.eph-dsecs):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-top-color:transparent!important;border-bottom-color:transparent!important;box-shadow:none!important}
 /* rows without a page of their own: no hover ground */
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-nohov:not(.ep-selm):not(:has(tbody tr.ep-tdchk)) .eg-tdtbl tbody tr:hover:not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-nohov:not(.ep-selm):not(:has(tbody tr.ep-tdchk)) .eg-tdtbl tbody tr:hover>td:not(#_):not(#_):not(#_):not(#_):not(#_){background:transparent!important;cursor:default!important}
+
+/* 23.12 (28): Overview — 12px above the titles of the sections after the first */
+html body .tb-root.tb-root.tb-root #egDrawer .eph-ovt .eph-ovts:not(:first-child)>.eph-ovth:not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:12px!important}
+/* not acknowledged alarm: the name is medium, not bold */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alun:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alunrow td[data-strong]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-weight:500!important}
+/* alarm list rows: 10px above and below */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) :is(.eg-tdframe.ep-lr-al,.eph-ovtf.ep-lrov) .eg-tdtbl tbody tr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:10px!important;padding-bottom:10px!important}

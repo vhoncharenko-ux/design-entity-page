@@ -2167,7 +2167,7 @@ var favCardWhy=favCard;favCard=function(r){var h=favCardWhy(r);if(!h||(S.pinv||"
     hl='<div class="eph-cban-h"><span>Last activity '+(bs[0]||"")+'</span><span>Last telemetry '+(bs[1]||"")+'</span></div>'}
   var ban='<div class="eph-cban" role="status"><span class="eph-cban-ic">'+mi(ic)+'</span><div class="eph-cban-t"><b>'+w.t+'</b>'+(hl?'':'<span class="eph-cban-s"> · silent '+minTxt(s.la)+'</span>')+
     '<div class="eph-cban-d">'+main+(w.tip.indexOf(tail)>=0?' <span class="eph-cban-m">'+tail.trim()+'</span>':'')+'</div>'+hl+'</div></div>'+
-    (w.rate?'<div class="eph-cban eph-cban-rl" role="status"><span class="eph-cban-ic">'+mi("speed")+'</span><div class="eph-cban-t"><b>Rate limit hit — messages are dropped</b><div class="eph-cban-d">Tenant administrators got a notification with the device name.</div></div></div>':'');
+    (false&&w.rate /* 23.12: the rate limit message was a proposal, not something the platform shows on a device — removed */?'<div class="eph-cban eph-cban-rl" role="status"><span class="eph-cban-ic">'+mi("speed")+'</span><div class="eph-cban-t"><b>Rate limit hit — messages are dropped</b><div class="eph-cban-d">Tenant administrators got a notification with the device name.</div></div></div>':'');
   var ti=h.indexOf('<div class="eph-tl');if(ti<0)return h;
   /* the lane keeps its own "silent N" on the right */
   var ci=h.indexOf('<div class="eph-tl-lane eph-tl-conn">');if(ci>=0){var ce=blockEnd(h,ci),lane=h.slice(ci,ce);
@@ -6107,3 +6107,7 @@ epStep(banClr);
 function noHover(){try{$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){var ty="";try{ty=tblType(fr)||""}catch(e){}var key=[].some.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()==="Key"}),on=key||ty==="event"||ty==="audit";
   if(fr.classList.contains("ep-nohov")!==on)fr.classList.toggle("ep-nohov",on)})}catch(e){}}
 epStep(noHover);
+
+
+/* 23.12 (29): defaults as asked — Messages: Coloured, Section dividers: No lines */
+if(!S.def2912){S.banclr="color";S.sdiv="clean";S.def2912=1;try{save()}catch(e){}try{sdivApply();banClr()}catch(e){}}
