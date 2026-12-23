@@ -5941,17 +5941,36 @@ pdAdd("selbar","Selection bar","Picked rows in tab tables: a floating island at 
 function islBar(){var b=[].filter.call(document.querySelectorAll("#egDrawer .eg-tdframe:not(.eph-ovtf)>.eg-tdhead>.ep-tdselbar, #epPage .eg-tdframe:not(.eph-ovtf)>.eg-tdhead>.ep-tdselbar"),function(b){var fr=b.closest(".eg-tdframe");return fr&&fr.offsetParent&&(fr.querySelector("tbody tr.ep-tdchk")||fr.classList.contains("ep-selm"))})[0];if(b)return b;
   /* 23.12: the entity list uses the same island */
   var l=document.querySelector('.eg-screen[data-eg="list"] .mat-mdc-table-toolbar>.ep-selbar');return l&&l.parentNode.offsetParent?l:null}
+/* 23.12 (12): island layout — [N] selected · Select all | actions (Delete last) | ×. In a pick mode (widget / dashboard) only that mode's action stays, × cancels the mode.
+   When the island is wider than its panel the secondary actions fold to icons. */
+function islBtns(bar){var all=[].filter.call(bar.querySelectorAll("button"),function(b){return !b.classList.contains("ep-pinoff")});
+  if(bar.classList.contains("ep-selm-act"))return all.filter(function(b){return b.classList.contains("ep-selm-ok")});
+  var del=all.filter(function(b){return /^Delete/.test(b.title||"")}),rest=all.filter(function(b){return del.indexOf(b)<0&&!b.classList.contains("ep-selmb")});return rest.concat(del)}
+function islRows(bar){var fr=bar.closest(".eg-tdframe");return fr?{tab:1,fr:fr,sel:fr.querySelectorAll("tbody tr.ep-tdchk"),all:fr.querySelectorAll("tbody tr")}:{tab:0,sel:document.querySelectorAll("#egTable mat-row.eg-rowchk"),all:document.querySelectorAll("#egTable mat-row")}}
+function islTog(tr,tab){var tg=tab?(tr.querySelector("td.eg-tdcb .eg-tdbox")||tr.querySelector("td.eg-tdcb")):(tr.querySelector("mat-checkbox input")||tr.querySelector("mat-checkbox"));if(!tg)return;
+  if(tab)["pointerdown","mousedown","pointerup","mouseup","click"].forEach(function(n){tg.dispatchEvent(new MouseEvent(n,{bubbles:true,cancelable:true,view:window}))});else tg.click()}
+function islAll(bar,on){var R=islRows(bar);
+  if(!R.tab){/* the list: through its header checkbox (one render instead of one per row) */
+    var hd=document.querySelector("#egTable mat-header-row mat-checkbox input")||document.querySelector("#egTable mat-header-row mat-checkbox");if(!hd)return;
+    var ok=function(){var n=document.querySelectorAll("#egTable mat-row.eg-rowchk").length;return on?n>=document.querySelectorAll("#egTable mat-row").length:n===0};
+    if(ok())return;hd.click();setTimeout(function(){if(!ok()){var h2=document.querySelector("#egTable mat-header-row mat-checkbox input")||document.querySelector("#egTable mat-header-row mat-checkbox");if(h2)h2.click()}setTimeout(function(){try{selBar()}catch(e){}selIsland()},60)},60);return}[].forEach.call(R.all,function(tr){var is=tr.classList.contains(R.tab?"ep-tdchk":"eg-rowchk");if(is!==on)islTog(tr,R.tab)})}
 function selIsland(){try{var rt=document.querySelector(".tb-root"),on=S.selbar!=="top";if(rt&&rt.classList.contains("ep-selisl")!==on)rt.classList.toggle("ep-selisl",on);var isl=document.getElementById("epSelIsl");
   var bar=on?islBar():null;
   if(!bar){if(isl)isl.remove();return}
   try{var sr=bar.parentNode.querySelector(":scope>.eg-search");if(sr&&getComputedStyle(sr).display==="none")sr.style.setProperty("display","flex","important")}catch(e){}
-  var isList=!bar.classList.contains("ep-tdselbar"),host=bar.closest("#egDrawer")||bar.closest("#epPage")||bar.parentNode,r=host.getBoundingClientRect(),t=bar.querySelector(".ep-selt"),btns=[].filter.call(bar.querySelectorAll("button"),function(b){return !b.classList.contains("ep-pinoff")});
+  var isList=!bar.classList.contains("ep-tdselbar"),host=bar.closest("#egDrawer")||bar.closest("#epPage")||bar.parentNode,r=host.getBoundingClientRect(),t=bar.querySelector(".ep-selt"),btns=islBtns(bar),mode=bar.classList.contains("ep-selm-act");
   var sig=(t?t.textContent:"")+"|"+btns.map(function(b){return (b.title||"")+b.textContent+(b.disabled?"!":"")}).join("|");
   if(!isl){isl=document.createElement("div");isl.id="epSelIsl";isl.className="ep-selisland";isl.setAttribute("role","toolbar");isl.setAttribute("aria-label","Selected rows");(document.querySelector(".tb-root")||document.body).appendChild(isl)}
-  if(isl.getAttribute("data-sig")!==sig){isl.setAttribute("data-sig",sig);isl.classList.toggle("ep-isl-list",isList);isl.innerHTML='<span class="t">'+q(t?t.textContent.trim():"")+'</span><i class="sep" aria-hidden="true"></i>'+btns.map(function(b,i){var c=b.cloneNode(true);c.setAttribute("data-isl",i);c.removeAttribute("id");return c.outerHTML}).join("")}
+  if(isl.getAttribute("data-sig")!==sig){isl.setAttribute("data-sig",sig);isl.classList.toggle("ep-isl-list",isList);isl.classList.remove("cmp");var tx=t?t.textContent.trim():"",mm=/^(\d+)\s+(.*)$/.exec(tx),R=islRows(bar),full=R.all.length&&R.sel.length>=R.all.length;
+    isl.innerHTML=(mm?'<span class="n">'+mm[1]+'</span><span class="t">'+q(mode?mm[2]:"selected")+'</span>':'<span class="t">'+q(tx)+'</span>')+(full?'':'<button type="button" class="ep-isl-all" data-islx="all">'+mi("select_all")+'<span class="mdc-button__label">Select all</span></button>')+
+      (btns.length?'<i class="sep" aria-hidden="true"></i>':'')+btns.map(function(b,i){var c=b.cloneNode(true);c.setAttribute("data-isl",i);c.removeAttribute("id");if(/^Delete/.test(c.title||"")&&!isList&&!c.querySelector(".mdc-button__label"))c.insertAdjacentHTML("beforeend",'<span class="mdc-button__label">Delete</span>');return c.outerHTML}).join("")+
+      '<i class="sep" aria-hidden="true"></i><button type="button" class="ep-isl-x" data-islx="x" title="'+(mode?"Cancel":"Clear selection")+'" aria-label="'+(mode?"Cancel":"Clear selection")+'">'+mi("close")+'</button>'}
+  var mw=Math.max(240,Math.round(r.width)-24)+"px";if(isl.style.maxWidth!==mw)isl.style.maxWidth=mw;
+  if(!isl.classList.contains("cmp")&&isl.scrollWidth>isl.clientWidth+1)isl.classList.add("cmp");
   var x=Math.round(r.left+r.width/2)+"px";if(isl.style.left!==x)isl.style.left=x}catch(e){}}
-window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#epSelIsl [data-isl]");if(!b)return;ev.preventDefault();ev.stopPropagation();var bar=islBar();if(!bar)return;
-  var real=[].filter.call(bar.querySelectorAll("button"),function(x){return !x.classList.contains("ep-pinoff")})[+b.getAttribute("data-isl")];if(real)real.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}));setTimeout(selIsland,0);setTimeout(selIsland,120)},true);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#epSelIsl [data-isl],#epSelIsl [data-islx]");if(!b)return;ev.preventDefault();ev.stopPropagation();var bar=islBar();if(!bar)return;
+  var xk=b.getAttribute("data-islx");if(xk){if(xk==="all")islAll(bar,true);else{var cx=bar.querySelector('[data-selm="cancel"]');if(bar.classList.contains("ep-selm-act")&&cx)cx.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}));else islAll(bar,false)}setTimeout(selIsland,0);setTimeout(selIsland,150);return}
+  var real=islBtns(bar)[+b.getAttribute("data-isl")];if(real)real.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}));setTimeout(selIsland,0);setTimeout(selIsland,120)},true);
 window.addEventListener("click",function(){setTimeout(selIsland,0);setTimeout(selIsland,150)},true);
 epStep(selIsland);addEventListener("resize",function(){setTimeout(selIsland,0)});
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||t.closest("button,a,input,label,select,textarea,.eg-tdcb,.ep2-menu,[data-rowmenu],[data-menu]"))return;var tr=t.closest("#egDrawer tbody tr, #epPage tbody tr");if(!tr)return;var fr=tr.closest(".eg-tdframe");if(!fr||fr.classList.contains("eph-ovtf")||fr.classList.contains("ep-nosel"))return;
