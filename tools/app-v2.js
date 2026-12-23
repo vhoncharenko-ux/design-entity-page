@@ -6129,10 +6129,10 @@ epStep(connStMove);
 /* ===== 23.12 review (34): new illustrations for the explainer banners ===== */
 /* Illustrations for the explainer banners (device, gateway): soft gradient fills, round shapes, thick round lines.
    Palette: dark green #033633, green #86c96f, beige #ece8dd. */
-var ILDK="#033633",ILGR="#86c96f",ILBG="#ece8dd",ILCAP='font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="rgba(0,0,0,.6)" text-anchor="middle"';
+var ILDK="#033633",ILGR="#4fbf7f",ILBG="#ece8dd",ILCAP='font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="rgba(0,0,0,.6)" text-anchor="middle"';
 function illDefs(p){return '<defs>'+
  '<linearGradient id="'+p+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+ILGR+'"/><stop offset="1" stop-color="'+ILGR+'" stop-opacity=".12"/></linearGradient>'+
- '<linearGradient id="'+p+'gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bd786"/><stop offset="1" stop-color="#5fb26a"/></linearGradient>'+
+ '<linearGradient id="'+p+'gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fca8b"/><stop offset="1" stop-color="#198038"/></linearGradient>'+
  '<linearGradient id="'+p+'d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c5148"/><stop offset="1" stop-color="'+ILDK+'"/></linearGradient>'+
  '<linearGradient id="'+p+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+ILBG+'"/><stop offset="1" stop-color="'+ILBG+'" stop-opacity=".1"/></linearGradient>'+
  '<linearGradient id="'+p+'t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c5148" stop-opacity=".55"/><stop offset="1" stop-color="#0c5148" stop-opacity="0"/></linearGradient>'+
@@ -6145,8 +6145,8 @@ var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria
  '<rect x="246" y="140" width="26" height="26" rx="9" fill="url(#edt)" transform="rotate(12 259 153)"/>'+
  /* the flows */
  '<path d="M150 80H306M150 116H306" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
- '<rect x="184" y="66" width="88" height="28" rx="14" fill="'+ILBG+'"/><text x="228" y="84.5" font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="'+ILDK+'" text-anchor="middle">telemetry</text>'+
- '<rect x="184" y="102" width="88" height="28" rx="14" fill="'+ILBG+'"/><text x="228" y="120.5" font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="'+ILDK+'" text-anchor="middle">attributes</text>'+
+ '<circle cx="192" cy="80" r="6" fill="'+ILDK+'"/><circle cx="228" cy="80" r="6" fill="'+ILDK+'"/><circle cx="264" cy="80" r="6" fill="'+ILDK+'"/>'+
+ '<circle cx="210" cy="116" r="6" fill="'+ILDK+'"/><circle cx="246" cy="116" r="6" fill="'+ILDK+'"/><circle cx="282" cy="116" r="6" fill="'+ILDK+'"/>'+
  /* the device */
  '<path d="M90 52V40M126 52V40M90 156V144M126 156V144M62 80H50M62 116H50" fill="none" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round"/>'+
  '<rect x="62" y="52" width="92" height="92" rx="26" fill="url(#edd)"/>'+
@@ -6179,3 +6179,9 @@ var ILL_GW='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-
 
 XDEVSVG=ILL_DEV;
 var gwExplainHIll=gwExplainH;gwExplainH=function(){return gwExplainHIll().replace(/<svg[\s\S]*<\/svg>/,ILL_GW)};
+
+
+/* 23.12 (35): Add new device — Device profile and Gateway labels carry the icons these fields have in Details */
+function awLabIc(){try{var d=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev");if(!d)return;[].forEach.call(d.querySelectorAll(".ep-aw-body .l"),function(l){if(l.querySelector(".ep-awlic"))return;var t=l.textContent.trim();
+  if(/^Device profile/.test(t))l.insertAdjacentHTML("afterbegin",'<i class="ep-awlic ep-awlic-d" aria-hidden="true">D</i>');else if(t==="Gateway")l.insertAdjacentHTML("afterbegin",'<i class="ep-awlic" aria-hidden="true">'+mi("lan")+'</i>')})}catch(e){}}
+epStep(awLabIc);var awRenderLI=awRender;awRender=function(){var r=awRenderLI.apply(this,arguments);awLabIc();return r};

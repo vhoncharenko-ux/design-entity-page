@@ -7482,3 +7482,8 @@ html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph
 /* View all: no stroke */
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subla:not(#_):not(#_):not(#_):not(#_){border-color:transparent!important;background:none!important;padding:0 2px 0 8px!important}
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subla:not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important;border-color:transparent!important}
+/* Add new device: the gateway explainer card gets a light ground again */
+html body .ep-dlg.ep-aw .ep-awgw .ep-xban.ep-xban-gw:not(#_):not(#_):not(#_):not(#_):not(#_){background:#f4f7f6!important;border-color:rgba(0,0,0,.06)!important}
+html body .ep-dlg.ep-aw .ep-awlic{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:8px;vertical-align:-3px;font-style:normal;color:rgba(0,0,0,.54)}
+html body .ep-dlg.ep-aw .ep-awlic .mat-icon:not(#_):not(#_){font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg.ep-aw .ep-awlic.ep-awlic-d{border-radius:4px;background:rgba(0,0,0,.38);color:#fff;font:700 10px/16px Roboto,sans-serif}
