@@ -6171,7 +6171,7 @@ var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria
  '<circle cx="192" cy="80" r="6" fill="'+ILDK+'"/><circle cx="228" cy="80" r="6" fill="'+ILDK+'"/><circle cx="264" cy="80" r="6" fill="'+ILDK+'"/>'+
  '<circle cx="210" cy="116" r="6" fill="'+ILDK+'"/><circle cx="246" cy="116" r="6" fill="'+ILDK+'"/><circle cx="282" cy="116" r="6" fill="'+ILDK+'"/>'+
  /* the device */
- '<path d="M90 52V39M126 52V39M90 157V144M126 157V144M62 80H49M62 116H49" fill="none" stroke="'+ILGR+'" stroke-width="8" stroke-linecap="round"/>'+   /* 24.12: the pins are green, as the lines that leave the device */
+ '<path d="M90 52V39M126 52V39M90 157V144M126 157V144M62 80H49M62 116H49" fill="none" stroke="#a3d9b6" stroke-width="8" stroke-linecap="round"/>'+   /* 24.12: the pins have the colour of the chip itself */
  '<rect x="62" y="52" width="92" height="92" rx="26" fill="#a3d9b6"/>'+   /* 24.12: as the devices in the gateway picture — pale green tile, dark core */
  '<rect x="86" y="76" width="44" height="44" rx="13" fill="url(#edd)"/>'+   /* 24.12: no dot in the core */
  /* the platform */
