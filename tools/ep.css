@@ -7262,8 +7262,6 @@ html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg:not(#_){row-gap:18px!important}
 html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg>*+*:not(#_){margin-top:6px}
 html body .ep-dlg .ep-pcards [data-osv]:not(#_):not(#_):not(#_){border-radius:6px!important}
 html body .ep-dlg.ep-dlg-conn .ep-cgt-row{display:none!important}
-/* sub-tabs (Events / Audit logs / Version control …): a divider under them, as wide as the switch itself */
-html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs:not(#_){align-self:flex-start;width:max-content;max-width:calc(100% - 32px);padding-bottom:10px!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
 /* relation line: the device chip carries the device icon */
 html body .tb-root .ep-rline-chip .mat-icon:not(#_):not(#_){font-size:14px!important;width:14px!important;height:14px!important;line-height:14px!important;margin-right:5px;vertical-align:-2px;color:rgba(0,0,0,.54)!important}
 /* New widget: key chips and the Add key list start with the value type icon */
@@ -7274,7 +7272,6 @@ html body .tb-root #epPage .eg-tdframe>.eg-tdhead:not(#_):not(#_):not(#_):not(#_
 html body .tb-root.tb-root.ep-dsel #egTable :is(mat-checkbox,.mat-column-select,.mdc-checkbox,.mat-mdc-checkbox):not(#_){pointer-events:auto!important;cursor:pointer!important;opacity:1!important}
 html body .tb-root.tb-root.ep-lsel .eg-tdtbl :is(.eg-tdcb,.eg-tdbox):not(#_){pointer-events:auto!important;cursor:pointer!important;opacity:1!important}
 html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg>label+label:not(#_):not(#_):not(#_):not(#_){margin-top:10px!important}
-html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom:1px solid rgba(0,0,0,.08)!important;padding-bottom:10px!important;margin-bottom:8px!important}
 /* list-style tables: one header line across the whole width (the cells no longer draw their own pieces of it) */
 html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:is(.ep-lrows,.ep-lrov) .eg-tdtbl thead th:not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom:0!important}
 html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:is(.ep-lrows,.ep-lrov) .eg-tdtbl thead tr:not(#_):not(#_):not(#_):not(#_):not(#_){box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)!important}
@@ -7326,3 +7323,17 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban.eph-cban-rl 
 /* section and group icons: a step darker */
 html body .tb-root.tb-root .eph-ovt .eph-ovth .eph-subic:not(#_):not(#_):not(#_){color:rgba(0,0,0,.54)!important}
 html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsub.ep-fold>span[data-gic]:not(#_)::before{color:rgba(0,0,0,.54)!important}
+
+/* ===== 23.12 review (17) ===== */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdtbl thead th[data-l]:not(#_):not(#_){font-size:0!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdtbl thead th[data-l]::after{content:attr(data-l);font:400 12px/16px Roboto,sans-serif;letter-spacing:.2px;color:rgba(0,0,0,.54)}
+/* groups (Organization, Processing, Firmware & software): no icon; section icons stay on Alarms and the tables below */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsub.ep-fold>span[data-gic]:not(#_):not(#_)::before{content:none!important;display:none!important}
+/* Add parent / child: the pick table takes the full width, rows start with a radio button */
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.ep-relprow2:not(#_):not(#_):not(#_){display:block!important}
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.ep-relprow2>.k:not(#_):not(#_):not(#_){display:block;width:auto!important;padding:0 0 8px!important}
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.ep-relprow2>.v:not(#_):not(#_):not(#_){width:100%!important;max-width:none!important;margin:0!important}
+html body .ep-dlg.ep-dlg-reladd .ep-relhead:not(#_),html body .ep-dlg.ep-dlg-reladd .ep-relrow:not(#_):not(#_):not(#_){grid-template-columns:20px 1fr 200px}
+html body .ep-dlg.ep-dlg-reladd .ep-relrow .rb{box-sizing:border-box;width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.54);display:inline-block;position:relative}
+html body .ep-dlg.ep-dlg-reladd .ep-relrow.sel .rb{border-color:#033633}
+html body .ep-dlg.ep-dlg-reladd .ep-relrow.sel .rb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#033633}

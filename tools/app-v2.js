@@ -546,7 +546,7 @@ function hTopBar(){var tools=$(".tb-main-toolbar>.mat-toolbar-tools");if(!tools)
 var show0h=show;show=function(){var x=show0h.apply(this,arguments);try{hTopBar();var rt=$(".tb-root");rt.classList.toggle("ep-vh",V()==="h");["1","2","3"].forEach(function(k){rt.classList.toggle("ep-pre"+k,String(S.preset)===k)})}catch(e){}return x};
 
 /* --- overview building blocks --- */
-function hAgo(k){return ["just now","2 min ago","14 min ago","1 h ago","3 h ago","Yesterday, 18:20","2 days ago","Nov 28, 09:12"][k%8]}
+function hAgo(k){return ["just now","2 min ago","14 min ago","1 h ago","3 h ago","Yesterday, 18:20","2 d ago","Nov 28, 09:12"][k%8]}
 function hStats(a){return '<div class="eph-stats">'+a.map(function(x){return '<div class="eph-stat"><span class="l">'+x[0]+'</span><span class="v'+(x[3]?' '+x[3]:'')+'">'+x[1]+'</span>'+(x[2]?'<span class="s">'+x[2]+'</span>':'')+'</div>'}).join("")+'</div>'}
 function hCard(t,body,link,cls){return '<div class="epd-sec eph-card'+(cls?' '+cls:'')+'"><div class="epd-sech"><span>'+t+'</span><span class="flex-1"></span>'+(link?'<button class="mdc-button epd-edit" data-gtab="'+link+'"><span class="mdc-button__label">View all</span></button>':'')+'</div>'+body+'</div>'}
 function hRows(a,empty){return a.length?a.map(function(x){return '<div class="epd-row"><span class="epd-k">'+x[0]+'</span><span class="epd-v">'+x[1]+(x[2]?'<span class="epf-time">'+x[2]+'</span>':'')+'</span></div>'}).join(""):'<div class="epd-row epf-empty">'+(empty||"Nothing yet")+'</div>'}
@@ -755,7 +755,7 @@ function favOf(r){S.fav=S.fav||{};return S.fav[favKey(r)]||favDef(r)}
 function favHas(r,kind,k){return favOf(r)[kind].indexOf(k)>=0}
 function favToggle(r,kind,k){var f=favOf(r),c={t:f.t.slice(),a:f.a.slice()},i=c[kind].indexOf(k);if(i>=0)c[kind].splice(i,1);else c[kind].push(k);S.fav=S.fav||{};S.fav[favKey(r)]=c;save()}
 function favStar(kind,k,on){return '<button class="mdc-icon-button mat-mdc-icon-button eph-star'+(on?' on':'')+'" data-fav="'+kind+'|'+q(k)+'" title="'+(on?'Unpin from Overview':'Pin to Overview')+'">'+mi(on?"star":"star_border")+'</button>'}
-function favCard(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r),ago=function(j){return act?hAgo(j+1):'<span class="eph-stale">3 days ago</span>'};
+function favCard(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r),ago=function(j){return act?hAgo(j+1):'<span class="eph-stale">3 d ago</span>'};
   var tr=f.t.map(function(k,j){var v=(tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1];return '<div class="epd-row eph-fav"><span class="epd-k">'+favStar("t",k,1)+k+'</span><span class="epd-v">'+v+'<span class="epf-time">'+ago(j)+'</span><button class="mdc-icon-button mat-mdc-icon-button eph-ic eph-hist" title="Show history">'+mi("show_chart")+'</button></span></div>'}).join("");
   var ar=f.a.map(function(k){var a=at.filter(function(x){return x[0]===k})[0]||[k,"—",0];return '<div class="epd-row eph-fav"><span class="epd-k">'+favStar("a",k,1)+k+'</span><span class="epd-v">'+a[1]+'<span class="epf-time">'+(a[2]>=4000?"Updated "+Math.round(a[2]/1440)+" d ago":hAgo(1))+'</span></span></div>'}).join("");
   var empty=function(kind){return '<div class="epd-row epf-empty eph-favempty">No '+kind+' pinned. Use ☆ in <a class="ep-link" data-gtab="'+(kind==="telemetry"?"Latest telemetry":"Attributes")+'">'+(kind==="telemetry"?"Latest telemetry":"Attributes")+'</a>.</div>'};
@@ -873,7 +873,7 @@ var overviewHDedup=overviewH;overviewH=function(r){var h=overviewHDedup(r);if(["
 /* 08.12 (tech support #1): device health in the header — status + last activity (any message, incl. keepalive) + last telemetry (newest key timestamp).
    Together they show "connected but sends no data". The Connection block keeps the rest (connect / disconnect, timeout, credentials). */
 function hHealth(r){if(S.ent!=="device")return "";var on=r.st!==0,nodata=on&&r.kind==="gw";
-  var la=on?"2 min ago":"3 days ago",lt=on?(nodata?"1 h ago":"2 min ago"):"3 days ago";
+  var la=on?"2 min ago":"3 d ago",lt=on?(nodata?"1 h ago":"2 min ago"):"3 d ago";
   return '<span class="eph-health"><span>Last activity <b'+(on?'':' class="warn"')+'>'+la+'</b></span><span class="sep">·</span><span>Last telemetry <b'+(on&&!nodata?'':' class="warn"')+'>'+lt+'</b></span>'+(nodata?'<span class="eph-hwarn" title="The device is active (keepalive) but has not sent telemetry for 1 h">'+mi("warning")+'Active, no telemetry</span>':'')+'</span>'}
 var headHHealth=headH;headH=function(r,page){var h=headHHealth(r,page);if(S.ent!=="device"||!h)return h;return h.replace(/<span class="epd-sub">[^<]*<\/span>/,'<span class="epd-sub">'+hHealth(r)+'</span>')};
 var hTopBarHealth=hTopBar;hTopBar=function(){hTopBarHealth();var st=$("#epTopH");if(st&&S.ent==="device"&&V()==="h"&&S.screen==="page"&&!st.querySelector(".eph-health"))st.insertAdjacentHTML("beforeend",hHealth(rec()))};
@@ -946,7 +946,7 @@ function kChart(k,tw){var r=rec(),act=r.st!==0,N={"1 h":60,"24 h":96,"7 d":84}[t
   return '<svg viewBox="0 0 '+W+' '+H+'" class="eph-kchart-svg">'+grid+'<polygon points="'+L+','+(H-B-10)+' '+d+' '+pts[pts.length-1][0].toFixed(1)+','+(H-B-10)+'" fill="'+(act?'rgba(0,105,92,.08)':'rgba(0,0,0,.05)')+'"/><polyline points="'+d+'" fill="none" stroke="'+(act?'#00695c':'rgba(0,0,0,.38)')+'" stroke-width="1.6"/>'+
     '<text x="'+L+'" y="'+(H-6)+'" class="ax">'+lbl[0]+'</text><text x="'+((W+L)/2)+'" y="'+(H-6)+'" class="ax" text-anchor="middle">'+lbl[1]+'</text><text x="'+(W-8)+'" y="'+(H-6)+'" class="ax" text-anchor="end">'+lbl[2]+'</text></svg>'}
 function dlgKChart(k,tw){tw=tw||"24 h";var r=rec(),v=(telOf(r).filter(function(x){return x[0]===k})[0]||[k,"—"])[1];
-  dlgOpen(k,'<div class="eph-kchead"><span class="v">'+v+'</span><span class="eph-dim">'+(r.st!==0?'Updated 2 min ago':'Last value 3 days ago')+'</span><span class="flex-1"></span>'+dlgToggle("ktw",["1 h","24 h","7 d"],tw)+'</div>'+kChart(k,tw),
+  dlgOpen(k,'<div class="eph-kchead"><span class="v">'+v+'</span><span class="eph-dim">'+(r.st!==0?'Updated 2 min ago':'Last value 3 d ago')+'</span><span class="flex-1"></span>'+dlgToggle("ktw",["1 h","24 h","7 d"],tw)+'</div>'+kChart(k,tw),
     '<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close">'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart");$(".ep-dlg").setAttribute("data-k",k)}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-kchart]");if(b){ev.stopPropagation();ev.preventDefault();dlgKChart(b.getAttribute("data-kchart"));return}
   var s=ev.target.closest&&ev.target.closest('[data-dlgset^="ktw|"]');if(s){ev.stopPropagation();dlgKChart($(".ep-dlg").getAttribute("data-k"),s.getAttribute("data-dlgset").split("|")[1]);return}
@@ -964,7 +964,7 @@ function vcSpark(k,act){var h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(
 favCard=function(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r);
   var tc=f.t.map(function(k,j){var v=(tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1],m=String(v).match(/^(-?[\d.,]+)\s*(.*)$/);
     return '<div class="eph-vc eph-fav">'+'<div class="t"><span>'+k+'</span>'+favStar("t",k,1)+'</div><div class="v">'+(m?m[1]+(m[2]?'<span class="u">'+m[2]+'</span>':''):v)+'</div>'+
-      '<div class="s'+(act?'':' stale')+'">'+(act?hAgo(j+1):"3 days ago")+'</div><button class="eph-sparkbtn eph-vcbtn" title="Show '+k+' on a chart">'+vcSpark(k,act)+'</button></div>'}).join("");
+      '<div class="s'+(act?'':' stale')+'">'+(act?hAgo(j+1):"3 d ago")+'</div><button class="eph-sparkbtn eph-vcbtn" title="Show '+k+' on a chart">'+vcSpark(k,act)+'</button></div>'}).join("");
   var ac=f.a.map(function(k){var a=at.filter(function(x){return x[0]===k})[0]||[k,"—",0];
     return '<div class="eph-vc eph-vca eph-fav"><div class="t"><span>'+k+'</span>'+favStar("a",k,1)+'</div><div class="v sm">'+a[1]+'</div><div class="s">Attribute · updated '+(a[2]>=1440?Math.round(a[2]/1440)+" d ago":hAgo(1))+'</div></div>'}).join("");
   var add='';
@@ -1030,7 +1030,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
    A/B (Variants → Pinned keys): rows with sparklines, or cards with charts */
 favCard=function(r){var f=favOf(r),act=r.st!==0,tel=telOf(r),at=attrsOf(r),cards=(S.pinv||"rows")==="cards";
   var tv=function(k){return (tel.filter(function(x){return x[0]===k})[0]||[k,"—"])[1]},av=function(k){return at.filter(function(x){return x[0]===k})[0]||[k,"—",0]};
-  var age=function(j){return act?hAgo(j+1):"3 days ago"},upd=function(m){return m>=1440?Math.round(m/1440)+" d ago":hAgo(1)};
+  var age=function(j){return act?hAgo(j+1):"3 d ago"},upd=function(m){return m>=1440?Math.round(m/1440)+" d ago":hAgo(1)};
   var head=function(t,tab,note){return '<div class="epd-sech eph-pinh"><span>'+t+'</span>'+(note?'<span class="eph-favnote2">'+note+'</span>':'')+'<span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="'+tab+'"><span class="mdc-button__label">View all</span></button></div>'};
   var empty=function(tab,what){return '<div class="epd-row epf-empty eph-favempty">No '+what+' pinned. Use ☆ in <a class="ep-link" data-gtab="'+tab+'">'+tab+'</a>.</div>'};
   var T,A;
@@ -1094,7 +1094,7 @@ function attrValue(r,k){var a=attrsOf(r),f=a.filter(function(x){return x[0]===k}
 function emptySpark(){return '<svg class="eg-spark eph-spark" width="48" height="24"><line x1="0" x2="48" y1="21" y2="21" stroke="rgba(0,0,0,.24)" stroke-dasharray="2 2"/></svg>'}
 function emptyChart(){return '<div class="eph-vchart eph-vchart-empty"><div class="yl"><span></span><span></span></div><div class="pl"><div class="eph-nochart">No data in the last 24 h</div><div class="xl"><span>24 h ago</span><span>12 h</span><span>now</span></div></div></div>'}
 favCard=function(r){var f=favOf(r),act=r.st!==0,cards=(S.pinv||"rows")==="cards";
-  var age=function(j){return act?hAgo(j+1):"3 days ago"},upd=function(m){return m>=1440?Math.round(m/1440)+" d ago":hAgo(1)};
+  var age=function(j){return act?hAgo(j+1):"3 d ago"},upd=function(m){return m>=1440?Math.round(m/1440)+" d ago":hAgo(1)};
   var head=function(t,tab,note){return '<div class="epd-sech eph-pinh"><span>'+t+'</span>'+(note?'<span class="eph-favnote2">'+note+'</span>':'')+'<span class="flex-1"></span><button class="mdc-button epd-edit" data-gtab="'+tab+'"><span class="mdc-button__label">View all</span></button></div>'};
   var grid=function(cls,items){var n=Math.min(items.length,4);return '<div class="eph-vcgrid '+cls+' eph-n'+n+'">'+items.join("")+'</div>'};
   var T=f.t.map(function(k,j){var v=telValue(r,k),has=v!=null,ch=has?keyCharts(k,v):true,val=has?v:"—";
@@ -1174,7 +1174,7 @@ function scnOf(r){if(r.st===0)return 5;var n=r.n||"";if(/^Thermostat/.test(n))re
 var NOW=new Date(2026,11,8,10,0);
 function tAt(f,span){return new Date(NOW.getTime()-(1-f)*(span||1440)*60000)}
 function fmtT(d,withDay){var t=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");if(!withDay&&d.getDate()===NOW.getDate())return "Today, "+t;if(!withDay&&d.getDate()===NOW.getDate()-1)return "Yesterday, "+t;return d.toLocaleString("en-US",{month:"short",day:"numeric"})+", "+t}
-function agoTxt(m){return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
+function agoTxt(m){return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"}
 function durTxt(m){return m<60?m+" min":(Math.round(m/30)/2)+" h"}
 /* header */
 hHealth=function(r){if(S.ent!=="device")return "";var s=SCN[scnOf(r)],nodata=scnOf(r)===3;
@@ -1648,7 +1648,7 @@ kChart=function(k,tw){tw=ktwOf(tw);var r=rec(),act=r.st!==0,span=KSPAN[tw],N=KN[
   return '<div class="eph-kcwrap" data-kc="'+q(JSON.stringify(cfg))+'"><svg viewBox="0 0 '+W+' '+H+'" class="eph-kchart-svg eg-chart eg-one">'+g+t+line+'<g class="eph-kchv"></g></svg></div>'};
 dlgKChart=function(k,tw){tw=ktwOf(tw);var r=rec(),v=(telOf(r).filter(function(x){return x[0]===k})[0]||[k,"—"])[1];
   var tg='<div class="tb-toggle-header" data-seg>'+KTW.map(function(w){return '<span class="tb-toggle'+(w===tw?' checked':'')+'" data-ktw="'+w+'">'+w+'</span>'}).join("")+'</div>';
-  dlgOpen(k,'<div class="eph-kchead"><span class="v">'+(withUnit(r,k,v)||v)+'</span><span class="eph-dim">'+(r.st!==0?'Updated 2 min ago':'Last value 3 days ago')+'</span><span class="flex-1"></span>'+tg+'</div>'+kChart(k,tw),
+  dlgOpen(k,'<div class="eph-kchead"><span class="v">'+(withUnit(r,k,v)||v)+'</span><span class="eph-dim">'+(r.st!==0?'Updated 2 min ago':'Last value 3 d ago')+'</span><span class="flex-1"></span>'+tg+'</div>'+kChart(k,tw),
     '<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close">'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart");$(".ep-dlg").setAttribute("data-k",k)};
 document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".ep-dlg [data-ktw]");if(!s)return;ev.stopPropagation();ev.preventDefault();dlgKChart($(".ep-dlg").getAttribute("data-k"),s.getAttribute("data-ktw"))},true);
 document.addEventListener("mousemove",function(ev){var w=ev.target.closest&&ev.target.closest(".eph-kcwrap");$$(".eph-kcwrap .eph-kctip").forEach(function(t){if(!w||!w.contains(t))t.remove()});$$(".eph-kcwrap .eph-kchv").forEach(function(gg){if(!w||!w.contains(gg))gg.innerHTML=""});if(!w)return;
@@ -1969,7 +1969,7 @@ function wBars(html){var yb=+((html.match(/&quot;yb&quot;:([\d.]+)/)||html.match
 function wState(k,r){var v=telValue(r,k),on=/^(true|false)$/i.test(String(v)),segs="";for(var i=0;i<12;i++){var o=Math.sin(i*1.7+k.length)>0;segs+='<i style="left:'+(i/12*100).toFixed(2)+'%;width:'+(100/12).toFixed(2)+'%;background:'+(o?'#00695c':'#cfd8dc')+'"></i>'}
   return '<div class="eph-wstate"><div class="bar">'+segs+'</div><div class="leg"><span><b style="background:#00695c"></b>'+(on?'true':'high')+'</span><span><b style="background:#cfd8dc"></b>'+(on?'false':'low')+'</span></div></div>'}
 function wCard(k,r,simple){var v=telValue(r,k),u=withUnit(r,k,v)||v||"—";return simple?'<div class="eph-wcardv simple"><span class="k">'+k+'</span><span class="v">'+u+'</span></div>':
-  '<div class="eph-wcardv"><span class="k">'+mi("timeline")+k+'</span><span class="v">'+u+'</span><span class="t">'+(r.st!==0?'Updated 2 min ago':'3 days ago')+'</span></div>'}
+  '<div class="eph-wcardv"><span class="k">'+mi("timeline")+k+'</span><span class="v">'+u+'</span><span class="t">'+(r.st!==0?'Updated 2 min ago':'3 d ago')+'</span></div>'}
 function wGauge(k,r,lin){var v=wNum(telValue(r,k)),u=keyUnit(r,k),mx=v==null?100:Math.pow(10,Math.ceil(Math.log10(Math.max(1,Math.abs(v)*1.4)))),f=v==null?0:Math.max(0,Math.min(1,v/mx));
   if(lin)return '<div class="eph-wlin"><div class="trk"><i style="width:'+(f*100).toFixed(1)+'%"></i></div><div class="sc"><span>0</span><span>'+mx+'</span></div><div class="v">'+(withUnit(r,k,telValue(r,k))||"—")+'</div></div>';
   var A=function(t){var a=Math.PI*(1-t);return (100+80*Math.cos(a)).toFixed(1)+","+(100-80*Math.sin(a)).toFixed(1)};
@@ -2422,7 +2422,7 @@ function relEff(d){return d.custom?String(d.ctype||"").trim():d.type}
 function relPrevH(d,r){var myT={device:"Device",asset:"Asset",customer:"Customer"}[S.ent]||"Device",me=relPill(r.n,myT),other=d.ent?relPill(d.ent,d.et):'<span class="ep-relpill-ph">'+mi(RELIC[d.et]||"memory")+'Select '+(d.et==="Asset"||d.et==="Entity view"?"an ":"a ")+d.et.toLowerCase()+'</span>',arrow='<span class="eph-relprev-t">'+q(relEff(d)||"type")+mi("arrow_forward")+'</span>';return d.dir==="up"?other+arrow+me:me+arrow+other}
 function relListH(d){var s=String(d.q||"").trim().toLowerCase(),rows=relRows(d.et).filter(function(x){return !s||x.n.toLowerCase().indexOf(s)>=0});
   if(!rows.length)return '<div class="ep-relnone">'+(s?"Nothing found":"No "+d.et.toLowerCase()+"s yet")+'</div>';
-  return rows.map(function(x){var on=x.n===d.ent;return '<button type="button" class="ep-relrow'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" data-relpick="'+q(x.n)+'"><span class="n">'+mi(RELIC[d.et]||"memory")+'<span>'+q(x.n)+'</span></span><span class="p">'+q(x.p)+'</span>'+mi("check")+'</button>'}).join("")}
+  return rows.map(function(x){var on=x.n===d.ent;return '<button type="button" class="ep-relrow'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" data-relpick="'+q(x.n)+'"><i class="rb" aria-hidden="true"></i><span class="n"><span>'+q(x.n)+'</span></span><span class="p">'+q(x.p)+'</span></button>'}).join("")}
 function relSync(){var d=GD.rel,r=rec();if(!d||!r)return;var pv=$(".ep-dlg-reladd .eph-relprev"),ls=$(".ep-dlg-reladd .ep-rellist"),b=$('.ep-dlg-reladd [data-dlg="reladdgo"]');if(pv)pv.innerHTML=relPrevH(d,r);if(ls)ls.innerHTML=relListH(d);if(b)b.disabled=!(d.ent&&relEff(d))}
 function dlgRelAdd(dir){var r=rec();GD.rel=GD.rel&&GD.rel.open&&GD.rel.dir===dir?GD.rel:{dir:dir,type:"Contains",custom:0,ctype:"",et:dir==="up"?"Asset":"Device",ent:"",info:"",q:"",open:1};var d=GD.rel;
   var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'};
@@ -2432,7 +2432,7 @@ function dlgRelAdd(dir){var r=rec();GD.rel=GD.rel&&GD.rel.open&&GD.rel.dir===dir
     row("Relation type*",seg("relt",["Contains","Manages","Custom"],d.custom?"Custom":d.type,"Relation type")+(d.custom?'<input class="ep-gfin ep-relct" data-rx="ctype" aria-label="Your relation type" placeholder="Type your own, e.g. Powers" value="'+q(d.ctype||"")+'" autocomplete="off">':'')+'<div class="ep-radnote">Contains and Manages are the suggested types. You can also use your own: pick Custom and type its name.</div>')+
     row("Additional info",'<textarea class="ep-gfin" data-rf="info" rows="1" placeholder="Optional JSON, e.g. {&quot;zone&quot;: &quot;north&quot;}" spellcheck="false">'+q(d.info||"")+'</textarea>')+
     row(who+" type",seg("relet",RELET,d.et,who+" type"))+
-    row(who+"*",'<div class="ep-relpick"><label class="ep-relsearch">'+mi("search")+'<input data-rx="q" aria-label="Search" placeholder="Search '+d.et.toLowerCase()+'s" value="'+q(d.q||"")+'" autocomplete="off"></label><div class="ep-relhead"><span>Name</span><span>'+(d.et==="Customer"?"":"Profile")+'</span></div><div class="ep-rellist" role="listbox" aria-label="'+who+'">'+relListH(d)+'</div></div>',"ep-relprow2")+'</div>';
+    row(who+"*",'<div class="ep-relpick"><label class="ep-relsearch">'+mi("search")+'<input data-rx="q" aria-label="Search" placeholder="Search '+d.et.toLowerCase()+'s" value="'+q(d.q||"")+'" autocomplete="off"></label><div class="ep-relhead"><span></span><span>Name</span><span>'+(d.et==="Customer"?"":"Profile")+'</span></div><div class="ep-rellist" role="listbox" aria-label="'+who+'">'+relListH(d)+'</div></div>',"ep-relprow2")+'</div>';
   dlgOpen(dir==="up"?"Add parent":"Add child",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","reladdgo",1,!(d.ent&&relEff(d))),"ep-dlg-gadd ep-dlg-gform ep-dlg-reladd");
   if(d.focus){var f=$(".ep-dlg-reladd "+d.focus);d.focus="";if(f)try{f.focus()}catch(e){}}}
 document.addEventListener("change",function(ev){var t=ev.target,d=GD.rel;if(!d||!t.closest||!t.closest(".ep-dlg-reladd"))return;var inf=$('.ep-dlg-reladd [data-rf="info"]');
@@ -3437,7 +3437,7 @@ function wmDonut(keys,r,hole){var V=keys.map(function(k){return Math.abs(wNum(te
 function wmBars(keys,r){var V=keys.map(function(k){return wNum(telValue(r,k))||0}),mx=Math.max.apply(null,V.map(Math.abs))||1,C=["#42a5f5","#66bb6a","#ffa726","#7e57c2"];
   return '<div class="ep-wmbars">'+keys.map(function(k,i){return '<div class="b"><span class="v">'+q(String(telValue(r,k)))+'</span><i style="height:'+(Math.abs(V[i])/mx*100).toFixed(0)+'%;background:'+C[i%4]+'"></i><span class="k">'+q(k)+'</span></div>'}).join("")+'</div>'}
 function wmTable(keys,r){return '<table class="ep-wmtbl"><thead><tr><th>Timestamp ↓</th>'+keys.map(function(k){return '<th>'+q(k)+'</th>'}).join("")+'</tr></thead><tbody>'+[0,1,2,3].map(function(i){var d=new Date(NOW.getTime()-(i*7+2)*60000);return '<tr><td>'+tsFmt(d)+'</td>'+keys.map(function(k){var v=wNum(telValue(r,k));return '<td>'+(v==null?q(telValue(r,k)||"—"):(v*(1-i*.01)).toFixed(String(v).indexOf(".")>=0?1:0))+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'}
-function wmPreview(w,keys,r){var k=keys[0];if(w==="Value and chart card"){var v=telValue(r,k);return '<div class="ep-wmvc"><div class="h">'+mi("timeline")+q(k)+'</div><div class="row"><div class="v">'+q(withUnit(r,k,v)||v||"—")+'</div><div class="sp">'+favSpark(k,r.st!==0).replace(/<svg class="eg-spark eph-spark" width="(\d+)" height="(\d+)"/,'<svg class="ep-wmsp" viewBox="0 0 $1 $2" preserveAspectRatio="none"')+'</div></div><div class="t">'+(r.st!==0?"Updated 2 min ago":"3 days ago")+'</div></div>'}if(/^(Time series chart|Line chart|Point chart|Range chart)$/.test(w))return kChart(k,"24h");if(w==="State chart")return wState(k,r);
+function wmPreview(w,keys,r){var k=keys[0];if(w==="Value and chart card"){var v=telValue(r,k);return '<div class="ep-wmvc"><div class="h">'+mi("timeline")+q(k)+'</div><div class="row"><div class="v">'+q(withUnit(r,k,v)||v||"—")+'</div><div class="sp">'+favSpark(k,r.st!==0).replace(/<svg class="eg-spark eph-spark" width="(\d+)" height="(\d+)"/,'<svg class="ep-wmsp" viewBox="0 0 $1 $2" preserveAspectRatio="none"')+'</div></div><div class="t">'+(r.st!==0?"Updated 2 min ago":"3 d ago")+'</div></div>'}if(/^(Time series chart|Line chart|Point chart|Range chart)$/.test(w))return kChart(k,"24h");if(w==="State chart")return wState(k,r);
   if(w==="Bar chart"||w==="Bar chart with labels")return wBars(kChart(k,"24h"));if(w==="Bars")return wmBars(keys,r);if(w==="Time series table")return wmTable(keys,r);return wmDonut(keys,r,w!=="Pie"&&w!=="Polar area"&&w!=="Radar")}
 function wmHTML(){var r=rec(),W=S.wm||{},keys=W.keys||[],B=S.wbundle&&WMB.indexOf(S.wbundle)>=0?S.wbundle:null,L=B?(WMW[B]||[]):[],i=Math.max(0,Math.min(L.length-1,W.i||0)),w=L[i];
   var bar='<div class="ep-wmbar"><span class="ep-wmcur">Current bundle</span><button class="ep-wmsel" data-wm="bundle" aria-haspopup="listbox"><span class="t">'+(B?q(B):'<span class="ph">Widgets bundle</span>')+'</span>'+(B?'<span class="sys">System</span>':'')+mi("arrow_drop_down")+'</button><span class="flex-1"></span>'+
@@ -5447,13 +5447,13 @@ window.addEventListener("keydown",function(ev){if(!SEDIT||!ev.target.classList||
 function styClone(src){var c=src.cloneNode(true),A=[src].concat([].slice.call(src.querySelectorAll("*"))),B=[c].concat([].slice.call(c.querySelectorAll("*"))),P=["display","align-items","gap","font","letter-spacing","color","background-color","padding","margin","border-radius","height","line-height","vertical-align","white-space","fill","stroke","stroke-width","stroke-dasharray","stroke-linejoin","box-sizing"];
   A.forEach(function(e,i){var cs=getComputedStyle(e),t="";P.forEach(function(p){t+=p+":"+cs.getPropertyValue(p)+" !important;"});B[i].setAttribute("style",t.replace(/"/g,"'"))});return c.outerHTML}
 /* platform texts (locale en_US, alarm.activity): "Alarm was acknowledged by user …", "Alarm was cleared by user …", "Alarm was assigned by user … to user …" */
-var ALDNOTE={"High CO2":[["Tenant Admin","2 hours ago","Checked on site: the reading matches the handheld meter."],["Tenant Admin","1 hour ago","Ventilation was off after maintenance. Switched it back on, watching the trend."]],
-  "Device inactive":[["Tenant Admin","1 day ago","Power outage on the floor. The device came back online on its own."]],
-  "High temperature":[["Tenant Admin","3 hours ago","Window was open during cleaning, the spike is expected."]],
-  "Low battery":[["Tenant Admin","2 days ago","Battery replacement is planned for the next visit."]]};
-var ALDGEN=[[],[["Tenant Admin","5 hours ago","Looking into it."]],[["Tenant Admin","1 day ago","Created a ticket for the facility team."],["Tenant Admin","20 hours ago","Ticket is closed, the threshold stays as it is."]],[]];
+var ALDNOTE={"High CO2":[["Tenant Admin","2 h ago","Checked on site: the reading matches the handheld meter."],["Tenant Admin","1 h ago","Ventilation was off after maintenance. Switched it back on, watching the trend."]],
+  "Device inactive":[["Tenant Admin","1 d ago","Power outage on the floor. The device came back online on its own."]],
+  "High temperature":[["Tenant Admin","3 h ago","Window was open during cleaning, the spike is expected."]],
+  "Low battery":[["Tenant Admin","2 d ago","Battery replacement is planned for the next visit."]]};
+var ALDGEN=[[],[["Tenant Admin","5 h ago","Looking into it."]],[["Tenant Admin","1 d ago","Created a ticket for the facility team."],["Tenant Admin","20 h ago","Ticket is closed, the threshold stays as it is."]],[]];
 function aldSeed(key,type,status,assignee){var h=0,i;for(i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;var out=[],u=(ALDNOTE[type]&&h%3!==0)?ALDNOTE[type]:ALDGEN[h%ALDGEN.length];
-  if(assignee&&!/^Unassigned$/.test(assignee))out.push({sys:1,t:"2 days ago",m:"Alarm was assigned by user Tenant Admin to user "+assignee});
+  if(assignee&&!/^Unassigned$/.test(assignee))out.push({sys:1,t:"2 d ago",m:"Alarm was assigned by user Tenant Admin to user "+assignee});
   u.forEach(function(c){out.push({a:c[0],t:c[1],m:c[2]})});
   if(/\bAcknowledged/.test(status))out.push({sys:1,t:"40 min ago",m:"Alarm was acknowledged by user Tenant Admin"});
   if(/Cleared/.test(status)&&h%2===0)out.push({sys:1,t:"25 min ago",m:"Alarm was cleared by user Tenant Admin"});return out}
@@ -5971,7 +5971,7 @@ var FOLDIC={"Processing":"account_tree","Organization":"corporate_fare","Firmwar
 function foldIcons(){try{$$("#egDrawer .eph-dsub.ep-fold").forEach(function(h){var t=h.firstElementChild;if(!t||t.classList.contains("ep-foldsum"))return;var ic=FOLDIC[t.textContent.trim()]||"";if((t.getAttribute("data-gic")||"")!==ic){if(ic)t.setAttribute("data-gic",ic);else t.removeAttribute("data-gic")}})}catch(e){}}
 epStep(foldIcons);
 /* Relations › Tables: the line between the tables says where this device stands in the hierarchy (as a system line of Activity) */
-function relLine(){try{$$("#egDrawer .eph-rtflow>.eph-rself, #epPage .eph-rtflow>.eph-rself").forEach(function(n){if(n.querySelector(".ep-rline-t"))return;var b=n.querySelector("b"),nm=b?b.textContent.trim():"";n.classList.add("ep-rline");n.insertAdjacentHTML("afterbegin",'<span class="ep-rline-t">Parents above \u00b7 <span class="ep-alc-chip ep-rline-chip">'+mi("devices_other")+q(nm)+'</span> is here \u00b7 children below</span>')})}catch(e){}}
+function relLine(){try{$$("#egDrawer .eph-rtflow>.eph-rself, #epPage .eph-rtflow>.eph-rself").forEach(function(n){if(n.querySelector(".ep-rline-t"))return;var b=n.querySelector("b"),nm=b?b.textContent.trim():"";n.classList.add("ep-rline");n.insertAdjacentHTML("afterbegin",'<span class="ep-rline-t">Parents above \u00b7 <span class="ep-alc-chip ep-rline-chip">'+mi("memory")+q(nm)+'</span> is here \u00b7 children below</span>')})}catch(e){}}
 epStep(relLine);
 
 /* 23.12 (10): selection in tab tables.
@@ -6057,3 +6057,16 @@ function grpPlace(){try{var rt=document.querySelector(".tb-root"),top=S.grpos===
     if(top&&!orgFirst)grp.forEach(function(x){box.insertBefore(x,pr)});
     else if(!top&&orgFirst)grp.forEach(function(x){if(fw)box.insertBefore(x,fw);else box.appendChild(x)})})}catch(e){}}
 epStep(grpPlace);
+
+
+/* ===== 23.12 review (17) ===== */
+/* telemetry tables: the value column is "Latest value". The header text itself stays "Value" (code finds the column by it); the label is drawn from data-l. */
+function telValHead(){try{$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){var tel=!!fr.querySelector('.eg-tdhead button[title="Add telemetry"]');if(!tel){var s=fr.closest(".eph-ovts"),t=s&&s.querySelector(".eph-axttl");tel=!!t&&/Telemetry$/.test(t.textContent.trim())}
+  [].forEach.call(fr.querySelectorAll("thead th"),function(th){if(th.textContent.trim()!=="Value")return;if(tel){if(th.getAttribute("data-l")!=="Latest value")th.setAttribute("data-l","Latest value")}else if(th.hasAttribute("data-l"))th.removeAttribute("data-l")})})}catch(e){}}
+epStep(telValHead);
+/* attribute rows get the same quick "Create widget" action as telemetry rows (it runs the row menu's Create widget) */
+function attrWidgetBtn(){try{$$(':is(#egDrawer,#epPage) td.eg-tdact>button[data-menu][data-kind="a"]').forEach(function(m){var td=m.parentNode;if(td.querySelector(".eph-kwa")||td.querySelector("[data-kchart]"))return;
+  m.insertAdjacentHTML("beforebegin",'<button type="button" class="mdc-icon-button mat-mdc-icon-button eph-ic eph-kchart eph-kwa" data-kwa="1" title="Create widget" aria-label="Create widget">'+mi("show_chart")+'</button>')})}catch(e){}}
+epStep(attrWidgetBtn);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-kwa]");if(!b)return;ev.preventDefault();ev.stopPropagation();var m=b.parentNode.querySelector("button[data-menu]");if(!m)return;m.click();
+  setTimeout(function(){var it=[].filter.call(document.querySelectorAll(".ep2-menu button"),function(x){return /Create widget$/.test(x.textContent.trim())})[0];if(it)it.click();else try{closeMenu()}catch(e){}},0)},true);
