@@ -7464,3 +7464,21 @@ html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:only-child:not(#_):not(#_)
 html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:only-child::after{content:none!important}
 /* the "Pin keys to see them here" hint goes under the groups (after the Show button) */
 html body .tb-root.ep-grptop :is(#egDrawer,#epPage) .ep-body>*:has(.eph-pinempty):not(#_):not(#_){order:2}
+/* ===== 23.12 review (32) ===== */
+html body .ep-dlg.ep-dlg-conn .ep-dlg-head .ep-cstate:not(#_):not(#_):not(#_){display:none!important}
+html body .ep-dlg.ep-dlg-conn .ep-cstep-tel .ep-fpanel-t .ep-cstate-s{margin-left:10px}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-ctop:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:16px!important;padding-bottom:16px!important}
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-ctop+.ep-cstep:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-cstep:not(.ep-cstep-tel):first-of-type:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:20px!important}
+/* "Make this device a gateway?": no line under the explainer */
+html body .ep-dlg.ep-dlg-gwx .ep-dlg-body>.ep-xban.ep-xban-gw:not(#_):not(#_):not(#_):not(#_){border-bottom:0!important}
+/* ===== 23.12 review (33) ===== */
+/* explainer banners use the product's dark green, not the bright teal */
+html body .ep-dlg .ep-xban .lnk:not(#_):not(#_),html body .ep-dlg .ep-xban .lnk .mat-icon:not(#_):not(#_):not(#_),html body .ep-dlg.ep-aw .ep-xban .hide.hide:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#033633!important}
+html body .ep-dlg .ep-xban:not(#_):not(#_):not(#_):not(.ep-xban-gw){background:linear-gradient(180deg,#eaf1ef 0%,rgba(234,241,239,.55) 55%,rgba(255,255,255,0) 100%)!important}
+/* Overview messages: the link action is black */
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph-cban-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph-cban-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mdc-button__label{color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph-cban-go:not(#_)::after{color:rgba(0,0,0,.6)}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph-cban-go:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover{background:rgba(0,0,0,.06)!important}
+/* View all: no stroke */
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subla:not(#_):not(#_):not(#_):not(#_){border-color:transparent!important;background:none!important;padding:0 2px 0 8px!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subla:not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.06)!important;border-color:transparent!important}
