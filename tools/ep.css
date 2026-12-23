@@ -7453,3 +7453,14 @@ html body .tb-root.tb-root.tb-root #egDrawer .eph-ovt .eph-ovts:not(:first-child
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alun:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alunrow td[data-strong]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-weight:500!important}
 /* alarm list rows: 10px above and below */
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) :is(.eg-tdframe.ep-lr-al,.eph-ovtf.ep-lrov) .eg-tdtbl tbody tr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:10px!important;padding-bottom:10px!important}
+/* ===== 23.12 review (30): Check connectivity — protocol as a switch with a caption ===== */
+html body .ep-dlg.ep-dlg-conn label.ep-protol:not(#_):not(#_){align-items:flex-start!important}
+html body .ep-dlg.ep-dlg-conn label.ep-protol>.l:not(#_),html body .ep-dlg.ep-dlg-conn label.ep-protol>span:first-child:not(.ep-protow):not(#_){padding-top:10px}
+html body .ep-dlg.ep-dlg-conn .ep-protow{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+html body .ep-dlg.ep-dlg-conn .ep-protocap{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .ep-dlg.ep-dlg-conn .ep-ctop:not(#_):not(#_){padding-top:16px!important}
+/* a single protocol stays plain information (no card, no check) */
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:only-child:not(#_):not(#_):not(#_):not(#_):not(#_){border:0!important;background:none!important;padding:0!important;display:inline-flex!important;box-shadow:none!important;cursor:default!important}
+html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:only-child::after{content:none!important}
+/* the "Pin keys to see them here" hint goes under the groups (after the Show button) */
+html body .tb-root.ep-grptop :is(#egDrawer,#epPage) .ep-body>*:has(.eph-pinempty):not(#_):not(#_){order:2}

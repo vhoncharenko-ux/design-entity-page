@@ -5763,8 +5763,12 @@ function foldAlign(){try{var d=document.getElementById("egDrawer");if(!d)return;
 epStep(foldAlign);
 /* Check connectivity: Protocol as cards (the segmented control becomes a row of cards with a line of meaning) */
 var PROTOC={HTTP:["language","Request and response. The simplest to try"],MQTT:["sync_alt","Publish and subscribe over an open session"],CoAP:["developer_board","Lightweight, over UDP, for constrained devices"]};
-function protoCards(){try{$$(".ep-dlg select[data-connproto]").forEach(function(sel){var lab=sel.closest("label"),g=lab&&lab.querySelector(".k-seg");if(!g||g.classList.contains("ep-pcards"))return;g.classList.add("ep-pcards");lab.classList.add("ep-pcardl");
-  [].forEach.call(g.querySelectorAll("[data-osv]"),function(b){var v=b.getAttribute("data-osv"),c=PROTOC[v]||["settings_ethernet",""];b.innerHTML=mi(c[0])+'<b>'+q(v)+'</b><span class="d">'+q(c[1])+'</span>'})})}catch(e){}}
+function protoCards(){try{$$(".ep-dlg select[data-connproto]").forEach(function(sel){var lab=sel.closest("label"),g=lab&&lab.querySelector(".k-seg");if(!g)return;var bs=g.querySelectorAll("[data-osv]");
+  if(bs.length<2){if(g.classList.contains("ep-pcards"))return;g.classList.add("ep-pcards");lab.classList.add("ep-pcardl");
+    [].forEach.call(bs,function(b){var v=b.getAttribute("data-osv"),c=PROTOC[v]||["settings_ethernet",""];b.innerHTML=mi(c[0])+'<b>'+q(v)+'</b><span class="d">'+q(c[1])+'</span>'});return}
+  /* 23.12 (30): several protocols — the same switch as Operating system, no icons; a line under it says what the picked protocol is */
+  var w=g.parentNode.classList.contains("ep-protow")?g.parentNode:null;if(!w){w=document.createElement("span");w.className="ep-protow";g.parentNode.insertBefore(w,g);w.appendChild(g);w.insertAdjacentHTML("beforeend",'<span class="ep-protocap" aria-live="polite"></span>');lab.classList.add("ep-protol")}
+  var on=g.querySelector('[data-osv][aria-pressed="true"]')||g.querySelector("[data-osv].on")||null,v=on?on.getAttribute("data-osv"):sel.value,cap=w.querySelector(".ep-protocap"),t=(PROTOC[v]||["",""])[1];if(cap&&cap.textContent!==t)cap.textContent=t})}catch(e){}}
 var osSegPC=osSeg;osSeg=function(){osSegPC();protoCards()};epStep(protoCards);
 var dlgOpenPC=dlgOpen;dlgOpen=function(){var r=dlgOpenPC.apply(this,arguments);try{osSeg()}catch(e){}return r};
 document.addEventListener("change",function(ev){if(ev.target.closest&&ev.target.closest("[data-connproto],[data-connos]"))setTimeout(function(){try{osSeg()}catch(e){}},0)});
@@ -5796,8 +5800,8 @@ function factsSide(){try{var pg=document.getElementById("epPage");if(!pg)return;
   if(!c){c=document.createElement("div");c.className="eph-facts eph-fstrip eph-fhealth eph-fc ep-fside";a.insertBefore(c,a.firstChild)}if(c.innerHTML!==top.innerHTML)c.innerHTML=top.innerHTML}catch(e){}}
 epStep(factsSide);
 /* Check connectivity: the groups have names — Settings (protocol, operating system), Instructions (the steps), Latest telemetry */
-function connTitles(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(!d)return;var top=d.querySelector(".ep-dlg-body>.ep-ctop");if(top&&!top.querySelector(":scope>.ep-cgt"))top.insertAdjacentHTML("afterbegin",'<div class="ep-fpanel-x ep-cgt">Settings</div>');
-  var st=d.querySelector(".ep-dlg-body>.ep-cstep:not(.ep-cstep-tel)"),gr=d.querySelector(".ep-dlg-body>.ep-cgt-row");if(st&&!gr)st.insertAdjacentHTML("beforebegin",'<div class="ep-cgt-row"><div class="ep-fpanel-x ep-cgt">Instructions</div></div>');else if(st&&gr&&gr.nextElementSibling!==st)st.parentNode.insertBefore(gr,st)}catch(e){}}
+function connTitles(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(!d)return;var top=d.querySelector(".ep-dlg-body>.ep-ctop");/* 23.12 (30): no "Settings" / "Instructions" titles */
+  var st=d.querySelector(".ep-dlg-body>.ep-cstep:not(.ep-cstep-tel)"),gr=d.querySelector(".ep-dlg-body>.ep-cgt-row");if(gr)gr.remove()}catch(e){}}
 epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.apply(this,arguments);connTitles();return r};
 var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
 
@@ -6080,6 +6084,9 @@ var GMO=0;
 function gMore(){try{var on=S.gmore==="more",want=on?"open":"fold";if(S.gmoreApplied!==S.gmore){S.gmoreApplied=S.gmore;if(S.dfold!==want){S.dfold=want;try{save()}catch(e){}try{show()}catch(e){}return}try{save()}catch(e){}}
   $$("#egDrawer .ep-body>.eph-dsecs2").forEach(function(box){var btn=box.previousElementSibling;if(btn&&!btn.classList.contains("ep-gmore"))btn=null;
     if(!on){if(btn)btn.remove();if(box.classList.contains("ep-gmhid"))box.classList.remove("ep-gmhid");return}
+    /* 23.12 (31): with nothing on Overview under the groups (no alarms, nothing pinned) the groups are simply shown open, without the Show button */
+    var body=box.parentNode,none=![].some.call(body.querySelectorAll(".eph-ovt .eph-ovts"),function(s){return s.offsetParent!==null});
+    if(none){if(btn)btn.remove();if(box.classList.contains("ep-gmhid"))box.classList.remove("ep-gmhid");return}
     if(!btn){box.insertAdjacentHTML("beforebegin",'<button type="button" class="ep-gmore" data-gmore="1" aria-expanded="false"><span class="t"></span>'+mi("expand_more")+'</button>');btn=box.previousElementSibling}
     var nm=[].map.call(box.querySelectorAll(".eph-dsub"),function(h){return ((h.querySelector("span")||h).textContent||"").trim()}).filter(function(x){return x}),list=nm.length>1?nm.slice(0,-1).join(", ")+" and "+nm[nm.length-1]:nm.join("");
     var t=btn.querySelector(".t"),lab=(GMO?"Hide ":"Show ")+(list||"more");if(t.textContent!==lab)t.textContent=lab;if(btn.getAttribute("aria-expanded")!==String(!!GMO))btn.setAttribute("aria-expanded",String(!!GMO));
