@@ -6086,3 +6086,10 @@ function gMore(){try{var on=S.gmore==="more",want=on?"open":"fold";if(S.gmoreApp
     if(btn.classList.contains("open")!==!!GMO)btn.classList.toggle("open",!!GMO);if(box.classList.contains("ep-gmhid")===!!GMO)box.classList.toggle("ep-gmhid",!GMO)})}catch(e){}}
 epStep(gMore);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gmore]");if(!b)return;ev.preventDefault();ev.stopPropagation();GMO=GMO?0:1;gMore()},true);
+
+
+/* ===== 23.12 review (23): changing the assignee in alarm details writes the platform's system line into Activity
+   (locale en_US alarm.activity: "Alarm was assigned by user … to user …", "Alarm was unassigned by user …"). */
+window.addEventListener("change",function(ev){var t=ev.target;if(!t.matches||!t.matches(".ep-dlg-ald [data-aldas]"))return;var d=ALDC[ALDK];if(!d||(d.as||"")===t.value)return;
+  d.cm.push({sys:1,t:"Just now",m:t.value?"Alarm was assigned by user Tenant Admin to user "+t.value:"Alarm was unassigned by user Tenant Admin"});
+  setTimeout(function(){var l=document.querySelector(".ep-dlg-ald .ep-alc-list");if(l){l.innerHTML=aldListH();l.scrollTop=d.asc?l.scrollHeight:0}try{aldSysFmt()}catch(e){}},0)},true);
