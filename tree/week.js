@@ -259,7 +259,7 @@ window.WEEK = {
    "base": "01d04da4bac8d29e",
    "d1": "3a542f79fb624a37",
    "d2": "a64842019d489d76",
-   "d3": "149caf3fc9d539fe"
+   "d3": "00106acf048e42c4"
   },
   "add-hub": {
    "base": "de04ceffbab9dd7d",
@@ -364,7 +364,7 @@ window.WEEK = {
    "d3": "57d775b8a17c8483"
   },
   "gw-dlg": {
-   "d3": "df83968a5c0af4a3"
+   "d3": "c39e669c6d42ea1d"
   },
   "header-menu": {
    "base": "6f83875a61cc5202",
@@ -588,9 +588,9 @@ window.WEEK = {
   {
    "key": "d3",
    "date": "2026-12-23",
-   "commit": "15e2532",
-   "blob": "855bfb01b5a0",
-   "commits": 46,
+   "commit": "3fb8b44",
+   "blob": "0317801e140c",
+   "commits": 48,
    "subjects": [
     "Facts strip: Owner instead of Customer; system events in green",
     "Review 23.12: alarm details (type first, status pill, entity pill link), unread dot, Organization under the tables, credentials dialog from the list, banner graphic, wizard tweaks, profile info",
@@ -637,7 +637,9 @@ window.WEEK = {
     "Change tree: week of 21.12 with a day switch (Mon 21, Tue 22, Wed 23)",
     "Review: pin hint in a rounded outlined plate; device picture bigger with a pale tile and dark core; A/B Illustrations with a lines-and-dots variant",
     "Change tree: Wed 23.12, evening changes (pin hint plate, illustrations)",
-    "Change tree button: a labelled pill in the tools bar that names the report day (Report 23.12), shown in file previews too"
+    "Change tree button: a labelled pill in the tools bar that names the report day (Report 23.12), shown in file previews too",
+    "Change tree: Wed 23.12, tree button with the report day",
+    "Illustrations: device without the core dot, green pins; soft circles and small light details white instead of beige"
    ]
   },
   {

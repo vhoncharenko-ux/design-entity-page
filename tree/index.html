@@ -16,7 +16,7 @@
   --paper:#0f1012; --sheet:#17181b; --raise:#202226; --ink:#f3f4f6; --ink-2:#9b9fa8; --line:#2a2c32;
   --new:#5fd38d; --new-edge:#2b6747; --new-soft:#16301f;
   --was:#8090ff; --was-edge:#3b4590; --was-soft:#1e244d;
-  --new-dim:#2f7a52; --was-dim:#4c58b0;
+  --new-dim:#35795a; --was-dim:#4f5aa8; --new-dim-t:#5a9677; --was-dim-t:#6f78b4; --new-hot-edge:#3f9a68; --was-hot-edge:#5a67d0;   /* dim = changed earlier this week, not on the selected day */
   --same:#6d727c; --same-edge:#34373e;
   --gone:#f26d6d; --gone-edge:#7a3434; --gone-soft:#3a1f21;
   --plan:#8d919a; --plan-2:#575b64; --plan-edge:#3f424a;
@@ -76,6 +76,8 @@ body.noplan .legend .planitem{display:none}
 .edge.was{stroke:var(--same-edge)}
 .edge.was.changed{stroke:var(--was-edge)}
 .edge.new{stroke:var(--new-edge)}
+.edge.was.changed.hot{stroke:var(--was-hot-edge)}
+.edge.new.hot{stroke:var(--new-hot-edge)}
 .edge.gone{stroke:var(--gone-edge)}
 .edge.plan{stroke:var(--plan-edge);stroke-dasharray:1 5}
 .node{cursor:pointer}
@@ -101,6 +103,8 @@ body.noplan .legend .planitem{display:none}
 #tree .lbl.branch{font-family:var(--font-display);font-size:13.5px;font-weight:600}
 #tree .node.gone .lbl{fill:var(--gone)}
 #tree .node.plan.later .lbl{fill:var(--ink-2)}
+#tree .node.was.changed .lbl{fill:var(--was-dim-t)}
+#tree .node.new .lbl{fill:var(--new-dim-t)}
 #tree .node.changed:hover .lbl,#tree .node.changed:focus-visible .lbl,#tree .node.changed.on .lbl{fill:var(--was)}
 #tree .node.new:hover .lbl,#tree .node.new:focus-visible .lbl,#tree .node.new.on .lbl{fill:var(--new)}
 .node:focus{outline:none}
@@ -153,6 +157,8 @@ body.open #drawer{display:flex} body.open #scrim{display:block}
 .badge{font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .badge.was{background:var(--was-soft);color:var(--was);border-color:transparent}
 .badge.new{background:var(--new-soft);color:var(--new);border-color:transparent}
+.badge.wasc{background:var(--was-soft);color:var(--was-dim-t);border-color:transparent}
+.badge.newc{background:var(--new-soft);color:var(--new-dim-t);border-color:transparent}
 .badge.gone{background:var(--gone-soft);color:var(--gone);border-color:transparent}
 .badge.plan{border-style:dashed;border-color:var(--ink-2)}
 .verify{font-size:13px;color:var(--ink-2);border-left:2px dashed var(--same);padding-left:10px}
@@ -444,12 +450,12 @@ function draw() {
 
   const gEdges = el("g", {}), gNodes = el("g", {}), gBr = el("g", { "aria-hidden": "true" });
   svg.append(gEdges, gBr, gNodes);
-  const ecls = n => "edge " + n.st + (n.chg ? " changed" : "");
+  const ecls = n => "edge " + n.st + (n.chg ? " changed" : "") + (n.hot ? " hot" : "");
   /* down (or up) the trunk, a rounded corner, then across to the marker */
   const elbow = (x1, y1, x2, y2) => { const dy = y2 - y1, r = Math.min(9, Math.abs(dy), x2 - x1 - 6); if (r < 1) return `M${x1} ${y1}H${x2}`; const s = dy > 0 ? 1 : -1; return `M${x1} ${y1}V${y2 - s * r}Q${x1} ${y2} ${x1 + r} ${y2}H${x2}`; };
   /* branches: from the parent's fork down (or up) to the row, then across to the marker; quiet colours first so green stays on top */
-  [["plan", 0], ["was", 0], ["was", 1], ["gone", 0], ["new", 0]].forEach(([st, ch]) => V.forEach(n => {
-    if (n.st !== st || !!n.chg !== !!ch) return;
+  [["plan", 0, 0], ["was", 0, 0], ["was", 1, 0], ["new", 0, 0], ["gone", 0, 0], ["was", 1, 1], ["new", 0, 1], ["gone", 0, 1]].forEach(([st, ch, hot]) => V.forEach(n => {
+    if (n.st !== st || !!n.chg !== !!ch || !!n.hot !== !!hot) return;   /* the selected day's branches are drawn last, on top */
     if (n.parent) gEdges.append(el("path", { class: ecls(n), d: elbow(n.parent.fx, n.parent.y, n.gx, n.y) }));
     if (!leafV(n)) gEdges.append(el("path", { class: ecls(n), d: `M${n.gx + (noName(n) ? 0 : textW(n) + 5)} ${n.y}H${n.fx}` }));   /* after the name, on to the fork */
   }));
@@ -553,10 +559,10 @@ function openNode(id, fromHash) {
   $("dtitle").textContent = n.label;
   const st = stOf(n, dayI), chg = changedOn(n, dayI), hot = hotOn(n, dayI);
   const b = $("dbadges"); b.replaceChildren();
-  b.append(h("span", "badge " + (st === "was" ? "" : st), statusText(n)));
+  b.append(h("span", "badge " + (st === "was" ? "" : st === "new" && !hot ? "newc" : st), statusText(n)));
   if (n.prio) b.append(h("span", "badge", PRIO[n.prio]));
   if (n.src) b.append(h("span", "badge", SRC[n.src]));
-  if (chg) b.append(h("span", "badge was", hot ? "Змінено " + dayUk(dayI) : "Змінено цього тижня")); else if (st === "was") b.append(h("span", "badge", "Без змін"));
+  if (chg) b.append(h("span", "badge " + (hot ? "was" : "wasc"), hot ? "Змінено " + dayUk(dayI) : "Змінено раніше цього тижня")); else if (st === "was") b.append(h("span", "badge", "Без змін"));
   b.append(h("span", "badge", KIND[n.kind]));
   /* the same day switch inside the panel: one node can be followed through the week without closing it */
   const dd2 = $("ddays"); dd2.replaceChildren();
