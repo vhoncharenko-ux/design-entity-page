@@ -6100,3 +6100,10 @@ if(!S.banclr)S.banclr="plain";
 pdAdd("banclr","Messages","Overview messages: plain with dark coloured text, or on a coloured plate",[["plain","Plain"],["color","Coloured"]]);
 function banClr(){try{var rt=document.querySelector(".tb-root"),on=S.banclr!=="color";if(rt&&rt.classList.contains("ep-banplain")!==on)rt.classList.toggle("ep-banplain",on)}catch(e){}}
 epStep(banClr);
+
+
+/* ===== 23.12 review (27): rows that open nothing (attributes, telemetry, events, audit logs) have no hover ground.
+   While rows are being picked the hover stays — there a click on the row selects it. */
+function noHover(){try{$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){var ty="";try{ty=tblType(fr)||""}catch(e){}var key=[].some.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()==="Key"}),on=key||ty==="event"||ty==="audit";
+  if(fr.classList.contains("ep-nohov")!==on)fr.classList.toggle("ep-nohov",on)})}catch(e){}}
+epStep(noHover);
