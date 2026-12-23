@@ -7223,3 +7223,29 @@ html body .ep-selisland.cmp>.t:not(#_):not(#_):not(#_){overflow:hidden;text-over
 html body .ep-selisland:not(.cmp) button:not(.ep-isl-x):not(.mdc-icon-button):not(.ep-ib):not(#_):not(#_):not(#_):not(#_){padding:0 8px!important}
 /* 23.12: Overview tables — the last row keeps its divider too */
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovtf .eg-tdtbl tbody tr:last-child:not(#_):not(#_):not(#_):not(#_):not(#_){box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)!important}
+/* ===== 23.12 review (13) ===== */
+/* gateway explainer = the banner of Add new device (one style for both explainers) */
+html body .ep-dlg .ep-xban.ep-xban-gw{position:relative;display:flex;align-items:center;gap:20px;margin:0;padding:20px;border-top:1px solid #eee;border-bottom:1px solid #eee;background:linear-gradient(180deg,#e3f1ee 0%,rgba(227,241,238,.55) 55%,rgba(255,255,255,0) 100%);box-sizing:border-box;overflow:hidden;border-radius:0}
+html body .ep-dlg .ep-xban.ep-xban-gw .tx{flex:0 0 42%;min-width:0}
+html body .ep-dlg .ep-xban.ep-xban-gw .t{margin:0 0 10px;font:500 20px/26px Roboto,sans-serif;color:rgba(0,0,0,.87);letter-spacing:0}
+html body .ep-dlg .ep-xban.ep-xban-gw .d{margin:0;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .ep-dlg .ep-xban.ep-xban-gw .d b{font-weight:500;color:rgba(0,0,0,.76)}
+html body .ep-dlg .ep-xban.ep-xban-gw .lnk{margin-top:12px;display:inline-flex;align-items:center;gap:4px;font:500 14px/20px Roboto,sans-serif;color:#00695c!important;text-decoration:none;border:0!important}
+html body .ep-dlg .ep-xban.ep-xban-gw .lnk .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:#00695c!important}
+html body .ep-dlg .ep-xban.ep-xban-gw .pic{flex:1 1 auto;min-width:0;display:flex;justify-content:flex-end;padding-top:0}
+html body .ep-dlg .ep-xban.ep-xban-gw .pic svg{display:block;width:100%;max-width:380px;height:auto}
+html body .ep-dlg.ep-aw .ep-awgw .ep-xban.ep-xban-gw:not(#_){margin:10px -20px 0!important;border-bottom:0}
+html body .ep-dlg.ep-dlg-gwx{width:650px;max-width:calc(100vw - 32px)}
+/* disable gateway: consequences + confirmation */
+.ep-gwoff-t{margin:0 0 6px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.ep-gwoff{margin:0 0 14px;padding-left:20px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.ep-gwoff li+li{margin-top:4px}
+.ep-gwack{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;background:rgba(211,47,47,.06);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+.ep-gwack input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#d32f2f;cursor:pointer}
+/* Edit value: the key sits on the row's middle line, as its label does */
+html body .ep-dlg.ep-dlg-kv .ep-gfr>.v:has(>.ep-kvkey:only-child){display:flex;align-items:center;min-height:40px}
+html body .ep-dlg.ep-dlg-gwx .ep-dlg-body>.ep-xban.ep-xban-gw:not(#_){margin:-8px -24px 0!important;padding:20px 24px}
+html body .ep-dlg.ep-dlg-gwx .ep-xban.ep-xban-gw .tx{flex:0 0 40%}
+html body .ep-dlg.ep-dlg-gwx .ep-xban.ep-xban-gw .pic svg{max-width:440px}
+html body .ep-dlg.ep-dlg-gwoff .ep-dlg-foot [data-dlg="gwyes"]:not([disabled]):not(#_):not(#_):not(#_):not(#_){background:#d32f2f!important;color:#fff!important;border-color:#d32f2f!important}
+html body .ep-dlg.ep-dlg-gwoff .ep-dlg-foot [data-dlg="gwyes"]:not([disabled]):hover:not(#_):not(#_):not(#_):not(#_){background:#b71c1c!important}
