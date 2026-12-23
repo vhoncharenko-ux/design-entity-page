@@ -16,7 +16,7 @@
   --paper:#0f1012; --sheet:#17181b; --raise:#202226; --ink:#f3f4f6; --ink-2:#9b9fa8; --line:#2a2c32;
   --new:#5fd38d; --new-edge:#2b6747; --new-soft:#16301f;
   --was:#8090ff; --was-edge:#3b4590; --was-soft:#1e244d;
-  --new-dim:#2b5443; --was-dim:#3b4274; --new-dim-t:#487360; --was-dim-t:#5f6791; --new-dim-edge:#1f3f33; --was-dim-edge:#2a2f58; --new-hot-edge:#3f9a68; --was-hot-edge:#5a67d0;   /* dim = changed earlier this week, not on the selected day */
+  --new-dim:color-mix(in srgb,var(--new) 10%,var(--same)); --was-dim:color-mix(in srgb,var(--was) 10%,var(--same)); --new-dim-t:var(--new-dim); --was-dim-t:var(--was-dim); --new-dim-edge:color-mix(in srgb,var(--new) 10%,var(--same-edge)); --was-dim-edge:color-mix(in srgb,var(--was) 10%,var(--same-edge)); --new-hot-edge:#3f9a68; --was-hot-edge:#5a67d0;   /* dim = changed earlier this week, not on the selected day: neutral grey with 10% of the colour */
   --same:#6d727c; --same-edge:#34373e;
   --gone:#f26d6d; --gone-edge:#7a3434; --gone-soft:#3a1f21;
   --plan:#8d919a; --plan-2:#575b64; --plan-edge:#3f424a;
@@ -106,8 +106,8 @@ body.noplan .legend .planitem{display:none}
 #tree .lbl.branch{font-family:var(--font-display);font-size:13.5px;font-weight:600}
 #tree .node.gone .lbl{fill:var(--gone)}
 #tree .node.plan.later .lbl{fill:var(--ink-2)}
-#tree .node.was.changed .lbl{fill:var(--was-dim-t)}
-#tree .node.new .lbl{fill:var(--new-dim-t)}
+#tree .node.was.changed:not(.hot) .lbl{fill:var(--was-dim-t)}
+#tree .node.new:not(.hot) .lbl{fill:var(--new-dim-t)}
 #tree .node.changed:hover .lbl,#tree .node.changed:focus-visible .lbl,#tree .node.changed.on .lbl{fill:var(--was)}
 #tree .node.new:hover .lbl,#tree .node.new:focus-visible .lbl,#tree .node.new.on .lbl{fill:var(--new)}
 .node:focus{outline:none}
