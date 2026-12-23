@@ -2431,7 +2431,7 @@ function dlgRelAdd(dir){var r=rec();GD.rel=GD.rel&&GD.rel.open&&GD.rel.dir===dir
   var body='<div class="ep-gform">'+row("Relation",'<div class="eph-relprev">'+relPrevH(d,r)+'</div>',"eph-relprow")+
     row("Relation type*",seg("relt",["Contains","Manages","Custom"],d.custom?"Custom":d.type,"Relation type")+(d.custom?'<input class="ep-gfin ep-relct" data-rx="ctype" aria-label="Your relation type" placeholder="Type your own, e.g. Powers" value="'+q(d.ctype||"")+'" autocomplete="off">':'')+'<div class="ep-radnote">Contains and Manages are the suggested types. You can also use your own: pick Custom and type its name.</div>')+
     row("Additional info",'<textarea class="ep-gfin" data-rf="info" rows="1" placeholder="Optional JSON, e.g. {&quot;zone&quot;: &quot;north&quot;}" spellcheck="false">'+q(d.info||"")+'</textarea>')+
-    row(who+" type",seg("relet",RELET,d.et,who+" type"))+
+    row(who+" type",'<div class="ep-rad ep-radic" role="radiogroup" aria-label="'+who+' type">'+RELET.map(function(o){return '<label><input type="radio" name="relet" value="'+q(o)+'"'+(d.et===o?' checked':'')+'>'+mi(RELIC[o]||"memory")+'<span>'+q(o)+'</span></label>'}).join("")+'</div>',"ep-relett")+
     row(who+"*",'<div class="ep-relpick"><label class="ep-relsearch">'+mi("search")+'<input data-rx="q" aria-label="Search" placeholder="Search '+d.et.toLowerCase()+'s" value="'+q(d.q||"")+'" autocomplete="off"></label><div class="ep-relhead"><span></span><span>Name</span><span>'+(d.et==="Customer"?"":"Profile")+'</span></div><div class="ep-rellist" role="listbox" aria-label="'+who+'">'+relListH(d)+'</div></div>',"ep-relprow2")+'</div>';
   dlgOpen(dir==="up"?"Add parent":"Add child",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","reladdgo",1,!(d.ent&&relEff(d))),"ep-dlg-gadd ep-dlg-gform ep-dlg-reladd");
   if(d.focus){var f=$(".ep-dlg-reladd "+d.focus);d.focus="";if(f)try{f.focus()}catch(e){}}}
@@ -6185,3 +6185,11 @@ var gwExplainHIll=gwExplainH;gwExplainH=function(){return gwExplainHIll().replac
 function awLabIc(){try{var d=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev");if(!d)return;[].forEach.call(d.querySelectorAll(".ep-aw-body .l"),function(l){if(l.querySelector(".ep-awlic"))return;var t=l.textContent.trim();
   if(/^Device profile/.test(t))l.insertAdjacentHTML("afterbegin",'<i class="ep-awlic ep-awlic-d" aria-hidden="true">D</i>');else if(t==="Gateway")l.insertAdjacentHTML("afterbegin",'<i class="ep-awlic" aria-hidden="true">'+mi("lan")+'</i>')})}catch(e){}}
 epStep(awLabIc);var awRenderLI=awRender;awRender=function(){var r=awRenderLI.apply(this,arguments);awLabIc();return r};
+
+
+/* 23.12 (39): Check connectivity — the lines between the step numbers are measured, so each starts and ends at the same distance from its circles */
+function connLines(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(!d)return;var st=[].slice.call(d.querySelectorAll(".ep-dlg-body>.ep-cstep"));
+  st.forEach(function(s,i){var a=s.querySelector(".ep-sn"),nx=st[i+1],b=nx&&nx.querySelector(".ep-sn");if(!a||!b){if(s.hasAttribute("data-ln"))s.removeAttribute("data-ln");return}
+    var sr=s.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),v=[Math.round(ar.left+ar.width/2-sr.left)-0.5,Math.round(ar.bottom-sr.top)+6,Math.max(0,Math.round(br.top-ar.bottom)-12)].join("|");
+    if(s.getAttribute("data-ln")===v)return;s.setAttribute("data-ln",v);var p=v.split("|");s.style.setProperty("--lx",p[0]+"px");s.style.setProperty("--lt",p[1]+"px");s.style.setProperty("--lh",p[2]+"px")})}catch(e){}}
+epStep(connLines);window.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest(".ep-dlg-conn"))setTimeout(connLines,60)},true);

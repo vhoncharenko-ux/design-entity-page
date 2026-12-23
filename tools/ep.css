@@ -7512,3 +7512,35 @@ html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):n
 /* alarm details: 20px on the sides of the fields column; 16px above and below the comment field */
 html body .ep-dlg.ep-dlg-ald .ep-ald2>:is(.ep-ald-r,.ep-ald-det,.ep-ald-acts):not(#_):not(#_):not(#_):not(#_):not(#_){padding-left:20px!important;padding-right:20px!important}
 html body .ep-dlg.ep-dlg-ald .ep-alc-add:not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:16px!important;padding-bottom:16px!important}
+html body .ep-dlg.ep-dlg-conn .ep-dlg-body>.ep-cstep:not(#_):not(#_){position:relative}
+html body .ep-dlg.ep-dlg-conn .ep-dlg-body>.ep-cstep:not(#_):not(#_):not(#_):not(#_)::before{content:none!important}
+html body .ep-dlg.ep-dlg-conn .ep-dlg-body>.ep-cstep[data-ln]:not(#_):not(#_):not(#_):not(#_)::before{content:""!important;position:absolute!important;left:var(--lx)!important;top:var(--lt)!important;height:var(--lh)!important;bottom:auto!important;width:1px!important;background:rgba(0,0,0,.14)!important;border:0!important}
+html body .ep-dlg.ep-dlg-conn .ep-dlg-body>.ep-cstep:not(#_):not(#_):not(#_):not(#_)::after{content:none!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):not(#_):not(#_):not(#_){max-width:280px!important}
+/* ===== 23.12 review (40): Add new device — Credentials type as plain radio buttons ===== */
+html body .ep-dlg.ep-aw .ep-ocards:not(#_):not(#_){display:flex!important;flex-direction:column!important;gap:2px!important}
+html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard.ep-ocard:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:20px auto minmax(0,1fr)!important;column-gap:10px!important;align-items:center!important;border:0!important;background:none!important;box-shadow:none!important;padding:6px 0!important;min-height:32px!important;border-radius:6px!important}
+html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard>.mat-icon:not(#_):not(#_):not(#_),html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard>.ck:not(#_):not(#_):not(#_){display:none!important}
+html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard::before{content:"";grid-column:1;grid-row:1;box-sizing:border-box;width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.54);background:#fff}
+html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard.on::before{border-color:#033633;background:radial-gradient(circle,#033633 0 4.5px,#fff 5px)}
+html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard>b:not(#_):not(#_):not(#_){grid-column:2!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard>.d:not(#_):not(#_):not(#_){grid-column:3!important;font:400 13px/18px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important}
+/* ===== 23.12 review (41): Add parent / child ===== */
+/* the relation line sits in a quiet grey box (as the settings of Check connectivity) */
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.eph-relprow:not(#_):not(#_):not(#_):not(#_){margin:0 0 4px!important;padding:10px 16px!important;border-radius:10px!important;background:#f5f6f7!important;border:0!important}
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.ep-relett:not(#_):not(#_):not(#_):not(#_){padding-bottom:4px!important;border-bottom:0!important}
+/* the pick table: no box, edge to edge */
+html body .ep-dlg.ep-dlg-reladd .ep-relpick:not(#_):not(#_){border:0!important;border-radius:0!important;margin:0 -24px!important;border-top:1px solid rgba(0,0,0,.08)!important}
+html body .ep-dlg.ep-dlg-reladd .ep-relsearch:not(#_),html body .ep-dlg.ep-dlg-reladd .ep-relhead:not(#_):not(#_),html body .ep-dlg.ep-dlg-reladd .ep-relrow:not(#_):not(#_):not(#_):not(#_){padding-left:24px!important;padding-right:24px!important}
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.ep-relprow2:not(#_):not(#_):not(#_):not(#_){padding-bottom:0!important;border-bottom:0!important}
+html body .ep-dlg.ep-dlg-reladd>.ep-dlg-body:not(#_):not(#_):not(#_){padding-bottom:0!important}
+html body .ep-dlg.ep-dlg-reladd>.ep-dlg-foot:not(#_):not(#_){border-top:1px solid rgba(0,0,0,.08)!important}
+/* relation box: inset, no "Relation" label; the type is plain text on the line between the two entities */
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.eph-relprow:not(#_):not(#_):not(#_):not(#_):not(#_){margin:16px 20px 4px!important;display:block!important}
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.eph-relprow>.k:not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .ep-dlg.ep-dlg-reladd .ep-gfr.eph-relprow>.v:not(#_):not(#_):not(#_):not(#_){width:100%!important;max-width:none!important;margin:0!important}
+html body .ep-dlg.ep-dlg-reladd .eph-relprev:not(#_):not(#_){display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px}
+html body .ep-dlg.ep-dlg-reladd .eph-relprev-t:not(#_):not(#_){flex:1 1 auto;min-width:80px;display:flex!important;align-items:center;gap:8px;background:none!important;border:0!important;padding:0!important;border-radius:0!important;font:500 12px/16px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important;white-space:nowrap}
+html body .ep-dlg.ep-dlg-reladd .eph-relprev-t::before{content:"";flex:1 1 0;height:1.5px;background:rgba(0,0,0,.24);border-radius:1px}
+html body .ep-dlg.ep-dlg-reladd .eph-relprev-t .mat-icon:not(#_):not(#_){flex:1 1 0;display:flex!important;align-items:center;justify-content:flex-end;width:auto!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.45)!important;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)) left center/calc(100% - 9px) 1.5px no-repeat}
+html body .ep-dlg .ep-relpill:not(#_){flex:0 1 auto;min-width:0}
