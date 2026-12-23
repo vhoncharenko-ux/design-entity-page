@@ -5864,3 +5864,24 @@ function aldSysFmt(){try{$$(".ep-dlg.ep-dlg-ald .ep-alc-sys>.ep-alc-t").forEach(
   var m=/^(.*?by user )(.+?)( to user )(.+)$/.exec(x)||/^(.*?by user )(.+)$/.exec(x);if(!m)return;t.innerHTML=q(m[1].trim())+" "+chip(m[2])+(m[3]?" "+q(m[3].trim())+" "+chip(m[4]):"")})}catch(e){}}
 epStep(aldSysFmt);var dlgOpenSF=dlgOpen;dlgOpen=function(){var r=dlgOpenSF.apply(this,arguments);aldSysFmt();return r};
 try{new MutationObserver(function(){if(document.querySelector(".ep-dlg.ep-dlg-ald .ep-alc-sys>.ep-alc-t:not([data-f])"))aldSysFmt()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* 23.12 (7): Check connectivity — Latest telemetry under the instructions again; its header holds a live mark and "Generate dashboard with AI";
+   a line runs under the header while the dialog waits for data; for an active device new values keep arriving. A footer left with Close alone is not shown. */
+var CONNT=0;
+function connTele(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(!d)return;var pn=[].filter.call(d.querySelectorAll(".ep-dlg-body>.ep-fpanel"),function(x){return x.querySelector(":scope>.ep-ftbl")})[0];if(!pn)return;
+  var act=!!d.querySelector(".ep-cstate:not(.off)"),hd=pn.querySelector(":scope>.ep-cth");
+  if(!hd){var t=pn.querySelector(":scope>.ep-fpanel-x");if(!t)return;hd=document.createElement("div");hd.className="ep-cth";pn.insertBefore(hd,t);hd.appendChild(t);hd.insertAdjacentHTML("beforeend",'<span class="ep-clive'+(act?" on":"")+'" role="status"><i></i>'+(act?"Live":"Waiting for telemetry")+'</span><span class="flex-1"></span>');
+    hd.insertAdjacentHTML("afterend",'<div class="ep-crun" aria-hidden="true"></div>')}
+  var f=d.querySelector(":scope>.ep-dlg-foot"),gen=f&&f.querySelector("button.ep-dlg-pri");if(gen)hd.appendChild(gen);
+  if(f){var left=[].filter.call(f.querySelectorAll("button"),function(b){return b.getBoundingClientRect().width>0||b.offsetParent}),only=!f.querySelector(".ep-awdns")&&left.length<=1;if(d.classList.contains("ep-conn-nofoot")!==only)d.classList.toggle("ep-conn-nofoot",only)}
+  if(act&&!CONNT)CONNT=setInterval(connTick,3200)}catch(e){}}
+function connTick(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn"),tb=d&&d.querySelector(".ep-ftbl");if(!tb||!d.querySelector(".ep-cstate:not(.off)")){clearInterval(CONNT);CONNT=0;return}
+  var rows=tb.querySelectorAll(":scope>.r");if(!rows.length)return;var last=rows[rows.length-1],top=rows[0],sp=last.querySelectorAll("span");if(sp.length<3)return;
+  var tm=top.querySelector("span").textContent.trim(),m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)$/.exec(tm),dt=m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]+3):new Date(),p2=function(n){return (n<10?"0":"")+n};
+  var v=parseFloat(sp[2].textContent),nv=isNaN(v)?sp[2].textContent:String(Math.round((v+(Math.random()-.5)*(Math.abs(v)>50?6:.6))*10)/10);
+  var r=document.createElement("div");r.className="r ep-cnew";r.innerHTML='<span>'+dt.getFullYear()+"-"+p2(dt.getMonth()+1)+"-"+p2(dt.getDate())+" "+p2(dt.getHours())+":"+p2(dt.getMinutes())+":"+p2(dt.getSeconds())+'</span><span>'+q(sp[1].textContent)+'</span><span>'+q(nv)+'</span>';
+  tb.insertBefore(r,top);last.remove()}catch(e){}}
+epStep(connTele);var dlgOpenTL=dlgOpen;dlgOpen=function(){var r=dlgOpenTL.apply(this,arguments);connTele();return r};var osSegTL=osSeg;osSeg=function(){osSegTL();connTele()};
+/* the "Gateway inactive" message has an action that opens the gateway */
+function gwBanGo(){try{$$("#egDrawer .eph-cban, #epPage .eph-cban").forEach(function(b){var t=b.querySelector(".eph-cban-t>b");if(!t||!/^Gateway inactive/.test(t.textContent)||b.querySelector(".eph-cban-go"))return;b.classList.add("eph-cban-act");b.insertAdjacentHTML("beforeend",'<button type="button" class="mdc-button eph-cban-go" data-gogw><span class="mdc-button__label">Open gateway</span></button>')})}catch(e){}}
+epStep(gwBanGo);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gogw]");if(!b)return;ev.preventDefault();ev.stopPropagation();try{var rows=E().rows,ix=-1;rows.forEach(function(x,i){if(ix<0&&x.gw&&i!==S.row)ix=i});if(ix<0){dlgToast("Prototype: no gateway in this list");return}S.row=ix;save();show()}catch(e){}},true);
