@@ -6923,3 +6923,36 @@ html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody 
 html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_)::before{left:-14px}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_):not(#_)::before{width:6px;height:6px;left:-3px;top:9px}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_):not(#_)::before{left:-12px}
+/* alarm details (23.12, 4): a bigger header; green pills with a check for Cleared / Acknowledged; a narrower fields column */
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-head:not(#_):not(#_):not(#_):not(#_){min-height:76px!important;padding:14px 12px 14px 24px!important}
+.ep-dlg.ep-dlg-ald .ep-aldh-ic:not(#_){width:48px;height:48px;border-radius:12px;margin-right:14px}
+.ep-dlg.ep-dlg-ald .ep-aldh-ic .mat-icon:not(#_){font-size:26px!important;width:26px!important;height:26px!important;line-height:26px!important}
+html body .ep-dlg.ep-dlg-ald .ep-aldh-t>h2:not(#_):not(#_):not(#_):not(#_){font:500 20px/28px Roboto,sans-serif!important}
+.ep-dlg .ep-ald-st.ok{color:#198038;background:rgba(25,128,56,.1);gap:4px;padding-left:6px}
+.ep-dlg .ep-ald-st.ok .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:#198038!important}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-body:not(#_):not(#_):not(#_):not(#_):not(#_){grid-template-columns:420px minmax(0,1fr)!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald2 .ep-ald-r>.k:not(#_):not(#_){flex:0 0 120px!important}
+/* third-level tabs (Events): picked = 10% fill, 100% text; the rest plain */
+html body .tb-root.tb-root.tb-root.tb-root .tb-toggle-header.ep-evtg>.tb-toggle:not(#_):not(#_):not(#_):not(#_){background:transparent!important;color:rgba(0,0,0,.6)!important}
+html body .tb-root.tb-root.tb-root.tb-root .tb-toggle-header.ep-evtg>.tb-toggle:not(.checked):hover:not(#_):not(#_):not(#_):not(#_){background:rgba(0,0,0,.05)!important}
+html body .tb-root.tb-root.tb-root.tb-root .tb-toggle-header.ep-evtg>.tb-toggle.checked:not(#_):not(#_):not(#_):not(#_){background:rgba(3,54,51,.1)!important;color:#033633!important}
+/* active alarm: red bell before the name, red name (the name moves right) */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_){color:#D12730!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_)::before{content:"notifications_active"!important;display:inline-block!important;position:static!important;font-family:"Material Icons Round"!important;font-weight:400!important;font-size:18px!important;line-height:24px!important;width:18px!important;height:24px!important;margin:0 6px 0 0!important;color:#D12730!important;background:none!important;border-radius:0!important;vertical-align:middle;flex:none;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer .eg-tdframe.ep-lr-al,.eph-ovtf.ep-lrov) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;gap:0!important;align-items:flex-start}
+/* Overview: active alarms banner (the connection banner's layout, alarm red) */
+html body .tb-root .eph-cban.eph-cban-al{align-items:center}
+html body .tb-root .eph-cban.eph-cban-al .eph-cban-ic .mat-icon{color:#D12730!important}
+html body .tb-root .eph-cban.eph-cban-al .eph-cban-t{flex:1 1 auto;min-width:0}
+html body .tb-root .eph-cban.eph-cban-al .eph-cban-go:not(#_):not(#_):not(#_){flex:none;height:32px!important;padding:0 12px!important;border:1px solid rgba(0,0,0,.1)!important;border-radius:6px!important;background:#fff!important;color:rgba(0,0,0,.76)!important;font:500 14px/20px Roboto,sans-serif!important}
+html body .tb-root .eph-bantop>.eph-cban+.eph-cban-al{border-top:1px solid rgba(0,0,0,.06)}
+/* alarm rows open the details on click */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe[data-tbl="alarm"] tbody tr:not(.ep-ovnone){cursor:pointer}
+/* acknowledged alarm: a slightly different row ground and a double check after the name */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alackrow:not(:hover):not(.ep-tdchk):not(#_):not(#_):not(#_){background:rgba(0,0,0,.025)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alack:not(#_):not(#_):not(#_):not(#_):not(#_)::after{content:"done_all"!important;display:inline-block!important;position:static!important;font-family:"Material Icons Round"!important;font-weight:400!important;font-size:16px!important;line-height:24px!important;width:16px!important;height:24px!important;margin:0 0 0 6px!important;color:#198038!important;background:none!important;border-radius:0!important;vertical-align:middle;flex:none;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer .eg-tdframe.ep-lr-al,.eph-ovtf.ep-lrov) tbody tr td.ep-alack:not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;gap:0!important;align-items:flex-start}
+/* Relations › Tables: just the two tables — no "this device" node and arrows between them */
+html body .tb-root .eph-rflow.eph-rtflow>:is(.eph-rarr,.eph-rself):not(#_):not(#_){display:none!important}
+html body .tb-root .eph-rflow.eph-rtflow:not(#_):not(#_){gap:16px!important;background:transparent!important}
+html body .tb-root .eph-rflow.eph-rtflow>.eph-rtbl:not(#_){min-height:0!important;flex:none!important}

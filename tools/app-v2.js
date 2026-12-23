@@ -5152,7 +5152,7 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
   var mb=t.closest("[data-rowmenu],[data-rmore]");if(mb&&mb.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();var ty=mb.getAttribute("data-rowmenu")||"rel",tr=mb.closest("tr,[data-rnode]"),nm="";
     if(ty==="rel"){nm=(tr&&tr.getAttribute("data-rnode")||"").split("|").slice(1).join("|")}else{var c=tr&&tdN(tr,2);nm=c?c.textContent.trim():""}
     var items=ROWMENU[ty];if(ty==="alarm"){var frA=mb.closest(".eg-tdframe"),thA=frA?[].map.call(frA.querySelectorAll("thead th"),function(th){return th.textContent.trim()}):[],tc=tr&&tr.children[thA.indexOf("Type")],sx=tr?tr.textContent:"";nm=tc?tc.textContent.trim():"";
-      items=[{t:"Details",ic:"info_outline"}].concat(/Unacknowledged/.test(sx)?[{t:"Acknowledge",ic:"done"}]:[]).concat(/Active/.test(sx)?[{t:"Clear",ic:"clear"}]:[]).concat(["-",{t:"Delete",ic:"delete_outline",danger:1}])}
+      items=[{t:"Details",ic:"info_outline"}].concat(/Unacknowledged/.test(sx)?[{t:"Acknowledge",ic:"done_all"}]:[]).concat(/Active/.test(sx)?[{t:"Clear",ic:"clear"}]:[]).concat(["-",{t:"Delete",ic:"delete_outline",danger:1}])}
     if(ROWCTX&&ROWCTX.btn===mb&&document.querySelector(".ep2-menu")){closeMenu();ROWCTX=null;return}openMenu(mb,items);ROWCTX={type:ty,name:nm,btn:mb,tr:tr};return}
   var it=t.closest(".ep2-menu button,.ep2-menu .mat-mdc-menu-item");if(it&&ROWCTX){ev.preventDefault();ev.stopPropagation();var lx=it.querySelector(".mat-mdc-menu-item-text")||it.querySelector("span:last-child")||it,lab=lx.textContent.trim(),c2=ROWCTX;ROWCTX=null;closeMenu();
     var what=c2.type==="cf"?"calculated field":c2.type==="ar"?"alarm rule":c2.type==="alarm"?"alarm":"relation";
@@ -5753,7 +5753,7 @@ epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.appl
 var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
 
 /* alarm details: the status is a status pill (active = red wash, cleared = grey) */
-function aldSt(t){var a=/^Active/.test(t),u=/Unacknowledged/.test(t);return '<span class="ep-ald-st '+(a?"act":"clr")+'">'+(a?"Active":"Cleared")+'</span><span class="ep-ald-st '+(u?"una":"clr")+'">'+(u?"Unacknowledged":"Acknowledged")+'</span>'}
+function aldSt(t){var a=/^Active/.test(t),u=/Unacknowledged/.test(t),ck=mi("check");return '<span class="ep-ald-st '+(a?"act":"ok")+'">'+(a?"":ck)+(a?"Active":"Cleared")+'</span><span class="ep-ald-st '+(u?"una":"ok")+'">'+(u?"":ck)+(u?"Unacknowledged":"Acknowledged")+'</span>'}
 /* 23.12: choosing a device profile (inline edit) shows a short line about the picked profile — transport, whether it is the default, its description.
    Beyond the platform (there the select shows only names). */
 function profInfoTxt(n){try{var p=awProfList().filter(function(r){return r.n===n})[0];if(!p)return "";var a=[];if(p.tt)a.push("Transport: "+(p.tt==="DEFAULT"?"Default (MQTT, HTTP, CoAP)":p.tt));if(p.def)a.push("Default profile");if(p.desc)a.push(p.desc);return a.join(" \u00b7 ")}catch(e){return ""}}
@@ -5762,7 +5762,8 @@ function profInfo(){try{$$("#egDrawer select[data-eprof], #epPage select[data-ep
 epStep(profInfo);document.addEventListener("change",function(ev){if(ev.target&&ev.target.matches&&ev.target.matches("select[data-eprof]"))setTimeout(profInfo,0)});
 /* 23.12: an alarm that is not acknowledged has a blue "unread" dot after its type (Alarms tab and Overview) */
 function alUnack(){try{$$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table, .eph-ovtf table").forEach(function(tb){var ths=[].map.call(tb.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ti=ths.indexOf("Type"),si=ths.indexOf("Status");if(ti<0||si<0||ths.indexOf("Severity")<0)return;
-  [].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var t=tr.children[ti],s=tr.children[si];if(!t||!s)return;var un=/Unacknowledged/.test(s.textContent);if(t.classList.contains("ep-unack")!==un){t.classList.toggle("ep-unack",un);if(un)t.setAttribute("title","Not acknowledged");else t.removeAttribute("title")}})})}catch(e){}}
+  [].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var t=tr.children[ti],s=tr.children[si];if(!t||!s)return;/* 23.12 (4): the unread dot is on hold; an active alarm has a red bell before its name and a red name */
+    if(t.classList.contains("ep-unack")){t.classList.remove("ep-unack");t.removeAttribute("title")}var ac=/Active/.test(s.textContent);if(t.classList.contains("ep-alact")!==ac)t.classList.toggle("ep-alact",ac);var ak=/(^|\s)Acknowledged/.test(s.textContent);if(t.classList.contains("ep-alack")!==ak)t.classList.toggle("ep-alack",ak);if(tr.classList.contains("ep-alackrow")!==ak)tr.classList.toggle("ep-alackrow",ak)})})}catch(e){}}
 epStep(alUnack);
 /* 23.12: Add new device banner — a sharper, more technical picture in the platform's colours (dark teal #033633, teal #00695c, mint #8fe3d3, alarm red #D12730) */
 XDEVSVG=(function(){var D="#033633",T="#00695c",M="#8fe3d3",pins="",i;
@@ -5817,3 +5818,19 @@ epStep(connDesc);var connTitlesD=connTitles;connTitles=function(){connTitlesD();
 function gwWords(){try{$$("#egDrawer .epd-row>.epd-k, #epPage .epd-row>.epd-k").forEach(function(k){var f=k.firstChild;if(!f)return;if(f.nodeType===3){if(f.textContent.trim()!=="Is gateway")return;var s=document.createElement("span");s.className="ep-relbl";s.setAttribute("data-l","Gateway");s.textContent=f.textContent;k.replaceChild(s,f)}
   else if(!(f.classList&&f.classList.contains("ep-relbl")))return;try{var ic=kiInDetails(k.parentElement)?(KICON["Is gateway"]||""):"";if(ic&&k.getAttribute("data-ki")!==ic)k.setAttribute("data-ki",ic)}catch(e){}var v=k.parentNode.querySelector(":scope>.epd-v");if(!v)return;[].forEach.call(v.childNodes,function(n){if(n.nodeType!==3)return;var t=n.textContent.trim();if(t!=="No"&&t!=="Yes")return;var x=document.createElement("span");x.className="ep-relbl";x.setAttribute("data-l",t==="Yes"?"Enabled":"Disabled");x.textContent=n.textContent;v.replaceChild(x,n)})})}catch(e){}}
 epStep(gwWords);
+
+/* 23.12 (4): a click on an alarm row opens its details (the checkbox, the menu button and links keep their own action) */
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||t.closest("button,a,input,label,.eg-tdcb,.ep2-menu,[data-rowmenu]"))return;var tr=t.closest("#egDrawer tbody tr, #epPage tbody tr");if(!tr||tr.classList.contains("ep-ovnone"))return;var fr=tr.closest(".eg-tdframe");if(!fr||tblType(fr)!=="alarm")return;
+  if(String(window.getSelection&&window.getSelection()||"").length)return;ev.preventDefault();ev.stopPropagation();var ths=[].map.call(fr.querySelectorAll("thead th"),function(th){return th.textContent.trim()}),sx=tr.textContent||"";GD.aldet=1;alDetailsRow(fr,tr,ths,/Unacknowledged/.test(sx),/Active/.test(sx))},true);
+/* Overview: besides the connection messages, a banner about active alarms */
+function alBan(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;var fr=[].filter.call(root.querySelectorAll(".eph-ovt .eph-ovtf"),function(x){return tblType(x)==="alarm"})[0],old=root.querySelector(".eph-cban-al");
+  var act=[];if(fr&&tblType(fr)==="alarm"){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),g=function(tr,n){var c=tr.children[ths.indexOf(n)];return c?c.textContent.trim():""};
+    [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){if(/^Active/.test(g(tr,"Status")))act.push({t:g(tr,"Type"),s:g(tr,"Severity"),c:g(tr,"Created time"),u:/Unacknowledged/.test(g(tr,"Status"))})})}
+  if(!act.length){if(old)old.remove();return}
+  var ORD=["Critical","Major","Minor","Warning","Indeterminate"],top=act.slice().sort(function(a,b){return ORD.indexOf(a.s)-ORD.indexOf(b.s)})[0],one=act.length===1;
+  var h='<span class="eph-cban-ic">'+mi("notifications_active")+'</span><div class="eph-cban-t"><b>'+(one?"Active alarm: "+q(top.t):act.length+" active alarms")+'</b><div class="eph-cban-d">'+(one?q(top.s)+" \u00b7 since "+q(top.c)+(top.u?" \u00b7 not acknowledged":""):"Highest severity: "+q(top.s)+" ("+q(top.t)+")")+'</div></div><button type="button" class="mdc-button eph-cban-go" data-gtab="Alarms"><span class="mdc-button__label">View alarms</span></button>';
+  var body=sc==="#egDrawer"?root.querySelector(".epd-body"):(root.querySelector(".eph-pg")||root.querySelector(".epd-body"));if(!body)return;var bt=body.querySelector(":scope>.eph-bantop");
+  if(!bt){bt=document.createElement("div");bt.className="eph-bantop";var qa=body.querySelector(":scope>.eph-qacts");if(qa)qa.insertAdjacentElement("afterend",bt);else body.insertBefore(bt,body.firstChild)}
+  if(!old||old.parentNode!==bt){if(old)old.remove();old=document.createElement("div");old.className="eph-cban eph-cban-al";old.setAttribute("role","status");bt.appendChild(old)}
+  if(old.getAttribute("data-h")!==h){old.setAttribute("data-h",h);old.innerHTML=h}})}catch(e){}}
+epStep(alBan);
