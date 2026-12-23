@@ -2007,7 +2007,7 @@ var alarmRowsR=alarmRows;alarmRows=function(r,nm,tm,chip){var keep=S.data;S.data
   if(S.ent!=="device"&&S.ent!=="asset")return base;
   var R=alarmRulesOf(r),h=hN(r.n),n=S.ent==="device"?scnOf(r):1,st=["Active Unacknowledged","Active Acknowledged","Cleared Unacknowledged","Cleared Acknowledged"],out=[];
   /* the last 24 h as on the timeline */
-  alarmsOf24(r).forEach(function(x){out.push({m:Math.round((1-x.a)*1440),t:x.n,s:x.sev,st:x.b==null?st[0]:st[3],as:"Unassigned"})});
+  alarmsOf24(r).forEach(function(x){out.push({m:Math.round((1-x.a)*1440),t:x.n,s:x.sev,st:x.b==null?st[0]:(x.un?st[2]:st[3]),as:"Unassigned"})});
   /* the days before: per rule, a pace that fits the device */
   R.forEach(function(rule,j){var per=rule[0]==="Device inactive"?(n===4?2:n===2?.5:n===5?0:.15):(.25+((h+j*7)%5)*.1);
     for(var d=1;d<7;d++){var cnt=Math.floor(per)+(((h*13+j*31+d*17)%100)/100<per%1?1:0);for(var c=0;c<cnt;c++){var m=d*1440+((h*37+j*101+d*53+c*311)%1380);if(n===5&&m<4300)continue; /* offline: nothing new while it was silent */
@@ -5157,7 +5157,7 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
   var it=t.closest(".ep2-menu button,.ep2-menu .mat-mdc-menu-item");if(it&&ROWCTX){ev.preventDefault();ev.stopPropagation();var lx=it.querySelector(".mat-mdc-menu-item-text")||it.querySelector("span:last-child")||it,lab=lx.textContent.trim(),c2=ROWCTX;ROWCTX=null;closeMenu();
     var what=c2.type==="cf"?"calculated field":c2.type==="ar"?"alarm rule":c2.type==="alarm"?"alarm":"relation";
     if(c2.type==="alarm"&&lab==="Details"&&c2.tr){var frD=c2.tr.closest(".eg-tdframe"),thD=[].map.call(frD.querySelectorAll("thead th"),function(th){return th.textContent.trim()}),sD=c2.tr.textContent||"";GD.aldet=1;alDetailsRow(frD,c2.tr,thD,/Unacknowledged/.test(sD),/Active/.test(sD));return}
-    if(c2.type==="alarm"&&(lab==="Acknowledge"||lab==="Clear")){dlgToast(lab==="Acknowledge"?"1 alarm acknowledged":"1 alarm cleared");return}
+    if(c2.type==="alarm"&&(lab==="Acknowledge"||lab==="Clear")){try{alSet([c2.tr],lab==="Acknowledge"?"ack":"clr")}catch(e){}dlgToast(lab==="Acknowledge"?"1 alarm acknowledged":"1 alarm cleared");return}
     if(lab==="Delete"){GD.rdel={what:what,name:c2.name};dlgOpen("Are you sure you want to delete the "+what+" '"+q(c2.name)+"'?",'<div class="ep-dlg-text">Be careful, after the confirmation the '+what+' and all related data will become unrecoverable.</div>',dlgBtn("No","close")+dlgBtn("Yes","rdelyes",1),"ep-dlg-confirm");return}
     dlgToast("Prototype: "+lab+" — "+c2.name);return}
   if(ROWCTX&&!t.closest(".ep2-menu"))ROWCTX=null;
@@ -5753,7 +5753,7 @@ epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.appl
 var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
 
 /* alarm details: the status is a status pill (active = red wash, cleared = grey) */
-function aldSt(t){var a=/^Active/.test(t),u=/Unacknowledged/.test(t),ck=mi("check");return (a?'<span data-aldact hidden></span>':'<span class="ep-ald-st ok">'+ck+'Cleared</span>')+'<span class="ep-ald-st '+(u?"una":"ok")+'">'+(u?"":ck)+(u?"Unacknowledged":"Acknowledged")+'</span>'}
+function aldSt(t){var a=/^Active/.test(t),u=/Unacknowledged/.test(t),ck=mi("check");return '<span class="ep-ald-st '+(a?"act":"ok")+'">'+(a?'<i class="sq"></i>':ck)+(a?"Active":"Cleared")+'</span><span class="ep-ald-st '+(u?"una":"ok")+'">'+(u?"":ck)+(u?"Unacknowledged":"Acknowledged")+'</span>'}
 /* 23.12: choosing a device profile (inline edit) shows a short line about the picked profile — transport, whether it is the default, its description.
    Beyond the platform (there the select shows only names). */
 function profInfoTxt(n){try{var p=awProfList().filter(function(r){return r.n===n})[0];if(!p)return "";var a=[];if(p.tt)a.push("Transport: "+(p.tt==="DEFAULT"?"Default (MQTT, HTTP, CoAP)":p.tt));if(p.def)a.push("Default profile");if(p.desc)a.push(p.desc);return a.join(" \u00b7 ")}catch(e){return ""}}
@@ -5808,7 +5808,7 @@ function ovAlOpen(h){try{if(!h)return h;var b=document.createElement("div");b.in
 /* alarm details header as an entity header: icon plate, the alarm type as the name, "Alarm" under it; the Type row is not repeated */
 function aldHead(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d||d.querySelector(".ep-aldh-ic"))return;var h=d.querySelector(":scope>.ep-dlg-head"),t=h&&h.querySelector("h2");if(!t)return;
   var row=[].filter.call(d.querySelectorAll(".ep-ald2>.ep-ald-r"),function(r){var k=r.querySelector(".k");return k&&k.textContent.trim()==="Type"})[0];if(!row)return;var ty=row.querySelector(".v").textContent.trim();row.remove();
-  t.textContent=ty;if(d.querySelector("[data-aldact]"))t.insertAdjacentHTML("beforeend",'<span class="ep-aldh-bell" title="Active" role="img" aria-label="Active">'+mi("notifications_active")+'</span>');t.insertAdjacentHTML("beforebegin",'<span class="ep-aldh-ic">'+mi("notification_important")+'</span>');var w=document.createElement("div");w.className="ep-aldh-t";t.parentNode.insertBefore(w,t);w.appendChild(t);w.insertAdjacentHTML("beforeend",'<span class="s">Alarm</span>');d.setAttribute("aria-label","Alarm details: "+ty)}catch(e){}}
+  t.textContent=ty;t.insertAdjacentHTML("beforebegin",'<span class="ep-aldh-ic">'+mi("notification_important")+'</span>');var w=document.createElement("div");w.className="ep-aldh-t";t.parentNode.insertBefore(w,t);w.appendChild(t);w.insertAdjacentHTML("beforeend",'<span class="s">Alarm</span>');d.setAttribute("aria-label","Alarm details: "+ty)}catch(e){}}
 epStep(aldHead);var dlgOpenAH=dlgOpen;dlgOpen=function(){var r=dlgOpenAH.apply(this,arguments);aldHead();return r};
 
 /* Check connectivity: a step's description is a description (it shared the class of the group titles); "instructions" reads as the link it is on the platform */
@@ -5825,10 +5825,10 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||t.cl
 /* Overview: besides the connection messages, a banner about active alarms */
 function alBan(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=document.querySelector(sc);if(!root)return;var fr=[].filter.call(root.querySelectorAll(".eph-ovt .eph-ovtf"),function(x){return tblType(x)==="alarm"})[0],old=root.querySelector(".eph-cban-al");
   var act=[];if(fr&&tblType(fr)==="alarm"){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),g=function(tr,n){var c=tr.children[ths.indexOf(n)];return c?c.textContent.trim():""};
-    [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){if(/^Active/.test(g(tr,"Status")))act.push({t:g(tr,"Type"),s:g(tr,"Severity"),c:g(tr,"Created time"),u:/Unacknowledged/.test(g(tr,"Status"))})})}
+    [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){if(/^Active/.test(g(tr,"Status")))var sc=tr.children[ths.indexOf("Severity")],ch=sc&&sc.firstElementChild;act.push({t:g(tr,"Type"),s:g(tr,"Severity"),sh:ch?ch.outerHTML:q(g(tr,"Severity")),c:g(tr,"Created time"),u:/Unacknowledged/.test(g(tr,"Status"))})})}
   if(!act.length){if(old)old.remove();return}
   var ORD=["Critical","Major","Minor","Warning","Indeterminate"],top=act.slice().sort(function(a,b){return ORD.indexOf(a.s)-ORD.indexOf(b.s)})[0],one=act.length===1;
-  var h='<span class="eph-cban-ic">'+mi("notifications_active")+'</span><div class="eph-cban-t"><b>'+(one?"Active alarm: "+q(top.t):act.length+" active alarms")+'</b><div class="eph-cban-d">'+(one?q(top.s)+" \u00b7 since "+q(top.c)+(top.u?" \u00b7 not acknowledged":""):"Highest severity: "+q(top.s)+" ("+q(top.t)+")")+'</div></div><button type="button" class="mdc-button eph-cban-go" data-gtab="Alarms"><span class="mdc-button__label">View alarms</span></button>';
+  var h='<span class="eph-cban-ic">'+mi("notifications_active")+'</span><div class="eph-cban-t"><b>'+(one?"Active alarm: "+q(top.t):act.length+" active alarms")+'</b><div class="eph-cban-d">'+(one?top.sh+'<span>since '+q(top.c)+(top.u?" \u00b7 not acknowledged":"")+'</span>':'<span>Highest severity</span>'+top.sh+'<span>'+q(top.t)+'</span>')+'</div></div><button type="button" class="mdc-button eph-cban-go" data-gtab="Alarms"><span class="mdc-button__label">View alarms</span></button>';
   var body=sc==="#egDrawer"?root.querySelector(".epd-body"):(root.querySelector(".eph-pg")||root.querySelector(".epd-body"));if(!body)return;var bt=body.querySelector(":scope>.eph-bantop");
   if(!bt){bt=document.createElement("div");bt.className="eph-bantop";var qa=body.querySelector(":scope>.eph-qacts");if(qa)qa.insertAdjacentElement("afterend",bt);else body.insertBefore(bt,body.firstChild)}
   if(!old||old.parentNode!==bt){if(old)old.remove();old=document.createElement("div");old.className="eph-cban eph-cban-al";old.setAttribute("role","status");bt.appendChild(old)}
@@ -5842,3 +5842,25 @@ function aldActs(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)
   var box=col.querySelector(":scope>.ep-ald-acts");if(bs.length){if(!box){box=document.createElement("div");box.className="ep-ald-acts";col.appendChild(box)}bs.forEach(function(b){box.appendChild(b)})}
   if(!d.classList.contains("ep-ald-nofoot"))d.classList.add("ep-ald-nofoot")}catch(e){}}
 epStep(aldActs);var dlgOpenAA=dlgOpen;dlgOpen=function(){var r=dlgOpenAA.apply(this,arguments);aldActs();return r};
+
+/* 23.12 (6): Acknowledge / Clear change the alarm — from the row menu, the details and the selection bar. The change is kept for the session
+   (ALOV by device | type | created time) and re-applied to the rows on every render; the strip, the tab badge and the banner follow. */
+var ALOV={},ALCLR={},ALACKT={},ALDTR=null;
+function alKey(tr,ths){var g=function(n){var c=tr.children[ths.indexOf(n)];return c?c.textContent.trim():""};return ((rec()||{}).n||"")+"|"+g("Type")+"|"+g("Created time")}
+function alThs(fr){return [].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()})}
+function alSet(trs,what){var dev=(rec()||{}).n||"";trs.forEach(function(tr){var fr=tr&&tr.closest(".eg-tdframe");if(!fr)return;var ths=alThs(fr),k=alKey(tr,ths),o=ALOV[k]=ALOV[k]||{};o[what]=1;var ty=k.split("|")[1],sc=tr.children[ths.indexOf("Status")],was=sc?(sc.getAttribute("data-st0")||sc.textContent):"";
+  if(what==="clr"&&/^Active/.test(was))ALCLR[dev+"|"+ty]=1;if(what==="ack")ALACKT[dev+"|"+ty]=1});try{show()}catch(e){}alApply()}
+function alApply(){try{$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){if(tblType(fr)!=="alarm")return;var ths=alThs(fr),si=ths.indexOf("Status"),ov=fr.classList.contains("eph-ovtf");
+  [].slice.call(fr.querySelectorAll("tbody tr")).forEach(function(tr){var sc=tr.children[si];if(!sc)return;var o=ALOV[alKey(tr,ths)];if(!o)return;var base=sc.getAttribute("data-st0");if(base==null){base=sc.textContent.trim();sc.setAttribute("data-st0",base)}
+    var t=base;if(o.clr)t=t.replace(/^Active/,"Cleared");if(o.ack)t=t.replace(/Unacknowledged/,"Acknowledged");if(sc.textContent.trim()!==t)sc.textContent=t;if(ov&&t==="Cleared Acknowledged")tr.remove()});
+  if(ov&&!fr.querySelector("tbody tr")){var tb=fr.querySelector("tbody");if(tb)tb.innerHTML='<tr class="ep-ovnone"><td colspan="'+ths.length+'">No active or unacknowledged alarms</td></tr>'}});alUnack();alBan()}catch(e){}}
+epStep(alApply);
+var alarmsOf24O=alarmsOf24;alarmsOf24=function(r){var a=alarmsOf24O(r);try{var dev=(r&&r.n)||"";a=a.map(function(x){if(x.b==null&&ALCLR[dev+"|"+x.n]){var y={};for(var k in x)y[k]=x[k];y.b=1;y.un=!ALACKT[dev+"|"+x.n];return y}return x})}catch(e){}return a};
+var alDetailsRowT=alDetailsRow;alDetailsRow=function(fr,tr){ALDTR=tr;return alDetailsRowT.apply(this,arguments)};
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var b=t.closest('[data-dlg="aldack"],[data-dlg="aldclr"]');if(b&&ALDTR){var tr=ALDTR;ALDTR=null;if(tr.isConnected)alSet([tr],b.getAttribute("data-dlg")==="aldack"?"ack":"clr");return}
+  var sb=t.closest("#egDrawer .ep-tdselbar button, #epPage .ep-tdselbar button");if(sb){var fr=sb.closest(".eg-tdframe"),lab=(sb.textContent||sb.title||"").replace(/^[a-z_]+(?=[A-Z])/,"").trim()||sb.title||"";if(fr&&tblType(fr)==="alarm"&&/^(Acknowledge|Clear)/.test(lab)){var trs=[].slice.call(fr.querySelectorAll("tbody tr.ep-tdchk"));if(trs.length)setTimeout(function(){alSet(trs.filter(function(x){return x.isConnected}),/^Ack/.test(lab)?"ack":"clr")},0)}}},true);
+/* alarm details › Activity: a system event is a day-line style row — hairline, quiet words with the user's name in a chip, hairline (the Uplink kit's "Started from" line) */
+function aldSysFmt(){try{$$(".ep-dlg.ep-dlg-ald .ep-alc-sys>.ep-alc-t").forEach(function(t){if(t.getAttribute("data-f"))return;t.setAttribute("data-f","1");var x=t.textContent,chip=function(n){return '<span class="ep-alc-chip">'+q(n.trim())+'</span>'};
+  var m=/^(.*?by user )(.+?)( to user )(.+)$/.exec(x)||/^(.*?by user )(.+)$/.exec(x);if(!m)return;t.innerHTML=q(m[1].trim())+" "+chip(m[2])+(m[3]?" "+q(m[3].trim())+" "+chip(m[4]):"")})}catch(e){}}
+epStep(aldSysFmt);var dlgOpenSF=dlgOpen;dlgOpen=function(){var r=dlgOpenSF.apply(this,arguments);aldSysFmt();return r};
+try{new MutationObserver(function(){if(document.querySelector(".ep-dlg.ep-dlg-ald .ep-alc-sys>.ep-alc-t:not([data-f])"))aldSysFmt()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
