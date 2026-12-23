@@ -7547,3 +7547,9 @@ html body .ep-dlg.ep-dlg-conn label.ep-protol>span:first-child:not(.ep-protow):n
 html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):not(#_):not(#_):not(#_):not(#_){max-width:240px!important}
 html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic:not(#_):not(#_):not(#_){padding-right:44px!important}
 html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:262px!important}
+
+
+/* ===== 24.12 review: the "Pin keys to see them here" hint sits in a rounded outlined plate; the device picture in Add new device is a little bigger ===== */
+html body .tb-root :is(#egDrawer .eph-pinempty.eph-pinhint,#epPage .eph-pinemptysec:not(.eph-card) .eph-pinempty.eph-pinhint):not(#_):not(#_){margin:0 20px!important;padding:14px 10px 14px 16px!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important}   /* on the full page the hint is already a card with an outline */
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:292px!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic:not(#_):not(#_):not(#_):not(#_){padding-right:32px!important}

@@ -6158,8 +6158,8 @@ var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria
  '<circle cx="210" cy="116" r="6" fill="'+ILDK+'"/><circle cx="246" cy="116" r="6" fill="'+ILDK+'"/><circle cx="282" cy="116" r="6" fill="'+ILDK+'"/>'+
  /* the device */
  '<path d="M90 52V39M126 52V39M90 157V144M126 157V144M62 80H49M62 116H49" fill="none" stroke="'+ILDK+'" stroke-width="8" stroke-linecap="round"/>'+
- '<rect x="62" y="52" width="92" height="92" rx="26" fill="url(#edd)"/>'+
- '<rect x="86" y="76" width="44" height="44" rx="13" fill="url(#edgs)"/><circle cx="108" cy="98" r="7" fill="'+ILBG+'"/>'+
+ '<rect x="62" y="52" width="92" height="92" rx="26" fill="#a3d9b6"/>'+   /* 24.12: as the devices in the gateway picture — pale green tile, dark core */
+ '<rect x="86" y="76" width="44" height="44" rx="13" fill="url(#edd)"/><circle cx="108" cy="98" r="7" fill="'+ILBG+'"/>'+
  /* the platform */
  '<rect x="306" y="46" width="118" height="104" rx="24" fill="url(#edd)"/>'+
  '<circle cx="326" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/><circle cx="338" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/><circle cx="350" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/>'+
@@ -6186,8 +6186,36 @@ var ILL_GW='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-
  '<text x="43" y="182" '+ILCAP+'>Devices</text><text x="228" y="154" '+ILCAP+'>Gateway</text><text x="392" y="154" '+ILCAP+'>ThingsBoard</text></svg>';
 
 
+/* ===== 24.12: a second look for the same two pictures (A/B "Illustrations"): a schema of thick lines, dashed links and dots —
+   a dot with a soft halo is a node, a ring is an endpoint, small green dots are the data on its way. One dark green, one green. ===== */
+var ILLS='fill="none" stroke="'+ILDK+'" stroke-width="4" stroke-linecap="round"';
+function illNode(x,y,h,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+h+'" fill="'+ILGR+'" fill-opacity=".22"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+ILDK+'"/>'}
+function illHub(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="36" fill="'+ILGR+'" fill-opacity=".22"/><circle cx="'+x+'" cy="'+y+'" r="21" '+ILLS+' stroke-opacity=".85"/><circle cx="'+x+'" cy="'+y+'" r="9" fill="'+ILDK+'"/>'}
+function illRing(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="#fff" stroke="'+ILDK+'" stroke-width="4" stroke-opacity=".85"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+ILDK+'"/>'}
+function illDot(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="'+ILGR+'"/>'}
+var ILL_DEV_L='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="A device sends telemetry and attributes to ThingsBoard">'+
+ '<circle cx="420" cy="-6" r="120" '+ILLS+' stroke-opacity=".16"/><circle cx="-14" cy="112" r="66" '+ILLS+' stroke-opacity=".16"/>'+
+ '<path d="M14 158H446" '+ILLS+' stroke-opacity=".32" stroke-dasharray="8 12"/>'+
+ '<path d="M96 84V60Q96 38 118 38H342Q364 38 364 60V84" '+ILLS+' stroke-opacity=".85"/>'+
+ '<path d="M96 84V108Q96 130 118 130H342Q364 130 364 108V84" '+ILLS+' stroke-opacity=".55" stroke-dasharray="8 12"/>'+
+ illDot(170,38)+illDot(230,38)+illDot(290,38)+illDot(200,130)+illDot(260,130)+
+ illNode(96,84,30,13)+illHub(364,84)+
+ '<text x="96" y="182" '+ILCAP+'>Device</text><text x="364" y="182" '+ILCAP+'>ThingsBoard</text></svg>';
+var ILL_GW_L='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Several devices send data to a gateway; the gateway passes it to ThingsBoard">'+
+ '<circle cx="386" cy="84" r="68" '+ILLS+' stroke-opacity=".16"/><circle cx="150" cy="-46" r="80" '+ILLS+' stroke-opacity=".16"/>'+
+ '<path d="M14 158H446" '+ILLS+' stroke-opacity=".32" stroke-dasharray="8 12"/>'+
+ '<path d="M56 30H110Q134 30 134 54V60Q134 84 158 84H184M56 84H184M56 138H110Q134 138 134 114V108Q134 84 158 84" '+ILLS+' stroke-opacity=".85"/>'+
+ '<path d="M246 84H346" '+ILLS+' stroke-opacity=".55" stroke-dasharray="8 12"/>'+
+ illDot(280,84)+illDot(314,84)+
+ illRing(44,30)+illRing(44,84)+illRing(44,138)+
+ illNode(214,84,32,14)+illHub(386,84)+
+ '<text x="44" y="182" '+ILCAP+'>Devices</text><text x="214" y="182" '+ILCAP+'>Gateway</text><text x="386" y="182" '+ILCAP+'>ThingsBoard</text></svg>';
+if(!S.illv)S.illv="fill";
+pdAdd("illv","Illustrations","Pictures in the device and gateway explainers: filled shapes, or a schema of lines and dots",[["fill","Filled"],["line","Lines and dots"]]);
+function illPick(w){var l=S.illv==="line";return w==="gw"?(l?ILL_GW_L:ILL_GW):(l?ILL_DEV_L:ILL_DEV)}
 XDEVSVG=ILL_DEV;
-var gwExplainHIll=gwExplainH;gwExplainH=function(){return gwExplainHIll().replace(/<svg[\s\S]*<\/svg>/,ILL_GW)};
+var xdevHIll=xdevH;xdevH=function(){XDEVSVG=illPick("dev");return xdevHIll.apply(this,arguments)};
+var gwExplainHIll=gwExplainH;gwExplainH=function(){return gwExplainHIll().replace(/<svg[\s\S]*<\/svg>/,illPick("gw"))};
 
 
 /* 23.12 (35): Add new device — Device profile and Gateway labels carry the icons these fields have in Details */
