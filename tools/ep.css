@@ -7169,7 +7169,7 @@ html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-
 html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>button:is([title="Search"],[aria-label="Search"],.ep-tdsrch):not(#_):not(#_):not(#_):not(#_){display:none!important}
 html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>.tb-toggle-header:not(#_):not(#_):not(#_):not(#_){order:-1!important}
 /* Overview section icons: the same grey as the icons of Processing / Organization / Firmware */
-html body .tb-root.tb-root.tb-root .eph-ovt .eph-ovth .eph-subic:not(#_):not(#_),html body .tb-root.tb-root.tb-root .eph-ovt .eph-ovth .eph-subic :is(.mat-icon,svg,i):not(#_):not(#_):not(#_){color:rgba(0,0,0,.38)!important;fill:currentColor!important;opacity:1!important}
+html body .tb-root.tb-root.tb-root .eph-ovt .eph-ovth .eph-subic:not(#_):not(#_),html body .tb-root.tb-root.tb-root .eph-ovt .eph-ovth .eph-subic :is(.mat-icon,svg,i):not(#_):not(#_):not(#_){color:rgba(0,0,0,.54)!important;fill:currentColor!important;opacity:1!important}
 /* 23.12: server-computed key — a lock in the place of the fx mark (hint on hover) */
 html body .tb-root #egDrawer .eg-tdtbl td>.ep-kfx.ep-klock:not(#_)::before,html body #epPage .eg-tdtbl td>.ep-kfx.ep-klock:not(#_)::before{content:"lock";font:normal 400 16px/20px "Material Icons";font-feature-settings:"liga";-webkit-font-feature-settings:"liga";letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;color:rgba(0,0,0,.38);display:inline-block;width:16px;height:20px;overflow:hidden;vertical-align:middle}
 html body #egDrawer .eg-tdtbl td>.ep-kfx.ep-klock:not(#_),html body #epPage .eg-tdtbl td>.ep-kfx.ep-klock:not(#_){display:inline-block;margin-left:8px;vertical-align:middle;cursor:help;line-height:0}
@@ -7323,3 +7323,6 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2 .eph-dsub.
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban:not(#_):not(#_):not(#_){background:#fff!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph-cban-t>b:not(#_):not(#_),html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph-cban-ic .mat-icon:not(#_):not(#_){color:#8c1d18!important}
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban.eph-cban-rl .eph-cban-t>b:not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban.eph-cban-rl .eph-cban-ic .mat-icon:not(#_):not(#_):not(#_){color:#7a4b00!important}
+/* section and group icons: a step darker */
+html body .tb-root.tb-root .eph-ovt .eph-ovth .eph-subic:not(#_):not(#_):not(#_){color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsub.ep-fold>span[data-gic]:not(#_)::before{color:rgba(0,0,0,.54)!important}
