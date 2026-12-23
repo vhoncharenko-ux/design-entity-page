@@ -1,67 +1,55 @@
-/* The "About this report" popup: a short summary of the week, what is still in progress, and how to read the tree.
-   `nodes` are ids from data.js / plan.js; each becomes a chip that opens that node. Keep every text to one or two sentences. */
+/* The "About this report" popup. The first block (what was done on the selected day) is built by the page from data.js: days[date] and
+   the nodes touched that day. This file holds the rest: the week in short and how to read the tree.
+   `nodes` are ids from data.js / plan.js; each becomes a chip that opens that node. Keep every text to one or two sentences.
+   Update `groups` when the week's picture changes (at least on Friday); `how` stays as it is. */
 window.INTRO = {
   title: "Що в цьому звіті",
-  lead: "Тиждень роботи над прототипом Entity page: Devices і Device profiles. Нижче — що вже можна подивитись, що ще в роботі і як користуватись деревом.",
+  lead: "Робота над прототипом Entity page за тиждень, день за днем. Перемикач днів показує стан на кінець дня проти початку тижня; зроблене саме цього дня підсвічено.",
   groups: [
     {
-      title: "Зроблено, можна подивитись",
+      title: "Тиждень коротко",
       items: [
-        { t: "Групи девайсів",
-          d: "Весь флоу: колонка груп зі списком і пошуком, створення групи, дії Share, Make public і Delete, сторінка групи Entity group details з дев’ятьма вкладками.",
-          nodes: ["grp-col", "grp-add", "grp-actions", "grp-details"] },
-        { t: "Список девайсів",
-          d: "Рядки 40 px, статус чіпом, дії рядка на ховер. Пошук, Device filter і меню Add device були заглушками, тепер працюють.",
-          nodes: ["dev-list", "dev-filter", "add-menu"] },
-        { t: "Health strip і Details",
-          d: "Смужка в заголовку показує зв’язок, останню телеметрію й аларми. Credentials, owner і groups редагуються на місці в Details — окремі діалоги прибрано.",
-          nodes: ["health", "details", "sections", "old-dialogs"] },
-        { t: "Закріплена телеметрія, новий варіант",
-          d: "Ключі закріплюються шпилькою в таблицях. На Overview телеметрія показана графіками з останнім значенням, атрибути — окремим блоком; коли нічого не закріплено, є підказка.",
-          nodes: ["telemetry", "attrs-card", "pin-empty", "tab-telemetry"] },
-        { t: "Аларми на Overview",
-          d: "Аларми показані смугами на шкалі часу; клік по смузі відкриває Alarm details.",
-          nodes: ["alarms-lanes", "alarm-details", "tab-alarms"] },
-        { t: "Relations, концепт",
-          d: "Зв’язки показано діаграмою: батьки, ця сутність, діти. Новий зв’язок додається прямо з діаграми.",
-          nodes: ["tab-relations", "rel-add"] },
-        { t: "Check connectivity",
-          d: "Protocol і Operating system списками, стан девайса в заголовку, команди залежать від transport і credentials. Той самий діалог відкривається після створення девайса.",
-          nodes: ["check-conn", "add-created"] },
-        { t: "Widget mode",
-          d: "Show on widget з таблиць відкриває вибір бандла й віджета, далі Add widget to dashboard — як на платформі.",
-          nodes: ["widget-mode", "widget-add"] },
-        { t: "Спільні правила інтерфейсу",
-          d: "Один компонент icon button, статуси чіпами, єдиний вигляд модалок і степера, підказки в полях із прикладом або закликом до дії.",
-          nodes: ["rule-ib", "rule-status", "rule-modal", "rule-ph"] },
-        { t: "Звірка з платформою",
-          d: "Додавання девайса, профілю та групи звірено з thingsboard.cloud. У панелі кожного вузла скріни платформи стоять поруч зі скрінами прототипу.",
-          nodes: [] }
+        { t: "Новий вигляд за зразком AI-блоку",
+          d: "Контроли, іконки, таблиці й діалоги приведено до стилю AI-блоку платформи. Таблиці мають однакові дивайдери й тулбари, діалоги — єдиний заголовок.",
+          nodes: ["rule-ai", "rule-table", "rule-modal"] },
+        { t: "Overview",
+          d: "Замість графіків на шкалі часу — таблиці Alarms, Telemetry і Attributes. Угорі повідомлення, групи Organization, Processing і Firmware сховано за однією кнопкою.",
+          nodes: ["overview", "ov-msg", "sections", "telemetry", "alarms-lanes"] },
+        { t: "Аларми",
+          d: "Аларми показано рядками: активні, непідтверджені й підтверджені видно одразу. Alarm details має коментарі, а Acknowledge і Clear змінюють рядки.",
+          nodes: ["tab-alarms", "alarm-details", "alarms-lanes"] },
+        { t: "Таблиці ключів і віджети",
+          d: "Нові діалоги Add attribute, Add telemetry та Edit value. Віджет створюється з вибраних ключів у діалозі New widget; вибрані рядки показує острів унизу.",
+          nodes: ["tab-attributes", "kv-dlg", "tab-telemetry", "widget-mode", "widget-add", "ai-dash", "rule-select"] },
+        { t: "Діалоги девайса",
+          d: "Перебудовано Check connectivity, Add new device та Add parent / child; з’явились підтвердження для Gateway з поясненням і новими ілюстраціями.",
+          nodes: ["check-conn", "add-dev", "rel-add", "gw-dlg", "rule-ill"] },
+        { t: "Групи, Relations, повна сторінка",
+          d: "Панель груп стала рейкою, Relations показано таблицями, на повній сторінці оновлено бічну колонку і додано сторінку Rule chain.",
+          nodes: ["grp-col", "tab-relations", "dev-page", "rule-chain"] }
       ]
     },
     {
-      title: "Ще в роботі",
+      title: "Що лишається відкритим",
       items: [
-        { t: "Панель девайса і повна сторінка",
-          d: "Зроблено: смужка здоров’я в заголовку, перебудований Overview, редагування у двох варіантах (By sections або Inline), повна сторінка на дві колонки. Який варіант редагування лишається, ще не вирішено.",
-          nodes: ["dev-panel", "health", "overview", "details", "dev-page"] },
-        { t: "Додавання девайса та імпорт",
-          d: "Додані концепти: візард Add new device на два кроки, Import device на три кроки, каталог IoT Hub з візардом підключення, діалог Device created. Не всі стани платформи ще покриті.",
-          nodes: ["add-menu", "add-dev", "add-import", "add-hub", "add-created"] },
-        { t: "Device profiles",
-          d: "Зроблено: меню Add і візард на три кроки з усіма типами transport, профіль зібрано з блоків, Processing пояснює черги простими словами. У роботі: Transport для CoAP, LwM2M і SNMP у панелі та Import device profile.",
-          nodes: ["prof-list", "prof-add", "prof-panel", "prof-proc", "pl-prof-transport", "pl-prof-import"] }
+        { t: "Варіанти під перемикачами",
+          d: "За тиждень додано дев’ять перемикачів дизайнера. Типові значення погоджено; невибрані варіанти ще в прототипі.",
+          nodes: ["dec-ab", "dec-edit"] },
+        { t: "Питання до tech team",
+          d: "Що відбувається з дочірніми девайсами після вимкнення gateway і з підключеним девайсом після зміни credentials.",
+          nodes: ["dec-gw", "dec-cred"] }
       ]
     }
   ],
   howTitle: "Як користуватись деревом",
   how: [
-    "Дерево читається зліва направо: сутність, екран, далі вкладка або модалка.",
-    "Колір маркера: зелений — додано за тиждень, синій — було і змінено, білий — без змін, червоний — прибрано, пунктир — у планах.",
+    "Перемикач днів угорі: дерево показує стан на кінець вибраного дня проти початку тижня. Число біля дня — кількість комітів.",
+    "Колір маркера: зелений — додано цього тижня, синій — змінено, білий — без змін від початку тижня, червоний — прибрано, пунктир — у планах.",
+    "Яскравий маркер з обводкою і кольорова назва — зроблено саме у вибраний день. Приглушений — раніше цього тижня.",
     "Форма маркера: квадрат — екран, мале коло — вкладка або секція, коло — модалка чи меню, ромб — спільне правило.",
-    "Числа біля назви — кількість станів: синє було, зелене додано, у пунктирі заплановано. Наведення на вузол показує їх список.",
-    "Клік відкриває панель: що змінилось, стани і скріни «Платформа», «Було», «Стало».",
-    "Кнопка «Відкрити в прототипі» біля скріна «Стало» показує цей екран у живому прототипі.",
+    "Числа біля назви — кількість станів: синє було на початок тижня, зелене додано, у пунктирі заплановано.",
+    "Клік відкриває панель: спершу скріни від найновішого до початку тижня і платформа, далі зміни по днях і стани.",
+    "«Відкрити в прототипі» біля найновішого скріна веде на цей екран у живому прототипі; кнопка Prototype угорі повертає назад.",
     "Під деревом — список відкритих рішень."
   ],
   cta: "Перейти до дерева"

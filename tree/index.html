@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Entity page: weekly change tree, 11–17 Dec 2026</title>
-<meta name="claude:search" content="Тижневий звіт про роботу над прототипом Entity page для ThingsBoard у вигляді дерева. Гілки показують сторінки, вкладки й модалки Devices і Device profiles: сині існували на початок тижня, зелені додались. Наведення на вузол показує його стани, клік відкриває бічну панель зі скріншотами було і стало та переліком змін. При першому відкритті показується коротке вікно: що вже можна подивитись, що ще в роботі і як користуватись деревом. Пунктиром показано план: чого ще не вистачає проти платформи, відкриті рішення і блоки робіт, з поділом на далі і пізніше.">
+<title>Entity page: change tree</title>
+<meta name="claude:search" content="Тижневий звіт про роботу над прототипом Entity page для ThingsBoard у вигляді дерева з перемикачем робочих днів. Гілки показують сторінки, вкладки й модалки Devices і Device profiles: зелені додались цього тижня, сині змінились, білі без змін; яскраві зроблено у вибраний день, приглушені раніше цього тижня. Наведення на вузол показує його стани, клік відкриває бічну панель: спершу нові скріни, далі попередні дні, початок тижня і платформа, потім зміни по днях. При першому відкритті показується коротке вікно: що вже можна подивитись, що ще в роботі і як користуватись деревом. Пунктиром показано план: чого ще не вистачає проти платформи, відкриті рішення і блоки робіт, з поділом на далі і пізніше.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,6 +16,7 @@
   --paper:#0f1012; --sheet:#17181b; --raise:#202226; --ink:#f3f4f6; --ink-2:#9b9fa8; --line:#2a2c32;
   --new:#5fd38d; --new-edge:#2b6747; --new-soft:#16301f;
   --was:#8090ff; --was-edge:#3b4590; --was-soft:#1e244d;
+  --new-dim:#2f7a52; --was-dim:#4c58b0;
   --same:#6d727c; --same-edge:#34373e;
   --gone:#f26d6d; --gone-edge:#7a3434; --gone-soft:#3a1f21;
   --plan:#8d919a; --plan-2:#575b64; --plan-edge:#3f424a;
@@ -37,11 +38,25 @@ button{font:inherit;color:inherit}
 .help{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .help:hover{background:var(--raise);color:var(--ink)}
 .top .sub{color:var(--ink-2);font-size:13px;margin-top:4px}
+.back{flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font-size:12.5px;font-weight:500;text-decoration:none}
+.back:hover{background:var(--raise)}
+.days{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.days .seg{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:10px;background:var(--sheet)}
+.day{border:0;background:transparent;border-radius:7px;height:30px;padding:0 12px;cursor:pointer;font-size:13px;font-weight:500;color:var(--ink);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.day:hover{background:var(--raise)}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.day[disabled]{color:var(--plan-2);cursor:default;background:transparent}
+.day i{font-style:normal;font-size:11px;font-weight:600;opacity:.7;font-variant-numeric:tabular-nums}
+.ddays{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:10px;background:var(--paper);margin-top:12px}
+.ddays .day{height:26px;padding:0 10px;font-size:12.5px}
+.ddays:empty{display:none}
+.days .what{border:1px solid var(--line);background:var(--sheet);border-radius:8px;height:30px;padding:0 12px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--ink)}
+.days .what:hover{background:var(--raise)}
 .nums{display:flex;flex-wrap:wrap;gap:8px 20px;margin-left:auto}
 .num{display:flex;flex-direction:column;min-width:74px}
 .num b{font:700 21px/1.1 var(--font-display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .num span{font-size:12px;color:var(--ink-2)}
-.num.new b{color:var(--new)} .num.was b{color:var(--was)} .num.plan b{color:var(--plan)}
+.num.new b{color:var(--new)} .num.was b{color:var(--was)} .num.plan b{color:var(--plan)} .num.day b{color:var(--ink)}
 body.noplan .num.plan{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 24px 12px;border-bottom:1px solid var(--line);background:var(--paper);font-size:12.5px;color:var(--ink-2)}
 .legend .item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
@@ -66,8 +81,15 @@ body.noplan .legend .planitem{display:none}
 .node{cursor:pointer}
 .node .glyph{stroke-width:2}
 .node.was .glyph{fill:var(--paper);stroke:var(--same)}
-.node.was.changed .glyph{fill:var(--was);stroke:var(--was)}
-.node.new .glyph{fill:var(--new);stroke:var(--new)}
+.node.was.changed .glyph{fill:var(--was-dim);stroke:var(--was-dim)}
+.node.new .glyph{fill:var(--new-dim);stroke:var(--new-dim)}
+.node.was.changed.hot .glyph{fill:var(--was);stroke:var(--was)}
+.node.new.hot .glyph{fill:var(--new);stroke:var(--new)}
+.node .halo{fill:none;stroke-width:1.5;opacity:.45}
+.node.new .halo{stroke:var(--new)} .node.changed .halo{stroke:var(--was)}
+#tree .node.changed.hot .lbl{fill:var(--was)}
+#tree .node.new.hot .lbl{fill:var(--new)}
+#tree .node.hot .lbl{font-weight:600}
 .node.gone .glyph{fill:var(--gone);stroke:var(--gone)}
 .node.plan .glyph{fill:var(--paper);stroke:var(--plan);stroke-width:1.6;stroke-dasharray:2.6 2.3}
 .node.plan.later .glyph{stroke:var(--plan-2)}
@@ -114,7 +136,7 @@ body.noplan .side{display:none}
 #tip ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
 #tip li{display:flex;gap:7px;align-items:baseline}
 .dot{flex:none;width:9px;height:9px;border-radius:50%;display:inline-block;position:relative;top:0}
-.dot.was{background:var(--was)} .dot.new{background:var(--new)} .dot.same{background:transparent;box-shadow:inset 0 0 0 2px var(--same)}
+.dot.was{background:var(--was)} .dot.new{background:var(--new)} .dot.wasc{background:var(--was-dim)} .dot.newc{background:var(--new-dim)} .dot.same{background:transparent;box-shadow:inset 0 0 0 2px var(--same)}
 .dot.plan{background:transparent;border:1.5px dashed var(--plan)} .dot.gone{background:var(--gone)}
 #tip .more{color:var(--ink-2);font-size:12px;margin-top:4px}
 #tip .cta{margin-top:8px;font-size:12px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:6px}
@@ -140,6 +162,11 @@ body.open #drawer{display:flex} body.open #scrim{display:block}
 .dbody h3{margin:0 0 8px;font:600 12px/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .dbody p{margin:0;max-width:65ch}
 .changes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+.chday{display:flex;flex-direction:column;gap:8px}
+.chday+.chday{margin-top:16px}
+.chday .dl{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:500}
+.chday.cool .changes{color:var(--ink-2)}
+.dbody .lead{color:var(--ink-2)}
 .states{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 20px}
 .states ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13.5px}
 .states li{display:flex;gap:8px;align-items:baseline}
@@ -155,7 +182,9 @@ body.open #drawer{display:flex} body.open #scrim{display:block}
 .go{flex:none;border:1px solid var(--line);background:var(--raise);color:var(--ink);border-radius:8px;height:28px;padding:0 10px;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap}
 .go:hover{border-color:var(--new);color:var(--new)}
 .tag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:4px;white-space:nowrap}
-.tag.before{background:var(--was-soft);color:var(--was)} .tag.after,.tag.now{background:var(--new-soft);color:var(--new)} .tag.platform{background:var(--ink);color:var(--paper)}
+.tag.before{background:var(--raise);color:var(--ink-2)} .tag.after,.tag.now{background:var(--new-soft);color:var(--new)} .tag.mid{background:var(--was-soft);color:var(--was)} .tag.platform{background:var(--ink);color:var(--paper)}
+.shot figcaption .cap{color:var(--ink-2)}
+a.go{display:inline-flex;align-items:center;text-decoration:none}
 .kids{display:flex;flex-wrap:wrap;gap:6px}
 .kid{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:3px 10px 3px 8px;font-size:13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
 .kid:hover{background:var(--raise)}
@@ -178,20 +207,11 @@ body.open #drawer{display:flex} body.open #scrim{display:block}
 .intro-item b{display:block;font:600 17px/1.3 var(--font-display);letter-spacing:-.005em}
 .intro-item p{margin:5px 0 10px;font-size:13px;font-weight:300;color:var(--ink-2);max-width:74ch}
 .intro-item .kids{gap:6px}
+.intro-day{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;max-width:80ch}
 .intro-how{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink-2);max-width:76ch}
 .intro-f{display:flex;justify-content:flex-end;padding:12px 22px 18px}
 .intro-f button{border:0;background:var(--new);color:#08130c;border-radius:10px;height:36px;padding:0 16px;font-weight:600;cursor:pointer}
 .intro-f button:hover{filter:brightness(1.08)}
-
-/* ---------- prototype over the report ---------- */
-#proto{position:fixed;inset:0;z-index:70;background:var(--paper);display:none;flex-direction:column}
-#proto.on{display:flex}
-#proto .bar{display:flex;gap:12px;align-items:center;padding:8px 12px;background:var(--sheet);font-size:13.5px}
-#proto .bar b{font-weight:600}
-#proto .bar span{color:var(--ink-2)}
-#proto .bar button{border:1px solid var(--line);background:var(--raise);color:var(--ink);border-radius:8px;height:30px;padding:0 12px;cursor:pointer;font-weight:500}
-#proto .bar button:hover{border-color:var(--same)}
-#proto iframe{flex:1;min-height:0;width:100%;border:0;background:#fff}
 
 /* ---------- lightbox ---------- */
 #box{position:fixed;inset:0;z-index:60;background:rgba(8,12,18,.9);display:none;flex-direction:column}
@@ -212,26 +232,28 @@ body.open #drawer{display:flex} body.open #scrim{display:block}
 <body>
 <header class="top">
   <div>
-    <div class="ttl"><h1>Entity page: weekly change tree · 11–17 December 2026</h1><button type="button" class="help" id="introOpen" aria-label="About this report" title="About this report"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.86.83c0 1.67-2.46 2.1-2.46 3.6" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.25" fill="var(--paper)"/></svg></button></div>
+    <a class="back" id="back" href="../index.html"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Prototype</a>
+    <div class="ttl"><h1 id="h1">Entity page: change tree</h1><button type="button" class="help" id="introOpen" aria-label="About this report" title="About this report"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.86.83c0 1.67-2.46 2.1-2.46 3.6" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.25" fill="var(--paper)"/></svg></button></div>
     <div class="sub" id="sub"></div>
+    <div class="days"><div class="seg" id="days" role="group" aria-label="Working day"></div><button type="button" class="what" id="dayWhat">Day summary</button></div>
   </div>
   <div class="nums" id="nums"></div>
 </header>
 <div class="legend" aria-label="Legend">
-  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--new)"/></svg>added this week</span>
-  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--was)"/></svg>existed, changed</span>
-  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="var(--paper)" stroke="var(--same)" stroke-width="2"/></svg>existed, unchanged</span>
+  <span class="item"><svg width="34" height="16"><circle cx="8" cy="8" r="6" fill="var(--new)"/><circle cx="26" cy="8" r="6" fill="var(--new-dim)"/></svg>added: on the selected day, earlier this week</span>
+  <span class="item"><svg width="34" height="16"><circle cx="8" cy="8" r="6" fill="var(--was)"/><circle cx="26" cy="8" r="6" fill="var(--was-dim)"/></svg>changed: on the selected day, earlier this week</span>
+  <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="5.5" fill="var(--paper)" stroke="var(--same)" stroke-width="2"/></svg>unchanged since the start of the week</span>
   <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--gone)"/></svg>removed</span>
   <span class="item planitem"><svg width="34" height="16"><circle cx="8" cy="8" r="5.5" fill="var(--paper)" stroke="var(--plan)" stroke-width="1.6" stroke-dasharray="2.6 2.3"/><circle cx="26" cy="8" r="5.5" fill="var(--paper)" stroke="var(--plan-2)" stroke-width="1.6" stroke-dasharray="2.6 2.3"/></svg>planned: next, later</span>
   <span class="item"><svg width="16" height="16"><rect x="2.5" y="2.5" width="11" height="11" fill="var(--ink-2)"/></svg>screen</span>
   <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--ink-2)"/></svg>modal or menu</span>
   <span class="item"><svg width="16" height="16"><circle cx="8" cy="8" r="2.5" fill="var(--ink-2)"/></svg>tab, section</span>
-  <span class="item"><svg width="42" height="18"><circle cx="9" cy="9" r="9" fill="color-mix(in srgb,var(--was) 3%,var(--paper))"/><text x="9" y="12.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--was)">3</text><circle cx="31" cy="9" r="9" fill="color-mix(in srgb,var(--new) 10%,var(--paper))"/><text x="31" y="12.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--new)">10</text></svg>states before and new; more states, denser fill</span>
+  <span class="item"><svg width="42" height="18"><circle cx="9" cy="9" r="9" fill="color-mix(in srgb,var(--was) 3%,var(--paper))"/><text x="9" y="12.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--was)">3</text><circle cx="31" cy="9" r="9" fill="color-mix(in srgb,var(--new) 10%,var(--paper))"/><text x="31" y="12.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--new)">10</text></svg>states at the start of the week and new</span>
 </div>
 <main class="stage" id="stage">
   <figure class="sheet" id="sheet">
-    <svg id="tree" role="img" aria-label="Дерево екранів і модалок Devices та Device profiles: зелені вузли додано за тиждень, сині існували і змінені, білі існували без змін, червоні прибрано, пунктирні заплановано"></svg>
-    <figcaption class="caption">Корінь зліва, вкладеність росте праворуч; у кожному рядку спершу маркер, потім назва і числа. Зелене додано за тиждень, синє існувало і змінилось, біле існувало без змін, червоне прибрано. Пунктиром показано те, чого ще немає: темніший пунктир заплановано далі, світліший пізніше. Числа після назви показують кількість станів: синє було, зелене додано, у пунктирі заплановано.</figcaption>
+    <svg id="tree" role="img" aria-label="Дерево екранів і модалок Devices та Device profiles: зелені вузли додано цього тижня, сині змінено, білі без змін від початку тижня, червоні прибрано, пунктирні заплановано; яскраві зроблено у вибраний день"></svg>
+    <figcaption class="caption">Корінь зліва, вкладеність росте праворуч. Дерево показує стан на кінець вибраного дня проти початку тижня: зелене додано, синє змінено, біле без змін, червоне прибрано. Яскраві вузли зроблено саме у вибраний день, приглушені раніше цього тижня. Пунктиром показано те, чого ще немає: темніший пунктир заплановано далі, світліший пізніше. Числа після назви показують кількість станів: синє було на початок тижня, зелене додано, у пунктирі заплановано.</figcaption>
   </figure>
   <section class="side" id="side"></section>
 </main>
@@ -240,36 +262,47 @@ body.open #drawer{display:flex} body.open #scrim{display:block}
 <div id="scrim"></div>
 <aside id="drawer" aria-label="Деталі вузла">
   <div class="dhead">
-    <div class="t"><div class="crumbs" id="dcrumbs"></div><h2 id="dtitle"></h2><div class="badges" id="dbadges"></div></div>
+    <div class="t"><div class="crumbs" id="dcrumbs"></div><h2 id="dtitle"></h2><div class="badges" id="dbadges"></div><div class="seg ddays" id="ddays" role="group" aria-label="Робочий день"></div></div>
     <button type="button" class="x" id="dclose" aria-label="Закрити">×</button>
   </div>
   <div class="dbody" id="dbody"></div>
 </aside>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="introT"></div>
-<div id="proto" role="dialog" aria-modal="true" aria-label="Прототип">
-  <div class="bar"><button type="button" id="pback">← Назад до звіту</button><b id="ptitle"></b><span>живий прототип, збірка 18.12</span></div>
-</div>
 <div id="box" role="dialog" aria-modal="true" aria-label="Скріншот">
   <div class="bar"><div class="cap" id="bcap"></div><button type="button" id="bprev" aria-label="Попередній скрін">←</button><button type="button" id="bnext" aria-label="Наступний скрін">→</button><button type="button" id="bclose">Закрити</button></div>
   <div class="img"><img id="bimg" alt=""></div>
 </div>
 
 <script src="config.js"></script>
+<script src="week.js"></script>
 <script src="data.js"></script>
 <script src="plan.js"></script>
 <script src="intro.js"></script>
 <script>
 "use strict";
-const R = window.REPORT, NS = "http://www.w3.org/2000/svg";
+/* week.js (made by tools/report/pack.py): the working days of the week, their builds and the screenshots of every route.
+   data.js (written by hand, day by day): the tree, and for every node what changed on which day.
+   The page shows the state at the end of the selected day against the start of the week; what was done on that very day is bright. */
+const R = window.REPORT, W = window.WEEK, NS = "http://www.w3.org/2000/svg";
 const $ = id => document.getElementById(id);
 const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const KIND = { screen: "Екран", part: "Вкладка або секція", modal: "Модалка", rule: "Правило", decision: "Рішення", task: "Робота" };
-const STATUS = { was: "Було на 11.12", new: "Додано за тиждень", gone: "Прибрано", plan: "У планах" };
 const PRIO = { next: "Далі", later: "Пізніше" };
 const SRC = { gap: "Є на платформі, немає в прототипі", decision: "Відкрите рішення", work: "Блок робіт", idea: "Пропозиція" };
 
-/* ---------- the plan layer (plan.js): planned nodes and planned states are merged into the weekly tree ---------- */
+/* ---------- days ---------- */
+const DAYS = W.days, DI = {}; DAYS.forEach((d, i) => { DI[d.date] = i; });
+const WD_EN = ["Mon", "Tue", "Wed", "Thu", "Fri"], WD_UK = ["Пн", "Вт", "Ср", "Чт", "Пт"], MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const dd = s => s.slice(8, 10), ddmm = s => s.slice(8, 10) + "." + s.slice(5, 7);
+const dayEn = i => WD_EN[i] + " " + (+dd(DAYS[i].date)), dayUk = i => WD_UK[i] + " " + ddmm(DAYS[i].date);
+const baseUk = "Початок тижня · " + ddmm(W.base.date);
+const lastI = DAYS.reduce((a, d, i) => d.commit ? i : a, 0);          /* the last day that has a build */
+let dayI = lastI;
+(function () { const m = /[?&]day=(\d{4}-\d\d-\d\d)/.exec(location.search); if (m && DI[m[1]] != null && DI[m[1]] <= lastI) dayI = DI[m[1]]; })();
+const idx = d => (d != null && DI[d] != null) ? DI[d] : -1;           /* a day outside this week counts as "before the week" */
+
+/* ---------- the plan layer (plan.js): planned nodes and planned states are merged into the tree ---------- */
 (function () {
   const P = window.PLAN; if (!P) return;
   const find = (n, id) => { if (n.id === id) return n; for (const c of n.children || []) { const r = find(c, id); if (r) return r; } return null; };
@@ -279,14 +312,6 @@ const SRC = { gap: "Є на платформі, немає в прототипі
   Object.keys(P.states || {}).forEach(id => { const n = find(R.tree, id); if (!n) return; n.states = (n.states || []).concat(P.states[id].map(s => [s[0], "plan", s[1], s[2]])); });
 })();
 let showPlan = true;
-const TAG = { before: "Було 11.12", after: "Стало 17.12", now: "Стало 18.12", platform: "Платформа" };
-/* node id -> deep link of the prototype build shipped with this report (proto/index.html#go-<route>) */
-const GO = { "dev-list": "dev-list", "grp-col": "grp-col", "grp-add": "grp-add", "grp-details": "grp-details", "grp-actions": "grp-menu", "dev-filter": "dev-filter", "add-menu": "add-menu", "add-dev": "add-dev",
-  "add-created": "add-created", "add-import": "add-import", "add-hub": "add-hub", "dev-panel": "dev-panel", "health": "health", "overview": "overview", "details": "details", "sections": "sections", "telemetry": "telemetry",
-  "attrs-card": "attrs-card", "alarms-lanes": "alarms-lanes", "alarm-details": "alarm-details", "pin-empty": "pin-empty", "tab-attributes": "tab-attributes", "tab-telemetry": "tab-telemetry", "widget-mode": "widget-mode",
-  "widget-add": "widget-add", "tab-alarms": "tab-alarms", "tab-logic": "tab-logic", "tab-relations": "tab-relations", "rel-add": "rel-add", "tab-activity": "tab-activity", "check-conn": "check-conn", "delete": "header-menu",
-  "dev-page": "dev-page", "prof-list": "prof-list", "prof-addmenu": "prof-addmenu", "prof-add": "prof-add", "prof-panel": "prof-panel", "prof-proc": "prof-proc", "prof-queue": "prof-proc", "prof-image": "prof-panel",
-  "rule-edit": "details", "rule-ib": "dev-list", "rule-status": "dev-list", "rule-modal": "add-dev", "rule-ph": "add-dev" };
 
 /* ---------- index the tree ---------- */
 const byId = {}, order = [];
@@ -294,24 +319,72 @@ const byId = {}, order = [];
   n.parent = parent; n.depth = depth; byId[n.id] = n; order.push(n);
   (n.children || []).forEach(c => walk(c, n, depth + 1));
 })(R.tree, null, 0);
-const isLeaf = n => !(n.children && n.children.length);
 const SIDE = (window.PLAN && window.PLAN.side) || [];
 SIDE.forEach(g => g.items.forEach(it => { byId[it.id] = it; }));
-const count = fn => order.filter(fn).length;
-const stateCount = (n, s) => (n.states || []).filter(x => x[1] === s).length;
 
-/* ---------- header numbers ---------- */
+/* ---------- what a node is on the selected day ----------
+   status "new" + since: added on that day (not drawn before it); "gone" + since: removed on that day (drawn as it was before it);
+   changes: [[day, text]]; states: [text, "was" | "new", "ab" | "", day]. A change or a state dated after the selected day is not counted yet. */
+const exists = (n, i) => n.status !== "new" || idx(n.since) <= i;
+const stOf = (n, i) => n.status === "plan" ? "plan" : n.status === "gone" ? (idx(n.since) <= i ? "gone" : "was") : n.status;
+const chOf = (n, i) => (n.changes || []).filter(c => idx(c[0]) <= i);
+const statesOf = (n, i) => (n.states || []).filter(s => s[1] !== "new" || idx(s[3]) <= i);
+const changedOn = (n, i) => stOf(n, i) === "was" && (chOf(n, i).length > 0 || statesOf(n, i).some(s => s[1] === "new"));
+const hotOn = (n, i) => n.status !== "plan" && (((n.status === "new" || n.status === "gone") && idx(n.since) === i) || (n.changes || []).some(c => idx(c[0]) === i) || (n.states || []).some(s => s[1] === "new" && idx(s[3]) === i));
+const stateCount = (n, s) => statesOf(n, dayI).filter(x => x[1] === s).length;
+const toneDot = n => { const s = stOf(n, dayI), hot = hotOn(n, dayI); return s === "new" ? (hot ? "new" : "newc") : s === "plan" ? "plan" : s === "gone" ? "gone" : changedOn(n, dayI) ? (hot ? "was" : "wasc") : "same"; };
+const statusText = n => { const s = stOf(n, dayI); return s === "plan" ? "У планах" : s === "gone" ? "Прибрано " + dayUk(idx(n.since)) : s === "new" ? "Додано " + dayUk(idx(n.since)) : "Було на початок тижня"; };
+
+/* ---------- screenshots (week.js): for a route, the picture of each day it changed on, newest first, then the start of the week ---------- */
+const routesOf = n => !n.go ? [] : Array.isArray(n.go) ? n.go : [n.go];
+function shotsOf(n, i) {
+  const out = [];
+  routesOf(n).forEach(r => {
+    const s = (W.shots || {})[r]; if (!s) return;
+    let first = true;
+    for (let k = i; k >= 0; k--) { const f = s[DAYS[k].key]; if (f) { out.push({ src: "img/" + f, when: first ? "after" : "mid", day: k, route: r, newest: first, rank: i - k }); first = false; } }
+    if (s.base) out.push({ src: "img/" + s.base, when: first ? "after" : "before", day: -1, route: r, newest: first, rank: 99 });
+  });
+  out.sort((a, b) => a.rank - b.rank);
+  (n.platform || []).forEach(p => out.push({ src: "img/" + p[0] + ".jpg", when: "platform", cap: p[1] }));
+  return out;
+}
+const shotTag = x => x.when === "platform" ? "Платформа" : x.day < 0 ? baseUk : (x.newest ? "Стало · " : "") + dayUk(x.day);
+const shotCap = (x, n) => x.when === "platform" ? x.cap : x.day < 0 ? (x.newest ? "Від початку тижня вигляд не змінився" : "Так було на початок тижня") : x.newest ? (x.day === dayI ? "Вигляд на кінець вибраного дня" : "Відтоді вигляд не змінювався") : "Проміжний вигляд";
+
+/* ---------- header: title, day switch, numbers ---------- */
 (function () {
-  const real = n => n.depth > 1 || (n.depth === 1 && false);
-  const sum = s => order.reduce((a, n) => a + stateCount(n, s), 0);
-  $("sub").textContent = "Devices and Device profiles · " + R.commits + " commits · baseline: start of 11 Dec, commit 17b9961 · plan as of " + ((window.PLAN || {}).asofEn || "18 Dec");
-  const nums = [
-    ["new", count(n => n.status === "new" && n.kind !== "rule"), "new screens and modals"],
-    ["was", count(n => n.changed), "changed"],
-    ["new", sum("new"), "new states"]
-  ];
-  nums.forEach(x => { const d = h("div", "num " + x[0]); d.append(h("b", "", String(x[1])), h("span", "", x[2])); $("nums").append(d); });
+  const a = DAYS[0].date, b = DAYS[DAYS.length - 1].date, t = "week " + (+dd(a)) + "–" + (+dd(b)) + " " + MON_EN[+b.slice(5, 7) - 1] + " " + b.slice(0, 4);
+  $("h1").textContent = "Entity page: change tree · " + t; document.title = "Entity page: change tree, " + t;
+  const cfg = window.TREE_CONFIG || {}; if (cfg.proto) $("back").href = cfg.proto;
+  DAYS.forEach((d, i) => {
+    const b = h("button", "day"); b.type = "button"; b.dataset.i = i; b.append(dayEn(i));
+    if (i > lastI) { b.disabled = true; b.title = "No build for this day yet"; }
+    else { b.append(h("i", "", String(d.commits || 0))); b.title = (d.commits || 0) + " commits on " + dayEn(i); b.addEventListener("click", () => setDay(i)); }
+    $("days").append(b);
+  });
 })();
+function drawHead() {
+  const d = DAYS[dayI];
+  document.querySelectorAll(".day").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === dayI)));
+  const total = DAYS.slice(0, dayI + 1).reduce((a, x) => a + (x.commits || 0), 0);
+  $("sub").textContent = (R.scope || "") + " · state at the end of " + dayEn(dayI) + " compared with the start of the week (build of " + ddmm(W.base.date) + ", commit " + W.base.commit + ") · " + (d.commits || 0) + " commits that day, " + total + " this week";
+  const V = order.filter(n => n.status !== "plan" && exists(n, dayI) && n.depth > 0);
+  const sum = V.reduce((a, n) => a + statesOf(n, dayI).filter(s => s[1] === "new").length, 0);
+  const nums = [
+    ["day", V.filter(n => hotOn(n, dayI)).length, "touched on " + dayEn(dayI)],
+    ["new", V.filter(n => stOf(n, dayI) === "new" && n.kind !== "rule").length, "new screens and modals"],
+    ["was", V.filter(n => changedOn(n, dayI)).length, "changed this week"],
+    ["new", sum, "new states"]
+  ];
+  $("nums").replaceChildren(); nums.forEach(x => { const e = h("div", "num " + x[0]); e.append(h("b", "", String(x[1])), h("span", "", x[2])); $("nums").append(e); });
+}
+function setDay(i) {
+  if (i === dayI || i > lastI) return; dayI = i;
+  try { history.replaceState(null, "", location.pathname + (i === lastI ? "" : "?day=" + DAYS[i].date) + location.hash); } catch (e) {}
+  drawHead(); draw();
+  if (current) { if (current.status !== "plan" && !exists(current, dayI)) closeDrawer(); else openNode(current.id, true); }
+}
 
 /* ---------- layout: a rectangular tree, root on the left, leaves listed top to bottom ---------- */
 const svg = $("tree");
@@ -323,9 +396,10 @@ function measure(str, cls) { const t = el("text", { class: cls, x: -9999, y: -99
 
 function draw() {
   svg.replaceChildren();
-  /* what is drawn: everything, or everything but the plan */
-  const V = order.filter(n => showPlan || n.status !== "plan");
-  V.forEach(n => { n.kids = (n.children || []).filter(c => showPlan || c.status !== "plan"); });
+  /* what is drawn: what exists at the end of the selected day, with or without the plan */
+  const V = [];
+  order.forEach(n => { n.shown = (showPlan || n.status !== "plan") && exists(n, dayI) && (!n.parent || n.parent.shown); if (n.shown) V.push(n); });   /* parents come first in `order` */
+  V.forEach(n => { n.kids = (n.children || []).filter(c => c.shown); n.st = stOf(n, dayI); n.chg = changedOn(n, dayI); n.hot = hotOn(n, dayI); });
   const leafV = n => !n.kids.length;
   const stage = $("stage"), avail = Math.max(940, stage.clientWidth - 32);
   const leaves = V.filter(leafV), maxD = Math.max(...V.map(n => n.depth));
@@ -339,7 +413,7 @@ function draw() {
     (function up(n) { if (leafV(n)) return n.y; const ys = n.kids.map(up); n.y = (ys[0] + ys[ys.length - 1]) / 2; return n.y; })(R.tree);
   };
   rows();
-  V.forEach(n => { n.lw = measure(n.label, "lbl" + (leafV(n) ? "" : " branch")); n.bwid = badgesW(n); });
+  V.forEach(n => { n.lw = measure(n.label, "lbl" + (leafV(n) ? "" : " branch")) + (n.hot ? 4 : 0); n.bwid = badgesW(n); });
   const wide = avail >= 1160, BR = wide ? 250 : 0;       /* room for the clade brackets on the right */
   const noName = n => n.depth === 1 && wide;             /* the top groups are named by their brackets instead */
   const textW = n => noName(n) ? 0 : GAP + n.lw + (n.bwid ? 6 + n.bwid : 0);   /* from the marker's centre to the end of name and counts */
@@ -370,12 +444,12 @@ function draw() {
 
   const gEdges = el("g", {}), gNodes = el("g", {}), gBr = el("g", { "aria-hidden": "true" });
   svg.append(gEdges, gBr, gNodes);
-  const ecls = n => "edge " + n.status + (n.changed ? " changed" : "");
+  const ecls = n => "edge " + n.st + (n.chg ? " changed" : "");
   /* down (or up) the trunk, a rounded corner, then across to the marker */
   const elbow = (x1, y1, x2, y2) => { const dy = y2 - y1, r = Math.min(9, Math.abs(dy), x2 - x1 - 6); if (r < 1) return `M${x1} ${y1}H${x2}`; const s = dy > 0 ? 1 : -1; return `M${x1} ${y1}V${y2 - s * r}Q${x1} ${y2} ${x1 + r} ${y2}H${x2}`; };
   /* branches: from the parent's fork down (or up) to the row, then across to the marker; quiet colours first so green stays on top */
   [["plan", 0], ["was", 0], ["was", 1], ["gone", 0], ["new", 0]].forEach(([st, ch]) => V.forEach(n => {
-    if (n.status !== st || !!n.changed !== !!ch) return;
+    if (n.st !== st || !!n.chg !== !!ch) return;
     if (n.parent) gEdges.append(el("path", { class: ecls(n), d: elbow(n.parent.fx, n.parent.y, n.gx, n.y) }));
     if (!leafV(n)) gEdges.append(el("path", { class: ecls(n), d: `M${n.gx + (noName(n) ? 0 : textW(n) + 5)} ${n.y}H${n.fx}` }));   /* after the name, on to the fork */
   }));
@@ -391,14 +465,16 @@ function draw() {
   V.forEach(n => {
     const leaf = leafV(n), size = n.depth === 0 ? 7 : 5.5;
     const sw = stateCount(n, "was"), sn = stateCount(n, "new"), sp = showPlan ? stateCount(n, "plan") : 0;
-    const g = el("g", { class: "node " + n.status + (n.changed ? " changed" : "") + (n.prio ? " " + n.prio : ""), tabindex: 0, role: "button", "data-id": n.id,
-      "aria-label": n.label + ". " + STATUS[n.status] + (n.prio ? ", " + PRIO[n.prio].toLowerCase() : "") + (n.changed ? ", змінено" : "") + ". Станів: було " + sw + ", нових " + sn + (sp ? ", у планах " + sp : "") });
+    const g = el("g", { class: "node " + n.st + (n.chg ? " changed" : "") + (n.hot ? " hot" : "") + (n.prio ? " " + n.prio : ""), tabindex: 0, role: "button", "data-id": n.id,
+      "aria-label": n.label + ". " + statusText(n) + (n.prio ? ", " + PRIO[n.prio].toLowerCase() : "") + (n.chg ? ", змінено" : "") + (n.hot ? ", зроблено у вибраний день" : "") + ". Станів: було " + sw + ", нових " + sn + (sp ? ", у планах " + sp : "") });
     const hidden = noName(n), lx = n.gx + GAP, ly = n.y;
     const hit = hidden ? [n.gx - 12, n.y - 12, 24, 24] : [n.gx - 11, n.y - rowH / 2 + 2, textW(n) + 17, rowH - 4];
     g.append(el("rect", { class: "hit", x: hit[0], y: hit[1], width: hit[2], height: hit[3], rx: 4 }));
     if (n.parent) g.append(el("path", { class: ecls(n), d: `M${n.gx - 12} ${n.y}H${n.gx}`, "pointer-events": "none" }));   /* keeps the branch visible over the hover plate */
     /* square = screen, circle = modal or menu, small circle = tab or section, diamond = shared rule */
-    g.append((n.kind === "modal" || n.kind === "part") ? el("circle", { class: n.kind === "part" ? "glyph sm" : "glyph", cx: n.gx, cy: n.y, r: n.kind === "part" ? 2.5 : size })
+    const part = n.kind === "part";
+    if (n.hot) g.append(el("circle", { class: "halo", cx: n.gx, cy: n.y, r: part ? 6 : 10.5 }));   /* done on the selected day */
+    g.append((n.kind === "modal" || part) ? el("circle", { class: part ? "glyph sm" : "glyph", cx: n.gx, cy: n.y, r: part ? 2.5 : size })
       : (n.kind === "rule" || n.kind === "decision" || n.kind === "task") ? el("path", { class: "glyph", d: `M${n.gx} ${n.y - size - 1.5}L${n.gx + size + 1.5} ${n.y}L${n.gx} ${n.y + size + 1.5}L${n.gx - size - 1.5} ${n.y}Z` })
       : el("rect", { class: "glyph", x: n.gx - size, y: n.y - size, width: size * 2, height: size * 2 }));
     if (!hidden) {
@@ -409,21 +485,31 @@ function draw() {
   });
   /* clade brackets, as on a phylogenetic plate */
   if (wide) R.tree.kids.forEach(c => {
-    const ls = leaves.filter(n => topOf(n) === c), y1 = ls[0].y - rowH * 0.42, y2 = ls[ls.length - 1].y + rowH * 0.42, bx = right + 26;
+    const ls = leaves.filter(n => topOf(n) === c); if (!ls.length) return;
+    const y1 = ls[0].y - rowH * 0.42, y2 = ls[ls.length - 1].y + rowH * 0.42, bx = right + 26;
     gBr.append(el("path", { class: "bracket", d: `M${bx - 9} ${y1}H${bx}V${y2}H${bx - 9}` }));
     gBr.append(el("text", { class: "clade", x: bx + 14, y: (y1 + y2) / 2, dy: "0.35em" }, c.label));
   });
   if (current) { const g = svg.querySelector(`[data-id="${current.id}"]`); if (g) g.classList.add("on"); }
 }
 
-/* ---------- hover: a card with the names of the states ---------- */
+/* ---------- hover: a card with what was done on the selected day, or the names of the states ---------- */
 const tip = $("tip"), RANK = { was: 0, new: 1, plan: 2 };
+function metaLine(n) {
+  const s = stOf(n, dayI);
+  return KIND[n.kind] + " · " + statusText(n).toLowerCase() + (n.prio ? " · " + PRIO[n.prio].toLowerCase() : "") + (n.src ? " · " + SRC[n.src].toLowerCase() : "") + (s === "was" ? (changedOn(n, dayI) ? " · змінено" : " · без змін") : "");
+}
 function showTip(n, ev) {
-  const st = (n.states || []).filter(s => showPlan || s[1] !== "plan"), sw = stateCount(n, "was"), sn = stateCount(n, "new"), sp = showPlan ? stateCount(n, "plan") : 0;
+  const st = statesOf(n, dayI).filter(s => showPlan || s[1] !== "plan"), sw = stateCount(n, "was"), sn = stateCount(n, "new"), sp = showPlan ? stateCount(n, "plan") : 0;
   tip.replaceChildren();
   tip.append(h("h3", "", n.label));
-  tip.append(h("div", "meta", KIND[n.kind] + " · " + STATUS[n.status].toLowerCase() + (n.prio ? " · " + PRIO[n.prio].toLowerCase() : "") + (n.src ? " · " + SRC[n.src].toLowerCase() : "") + (n.changed ? " · змінено" : n.status === "was" ? " · без змін" : "") + (n.when ? " · " + n.when : "")));
-  if (st.length) {
+  tip.append(h("div", "meta", metaLine(n)));
+  const today = (n.changes || []).filter(c => idx(c[0]) === dayI);
+  if (today.length) {
+    const ul = h("ul"); today.slice(0, 5).forEach(c => { const li = h("li"); li.append(h("span", "dot " + (n.status === "new" ? "new" : "was")), h("span", "", c[1])); ul.append(li); });
+    tip.append(ul); if (today.length > 5) tip.append(h("div", "more", "і ще " + (today.length - 5)));
+    tip.append(h("div", "cta", dayUk(dayI) + ": змін " + today.length + ". Натисніть, щоб відкрити скріни."));
+  } else if (st.length) {
     const ul = h("ul");
     st.slice().sort((a, b) => RANK[a[1]] - RANK[b[1]]).slice(0, 10).forEach(s => ul.append(stateLine(s)));
     tip.append(ul);
@@ -442,8 +528,9 @@ function hideTip() { tip.style.display = "none"; }
 function stateLine(s) {
   const li = h("li"), i = s[0].indexOf(" · "), t = h("span");
   if (i > 0) { const a = h("span", "", s[0].slice(0, i) + " · "); a.style.color = "var(--ink-2)"; t.append(a, s[0].slice(i + 3)); } else t.textContent = s[0];
-  li.append(h("span", "dot " + s[1]), t);
+  li.append(h("span", "dot " + (s[1] === "new" && idx(s[3]) !== dayI ? "newc" : s[1])), t);
   if (s[2] === "ab") li.append(h("span", "ab", "A/B"));
+  if (s[1] === "new" && idx(s[3]) >= 0) li.append(h("span", "ab", dayUk(idx(s[3]))));
   if (s[1] === "plan") { li.append(h("span", "ab", PRIO[s[2]])); if (s[3] === "idea" || s[3] === "decision") li.append(h("span", "ab", s[3] === "idea" ? "пропозиція" : "рішення")); }
   return li;
 }
@@ -451,69 +538,88 @@ svg.addEventListener("pointerover", ev => { const g = ev.target.closest(".node")
 svg.addEventListener("pointermove", ev => { const g = ev.target.closest(".node"); if (g && tip.style.display === "block" && ev.pointerType !== "touch") showTip(byId[g.dataset.id], ev); });
 svg.addEventListener("pointerout", ev => { const g = ev.target.closest(".node"); if (g && !g.contains(ev.relatedTarget)) hideTip(); });
 
-/* ---------- drawer ---------- */
+/* ---------- drawer: the newest screenshots first, then the older ones and the platform, then everything else ---------- */
 let current = null, gallery = [], gi = 0;
 function dot(s) { return h("span", "dot " + s); }
 function chev() { const v = el("svg", { class: "chev", viewBox: "0 0 12 12", "aria-hidden": "true" }); v.append(el("path", { d: "M4.5 2.5 8 6l-3.5 3.5", fill: "none", stroke: "currentColor", "stroke-width": 1.6, "stroke-linecap": "round", "stroke-linejoin": "round" })); return v; }
+const PROTO = (window.TREE_CONFIG && window.TREE_CONFIG.proto) || "../index.html";
 function openNode(id, fromHash) {
-  const n = byId[id]; if (!n) return;
+  const n = byId[id]; if (!n || (n.status !== "plan" && !exists(n, dayI))) return;
   current = n; hideTip();
   document.querySelectorAll(".node.on").forEach(x => x.classList.remove("on"));
   const g = svg.querySelector(`[data-id="${id}"]`); if (g) g.classList.add("on");
   const path = []; for (let p = n.parent; p; p = p.parent) path.unshift(p.label);
   $("dcrumbs").textContent = path.join(" › ");
   $("dtitle").textContent = n.label;
+  const st = stOf(n, dayI), chg = changedOn(n, dayI), hot = hotOn(n, dayI);
   const b = $("dbadges"); b.replaceChildren();
-  b.append(h("span", "badge " + (n.status === "was" && !n.changed ? "" : n.status), STATUS[n.status]));
+  b.append(h("span", "badge " + (st === "was" ? "" : st), statusText(n)));
   if (n.prio) b.append(h("span", "badge", PRIO[n.prio]));
   if (n.src) b.append(h("span", "badge", SRC[n.src]));
-  if (n.changed) b.append(h("span", "badge was", "Змінено")); else if (n.status === "was") b.append(h("span", "badge", "Без змін"));
+  if (chg) b.append(h("span", "badge was", hot ? "Змінено " + dayUk(dayI) : "Змінено цього тижня")); else if (st === "was") b.append(h("span", "badge", "Без змін"));
   b.append(h("span", "badge", KIND[n.kind]));
-  if (n.when) b.append(h("span", "badge", n.when));
+  /* the same day switch inside the panel: one node can be followed through the week without closing it */
+  const dd2 = $("ddays"); dd2.replaceChildren();
+  if (n.status !== "plan") DAYS.forEach((d, i) => { if (i > lastI) return; const b2 = h("button", "day", dayUk(i)); b2.type = "button"; b2.setAttribute("aria-pressed", String(i === dayI));
+    if (!exists(n, i)) { b2.disabled = true; b2.title = "Цього дня вузла ще не було"; } else b2.addEventListener("click", () => { setDay(i); const f = $("ddays").querySelector('[aria-pressed="true"]'); if (f) f.focus({ preventScroll: true }); });
+    if (hotOn(n, i)) { const m = h("span", "dot " + (n.status === "new" ? "new" : "was")); m.style.width = m.style.height = "6px"; b2.append(m); }
+    dd2.append(b2); });
   const body = $("dbody"); body.replaceChildren();
-  if (n.note) { const s = h("section"); s.append(h("p", "", n.note)); body.append(s); }
-  if (n.changes && n.changes.length) {
-    const s = h("section"); s.append(h("h3", "", n.status === "plan" ? (n.kind === "decision" ? "Що треба вирішити" : "Що треба зробити") : n.status === "new" ? "Що додано" : n.status === "gone" ? "Що сталось" : "Що змінилось"));
-    const ul = h("ul", "changes"); n.changes.forEach(c => ul.append(h("li", "", c))); s.append(ul); body.append(s);
-  }
-  if (n.verify) { const s = h("section"); s.append(h("p", "verify", "Не перевірено: " + n.verify)); body.append(s); }
-  if (n.states && n.states.length) {
-    const s = h("section"); s.append(h("h3", "", "Стани"));
-    const wrap = h("div", "states");
-    [["was", "Були на 11.12"], ["new", "Нові"]].concat(showPlan ? [["plan", "У планах"]] : []).forEach(k => {
-      const list = n.states.filter(x => x[1] === k[0]); if (!list.length) return;
-      const col = h("div"), cap = h("div", "cap"); cap.append(dot(k[0]), h("span", "", k[1] + " · " + list.length)); col.append(cap);
-      const ul = h("ul"); list.forEach(x => ul.append(stateLine(x))); col.append(ul); wrap.append(col);
-    });
-    s.append(wrap);
-    if (n.states.some(x => x[2] === "ab")) s.append(h("p", "abnote", "A/B — два варіанти дизайну того самого місця; фінальний ще не обрано."));
-    body.append(s);
-  }
-  gallery = (n.shots || []).map(x => ({ src: "img/" + x[0] + ".jpg", when: x[1], cap: x[2] }));
-  gallery = gallery.filter(x => x.when === "platform").concat(gallery.filter(x => x.when !== "platform"));   /* the platform comes first */
+  gallery = n.status === "plan" ? [] : shotsOf(n, dayI);
+  gallery.forEach(x => { x.tag = shotTag(x); x.text = shotCap(x, n); });
   if (gallery.length) {
-    const s = h("section"); const hasB = gallery.some(x => x.when === "before"), hasP = gallery.some(x => x.when === "platform");
-    s.append(h("h3", "", gallery.every(x => x.when === "platform") ? "Як це на платформі" : hasB && hasP ? "Платформа, було і стало" : hasB ? "Було і стало" : hasP ? "Платформа і прототип" : "Як виглядає"));
+    const s = h("section"); s.append(h("h3", "", gallery.every(x => x.when === "platform") ? "Як це на платформі" : "Скріни: спершу нові"));
     const wrap = h("div", "shots");
     gallery.forEach((x, i) => {
-      const f = h("figure", "shot"), btn = h("button"); btn.type = "button"; btn.setAttribute("aria-label", "Збільшити: " + x.cap);
-      const im = new Image(); im.loading = "lazy"; im.alt = x.cap; im.src = x.src; btn.append(im); btn.addEventListener("click", () => openBox(i));
-      const cap = h("figcaption"); cap.append(h("span", "tag " + x.when, TAG[x.when]), h("span", "cap", x.cap));
-      if ((x.when === "after" || x.when === "now") && GO[n.id]) { const go = h("button", "go", "Відкрити в прототипі"); go.type = "button"; go.addEventListener("click", () => openProto(n)); cap.append(go); }
+      const f = h("figure", "shot"), btn = h("button"); btn.type = "button"; btn.setAttribute("aria-label", "Збільшити: " + x.tag);
+      const im = new Image(); im.loading = "lazy"; im.alt = n.label + ", " + x.tag; im.src = x.src; btn.append(im); btn.addEventListener("click", () => openBox(i));
+      const cap = h("figcaption"); cap.append(h("span", "tag " + x.when, x.tag), h("span", "cap", x.text));
+      if (x.newest) { const go = h("a", "go", "Відкрити в прототипі"); go.href = PROTO + "#go-" + x.route; cap.append(go); }
       f.append(btn, cap); wrap.append(f);
     });
     s.append(wrap); body.append(s);
   }
+  const ch = n.status === "plan" ? [] : chOf(n, dayI);
+  if (ch.length) {
+    const s = h("section"); s.append(h("h3", "", st === "new" ? "Що зроблено" : st === "gone" ? "Що сталось" : "Що змінилось"));
+    for (let k = dayI; k >= -1; k--) {
+      const list = ch.filter(c => idx(c[0]) === k); if (!list.length) continue;
+      const d = h("div", "chday " + (k === dayI ? "hot" : "cool")), dl = h("div", "dl");
+      dl.append(h("span", "tag " + (k === dayI ? "after" : "before"), k < 0 ? "До цього тижня" : dayUk(k)), h("span", "", k === dayI ? "вибраний день" : ""));
+      const ul = h("ul", "changes"); list.forEach(c => ul.append(h("li", "", c[1]))); d.append(dl, ul); s.append(d);
+    }
+    body.append(s);
+  }
+  if (n.status === "plan" && n.changes && n.changes.length) {
+    const s = h("section"); s.append(h("h3", "", n.kind === "decision" ? "Що треба вирішити" : "Що треба зробити"));
+    const ul = h("ul", "changes"); n.changes.forEach(c => ul.append(h("li", "", c))); s.append(ul); body.append(s);
+  }
+  if (n.note) { const s = h("section"); s.append(h("p", "lead", n.note)); body.append(s); }
+  if (n.verify) { const s = h("section"); s.append(h("p", "verify", "Не перевірено: " + n.verify)); body.append(s); }
+  const sts = statesOf(n, dayI);
+  if (sts.length) {
+    const s = h("section"); s.append(h("h3", "", "Стани"));
+    const wrap = h("div", "states");
+    [["new", "Нові цього тижня"], ["was", "Були на початок тижня"]].concat(showPlan ? [["plan", "У планах"]] : []).forEach(k => {
+      const list = sts.filter(x => x[1] === k[0]); if (!list.length) return;
+      const col = h("div"), cap = h("div", "cap"); cap.append(dot(k[0]), h("span", "", k[1] + " · " + list.length)); col.append(cap);
+      const ul = h("ul"); list.forEach(x => ul.append(stateLine(x))); col.append(ul); wrap.append(col);
+    });
+    s.append(wrap);
+    if (sts.some(x => x[2] === "ab")) s.append(h("p", "abnote", "A/B — два варіанти дизайну того самого місця; фінальний ще не обрано."));
+    body.append(s);
+  }
   if (n.platformNote) { const s = h("section"); s.append(h("p", "verify", n.platformNote)); body.append(s); }
-  if (n.children && n.children.some(c => showPlan || c.status !== "plan")) {
+  const kids = (n.children || []).filter(c => c.shown);
+  if (kids.length) {
     const s = h("section"); s.append(h("h3", "", "Далі по гілці"));
     const wrap = h("div", "kids");
-    n.children.filter(c => showPlan || c.status !== "plan").forEach(c => { const k = h("button", "kid"); k.type = "button"; k.append(dot(c.status === "new" ? "new" : c.status === "plan" ? "plan" : c.status === "gone" ? "gone" : c.changed ? "was" : "same"), h("span", "", c.label), chev()); k.addEventListener("click", () => openNode(c.id)); wrap.append(k); });
+    kids.forEach(c => { const k = h("button", "kid"); k.type = "button"; k.append(dot(toneDot(c)), h("span", "", c.label), chev()); k.addEventListener("click", () => openNode(c.id)); wrap.append(k); });
     s.append(wrap); body.append(s);
   }
   document.body.classList.add("open"); body.scrollTop = 0;
   if (!fromHash) { try { location.hash = id; } catch (e) {} }
-  $("dclose").focus({ preventScroll: true });
+  if (!dd2.contains(document.activeElement)) $("dclose").focus({ preventScroll: true });
 }
 function closeDrawer() {
   if (!document.body.classList.contains("open")) return;
@@ -528,54 +634,42 @@ svg.addEventListener("keydown", ev => { if (ev.key !== "Enter" && ev.key !== " "
 $("dclose").addEventListener("click", closeDrawer);
 $("scrim").addEventListener("click", closeDrawer);
 
-/* ---------- "About this report": the week in short, what is still in progress, how to read the tree ---------- */
-function closeIntro() { $("intro").classList.remove("on"); try { localStorage.setItem("wt-intro-seen-1", "1"); } catch (e) {} }
-function openIntro() { const m = $("intro"); if (!m.firstChild) return; m.classList.add("on"); const c = m.querySelector(".x"); if (c) c.focus(); }
-(function () {
-  const I = window.INTRO, m = $("intro"); if (!I) { $("introOpen").remove(); return; }
+/* ---------- "About this report": the selected day in short, the week so far, how to read the tree ---------- */
+const SEEN = "wt-intro-seen-" + W.week;
+function closeIntro() { $("intro").classList.remove("on"); try { localStorage.setItem(SEEN, "1"); } catch (e) {} }
+function openIntro() {
+  const I = window.INTRO || {}, m = $("intro"); m.replaceChildren();
   const card = h("div", "intro"), head = h("div", "intro-h"), ht = h("div"); ht.style.flex = "1";
-  const t = h("h2", "", I.title); t.id = "introT"; ht.append(t, h("p", "", I.lead));
+  const t = h("h2", "", I.title || "Що в цьому звіті"); t.id = "introT"; ht.append(t, h("p", "", I.lead || ""));
   const x = h("button", "x", "×"); x.type = "button"; x.setAttribute("aria-label", "Закрити"); x.addEventListener("click", closeIntro);
   head.append(ht, x);
   const body = h("div", "intro-b");
-  I.groups.forEach(g => {
+  const chips = (ids, box) => { (ids || []).map(id => byId[id]).filter(n => n && (n.status === "plan" || exists(n, dayI))).forEach(n => { const k = h("button", "kid"); k.type = "button";
+    k.append(dot(toneDot(n)), h("span", "", n.label), chev()); k.addEventListener("click", () => { closeIntro(); openNode(n.id); }); box.append(k); }); };
+  /* the selected day: a short hand-written summary (data.js, days) and the nodes touched that day */
+  const sum = (R.days || {})[DAYS[dayI].date] || [], hot = order.filter(n => n.depth > 0 && n.status !== "plan" && exists(n, dayI) && hotOn(n, dayI));
+  const sec = h("section"); sec.append(h("h3", "", "Зроблено " + dayUk(dayI) + " · комітів: " + (DAYS[dayI].commits || 0)));
+  if (sum.length) { const ul = h("ul", "intro-day"); sum.forEach(l => ul.append(h("li", "", l))); sec.append(ul); } else sec.append(h("p", "", DAYS[dayI].commits ? "Короткого підсумку дня ще немає; зміни видно на вузлах дерева." : "Цього дня комітів не було."));
+  if (hot.length) { const k = h("div", "kids"); k.style.marginTop = "12px"; chips(hot.map(n => n.id), k); sec.append(k); }
+  body.append(sec);
+  (I.groups || []).forEach(g => {
     const sec = h("section"), list = h("div", "intro-list"); sec.append(h("h3", "", g.title));
-    g.items.forEach(it => {
-      const box = h("div", "intro-item"), chips = h("div", "kids"); box.append(h("b", "", it.t), h("p", "", it.d));
-      (it.nodes || []).map(id => byId[id]).filter(Boolean).forEach(n => { const k = h("button", "kid"); k.type = "button";
-        k.append(dot(n.status === "new" ? "new" : n.status === "plan" ? "plan" : n.status === "gone" ? "gone" : n.changed ? "was" : "same"), h("span", "", n.label), chev());
-        k.addEventListener("click", () => { closeIntro(); if (n.status === "plan" && !showPlan) setPlan(true); openNode(n.id); }); chips.append(k); });
-      box.append(chips); list.append(box);
-    });
+    g.items.forEach(it => { const box = h("div", "intro-item"), ks = h("div", "kids"); box.append(h("b", "", it.t), h("p", "", it.d)); chips(it.nodes, ks); box.append(ks); list.append(box); });
     sec.append(list); body.append(sec);
   });
-  const how = h("section"), ul = h("ul", "intro-how"); how.append(h("h3", "", I.howTitle)); I.how.forEach(l => ul.append(h("li", "", l))); how.append(ul); body.append(how);
-  const foot = h("div", "intro-f"), go = h("button", "", I.cta); go.type = "button"; go.addEventListener("click", closeIntro); foot.append(go);
-  card.append(head, body, foot); m.append(card);
-  m.addEventListener("click", ev => { if (ev.target === m) closeIntro(); });
-  $("introOpen").addEventListener("click", openIntro);
-})();
-
-/* ---------- "Open in prototype": the build shipped beside this page, opened at the node's screen ---------- */
-/* config.js says where the prototype is: "proto/index.html" beside the report, "../index.html" in the prototype repo.
-   Opened from the prototype itself (?embed=1 in an overlay), the tree does not load a second copy: it asks the prototype to go there. */
-const PROTO = (window.TREE_CONFIG && window.TREE_CONFIG.proto) || "proto/index.html";
-const EMBED = window.parent !== window && /[?&]embed=1(&|$)/.test(location.search);
-function tellHost(msg) { try { window.parent.postMessage(msg, "*"); } catch (e) {} }
-function openProto(n) {
-  if (EMBED) { tellHost({ type: "ep-tree-go", route: GO[n.id] }); return; }
-  const p = $("proto"); closeProto(); closeBox();
-  const f = document.createElement("iframe"); f.title = "Прототип: " + n.label; f.src = PROTO + "#go-" + GO[n.id];
-  $("ptitle").textContent = n.label; p.append(f); p.classList.add("on"); $("pback").focus();
+  if (I.how) { const how = h("section"), ul = h("ul", "intro-how"); how.append(h("h3", "", I.howTitle || "Як читати дерево")); I.how.forEach(l => ul.append(h("li", "", l))); how.append(ul); body.append(how); }
+  const foot = h("div", "intro-f"), go = h("button", "", I.cta || "До дерева"); go.type = "button"; go.addEventListener("click", closeIntro); foot.append(go);
+  card.append(head, body, foot); m.append(card); m.classList.add("on"); x.focus();
 }
-function closeProto() { const p = $("proto"), f = p.querySelector("iframe"); if (f) f.remove(); p.classList.remove("on"); }
-$("pback").addEventListener("click", closeProto);
+$("intro").addEventListener("click", ev => { if (ev.target.id === "intro") closeIntro(); });
+$("introOpen").addEventListener("click", openIntro);
+$("dayWhat").addEventListener("click", openIntro);
 
 /* ---------- lightbox ---------- */
 function openBox(i) {
   gi = i; const x = gallery[gi]; if (!x) return;
-  $("bimg").src = x.src; $("bimg").alt = x.cap;
-  const c = $("bcap"); c.replaceChildren(h("span", "tag " + x.when, TAG[x.when]), h("span", "", x.cap + " · " + (gi + 1) + " з " + gallery.length));
+  $("bimg").src = x.src; $("bimg").alt = x.tag;
+  const c = $("bcap"); c.replaceChildren(h("span", "tag " + x.when, x.tag), h("span", "", (current ? current.label + " · " : "") + x.text + " · " + (gi + 1) + " з " + gallery.length));
   $("box").classList.add("on"); $("bclose").focus();
 }
 function closeBox() { $("box").classList.remove("on"); }
@@ -585,10 +679,9 @@ $("bclose").addEventListener("click", closeBox);
 $("box").addEventListener("click", ev => { if (ev.target.id === "box" || ev.target.classList.contains("img")) closeBox(); });
 addEventListener("keydown", ev => {
   if ($("intro").classList.contains("on")) { if (ev.key === "Escape") closeIntro(); return; }
-  if ($("proto").classList.contains("on")) { if (ev.key === "Escape") closeProto(); return; }
   if ($("box").classList.contains("on")) {
     if (ev.key === "Escape") closeBox(); else if (ev.key === "ArrowLeft") $("bprev").click(); else if (ev.key === "ArrowRight") $("bnext").click();
-  } else if (ev.key === "Escape") { if (EMBED && !current) tellHost({ type: "ep-tree-close" }); else closeDrawer(); }
+  } else if (ev.key === "Escape") closeDrawer();
 });
 
 /* ---------- decisions and work blocks: not part of the tree ---------- */
@@ -606,35 +699,26 @@ addEventListener("keydown", ev => {
   box.append(cols);
 })();
 
-/* ---------- the plan can be hidden to read the week on its own ---------- */
-const tg = $("planToggle");
-function setPlan(on) {
-  showPlan = on; document.body.classList.toggle("noplan", !on);
-  if (tg) { tg.setAttribute("aria-pressed", String(on)); tg.textContent = on ? "Hide plan" : "Show plan"; }
-  if (!on && current && current.status === "plan") closeDrawer();
-  draw(); if (current) openNode(current.id, true);
-}
-if (tg) { tg.addEventListener("click", () => setPlan(!showPlan)); tg.textContent = "Hide plan"; }
-
 /* ---------- draw now, again when the web fonts arrive (text is measured), and on resize ---------- */
-draw();
+drawHead(); draw();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 120); });
 
-/* ---------- a node can be linked: #node-id ---------- */
+/* ---------- a node can be linked: #node-id; a day: ?day=2026-12-22 ---------- */
 function fromHash() { const id = decodeURIComponent(location.hash.slice(1)); if (id && byId[id]) openNode(id, true); else if (!id) closeDrawer(); }
 addEventListener("hashchange", fromHash); fromHash();
-(function () { let seen = false; try { seen = !!localStorage.getItem("wt-intro-seen-1"); } catch (e) {} if (!seen && !location.hash) openIntro(); })();
+(function () { let seen = false; try { seen = !!localStorage.getItem(SEEN); } catch (e) {} if (!seen && !location.hash) openIntro(); })();
 
-/* ---------- Markdown export gets the whole tree as rows ---------- */
+/* ---------- Markdown export gets the whole tree as rows (state on the selected day) ---------- */
 addEventListener("claude:export", e => {
   try {
     const side = []; SIDE.forEach(g => g.items.forEach(it => side.push(it)));
-    e.detail.setRows("#tree", order.filter(n => n.depth > 0).concat(side).map(n => {
+    e.detail.setRows("#tree", order.filter(n => n.depth > 0 && n.shown).concat(side).map(n => {
       const path = []; for (let p = n.parent; p && p.depth !== 0; p = p.parent) path.unshift(p.label);
-      return { "Гілка": path.join(" › "), "Вузол": n.label, "Тип": KIND[n.kind], "Статус": STATUS[n.status] + (n.prio ? ", " + PRIO[n.prio].toLowerCase() : "") + (n.changed ? ", змінено" : ""), "Джерело": n.src ? SRC[n.src] : "", "Коли": n.when || "",
-        "Стани були": (n.states || []).filter(s => s[1] === "was").map(s => s[0]).join("; "), "Стани нові": (n.states || []).filter(s => s[1] === "new").map(s => s[0]).join("; "), "Стани в планах": (n.states || []).filter(s => s[1] === "plan").map(s => s[0] + " (" + PRIO[s[2]].toLowerCase() + ")").join("; "),
-        "Зміни": (n.changes || [n.note || ""]).join(" ") };
+      const st = statesOf(n, dayI);
+      return { "Гілка": path.join(" › "), "Вузол": n.label, "Тип": KIND[n.kind], "Статус": statusText(n) + (n.prio ? ", " + PRIO[n.prio].toLowerCase() : "") + (changedOn(n, dayI) ? ", змінено" : ""), "Джерело": n.src ? SRC[n.src] : "",
+        "Стани були": st.filter(s => s[1] === "was").map(s => s[0]).join("; "), "Стани нові": st.filter(s => s[1] === "new").map(s => s[0]).join("; "), "Стани в планах": st.filter(s => s[1] === "plan").map(s => s[0] + " (" + PRIO[s[2]].toLowerCase() + ")").join("; "),
+        "Зміни": n.status === "plan" ? (n.changes || [n.note || ""]).join(" ") : chOf(n, dayI).map(c => (idx(c[0]) >= 0 ? dayUk(idx(c[0])) + ": " : "") + c[1]).join(" ") };
     }));
   } catch (err) {}
 });

@@ -1,393 +1,1243 @@
-/* Weekly report data: Entity page prototype, Devices + Device profiles, 11–17 December 2026.
-   Baseline ("було") = build of commit 17b9961 (10.12, 21:52). Current ("стало") = build of 17.12.
-   status: "was" (existed at the start of 11.12) | "new" (added in the period) | "gone" (existed, removed in the period)
-   changed: true = existed and was reworked in the period
-   kind: "screen" (page, panel) | "part" (tab or section of a screen) | "modal" (dialog, menu, wizard) | "rule" (shared UI rule)
-   states: [text, "was" | "new", optional "ab"]; text reads "what · which variant or state"; "ab" marks an A/B design variant still to be chosen; shots: [file, "before" | "after" | "now" | "platform", caption]; "now" = re-taken from the build of 18.12; platformNote: why a node has no platform screenshot; "platform" = thingsboard.cloud, captured 10.12 (27.11 for the details page) and 18.12 (dialogs, groups, wizards; access tokens and the tenant e-mail are masked) */
+/* Change tree data: the tree of screens, and for every node what changed on which day of the current week.
+   Written by hand (by Claude, from the commits of the day); tools/report/report.js rollover resets it on Monday. Plain JSON after "window.REPORT = ".
+   week:   Monday of the week, the same as in week.js.
+   days:   { "2026-12-21": ["short summary line", ...] } - what was done that day, shown in "Day summary".
+   node:   id, label, kind ("screen" page or panel | "part" tab or section | "modal" dialog, menu, wizard | "rule" shared UI rule),
+           status ("was" existed at the start of the week | "new" added this week | "gone" removed this week), since (the day, for "new" and "gone"),
+           note, go (route of the prototype, index.html#go-<route>, or a list of routes: one screenshot per route and day),
+           changes [[day, text]], states [[text, "was" | "new", "ab" or "", day]] ("ab" = an A/B design variant still to be chosen; day for "new"),
+           platform [[file in img/ without .jpg, caption]] (thingsboard.cloud; access tokens and the tenant e-mail are masked), platformNote, children.
+   Texts are Ukrainian; names of the product's UI stay English. */
 window.REPORT = {
-  period: "11–17 грудня 2026",
-  commits: 196,
-  baseline: "початок 11.12, коміт 17b9961",
-  tree: {
-    id: "root", label: "Entity page", kind: "screen", status: "was",
-    note: "Прототип сторінок сутностей ThingsBoard. У звіті дві сутності, над якими йшла робота цього тижня.",
-    children: [
+  "week": "2026-12-21",
+  "scope": "Devices and Device profiles",
+  "days": {
+    "2026-12-21": ["Вигляд усього прототипу вирівняно під AI-блок платформи: кнопки з обводкою, контроли 32 px, іконки Material Icons Round, тонкі дивайдери, таблиці й діалоги в одному стилі.", "Overview тепер складається з таблиць Telemetry, Alarms і Attributes замість графіків на шкалі часу; шкала часу лишилась варіантом.", "Inline-редагування стало типовим; у Details змінено порядок полів і показ credentials.", "Нові діалоги: Add attribute, Add telemetry, Edit value, New widget, підтвердження для Gateway; новий флоу New AI dashboard.", "Статус Connected / Disconnected прибрано: у девайса лишився один State, Active або Inactive.", "Relations показано таблицями Parents і Children; додано сторінку Rule chain."],
+    "2026-12-22": ["Панель груп у вигляді рейки (AI rail) стала типовою.", "Alarm details отримав коментарі та новий вигляд; аларми у вкладці й на Overview показано рядками списку.", "New widget: галерея віджетів майже на весь екран, степер і крок Dashboard.", "Check connectivity перебудовано: налаштування і телеметрія у двох колонках, кроки інструкції, один протокол показано як інформацію.", "Add new device: банер-пояснення про девайс, Owner and groups окремим кроком.", "Name, Label і Description редагуються прямо в заголовку та в Details.", "Додано скелетон завантаження сторінки сутності та мітку збірки в кутку прототипу.", "Тести через перемикачі дизайнера: відступи замість широких дивайдерів, Logic рядками списку."],
+    "2026-12-23": ["Великий раунд рев’ю: понад 40 пакетів правок за день.", "Аларми: активні, непідтверджені й підтверджені розрізняються з першого погляду; Acknowledge і Clear змінюють рядки; Alarm details перебудовано.", "Вибрані рядки в таблицях і списку показує темний острів унизу з діями.", "Overview: Alarms стоїть першим, угорі повідомлення, групи Organization, Processing і Firmware сховано за однією кнопкою Show.", "Діалоги отримали єдині заголовки; перероблено Add parent / child, Check connectivity, Add attribute і підтвердження для Gateway.", "Нові ілюстрації в поясненнях про девайс і gateway.", "Прототип сам перевіряє, чи опубліковано новішу збірку; дерево змін стало окремою сторінкою з перемикачем днів."]
+  },
+  "tree": {
+    "id": "root",
+    "label": "Entity page",
+    "kind": "screen",
+    "status": "was",
+    "note": "Прототип сторінок сутностей ThingsBoard. У звіті дві сутності, над якими йшла робота цього тижня.",
+    "children": [
       {
-        id: "devices", label: "Devices", kind: "screen", status: "was",
-        note: "Список девайсів, панель девайса (split view) і повна сторінка.",
-        children: [
+        "id": "devices",
+        "label": "Devices",
+        "kind": "screen",
+        "status": "was",
+        "note": "Список девайсів, панель девайса (split view) і повна сторінка.",
+        "children": [
           {
-            id: "dev-list", label: "Devices list", kind: "screen", status: "was", changed: true, when: "14–17.12",
-            changes: [
-              "Групи переїхали з випадаючого меню в заголовку в окрему колонку зліва.",
-              "Рядки стали 40 px: компактні чекбокси, дії рядка з’являються на ховер, Delete з рядка прибрано.",
-              "Статус показується чіпом з маркером: крапка для Active, кільце для Inactive.",
-              "Add device, Device filter і Add group були заглушками, тепер відкривають свої меню, панель і модалки.",
-              "Пошук у тулбарі справді фільтрує рядки."
+            "id": "dev-list",
+            "label": "Devices list",
+            "kind": "screen",
+            "status": "was",
+            "go": "dev-list",
+            "states": [
+              ["Ширина · повний список з усіма колонками", "was"],
+              ["Ширина · вузький список поруч із панеллю", "was"],
+              ["Пагінація", "was"],
+              ["Статус рядка · Active або Inactive чіпом", "was"],
+              ["Дії рядка · згорнуті в ⋮ у вузькому списку", "was"],
+              ["Пошук · результати фільтрації", "was"],
+              ["Рядок gateway · маркер біля назви", "was"],
+              ["Відкритий рядок · шеврон у кінці", "was"],
+              ["Вибір рядків · острів з діями унизу", "new", "", "2026-12-23"]
             ],
-            states: [["Ширина · повний список з усіма колонками", "was"], ["Ширина · вузький список поруч із панеллю", "was"], ["Пагінація", "was"], ["Статус рядка · Active або Inactive чіпом", "new"], ["Дії рядка · згорнуті в ⋮ у вузькому списку", "new"], ["Пошук · результати фільтрації", "new"], ["Рядок gateway · маркер біля назви", "new"], ["Відкритий рядок · шеврон у кінці", "new"]],
-            shots: [["o_dev-list", "before", "Список на 11.12"], ["n_dev-list", "after", "Список зараз"], ["n_sys-status", "after", "Рядки 40 px, чіпи статусу, дії на ховер"], ["p_dev-list", "platform", "Список девайсів на thingsboard.cloud"]],
-            children: [
+            "platform": [
+              ["p_dev-list", "Список девайсів на thingsboard.cloud"]
+            ],
+            "children": [
               {
-                id: "grp-col", label: "Groups column", kind: "part", status: "new", when: "11–17.12",
-                changes: [
-                  "Окрема колонка груп замість меню в заголовку сторінки.",
-                  "Пошук груп, вкладки All / Public / Private, ⋮ на ховер.",
-                  "Згортається в рейку 44 px з назвою поточної групи; згорнута за замовчуванням."
+                "id": "grp-col",
+                "label": "Groups column",
+                "kind": "part",
+                "status": "was",
+                "go": "grp-col",
+                "states": [
+                  ["Колонка · розгорнута", "was"],
+                  ["Колонка · згорнута в рейку", "was"],
+                  ["Пошук груп · результати", "was"],
+                  ["Фільтр · All, Public або Private", "was"],
+                  ["Група · вибрана", "was"],
+                  ["Група · меню ⋮ на ховер", "was"],
+                  ["Вигляд, варіант · Card", "new", "ab", "2026-12-21"],
+                  ["Вигляд, варіант · AI rail", "new", "ab", "2026-12-21"]
                 ],
-                states: [["Колонка · розгорнута", "new"], ["Колонка · згорнута в рейку", "new"], ["Пошук груп · результати", "new"], ["Фільтр · All, Public або Private", "new"], ["Група · вибрана", "new"], ["Група · меню ⋮ на ховер", "new"]],
-                shots: [["o_grp-col", "before", "Було: групи у випадаючому меню заголовка"], ["n_grp-col_1", "after", "Колонка груп"], ["n_grp-col_2", "after", "Меню групи"], ["n_grp-col_3", "after", "Згорнута в рейку"], ["p_dev-list", "platform", "На платформі групи відкриваються окремою вкладкою Groups"], ["p_grp-list", "platform", "На платформі: вкладка Groups зі списком груп (18.12)"], ["p_grp-open", "platform", "На платформі: відкрита група — девайси групи окремою сторінкою"]],
-                children: [
+                "platform": [
+                  ["p_dev-list", "На платформі групи відкриваються окремою вкладкою Groups"],
+                  ["p_grp-list", "На платформі: вкладка Groups зі списком груп (18.12)"],
+                  ["p_grp-open", "На платформі: відкрита група — девайси групи окремою сторінкою"]
+                ],
+                "children": [
                   {
-                    id: "grp-add", label: "Add entity group", kind: "modal", status: "new", when: "14.12",
-                    changes: ["Створення групи в один крок.", "Доступ як на платформі: Private або Share with customer з правами.", "На платформі це візард на 2 кроки (Entity group details, потім Share entity group); у прототипі все в одному кроці."],
-                    states: [["Доступ · Private", "new"], ["Доступ · Share with customer, з Users і Permissions", "new"], ["Кнопка Add · неактивна без назви", "new"]],
-                    shots: [["n_grp-add", "after", "Add entity group"], ["p_grp-add_1", "platform", "Add entity group на платформі, крок 1 · Entity group details"], ["p_grp-add_2", "platform", "Add entity group на платформі, крок 2 · Share entity group"]]
+                    "id": "grp-add",
+                    "label": "Add entity group",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "grp-add",
+                    "states": [
+                      ["Доступ · Private", "was"],
+                      ["Доступ · Share with customer, з Users і Permissions", "was"],
+                      ["Кнопка Add · неактивна без назви", "was"]
+                    ],
+                    "platform": [
+                      ["p_grp-add_1", "Add entity group на платформі, крок 1 · Entity group details"],
+                      ["p_grp-add_2", "Add entity group на платформі, крок 2 · Share entity group"]
+                    ],
+                    "changes": [
+                      ["2026-12-21", "Поля стоять рядками: назва зліва, поле справа."],
+                      ["2026-12-22", "General access став випадаючим списком; форму вирівняно під загальний стиль діалогів."]
+                    ]
                   },
                   {
-                    id: "grp-details", label: "Entity group details", kind: "modal", status: "new", when: "15.12",
-                    changes: ["Повноекранна модалка, звірена з thingsboard.cloud.", "Живе за правилами entity page: дії в заголовку, Edit по блоках, без FAB."],
-                    states: [["Вкладка · Details", "new"], ["Вкладка · Columns", "new"], ["Вкладка · Settings", "new"], ["Вкладка · Actions", "new"], ["Вкладка · Permissions", "new"], ["Вкладка · Attributes", "new"], ["Вкладка · Latest telemetry", "new"], ["Вкладка · Audit logs", "new"], ["Вкладка · Version control", "new"], ["Блок · у редагуванні", "new"]],
-                    shots: [["n_grp-details", "after", "Entity group details"], ["p_grp-details_1", "platform", "Entity group details на платформі · Details"], ["p_grp-details_2", "platform", "Entity group details на платформі · Columns"], ["p_grp-details_3", "platform", "Entity group details на платформі · Settings"], ["p_grp-details_4", "platform", "Entity group details на платформі · Actions"], ["p_grp-details_5", "platform", "Entity group details на платформі · Permissions"]]
+                    "id": "grp-details",
+                    "label": "Entity group details",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "grp-details",
+                    "states": [
+                      ["Вкладка · Details", "was"],
+                      ["Вкладка · Columns", "was"],
+                      ["Вкладка · Settings", "was"],
+                      ["Вкладка · Actions", "was"],
+                      ["Вкладка · Permissions", "was"],
+                      ["Вкладка · Attributes", "was"],
+                      ["Вкладка · Latest telemetry", "was"],
+                      ["Вкладка · Audit logs", "was"],
+                      ["Вкладка · Version control", "was"],
+                      ["Блок · у редагуванні", "was"]
+                    ],
+                    "platform": [
+                      ["p_grp-details_1", "Entity group details на платформі · Details"],
+                      ["p_grp-details_2", "Entity group details на платформі · Columns"],
+                      ["p_grp-details_3", "Entity group details на платформі · Settings"],
+                      ["p_grp-details_4", "Entity group details на платформі · Actions"],
+                      ["p_grp-details_5", "Entity group details на платформі · Permissions"]
+                    ],
+                    "changes": [
+                      ["2026-12-21", "Entity group details переведено в новий стиль контролів і таблиць."]
+                    ]
                   },
                   {
-                    id: "grp-actions", label: "Group actions", kind: "modal", status: "new", when: "14–15.12",
-                    changes: ["Три діалоги з меню групи: Share entity group, підтвердження Make public і Delete entity group."],
-                    states: [["Діалог · Share entity group", "new"], ["Діалог · Make entity group public?", "new"], ["Діалог · Delete entity group?", "new"]],
-                    shots: [["n_grp-col_2", "after", "Меню групи, з якого відкриваються діалоги"], ["p_grp-share", "platform", "Share entity group на платформі"], ["p_grp-public", "platform", "Make entity group public? на платформі"], ["p_grp-delete", "platform", "Delete entity group? на платформі"]]
+                    "id": "grp-actions",
+                    "label": "Group actions",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "grp-menu",
+                    "states": [
+                      ["Діалог · Share entity group", "was"],
+                      ["Діалог · Make entity group public?", "was"],
+                      ["Діалог · Delete entity group?", "was"]
+                    ],
+                    "platform": [
+                      ["p_grp-share", "Share entity group на платформі"],
+                      ["p_grp-public", "Make entity group public? на платформі"],
+                      ["p_grp-delete", "Delete entity group? на платформі"]
+                    ]
                   }
+                ],
+                "changes": [
+                  ["2026-12-21", "Додано варіант панелі груп у вигляді рейки чатів AI-асистента (перемикач Groups panel)."],
+                  ["2026-12-21", "Фільтр All, Public, Private став сегментованим перемикачем."],
+                  ["2026-12-22", "Варіант AI rail став типовим."],
+                  ["2026-12-22", "Рівний ховер рядків, фільтр без бокових відступів, згорнута рейка в тому ж стилі."],
+                  ["2026-12-22", "New group стоїть поруч зі згортанням панелі."]
                 ]
               },
               {
-                id: "dev-filter", label: "Device filter", kind: "modal", status: "new", when: "15.12",
-                changes: ["Панель фільтра як на платформі: Device profile і Device state, Reset / Update."],
-                states: [["Фільтр · порожній", "new"], ["Фільтр · за Device profile", "new"], ["Фільтр · за Device state", "new"]],
-                shots: [["n_dev-filter", "after", "Device filter"], ["p_dev-filter", "platform", "Device filter на платформі"]]
+                "id": "dev-filter",
+                "label": "Device filter",
+                "kind": "modal",
+                "status": "was",
+                "go": "dev-filter",
+                "states": [
+                  ["Фільтр · порожній", "was"],
+                  ["Фільтр · за Device profile", "was"],
+                  ["Фільтр · за Device state", "was"]
+                ],
+                "platform": [
+                  ["p_dev-filter", "Device filter на платформі"]
+                ]
               },
               {
-                id: "add-menu", label: "Add device menu", kind: "modal", status: "new", when: "15–17.12",
-                changes: ["Меню кнопки Add device з тими самими пунктами, що на платформі."],
-                states: [["Пункт · Add new device", "new"], ["Пункт · Add emulator", "new"], ["Пункт · Import device", "new"], ["Пункт · Add from IoT Hub", "new"]],
-                shots: [["n_add-menu", "after", "Меню Add device"], ["p_add-menu", "platform", "Меню Add device на платформі"]],
-                children: [
+                "id": "cred-dlg",
+                "label": "Device Credentials",
+                "kind": "modal",
+                "since": "2026-12-23",
+                "go": "cred-dlg",
+                "note": "Діалог credentials, який відкривається зі списку девайсів.",
+                "changes": [
+                  ["2026-12-23", "Manage credentials у меню рядка списку відкриває діалог Device Credentials, не відкриваючи панель девайса."]
+                ],
+                "platform": [
+                  ["p_credentials", "Device Credentials на платформі (токен приховано)"]
+                ],
+                "status": "new"
+              },
+              {
+                "id": "add-menu",
+                "label": "Add device menu",
+                "kind": "modal",
+                "status": "was",
+                "go": "add-menu",
+                "states": [
+                  ["Пункт · Add new device", "was"],
+                  ["Пункт · Add emulator", "was"],
+                  ["Пункт · Import device", "was"],
+                  ["Пункт · Add from IoT Hub", "was"]
+                ],
+                "platform": [
+                  ["p_add-menu", "Меню Add device на платформі"]
+                ],
+                "children": [
                   {
-                    id: "add-dev", label: "Add new device", kind: "modal", status: "new", when: "17.12",
-                    changes: [
-                      "Візард на два кроки: Device details і Credentials.",
-                      "Три типи credentials з генерацією значень.",
-                      "Відповідь сервера перемикається: створено, створено без діалогу, ліміт девайсів."
+                    "id": "add-dev",
+                    "label": "Add new device",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "add-dev",
+                    "states": [
+                      ["Крок 1 · Device details", "was"],
+                      ["Крок 2 · Credentials: Access token", "was"],
+                      ["Крок 2 · Credentials: X.509", "was"],
+                      ["Крок 2 · Credentials: MQTT Basic", "was"],
+                      ["Помилка · обов’язкове поле порожнє", "was"],
+                      ["Відповідь сервера · ліміт девайсів вичерпано", "was"],
+                      ["Відповідь сервера · девайс створено", "was"],
+                      ["Банер · пояснення What a device is", "new", "", "2026-12-22"],
+                      ["Крок · Owner and groups", "new", "", "2026-12-22"],
+                      ["Рядок Gateway · пояснення, що таке gateway", "new", "", "2026-12-23"]
                     ],
-                    states: [["Крок 1 · Device details", "new"], ["Крок 2 · Credentials: Access token", "new"], ["Крок 2 · Credentials: X.509", "new"], ["Крок 2 · Credentials: MQTT Basic", "new"], ["Помилка · обов’язкове поле порожнє", "new"], ["Відповідь сервера · ліміт девайсів вичерпано", "new"], ["Відповідь сервера · девайс створено", "new"]],
-                    shots: [["n_add-dev_1", "after", "Крок 1 · Device details"], ["n_add-dev_2", "after", "Крок 2 · Access token"], ["n_add-dev_3", "after", "Крок 2 · MQTT Basic"], ["p_add-dev_1", "platform", "Add new device на платформі, крок 1 · Device details"], ["p_add-dev_2", "platform", "Add new device на платформі, крок 2 · Credentials (токен приховано)"]]
+                    "platform": [
+                      ["p_add-dev_1", "Add new device на платформі, крок 1 · Device details"],
+                      ["p_add-dev_2", "Add new device на платформі, крок 2 · Credentials (токен приховано)"]
+                    ],
+                    "changes": [
+                      ["2026-12-22", "Угорі з’явився банер-пояснення What a device is з картинкою."],
+                      ["2026-12-22", "Owner and groups винесено в окремий крок; Credentials type стоїть в один рядок."],
+                      ["2026-12-23", "У банері нова ілюстрація: девайс, дані, ThingsBoard."],
+                      ["2026-12-23", "Під рядком Gateway з’явилось тихе пояснення, що таке gateway."],
+                      ["2026-12-23", "Credentials type — звичайні radio buttons."],
+                      ["2026-12-23", "Іконки біля назв Device profile і Gateway; довгі чіпи груп обрізаються в один рядок."]
+                    ]
                   },
                   {
-                    id: "add-created", label: "Device created", kind: "modal", status: "new", when: "17.12",
-                    changes: ["Після створення відкривається Check connectivity для нового девайса.", "Перемикач Do not show again вимикає цей діалог."],
-                    states: [["Телеметрія · ще немає даних", "new"], ["Перемикач · Do not show again", "new"]],
-                    shots: [["n_add-created", "after", "Device created. Let’s check connectivity!"], ["p_add-created", "platform", "Device created. Let's check connectivity! на платформі (токен приховано)"]]
+                    "id": "add-created",
+                    "label": "Device created",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "add-created",
+                    "states": [
+                      ["Телеметрія · ще немає даних", "was"],
+                      ["Перемикач · Do not show again", "was"]
+                    ],
+                    "platform": [
+                      ["p_add-created", "Device created. Let's check connectivity! на платформі (токен приховано)"]
+                    ],
+                    "changes": [
+                      ["2026-12-22", "Діалог після створення повторює новий Check connectivity: налаштування, інструкція і телеметрія."],
+                      ["2026-12-23", "Protocol став перемикачем із підписом; телеметрія на всю ширину внизу."]
+                    ]
                   },
                   {
-                    id: "add-import", label: "Import device", kind: "modal", status: "new", when: "17.12",
-                    changes: ["Імпорт зі зразком devices.csv, тексти як на платформі.", "18.12: степер горизонтальний на три кроки, як в інших візардах; створення — стан завантаження, результат показується в тому ж діалозі. На платформі степер вертикальний на п’ять кроків.", "18.12: у Select columns type звичайні поля з рамкою."],
-                    states: [["Крок 1 · Select a file", "new"], ["Крок 2 · Import configuration", "new"], ["Крок 3 · Select columns type", "new"], ["Стан · створення, діалог заблоковано", "new"], ["Результат · created, updated або error", "new"]],
-                    shots: [["n_add-import_1", "now", "Крок 1 · Select a file"], ["n_add-import_2", "now", "Крок 3 · Select columns type"], ["n_add-import_3", "now", "Результат у тому ж діалозі"], ["p_add-import_1", "platform", "Import device на платформі, крок 1 · Select a file"], ["p_add-import_2", "platform", "Import device на платформі, крок 2 · Import configuration"]]
+                    "id": "add-import",
+                    "label": "Import device",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "add-import",
+                    "states": [
+                      ["Крок 1 · Select a file", "was"],
+                      ["Крок 2 · Import configuration", "was"],
+                      ["Крок 3 · Select columns type", "was"],
+                      ["Стан · створення, діалог заблоковано", "was"],
+                      ["Результат · created, updated або error", "was"]
+                    ],
+                    "platform": [
+                      ["p_add-import_1", "Import device на платформі, крок 1 · Select a file"],
+                      ["p_add-import_2", "Import device на платформі, крок 2 · Import configuration"]
+                    ]
                   },
                   {
-                    id: "add-hub", label: "Add from IoT Hub", kind: "modal", status: "new", when: "17.12",
-                    changes: ["Каталог пристроїв з IoT Hub: 60 позицій на 5 сторінках.", "Візард підключення на чотири кроки з реальними текстами інструкцій.", "18.12: інструкція подана пронумерованими кроками з тим самим блоком коду, що в Check connectivity."],
-                    states: [["Каталог · список пристроїв", "new"], ["Каталог · пошук і Filter", "new"], ["Connect, крок 1 · Prerequisites", "new"], ["Connect, крок 2 · Configuration", "new"], ["Connect, крок 3 · Provisioning", "new"], ["Connect, крок 4 · Run script & verify", "new"]],
-                    shots: [["n_add-hub_1", "after", "Каталог IoT Hub"], ["n_add-hub_2", "now", "Connect “Raspberry Pi 4”, крок 1 · Prerequisites"], ["n_add-hub_3", "now", "Connect “Raspberry Pi 4”, крок 4 · Run Script & Verify"], ["p_add-hub", "platform", "IoT Hub на thingsboard.cloud"]]
+                    "id": "add-hub",
+                    "label": "Add from IoT Hub",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "add-hub",
+                    "states": [
+                      ["Каталог · список пристроїв", "was"],
+                      ["Каталог · пошук і Filter", "was"],
+                      ["Connect, крок 1 · Prerequisites", "was"],
+                      ["Connect, крок 2 · Configuration", "was"],
+                      ["Connect, крок 3 · Provisioning", "was"],
+                      ["Connect, крок 4 · Run script & verify", "was"]
+                    ],
+                    "platform": [
+                      ["p_add-hub", "IoT Hub на thingsboard.cloud"]
+                    ]
                   }
                 ]
               }
+            ],
+            "changes": [
+              ["2026-12-21", "Тулбар списку в стилі AI-блоку: кнопки з обводкою, контроли 32 px."],
+              ["2026-12-21", "Дії рядка зведено до тих, що є на платформі."],
+              ["2026-12-23", "Вибрані рядки показує темний острів унизу: лічильник, Select all, дії, закриття."],
+              ["2026-12-23", "Manage credentials у меню рядка відкриває діалог Device Credentials."],
+              ["2026-12-23", "Дивайдери рядків тієї ж сили, що й в інших таблицях."]
             ]
           },
           {
-            id: "dev-panel", label: "Device panel", kind: "screen", status: "was", changed: true, when: "14–17.12",
-            changes: [
-              "У заголовку з’явилась смужка здоров’я; статусний чіп і олівець прибрано, Copy ID винесено кнопкою.",
-              "Overview перебудовано: Details, закріплені атрибути, телеметрія графіками, аларми, далі решта секцій.",
-              "Редагування має два варіанти, однакові в панелі й на сторінці: By sections або Inline."
+            "id": "dev-panel",
+            "label": "Device panel",
+            "kind": "screen",
+            "status": "was",
+            "go": "dev-panel",
+            "states": [
+              ["Девайс · активний", "was"],
+              ["Девайс · неактивний, з повідомленням про причину", "was"],
+              ["Заголовок · смужка здоров’я", "was"],
+              ["Редагування, варіант 1 · By sections", "was", "ab"],
+              ["Редагування, варіант 2 · Inline", "was", "ab"],
+              ["Заголовок · Name у редагуванні", "new", "", "2026-12-22"]
             ],
-            states: [["Девайс · активний", "was"], ["Девайс · неактивний, з повідомленням про причину", "was"], ["Заголовок · смужка здоров’я", "new"], ["Редагування, варіант 1 · By sections", "new", "ab"], ["Редагування, варіант 2 · Inline", "new", "ab"]],
-            shots: [["o_dev-panel", "before", "Панель на 11.12"], ["n_dev-panel", "after", "Панель зараз"], ["o_dev-panel_2", "before", "Неактивний девайс, 11.12"], ["n_dev-panel_2", "after", "Неактивний девайс зараз"], ["p_dev-panel", "platform", "Панель девайса на thingsboard.cloud"]],
-            children: [
+            "platform": [
+              ["p_dev-panel", "Панель девайса на thingsboard.cloud"]
+            ],
+            "children": [
               {
-                id: "health", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Health strip", kind: "part", status: "new", when: "15–17.12",
-                changes: ["Три факти, які видно одразу: стан, остання телеметрія, аларми.", "Alarms веде на вкладку Alarms.", "21.12: перший факт тепер State — Active / Inactive з last activity. Раніше тут стояло Connected / Disconnected — такого статусу на платформі немає."],
-                states: [["State · Active, з last activity", "new"], ["State · Inactive", "new"], ["Last telemetry · дані застаріли", "new"], ["Alarms · N active із severity", "new"], ["Alarms · No active alarms", "new"]],
-                shots: [["n_health_1", "now", "Active девайс"], ["n_health_2", "now", "Inactive девайс"]]
-              },
-              {
-                id: "overview", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Overview", kind: "part", status: "was", changed: true, when: "14–17.12",
-                changes: ["Порядок блоків: Details, закріплені атрибути, Telemetry, Alarms, Processing, Organization, Firmware & software."],
-                states: [["Вкладка за замовчуванням", "was"]],
-                children: [
-                  {
-                    id: "details", label: "Details", kind: "part", status: "was", changed: true, when: "15–17.12",
-                    changes: [
-                      "Connectivity і Credentials стали рядками Details; токен з копіюванням.",
-                      "Посилання на сутності — пігулки з іконкою; на полях підказки «?».",
-                      "Device Credentials і Manage owner and groups більше не діалоги: редагування на місці.",
-                      "Плейсхолдери підказують, що вводити, а не повторюють назву поля.",
-                      "21.12: рядок Connectivity став State і показує Active / Inactive — як на платформі. Статусу Connected / Disconnected у продукті немає, тому з прототипу його прибрано."
-                    ],
-                    states: [["Перегляд · поля рядками", "was"], ["Редагування · уся секція одразу", "was"], ["Перегляд · підказки «?» на полях", "new"], ["Перегляд · посилання пігулками", "new"], ["Редагування, варіант 2 (Inline) · олівець на ховер", "new", "ab"], ["Редагування, варіант 2 (Inline) · підсвічено лише рядок", "new", "ab"], ["Credentials у редагуванні · Access token", "new"], ["Credentials у редагуванні · X.509", "new"], ["Credentials у редагуванні · MQTT Basic", "new"], ["State · Active", "new"], ["State · Inactive", "new"]],
-                    shots: [
-                      ["o_details_1", "before", "Details на 11.12"], ["n_details_1", "now", "Details зараз · State: Active"],
-                      ["o_details_2", "before", "Редагування на 11.12"], ["n_details_2", "after", "Редагування, варіант 1 · By sections: редагується вся секція"],
-                      ["n_details_3", "after", "Редагування, варіант 2 · Inline: дії в заголовку, олівець у рядку"], ["n_details_4", "after", "Редагування, варіант 2 · Inline: редагується один рядок"],
-                      ["n_details_5", "after", "Credentials на місці, MQTT Basic"]
-                    , ["p_dev-panel", "platform", "Details на thingsboard.cloud: кнопки дій і поля форми"]]
-                  },
-                  {
-                    id: "sections", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Processing · Organization · Firmware", kind: "part", status: "new", when: "15–16.12",
-                    changes: ["Rule chain і Owner були рядками Details, тепер три окремі секції.", "Processing показує Queue і Rule chain з профілю та веде в профіль."],
-                    states: [["Секція · Processing", "new"], ["Секція · Organization з Owner і Groups", "new"], ["Секція · Firmware & software", "new"], ["Firmware · None assigned", "new"]],
-                    shots: [["o_details_1", "before", "Було: Rule chain і Owner у Details"], ["n_sections_1", "after", "Три секції"]]
-                  },
-                  {
-                    id: "telemetry", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Telemetry timeline", kind: "part", status: "was", changed: true, when: "14–17.12",
-                    changes: [
-                      "Точки замінено графіками з областю; останнє значення і час стоять під назвою ключа.",
-                      "Діапазони 1h / 6h / 24h / 7d замість 7h / 24h / 3d.",
-                      "На ховер — плашка зі значеннями всіх ключів у цей момент."
-                    ],
-                    states: [["Вигляд · точки на шкалі часу", "was"], ["Діапазон · 7h, 24h або 3d", "was"], ["Рядок State", "was"], ["Вигляд · графіки з областю", "new"], ["Діапазон · 1h, 6h, 24h або 7d", "new"], ["Ховер · плашка значень", "new"], ["Графік · межі max і min", "new"], ["Дані · немає за період", "new"]],
-                    shots: [["o_telemetry_1", "before", "Timeline на 11.12"], ["n_telemetry_1", "after", "Timeline зараз"], ["n_telemetry_2", "after", "Плашка значень на ховер"]]
-                  },
-                  {
-                    id: "attrs-card", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Pinned attributes", kind: "part", status: "new", when: "16–17.12",
-                    changes: ["Закріплені атрибути вийшли з таймлайну у власний блок над телеметрією."],
-                    states: [["Кількість · один атрибут рядком", "new"], ["Кількість · кілька атрибутів картками", "new"], ["Меню ⋮ · Edit value і Unpin", "new"]],
-                    shots: [["n_attrs-card_1", "after", "Закріплені атрибути"]]
-                  },
-                  {
-                    id: "alarms-lanes", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Alarms on timeline", kind: "part", status: "was", changed: true, when: "16–17.12",
-                    changes: ["Рядки алармів у форматі телеметрії, severity пігулкою.", "Клік по смужці відкриває Alarm details."],
-                    states: [["Аларм · Active", "was"], ["Аларм · Cleared", "was"], ["Клік по смужці · відкриває Alarm details", "new"]],
-                    shots: [["o_alarms-lanes_1", "before", "Аларми на 11.12"], ["n_alarms-lanes_1", "after", "Аларми зараз"]],
-                    children: [
-                      {
-                        id: "alarm-details", label: "Alarm details", kind: "modal", status: "new", when: "16.12",
-                        changes: ["Поля як у діалозі платформи; Acknowledge і Clear.", "18.12: це картка для читання, тому поля показані рядками «назва — значення», як у Details, а не неактивними інпутами. Єдиний контрол — Assignee.", "18.12: повернуто Activity з коментарями, як на платформі: поле Add a comment, сортування."],
-                        states: [["Статус · Active Unacknowledged", "new"], ["Статус · Cleared", "new"], ["Activity · без коментарів", "new"], ["Activity · з коментарями", "new"]],
-                        shots: [["n_alarm-details", "now", "Alarm details · рядки замість інпутів"], ["n_alarm-details_2", "now", "Assignee і коментарі в Activity"], ["p_alarm-details", "platform", "Alarm details на платформі"]]
-                      }
-                    ]
-                  },
-                  {
-                    id: "pin-empty", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Nothing pinned", kind: "part", status: "new", when: "17.12",
-                    changes: ["Порожній стан окремою секцією: пояснює, навіщо закріплювати.", "18.12: кнопку прибрано. Лишилась підказка з малюнком кнопки-шпильки в рядку таблиці та посиланнями на Latest telemetry й Attributes; її можна закрити."],
-                    states: [["Підказка · показана", "new"], ["Підказка · закрита", "new"]],
-                    shots: [["n_pin-empty_1", "now", "Підказка з малюнком шпильки"], ["n_pin-empty_2", "now", "Overview без закріплених ключів"]],
-                    children: [
-                      {
-                        id: "pin-dlg", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Pin to Overview", kind: "modal", status: "new", when: "17.12",
-                        changes: ["Список ключів телеметрії й атрибутів з поточними значеннями.", "18.12: діалог більше не відкривається з інтерфейсу — кнопку в порожньому стані прибрано."],
-                        states: [["Вибір · порожній, Pin неактивна", "new"], ["Вибір · ключі позначено", "new"]],
-                        shots: [["n_pin-dlg", "after", "Pin to Overview"]]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                id: "tab-attributes", label: "Attributes", kind: "part", status: "was", changed: true, when: "16–17.12",
-                changes: ["Дати показано читабельно, сире значення в підказці.", "Дії рядка зібрано в ⋮.", "Show on widget — акцентна кнопка панелі вибору."],
-                states: [["Scope · Server, Client або Shared", "was"], ["Вибір · рядки позначено", "was"], ["Дати · читабельний формат", "new"], ["Меню ⋮ · Edit value, Copy, Show on widget, Delete", "new"]],
-                shots: [["o_tab-attributes_1", "before", "Attributes на 11.12"], ["n_tab-attributes_1", "after", "Attributes зараз"], ["n_tab-attributes_2", "after", "Панель вибору"], ["p_tab-attributes", "platform", "Attributes на thingsboard.cloud"]]
-              },
-              {
-                id: "tab-telemetry", label: "Latest telemetry", kind: "part", status: "was", changed: true, when: "16–17.12",
-                changes: ["Закріплення позначено шпилькою замість зірки.", "Show on widget відкриває widget mode, як на платформі."],
-                states: [["Таблиця ключів", "was"], ["Вибір · рядки позначено", "was"], ["Закріплення · шпилька замість зірки", "new"]],
-                shots: [["o_tab-telemetry_1", "before", "Latest telemetry на 11.12"], ["n_tab-telemetry_1", "after", "Latest telemetry зараз"], ["p_tab-telemetry", "platform", "Latest telemetry на thingsboard.cloud"]],
-                children: [
-                  {
-                    id: "widget-mode", label: "Widget mode", kind: "part", status: "new", when: "16–17.12",
-                    changes: ["Таблиця перетворюється на вибір віджета: бандл, карусель, Add to dashboard.", "Займає всю висоту панелі."],
-                    states: [["Бандл · не вибрано", "new"], ["Бандл · Charts, 14 віджетів", "new"], ["Бандл · Tables", "new"], ["Бандл · без змодельованих віджетів", "new"]],
-                    shots: [["o_tab-telemetry_2", "before", "Було: панель вибору, Show on widget не вела нікуди"], ["n_widget-mode_1", "after", "Widget mode"], ["n_widget-mode_2", "after", "Наступний віджет"], ["p_attr-selected", "platform", "На платформі: вибраний рядок і кнопка Show on widget"], ["p_widget-mode_1", "platform", "На платформі: вибір бандла і віджета, Add to dashboard"]],
-                    children: [
-                      {
-                        id: "widget-add", label: "Add widget to dashboard", kind: "modal", status: "new", when: "16.12",
-                        changes: ["Вибір наявного дашборда або створення нового, Open dashboard."],
-                        states: [["Дашборд · Select existing dashboard", "new"], ["Дашборд · Create new dashboard", "new"], ["Опція · Open dashboard", "new"]],
-                        shots: [["n_widget-add", "after", "Add widget to dashboard"], ["p_widget-add", "platform", "Add widget to dashboard на платформі"]]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                id: "tab-alarms", label: "Alarms", kind: "part", status: "was", changed: true, when: "15.12",
-                changes: ["Фільтр, часове вікно і порядок колонок звірено з платформою."],
-                states: [["Таблиця алармів", "was"], ["Фільтр · Any status", "new"], ["Часове вікно · For all time", "new"]],
-                shots: [["o_tab-alarms_1", "before", "Alarms на 11.12"], ["n_tab-alarms_1", "after", "Alarms зараз"], ["p_tab-alarms", "platform", "Alarms на thingsboard.cloud"]]
-              },
-              {
-                id: "tab-logic", label: "Logic", kind: "part", status: "was",
-                note: "Цього тижня без змін, крім спільних правил (кнопки, рядки таблиць).",
-                states: [["Підвкладка · Calculated fields", "was"], ["Підвкладка · Alarm rules", "was"]],
-                shots: [["n_tab-logic_1", "after", "Logic зараз"], ["p_tab-logic_1", "platform", "Calculated fields на thingsboard.cloud"], ["p_tab-logic_2", "platform", "Alarm rules на thingsboard.cloud"]]
-              },
-              {
-                id: "tab-relations", label: "Relations", kind: "part", status: "was", changed: true, when: "14–15.12",
-                changes: ["Зв’язки показано діаграмою: батьки, ця сутність, діти.", "Додавання зв’язку прямо з діаграми."],
-                states: [["Вигляд · таблиця", "was"], ["Вигляд · діаграма parents → this → children", "new"], ["Дія · Add parent або Add child", "new"]],
-                shots: [["o_tab-relations_1", "before", "Relations на 11.12"], ["n_tab-relations_1", "after", "Relations зараз"], ["p_tab-relations", "platform", "Relations на thingsboard.cloud"]],
-                children: [
-                  {
-                    id: "rel-add", label: "Add parent / child", kind: "modal", status: "new", when: "15.12",
-                    changes: ["Діалог додавання зв’язку: тип зв’язку, тип сутності, сутність."],
-                    states: [["Напрям · Add parent", "new"], ["Напрям · Add child", "new"]],
-                    shots: [["n_rel-add", "after", "Add parent"], ["p_rel-add", "platform", "Add relation на платформі"]]
-                  }
-                ]
-              },
-              {
-                id: "tab-activity", label: "Activity", kind: "part", status: "was", changed: true, when: "15.12",
-                changes: ["Events і Audit logs звірено з платформою: часове вікно, фільтр, колонки."],
-                states: [["Підвкладка · Events", "was"], ["Підвкладка · Audit logs", "was"], ["Підвкладка · Version control", "was"], ["Часове вікно · last 30 days", "new"]],
-                shots: [["o_tab-activity_1", "before", "Activity на 11.12"], ["n_tab-activity_1", "after", "Activity зараз"], ["p_tab-activity_1", "platform", "Events на thingsboard.cloud"], ["p_tab-activity_2", "platform", "Audit logs на thingsboard.cloud"], ["p_tab-activity_3", "platform", "Version control на thingsboard.cloud"]]
-              },
-              {
-                id: "check-conn", label: "Check connectivity", kind: "modal", status: "was", changed: true, when: "15–17.12",
-                changes: [
-                  "Protocol і Operating system — два списки в одному рядку; стан девайса стоїть у заголовку.",
-                  "Команди залежать від transport і credentials девайса: MQTT Basic, X.509, Docker.",
-                  "Той самий діалог відкривається після створення девайса.",
-                  "18.12: набір протоколів береться з Transport type профілю девайса (Default — HTTP, MQTT і CoAP; MQTT — лише MQTT). Раніше вибір бачив тільки девайс із профілем default.",
-                  "18.12: якщо протокол один, поле Protocol лишається видимим, але неактивним, з поясненням."
+                "id": "health",
+                "label": "Health strip",
+                "kind": "part",
+                "status": "was",
+                "go": "health",
+                "states": [
+                  ["State · Active, з last activity", "was"],
+                  ["State · Inactive", "was"],
+                  ["Last telemetry · дані застаріли", "was"],
+                  ["Alarms · N active із severity", "was"],
+                  ["Alarms · No active alarms", "was"]
                 ],
-                states: [["Protocol · HTTP, MQTT або CoAP", "was"], ["ОС · Windows, MacOS або Linux", "was"], ["Latest telemetry · таблиця", "was"], ["Вибір Protocol і ОС · списками", "new"], ["Стан девайса · у заголовку", "new"], ["Команди · для MQTT Basic і X.509", "new"], ["Режим · після створення девайса", "new"], ["Protocol · один, поле неактивне з поясненням", "new"]],
-                shots: [["o_check-conn", "before", "Check connectivity на 11.12"], ["n_check-conn", "now", "Protocol · вибір із HTTP, MQTT і CoAP"], ["n_check-conn_2", "now", "Protocol · один, заданий профілем"], ["p_check-conn_1", "platform", "Check connectivity на платформі · HTTP (токен приховано)"], ["p_check-conn_2", "platform", "Check connectivity на платформі · MQTT, з вкладкою Docker"]]
+                "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                "changes": [
+                  ["2026-12-21", "Connectivity зі смужки прибрано; тепер у ній Last telemetry, Alarms, Customer і Groups."],
+                  ["2026-12-23", "У смужці Owner замість Customer."]
+                ]
               },
               {
-                id: "delete", label: "Header menu · Delete", kind: "modal", status: "was", changed: true, when: "15–16.12",
-                changes: ["Copy ID винесено з меню кнопкою в заголовок.", "Підтвердження видалення з текстом платформи."],
-                states: [["Пункт меню · Generate dashboard with AI", "was"], ["Пункт меню · Delete device", "was"], ["Copy ID · кнопкою в заголовку", "new"]],
-                shots: [["o_header-menu", "before", "Меню заголовка на 11.12"], ["n_header-menu", "after", "Меню заголовка зараз"], ["n_delete", "after", "Підтвердження видалення"], ["p_delete", "platform", "Підтвердження Delete device на платформі"]]
+                "id": "skeleton",
+                "label": "Loading skeleton",
+                "kind": "part",
+                "since": "2026-12-22",
+                "go": "skeleton",
+                "note": "Схематичний скелетон, який видно, поки відкривається сутність. Один для всіх сутностей.",
+                "changes": [
+                  ["2026-12-22", "Додано скелетон завантаження сторінки сутності; перемикач дизайнера Skeleton тримає його на екрані для перегляду."]
+                ],
+                "states": [
+                  ["Режим · Auto, показується коротко", "new", "", "2026-12-22"],
+                  ["Режим · Hold, для перегляду", "new", "", "2026-12-22"]
+                ],
+                "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                "status": "new"
               },
               {
-                id: "old-dialogs", label: "Credentials · Owner dialogs", kind: "modal", status: "gone", when: "15–16.12",
-                changes: ["Обидва діалоги прибрано: credentials, owner і groups редагуються на місці в Details та Organization."],
-                states: [["Діалог · Device Credentials", "was"], ["Діалог · Manage owner and groups", "was"]],
-                shots: [["o_credentials", "before", "Device Credentials, 11.12"], ["o_owner", "before", "Manage owner and groups, 11.12"], ["n_details_5", "after", "Тепер: credentials на місці"], ["p_credentials", "platform", "Device Credentials на платформі (токен приховано)"], ["p_owner", "platform", "Manage owner and groups на платформі"]]
+                "id": "overview",
+                "label": "Overview",
+                "kind": "part",
+                "status": "was",
+                "go": "overview",
+                "states": [
+                  ["Вкладка за замовчуванням", "was"],
+                  ["Вигляд, варіант · Tables", "new", "ab", "2026-12-21"],
+                  ["Вигляд, варіант · Timeline", "new", "ab", "2026-12-21"]
+                ],
+                "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                "children": [
+                  {
+                    "id": "details",
+                    "label": "Details",
+                    "kind": "part",
+                    "status": "was",
+                    "go": "details",
+                    "states": [
+                      ["Перегляд · поля рядками", "was"],
+                      ["Редагування · уся секція одразу", "was"],
+                      ["Перегляд · підказки «?» на полях", "was"],
+                      ["Перегляд · посилання пігулками", "was"],
+                      ["Редагування, варіант 2 (Inline) · олівець на ховер", "was", "ab"],
+                      ["Редагування, варіант 2 (Inline) · підсвічено лише рядок", "was", "ab"],
+                      ["Credentials у редагуванні · Access token", "was"],
+                      ["Credentials у редагуванні · X.509", "was"],
+                      ["Credentials у редагуванні · MQTT Basic", "was"],
+                      ["State · Active", "was"],
+                      ["State · Inactive", "was"],
+                      ["Is gateway · дія Enable або Disable", "new", "", "2026-12-21"],
+                      ["Редагування inline · Label і Description", "new", "", "2026-12-22"]
+                    ],
+                    "platform": [
+                      ["p_dev-panel", "Details на thingsboard.cloud: кнопки дій і поля форми"]
+                    ],
+                    "changes": [
+                      ["2026-12-21", "Змінено порядок полів; credentials показано рядками за типом."],
+                      ["2026-12-21", "Inline-редагування стало типовим."],
+                      ["2026-12-21", "Is gateway має дію Enable або Disable в кінці рядка, з підтвердженням."],
+                      ["2026-12-21", "Client ID замасковано посередині."],
+                      ["2026-12-22", "Label і Description редагуються inline; Description стоїть під State."],
+                      ["2026-12-22", "Credentials: вкладені рядки для складених типів."],
+                      ["2026-12-23", "Gateway показує Enabled або Disabled."],
+                      ["2026-12-23", "Check connectivity — дія в кінці рядка State."]
+                    ],
+                    "children": [
+                      {
+                        "id": "gw-dlg",
+                        "label": "Gateway: enable / disable",
+                        "kind": "modal",
+                        "since": "2026-12-21",
+                        "go": "gw-dlg",
+                        "note": "Підтвердження, коли девайс роблять gateway або знімають цю роль. Gateway — девайс, через який до платформи підключаються інші девайси.",
+                        "changes": [
+                          ["2026-12-21", "Додано підтвердження для кнопки Gateway."],
+                          ["2026-12-23", "Вмикання: заголовок Make this device a gateway? і банер-пояснення з ілюстрацією."],
+                          ["2026-12-23", "Вимикання — небезпечна дія: червона кнопка стає активною після чекбокса, наслідки перелічено."]
+                        ],
+                        "states": [
+                          ["Діалог · Make this device a gateway?", "new", "", "2026-12-21"],
+                          ["Діалог · вимкнення з чекбоксом-підтвердженням", "new", "", "2026-12-23"]
+                        ],
+                        "verify": "Чи платформа видаляє дочірні девайси або зв’язки після вимкнення gateway. У коді знайдено лише те, що gateway API перестає працювати.",
+                        "status": "new"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ov-msg",
+                    "label": "Messages",
+                    "kind": "part",
+                    "since": "2026-12-23",
+                    "go": "overview",
+                    "note": "Повідомлення вгорі Overview: активний аларм, неактивний девайс тощо.",
+                    "changes": [
+                      ["2026-12-23", "Повідомлення мають два вигляди: Plain з темним кольоровим текстом і Coloured на кольоровій плашці (перемикач Messages); типовий Coloured."],
+                      ["2026-12-23", "Дія в повідомленні — чорне посилання з шевроном."],
+                      ["2026-12-23", "Повідомлення про rate limit прибрано: такої функції на платформі немає."]
+                    ],
+                    "states": [
+                      ["Вигляд, варіант · Coloured", "new", "ab", "2026-12-23"],
+                      ["Вигляд, варіант · Plain", "new", "ab", "2026-12-23"],
+                      ["Повідомлення · активний аларм", "new", "", "2026-12-23"]
+                    ],
+                    "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                    "status": "new"
+                  },
+                  {
+                    "id": "sections",
+                    "label": "Organization · Processing · Firmware",
+                    "kind": "part",
+                    "status": "was",
+                    "go": "sections",
+                    "states": [
+                      ["Секція · Processing", "was"],
+                      ["Секція · Organization з Owner і Groups", "was"],
+                      ["Секція · Firmware & software", "was"],
+                      ["Firmware · None assigned", "was"],
+                      ["Місце, варіант · Under Details", "new", "ab", "2026-12-23"],
+                      ["Місце, варіант · Bottom", "new", "ab", "2026-12-23"],
+                      ["Показ, варіант · Show more", "new", "ab", "2026-12-23"],
+                      ["Показ, варіант · Collapsed rows", "new", "ab", "2026-12-23"]
+                    ],
+                    "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                    "changes": [
+                      ["2026-12-21", "Групи полів стали акордеонами."],
+                      ["2026-12-22", "Processing показано двома рядками; згорнута група показує підсумок на рівні колонки значень."],
+                      ["2026-12-23", "Групи стоять одразу під Details, першою Organization (перемикач Groups place)."],
+                      ["2026-12-23", "Групи сховано за однією кнопкою Show Organization, Processing and Firmware & software; відкриваються розгорнутими (перемикач Groups reveal)."],
+                      ["2026-12-23", "Якщо на Overview під групами нічого немає, кнопки немає і групи відкриті."],
+                      ["2026-12-23", "Іконки в назвах груп прибрано."]
+                    ]
+                  },
+                  {
+                    "id": "telemetry",
+                    "label": "Telemetry on Overview",
+                    "kind": "part",
+                    "status": "was",
+                    "go": "telemetry",
+                    "states": [
+                      ["Вигляд · точки на шкалі часу", "was"],
+                      ["Діапазон · 7h, 24h або 3d", "was"],
+                      ["Рядок State", "was"],
+                      ["Вигляд · графіки з областю", "was"],
+                      ["Діапазон · 1h, 6h, 24h або 7d", "was"],
+                      ["Ховер · плашка значень", "was"],
+                      ["Графік · межі max і min", "was"],
+                      ["Дані · немає за період", "was"],
+                      ["Вигляд · таблиця ключів", "new", "", "2026-12-21"]
+                    ],
+                    "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                    "changes": [
+                      ["2026-12-21", "Типовий вигляд — таблиця закріплених ключів: Key, Value, Last update time. Графіки на шкалі часу лишились варіантом Timeline."],
+                      ["2026-12-23", "Ключі показано чіпами з іконкою типу значення."]
+                    ]
+                  },
+                  {
+                    "id": "attrs-card",
+                    "label": "Attributes on Overview",
+                    "kind": "part",
+                    "status": "was",
+                    "go": "attrs-card",
+                    "states": [
+                      ["Кількість · один атрибут рядком", "was"],
+                      ["Кількість · кілька атрибутів картками", "was"],
+                      ["Меню ⋮ · Edit value і Unpin", "was"],
+                      ["Вигляд · таблиця", "new", "", "2026-12-21"]
+                    ],
+                    "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                    "changes": [
+                      ["2026-12-21", "Закріплені атрибути показано таблицею Attributes замість карток."]
+                    ]
+                  },
+                  {
+                    "id": "alarms-lanes",
+                    "label": "Alarms on Overview",
+                    "kind": "part",
+                    "status": "was",
+                    "go": "alarms-lanes",
+                    "states": [
+                      ["Аларм · Active", "was"],
+                      ["Аларм · Cleared", "was"],
+                      ["Клік по смужці · відкриває Alarm details", "was"],
+                      ["Вигляд · список алармів", "new", "", "2026-12-21"]
+                    ],
+                    "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                    "children": [
+                      {
+                        "id": "alarm-details",
+                        "label": "Alarm details",
+                        "kind": "modal",
+                        "status": "was",
+                        "go": "alarm-details",
+                        "states": [
+                          ["Статус · Active Unacknowledged", "was"],
+                          ["Статус · Cleared", "was"],
+                          ["Activity · без коментарів", "was"],
+                          ["Activity · з коментарями", "was"],
+                          ["Activity · системний рядок про зміну assignee", "new", "", "2026-12-23"]
+                        ],
+                        "platform": [
+                          ["p_alarm-details", "Alarm details на платформі"]
+                        ],
+                        "changes": [
+                          ["2026-12-21", "Діалог переведено в новий стиль контролів."],
+                          ["2026-12-22", "Додано коментарі; діалог перебудовано: дві колонки, Activity у стилі чату."],
+                          ["2026-12-23", "Type стоїть першим, статус показано пігулками, originator — посиланням-пігулкою."],
+                          ["2026-12-23", "Close стоїть угорі праворуч; бокові відступи 20 px."],
+                          ["2026-12-23", "Зміна assignee записує системний рядок в Activity; системні рядки показано лініями, зеленим."],
+                          ["2026-12-23", "Severity, статус і тип лише для читання, як на платформі; змінити можна Acknowledge, Clear та assignee."]
+                        ]
+                      }
+                    ],
+                    "changes": [
+                      ["2026-12-21", "Аларми на Overview показано таблицею замість смужок на шкалі часу."],
+                      ["2026-12-22", "Таблицю замінено рядками списку з типом, severity та assignee."],
+                      ["2026-12-23", "Блок показує лише активні аларми і стоїть першим; без активних алармів його немає."],
+                      ["2026-12-23", "Рядки без фонового кольору; активний аларм позначено червоним дзвінком."]
+                    ]
+                  },
+                  {
+                    "id": "pin-empty",
+                    "label": "Nothing pinned",
+                    "kind": "part",
+                    "status": "was",
+                    "go": "pin-empty",
+                    "states": [
+                      ["Підказка · показана", "was"],
+                      ["Підказка · закрита", "was"]
+                    ],
+                    "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                    "children": [
+                      {
+                        "id": "pin-dlg",
+                        "label": "Pin to Overview",
+                        "kind": "modal",
+                        "status": "was",
+                        "states": [
+                          ["Вибір · порожній, Pin неактивна", "was"],
+                          ["Вибір · ключі позначено", "was"]
+                        ],
+                        "platformNote": "Відповідника на платформі немає: це рішення прототипу."
+                      }
+                    ],
+                    "changes": [
+                      ["2026-12-23", "Підказка про закріплення стоїть під групами полів."]
+                    ]
+                  }
+                ],
+                "changes": [
+                  ["2026-12-21", "Overview складається з таблиць Telemetry, Alarms і Attributes; графіки на шкалі часу лишились варіантом (перемикач Overview data)."],
+                  ["2026-12-22", "Тест: відступи замість широких дивайдерів між блоками (перемикач Section dividers)."],
+                  ["2026-12-23", "Alarms стоїть першим серед таблиць і показує лише активні аларми; якщо їх немає, блок сховано."],
+                  ["2026-12-23", "Заголовки секцій без іконок; View all без обводки."],
+                  ["2026-12-23", "Section dividers: варіант No lines став типовим."]
+                ]
+              },
+              {
+                "id": "tab-attributes",
+                "label": "Attributes",
+                "kind": "part",
+                "status": "was",
+                "go": "tab-attributes",
+                "states": [
+                  ["Scope · Server, Client або Shared", "was"],
+                  ["Вибір · рядки позначено", "was"],
+                  ["Дати · читабельний формат", "was"],
+                  ["Меню ⋮ · Edit value, Copy, Show on widget, Delete", "was"],
+                  ["Ключ · чіп з позначкою fx", "new", "ab", "2026-12-22"],
+                  ["Ключ · замок на ключі, який рахує сервер", "new", "", "2026-12-23"]
+                ],
+                "platform": [
+                  ["p_tab-attributes", "Attributes на thingsboard.cloud"]
+                ],
+                "changes": [
+                  ["2026-12-21", "У тулбарі з’явились Add attribute і New widget; меню рядка веде на діалог Edit value."],
+                  ["2026-12-21", "Delete червоний."],
+                  ["2026-12-22", "Додано варіант, де ключі показано чіпами, а обчислювані мають позначку fx (перемикач Table keys)."],
+                  ["2026-12-22", "Колонка часу стала останньою."],
+                  ["2026-12-23", "Чіпи ключів стали типовими; у чіпі іконка типу значення, а ключ, який рахує сервер, позначено замком."],
+                  ["2026-12-23", "У рядку з’явилась швидка дія Create widget."],
+                  ["2026-12-23", "Рядки без ховера: вони нічого не відкривають."]
+                ],
+                "children": [
+                  {
+                    "id": "kv-dlg",
+                    "label": "Add attribute · Add telemetry · Edit value",
+                    "kind": "modal",
+                    "since": "2026-12-21",
+                    "go": "kv-add",
+                    "note": "Діалоги додавання ключа і зміни значення з таблиць Attributes та Latest telemetry.",
+                    "changes": [
+                      ["2026-12-21", "Додано діалоги Add attribute, Add telemetry та Edit value; ключ підказується автодоповненням."],
+                      ["2026-12-23", "В Add attribute тип атрибута вибирають картками Server або Shared з поясненням різниці; Client додати з інтерфейсу не можна, про це є примітка."]
+                    ],
+                    "states": [
+                      ["Діалог · Add attribute", "new", "", "2026-12-21"],
+                      ["Діалог · Add telemetry", "new", "", "2026-12-21"],
+                      ["Діалог · Edit value", "new", "", "2026-12-21"],
+                      ["Attribute type · Server або Shared картками", "new", "", "2026-12-23"]
+                    ],
+                    "status": "new"
+                  }
+                ]
+              },
+              {
+                "id": "tab-telemetry",
+                "label": "Latest telemetry",
+                "kind": "part",
+                "status": "was",
+                "go": "tab-telemetry",
+                "states": [
+                  ["Таблиця ключів", "was"],
+                  ["Вибір · рядки позначено", "was"],
+                  ["Закріплення · шпилька замість зірки", "was"]
+                ],
+                "platform": [
+                  ["p_tab-telemetry", "Latest telemetry на thingsboard.cloud"]
+                ],
+                "children": [
+                  {
+                    "id": "widget-mode",
+                    "label": "New widget",
+                    "kind": "part",
+                    "status": "was",
+                    "go": "widget-mode",
+                    "states": [
+                      ["Бандл · не вибрано", "was"],
+                      ["Бандл · Charts, 14 віджетів", "was"],
+                      ["Бандл · Tables", "was"],
+                      ["Бандл · без змодельованих віджетів", "was"],
+                      ["Діалог · New widget", "new", "", "2026-12-21"],
+                      ["Галерея · фільтр за типом віджета", "new", "", "2026-12-22"]
+                    ],
+                    "platform": [
+                      ["p_attr-selected", "На платформі: вибраний рядок і кнопка Show on widget"],
+                      ["p_widget-mode_1", "На платформі: вибір бандла і віджета, Add to dashboard"]
+                    ],
+                    "children": [
+                      {
+                        "id": "widget-add",
+                        "label": "New widget · Dashboard step",
+                        "kind": "modal",
+                        "status": "was",
+                        "go": "widget-add",
+                        "states": [
+                          ["Дашборд · Select existing dashboard", "was"],
+                          ["Дашборд · Create new dashboard", "was"],
+                          ["Опція · Open dashboard", "was"]
+                        ],
+                        "platform": [
+                          ["p_widget-add", "Add widget to dashboard на платформі"]
+                        ],
+                        "changes": [
+                          ["2026-12-21", "Вибір дашборда — другий крок діалогу New widget: Create new dashboard або один з наявних."],
+                          ["2026-12-22", "Крок Dashboard у степері: картки дашбордів і New dashboard."],
+                          ["2026-12-23", "Крок Dashboard допрацьовано."]
+                        ]
+                      }
+                    ],
+                    "note": "Створення віджета з вибраних ключів. Замінило Widget mode минулого тижня.",
+                    "changes": [
+                      ["2026-12-21", "Widget mode замінено діалогом New widget: вибрані ключі, бандл і прев’ю віджета."],
+                      ["2026-12-21", "Порядок змінено: спершу вибір ключів у таблиці, потім діалог."],
+                      ["2026-12-22", "Діалог майже на весь екран: галерея віджетів з фільтром за типом і прев’ю з платформи."],
+                      ["2026-12-22", "Додано степер Widget, Dashboard."],
+                      ["2026-12-23", "Ключі в діалозі мають іконки типу значення; відкриття діалогу знімає вибір рядків."]
+                    ]
+                  },
+                  {
+                    "id": "ai-dash",
+                    "label": "New AI dashboard",
+                    "kind": "part",
+                    "since": "2026-12-21",
+                    "go": "ai-dash",
+                    "note": "Вибір ключів для дашборда, який згенерує AI.",
+                    "changes": [
+                      ["2026-12-21", "Додано флоу New AI dashboard: кнопка в тулбарі вмикає режим вибору ключів."],
+                      ["2026-12-23", "У режимі вибору острів показує лише Select all, дію створення і закриття; кнопки тулбара в цей час неактивні."]
+                    ],
+                    "states": [
+                      ["Режим вибору · острів із дією створення", "new", "", "2026-12-23"]
+                    ],
+                    "status": "new"
+                  }
+                ],
+                "changes": [
+                  ["2026-12-21", "У тулбарі з’явились New widget і New AI dashboard; спершу вибирають ключі, потім дію."],
+                  ["2026-12-22", "Колонка часу стала останньою."],
+                  ["2026-12-23", "Ключі показано чіпами з іконкою типу значення; заголовок колонки значень — Latest value."],
+                  ["2026-12-23", "Рядки без ховера; вибір в одній таблиці знімає вибір в іншій."]
+                ]
+              },
+              {
+                "id": "tab-alarms",
+                "label": "Alarms",
+                "kind": "part",
+                "status": "was",
+                "go": "tab-alarms",
+                "states": [
+                  ["Таблиця алармів", "was"],
+                  ["Фільтр · Any status", "was"],
+                  ["Часове вікно · For all time", "was"],
+                  ["Вигляд · рядки списку", "new", "", "2026-12-22"],
+                  ["Рядок · непідтверджений", "new", "", "2026-12-23"],
+                  ["Рядок · підтверджений", "new", "", "2026-12-23"],
+                  ["Рядок · меню дій", "new", "", "2026-12-23"]
+                ],
+                "platform": [
+                  ["p_tab-alarms", "Alarms на thingsboard.cloud"]
+                ],
+                "changes": [
+                  ["2026-12-21", "Додано масові дії над вибраними алармами."],
+                  ["2026-12-22", "Аларми показано рядками списку: назва, статус під нею, колонки type, severity та assignee."],
+                  ["2026-12-22", "Фільтр алармів відкривається поповером."],
+                  ["2026-12-23", "Активний аларм позначено червоним дзвінком; непідтверджені рядки білі з виразнішою назвою, підтверджені сірі з подвійною галочкою."],
+                  ["2026-12-23", "Клік по рядку відкриває Alarm details; у рядка є меню дій."],
+                  ["2026-12-23", "Acknowledge і Clear змінюють рядки одразу."]
+                ]
+              },
+              {
+                "id": "tab-logic",
+                "label": "Logic",
+                "kind": "part",
+                "status": "was",
+                "go": "tab-logic",
+                "states": [
+                  ["Підвкладка · Calculated fields", "was"],
+                  ["Підвкладка · Alarm rules", "was"],
+                  ["Вигляд, варіант · List", "new", "ab", "2026-12-22"],
+                  ["Вигляд, варіант · Table", "new", "ab", "2026-12-22"]
+                ],
+                "platform": [
+                  ["p_tab-logic_1", "Calculated fields на thingsboard.cloud"],
+                  ["p_tab-logic_2", "Alarm rules на thingsboard.cloud"]
+                ],
+                "changes": [
+                  ["2026-12-22", "Тест: Calculated fields і Alarm rules рядками списку з описом, що робить кожне правило (перемикач Logic rows)."],
+                  ["2026-12-23", "У рядках calculated fields показано вираз."]
+                ]
+              },
+              {
+                "id": "tab-relations",
+                "label": "Relations",
+                "kind": "part",
+                "status": "was",
+                "go": "tab-relations",
+                "states": [
+                  ["Вигляд · таблиця", "was"],
+                  ["Вигляд · діаграма parents → this → children", "was"],
+                  ["Дія · Add parent або Add child", "was"],
+                  ["Вигляд · дві таблиці, Parents і Children", "new", "", "2026-12-21"]
+                ],
+                "platform": [
+                  ["p_tab-relations", "Relations на thingsboard.cloud"]
+                ],
+                "children": [
+                  {
+                    "id": "rel-add",
+                    "label": "Add parent / child",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "rel-add",
+                    "states": [
+                      ["Напрям · Add parent", "was"],
+                      ["Напрям · Add child", "was"],
+                      ["Relation type · Custom із власною назвою", "new", "", "2026-12-23"]
+                    ],
+                    "platform": [
+                      ["p_rel-add", "Add relation на платформі"]
+                    ],
+                    "changes": [
+                      ["2026-12-23", "Діалог перебудовано: зв’язок показано в сірому блоці пігулками сутностей, тип — текстом на лінії."],
+                      ["2026-12-23", "Relation type — перемикач Contains, Manages, Custom із полем для власного типу."],
+                      ["2026-12-23", "Тип сутності вибирають перемикачем з іконками, саму сутність — у таблиці з пошуком і radio."],
+                      ["2026-12-23", "Additional info стоїть під типом зв’язку."]
+                    ]
+                  }
+                ],
+                "changes": [
+                  ["2026-12-21", "Перемикач вигляду повернувся у вкладку; типовий вигляд — таблиці Parents і Children."],
+                  ["2026-12-21", "Іконки Parents і Children без стрілок."],
+                  ["2026-12-23", "Parents і Children — дві окремі таблиці."]
+                ]
+              },
+              {
+                "id": "tab-activity",
+                "label": "Activity",
+                "kind": "part",
+                "status": "was",
+                "go": "tab-activity",
+                "states": [
+                  ["Підвкладка · Events", "was"],
+                  ["Підвкладка · Audit logs", "was"],
+                  ["Підвкладка · Version control", "was"],
+                  ["Часове вікно · last 30 days", "was"]
+                ],
+                "platform": [
+                  ["p_tab-activity_1", "Events на thingsboard.cloud"],
+                  ["p_tab-activity_2", "Audit logs на thingsboard.cloud"],
+                  ["p_tab-activity_3", "Version control на thingsboard.cloud"]
+                ],
+                "changes": [
+                  ["2026-12-21", "Тип події вибирають сегментованим перемикачем замість списку."],
+                  ["2026-12-23", "Рядки Events і Audit logs без ховера: вони нічого не відкривають."]
+                ]
+              },
+              {
+                "id": "check-conn",
+                "label": "Check connectivity",
+                "kind": "modal",
+                "status": "was",
+                "go": "check-conn",
+                "states": [
+                  ["Protocol · HTTP, MQTT або CoAP", "was"],
+                  ["ОС · Windows, MacOS або Linux", "was"],
+                  ["Latest telemetry · таблиця", "was"],
+                  ["Вибір Protocol і ОС · списками", "was"],
+                  ["Стан девайса · у заголовку", "was"],
+                  ["Команди · для MQTT Basic і X.509", "was"],
+                  ["Режим · після створення девайса", "was"],
+                  ["Protocol · один, поле неактивне з поясненням", "was"],
+                  ["Protocol · один, показано як інформацію", "new", "", "2026-12-22"],
+                  ["Телеметрія · надходить наживо", "new", "", "2026-12-23"]
+                ],
+                "platform": [
+                  ["p_check-conn_1", "Check connectivity на платформі · HTTP (токен приховано)"],
+                  ["p_check-conn_2", "Check connectivity на платформі · MQTT, з вкладкою Docker"]
+                ],
+                "changes": [
+                  ["2026-12-21", "Прибрано вступний рядок; перемикачі Protocol і ОС отримали іконки."],
+                  ["2026-12-22", "Діалог перебудовано: налаштування та інструкція зліва, стан і телеметрія справа; інструкція кроками."],
+                  ["2026-12-22", "Один протокол показано як інформацію, а не як вибір."],
+                  ["2026-12-22", "Додано Docker серед ОС."],
+                  ["2026-12-23", "Ширина 650 px; Protocol — перемикач із підписом, Protocol та ОС у сірому блоці."],
+                  ["2026-12-23", "Телеметрія внизу на всю ширину, значення надходять наживо; стан стоїть біля кроку 3."],
+                  ["2026-12-23", "Заголовки Settings та Instructions прибрано; лінії кроків вирівняно."]
+                ]
+              },
+              {
+                "id": "delete",
+                "label": "Header menu · Delete",
+                "kind": "modal",
+                "status": "was",
+                "go": "header-menu",
+                "states": [
+                  ["Пункт меню · Generate dashboard with AI", "was"],
+                  ["Пункт меню · Delete device", "was"],
+                  ["Copy ID · кнопкою в заголовку", "was"]
+                ],
+                "platform": [
+                  ["p_delete", "Підтвердження Delete device на платформі"]
+                ],
+                "changes": [
+                  ["2026-12-21", "Delete device у меню і кнопка підтвердження червоні."],
+                  ["2026-12-23", "Заголовок підтвердження називає девайс; під заголовком є дивайдер."]
+                ]
+              }
+            ],
+            "changes": [
+              ["2026-12-21", "Вкладки й перемикачі другого рівня в новому стилі; другий рівень — сегментований перемикач."],
+              ["2026-12-21", "Тулбари таблиць у вкладках стали 56 px заввишки."],
+              ["2026-12-22", "Name і Description редагуються прямо в заголовку."],
+              ["2026-12-22", "Тулбар таблиці лишається на місці під час прокрутки."],
+              ["2026-12-23", "Угорі Overview з’явились повідомлення; у смужці фактів Owner замість Customer."]
+            ]
+          },
+          {
+            "id": "dev-page",
+            "label": "Device page",
+            "kind": "screen",
+            "status": "was",
+            "go": "dev-page",
+            "states": [
+              ["Компонування · таймлайн зліва, Details справа", "was"],
+              ["Компонування · Details зліва, дані справа", "was"],
+              ["Картка Connection", "was"],
+              ["Редагування, варіант 1 · By sections", "was", "ab"],
+              ["Редагування, варіант 2 · Inline", "was", "ab"]
+            ],
+            "platform": [
+              ["p_dev-page", "Сторінка девайса на thingsboard.cloud"]
+            ],
+            "changes": [
+              ["2026-12-21", "Бічну колонку перебудовано: факти сторінки та картки секцій."],
+              ["2026-12-21", "Rule chain із Processing відкривається окремою сторінкою."],
+              ["2026-12-22", "У бічній картці з’явилась смужка фактів; рівні вкладок розведено."],
+              ["2026-12-23", "У фактах Owner замість Customer; факти стоять в один ряд."],
+              ["2026-12-23", "Таблиці й списки на повній сторінці в тому ж стилі, що в панелі; картки Overview вирівняно."]
+            ],
+            "children": [
+              {
+                "id": "rule-chain",
+                "label": "Rule chain page",
+                "kind": "screen",
+                "since": "2026-12-21",
+                "go": "rule-chain",
+                "note": "Сторінка rule chain, на яку веде посилання з Processing. Rule chain — ланцюжок правил, який обробляє повідомлення девайса.",
+                "changes": [
+                  ["2026-12-21", "Додано сторінку Rule chain: редактор із вузлами, як на платформі."]
+                ],
+                "status": "new"
               }
             ]
-          },
-          {
-            id: "dev-page", label: "Device page", kind: "screen", status: "was", changed: true, when: "16–17.12",
-            changes: [
-              "Дві колонки: картки з даними про сутність зліва на третину, дані справа на дві третини.",
-              "Connection — окрема картка зі State і Credentials.",
-              "Редагування працює так само, як у панелі."
-            ],
-            states: [["Компонування · таймлайн зліва, Details справа", "was"], ["Компонування · Details зліва, дані справа", "new"], ["Картка Connection", "new"], ["Редагування, варіант 1 · By sections", "new", "ab"], ["Редагування, варіант 2 · Inline", "new", "ab"]],
-            shots: [["o_dev-page_1", "before", "Сторінка на 11.12"], ["n_dev-page_1", "after", "Сторінка зараз · редагування, варіант 1: By sections (вся секція)"], ["n_dev-page_2", "after", "Сторінка зараз · редагування, варіант 2: Inline (один рядок)"], ["p_dev-page", "platform", "Сторінка девайса на thingsboard.cloud"]]
           }
         ]
       },
       {
-        id: "profiles", label: "Device profiles", kind: "screen", status: "was",
-        note: "Список профілів, панель і сторінка профілю.",
-        children: [
+        "id": "profiles",
+        "label": "Device profiles",
+        "kind": "screen",
+        "status": "was",
+        "note": "Список профілів, панель і сторінка профілю.",
+        "children": [
           {
-            id: "prof-list", label: "Profiles list", kind: "screen", status: "was", changed: true, when: "15–17.12",
-            changes: ["Add device profile була заглушкою, тепер відкриває меню і візард.", "Ті самі правила списку, що в Devices: компактні рядки, дії на ховер."],
-            states: [["Список профілів", "was"], ["Рядок Default · позначка", "was"], ["Ширина · вузький список з панеллю", "was"], ["Дії рядка · на ховер", "new"]],
-            shots: [["o_prof-list", "before", "Список профілів на 11.12"], ["n_prof-list", "after", "Список профілів зараз"], ["p_prof-list", "platform", "Список Device profiles на платформі"]],
-            children: [
+            "id": "prof-list",
+            "label": "Profiles list",
+            "kind": "screen",
+            "status": "was",
+            "go": "prof-list",
+            "states": [
+              ["Список профілів", "was"],
+              ["Рядок Default · позначка", "was"],
+              ["Ширина · вузький список з панеллю", "was"],
+              ["Дії рядка · на ховер", "was"]
+            ],
+            "platform": [
+              ["p_prof-list", "Список Device profiles на платформі"]
+            ],
+            "children": [
               {
-                id: "prof-addmenu", label: "Add profile menu", kind: "modal", status: "new", when: "17.12",
-                changes: ["Два пункти, як на платформі."],
-                states: [["Пункт · Create new device profile", "new"], ["Пункт · Import device profile", "new"]],
-                shots: [["n_prof-addmenu", "after", "Меню Add"], ["p_prof-addmenu", "platform", "Меню Add device profile на платформі"]],
-                children: [
+                "id": "prof-addmenu",
+                "label": "Add profile menu",
+                "kind": "modal",
+                "status": "was",
+                "go": "prof-addmenu",
+                "states": [
+                  ["Пункт · Create new device profile", "was"],
+                  ["Пункт · Import device profile", "was"]
+                ],
+                "platform": [
+                  ["p_prof-addmenu", "Меню Add device profile на платформі"]
+                ],
+                "children": [
                   {
-                    id: "prof-add", label: "Add device profile", kind: "modal", status: "new", when: "17.12",
-                    changes: ["Візард на три кроки.", "Усі п’ять типів transport і чотири стратегії provisioning зі своїми полями."],
-                    states: [["Крок 1 · Device profile details", "new"], ["Крок 2 · Transport: Default", "new"], ["Крок 2 · Transport: MQTT", "new"], ["Крок 2 · Transport: CoAP", "new"], ["Крок 2 · Transport: LwM2M", "new"], ["Крок 2 · Transport: SNMP", "new"], ["Крок 3 · Provisioning: Disabled", "new"], ["Крок 3 · Provisioning: Allow to create new devices", "new"], ["Крок 3 · Provisioning: Check pre-provisioned devices", "new"], ["Крок 3 · Provisioning: X509 Certificates Chain", "new"]],
-                    shots: [["n_prof-add_1", "after", "Крок 1 · Device profile details"], ["n_prof-add_2", "after", "Крок 2 · Transport MQTT"], ["n_prof-add_3", "after", "Крок 3 · Provisioning"], ["p_prof-add_1", "platform", "Add device profile на платформі, крок 1 · Device profile details"], ["p_prof-add_2", "platform", "Add device profile на платформі, крок 2 · Transport configuration"], ["p_prof-add_3", "platform", "Add device profile на платформі, крок 3 · Device provisioning"]]
+                    "id": "prof-add",
+                    "label": "Add device profile",
+                    "kind": "modal",
+                    "status": "was",
+                    "go": "prof-add",
+                    "states": [
+                      ["Крок 1 · Device profile details", "was"],
+                      ["Крок 2 · Transport: Default", "was"],
+                      ["Крок 2 · Transport: MQTT", "was"],
+                      ["Крок 2 · Transport: CoAP", "was"],
+                      ["Крок 2 · Transport: LwM2M", "was"],
+                      ["Крок 2 · Transport: SNMP", "was"],
+                      ["Крок 3 · Provisioning: Disabled", "was"],
+                      ["Крок 3 · Provisioning: Allow to create new devices", "was"],
+                      ["Крок 3 · Provisioning: Check pre-provisioned devices", "was"],
+                      ["Крок 3 · Provisioning: X509 Certificates Chain", "was"]
+                    ],
+                    "platform": [
+                      ["p_prof-add_1", "Add device profile на платформі, крок 1 · Device profile details"],
+                      ["p_prof-add_2", "Add device profile на платформі, крок 2 · Transport configuration"],
+                      ["p_prof-add_3", "Add device profile на платформі, крок 3 · Device provisioning"]
+                    ]
                   }
                 ]
               }
             ]
           },
           {
-            id: "prof-panel", label: "Profile panel & page", kind: "screen", status: "was", changed: true, when: "15–17.12",
-            changes: [
-              "Профіль зібрано з блоків: Details, Processing, Firmware & software, Mobile app.",
-              "Під заголовком ключові факти: Transport type, Queue, Rule chain.",
-              "Devices with this profile — список девайсів замість таймлайну підключень."
+            "id": "prof-panel",
+            "label": "Profile panel & page",
+            "kind": "screen",
+            "status": "was",
+            "go": "prof-panel",
+            "states": [
+              ["Details · лише назва", "was"],
+              ["Summary", "was"],
+              ["Таймлайн девайсів профілю", "was"],
+              ["Заголовок · факти Transport, Queue, Rule chain", "was"],
+              ["Блоки · кожен зі своїм Edit", "was"],
+              ["Devices with this profile · список", "was"]
             ],
-            states: [["Details · лише назва", "was"], ["Summary", "was"], ["Таймлайн девайсів профілю", "was"], ["Заголовок · факти Transport, Queue, Rule chain", "new"], ["Блоки · кожен зі своїм Edit", "new"], ["Devices with this profile · список", "new"]],
-            shots: [["o_prof-panel_1", "before", "Панель профілю на 11.12"], ["n_prof-panel_1", "after", "Панель профілю зараз"], ["o_prof-page_1", "before", "Сторінка профілю на 11.12"], ["n_prof-page_1", "after", "Сторінка профілю зараз"], ["p_prof-panel_1", "platform", "Details профілю на thingsboard.cloud"], ["p_prof-panel_2", "platform", "Transport configuration на thingsboard.cloud"], ["p_prof-panel_3", "platform", "Device provisioning на thingsboard.cloud"]],
-            children: [
+            "platform": [
+              ["p_prof-panel_1", "Details профілю на thingsboard.cloud"],
+              ["p_prof-panel_2", "Transport configuration на thingsboard.cloud"],
+              ["p_prof-panel_3", "Device provisioning на thingsboard.cloud"]
+            ],
+            "children": [
               {
-                id: "prof-proc", label: "Processing · queue", kind: "part", status: "new", when: "15–16.12",
-                changes: ["Вибір черги з поясненням простими словами, що кожна робить.", "Порядок полів як шлях повідомлення: Queue, потім Rule chain."],
-                states: [["Queue · Main", "new"], ["Queue · HighPriority", "new"], ["Queue · SequentialByOriginator", "new"], ["Queue · LowPriority, deprecated", "new"]],
-                shots: [["n_prof-proc_1", "after", "Processing в редагуванні"], ["p_prof-panel_1", "platform", "На платформі Queue і rule chain — поля у Details профілю"]],
-                children: [
+                "id": "prof-proc",
+                "label": "Processing · queue",
+                "kind": "part",
+                "status": "was",
+                "go": "prof-proc",
+                "states": [
+                  ["Queue · Main", "was"],
+                  ["Queue · HighPriority", "was"],
+                  ["Queue · SequentialByOriginator", "was"],
+                  ["Queue · LowPriority, deprecated", "was"]
+                ],
+                "platform": [
+                  ["p_prof-panel_1", "На платформі Queue і rule chain — поля у Details профілю"]
+                ],
+                "children": [
                   {
-                    id: "prof-queue", platformNote: "Відповідника на платформі немає: це рішення прототипу.", label: "Change processing?", kind: "modal", status: "new", when: "15.12",
-                    changes: ["Підтвердження перед зміною черги: показує, скількох девайсів це стосується."],
-                    states: [["Діалог · підтвердження зміни черги", "new"]],
-                    shots: [["n_prof-queue", "after", "Підтвердження"]]
+                    "id": "prof-queue",
+                    "label": "Change processing?",
+                    "kind": "modal",
+                    "status": "was",
+                    "states": [
+                      ["Діалог · підтвердження зміни черги", "was"]
+                    ],
+                    "platformNote": "Відповідника на платформі немає: це рішення прототипу.",
+                    "go": "prof-proc"
                   }
                 ]
               },
               {
-                id: "prof-image", label: "Profile image", kind: "modal", status: "new", when: "16.12",
-                changes: ["Галерея зображень платформи і поле Set link."],
-                states: [["Зображення · не вибрано", "new"], ["Зображення · Browse from gallery", "new"], ["Зображення · Set link", "new"]],
-                shots: [["n_prof-details_2", "after", "Details профілю в редагуванні"], ["n_prof-image", "after", "Галерея Images"], ["p_prof-add_1", "platform", "На платформі Device profile image — поле внизу першого кроку візарда"]]
+                "id": "prof-image",
+                "label": "Profile image",
+                "kind": "modal",
+                "status": "was",
+                "states": [
+                  ["Зображення · не вибрано", "was"],
+                  ["Зображення · Browse from gallery", "was"],
+                  ["Зображення · Set link", "was"]
+                ],
+                "platform": [
+                  ["p_prof-add_1", "На платформі Device profile image — поле внизу першого кроку візарда"]
+                ],
+                "go": "prof-panel"
               }
+            ],
+            "changes": [
+              ["2026-12-21", "Processing, Firmware & software та Mobile app стали згорнутими групами з підсумком."],
+              ["2026-12-21", "Queue показано пігулкою."],
+              ["2026-12-23", "Групи полів відкриті за замовчуванням (перемикач Field groups)."]
             ]
           }
         ]
       },
       {
-        id: "rules", label: "Спільні правила", kind: "rule", status: "new",
-        note: "Правила, які діють на всіх екранах і модалках одразу.",
-        children: [
+        "id": "rules",
+        "label": "Спільні правила",
+        "kind": "rule",
+        "status": "was",
+        "note": "Правила, які діють на всіх екранах і модалках одразу.",
+        "children": [
           {
-            id: "rule-edit", label: "Edit: By sections / Inline", kind: "rule", status: "new", when: "17.12",
-            changes: [
-              "Два способи редагування замість трьох змішаних; однакові в панелі й на сторінці.",
-              "Це A/B: два варіанти на вибір, фінальний ще не обрано. У прототипі вони перемикаються в панелі дизайнера.",
-              "By sections: Edit у заголовку секції, редагується вся секція.",
-              "Inline: олівець у кінці рядка, підсвічується лише цей рядок."
+            "id": "rule-edit",
+            "label": "Edit: By sections / Inline",
+            "kind": "rule",
+            "status": "was",
+            "states": [
+              ["Варіант 1 · By sections", "was", "ab"],
+              ["Варіант 2 · Inline", "was", "ab"]
             ],
-            states: [["Варіант 1 · By sections", "new", "ab"], ["Варіант 2 · Inline", "new", "ab"]],
-            shots: [["n_details_2", "after", "Варіант 1 · By sections"], ["n_details_4", "after", "Варіант 2 · Inline"]]
+            "changes": [
+              ["2026-12-21", "Варіант Inline став типовим."],
+              ["2026-12-22", "У варіанті Inline тепер редагуються Name, Label і Description."]
+            ],
+            "go": "details"
           },
           {
-            id: "rule-ib", label: "Icon button", kind: "rule", status: "new", when: "17.12",
-            changes: ["Один компонент для всіх кнопок-іконок: квадрат, радіус 4, сірий ховер.", "Два розміри: 24 px у рядках і картках, 28 px у заголовках і тулбарах.", "До цього було чотири розміри й круглі та квадратні ховери впереміш."],
-            states: [["Розмір · 24 px у рядках і картках", "new"], ["Розмір · 28 px у заголовках і тулбарах", "new"], ["Стан · ховер", "new"], ["Стан · disabled", "new"]],
-            shots: [["n_sys-ib", "after", "Кнопки в заголовку, тулбарі й рядках таблиці"]]
+            "id": "rule-ib",
+            "label": "Icon button",
+            "kind": "rule",
+            "status": "was",
+            "states": [
+              ["Розмір · 24 px у рядках і картках", "was"],
+              ["Розмір · 28 px у заголовках і тулбарах", "was"],
+              ["Стан · ховер", "was"],
+              ["Стан · disabled", "was"]
+            ],
+            "changes": [
+              ["2026-12-21", "Icon button зведено до одного розміру контролів сторінки."]
+            ],
+            "go": "dev-list"
           },
           {
-            id: "rule-status", label: "Status chips", kind: "rule", status: "new", when: "17.12",
-            changes: ["Статус у списку, в Details і в заголовку має один вигляд: чіп 13/500 з маркером."],
-            states: [["Статус · Active з крапкою", "new"], ["Статус · Inactive з кільцем", "new"]],
-            shots: [["n_sys-status", "after", "Статуси в списку"]]
+            "id": "rule-status",
+            "label": "Status chips",
+            "kind": "rule",
+            "status": "was",
+            "states": [
+              ["Статус · Active з крапкою", "was"],
+              ["Статус · Inactive з кільцем", "was"]
+            ],
+            "changes": [
+              ["2026-12-21", "Статус Connected / Disconnected прибрано: у девайса один State, Active або Inactive."],
+              ["2026-12-22", "State на Overview показано чіпом."]
+            ],
+            "go": "dev-list"
           },
           {
-            id: "rule-modal", label: "Modals", kind: "rule", status: "new", when: "17.12",
-            changes: ["Модалки говорять мовою сторінки: назва поля зліва, значення справа, групи розділено широким дівайдером.", "Степер разом із заголовком, завжди в один рядок.", "Компактні кнопки 28 px, один рядок футера."],
-            states: [["Поля · рядками, назва зліва", "new"], ["Степер · в один рядок", "new"], ["Футер · Back, Cancel, Next, Add", "new"]],
-            shots: [["n_add-dev_1", "after", "Add new device"], ["n_prof-add_2", "after", "Add device profile"]]
+            "id": "rule-modal",
+            "label": "Modals",
+            "kind": "rule",
+            "status": "was",
+            "states": [
+              ["Поля · рядками, назва зліва", "was"],
+              ["Степер · в один рядок", "was"],
+              ["Футер · Back, Cancel, Next, Add", "was"]
+            ],
+            "changes": [
+              ["2026-12-21", "Діалоги зібрано з тих самих контролів, що й сторінка."],
+              ["2026-12-22", "У діалогах з’явилась картка сутності; степер як в Add new device."],
+              ["2026-12-23", "Єдиний заголовок: 56 px, назва по центру висоти, під ним дивайдер. У діалогах зі степером дивайдера немає."],
+              ["2026-12-23", "У футері Cancel зліва, дія справа; кнопка видалення червона."],
+              ["2026-12-23", "Вибір типу — картки з описом або radio buttons залежно від кількості тексту."]
+            ],
+            "go": "add-dev"
           },
           {
-            id: "rule-ph", label: "Placeholders", kind: "rule", status: "new", when: "17.12",
-            changes: ["Плейсхолдер більше не повторює назву поля: він дає приклад, заклик до дії або пояснення."],
-            states: [["Тип підказки · приклад: e.g. Thermostat T-101", "new"], ["Тип підказки · заклик: Start typing a group name", "new"], ["Тип підказки · пояснення: What it is, where it is installed", "new"]],
-            shots: [["n_add-dev_1", "after", "Підказки у візарді"]]
+            "id": "rule-ph",
+            "label": "Placeholders",
+            "kind": "rule",
+            "status": "was",
+            "states": [
+              ["Тип підказки · приклад: e.g. Thermostat T-101", "was"],
+              ["Тип підказки · заклик: Start typing a group name", "was"],
+              ["Тип підказки · пояснення: What it is, where it is installed", "was"]
+            ],
+            "go": "add-dev"
+          },
+          {
+            "id": "rule-ai",
+            "label": "AI block style",
+            "kind": "rule",
+            "since": "2026-12-21",
+            "go": "dev-panel",
+            "note": "Вигляд прототипу вирівняно під AI-блок платформи: з нього взято стилі елементів.",
+            "changes": [
+              ["2026-12-21", "Кнопки з обводкою, контроли 32 px, один вигляд чекбокса; іконки Material Icons Round; тонкі дивайдери."],
+              ["2026-12-21", "Заголовки таблиць, блоки коду, малі контроли, діалоги та пігулки сутностей у тому ж стилі."],
+              ["2026-12-22", "Кути кнопок на 2 px менші: 6 px замість 8, у малих кнопок рядка 4 замість 6."],
+              ["2026-12-23", "Пояснення в діалогах темно-зелені; дія в повідомленні — чорне посилання."]
+            ],
+            "states": [
+              ["Кнопка · з обводкою, 32 px", "new", "", "2026-12-21"],
+              ["Іконки · Material Icons Round", "new", "", "2026-12-21"]
+            ],
+            "status": "new"
+          },
+          {
+            "id": "rule-table",
+            "label": "Tables",
+            "kind": "rule",
+            "since": "2026-12-21",
+            "go": "tab-attributes",
+            "note": "Правила для таблиць у вкладках, на Overview і в списку сутностей.",
+            "changes": [
+              ["2026-12-21", "Тулбар таблиці 56 px; заголовки колонок у стилі AI-блоку."],
+              ["2026-12-22", "Колонка часу остання; тулбар лишається на місці під час прокрутки."],
+              ["2026-12-23", "Усі дивайдери рядків однакові; під заголовком одна лінія."],
+              ["2026-12-23", "Рядки, які нічого не відкривають, не мають ховера."],
+              ["2026-12-23", "Відносний час скорочено: N h ago, N d ago."]
+            ],
+            "status": "new"
+          },
+          {
+            "id": "rule-select",
+            "label": "Selection island",
+            "kind": "rule",
+            "since": "2026-12-23",
+            "go": "sel-island",
+            "note": "Як показано вибрані рядки в таблицях вкладок і в списку сутностей.",
+            "changes": [
+              ["2026-12-23", "Вибрані рядки показує темний плаваючий острів унизу: лічильник, Select all, дії, Delete останнім, закриття."],
+              ["2026-12-23", "Якщо острів не вміщається в панель, дії згортаються в іконки."],
+              ["2026-12-23", "Вибір у другій таблиці знімає вибір у першій; кнопки тулбара неактивні, поки йде вибір для дії."]
+            ],
+            "states": [
+              ["Острів · масові дії", "new", "", "2026-12-23"],
+              ["Острів · режим вибору для однієї дії", "new", "", "2026-12-23"],
+              ["Острів · згорнутий в іконки", "new", "", "2026-12-23"],
+              ["Вигляд, варіант · Island", "new", "ab", "2026-12-23"],
+              ["Вигляд, варіант · Top", "new", "ab", "2026-12-23"]
+            ],
+            "status": "new"
+          },
+          {
+            "id": "rule-ill",
+            "label": "Illustrations",
+            "kind": "rule",
+            "since": "2026-12-23",
+            "go": "add-dev",
+            "note": "Ілюстрації для пояснень у діалогах.",
+            "changes": [
+              ["2026-12-23", "Намальовано дві ілюстрації: девайс надсилає дані в ThingsBoard, і девайси підключаються через gateway."],
+              ["2026-12-23", "Стиль: градієнтні заливки, круглі форми, товсті лінії; темно-зелений, зелений і бежевий."]
+            ],
+            "verify": "Точні кольори бренду: зелений і бежевий підібрано на око.",
+            "status": "new"
+          },
+          {
+            "id": "rule-proto",
+            "label": "Prototype tools",
+            "kind": "rule",
+            "since": "2026-12-22",
+            "note": "Службові речі самого прототипу; у продукт не йдуть.",
+            "changes": [
+              ["2026-12-22", "У кутку з’явилась мітка збірки з номером і часом; перемикач сутностей переїхав у лівий нижній кут."],
+              ["2026-12-22", "Якщо збережені налаштування старіші за збірку, прототип попереджає про це."],
+              ["2026-12-23", "Сторінка перевіряє, чи опубліковано новішу збірку, і лише тоді пропонує перезавантажитись."],
+              ["2026-12-23", "Дерево змін стало окремою сторінкою з перемикачем робочих днів."]
+            ],
+            "status": "new"
           }
         ]
       }

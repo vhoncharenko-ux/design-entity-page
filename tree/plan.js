@@ -1,4 +1,4 @@
-/* Plan layer for the weekly tree: what is still missing and what is planned, as of 18.12.2026.
+/* Plan layer for the change tree: what is still missing and what is planned. Written on 18.12.2026, revised on 23.12.2026.
    Kept apart from data.js (the weekly facts) so that either file can be replaced on its own; index.html merges this into the tree.
    side:   open decisions; a list under the tree, never a branch.
    add:    planned nodes; `under` = id of the parent in data.js (or in this file). Every planned node gets status "plan".
@@ -10,7 +10,7 @@
    Sources: project docs gap-device-page-vs-platform (15.12), device-profile-page (15.12), add-flows-vs-platform (17.12),
    questions-for-tech-team (09.12), jtbd-flows (09.12) and the prototype code as of 17.12. */
 window.PLAN = {
-  asof: "18.12.2026", asofEn: "18 Dec",
+  asof: "23.12.2026", asofEn: "23 Dec",
   add: [
     /* ---------------- Devices ---------------- */
     { under: "add-menu", node: {
@@ -36,7 +36,7 @@ window.PLAN = {
     } },
     { under: "telemetry", node: {
       id: "pl-conn-history", label: "Connection history", kind: "part", prio: "later", src: "decision",
-      note: "Блок Connection зі смужками цього тижня прибрано з Overview: платформа за замовчуванням не зберігає історію з’єднання. Стан девайса лежить в атрибутах, а там є лише останнє значення.",
+      note: "Блок Connection зі смужками прибрано з Overview ще 11–17.12: платформа за замовчуванням не зберігає історію з’єднання. Стан девайса лежить в атрибутах, а там є лише останнє значення.",
       changes: [
         "Історія можлива тільки там, де ввімкнено PERSIST_STATE_TO_TELEMETRY, або якщо її зберігає rule chain клієнта.",
         "Запасний варіант: будувати історію з епізодів inactivity alarm, а без них показувати «зараз» і «мовчить N».",
@@ -53,7 +53,7 @@ window.PLAN = {
     } },
     { under: "tab-logic", node: {
       id: "pl-logic-dlg", label: "Add alarm rule · Add calculated field", kind: "modal", prio: "next", src: "gap",
-      note: "У вкладці Logic є кнопки Add alarm rule, Add calculated field та Import, але діалогів за ними немає. Logic — єдина вкладка девайса, якої цього тижня не торкались. Alarm rule — умова, за якої платформа створює аларм; calculated field — значення, яке платформа рахує з телеметрії.",
+      note: "У вкладці Logic є кнопки Add alarm rule, Add calculated field та Import, але діалогів за ними немає. Alarm rule — умова, за якої платформа створює аларм; calculated field — значення, яке платформа рахує з телеметрії.",
       changes: [
         "На платформі кнопка Add відкриває меню: Create new, Import, Add from IoT Hub; далі діалог Alarm rule або Calculated field (скріни зняті 18.12).",
         "Побудувати їх за спільними правилами модалок прототипу.",
@@ -145,11 +145,8 @@ window.PLAN = {
   side: [
     { id: "plan-dec", label: "Відкриті рішення", items: [
             { id: "dec-edit", label: "Edit: By sections чи Inline", kind: "decision", prio: "next", src: "decision",
-              note: "У прототипі два варіанти редагування; вони перемикаються в панелі дизайнера. Обидва працюють у панелі й на повній сторінці.",
+              note: "У прототипі два варіанти редагування; вони перемикаються в панелі дизайнера. З 21.12 типовий варіант — Inline, By sections лишився перемикачем.",
               changes: ["Варіант 1, By sections: кнопка Edit у заголовку секції, редагується вся секція.", "Варіант 2, Inline: олівець на рядку, редагується один рядок.", "Після вибору другий варіант прибрати з прототипу."] },
-            { id: "dec-name", label: "Name, Label, Description в Inline", kind: "decision", prio: "next", src: "decision",
-              note: "У варіанті Inline ці три поля зараз не редагуються.",
-              changes: ["Варіант 1: показати їх рядками в Details (рекомендований).", "Варіант 2: олівець на ховер у заголовку.", "Варіант 3: клік по назві в заголовку."] },
             { id: "dec-sheet", label: "Рядки без рішення у звірці", kind: "decision", prio: "next", src: "decision",
               note: "У таблиці «Devices — звірка флоу додавання з платформою» лишилось 10 рядків без рішення, у документі про попапи — три суперечності.",
               changes: ["Рядки таблиці: 4, 5, 14–17, 22, 31–33.", "Суперечності 1, 2 і 4 в документі «Попапи Device і Device profile»."] },
@@ -157,7 +154,15 @@ window.PLAN = {
               note: "Текст про те, що зміна credentials від’єднає девайс, — припущення.",
               changes: ["Перевірити в tech team, що насправді відбувається з підключеним девайсом."] },
             { id: "dec-ib", label: "Icon button: 24 і 28 чи всі 24", kind: "decision", prio: "later", src: "decision",
-              note: "Зараз два розміри: 24 px у рядках і картках, 28 px у заголовках і тулбарах. Варіант — один розмір 24 px усюди." },
+              note: "21.12 контроли сторінки зведено до одного розміру за зразком AI-блоку платформи. Питання про 24 і 28 px треба переглянути на новому вигляді." },
+            { id: "dec-gw", label: "Що стається після вимкнення gateway", kind: "decision", prio: "next", src: "decision",
+              note: "Діалог вимкнення gateway перелічує наслідки. Частина з них — припущення.",
+              changes: ["У коді платформи видно лише, що gateway API перестає працювати для цього девайса.", "Чи лишаються дочірні девайси та зв’язки — спитати в tech team."] },
+            { id: "dec-ab", label: "Перемикачі дизайнера цього тижня", kind: "decision", prio: "next", src: "decision",
+              note: "За тиждень додано перемикачі Messages, Groups place, Groups reveal, Section dividers, Logic rows, Table keys, Groups panel, Selection bar, Skeleton. Типові значення погоджено 23.12.",
+              changes: ["Вирішити, які невибрані варіанти прибрати з прототипу.", "Після цього прибрати їхній код."] },
+            { id: "dec-brand", label: "Кольори бренду в ілюстраціях", kind: "decision", prio: "later", src: "decision",
+              note: "Зелений і бежевий в ілюстраціях підібрано на око. Потрібні точні кольори бренду." },
             { id: "dec-copy", label: "Тексти підказок у полях", kind: "decision", prio: "later", src: "decision",
               note: "Підказки в полях переписано за трьома типами (приклад, заклик, пояснення), але самі тексти ще не вичитані." }
     ] }
@@ -179,7 +184,6 @@ window.PLAN = {
     "health": [["Last error · де сталась остання помилка, потрібен backend", "later", "idea"]],
     "details": [
       ["Зміна Device profile · скидає Firmware і Software", "next", "gap"],
-      ["Редагування, варіант 2 (Inline) · Name, Label, Description", "next", "decision"],
       ["Credentials · LwM2M", "later", "gap"],
       ["Credentials · лише перегляд, без права змінювати", "later", "gap"]
     ],
