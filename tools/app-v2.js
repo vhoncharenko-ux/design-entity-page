@@ -3735,11 +3735,11 @@ function awDevOpen(){var def=awProfList().filter(function(r){return r.def})[0],o
 function awDevKeys(step){var f=AW.f;if(step===0)return ["name","label"];if(step===1)return [];if(awIsLw())return ["ep"];return f.cred==="token"?["token"]:f.cred==="x509"?["pem"]:[]}
 function awDevCheck(step){var ok=awCheckKeys(awDevKeys(step));if(step===2&&!awIsLw()&&AW.f.cred==="mqtt"){if(!AW.f.cid.trim()&&!AW.f.user.trim()){AW.err.mqtt=1;ok=false}else delete AW.err.mqtt}return ok}
 function awChips(){var f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(function(g){return g[0]}).filter(function(g){return f.groups.indexOf(g)<0});
-  return '<div class="ep-awf"><label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+f.groups.map(function(g,i){return '<span class="ep-chip">'+awEsc(g)+'<button type="button" class="ep-awchx" data-awchip="'+i+'" aria-label="Remove '+awEsc(g)+'">'+mi("close")+'</button></span>'}).join("")+
+  return '<div class="ep-awf"><label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+f.groups.map(function(g,i){return '<span class="ep-chip" title="'+awEsc(g)+'"><span class="tx">'+awEsc(g)+'</span><button type="button" class="ep-awchx" data-awchip="'+i+'" aria-label="Remove '+awEsc(g)+'">'+mi("close")+'</button></span>'}).join("")+
     '<input data-awgrp placeholder="Entity group list" autocomplete="off" aria-label="Groups" role="combobox" aria-haspopup="listbox">'+mi("arrow_drop_down")+'</span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
 function awDev(){var f=AW.f,lw=awIsLw(),h="";
   if(AW.step===0)h=awF("name","Name*")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+awF("label","Label")+awF("desc","Description",{area:1})+
-    '<div class="ep-awgw">'+gwExplainH()+'<div class="ep-awtrow"><span class="l" id="awGwL">Gateway</span>'+'<label class="ep-awcb ep-awcb-in"><input type="checkbox" data-awc="gw" aria-labelledby="awGwL"'+(f.gw?" checked":"")+'><span class="ep-awgw-t">This device is a gateway</span></label>'+'</div></div>';
+    '<div class="ep-awgw"><div class="ep-awtrow"><span class="l" id="awGwL">Gateway</span>'+'<label class="ep-awcb ep-awcb-in"><input type="checkbox" data-awc="gw" aria-labelledby="awGwL"'+(f.gw?" checked":"")+'><span class="ep-awgw-t">This device is a gateway</span></label>'+'</div>'+gwExplainH()+'</div>';
   /* 22.12: Owner and groups is its own step after Device details */
   else if(AW.step===1)h=awSel("owner","Owner*",["Tenant"].concat(gCustList()))+awChips();
   else if(lw)h='<div class="ep-awgt">Client Security Config</div>'+awF("ep","Endpoint Client Name*")+awSel("lwmode","Security config mode",["No Security"]);
@@ -5717,8 +5717,8 @@ epStep(entBtnCorner);setTimeout(entBtnCorner,0);setTimeout(entBtnCorner,600);win
 
 /* test (22.12): no wide dividers between the groups of the entity page, spacing only. Switch "Section dividers" in the designer panel. */
 if(!S.sdiv){S.sdiv="none"}
-pdAdd("sdiv","Section dividers","Wide dividers between the groups on the entity page, or spacing only",[["none","Spacing only"],["band","Bands"]]);
-function sdivApply(){try{var rt=document.querySelector(".tb-root"),on=S.sdiv!=="band";if(rt&&rt.classList.contains("ep-nodiv")!==on)rt.classList.toggle("ep-nodiv",on)}catch(e){}}
+pdAdd("sdiv","Section dividers","Wide dividers between the groups on the entity page, spacing only, or no lines at all",[["none","Spacing only"],["band","Bands"],["clean","No lines"]]);
+function sdivApply(){try{var rt=document.querySelector(".tb-root"),on=S.sdiv!=="band",cl=S.sdiv==="clean";if(rt&&rt.classList.contains("ep-nodiv")!==on)rt.classList.toggle("ep-nodiv",on);if(rt&&rt.classList.contains("ep-noline")!==cl)rt.classList.toggle("ep-noline",cl)}catch(e){}}
 epStep(sdivApply);sdivApply();
 
 /* Test (22.12): rows of Calculated fields and Alarm rules as list items, close to the AI assistant's lists — icon, name, what it calculates /
@@ -6093,3 +6093,10 @@ window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.
 window.addEventListener("change",function(ev){var t=ev.target;if(!t.matches||!t.matches(".ep-dlg-ald [data-aldas]"))return;var d=ALDC[ALDK];if(!d||(d.as||"")===t.value)return;
   d.cm.push({sys:1,t:"Just now",m:t.value?"Alarm was assigned by user Tenant Admin to user "+t.value:"Alarm was unassigned by user Tenant Admin"});
   setTimeout(function(){var l=document.querySelector(".ep-dlg-ald .ep-alc-list");if(l){l.innerHTML=aldListH();l.scrollTop=d.asc?l.scrollHeight:0}try{aldSysFmt()}catch(e){}},0)},true);
+
+
+/* ===== 23.12 review (25): A/B "Messages" — the Overview messages (no messages, rate limit, active alarm): plain with dark coloured text, or on a coloured plate */
+if(!S.banclr)S.banclr="plain";
+pdAdd("banclr","Messages","Overview messages: plain with dark coloured text, or on a coloured plate",[["plain","Plain"],["color","Coloured"]]);
+function banClr(){try{var rt=document.querySelector(".tb-root"),on=S.banclr!=="color";if(rt&&rt.classList.contains("ep-banplain")!==on)rt.classList.toggle("ep-banplain",on)}catch(e){}}
+epStep(banClr);
