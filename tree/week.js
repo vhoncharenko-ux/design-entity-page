@@ -588,9 +588,9 @@ window.WEEK = {
   {
    "key": "d3",
    "date": "2026-12-23",
-   "commit": "292e28a",
-   "blob": "828fb806b896",
-   "commits": 44,
+   "commit": "15e2532",
+   "blob": "855bfb01b5a0",
+   "commits": 46,
    "subjects": [
     "Facts strip: Owner instead of Customer; system events in green",
     "Review 23.12: alarm details (type first, status pill, entity pill link), unread dot, Organization under the tables, credentials dialog from the list, banner graphic, wizard tweaks, profile info",
@@ -635,7 +635,9 @@ window.WEEK = {
     "Device picture in the banner a little bigger",
     "Change tree opens as a separate page; deep links for new screens and a done signal; fewer settle passes at load; report tools",
     "Change tree: week of 21.12 with a day switch (Mon 21, Tue 22, Wed 23)",
-    "Review: pin hint in a rounded outlined plate; device picture bigger with a pale tile and dark core; A/B Illustrations with a lines-and-dots variant"
+    "Review: pin hint in a rounded outlined plate; device picture bigger with a pale tile and dark core; A/B Illustrations with a lines-and-dots variant",
+    "Change tree: Wed 23.12, evening changes (pin hint plate, illustrations)",
+    "Change tree button: a labelled pill in the tools bar that names the report day (Report 23.12), shown in file previews too"
    ]
   },
   {
