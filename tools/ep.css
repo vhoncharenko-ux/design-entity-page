@@ -4787,15 +4787,6 @@ html body .tb-root.tb-root.tb-root.ep-racth-head :is(#egDrawer,#epPage) .epd-row
 .ep-alc-add [data-aldsend]:not(:disabled){color:#00695c}
 
 /* 18.12: overlay with the change tree (a separate page in tree/) */
-body.ep-tree-on>:not(#epTree):not(script):not(style){visibility:hidden!important}
-#epTree{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;background:#0f1012}
-#epTree .ep-tree-bar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#17181b;color:#e9eaec;font:400 13.5px/20px Inter,Roboto,system-ui,sans-serif}
-#epTree .ep-tree-bar b{font-weight:600}
-#epTree .ep-tree-bar .flex-1{flex:1}
-#epTree .ep-tree-bar button,#epTree .ep-tree-bar a{border:1px solid #2c2e33;background:#202226;color:#e9eaec;border-radius:8px;height:30px;padding:0 12px;cursor:pointer;font:500 13.5px/28px Inter,Roboto,system-ui,sans-serif;text-decoration:none;box-sizing:border-box;display:inline-flex;align-items:center}
-#epTree .ep-tree-bar button:hover,#epTree .ep-tree-bar a:hover{border-color:#6b6f78}
-#epTree .ep-tree-bar :is(button,a):focus-visible{outline:2px solid #8090ff;outline-offset:2px}
-#epTree iframe{flex:1;min-height:0;width:100%;border:0;background:#0f1012}
 
 /* 21.12: Connection row in Details — a session state next to, not instead of, Active / Inactive */
 html body .tb-root .eph-cnv .eph-cnt{margin-left:8px;color:rgba(0,0,0,.54);font:400 13px/20px Roboto,sans-serif}

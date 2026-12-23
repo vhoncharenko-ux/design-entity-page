@@ -3650,7 +3650,9 @@ var showCOE=show;show=function(){var r=showCOE.apply(this,arguments);credOnlyEdi
 function factsGroupsFit(){try{var r=rec();if(!r||!r.gr||!r.gr.length)return;var all=r.gr.slice();
   $$(".eph-facts.eph-fstrip>.eph-fact").forEach(function(f){var k=f.querySelector(":scope>.k");if(!k||k.textContent.trim()!=="Groups")return;f.classList.add("eph-fgrp1");
     var draw=function(n){var rest=all.slice(n);f.innerHTML='<span class="k">Groups</span><span class="eph-fgl">'+all.slice(0,n).map(function(g){return q(g)}).join(", ")+'</span>'+(rest.length?'<span class="eph-fmore" tabindex="0" data-more="'+q(rest.join("\n"))+'" aria-label="'+q(rest.join(", "))+'">and '+rest.length+' more</span>':'')};
-    for(var n=all.length;n>=1;n--){draw(n);var gl=f.querySelector(".eph-fgl");if(gl.scrollWidth<=gl.clientWidth+1)break}})}catch(e){}}
+    /* 23.12: fitted once per content and width — the strip used to be rewritten on every call, and every rewrite started a new settle */
+    var key=all.join("\n")+"|"+f.clientWidth;if(f.__fit===key&&f.querySelector(":scope>.eph-fgl"))return;
+    for(var n=all.length;n>=1;n--){draw(n);var gl=f.querySelector(".eph-fgl");if(gl.scrollWidth<=gl.clientWidth+1)break}f.__fit=all.join("\n")+"|"+f.clientWidth})}catch(e){}}
 var showFGF=show;show=function(){var x=showFGF.apply(this,arguments);factsGroupsFit();setTimeout(factsGroupsFit,80);return x};setTimeout(factsGroupsFit,300);
 (function(){var t=0;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(factsGroupsFit,120)});
   document.addEventListener("mouseup",function(){setTimeout(factsGroupsFit,60)})})();
@@ -4202,6 +4204,7 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
   var into=function(x){return function(){var e=Q(scope()+" "+x);if(e)e.scrollIntoView({block:"start"})}};
   var rows=function(n){return function(){var rs=QA(scope()+" tbody tr");if(rs.length<n)return false;for(var i=0;i<n;i++){var c=rs[i];if(c)(c.querySelector(".eg-tdbox,input")||c.cells[0]).click()}}};
   var add=function(t){return [".ep-addbtn",'[data-addm="'+t+'"]']};
+  var groupsOpen=function(){var e=Q(scope()+" .ep-gmore button")||Q(scope()+" .ep-gmore");if(e&&!/^Hide/.test(e.textContent.trim()))e.click()};   /* Organization / Processing / Firmware behind "Show ..." */
   var grpMenu=function(){var m=QA("#epGrpNav [data-gmenu]");(m[3]||m[1]||m[0]||{click:function(){}}).click()};
   var DEV="device:CO2 Display Lite Temperature and Humidity Sensor";
   var LIST={screen:"list"},GRP={screen:"list",gtc:0},PROF={ent:"deviceProfile",screen:"list",row:0},PPAN={ent:"deviceProfile",screen:"panel",row:0};
@@ -4211,12 +4214,16 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
     "add-menu":{b:LIST,s:[".ep-addbtn"]},"add-dev":{b:LIST,s:add("Add new device")},
     "add-created":{b:LIST,s:add("Add new device").concat([function(){if(!Q('[data-awf="name"]'))return false;type('[data-awf="name"]',"Thermostat T-204")},'.ep-dlg [data-aw="add"]',900])},
     "add-import":{b:LIST,s:add("Import device")},"add-hub":{b:LIST,s:add("Add from IoT Hub")},
-    "dev-panel":{},"overview":{},"health":{},"details":{},"sections":{s:[into(".eph-dsecs2")]},"telemetry":{s:[into(".eph-pinwrap")]},"alarms-lanes":{s:[into(".eph-tlx")]},
-    "alarm-details":{s:[into(".eph-tlx"),"#egDrawer .eph-tl-alarms .eph-tl-al"]},
+    "dev-panel":{},"overview":{},"health":{},"details":{},"sections":{s:[groupsOpen,into(".eph-dsecs2")]},"telemetry":{s:[into(".eph-pinwrap")]},"alarms-lanes":{s:[into(".eph-tlx")]},
+    "alarm-details":{s:[tab("Alarms"),"#egDrawer .ep-lr-al tbody tr"]},
+    "kv-add":{s:[tab("Attributes"),'#egDrawer .ep-body button[title="Add attribute"]']},"gw-dlg":{s:["#egDrawer [data-gwset]"]},
+    "sel-island":{s:[tab("Latest telemetry"),rows(2)]},"ai-dash":{s:[tab("Latest telemetry"),'#egDrawer [data-selact="ai"]',rows(2)]},
+    "cred-dlg":{b:LIST,s:[function(){var e=QA('#egTable mat-row button[data-menu="rowacts"]')[3];if(!e)return false;e.click()},function(){return byText("Manage credentials",".ep2-menu")}]},
+    "skeleton":{s:[function(){var o=S.skhold;S.skhold="hold";show();setTimeout(function(){S.skhold=o;show()},9000)}]},   /* held for a few seconds, not saved */
     "pin-empty":{b:{fav:{t:[],a:[]}}},"attrs-card":{b:{fav:{t:[],a:["installationSite","serialNumber","fwVersion"]}},s:[into(".eph-pinwrap")]},
     "tab-attributes":{s:[tab("Attributes")]},"tab-telemetry":{s:[tab("Latest telemetry")]},"tab-alarms":{s:[tab("Alarms")]},"tab-logic":{s:[tab("Logic")]},"tab-relations":{s:[tab("Relations")]},"tab-activity":{s:[tab("Activity")]},
-    "widget-mode":{s:[tab("Latest telemetry"),rows(2),"#egDrawer .ep-selwid",500]},
-    "widget-add":{s:[tab("Latest telemetry"),rows(2),"#egDrawer .ep-selwid",600,'.ep-wm [data-wm="next"]','.ep-wm [data-wm="add"]']},
+    "widget-mode":{s:[tab("Latest telemetry"),'#egDrawer [data-selact="widget"]',rows(2),'#epSelIsl [data-selm="done"]',500]},
+    "widget-add":{s:[tab("Latest telemetry"),'#egDrawer [data-selact="widget"]',rows(2),'#epSelIsl [data-selm="done"]',600,'.ep-dlg [data-dlg="nwnext"]']},
     "rel-add":{s:[tab("Relations"),"#egDrawer [data-reladd]"]},
     "check-conn":{s:['#egDrawer [data-act="Check connectivity"]']},"delete":{s:["#egDrawer .eph-delmore",".mat-mdc-menu-item.ep2-danger"]},"header-menu":{s:["#egDrawer .eph-delmore"]},
     "dev-page":{b:{screen:"page"}},"rule-chain":{b:{screen:"page"},s:[function(){rcOpen("Root Rule Chain")}]},
@@ -4231,8 +4238,9 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
     save();show();
     var tidy=function(){QA(".ep-entwin.open").forEach(function(w){w.classList.remove("open")})};tidy();   /* a deep link shows the screen itself: the floating Entity window is folded (not saved, it is back on the next plain load) */
     /* a step is a selector to click, a function, or a pause in ms; a click that finds nothing yet is retried for up to 6 s (the page may still be drawing) */
-    var st=(r.s||[]).slice(),tries=0,next=function(){var x=st[0];if(x==null){busy=0;tidy();return}var ok=true,wait=420;try{if(typeof x==="number")wait=x;else if(typeof x==="string")ok=!!QA(x).filter(vis)[0]&&clk(x);else ok=x()!==false}catch(e){}
-      if(!ok&&tries++<40){setTimeout(next,150);return}tries=0;st.shift();setTimeout(next,wait)};
+    window.__epGoDone=null;var bad=[],si=0;   /* window.__epGoDone = {route, failed}: set when the route has run; `failed` lists the steps that never found their control */
+    var st=(r.s||[]).slice(),tries=0,next=function(){var x=st[0];if(x==null){busy=0;tidy();window.__epGoDone={route:name,failed:bad.length?bad.join(", "):""};return}var ok=true,wait=420;try{if(typeof x==="number")wait=x;else if(typeof x==="string")ok=!!QA(x).filter(vis)[0]&&clk(x);else ok=x()!==false}catch(e){ok=false}
+      if(!ok&&tries++<40){setTimeout(next,150);return}if(!ok)bad.push("step "+(si+1)+(typeof x==="string"?" "+x:""));si++;tries=0;st.shift();setTimeout(next,wait)};
     setTimeout(next,450)}
   function fromHash(){var m=/^#go-([a-z0-9-]+)$/.exec(location.hash||"");if(m)run(m[1])}
   window.epGo=run;window.epGoRoutes=function(){return Object.keys(GO)};
@@ -4304,24 +4312,17 @@ tlSyncCur=function(tl){try{var cur=tl.querySelector(":scope>.eph-tl-cursor");if(
 
 epStep(function(){tlSyncAll()});
 
-/* ===== 18.12: the change tree is a page of its own beside the prototype (tree/index.html with its data and screenshots — none of it
-   is in this file). One button in the bottom tools bar opens it over the prototype; "Open in prototype" in the tree closes the overlay
-   and goes to that screen. Not shown when the prototype itself runs inside a frame (the tree's own preview, a file preview). ===== */
+/* ===== 18.12, reworked 23.12: the change tree is a page of its own beside the prototype (tree/index.html with its data and screenshots — none of
+   it is in this file). One button in the bottom tools bar goes to that page; the tree has "Prototype" to come back and "Open in prototype"
+   links (index.html#go-<route>). Not shown when the prototype itself runs inside a frame (a file preview). ===== */
 (function(){if(window.parent!==window)return;var URLT="tree/index.html";
   var IC='<svg viewBox="0 0 24 24"><path d="M6 4v12a2 2 0 0 0 2 2h4M6 9h6"/><rect x="12" y="6.5" width="7" height="5" rx="1.5"/><rect x="12" y="15.5" width="7" height="5" rx="1.5"/></svg>';
   function ensureBtn(){if(document.getElementById("epTreeBtn"))return;var ab=document.getElementById("pdAbBtn");if(!ab)return;
-    var b=document.createElement("button");b.type="button";b.id="epTreeBtn";b.className="pd-btn pd-cmp";b.title="Change tree: every screen, modal and state, with screenshots";b.setAttribute("aria-label","Change tree");b.innerHTML=IC+"Change tree";ab.parentNode.insertBefore(b,ab)}
-  var last=null;
-  function close(){var o=document.getElementById("epTree");if(!o)return;o.remove();document.body.classList.remove("ep-tree-on");if(last&&last.focus)try{last.focus()}catch(e){}}
-  function open(){if(document.getElementById("epTree"))return;last=document.activeElement;var o=document.createElement("div");o.id="epTree";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Change tree");
-    o.innerHTML='<div class="ep-tree-bar"><button type="button" data-eptree="close">← Back to prototype</button><b>Change tree</b><span class="flex-1"></span><a href="'+URLT+'" target="_blank" rel="noopener">Open in a new tab</a></div><iframe title="Change tree" src="'+URLT+'?embed=1"></iframe>';
-    document.body.appendChild(o);document.body.classList.add("ep-tree-on"); /* everything under the overlay is hidden, so floating prototype windows do not show through and Tab stays in the tree */o.querySelector("[data-eptree]").focus()}
-  document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest("#epTreeBtn")){ev.preventDefault();ev.stopPropagation();open()}else if(t.closest('#epTree [data-eptree="close"]')){ev.preventDefault();close()}},true);
-  window.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&document.getElementById("epTree")){ev.preventDefault();ev.stopPropagation();close()}},true);
-  window.addEventListener("message",function(ev){var o=document.getElementById("epTree"),f=o&&o.querySelector("iframe"),d=ev.data;if(!f||ev.source!==f.contentWindow||!d||typeof d!=="object")return;
-    if(d.type==="ep-tree-close")close();else if(d.type==="ep-tree-go"&&typeof d.route==="string"&&/^[a-z0-9-]+$/.test(d.route)){close();try{window.epGo(d.route)}catch(e){}}});
-  window.epTreeOpen=open;window.epTreeClose=close;
-  ensureBtn();setTimeout(ensureBtn,700);setTimeout(ensureBtn,2500);if(location.hash==="#tree")setTimeout(open,600)})();
+    var b=document.createElement("button");b.type="button";b.id="epTreeBtn";b.className="pd-btn pd-cmp";b.title="Change tree: what changed this week, day by day, with screenshots (opens as a separate page)";b.setAttribute("aria-label","Change tree");b.innerHTML=IC+"Change tree";ab.parentNode.insertBefore(b,ab)}
+  function open(){try{location.href=URLT}catch(e){}}
+  document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest("#epTreeBtn")){ev.preventDefault();ev.stopPropagation();open()}},true);
+  window.epTreeOpen=open;
+  ensureBtn();setTimeout(ensureBtn,700);setTimeout(ensureBtn,2500);if(location.hash==="#tree")open()})();
 
 
 /* ===== 18.12 cleanup, stage 1: the settle pass. Steps run in the order they were registered, twice (a later step can prepare what an
@@ -4336,7 +4337,15 @@ var EP_MO=null,EP_TR=0;
 function epSettle(tr){if(EP_BUSY)return;EP_BUSY=1;var __t=performance.now();window.__epN=(window.__epN||0)+1;try{for(var p=0;p<(tr==="trail"?1:2);p++)for(var i=0;i<EPS.length;i++){try{EPS[i]()}catch(e){}}}finally{EP_BUSY=0;try{if(EP_MO)EP_MO.takeRecords()}catch(e){}window.__epT=(window.__epT||0)+(performance.now()-__t)}
   if(tr!=="trail"){clearTimeout(EP_TR);EP_TR=setTimeout(function(){epSettle("trail")},140)}}
 var showSettle=show;show=function(){var r=showSettle.apply(this,arguments);epSettle();return r};
-(function(){var q=0,n=0,t0=0;try{(EP_MO=new MutationObserver(function(){if(q||EP_BUSY)return;var now=Date.now();if(now-t0>400){t0=now;n=0}if(++n>12)return;q=1;Promise.resolve().then(function(){q=0;epSettle()})})).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+/* 23.12: changes that cannot need a settle are skipped — the parser adding the next <script> or text to <body> while the page loads
+   (each of them used to cost a full pass), and anything inside the designer panel and the prototype's own tools */
+function epMoReal(recs){try{for(var i=0;i<recs.length;i++){var r=recs[i],t=r.target;if(!t||t.nodeType!==1)continue;var tn=t.nodeName;if(tn==="SCRIPT"||tn==="STYLE"||tn==="HEAD")continue;
+    if(t.closest&&t.closest("#pd,.pd,#epPreName,#epVer,#epNewVer,#epStale"))continue;
+    var ns=[].slice.call(r.addedNodes).concat([].slice.call(r.removedNodes)),real=false;
+    for(var j=0;j<ns.length;j++){var x=ns[j];if(x.nodeType===1){var xn=x.nodeName;if(xn==="SCRIPT"||xn==="STYLE"||xn==="LINK")continue;if(x.id==="pd"||x.id==="epVer"||x.id==="epNewVer")continue;real=true;break}
+      if(x.nodeType===3&&t!==document.body&&/\S/.test(x.nodeValue||"")){real=true;break}}
+    if(real)return true}}catch(e){return true}return false}
+(function(){var q=0,n=0,t0=0;try{(EP_MO=new MutationObserver(function(recs){if(q||EP_BUSY)return;if(!epMoReal(recs))return;var now=Date.now();if(now-t0>400){t0=now;n=0}if(++n>12)return;q=1;Promise.resolve().then(function(){q=0;epSettle()})})).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 epSettle();addEventListener("load",function(){epSettle()},{once:true});
 
 /* 18.12 cleanup, stage 1: the timeline is rendered in its chart look from the start (the class used to be added after the render,
