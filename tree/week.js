@@ -259,7 +259,7 @@ window.WEEK = {
    "base": "01d04da4bac8d29e",
    "d1": "3a542f79fb624a37",
    "d2": "a64842019d489d76",
-   "d3": "30ddb69e7523a60c"
+   "d3": "149caf3fc9d539fe"
   },
   "add-hub": {
    "base": "de04ceffbab9dd7d",
@@ -364,7 +364,7 @@ window.WEEK = {
    "d3": "57d775b8a17c8483"
   },
   "gw-dlg": {
-   "d3": "414c6a3fe12f3754"
+   "d3": "df83968a5c0af4a3"
   },
   "header-menu": {
    "base": "6f83875a61cc5202",
@@ -391,7 +391,7 @@ window.WEEK = {
    "base": "02a5d71e5a2f9b8e",
    "d1": "7d4fd7ac8606f198",
    "d2": "d5b8a57f3f8a2f86",
-   "d3": "9109694920b7e120"
+   "d3": "07be11d2c7f7bf3d"
   },
   "prof-add": {
    "base": "c4327e8fe99e7465",
@@ -588,9 +588,9 @@ window.WEEK = {
   {
    "key": "d3",
    "date": "2026-12-23",
-   "commit": "f2e0a78",
-   "blob": "c83b291177d7",
-   "commits": 42,
+   "commit": "292e28a",
+   "blob": "828fb806b896",
+   "commits": 44,
    "subjects": [
     "Facts strip: Owner instead of Customer; system events in green",
     "Review 23.12: alarm details (type first, status pill, entity pill link), unread dot, Organization under the tables, credentials dialog from the list, banner graphic, wizard tweaks, profile info",
@@ -633,7 +633,9 @@ window.WEEK = {
     "Newer-version check: the page asks for version.json and offers a reload only when a newer build is published; Protocol label aligned",
     "Device picture in the banner: smaller and shifted left",
     "Device picture in the banner a little bigger",
-    "Change tree opens as a separate page; deep links for new screens and a done signal; fewer settle passes at load; report tools"
+    "Change tree opens as a separate page; deep links for new screens and a done signal; fewer settle passes at load; report tools",
+    "Change tree: week of 21.12 with a day switch (Mon 21, Tue 22, Wed 23)",
+    "Review: pin hint in a rounded outlined plate; device picture bigger with a pale tile and dark core; A/B Illustrations with a lines-and-dots variant"
    ]
   },
   {

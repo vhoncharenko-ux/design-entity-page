@@ -159,7 +159,7 @@ window.PLAN = {
               note: "Діалог вимкнення gateway перелічує наслідки. Частина з них — припущення.",
               changes: ["У коді платформи видно лише, що gateway API перестає працювати для цього девайса.", "Чи лишаються дочірні девайси та зв’язки — спитати в tech team."] },
             { id: "dec-ab", label: "Перемикачі дизайнера цього тижня", kind: "decision", prio: "next", src: "decision",
-              note: "За тиждень додано перемикачі Messages, Groups place, Groups reveal, Section dividers, Logic rows, Table keys, Groups panel, Selection bar, Skeleton. Типові значення погоджено 23.12.",
+              note: "За тиждень додано перемикачі Messages, Groups place, Groups reveal, Section dividers, Logic rows, Table keys, Groups panel, Selection bar, Skeleton, Illustrations. Типові значення погоджено 23.12.",
               changes: ["Вирішити, які невибрані варіанти прибрати з прототипу.", "Після цього прибрати їхній код."] },
             { id: "dec-brand", label: "Кольори бренду в ілюстраціях", kind: "decision", prio: "later", src: "decision",
               note: "Зелений і бежевий в ілюстраціях підібрано на око. Потрібні точні кольори бренду." },
