@@ -7369,3 +7369,5 @@ html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore:hover:not(#_):not(#
 html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore .mat-icon:not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:#00695c!important;transition:transform .15s}
 html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore.open .mat-icon:not(#_):not(#_){transform:rotate(180deg)}
 html body .tb-root.ep-grptop :is(#egDrawer,#epPage) .ep-body>.ep-gmore:not(#_){order:1}
+/* 23.12 (21): Overview section titles (Alarms, Telemetry, Attributes …) carry no icon either */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subic:not(#_):not(#_):not(#_):not(#_){display:none!important}
