@@ -16,7 +16,7 @@
   --paper:#0f1012; --sheet:#17181b; --raise:#202226; --ink:#f3f4f6; --ink-2:#9b9fa8; --line:#2a2c32;
   --new:#5fd38d; --new-edge:#2b6747; --new-soft:#16301f;
   --was:#8090ff; --was-edge:#3b4590; --was-soft:#1e244d;
-  --new-dim:color-mix(in srgb,var(--new) 10%,var(--same)); --was-dim:color-mix(in srgb,var(--was) 10%,var(--same)); --new-dim-t:var(--new-dim); --was-dim-t:var(--was-dim); --new-dim-edge:color-mix(in srgb,var(--new) 10%,var(--same-edge)); --was-dim-edge:color-mix(in srgb,var(--was) 10%,var(--same-edge)); --new-hot-edge:#3f9a68; --was-hot-edge:#5a67d0;   /* dim = changed earlier this week, not on the selected day: neutral grey with 10% of the colour */
+  --new-dim:#2b5443; --was-dim:#3b4274; --new-hot-edge:#3f9a68; --was-hot-edge:#5a67d0;   /* legend and panel dots for "earlier this week"; in the tree everything that is not the selected day is drawn at 10% */
   --same:#6d727c; --same-edge:#34373e;
   --gone:#f26d6d; --gone-edge:#7a3434; --gone-soft:#3a1f21;
   --plan:#8d919a; --plan-2:#575b64; --plan-edge:#3f424a;
@@ -76,9 +76,15 @@ body.noplan .legend .planitem{display:none}
 .edge.was{stroke:var(--same-edge)}
 .edge.was.changed{stroke:var(--was-edge)}
 .edge.new{stroke:var(--new-edge)}
-.edge.was.changed:not(.hot){stroke:var(--was-dim-edge)}
-.edge.new:not(.hot){stroke:var(--new-dim-edge)}
-#tree .node.changed:not(.hot) .cnt,#tree .node.changed:not(.hot) .cntt,#tree .node.new:not(.hot) .cnt,#tree .node.new:not(.hot) .cntt{opacity:.55}
+/* only the selected day stands out: every other node and branch (changed earlier this week, unchanged, planned) keeps its colour at 10%.
+   Pointing at a node, focusing it or opening it brings it back, so the rest of the tree can still be read. */
+.edge:not(.hot){opacity:.1}
+.edge.was:not(.hot),.edge.plan{stroke:var(--ink)}
+.edge.was.changed:not(.hot){stroke:var(--was)}
+.edge.new:not(.hot){stroke:var(--new)}
+.edge.gone:not(.hot){stroke:var(--gone)}
+#tree .node:not(.hot){opacity:.1;transition:opacity .12s}
+#tree .node:not(.hot):hover,#tree .node:not(.hot):focus-visible,#tree .node:not(.hot).on{opacity:.9}
 .edge.was.changed.hot{stroke:var(--was-hot-edge)}
 .edge.new.hot{stroke:var(--new-hot-edge)}
 .edge.gone{stroke:var(--gone-edge)}
@@ -86,8 +92,8 @@ body.noplan .legend .planitem{display:none}
 .node{cursor:pointer}
 .node .glyph{stroke-width:2}
 .node.was .glyph{fill:var(--paper);stroke:var(--same)}
-.node.was.changed .glyph{fill:var(--was-dim);stroke:var(--was-dim)}
-.node.new .glyph{fill:var(--new-dim);stroke:var(--new-dim)}
+.node.was.changed .glyph{fill:var(--was);stroke:var(--was)}
+.node.new .glyph{fill:var(--new);stroke:var(--new)}
 .node.was.changed.hot .glyph{fill:var(--was);stroke:var(--was)}
 .node.new.hot .glyph{fill:var(--new);stroke:var(--new)}
 .node .halo{fill:none;stroke-width:1.5;opacity:.45}
@@ -106,8 +112,8 @@ body.noplan .legend .planitem{display:none}
 #tree .lbl.branch{font-family:var(--font-display);font-size:13.5px;font-weight:600}
 #tree .node.gone .lbl{fill:var(--gone)}
 #tree .node.plan.later .lbl{fill:var(--ink-2)}
-#tree .node.was.changed:not(.hot) .lbl{fill:var(--was-dim-t)}
-#tree .node.new:not(.hot) .lbl{fill:var(--new-dim-t)}
+#tree .node.was.changed:not(.hot) .lbl{fill:var(--was)}
+#tree .node.new:not(.hot) .lbl{fill:var(--new)}
 #tree .node.changed:hover .lbl,#tree .node.changed:focus-visible .lbl,#tree .node.changed.on .lbl{fill:var(--was)}
 #tree .node.new:hover .lbl,#tree .node.new:focus-visible .lbl,#tree .node.new.on .lbl{fill:var(--new)}
 .node:focus{outline:none}
@@ -160,8 +166,8 @@ body.open #drawer{display:flex} body.open #scrim{display:block}
 .badge{font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .badge.was{background:var(--was-soft);color:var(--was);border-color:transparent}
 .badge.new{background:var(--new-soft);color:var(--new);border-color:transparent}
-.badge.wasc{background:var(--was-soft);color:var(--was-dim-t);border-color:transparent}
-.badge.newc{background:var(--new-soft);color:var(--new-dim-t);border-color:transparent}
+.badge.wasc{background:var(--was-soft);color:#7b85c4;border-color:transparent}
+.badge.newc{background:var(--new-soft);color:#63a182;border-color:transparent}
 .badge.gone{background:var(--gone-soft);color:var(--gone);border-color:transparent}
 .badge.plan{border-style:dashed;border-color:var(--ink-2)}
 .verify{font-size:13px;color:var(--ink-2);border-left:2px dashed var(--same);padding-left:10px}
