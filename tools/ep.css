@@ -6956,3 +6956,30 @@ html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer .eg-tdframe.ep-
 html body .tb-root .eph-rflow.eph-rtflow>:is(.eph-rarr,.eph-rself):not(#_):not(#_){display:none!important}
 html body .tb-root .eph-rflow.eph-rtflow:not(#_):not(#_){gap:16px!important;background:transparent!important}
 html body .tb-root .eph-rflow.eph-rtflow>.eph-rtbl:not(#_){min-height:0!important;flex:none!important}
+/* alarms (23.12, 5): the not acknowledged rows stand out — bolder name on a light tint; acknowledged ones are plain with the double check */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alackrow:not(:hover):not(.ep-tdchk):not(#_):not(#_):not(#_){background:transparent!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alunrow:not(:hover):not(.ep-tdchk):not(#_):not(#_):not(#_){background:rgba(3,54,51,.045)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alun:not(#_):not(#_):not(#_):not(#_):not(#_){font-weight:700!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alack:not(#_):not(#_):not(#_):not(#_):not(#_){font-weight:400!important}
+/* groups rail: the current row has no stroke */
+html body .tb-root.tb-root.tb-root.tb-root.ep-gnai:not(.ep-gtc) nav#epGrpNav.ep-grpnav.ep-tree a.ep-gitem.ep-titem.active:not(#_):not(#_):not(#_){box-shadow:none!important;border:0!important}
+/* alarm details (23.12, 5): icon plate as the device's (40px); equal paddings in the header; taller window; input split off; actions in the fields column */
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-head:not(#_):not(#_):not(#_):not(#_):not(#_){min-height:72px!important;padding:16px 12px 16px 16px!important}
+.ep-dlg.ep-dlg-ald .ep-aldh-ic:not(#_):not(#_){width:40px;height:40px;border-radius:10px;margin-right:12px}
+.ep-dlg.ep-dlg-ald .ep-aldh-ic .mat-icon:not(#_):not(#_){font-size:24px!important;width:24px!important;height:24px!important;line-height:24px!important}
+html body .ep-dlg.ep-dlg-ald .ep-dlg-body:not(#_):not(#_):not(#_){min-height:520px!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald2:not(#_){display:flex!important;flex-direction:column}
+.ep-dlg.ep-dlg-ald .ep-ald-acts{margin-top:auto;display:flex;align-items:center;gap:8px;padding:16px 24px}
+html body .ep-dlg.ep-dlg-ald .ep-ald-acts>button:not(#_):not(#_):not(#_):not(#_){order:0!important;margin:0!important;height:32px!important;padding:0 16px!important;border-radius:6px!important;font:500 14px/20px Roboto,sans-serif!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald-acts>button[data-dlg="aldack"]:not(#_):not(#_):not(#_):not(#_){background:#033633!important;border:1px solid #033633!important;order:-1!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald-acts>button[data-dlg="aldack"]:not(#_):not(#_):not(#_):not(#_),html body .ep-dlg.ep-dlg-ald .ep-ald-acts>button[data-dlg="aldack"]:not(#_):not(#_):not(#_):not(#_) *{color:#fff!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald-acts>button[data-dlg="aldclr"]:not(#_):not(#_):not(#_):not(#_){background:#fff!important;border:1px solid rgba(0,0,0,.1)!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald-acts>button[data-dlg="aldclr"]:not(#_):not(#_):not(#_):not(#_),html body .ep-dlg.ep-dlg-ald .ep-ald-acts>button[data-dlg="aldclr"]:not(#_):not(#_):not(#_):not(#_) *{color:rgba(0,0,0,.76)!important}
+html body .ep-dlg.ep-dlg-ald .ep-alc .ep-alc-add:not(#_):not(#_){border-top:1px solid rgba(0,0,0,.12)!important;background:#f5f6f7!important;padding-top:12px!important;margin-top:0!important;position:relative;z-index:1}
+/* double check of an acknowledged alarm: grey, not green */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alack:not(#_):not(#_):not(#_):not(#_):not(#_)::after{color:rgba(0,0,0,.38)!important}
+/* alarm details: "active" is a red bell after the name (as the state dot of a device); Acknowledge and Clear are two separate actions — apart */
+html body .ep-dlg.ep-dlg-ald .ep-aldh-t>h2:not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;align-items:center;gap:8px}
+.ep-dlg.ep-dlg-ald .ep-aldh-bell{display:inline-flex;flex:none}
+.ep-dlg.ep-dlg-ald .ep-aldh-bell .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:#D12730!important}
+html body .ep-dlg.ep-dlg-ald .ep-ald-acts>button[data-dlg="aldclr"]:not(#_):not(#_):not(#_):not(#_):not(#_){margin-left:auto!important}

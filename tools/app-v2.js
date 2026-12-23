@@ -5676,11 +5676,11 @@ epStep(sdivApply);sdivApply();
    the condition as a mono chip, severity chip. Switch "Logic rows" in the designer panel. The cells stay in place (code reads them by index). */
 if(!S.lrow){S.lrow="list"}
 pdAdd("lrow","Logic rows","Calculated fields and Alarm rules: a table, or list rows with what each one does",[["list","List"],["table","Table"]]);
-var CFDESC={"Comfort index":"Calculate comfortIndex from temperature and humidity","Battery level percent":"Calculate batteryLevelPercent from voltage","Dew point":"Calculate dewPoint from temperature and humidity","Hourly average temperature":"Hourly AVG of temperature as temperatureHourlyAvg","Site zone presence":"Check the position against the zone group Sites","Room air quality to asset":"Propagate co2 and tvoc to the parent asset","TVOC index":"Calculate tvoc from rawVoc","Maintenance due date":"Calculate maintenanceDue from lastServiceDate"};
+var CFDESC={"Comfort index":"temperature - 0.55 * (1 - humidity / 100) * (temperature - 14.5)","Battery level percent":"(voltage - 3.0) / (4.2 - 3.0) * 100","Dew point":"return {dewPoint: temperature - (100 - humidity) / 5};","TVOC index":"rawVoc / 10","Maintenance due date":"return {maintenanceDue: lastServiceDate + 180 * 86400000};"};
 function logicRows(){try{var on=S.lrow!=="table";$$("#egDrawer .eg-tdframe, #epPage .eph-ovtf").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),sig=ths.join("|");if(fr.classList.contains("eph-ovtf")){var ov=/^Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig);if(ov&&fr.classList.contains("ep-lrov")!==on)fr.classList.toggle("ep-lrov",on);return}var cf=/Created time\|Name\|Type/.test(sig),ar=/Alarm type\|Severities\|Clear condition/.test(sig),al=/Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig)&&!!fr.querySelector("tbody td.eg-tdcb");if(!cf&&!ar&&!al)return;
   var cls=cf?"ep-lr-cf":ar?"ep-lr-ar":"ep-lr-al";if(al){if(fr.classList.contains("ep-lrows")!==on){fr.classList.toggle("ep-lrows",on);fr.classList.toggle(cls,on)}return}if(fr.classList.contains("ep-lrows")!==on){fr.classList.toggle("ep-lrows",on);fr.classList.toggle(cls,on)}if(!on)return;var r=rec()||{},rules={};try{(AL_RULES[r.kind]||[]).forEach(function(x){rules[x[0]]=x[2]})}catch(e){}
   [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){if(tr.dataset.lr||tr.children.length<4)return;tr.dataset.lr="1";
-    if(cf){var n=tr.children[ths.indexOf("Name")],ty=tr.children[ths.indexOf("Type")],nm=n.textContent.trim().replace(/_\d+$/,""),t=ty.textContent.trim();ty.innerHTML=(CFDESC[nm]?'<span class="ep-lr-d">'+q(CFDESC[nm])+'</span>':'')+'<span class="ep-lr-ty">'+q(t)+'</span>'}
+    if(cf){var n=tr.children[ths.indexOf("Name")],ty=tr.children[ths.indexOf("Type")],nm=n.textContent.trim().replace(/_\d+$/,""),t=ty.textContent.trim();ty.innerHTML=(CFDESC[nm]&&/^(Simple|Script)$/.test(t)?'<code class="ep-lr-cond" title="Expression">'+q(CFDESC[nm])+'</code>':'')+'<span class="ep-lr-ty">'+q(t)+'</span>'}
     else{var a=tr.children[ths.indexOf("Alarm type")],sv=tr.children[ths.indexOf("Severities")],cl=tr.children[ths.indexOf("Clear condition")],c=rules[a.textContent.trim()];if(c)sv.insertAdjacentHTML("afterbegin",'<code class="ep-lr-cond">'+q(c)+'</code>');var ct=cl.textContent.trim();if(ct&&!cl.querySelector(".ep-lr-cl"))cl.innerHTML='<span class="ep-lr-cl">Clears when: '+q(ct)+'</span>'}})})}catch(e){}}
 epStep(logicRows);
 /* Last update time in the key tables: the same quiet style as the created time in the Logic lists */
@@ -5753,7 +5753,7 @@ epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.appl
 var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
 
 /* alarm details: the status is a status pill (active = red wash, cleared = grey) */
-function aldSt(t){var a=/^Active/.test(t),u=/Unacknowledged/.test(t),ck=mi("check");return '<span class="ep-ald-st '+(a?"act":"ok")+'">'+(a?"":ck)+(a?"Active":"Cleared")+'</span><span class="ep-ald-st '+(u?"una":"ok")+'">'+(u?"":ck)+(u?"Unacknowledged":"Acknowledged")+'</span>'}
+function aldSt(t){var a=/^Active/.test(t),u=/Unacknowledged/.test(t),ck=mi("check");return (a?'<span data-aldact hidden></span>':'<span class="ep-ald-st ok">'+ck+'Cleared</span>')+'<span class="ep-ald-st '+(u?"una":"ok")+'">'+(u?"":ck)+(u?"Unacknowledged":"Acknowledged")+'</span>'}
 /* 23.12: choosing a device profile (inline edit) shows a short line about the picked profile — transport, whether it is the default, its description.
    Beyond the platform (there the select shows only names). */
 function profInfoTxt(n){try{var p=awProfList().filter(function(r){return r.n===n})[0];if(!p)return "";var a=[];if(p.tt)a.push("Transport: "+(p.tt==="DEFAULT"?"Default (MQTT, HTTP, CoAP)":p.tt));if(p.def)a.push("Default profile");if(p.desc)a.push(p.desc);return a.join(" \u00b7 ")}catch(e){return ""}}
@@ -5763,7 +5763,7 @@ epStep(profInfo);document.addEventListener("change",function(ev){if(ev.target&&e
 /* 23.12: an alarm that is not acknowledged has a blue "unread" dot after its type (Alarms tab and Overview) */
 function alUnack(){try{$$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table, .eph-ovtf table").forEach(function(tb){var ths=[].map.call(tb.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ti=ths.indexOf("Type"),si=ths.indexOf("Status");if(ti<0||si<0||ths.indexOf("Severity")<0)return;
   [].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var t=tr.children[ti],s=tr.children[si];if(!t||!s)return;/* 23.12 (4): the unread dot is on hold; an active alarm has a red bell before its name and a red name */
-    if(t.classList.contains("ep-unack")){t.classList.remove("ep-unack");t.removeAttribute("title")}var ac=/Active/.test(s.textContent);if(t.classList.contains("ep-alact")!==ac)t.classList.toggle("ep-alact",ac);var ak=/(^|\s)Acknowledged/.test(s.textContent);if(t.classList.contains("ep-alack")!==ak)t.classList.toggle("ep-alack",ak);if(tr.classList.contains("ep-alackrow")!==ak)tr.classList.toggle("ep-alackrow",ak)})})}catch(e){}}
+    if(t.classList.contains("ep-unack")){t.classList.remove("ep-unack");t.removeAttribute("title")}var ac=/Active/.test(s.textContent);if(t.classList.contains("ep-alact")!==ac)t.classList.toggle("ep-alact",ac);var ak=/(^|\s)Acknowledged/.test(s.textContent);if(t.classList.contains("ep-alack")!==ak)t.classList.toggle("ep-alack",ak);if(tr.classList.contains("ep-alackrow")!==ak)tr.classList.toggle("ep-alackrow",ak);var un2=/Unacknowledged/.test(s.textContent);if(tr.classList.contains("ep-alunrow")!==un2)tr.classList.toggle("ep-alunrow",un2);if(t.classList.contains("ep-alun")!==un2)t.classList.toggle("ep-alun",un2)})})}catch(e){}}
 epStep(alUnack);
 /* 23.12: Add new device banner — a sharper, more technical picture in the platform's colours (dark teal #033633, teal #00695c, mint #8fe3d3, alarm red #D12730) */
 XDEVSVG=(function(){var D="#033633",T="#00695c",M="#8fe3d3",pins="",i;
@@ -5808,7 +5808,7 @@ function ovAlOpen(h){try{if(!h)return h;var b=document.createElement("div");b.in
 /* alarm details header as an entity header: icon plate, the alarm type as the name, "Alarm" under it; the Type row is not repeated */
 function aldHead(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d||d.querySelector(".ep-aldh-ic"))return;var h=d.querySelector(":scope>.ep-dlg-head"),t=h&&h.querySelector("h2");if(!t)return;
   var row=[].filter.call(d.querySelectorAll(".ep-ald2>.ep-ald-r"),function(r){var k=r.querySelector(".k");return k&&k.textContent.trim()==="Type"})[0];if(!row)return;var ty=row.querySelector(".v").textContent.trim();row.remove();
-  t.textContent=ty;t.insertAdjacentHTML("beforebegin",'<span class="ep-aldh-ic">'+mi("notification_important")+'</span>');var w=document.createElement("div");w.className="ep-aldh-t";t.parentNode.insertBefore(w,t);w.appendChild(t);w.insertAdjacentHTML("beforeend",'<span class="s">Alarm</span>');d.setAttribute("aria-label","Alarm details: "+ty)}catch(e){}}
+  t.textContent=ty;if(d.querySelector("[data-aldact]"))t.insertAdjacentHTML("beforeend",'<span class="ep-aldh-bell" title="Active" role="img" aria-label="Active">'+mi("notifications_active")+'</span>');t.insertAdjacentHTML("beforebegin",'<span class="ep-aldh-ic">'+mi("notification_important")+'</span>');var w=document.createElement("div");w.className="ep-aldh-t";t.parentNode.insertBefore(w,t);w.appendChild(t);w.insertAdjacentHTML("beforeend",'<span class="s">Alarm</span>');d.setAttribute("aria-label","Alarm details: "+ty)}catch(e){}}
 epStep(aldHead);var dlgOpenAH=dlgOpen;dlgOpen=function(){var r=dlgOpenAH.apply(this,arguments);aldHead();return r};
 
 /* Check connectivity: a step's description is a description (it shared the class of the group titles); "instructions" reads as the link it is on the platform */
@@ -5834,3 +5834,11 @@ function alBan(){try{["#egDrawer","#epPage"].forEach(function(sc){var root=docum
   if(!old||old.parentNode!==bt){if(old)old.remove();old=document.createElement("div");old.className="eph-cban eph-cban-al";old.setAttribute("role","status");bt.appendChild(old)}
   if(old.getAttribute("data-h")!==h){old.setAttribute("data-h",h);old.innerHTML=h}})}catch(e){}}
 epStep(alBan);
+
+/* demo data: an offline device has its "Device inactive" alarm active for 3 days — the strip, the tab badge and the table read the same list */
+var alarmsOf24D=alarmsOf24;alarmsOf24=function(r){var a=alarmsOf24D(r);try{if(S.ent==="device"&&r&&scnOf(r)===5&&!a.some(function(x){return x.n==="Device inactive"&&x.b==null})){a=a.slice();a.push({n:"Device inactive",sev:"warning",a:1-4260/1440,b:null})}}catch(e){}return a};
+/* alarm details: Acknowledge / Clear sit at the bottom of the fields column; the footer is not shown */
+function aldActs(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)return;var f=d.querySelector(":scope>.ep-dlg-foot"),col=d.querySelector(".ep-ald2");if(!f||!col)return;var bs=[].filter.call(f.querySelectorAll("button"),function(b){return /^(aldack|aldclr)$/.test(b.getAttribute("data-dlg")||"")});
+  var box=col.querySelector(":scope>.ep-ald-acts");if(bs.length){if(!box){box=document.createElement("div");box.className="ep-ald-acts";col.appendChild(box)}bs.forEach(function(b){box.appendChild(b)})}
+  if(!d.classList.contains("ep-ald-nofoot"))d.classList.add("ep-ald-nofoot")}catch(e){}}
+epStep(aldActs);var dlgOpenAA=dlgOpen;dlgOpen=function(){var r=dlgOpenAA.apply(this,arguments);aldActs();return r};
