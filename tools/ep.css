@@ -6812,3 +6812,5 @@ html body .ep-dlg.ep-dlg-conn .k-seg.ep-pcards>button:only-child>b:not(#_):not(#
 html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards:not(#_):not(#_){grid-template-columns:200px minmax(0,1fr)!important;column-gap:16px!important;row-gap:0!important;align-items:start!important}
 html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards>.l:not(#_){padding-top:12px}
 html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard.ep-ocard:not(#_){grid-template-columns:24px 108px minmax(0,1fr) 20px!important}
+/* alarm details › Activity: system events in green (teal wash, teal text) */
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-t:not(#_):not(#_):not(#_):not(#_){background:#e0f2f1!important;color:#00695c!important}

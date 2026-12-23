@@ -4660,7 +4660,7 @@ epStep(hsubEmpty);
 function factsC(){try{if(S.ent!=="device")return;var r=rec();if(!r)return;$$(".eph-facts.eph-fhealth").forEach(function(box){if(box.classList.contains("eph-fc"))return;box.classList.add("eph-fc");
   [].slice.call(box.querySelectorAll(":scope>.eph-fact")).forEach(function(f){var k=f.querySelector(".k");if(k&&k.textContent.trim()==="State")f.remove()});
   var fact=function(k,v,dim){return '<span class="eph-fact"><span class="k">'+k+'</span><span class="eph-fchip'+(dim?' eph-fhd':'')+'">'+v+'</span></span>'},g=(r.gr||[]);
-  box.insertAdjacentHTML("beforeend",fact("Customer",r.cust?q(r.cust):"—",!r.cust)+fact("Groups",g.length?g.map(q).join(", "):"—",!g.length))})}catch(e){}}
+  box.insertAdjacentHTML("beforeend",fact("Owner",r.cust?q(r.cust):"Tenant",false)+fact("Groups",g.length?g.map(q).join(", "):"—",!g.length))})}catch(e){}}
 epStep(factsC);
 
 /* Alarms tab: the number of active alarms */
