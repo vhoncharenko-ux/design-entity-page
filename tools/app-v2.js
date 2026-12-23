@@ -6043,3 +6043,17 @@ function nwRelease(){try{var d=GD.nw;if(!d||d.__rel||!document.querySelector(".e
     try{if(typeof SELM!=="undefined")SELM=null}catch(e){}fr.classList.remove("ep-selm");var bar=fr.querySelector(".ep-tdselbar");if(bar)bar.classList.remove("ep-selm-act");try{tdSel(fr)}catch(e){}});
   try{selSync()}catch(e){}selIsland()}catch(e){}}
 epStep(nwRelease);
+
+
+/* ===== 23.12 review (16): A/B "Groups place" — the collapsed groups (Organization, Processing, Firmware & software) right under Details
+   instead of at the bottom of Overview; Organization goes first there. */
+if(!S.grposDef){S.grpos="top";S.grposDef=1;try{save()}catch(e){}}
+pdAdd("grpos","Groups place","Organization / Processing / Firmware groups: right under Details, or at the bottom of Overview",[["top","Under Details"],["bottom","Bottom"]]);
+function grpPlace(){try{var rt=document.querySelector(".tb-root"),top=S.grpos==="top";if(rt&&rt.classList.contains("ep-grptop")!==top)rt.classList.toggle("ep-grptop",top);
+  $$("#egDrawer .eph-dsecs2>.epd-sec, #epPage .eph-dsecs2>.epd-sec").forEach(function(box){var txt=function(h){return ((h.querySelector("span")||h).textContent||"").trim()},folds=[].filter.call(box.children,function(x){return x.classList.contains("eph-dsub")});
+    var org=folds.filter(function(f){return /^Organization/.test(txt(f))})[0],pr=folds.filter(function(f){return /^Processing/.test(txt(f))})[0],fw=folds.filter(function(f){return /^Firmware/.test(txt(f))})[0];if(!org||!pr)return;
+    var grp=[org],n=org.nextElementSibling;while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){grp.push(n);n=n.nextElementSibling}
+    var orgFirst=folds.indexOf(org)<folds.indexOf(pr);
+    if(top&&!orgFirst)grp.forEach(function(x){box.insertBefore(x,pr)});
+    else if(!top&&orgFirst)grp.forEach(function(x){if(fw)box.insertBefore(x,fw);else box.appendChild(x)})})}catch(e){}}
+epStep(grpPlace);

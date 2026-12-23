@@ -7313,3 +7313,13 @@ html body .ep-dlg.ep-dlg-confirm .ep-dlg-head h2:not(#_){font-size:20px!importan
 html body .ep-dlg.ep-dlg-confirm .ep-dlg-head:not(#_):not(#_){min-height:56px!important;padding-top:8px!important;padding-bottom:8px!important;align-items:center!important}
 html body .ep-dlg.ep-dlg-gwx .ep-dlg-body:not(#_):not(#_){padding-top:0!important}
 html body .ep-dlg.ep-dlg-gwx .ep-dlg-body>.ep-xban.ep-xban-gw:not(#_):not(#_):not(#_){margin-top:0!important}
+/* ===== 23.12 review (16) ===== */
+/* groups right under Details (A/B Groups place) */
+html body .tb-root.ep-grptop :is(#egDrawer,#epPage) .ep-body>.eph-dsecs2:not(#_){order:1}
+html body .tb-root.ep-grptop :is(#egDrawer,#epPage) .ep-body>.eph-pinwrap:not(#_){order:2}
+/* a little less air between the collapsed groups */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2 .eph-dsub.ep-fold:not(#_):not(#_):not(#_):not(#_){margin-top:0!important;padding-top:2px!important}
+/* Overview messages: no coloured plate, the text itself carries the (dark) colour */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban:not(#_):not(#_):not(#_){background:#fff!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph-cban-t>b:not(#_):not(#_),html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban .eph-cban-ic .mat-icon:not(#_):not(#_){color:#8c1d18!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban.eph-cban-rl .eph-cban-t>b:not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-cban.eph-cban-rl .eph-cban-ic .mat-icon:not(#_):not(#_):not(#_){color:#7a4b00!important}
