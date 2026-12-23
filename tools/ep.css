@@ -7337,3 +7337,15 @@ html body .ep-dlg.ep-dlg-reladd .ep-relhead:not(#_),html body .ep-dlg.ep-dlg-rel
 html body .ep-dlg.ep-dlg-reladd .ep-relrow .rb{box-sizing:border-box;width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.54);display:inline-block;position:relative}
 html body .ep-dlg.ep-dlg-reladd .ep-relrow.sel .rb{border-color:#033633}
 html body .ep-dlg.ep-dlg-reladd .ep-relrow.sel .rb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#033633}
+
+/* ===== 23.12 review (18) ===== */
+/* collapsed groups: lower rows */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2 .eph-dsub.ep-fold:not(#_):not(#_):not(#_):not(#_):not(#_){min-height:40px!important;height:40px!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;box-sizing:border-box!important}
+/* full page Overview: key chips as in the side panel; every card starts its title at the same distance; even gaps between cards */
+html body .tb-root #epPage .eg-tdtbl td>.ep-kc{display:inline-block;max-width:calc(100% - 28px);padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.06);font:400 13px/20px "Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:rgba(0,0,0,.87);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+html body .tb-root #epPage .eg-tdtbl td>.ep-kfx{display:inline-block;margin-left:8px;vertical-align:middle;cursor:help;border-radius:4px;outline-offset:2px}
+html body .tb-root #epPage .eg-tdtbl td>.ep-kfx::before{content:"fx";font:italic 400 14px/20px Georgia,"Times New Roman",serif;color:#00695c}
+html body .tb-root #epPage .eg-tdtbl td>.ep-kfx:focus-visible{outline:2px solid #00897b}
+html body .tb-root.tb-root #epPage .eph-ovt .eph-ovts>.eph-ovth:not(#_):not(#_):not(#_):not(#_){padding-top:12px!important;padding-bottom:8px!important}
+html body .tb-root #epPage .eph-main>.eph-dvw:not(#_):not(#_){margin-bottom:8px!important}
+html body .tb-root #epPage .eph-main>.eph-ov:not(#_):not(#_){margin-top:0!important}

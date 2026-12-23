@@ -5854,8 +5854,8 @@ window.addEventListener("click",function(){setTimeout(menuDanger,0);setTimeout(m
 
 /* 23.12: Overview › Alarms lists only the alarms that still need attention — active or not acknowledged (at most 5) */
 function ovAlOpen(h){try{if(!h)return h;var b=document.createElement("div");b.innerHTML=h;var ths=[].map.call(b.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),si=ths.indexOf("Status");if(si<0)return h;var n=0;
-  [].slice.call(b.querySelectorAll("tbody tr")).forEach(function(tr){var c=tr.children[si],t=c?c.textContent:"";if(!/Active|Unacknowledged/.test(t)||n>=5){tr.remove();return}n++});
-  if(!n){var tb=b.querySelector("tbody");if(tb)tb.innerHTML='<tr class="ep-ovnone"><td colspan="'+ths.length+'">No active or unacknowledged alarms</td></tr>'}return b.innerHTML}catch(e){return h}}
+  [].slice.call(b.querySelectorAll("tbody tr")).forEach(function(tr){var c=tr.children[si],t=c?c.textContent:"";if(!/^\s*Active/.test(t)||n>=5){tr.remove();return}n++});
+  if(!n){var tb=b.querySelector("tbody");if(tb)tb.innerHTML='<tr class="ep-ovnone"><td colspan="'+ths.length+'">No active alarms</td></tr>'}return b.innerHTML}catch(e){return h}}
 /* alarm details header as an entity header: icon plate, the alarm type as the name, "Alarm" under it; the Type row is not repeated */
 function aldHead(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d||d.querySelector(".ep-aldh-ic"))return;var h=d.querySelector(":scope>.ep-dlg-head"),t=h&&h.querySelector("h2");if(!t)return;
   var row=[].filter.call(d.querySelectorAll(".ep-ald2>.ep-ald-r"),function(r){var k=r.querySelector(".k");return k&&k.textContent.trim()==="Type"})[0];if(!row)return;var ty=row.querySelector(".v").textContent.trim();row.remove();
@@ -5903,8 +5903,8 @@ function alSet(trs,what){var dev=(rec()||{}).n||"";trs.forEach(function(tr){var 
   if(what==="clr"&&/^Active/.test(was))ALCLR[dev+"|"+ty]=1;if(what==="ack")ALACKT[dev+"|"+ty]=1});try{show()}catch(e){}alApply()}
 function alApply(){try{$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){if(tblType(fr)!=="alarm")return;var ths=alThs(fr),si=ths.indexOf("Status"),ov=fr.classList.contains("eph-ovtf");
   [].slice.call(fr.querySelectorAll("tbody tr")).forEach(function(tr){var sc=tr.children[si];if(!sc)return;var o=ALOV[alKey(tr,ths)];if(!o)return;var base=sc.getAttribute("data-st0");if(base==null){base=sc.textContent.trim();sc.setAttribute("data-st0",base)}
-    var t=base;if(o.clr)t=t.replace(/^Active/,"Cleared");if(o.ack)t=t.replace(/Unacknowledged/,"Acknowledged");if(sc.textContent.trim()!==t)sc.textContent=t;if(ov&&t==="Cleared Acknowledged")tr.remove()});
-  if(ov&&!fr.querySelector("tbody tr")){var tb=fr.querySelector("tbody");if(tb)tb.innerHTML='<tr class="ep-ovnone"><td colspan="'+ths.length+'">No active or unacknowledged alarms</td></tr>'}});alUnack();alBan()}catch(e){}}
+    var t=base;if(o.clr)t=t.replace(/^Active/,"Cleared");if(o.ack)t=t.replace(/Unacknowledged/,"Acknowledged");if(sc.textContent.trim()!==t)sc.textContent=t;if(ov&&!/^Active/.test(t))tr.remove()});
+  if(ov&&!fr.querySelector("tbody tr")){var tb=fr.querySelector("tbody");if(tb)tb.innerHTML='<tr class="ep-ovnone"><td colspan="'+ths.length+'">No active alarms</td></tr>'}});alUnack();alBan()}catch(e){}}
 epStep(alApply);
 var alarmsOf24O=alarmsOf24;alarmsOf24=function(r){var a=alarmsOf24O(r);try{var dev=(r&&r.n)||"";a=a.map(function(x){if(x.b==null&&ALCLR[dev+"|"+x.n]){var y={};for(var k in x)y[k]=x[k];y.b=1;y.un=!ALACKT[dev+"|"+x.n];return y}return x})}catch(e){}return a};
 var alDetailsRowT=alDetailsRow;alDetailsRow=function(fr,tr){ALDTR=tr;return alDetailsRowT.apply(this,arguments)};
