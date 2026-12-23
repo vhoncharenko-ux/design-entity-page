@@ -6594,63 +6594,63 @@ html body .pd .pd-btn.ep-entbtn.ep-entbtn.ep-entbtn:not(#_):not(#_){left:62px!im
 /* test: spacing instead of the wide dividers on the entity page */
 html body .tb-root.tb-root.tb-root.ep-nodiv :is(#egDrawer,#epPage) :is(.eph-dsub,.eph-pinwrap,.eph-ovts,.eph-favcard):not(#_):not(#_):not(#_):not(#_):not(#_){border-top-color:transparent!important}
 /* test: Logic rows as list items */
-html body .tb-root #egDrawer .eg-tdframe.ep-lrows thead{display:none!important}
-html body .tb-root #egDrawer .eg-tdframe.ep-lrows table,html body .tb-root #egDrawer .eg-tdframe.ep-lrows tbody{display:block!important;width:100%!important}
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_){display:grid!important;grid-template-columns:40px minmax(0,1fr) auto 44px;column-gap:0;align-items:start;padding:10px 0 12px!important;height:auto!important;border-bottom:1px solid rgba(0,0,0,.08)}
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody td:not(#_):not(#_){display:block!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;width:auto!important;max-width:none!important;white-space:normal!important;overflow:visible!important}
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody td.eg-tdcb:not(#_):not(#_){grid-column:1;grid-row:1;padding:2px 0 0 16px!important}
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody td.eg-tdact:not(#_):not(#_){grid-column:4;grid-row:1;justify-self:end;padding-right:8px!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows thead{display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows table,html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody{display:block!important;width:100%!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_){display:grid!important;grid-template-columns:40px minmax(0,1fr) auto 44px;column-gap:0;align-items:start;padding:10px 0 12px!important;height:auto!important;border-bottom:1px solid rgba(0,0,0,.08)}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td:not(#_):not(#_){display:block!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;width:auto!important;max-width:none!important;white-space:normal!important;overflow:visible!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td.eg-tdcb:not(#_):not(#_){grid-column:1;grid-row:1;padding:2px 0 0 16px!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td.eg-tdact:not(#_):not(#_){grid-column:4;grid-row:1;justify-self:end;padding-right:8px!important}
 /* created time: on the right, muted */
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody td:nth-child(2):not(#_):not(#_){grid-column:3;grid-row:1;font:400 12px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important;padding:0 8px!important;white-space:nowrap!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td:nth-child(2):not(#_):not(#_){grid-column:3;grid-row:1;font:400 12px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important;padding:0 8px!important;white-space:nowrap!important}
 /* name with its icon */
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody td:nth-child(3):not(#_):not(#_){grid-column:2;grid-row:1;display:flex!important;align-items:flex-start;gap:10px;font:500 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;padding-left:8px!important}
-html body .tb-root #egDrawer .eg-tdframe.ep-lrows tbody td:nth-child(3)::before{font-family:"Material Icons Round";font-weight:400;font-size:20px;line-height:24px;width:20px;flex:none;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
-html body .tb-root #egDrawer .eg-tdframe.ep-lr-cf tbody td:nth-child(3)::before{content:"functions";color:#007592}
-html body .tb-root #egDrawer .eg-tdframe.ep-lr-ar tbody td:nth-child(3)::before{content:"rule";color:#a34d16}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td:nth-child(3):not(#_):not(#_){grid-column:2;grid-row:1;display:flex!important;align-items:flex-start;gap:10px;font:500 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;padding-left:8px!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td:nth-child(3)::before{font-family:"Material Icons Round";font-weight:400;font-size:20px;line-height:24px;width:20px;flex:none;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-cf tbody td:nth-child(3)::before{content:"functions";color:#007592}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-ar tbody td:nth-child(3)::before{content:"rule";color:#a34d16}
 /* second and third lines */
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody td:nth-child(4):not(#_):not(#_){grid-column:2/4;grid-row:2;padding:2px 8px 0 38px!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 8px;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important}
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody td:nth-child(5):not(.eg-tdact):not(#_):not(#_){grid-column:2/4;grid-row:3;padding:4px 8px 0 38px!important;font:400 13px/18px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important}
-html body .tb-root #egDrawer .ep-lr-d{flex:1 1 100%;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
-html body .tb-root #egDrawer .ep-lr-ty{display:inline-block;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.06);font:400 12px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}
-html body .tb-root #egDrawer .ep-lr-cond{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.06);font:400 13px/20px "Roboto Mono",ui-monospace,Menlo,monospace;color:rgba(0,0,0,.87)}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td:nth-child(4):not(#_):not(#_){grid-column:2/4;grid-row:2;padding:2px 8px 0 38px!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 8px;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td:nth-child(5):not(.eg-tdact):not(#_):not(#_){grid-column:2/4;grid-row:3;padding:4px 8px 0 38px!important;font:400 13px/18px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important}
+html body .tb-root :is(#egDrawer,#epPage) .ep-lr-d{flex:1 1 100%;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+html body .tb-root :is(#egDrawer,#epPage) .ep-lr-ty{display:inline-block;padding:1px 8px;border-radius:999px;background:rgba(0,0,0,.06);font:400 12px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .tb-root :is(#egDrawer,#epPage) .ep-lr-cond{display:inline-block;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.06);font:400 13px/20px "Roboto Mono",ui-monospace,Menlo,monospace;color:rgba(0,0,0,.87)}
 
 /* Alarms tab as list rows: type with the bell, created time on the right; severity and status under it; assignee on the third line */
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows.ep-lr-al tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){display:flex!important;flex-wrap:wrap;align-items:flex-start;row-gap:2px}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td.eg-tdcb:not(#_):not(#_):not(#_){order:1;flex:0 0 40px;box-sizing:border-box}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(4):not(#_):not(#_):not(#_){order:2;flex:1 1 calc(100% - 300px);min-width:0;display:flex!important;gap:10px;padding:0 0 0 8px!important;font:500 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
-html body .tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(4)::before{content:"notification_important";font-family:"Material Icons Round";font-weight:400;font-size:20px;line-height:24px;width:20px;flex:none;color:#a34d16;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(2):not(#_):not(#_):not(#_){order:3;flex:none}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td.eg-tdact:not(#_):not(#_):not(#_){order:4;flex:0 0 44px}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(3):not(#_):not(#_):not(#_){display:none!important}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(5):not(#_):not(#_):not(#_){order:5;flex:none;margin-left:78px;padding:0!important}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(7):not(.eg-tdact):not(#_):not(#_):not(#_){order:6;flex:1 1 0;padding:0 8px!important;font:400 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(6):not(#_):not(#_):not(#_){order:7;flex:1 1 100%;margin-left:78px;padding:2px 0 0!important;font:400 13px/18px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important}
-html body .tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(6)::before{content:"Assignee: "}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows.ep-lr-al tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){display:flex!important;flex-wrap:wrap;align-items:flex-start;row-gap:2px}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td.eg-tdcb:not(#_):not(#_):not(#_){order:1;flex:0 0 40px;box-sizing:border-box}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(4):not(#_):not(#_):not(#_){order:2;flex:1 1 calc(100% - 300px);min-width:0;display:flex!important;gap:10px;padding:0 0 0 8px!important;font:500 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(4)::before{content:"notification_important";font-family:"Material Icons Round";font-weight:400;font-size:20px;line-height:24px;width:20px;flex:none;color:#a34d16;-webkit-font-feature-settings:"liga";font-feature-settings:"liga"}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(2):not(#_):not(#_):not(#_){order:3;flex:none}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td.eg-tdact:not(#_):not(#_):not(#_){order:4;flex:0 0 44px}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(3):not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(5):not(#_):not(#_):not(#_){order:5;flex:none;margin-left:78px;padding:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(7):not(.eg-tdact):not(#_):not(#_):not(#_){order:6;flex:1 1 0;padding:0 8px!important;font:400 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(6):not(#_):not(#_):not(#_){order:7;flex:1 1 100%;margin-left:78px;padding:2px 0 0!important;font:400 13px/18px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(6)::before{content:"Assignee: "}
 
 /* list rows: the row carries the hover / selected fill, the cells add nothing on top */
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody tr td:not(#_):not(#_):not(#_){background:transparent!important;background-image:none!important;box-shadow:none!important}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows tbody tr td:not(#_)::after{display:none!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody tr td:not(#_):not(#_):not(#_){background:transparent!important;background-image:none!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody tr td:not(#_)::after{display:none!important}
 /* Last update time: quiet, like the created time in the Logic lists */
 html body .tb-root.tb-root.tb-root td.ep-tq:not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root td.ep-tq:not(#_):not(#_):not(#_) *{font-size:12px!important;font-weight:400!important;color:rgba(0,0,0,.54)!important;white-space:nowrap!important}
 /* list rows, round 2: no icons before names; type / severity / assignee stand in their own columns */
-html body .tb-root #egDrawer .eg-tdframe.ep-lrows tbody td:nth-child(3):not(#_)::before,html body .tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(4):not(#_)::before,html body .tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(6):not(#_)::before{content:none!important;display:none!important}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 200px auto 44px!important}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(2):not(#_):not(#_):not(#_){grid-column:4}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td.eg-tdact:not(#_):not(#_):not(#_){grid-column:5}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(4):not(#_):not(#_):not(#_){display:contents!important}
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows .ep-lr-d:not(#_),html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows .ep-lr-cond:not(#_){grid-column:2;grid-row:2;justify-self:start;margin:2px 8px 0 8px;max-width:calc(100% - 16px);box-sizing:border-box}
-html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows .ep-lr-ty:not(#_),html body .tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-ar tbody td:nth-child(4)>.eg-tdchip:not(#_){grid-column:3;grid-row:1;justify-self:start;align-self:start;margin:2px 8px 0 0}
-html body .tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(5):not(.eg-tdact):not(#_):not(#_):not(#_){grid-column:2;padding:4px 8px 0 8px!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows tbody td:nth-child(3):not(#_)::before,html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(4):not(#_)::before,html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(6):not(#_)::before{content:none!important;display:none!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 200px auto 44px!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(2):not(#_):not(#_):not(#_){grid-column:4}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td.eg-tdact:not(#_):not(#_):not(#_){grid-column:5}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(4):not(#_):not(#_):not(#_){display:contents!important}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows .ep-lr-d:not(#_),html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows .ep-lr-cond:not(#_){grid-column:2;grid-row:2;justify-self:start;margin:2px 8px 0 8px;max-width:calc(100% - 16px);box-sizing:border-box}
+html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows .ep-lr-ty:not(#_),html body .tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-ar tbody td:nth-child(4)>.eg-tdchip:not(#_){grid-column:3;grid-row:1;justify-self:start;align-self:start;margin:2px 8px 0 0}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) tbody td:nth-child(5):not(.eg-tdact):not(#_):not(#_):not(#_){grid-column:2;padding:4px 8px 0 8px!important}
 /* Alarms: type + status | severity | assignee | created time | details */
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows.ep-lr-al tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:40px minmax(0,1fr) 110px 150px auto 44px!important;row-gap:0}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:not(#_):not(#_):not(#_){margin:0!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td.eg-tdcb:not(#_):not(#_):not(#_){grid-column:1;grid-row:1}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(4):not(#_):not(#_):not(#_){grid-column:2;grid-row:1;padding:0 8px!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(7):not(.eg-tdact):not(#_):not(#_):not(#_){grid-column:2;grid-row:2;padding:0 8px!important;color:rgba(0,0,0,.6)!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(5):not(#_):not(#_):not(#_){grid-column:3;grid-row:1;padding:2px 8px 0 0!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(6):not(#_):not(#_):not(#_){grid-column:4;grid-row:1;padding:0 8px 0 0!important;font:400 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td:nth-child(2):not(#_):not(#_):not(#_){grid-column:5;grid-row:1}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al tbody td.eg-tdact:not(#_):not(#_):not(#_){grid-column:6;grid-row:1}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows.ep-lr-al tbody tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:40px minmax(0,1fr) 110px 150px auto 44px!important;row-gap:0}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:not(#_):not(#_):not(#_){margin:0!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td.eg-tdcb:not(#_):not(#_):not(#_){grid-column:1;grid-row:1}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(4):not(#_):not(#_):not(#_){grid-column:2;grid-row:1;padding:0 8px!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(7):not(.eg-tdact):not(#_):not(#_):not(#_){grid-column:2;grid-row:2;padding:0 8px!important;color:rgba(0,0,0,.6)!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(5):not(#_):not(#_):not(#_){grid-column:3;grid-row:1;padding:2px 8px 0 0!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(6):not(#_):not(#_):not(#_){grid-column:4;grid-row:1;padding:0 8px 0 0!important;font:400 14px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.76)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td:nth-child(2):not(#_):not(#_):not(#_){grid-column:5;grid-row:1}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al tbody td.eg-tdact:not(#_):not(#_):not(#_){grid-column:6;grid-row:1}
 /* 22.12: Overview sections — more room above every section after the first */
 html body .tb-root .eph-ovt .eph-ovts:not(:first-child)>.eph-ovth:not(#_):not(#_){padding-top:28px!important}
 html body .tb-root .eph-ovt .eph-subic .eph-mdi{width:20px;height:20px;fill:currentColor;display:block}
@@ -6832,7 +6832,7 @@ html body .tb-root .eph-head .eph-hsub:not(.eph-sediting):not(#_):not(#_){margin
 html body .tb-root .epd-v.eph-vprofinfo:not(#_){flex-wrap:wrap!important}
 html body .tb-root .eph-profinfo{flex:1 1 100%;margin-top:6px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
 html body .tb-root td.ep-unack:not(#_)::after{content:""!important;display:inline-block!important;flex:none;width:8px;height:8px;border-radius:50%;background:#1a73e8;margin-left:8px;vertical-align:middle;align-self:center}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe tbody tr td.ep-unack:not(#_):not(#_)::after,html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf tbody tr td.ep-unack:not(#_):not(#_)::after{content:""!important;display:inline-block!important;flex:none;width:8px;height:8px;border-radius:50%;background:#1a73e8;margin-left:8px;vertical-align:middle;align-self:center}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe tbody tr td.ep-unack:not(#_):not(#_)::after,html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf tbody tr td.ep-unack:not(#_):not(#_)::after{content:""!important;display:inline-block!important;flex:none;width:8px;height:8px;border-radius:50%;background:#1a73e8;margin-left:8px;vertical-align:middle;align-self:center}
 .ep-dlg .ep-credfor{margin-left:10px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
 /* steppers (Add device style, also New widget): 4px between the steps; "Optional" is quieter */
 html body .ep-dlg .ep-awst:not(#_):not(#_){gap:4px!important}
@@ -6853,25 +6853,25 @@ html body .ep-dlg>.ep-dlg-foot:has(button:not([data-dlg="close"]),button.ep-dlg-
 html body .ep-dlg.ep-dlg-nw .ep-nwg-pv:not(#_),html body .ep-dlg.ep-dlg-nwg .ep-nwg-pv:not(#_){background:#f5f6f7!important}
 html body .ep-dlg .ep-nwgr:not(#_):not(#_):not(#_){background:#f5f6f7!important}
 /* list rows (23.12): column headers are back — the same grid as the rows */
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows thead:not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead:not(#_):not(#_){display:block!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows thead tr:not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead tr:not(#_):not(#_):not(#_){display:grid!important;align-items:center;height:30px!important;border-bottom:1px solid rgba(0,0,0,.08)}
-html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer .eg-tdframe.ep-lrows,.eph-ovtf.ep-lrov) thead th:not(#_):not(#_):not(#_){display:block!important;grid-row:1;height:auto!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;position:static!important;width:auto!important;font:400 12px/16px Roboto,sans-serif!important;letter-spacing:.2px;color:rgba(0,0,0,.56)!important;text-align:left!important;white-space:nowrap}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows thead:not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead:not(#_):not(#_){display:block!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows thead tr:not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead tr:not(#_):not(#_):not(#_){display:grid!important;align-items:center;height:30px!important;border-bottom:1px solid rgba(0,0,0,.08)}
+html body .tb-root.tb-root.tb-root.tb-root :is(:is(#egDrawer,#epPage) .eg-tdframe.ep-lrows,.eph-ovtf.ep-lrov) thead th:not(#_):not(#_):not(#_){display:block!important;grid-row:1;height:auto!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;position:static!important;width:auto!important;font:400 12px/16px Roboto,sans-serif!important;letter-spacing:.2px;color:rgba(0,0,0,.56)!important;text-align:left!important;white-space:nowrap}
 /* calculated fields / alarm rules: checkbox | name | type or severity | created time | actions */
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) thead tr:not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 200px auto 44px}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows thead th:nth-child(1):not(#_):not(#_):not(#_){grid-column:1;padding-left:16px!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) thead th:nth-child(3):not(#_):not(#_):not(#_){grid-column:2;padding-left:8px!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) thead th:nth-child(4):not(#_):not(#_):not(#_){grid-column:3}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) thead th:nth-child(2):not(#_):not(#_):not(#_){grid-column:4;padding:0 8px!important;min-width:126px;box-sizing:border-box}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-ar thead th:nth-child(5):not(#_):not(#_):not(#_){display:none!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) thead th:last-child:not(#_):not(#_):not(#_){grid-column:5}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) thead tr:not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 200px auto 44px}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows thead th:nth-child(1):not(#_):not(#_):not(#_){grid-column:1;padding-left:16px!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) thead th:nth-child(3):not(#_):not(#_):not(#_){grid-column:2;padding-left:8px!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) thead th:nth-child(4):not(#_):not(#_):not(#_){grid-column:3}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) thead th:nth-child(2):not(#_):not(#_):not(#_){grid-column:4;padding:0 8px!important;min-width:126px;box-sizing:border-box}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-ar thead th:nth-child(5):not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) thead th:last-child:not(#_):not(#_):not(#_){grid-column:5}
 /* alarms: checkbox | type | severity | assignee | created time | actions */
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al thead tr:not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 110px 150px auto 44px}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al thead th:nth-child(4):not(#_):not(#_):not(#_){grid-column:2;padding-left:8px!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al thead th:nth-child(5):not(#_):not(#_):not(#_){grid-column:3}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al thead th:nth-child(6):not(#_):not(#_):not(#_){grid-column:4}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al thead th:nth-child(2):not(#_):not(#_):not(#_){grid-column:5;padding:0 8px!important;min-width:126px;box-sizing:border-box}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al thead th:nth-child(3):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al thead th:nth-child(7):not(#_):not(#_):not(#_){display:none!important}
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lr-al thead th:last-child:not(#_):not(#_):not(#_){grid-column:6;display:block!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al thead tr:not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 110px 150px auto 44px}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al thead th:nth-child(4):not(#_):not(#_):not(#_){grid-column:2;padding-left:8px!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al thead th:nth-child(5):not(#_):not(#_):not(#_){grid-column:3}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al thead th:nth-child(6):not(#_):not(#_):not(#_){grid-column:4}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al thead th:nth-child(2):not(#_):not(#_):not(#_){grid-column:5;padding:0 8px!important;min-width:126px;box-sizing:border-box}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al thead th:nth-child(3):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al thead th:nth-child(7):not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al thead th:last-child:not(#_):not(#_):not(#_){grid-column:6;display:block!important}
 /* Overview alarms: type | severity | assignee | created time | actions */
 html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead tr:not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr) 110px 150px auto 44px;padding-left:20px!important}
 html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead th:nth-child(3):not(#_):not(#_):not(#_){grid-column:1}
@@ -6902,10 +6902,10 @@ html body .ep-dlg.ep-dlg-conn .ep-cstep>.ep-cdesc{margin:6px 0 0 36px;font:400 1
 html body .ep-dlg.ep-dlg-conn .ep-cstep>.ep-cdesc .ep-cdesc-a{color:#00695c;font-weight:500;cursor:pointer;text-decoration:none}
 html body .ep-dlg.ep-dlg-conn .ep-cstep>.ep-cdesc .ep-cdesc-a:hover{text-decoration:underline}
 /* list rows: one fixed time column for the header and the rows, so they line up */
-html body .tb-root.tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows:not(.ep-lr-al) :is(thead,tbody) tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 200px 126px 44px!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrows.ep-lr-al :is(thead,tbody) tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 110px 150px 126px 44px!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows:not(.ep-lr-al) :is(thead,tbody) tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 200px 126px 44px!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe.ep-lrows.ep-lr-al :is(thead,tbody) tr:not(.ep-almhide):not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#_):not(#_):not(#_){grid-template-columns:40px minmax(0,1fr) 110px 150px 126px 44px!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov :is(thead,tbody) tr:not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr) 110px 150px 126px 44px!important}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer .eg-tdframe.ep-lrows,.eph-ovtf.ep-lrov) thead th:not(#_):not(#_):not(#_):not(#_){width:auto!important;min-width:0!important;max-width:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(:is(#egDrawer,#epPage) .eg-tdframe.ep-lrows,.eph-ovtf.ep-lrov) thead th:not(#_):not(#_):not(#_):not(#_){width:auto!important;min-width:0!important;max-width:none!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead th:nth-child(2):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead th:nth-child(6):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
 .tb-root .ep-relbl{font-size:0!important;letter-spacing:0}
 .tb-root .ep-relbl::after{content:attr(data-l);font-size:13px;line-height:20px}
@@ -6917,7 +6917,7 @@ html body .tb-root.tb-root.tb-root.tb-root #epPage .ep2-subtabs:not(#_):not(#_):
 /* full page: a divider under the header toolbar */
 html body .tb-root mat-toolbar.tb-nav-header-toolbar:has(.eph-entic):not(#_){border-bottom:1px solid rgba(0,0,0,.12)!important;box-sizing:border-box}
 /* unread dot: before the name, on its line, in the gutter (names stay aligned) */
-html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe tbody tr td.ep-unack:not(#_):not(#_)::after,html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf tbody tr td.ep-unack:not(#_):not(#_)::after{content:none!important;display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe tbody tr td.ep-unack:not(#_):not(#_)::after,html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf tbody tr td.ep-unack:not(#_):not(#_)::after{content:none!important;display:none!important}
 html body .tb-root td.ep-unack:not(#_){position:relative!important;overflow:visible!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_)::before{content:""!important;display:block!important;position:absolute;left:-6px;top:8px;width:8px;height:8px;border-radius:50%;background:#1a73e8;margin:0!important;font-size:0!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_)::before{left:-14px}
@@ -6939,7 +6939,7 @@ html body .tb-root.tb-root.tb-root.tb-root .tb-toggle-header.ep-evtg>.tb-toggle.
 /* active alarm: red bell before the name, red name (the name moves right) */
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_){color:#D12730!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_)::before{content:"notifications_active"!important;display:inline-block!important;position:static!important;font-family:"Material Icons Round"!important;font-weight:400!important;font-size:18px!important;line-height:24px!important;width:18px!important;height:24px!important;margin:0 6px 0 0!important;color:#D12730!important;background:none!important;border-radius:0!important;vertical-align:middle;flex:none;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer .eg-tdframe.ep-lr-al,.eph-ovtf.ep-lrov) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;gap:0!important;align-items:flex-start}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(:is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al,.eph-ovtf.ep-lrov) tbody tr td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;gap:0!important;align-items:flex-start}
 /* Overview: active alarms banner (the connection banner's layout, alarm red) */
 html body .tb-root .eph-cban.eph-cban-al{align-items:center}
 html body .tb-root .eph-cban.eph-cban-al .eph-cban-ic .mat-icon{color:#D12730!important}
@@ -6951,7 +6951,7 @@ html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe[data-tbl="alarm"] tbody tr
 /* acknowledged alarm: a slightly different row ground and a double check after the name */
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alackrow:not(:hover):not(.ep-tdchk):not(#_):not(#_):not(#_){background:rgba(0,0,0,.025)!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alack:not(#_):not(#_):not(#_):not(#_):not(#_)::after{content:"done_all"!important;display:inline-block!important;position:static!important;font-family:"Material Icons Round"!important;font-weight:400!important;font-size:16px!important;line-height:24px!important;width:16px!important;height:24px!important;margin:0 0 0 6px!important;color:#198038!important;background:none!important;border-radius:0!important;vertical-align:middle;flex:none;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";letter-spacing:0;text-transform:none;white-space:nowrap;overflow:hidden}
-html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer .eg-tdframe.ep-lr-al,.eph-ovtf.ep-lrov) tbody tr td.ep-alack:not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;gap:0!important;align-items:flex-start}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(:is(#egDrawer,#epPage) .eg-tdframe.ep-lr-al,.eph-ovtf.ep-lrov) tbody tr td.ep-alack:not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;gap:0!important;align-items:flex-start}
 /* Relations › Tables: just the two tables — no "this device" node and arrows between them */
 html body .tb-root .eph-rflow.eph-rtflow>:is(.eph-rarr,.eph-rself):not(#_):not(#_){display:none!important}
 html body .tb-root .eph-rflow.eph-rtflow:not(#_):not(#_){gap:16px!important;background:transparent!important}
@@ -7122,3 +7122,49 @@ html body .tb-root.tb-root.tb-root .eph-rflow.eph-rtflow>.eph-rself.ep-rline:not
 html body .tb-root.tb-root.tb-root .eph-rflow.eph-rtflow>.eph-rself.ep-rline>:not(.ep-rline-t):not(#_):not(#_):not(#_):not(#_){display:none!important}
 html body .tb-root.tb-root.tb-root .eph-rflow.eph-rtflow>.eph-rself.ep-rline:not(#_):not(#_)::before,html body .tb-root.tb-root.tb-root .eph-rflow.eph-rtflow>.eph-rself.ep-rline:not(#_):not(#_)::after{content:""!important;display:block!important;position:static!important;flex:1 1 16px!important;height:1px!important;width:auto!important;background:rgba(0,0,0,.12)!important;border:0!important;transform:none!important;margin:0!important}
 html body .ep-dlg.ep-dlg-gwx .ep-dlg-text:empty{display:none}
+
+/* ===== 23.12 (10) ===== */
+/* full page: no facts strip (neither under the header nor in the side card) — it is for the narrow panel only */
+html body .tb-root #epPage .eph-pgfacts:not(#_):not(#_):not(#_):not(#_),html body .tb-root #epPage aside.eph-side>.ep-fside:not(#_):not(#_):not(#_){display:none!important}
+/* full page header: the label fits inside the 56px toolbar (it was cut by the tabs) */
+html body .tb-root mat-toolbar.tb-nav-header-toolbar:has(.eph-entic):not(#_):not(#_){padding-top:4px!important;padding-bottom:5px!important;overflow:visible!important}
+html body .tb-root mat-toolbar.tb-nav-header-toolbar .eph-hsub:not(.eph-sediting):not(#_):not(#_):not(#_){margin-top:-4px!important}
+/* full page: less room above tab tables */
+html body .tb-root #epPage .tb-page-body:has(>.eg-tdframe):not(#_):not(#_){padding-top:4px!important}
+/* full page › Relations: two rounded cards that share the height */
+html body .tb-root #epPage .eph-relframe:not(#_){height:100%;display:flex;flex-direction:column;min-height:calc(100vh - 220px)}
+html body .tb-root #epPage .eph-rflow.eph-rtflow:not(#_):not(#_):not(#_):not(#_){flex:1 1 auto;height:auto!important;gap:0!important}
+html body .tb-root #epPage .eph-rflow.eph-rtflow>.eph-rtbl:not(#_):not(#_):not(#_){border:1px solid rgb(224,224,224)!important;border-radius:12px!important;background:#fff!important;overflow:hidden auto!important}
+html body .tb-root.tb-root.tb-root #epPage .eph-rflow.eph-rtflow>.eph-rself.ep-rline:not(#_):not(#_):not(#_):not(#_):not(#_){background:transparent!important;padding:10px 8px!important}
+/* Overview tables: one header line colour */
+html body .tb-root .eph-ovt .eph-ovtf thead th:not(#_):not(#_):not(#_),html body .tb-root .eph-ovt .eph-ovtf thead tr:not(#_):not(#_){border-bottom-color:rgba(0,0,0,.08)!important;box-shadow:none!important}
+/* New widget, step 2: no widget card; "New dashboard" has the ordinary stroke; the heading in the Uplink kit's question style (17/24, 500) */
+html body .ep-dlg .ep-nwsum2:not(#_):not(#_){display:none!important}
+html body .ep-dlg .ep-nwdc.ep-nwnew:not(.on):not(#_):not(#_):not(#_),html body .ep-dlg .ep-nwdc.ep-nwnew:not(.on) .th:not(#_):not(#_):not(#_){border-style:solid!important;border-color:rgba(0,0,0,.12)!important;outline:0!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwdh .t:not(#_):not(#_){font:500 17px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+html body .ep-dlg.ep-dlg-nwd .ep-nwdh:not(#_):not(#_){padding-top:16px!important}
+/* sticky toolbar shadow */
+html body .tb-root .eg-tdframe>.eg-tdhead.ep-stuck:not(#_){box-shadow:0 6px 10px -6px rgba(16,24,40,.18)!important;background:#fff!important;z-index:3}
+/* selection island */
+html body .tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdhead>.eg-search:not(#_):not(#_):not(#_){display:flex!important}
+html body .tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdhead>.flex-1:not(#_):not(#_):not(#_){display:block!important}
+html body .tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdhead>:is(button,.tb-toggle-header,.mdc-button,.mdc-icon-button):not(#_):not(#_):not(#_){display:inline-flex!important}
+html body .tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdhead:not(#_):not(#_):not(#_){background:#fff!important;background-image:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>.ep-tdselbar:not(#_):not(#_):not(#_):not(#_){display:none!important}
+.ep-selisland{position:fixed;bottom:24px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 48px);height:48px;box-sizing:border-box;padding:0 8px 0 18px;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.1);box-shadow:0 1px 2px rgba(16,24,40,.06),0 10px 28px rgba(16,24,40,.16);animation:epIslIn .18s cubic-bezier(.2,0,0,1)}
+@keyframes epIslIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%)}}
+.ep-selisland>.t{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);white-space:nowrap;margin-right:10px}
+html body .ep-selisland button:not(#_):not(#_){display:inline-flex!important;align-items:center;justify-content:center;gap:6px;height:32px!important;min-width:32px!important;padding:0 10px!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;color:rgba(0,0,0,.76)!important;font:500 14px/20px Roboto,sans-serif!important;cursor:pointer;box-shadow:none!important;flex:none}
+html body .ep-selisland button:hover:not([disabled]):not(#_):not(#_){background:rgba(0,0,0,.05)!important}
+html body .ep-selisland button.mdc-icon-button:not(#_):not(#_),html body .ep-selisland button.ep-ib:not(#_):not(#_){width:32px!important;padding:0!important}
+html body .ep-selisland button .mat-icon:not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important;margin:0!important}
+html body .ep-selisland button.ep-selm-ok:not(#_):not(#_):not(#_),html body .ep-selisland button.ep-selai:not(#_):not(#_):not(#_),html body .ep-selisland button.mdc-button--unelevated:not(#_):not(#_):not(#_){background:#033633!important;color:#fff!important}
+html body .ep-selisland button.ep-selm-ok .mat-icon:not(#_):not(#_),html body .ep-selisland button.ep-selai .mat-icon:not(#_):not(#_),html body .ep-selisland button.mdc-button--unelevated .mat-icon:not(#_):not(#_){color:#fff!important}
+html body .ep-selisland button[disabled]:not(#_):not(#_):not(#_){opacity:.4;cursor:default}
+html body .ep-selisland button :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-touch-target,.mdc-button__ripple){display:none!important}
+@media (prefers-reduced-motion:reduce){.ep-selisland{animation:none}}
+html body .tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe:has(.ep-tdselbar) .eg-tdtbl{padding-bottom:72px}
+html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>.eg-search:not(#_):not(#_):not(#_):not(#_){display:flex!important;flex:0 0 220px!important;width:220px!important;max-width:220px!important;min-width:0!important;opacity:1!important;visibility:visible!important;order:-2!important;overflow:visible!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>.eg-search input:not(#_):not(#_){display:block!important;width:100%!important;opacity:1!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>button:is([title="Search"],[aria-label="Search"],.ep-tdsrch):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>.tb-toggle-header:not(#_):not(#_):not(#_):not(#_){order:-1!important}

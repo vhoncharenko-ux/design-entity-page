@@ -5616,7 +5616,7 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
 if(!S.kchipDef){S.kchip="chip";S.kchipDef=1;try{save()}catch(e){}}
 pdAdd("kchip","Table keys","Key column of Attributes and Latest telemetry: plain text, or a mono chip with an fx mark on calculated keys",[["plain","Plain"],["chip","Chip + fx"]]);
 var KFX={tvoc:"TVOC index",maintenanceDue:"Maintenance due date",comfortIndex:"Comfort index"};
-function keyChips(){try{var on=S.kchip==="chip";$$("#egDrawer .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ix=ths.indexOf("Key");if(ix<0)return;
+function keyChips(){try{var on=S.kchip==="chip";$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ix=ths.indexOf("Key");if(ix<0)return;
   [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var td=tr.children[ix];if(!td)return;var c=td.querySelector(":scope>.ep-kc");
     if(on&&!c){if(td.children.length)return;var k=td.textContent.trim();if(!k)return;td.innerHTML='<span class="ep-kc">'+q(k)+'</span>'+(KFX[k]?'<i class="ep-kfx" role="img" tabindex="0" data-why="Calculated field: '+q(KFX[k])+'" aria-label="Calculated field: '+q(KFX[k])+'"></i>':'')}
     else if(!on&&c){td.textContent=c.textContent}})})}catch(e){}}
@@ -5639,7 +5639,7 @@ window.addEventListener("input",function(ev){if(ev.target.hasAttribute&&ev.targe
 /* Attributes / Latest telemetry (tables with a Key column): Last update time is the last data column. Cells are moved in the DOM;
    code that reads a cell by its original position goes through tdN(). */
 function tdN(tr,n){if(!tr)return undefined;try{if(tr.dataset&&tr.dataset.cm){var hr=tr.closest("table").querySelector("thead tr"),p=(hr.dataset.cm||"").split(">"),i=+p[0],l=+p[1];if(n===i)n=l;else if(n>i&&n<=l)n=n-1}}catch(e){}return tr.children[n]}
-function colTimeLast(){try{$$("#egDrawer .eg-tdframe table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i,l;
+function colTimeLast(){try{$$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i,l;
   if(!hr.dataset.cm){var ths=[].slice.call(hr.children),tx=ths.map(function(t){return t.textContent.trim()});if(tx.indexOf("Key")<0)return;i=tx.indexOf("Last update time");if(i<0)return;l=-1;tx.forEach(function(t,j){if(t)l=j});if(l<=i)return;
     hr.insertBefore(ths[i],ths[l].nextSibling);hr.dataset.cm=i+">"+l;var ds=+tb.getAttribute("data-strong");if(ds>i+1&&ds<=l+1)tb.setAttribute("data-strong",ds-1)}
   var p=hr.dataset.cm.split(">");i=+p[0];l=+p[1];[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){if(tr.dataset.cm||tr.children.length<=l)return;var c=tr.children;tr.insertBefore(c[i],c[l].nextSibling);tr.dataset.cm="1"})})}catch(e){}}
@@ -5676,14 +5676,14 @@ epStep(sdivApply);sdivApply();
 if(!S.lrow){S.lrow="list"}
 pdAdd("lrow","Logic rows","Calculated fields and Alarm rules: a table, or list rows with what each one does",[["list","List"],["table","Table"]]);
 var CFDESC={"Comfort index":"temperature - 0.55 * (1 - humidity / 100) * (temperature - 14.5)","Battery level percent":"(voltage - 3.0) / (4.2 - 3.0) * 100","Dew point":"return {dewPoint: temperature - (100 - humidity) / 5};","TVOC index":"rawVoc / 10","Maintenance due date":"return {maintenanceDue: lastServiceDate + 180 * 86400000};"};
-function logicRows(){try{var on=S.lrow!=="table";$$("#egDrawer .eg-tdframe, #epPage .eph-ovtf").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),sig=ths.join("|");if(fr.classList.contains("eph-ovtf")){var ov=/^Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig);if(ov&&fr.classList.contains("ep-lrov")!==on)fr.classList.toggle("ep-lrov",on);return}var cf=/Created time\|Name\|Type/.test(sig),ar=/Alarm type\|Severities\|Clear condition/.test(sig),al=/Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig)&&!!fr.querySelector("tbody td.eg-tdcb");if(!cf&&!ar&&!al)return;
+function logicRows(){try{var on=S.lrow!=="table";$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe, #epPage .eph-ovtf").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),sig=ths.join("|");if(fr.classList.contains("eph-ovtf")){var ov=/^Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig);if(ov&&fr.classList.contains("ep-lrov")!==on)fr.classList.toggle("ep-lrov",on);return}var cf=/Created time\|Name\|Type/.test(sig),ar=/Alarm type\|Severities\|Clear condition/.test(sig),al=/Created time\|Originator\|Type\|Severity\|Assignee\|Status/.test(sig)&&!!fr.querySelector("tbody td.eg-tdcb");if(!cf&&!ar&&!al)return;
   var cls=cf?"ep-lr-cf":ar?"ep-lr-ar":"ep-lr-al";if(al){if(fr.classList.contains("ep-lrows")!==on){fr.classList.toggle("ep-lrows",on);fr.classList.toggle(cls,on)}return}if(fr.classList.contains("ep-lrows")!==on){fr.classList.toggle("ep-lrows",on);fr.classList.toggle(cls,on)}if(!on)return;var r=rec()||{},rules={};try{(AL_RULES[r.kind]||[]).forEach(function(x){rules[x[0]]=x[2]})}catch(e){}
   [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){if(tr.dataset.lr||tr.children.length<4)return;tr.dataset.lr="1";
     if(cf){var n=tr.children[ths.indexOf("Name")],ty=tr.children[ths.indexOf("Type")],nm=n.textContent.trim().replace(/_\d+$/,""),t=ty.textContent.trim();ty.innerHTML=(CFDESC[nm]&&/^(Simple|Script)$/.test(t)?'<code class="ep-lr-cond" title="Expression">'+q(CFDESC[nm])+'</code>':'')+'<span class="ep-lr-ty">'+q(t)+'</span>'}
     else{var a=tr.children[ths.indexOf("Alarm type")],sv=tr.children[ths.indexOf("Severities")],cl=tr.children[ths.indexOf("Clear condition")],c=rules[a.textContent.trim()];if(c)sv.insertAdjacentHTML("afterbegin",'<code class="ep-lr-cond">'+q(c)+'</code>');var ct=cl.textContent.trim();if(ct&&!cl.querySelector(".ep-lr-cl"))cl.innerHTML='<span class="ep-lr-cl">Clears when: '+q(ct)+'</span>'}})})}catch(e){}}
 epStep(logicRows);
 /* Last update time in the key tables: the same quiet style as the created time in the Logic lists */
-function timeQuiet(){try{$$("#egDrawer .eg-tdframe table, .ep-ovt table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i=-1;[].forEach.call(hr.children,function(t,j){if(t.textContent.trim()==="Last update time")i=j});if(i<0)return;[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var c=tr.children[i];if(c&&!c.classList.contains("ep-tq"))c.classList.add("ep-tq")})})}catch(e){}}
+function timeQuiet(){try{$$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table, .ep-ovt table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i=-1;[].forEach.call(hr.children,function(t,j){if(t.textContent.trim()==="Last update time")i=j});if(i<0)return;[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var c=tr.children[i];if(c&&!c.classList.contains("ep-tq"))c.classList.add("ep-tq")})})}catch(e){}}
 epStep(timeQuiet);
 
 /* 22.12: Processing — Rule chain and Queue are two rows (the queue pill used to follow the rule chain pill in one row) */
@@ -5920,3 +5920,28 @@ epStep(foldIcons);
 /* Relations › Tables: the line between the tables says where this device stands in the hierarchy (as a system line of Activity) */
 function relLine(){try{$$("#egDrawer .eph-rtflow>.eph-rself, #epPage .eph-rtflow>.eph-rself").forEach(function(n){if(n.querySelector(".ep-rline-t"))return;var b=n.querySelector("b"),nm=b?b.textContent.trim():"";n.classList.add("ep-rline");n.insertAdjacentHTML("afterbegin",'<span class="ep-rline-t">Parents above \u00b7 <span class="ep-alc-chip">'+q(nm)+'</span> is here \u00b7 children below</span>')})}catch(e){}}
 epStep(relLine);
+
+/* 23.12 (10): selection in tab tables.
+   - "Selection bar" (designer): Island (default) — a floating bar at the bottom of the panel with the count and the bulk actions, the toolbar stays; Top — the bar replaces the toolbar.
+   - while rows are being picked, a click anywhere on a row toggles it (there is nothing to open from these rows). */
+if(!S.selbar)S.selbar="island";
+pdAdd("selbar","Selection bar","Picked rows in tab tables: a floating island at the bottom with the count and bulk actions, or a bar in place of the toolbar",[["island","Island"],["top","Top"]]);
+function selIsland(){try{var rt=document.querySelector(".tb-root"),on=S.selbar!=="top";if(rt&&rt.classList.contains("ep-selisl")!==on)rt.classList.toggle("ep-selisl",on);var isl=document.getElementById("epSelIsl");
+  var bar=on?[].filter.call(document.querySelectorAll("#egDrawer .eg-tdframe:not(.eph-ovtf)>.eg-tdhead>.ep-tdselbar, #epPage .eg-tdframe:not(.eph-ovtf)>.eg-tdhead>.ep-tdselbar"),function(b){var fr=b.closest(".eg-tdframe");return fr&&fr.offsetParent&&(fr.querySelector("tbody tr.ep-tdchk")||fr.classList.contains("ep-selm"))})[0]:null;
+  if(!bar){if(isl)isl.remove();return}
+  try{var sr=bar.parentNode.querySelector(":scope>.eg-search");if(sr&&getComputedStyle(sr).display==="none")sr.style.setProperty("display","flex","important")}catch(e){}
+  var host=bar.closest("#egDrawer")||bar.closest("#epPage"),r=host.getBoundingClientRect(),t=bar.querySelector(".ep-selt"),btns=[].filter.call(bar.querySelectorAll("button"),function(b){return !b.classList.contains("ep-pinoff")});
+  var sig=(t?t.textContent:"")+"|"+btns.map(function(b){return (b.title||"")+b.textContent+(b.disabled?"!":"")}).join("|");
+  if(!isl){isl=document.createElement("div");isl.id="epSelIsl";isl.className="ep-selisland";isl.setAttribute("role","toolbar");isl.setAttribute("aria-label","Selected rows");(document.querySelector(".tb-root")||document.body).appendChild(isl)}
+  if(isl.getAttribute("data-sig")!==sig){isl.setAttribute("data-sig",sig);isl.innerHTML='<span class="t">'+q(t?t.textContent.trim():"")+'</span>'+btns.map(function(b,i){var c=b.cloneNode(true);c.setAttribute("data-isl",i);c.removeAttribute("id");return c.outerHTML}).join("")}
+  var x=Math.round(r.left+r.width/2)+"px";if(isl.style.left!==x)isl.style.left=x}catch(e){}}
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#epSelIsl [data-isl]");if(!b)return;ev.preventDefault();ev.stopPropagation();var bar=[].filter.call(document.querySelectorAll("#egDrawer .eg-tdhead>.ep-tdselbar, #epPage .eg-tdhead>.ep-tdselbar"),function(x){var fr=x.closest(".eg-tdframe");return fr&&fr.offsetParent&&(fr.querySelector("tbody tr.ep-tdchk")||fr.classList.contains("ep-selm"))})[0];if(!bar)return;
+  var real=[].filter.call(bar.querySelectorAll("button"),function(x){return !x.classList.contains("ep-pinoff")})[+b.getAttribute("data-isl")];if(real)real.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}));setTimeout(selIsland,0);setTimeout(selIsland,120)},true);
+window.addEventListener("click",function(){setTimeout(selIsland,0);setTimeout(selIsland,150)},true);
+epStep(selIsland);addEventListener("resize",function(){setTimeout(selIsland,0)});
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||t.closest("button,a,input,label,select,textarea,.eg-tdcb,.ep2-menu,[data-rowmenu],[data-menu]"))return;var tr=t.closest("#egDrawer tbody tr, #epPage tbody tr");if(!tr)return;var fr=tr.closest(".eg-tdframe");if(!fr||fr.classList.contains("eph-ovtf")||fr.classList.contains("ep-nosel"))return;
+  var picking=!!fr.querySelector("tbody tr.ep-tdchk")||(typeof SELM!=="undefined"&&!!SELM);if(!picking)return;var cb=tr.querySelector("td.eg-tdcb");if(!cb)return;ev.preventDefault();ev.stopPropagation();var tg=cb.querySelector(".eg-tdbox")||cb;
+  ["pointerdown","mousedown","pointerup","mouseup","click"].forEach(function(n){tg.dispatchEvent(new MouseEvent(n,{bubbles:true,cancelable:true,view:window}))})},true);
+/* sticky table toolbar: a shadow while rows are under it */
+function stuckShadow(){try{$$("#egDrawer .eg-tdframe>.eg-tdhead, #epPage .eg-tdframe>.eg-tdhead").forEach(function(h){var t=h.parentNode.querySelector(":scope>.eg-tdtbl");if(!t)return;var on=t.getBoundingClientRect().top<h.getBoundingClientRect().bottom-1;if(h.classList.contains("ep-stuck")!==on)h.classList.toggle("ep-stuck",on)})}catch(e){}}
+document.addEventListener("scroll",function(){stuckShadow()},true);epStep(stuckShadow);
