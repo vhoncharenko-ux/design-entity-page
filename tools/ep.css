@@ -7553,3 +7553,10 @@ html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):n
 html body .tb-root :is(#egDrawer .eph-pinempty.eph-pinhint,#epPage .eph-pinemptysec:not(.eph-card) .eph-pinempty.eph-pinhint):not(#_):not(#_){margin:0 20px!important;padding:14px 10px 14px 16px!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important}   /* on the full page the hint is already a card with an outline */
 html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){max-width:292px!important}
 html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic:not(#_):not(#_):not(#_):not(#_){padding-right:32px!important}
+
+
+/* ===== 24.12: the Change tree button in the tools bar is a pill with its label always shown: "Report 23.12" ===== */
+html body .pd .pd-btn.ep-treebtn.ep-treebtn{width:auto!important;min-width:0!important;padding:0 14px 0 11px!important;gap:7px!important;font-size:0!important}
+html body .pd .pd-btn.ep-treebtn.ep-treebtn>*{display:inline-block!important}
+html body .pd .pd-btn.ep-treebtn.ep-treebtn .l{font:600 13px/1 -apple-system,BlinkMacSystemFont,Roboto,sans-serif;white-space:nowrap;letter-spacing:0}
+html body .ep-toast.ep-treenote{max-width:min(520px,calc(100vw - 32px));white-space:normal;text-align:left;line-height:18px;padding-top:10px;padding-bottom:10px}

@@ -193,7 +193,16 @@ _wij = open(_wi, encoding='utf8').read() if os.path.exists(_wi) else '{}'
 import hashlib as _hl
 _v2 = open(os.path.join(HERE, 'app-v2.js'), encoding='utf8').read()
 _bid = _hl.md5((APP + _v2 + open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()).encode('utf8')).hexdigest()[:10]
-APP = APP.replace('/* @@V2@@ */', 'var EP_BUILD="' + _bid + '",EP_BUILT="' + __import__('datetime').datetime.now(__import__('datetime').timezone(__import__('datetime').timedelta(hours=2))).strftime('%d.%m.%Y %H:%M') + '";var EP_WIMG=' + _wij + ';\n' + _v2)
+# the day the change tree covers (the last day with a build in tree/week.js): shown on the Change tree button where week.js itself cannot be read
+_tday = ''
+try:
+    _w = open(os.path.join(ROOT, 'tree', 'week.js'), encoding='utf8').read()
+    _w = __import__('json').loads(_w[_w.rindex('window.WEEK = ') + 14:].rstrip().rstrip(';'))
+    for _d in _w.get('days', []):
+        if _d.get('commit'): _tday = _d['date']
+except Exception:
+    pass
+APP = APP.replace('/* @@V2@@ */', 'var EP_TREE_DAY="' + _tday + '",EP_BUILD="' + _bid + '",EP_BUILT="' + __import__('datetime').datetime.now(__import__('datetime').timezone(__import__('datetime').timedelta(hours=2))).strftime('%d.%m.%Y %H:%M') + '";var EP_WIMG=' + _wij + ';\n' + _v2)
 APP = APP.replace('/* @@HELPERS@@ */', HELPERS).replace('/* @@INSPECTORS@@ */', INSPECTORS)
 EPCSS = open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()
 # AI assistant panel styles, shared with the Edge management prototype (the platform side panel ported from ui-ngx)

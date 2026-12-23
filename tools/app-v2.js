@@ -4314,13 +4314,27 @@ epStep(function(){tlSyncAll()});
 
 /* ===== 18.12, reworked 23.12: the change tree is a page of its own beside the prototype (tree/index.html with its data and screenshots — none of
    it is in this file). One button in the bottom tools bar goes to that page; the tree has "Prototype" to come back and "Open in prototype"
-   links (index.html#go-<route>). Not shown when the prototype itself runs inside a frame (a file preview). ===== */
-(function(){if(window.parent!==window)return;var URLT="tree/index.html";
+   links (index.html#go-<route>).
+   24.12: the button is always in the bar, also in a file preview, and says which day the report covers ("Report 23.12"). The day comes from
+   tree/week.js, read when the page opens; if that file cannot be reached (a single-file preview), the day baked in at build time is shown
+   and a click explains where the tree is instead of leading to a missing page. ===== */
+(function(){var URLT="tree/index.html",DAY=(typeof EP_TREE_DAY!=="undefined"&&EP_TREE_DAY)||"",avail=null;
   var IC='<svg viewBox="0 0 24 24"><path d="M6 4v12a2 2 0 0 0 2 2h4M6 9h6"/><rect x="12" y="6.5" width="7" height="5" rx="1.5"/><rect x="12" y="15.5" width="7" height="5" rx="1.5"/></svg>';
+  var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function longDay(d){try{var t=new Date(d+"T12:00:00Z");return WD[t.getUTCDay()]+" "+t.getUTCDate()+" "+MN[t.getUTCMonth()]+" "+t.getUTCFullYear()}catch(e){return d}}
+  function paint(){var b=document.getElementById("epTreeBtn");if(!b)return;var l=b.querySelector(".l"),tx=DAY?"Report "+DAY.slice(8,10)+"."+DAY.slice(5,7):"Report";if(l&&l.textContent!==tx)l.textContent=tx;
+    var tt="Change tree: the report"+(DAY?" for "+longDay(DAY):"")+" — what changed this week, day by day, with screenshots. Opens as a separate page";if(b.title!==tt)b.title=tt;b.setAttribute("aria-label",tt)}
   function ensureBtn(){if(document.getElementById("epTreeBtn"))return;var ab=document.getElementById("pdAbBtn");if(!ab)return;
-    var b=document.createElement("button");b.type="button";b.id="epTreeBtn";b.className="pd-btn pd-cmp";b.title="Change tree: what changed this week, day by day, with screenshots (opens as a separate page)";b.setAttribute("aria-label","Change tree");b.innerHTML=IC+"Change tree";ab.parentNode.insertBefore(b,ab)}
-  function open(){try{location.href=URLT}catch(e){}}
+    var b=document.createElement("button");b.type="button";b.id="epTreeBtn";b.className="pd-btn pd-cmp ep-treebtn";b.innerHTML=IC+'<span class="l"></span>';ab.parentNode.insertBefore(b,ab);paint()}
+  function note(){var o=document.getElementById("epTreeNote");if(o)o.remove();var x=document.createElement("div");x.id="epTreeNote";x.className="ep-toast ep-treenote";x.setAttribute("role","status");
+    x.textContent="The change tree"+(DAY?" (report for "+longDay(DAY)+")":"")+" is a separate page, tree/index.html. It opens from the published prototype or from the repo folder; this preview holds one file only.";
+    document.body.appendChild(x);setTimeout(function(){x.classList.add("out")},7000);setTimeout(function(){x.remove()},7400)}
+  function open(){if(avail===false){note();return}try{location.href=URLT}catch(e){}}
   document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest("#epTreeBtn")){ev.preventDefault();ev.stopPropagation();open()}},true);
+  /* the tree's own week.js says which day the report covers and proves the tree is reachable from here */
+  try{var sc=document.createElement("script");sc.src="tree/week.js";sc.async=true;
+    sc.onload=function(){var W=window.WEEK;avail=!!(W&&W.days);if(!avail)return;var d="";W.days.forEach(function(x){if(x.commit)d=x.date});if(d){DAY=d;paint()}};
+    sc.onerror=function(){avail=false};document.head.appendChild(sc)}catch(e){avail=false}
   window.epTreeOpen=open;
   ensureBtn();setTimeout(ensureBtn,700);setTimeout(ensureBtn,2500);if(location.hash==="#tree")open()})();
 
