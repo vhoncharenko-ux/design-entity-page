@@ -1955,7 +1955,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   if(lab==="Create widget"){dlgKChart(R.k);return}
   if(lab==="Copy key"){dlgToast("Key copied: "+R.k);return}
   if(lab==="Copy value"){var td=R.row&&tdN(R.row,3);dlgToast("Value copied: "+(td?(td.dataset.raw||td.childNodes[0].textContent):""));return}
-  if(/^Delete/.test(lab)){dlgOpen(lab+" '"+q(R.k)+"'?",'<div>Delete <b>'+R.k+'</b>'+(R.kind==="a"?"":" and all its history")+'? This cannot be undone.</div>',dlgBtn("Cancel","close")+dlgBtn("Delete","close",true),"ep-dlg-small");return}
+  if(/^Delete/.test(lab)){dlgOpen(lab+"?",'<div>Delete <b>'+R.k+'</b>'+(R.kind==="a"?"":" and all its history")+'? This cannot be undone.</div>',dlgBtn("Cancel","close")+dlgBtn("Delete","close",true),"ep-dlg-small");return}
   if(lab==="Edit value"){kvEditOpen(R)}},true);
 /* 09.12 review: "Create widget" works as in the platform (attribute-table "widget mode"): first pick a widgets bundle, then flip through
    its widgets showing this key (prev / next), then Add to dashboard. The bundle is remembered, as the platform remembers the last one. */
@@ -4631,7 +4631,7 @@ function ovTables(){try{if(!S.ovd)S.ovd="tables";var on=S.ovd==="tables",rt=docu
       while(n&&!n.classList.contains("eph-tl-sub")){if(n.classList.contains("eph-tl-lane")){var l=n.querySelector(".l"),b=n.querySelector(".eph-tlnow b"),nm=l?(l.getAttribute("title")||""):"";if(nm)rows.push('<tr data-ovgo="'+q(nm)+'"><td>'+q(nm)+'</td><td>'+ovSt(b?b.textContent.trim():"")+'</td></tr>')}n=n.nextElementSibling}
       if(!rows.length)return;var va=sub.querySelector(".eph-subla");
       rel+='<div class="eph-ovts"><div class="epd-sech eph-ovth"><span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(g)+'</i>'+q(g)+'</span><span class="flex-1"></span>'+(va?va.outerHTML:"")+'</div><div class="eg-tdframe eph-ovtf"><div class="eg-tdtbl"><table data-strong="1"><thead><tr><th>Name</th><th>State</th></tr></thead><tbody>'+rows.join("")+'</tbody></table></div></div></div>'});
-    var h=sec("Telemetry","Latest telemetry",tk.length?ovtFrame("Latest telemetry",r,tk):"")+sec("Attributes","Attributes",ak.length?ovtFrame("Attributes",r,ak):"")+rel+sec("Alarms","Alarms",ovtFrame("Alarms",r,null,5));if(!h)return;
+    var h=sec("Telemetry","Latest telemetry",tk.length?ovtFrame("Latest telemetry",r,tk):"")+sec("Attributes","Attributes",ak.length?ovtFrame("Attributes",r,ak):"")+rel+sec("Alarms","Alarms",ovAlOpen(ovtFrame("Alarms",r,null,0)));if(!h)return;
     var box=document.createElement("div");box.className="eph-ovt";box.innerHTML=h;(w.querySelector(".eph-pinsec")||w).appendChild(box)})}catch(e){}}
 epStep(ovTables);
 
@@ -5138,7 +5138,8 @@ function tblType(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),functio
 function rowActs(){try{$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){var ty=tblType(fr);if((fr.getAttribute("data-tbl")||"")!==ty){if(ty)fr.setAttribute("data-tbl",ty);else fr.removeAttribute("data-tbl")}if(!ty)return;
     var nosel=ty==="event"||ty==="audit";if(fr.classList.contains("ep-nosel")!==nosel)fr.classList.toggle("ep-nosel",nosel);
     [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var b=tr.querySelector("td:last-child button");if(!b||b.hasAttribute("data-menu"))return;
-      if(ty==="alarm"||ty==="audit"){if(b.getAttribute("data-rowact")!=="details"){b.setAttribute("data-rowact","details");b.title="Details";b.setAttribute("aria-label","Details");var i=b.querySelector(".mat-icon");if(i&&!i.firstElementChild)i.textContent="more_horiz"}}
+      if(ty==="alarm"){if(b.getAttribute("data-rowmenu")!=="alarm"){b.removeAttribute("data-rowact");b.setAttribute("data-rowmenu","alarm");b.title="Actions";b.setAttribute("aria-label","Actions");var i0=b.querySelector(".mat-icon");if(i0&&!i0.firstElementChild)i0.textContent="more_vert"}}
+      else if(ty==="audit"){if(b.getAttribute("data-rowact")!=="details"){b.setAttribute("data-rowact","details");b.title="Details";b.setAttribute("aria-label","Details");var i=b.querySelector(".mat-icon");if(i&&!i.firstElementChild)i.textContent="more_horiz"}}
       else if(ty==="cf"||ty==="ar"){if(b.getAttribute("data-rowmenu")!==ty)b.setAttribute("data-rowmenu",ty)}});
     if(ty==="cf"||ty==="ar"){var bar=fr.querySelector(".ep-tdselbar"),t=bar&&bar.querySelector(".ep-selt"),n=fr.querySelectorAll("tbody tr.ep-tdchk").length;if(t&&!SELM){var w=ty==="cf"?"calculated field":"alarm rule",x=n+" "+w+(n===1?"":"s")+" selected";if(t.textContent!==x)t.textContent=x}}})}catch(e){}}
 epStep(rowActs);
@@ -5150,9 +5151,13 @@ var ROWCTX=null;
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
   var mb=t.closest("[data-rowmenu],[data-rmore]");if(mb&&mb.closest("#egDrawer,#epPage")){ev.preventDefault();ev.stopPropagation();var ty=mb.getAttribute("data-rowmenu")||"rel",tr=mb.closest("tr,[data-rnode]"),nm="";
     if(ty==="rel"){nm=(tr&&tr.getAttribute("data-rnode")||"").split("|").slice(1).join("|")}else{var c=tr&&tdN(tr,2);nm=c?c.textContent.trim():""}
-    if(ROWCTX&&ROWCTX.btn===mb&&document.querySelector(".ep2-menu")){closeMenu();ROWCTX=null;return}openMenu(mb,ROWMENU[ty]);ROWCTX={type:ty,name:nm,btn:mb};return}
+    var items=ROWMENU[ty];if(ty==="alarm"){var frA=mb.closest(".eg-tdframe"),thA=frA?[].map.call(frA.querySelectorAll("thead th"),function(th){return th.textContent.trim()}):[],tc=tr&&tr.children[thA.indexOf("Type")],sx=tr?tr.textContent:"";nm=tc?tc.textContent.trim():"";
+      items=[{t:"Details",ic:"info_outline"}].concat(/Unacknowledged/.test(sx)?[{t:"Acknowledge",ic:"done"}]:[]).concat(/Active/.test(sx)?[{t:"Clear",ic:"clear"}]:[]).concat(["-",{t:"Delete",ic:"delete_outline",danger:1}])}
+    if(ROWCTX&&ROWCTX.btn===mb&&document.querySelector(".ep2-menu")){closeMenu();ROWCTX=null;return}openMenu(mb,items);ROWCTX={type:ty,name:nm,btn:mb,tr:tr};return}
   var it=t.closest(".ep2-menu button,.ep2-menu .mat-mdc-menu-item");if(it&&ROWCTX){ev.preventDefault();ev.stopPropagation();var lx=it.querySelector(".mat-mdc-menu-item-text")||it.querySelector("span:last-child")||it,lab=lx.textContent.trim(),c2=ROWCTX;ROWCTX=null;closeMenu();
-    var what=c2.type==="cf"?"calculated field":c2.type==="ar"?"alarm rule":"relation";
+    var what=c2.type==="cf"?"calculated field":c2.type==="ar"?"alarm rule":c2.type==="alarm"?"alarm":"relation";
+    if(c2.type==="alarm"&&lab==="Details"&&c2.tr){var frD=c2.tr.closest(".eg-tdframe"),thD=[].map.call(frD.querySelectorAll("thead th"),function(th){return th.textContent.trim()}),sD=c2.tr.textContent||"";GD.aldet=1;alDetailsRow(frD,c2.tr,thD,/Unacknowledged/.test(sD),/Active/.test(sD));return}
+    if(c2.type==="alarm"&&(lab==="Acknowledge"||lab==="Clear")){dlgToast(lab==="Acknowledge"?"1 alarm acknowledged":"1 alarm cleared");return}
     if(lab==="Delete"){GD.rdel={what:what,name:c2.name};dlgOpen("Are you sure you want to delete the "+what+" '"+q(c2.name)+"'?",'<div class="ep-dlg-text">Be careful, after the confirmation the '+what+' and all related data will become unrecoverable.</div>',dlgBtn("No","close")+dlgBtn("Yes","rdelyes",1),"ep-dlg-confirm");return}
     dlgToast("Prototype: "+lab+" — "+c2.name);return}
   if(ROWCTX&&!t.closest(".ep2-menu"))ROWCTX=null;
@@ -5748,7 +5753,7 @@ epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.appl
 var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
 
 /* alarm details: the status is a status pill (active = red wash, cleared = grey) */
-function aldSt(t){return '<span class="ep-ald-st '+(/^Active/.test(t)?"act":"clr")+'">'+q(t)+'</span>'}
+function aldSt(t){var a=/^Active/.test(t),u=/Unacknowledged/.test(t);return '<span class="ep-ald-st '+(a?"act":"clr")+'">'+(a?"Active":"Cleared")+'</span><span class="ep-ald-st '+(u?"una":"clr")+'">'+(u?"Unacknowledged":"Acknowledged")+'</span>'}
 /* 23.12: choosing a device profile (inline edit) shows a short line about the picked profile — transport, whether it is the default, its description.
    Beyond the platform (there the select shows only names). */
 function profInfoTxt(n){try{var p=awProfList().filter(function(r){return r.n===n})[0];if(!p)return "";var a=[];if(p.tt)a.push("Transport: "+(p.tt==="DEFAULT"?"Default (MQTT, HTTP, CoAP)":p.tt));if(p.def)a.push("Default profile");if(p.desc)a.push(p.desc);return a.join(" \u00b7 ")}catch(e){return ""}}
@@ -5794,3 +5799,17 @@ var foldSumL=foldSum;foldSum=function(rows){try{var parts=[],empty=/^(\u2014|-|N
 function menuDanger(){try{$$(".ep2-menu button").forEach(function(b){var t=(b.querySelector("span:not(.mat-icon)")||b).textContent.replace(/^(delete_outline|delete)/,"").trim();if(/^(Delete|Remove)\b/.test(t)&&!b.classList.contains("ep-mi-danger"))b.classList.add("ep-mi-danger")})}catch(e){}}
 epStep(menuDanger);try{new MutationObserver(function(){menuDanger()}).observe(document.body,{childList:true,subtree:false})}catch(e){}
 window.addEventListener("click",function(){setTimeout(menuDanger,0);setTimeout(menuDanger,60)},true);
+
+/* 23.12: Overview › Alarms lists only the alarms that still need attention — active or not acknowledged (at most 5) */
+function ovAlOpen(h){try{if(!h)return h;var b=document.createElement("div");b.innerHTML=h;var ths=[].map.call(b.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),si=ths.indexOf("Status");if(si<0)return h;var n=0;
+  [].slice.call(b.querySelectorAll("tbody tr")).forEach(function(tr){var c=tr.children[si],t=c?c.textContent:"";if(!/Active|Unacknowledged/.test(t)||n>=5){tr.remove();return}n++});
+  if(!n){var tb=b.querySelector("tbody");if(tb)tb.innerHTML='<tr class="ep-ovnone"><td colspan="'+ths.length+'">No active or unacknowledged alarms</td></tr>'}return b.innerHTML}catch(e){return h}}
+/* alarm details header as an entity header: icon plate, the alarm type as the name, "Alarm" under it; the Type row is not repeated */
+function aldHead(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d||d.querySelector(".ep-aldh-ic"))return;var h=d.querySelector(":scope>.ep-dlg-head"),t=h&&h.querySelector("h2");if(!t)return;
+  var row=[].filter.call(d.querySelectorAll(".ep-ald2>.ep-ald-r"),function(r){var k=r.querySelector(".k");return k&&k.textContent.trim()==="Type"})[0];if(!row)return;var ty=row.querySelector(".v").textContent.trim();row.remove();
+  t.textContent=ty;t.insertAdjacentHTML("beforebegin",'<span class="ep-aldh-ic">'+mi("notification_important")+'</span>');var w=document.createElement("div");w.className="ep-aldh-t";t.parentNode.insertBefore(w,t);w.appendChild(t);w.insertAdjacentHTML("beforeend",'<span class="s">Alarm</span>');d.setAttribute("aria-label","Alarm details: "+ty)}catch(e){}}
+epStep(aldHead);var dlgOpenAH=dlgOpen;dlgOpen=function(){var r=dlgOpenAH.apply(this,arguments);aldHead();return r};
+
+/* Check connectivity: a step's description is a description (it shared the class of the group titles); "instructions" reads as the link it is on the platform */
+function connDesc(){try{$$(".ep-dlg.ep-dlg-conn .ep-ftbl .h>span:first-child").forEach(function(x){if(x.textContent.trim()==="Time")x.textContent="Last update time"});$$(".ep-dlg.ep-dlg-conn .ep-cstep>.ep-fpanel-x").forEach(function(x){if(x.classList.contains("ep-cdesc"))return;x.classList.add("ep-cdesc");x.classList.remove("ep-fpanel-x");x.innerHTML=x.innerHTML.replace(/\binstructions\b/,'<a class="ep-cdesc-a" role="link" tabindex="0" title="Opens the installation guide of the tool">instructions</a>')})}catch(e){}}
+epStep(connDesc);var connTitlesD=connTitles;connTitles=function(){connTitlesD();connDesc()};var dlgOpenCD=dlgOpen;dlgOpen=function(){var r=dlgOpenCD.apply(this,arguments);connDesc();return r};var osSegCD=osSeg;osSeg=function(){osSegCD();connDesc()};
