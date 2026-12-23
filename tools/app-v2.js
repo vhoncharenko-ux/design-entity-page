@@ -6124,3 +6124,58 @@ if(!S.def2912){S.banclr="color";S.sdiv="clean";S.def2912=1;try{save()}catch(e){}
 function connStMove(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(!d)return;var t=d.querySelector(".ep-cstep-tel .ep-fpanel-t");if(!t)return;var hs=d.querySelectorAll(".ep-dlg-head .ep-cstate"),cur=t.querySelector(".ep-cstate");
   if(hs.length){var h=hs[hs.length-1];if(cur){if(cur.textContent!==h.textContent||cur.className!==h.className.replace(" ep-cstate-h","")+" ep-cstate-s"){cur.textContent=h.textContent;cur.className=h.className.replace(" ep-cstate-h","")+" ep-cstate-s"}}else{var n=h.cloneNode(true);n.classList.remove("ep-cstate-h");n.classList.add("ep-cstate-s");t.appendChild(n)}}}catch(e){}}
 epStep(connStMove);
+
+
+/* ===== 23.12 review (34): new illustrations for the explainer banners ===== */
+/* Illustrations for the explainer banners (device, gateway): soft gradient fills, round shapes, thick round lines.
+   Palette: dark green #033633, green #86c96f, beige #ece8dd. */
+var ILDK="#033633",ILGR="#86c96f",ILBG="#ece8dd",ILCAP='font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="rgba(0,0,0,.6)" text-anchor="middle"';
+function illDefs(p){return '<defs>'+
+ '<linearGradient id="'+p+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+ILGR+'"/><stop offset="1" stop-color="'+ILGR+'" stop-opacity=".12"/></linearGradient>'+
+ '<linearGradient id="'+p+'gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bd786"/><stop offset="1" stop-color="#5fb26a"/></linearGradient>'+
+ '<linearGradient id="'+p+'d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c5148"/><stop offset="1" stop-color="'+ILDK+'"/></linearGradient>'+
+ '<linearGradient id="'+p+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+ILBG+'"/><stop offset="1" stop-color="'+ILBG+'" stop-opacity=".1"/></linearGradient>'+
+ '<linearGradient id="'+p+'t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c5148" stop-opacity=".55"/><stop offset="1" stop-color="#0c5148" stop-opacity="0"/></linearGradient>'+
+ '</defs>'}
+var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="A device sends telemetry and attributes to ThingsBoard">'+illDefs("ed")+
+ /* soft shapes behind */
+ '<circle cx="108" cy="98" r="76" fill="url(#edb)"/>'+
+ '<rect x="338" y="8" width="96" height="168" rx="26" fill="url(#edg)" opacity=".7"/>'+
+ '<rect x="20" y="20" width="34" height="34" rx="11" fill="url(#edg)" transform="rotate(-14 37 37)"/>'+
+ '<rect x="246" y="140" width="26" height="26" rx="9" fill="url(#edt)" transform="rotate(12 259 153)"/>'+
+ /* the flows */
+ '<path d="M150 80H306M150 116H306" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
+ '<rect x="184" y="66" width="88" height="28" rx="14" fill="'+ILBG+'"/><text x="228" y="84.5" font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="'+ILDK+'" text-anchor="middle">telemetry</text>'+
+ '<rect x="184" y="102" width="88" height="28" rx="14" fill="'+ILBG+'"/><text x="228" y="120.5" font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="'+ILDK+'" text-anchor="middle">attributes</text>'+
+ /* the device */
+ '<path d="M90 52V40M126 52V40M90 156V144M126 156V144M62 80H50M62 116H50" fill="none" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round"/>'+
+ '<rect x="62" y="52" width="92" height="92" rx="26" fill="url(#edd)"/>'+
+ '<rect x="86" y="76" width="44" height="44" rx="13" fill="url(#edgs)"/><circle cx="108" cy="98" r="7" fill="'+ILBG+'"/>'+
+ /* the platform */
+ '<rect x="306" y="46" width="118" height="104" rx="24" fill="url(#edd)"/>'+
+ '<circle cx="326" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/><circle cx="338" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/><circle cx="350" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/>'+
+ '<path d="M326 124l19-18 15 9 20-28 16 12" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="398" cy="98" r="7" fill="'+ILBG+'"/>'+
+ '<rect x="386" y="118" width="56" height="46" rx="14" fill="url(#edb)" opacity=".95"/>'+
+ '<text x="108" y="180" '+ILCAP+'>Device</text><text x="365" y="180" '+ILCAP+'>ThingsBoard</text></svg>';
+function devTile(y){return '<rect x="22" y="'+y+'" width="42" height="42" rx="13" fill="url(#eggs)"/><rect x="35" y="'+(y+13)+'" width="16" height="16" rx="5" fill="'+ILDK+'"/>'}
+var ILL_GW='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Several devices send data to a gateway; the gateway passes it to ThingsBoard">'+illDefs("eg")+
+ '<circle cx="228" cy="88" r="74" fill="url(#egb)"/>'+
+ '<rect x="350" y="4" width="92" height="160" rx="26" fill="url(#egg)" opacity=".7"/>'+
+ '<rect x="96" y="6" width="26" height="26" rx="9" fill="url(#egt)" transform="rotate(14 109 19)"/>'+
+ /* devices → gateway */
+ '<path d="M64 35C128 35 124 88 182 88M64 88H182M64 141C128 141 124 88 182 88" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
+ devTile(14)+devTile(67)+devTile(120)+
+ /* gateway */
+ '<rect x="182" y="42" width="92" height="92" rx="26" fill="url(#egd)"/>'+
+ '<rect x="202" y="94" width="52" height="22" rx="9" fill="url(#eggs)"/><circle cx="216" cy="105" r="3.2" fill="'+ILDK+'"/><circle cx="227" cy="105" r="3.2" fill="'+ILDK+'"/>'+
+ '<path d="M228 94V80" stroke="'+ILBG+'" stroke-width="4.5" stroke-linecap="round"/><path d="M216 73a17 17 0 0 1 24 0M207 64a30 30 0 0 1 42 0" fill="none" stroke="'+ILBG+'" stroke-width="4.5" stroke-linecap="round"/>'+
+ /* gateway → platform */
+ '<path d="M274 88H330" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round"/><path d="M322 78l10 10-10 10" fill="none" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+ '<rect x="340" y="42" width="104" height="92" rx="24" fill="url(#egd)"/>'+
+ '<circle cx="358" cy="60" r="3.5" fill="'+ILBG+'" opacity=".55"/><circle cx="370" cy="60" r="3.5" fill="'+ILBG+'" opacity=".55"/>'+
+ '<path d="M358 112l16-15 13 8 17-24 14 10" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="420" cy="90" r="6.5" fill="'+ILBG+'"/>'+
+ '<text x="43" y="182" '+ILCAP+'>Devices</text><text x="228" y="154" '+ILCAP+'>Gateway</text><text x="392" y="154" '+ILCAP+'>ThingsBoard</text></svg>';
+
+
+XDEVSVG=ILL_DEV;
+var gwExplainHIll=gwExplainH;gwExplainH=function(){return gwExplainHIll().replace(/<svg[\s\S]*<\/svg>/,ILL_GW)};
