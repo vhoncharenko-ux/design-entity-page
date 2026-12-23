@@ -6907,3 +6907,19 @@ html body .tb-root.tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe.ep-lrow
 html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov :is(thead,tbody) tr:not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr) 110px 150px 126px 44px!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer .eg-tdframe.ep-lrows,.eph-ovtf.ep-lrov) thead th:not(#_):not(#_):not(#_):not(#_){width:auto!important;min-width:0!important;max-width:none!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead th:nth-child(2):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov thead th:nth-child(6):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+.tb-root .ep-relbl{font-size:0!important;letter-spacing:0}
+.tb-root .ep-relbl::after{content:attr(data-l);font-size:13px;line-height:20px}
+.tb-root .epd-v>.ep-relbl::after{font-size:14px}
+/* full page: the side facts keep the first row only (Owner and Groups are in Organization right below) */
+html body .tb-root #epPage aside.eph-side>.ep-fside>.eph-fact:nth-child(n+3):not(#_){display:none!important}
+/* full page: no extra room above the second-level tabs */
+html body .tb-root.tb-root.tb-root.tb-root #epPage .ep2-subtabs:not(#_):not(#_):not(#_):not(#_){margin-top:0!important}
+/* full page: a divider under the header toolbar */
+html body .tb-root mat-toolbar.tb-nav-header-toolbar:has(.eph-entic):not(#_){border-bottom:1px solid rgba(0,0,0,.12)!important;box-sizing:border-box}
+/* unread dot: before the name, on its line, in the gutter (names stay aligned) */
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe tbody tr td.ep-unack:not(#_):not(#_)::after,html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf tbody tr td.ep-unack:not(#_):not(#_)::after{content:none!important;display:none!important}
+html body .tb-root td.ep-unack:not(#_){position:relative!important;overflow:visible!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_)::before{content:""!important;display:block!important;position:absolute;left:-6px;top:8px;width:8px;height:8px;border-radius:50%;background:#1a73e8;margin:0!important;font-size:0!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_)::before{left:-14px}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_):not(#_)::before{width:6px;height:6px;left:-3px;top:9px}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root .eph-ovtf.ep-lrov tbody tr td.ep-unack:not(#_):not(#_):not(#_):not(#_):not(#_)::before{left:-12px}
