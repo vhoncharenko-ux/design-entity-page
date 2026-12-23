@@ -3739,7 +3739,7 @@ function awChips(){var f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(func
     '<input data-awgrp placeholder="Entity group list" autocomplete="off" aria-label="Groups" role="combobox" aria-haspopup="listbox">'+mi("arrow_drop_down")+'</span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
 function awDev(){var f=AW.f,lw=awIsLw(),h="";
   if(AW.step===0)h=awF("name","Name*")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+awF("label","Label")+awF("desc","Description",{area:1})+
-    '<div class="ep-awgw"><div class="ep-awtrow"><span class="l" id="awGwL">Gateway</span>'+'<label class="ep-awcb ep-awcb-in"><input type="checkbox" data-awc="gw" aria-labelledby="awGwL"'+(f.gw?" checked":"")+'><span class="ep-awgw-t">This device is a gateway</span></label>'+'</div>'+gwExplainH()+'</div>';
+    '<div class="ep-awgw">'+gwExplainH()+'<div class="ep-awtrow"><span class="l" id="awGwL">Gateway</span>'+'<label class="ep-awcb ep-awcb-in"><input type="checkbox" data-awc="gw" aria-labelledby="awGwL"'+(f.gw?" checked":"")+'><span class="ep-awgw-t">This device is a gateway</span></label>'+'</div></div>';
   /* 22.12: Owner and groups is its own step after Device details */
   else if(AW.step===1)h=awSel("owner","Owner*",["Tenant"].concat(gCustList()))+awChips();
   else if(lw)h='<div class="ep-awgt">Client Security Config</div>'+awF("ep","Endpoint Client Name*")+awSel("lwmode","Security config mode",["No Security"]);
@@ -5641,9 +5641,9 @@ var XDEVSVG=(function(){var T="#00695c",ar=function(y,lab){return '<line x1="126
   [118,134].map(function(y,i){return '<rect x="298" y="'+y+'" width="'+[44,56][i]+'" height="6" rx="3" fill="rgba(0,0,0,.14)"/><rect x="'+[392,380][i]+'" y="'+y+'" width="'+[46,58][i]+'" height="6" rx="3" fill="rgba(0,105,92,.28)"/>'}).join("")+
   '<text x="366" y="176" font-size="11.5" fill="rgba(0,0,0,.6)" text-anchor="middle">stores data · raises alarms</text></g></svg>'})();
 function xdevH(){return '<div class="ep-xban"><div class="tx"><h3 class="t">What a device is</h3><p class="d">A <b>device</b> sends <b>telemetry</b> and <b>attributes</b> to ThingsBoard. Create its record here; it connects later with its <b>credentials</b>.</p><a class="lnk" href="https://thingsboard.io/docs/user-guide/ui/devices/" target="_blank" rel="noopener">Learn more in the documentation'+mi("open_in_new")+'</a></div><div class="pic">'+XDEVSVG+'</div><button type="button" class="hide" data-xdevhide title="Hide this explanation; the (?) brings it back">Hide</button></div>'}
-var awShell37=awShell;awShell=function(o){var x=awShell37.apply(this,arguments);try{var dl=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev"),bd=dl&&dl.querySelector(".ep-aw-body");if(bd&&!S.xdevHide&&AW.step===0&&dl.querySelector(".ep-awst")&&!dl.querySelector(".ep-xban"))bd.insertAdjacentHTML("afterbegin",xdevH())}catch(e){}return x};
-window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest("[data-xdevhide]")){ev.preventDefault();ev.stopPropagation();S.xdevHide=1;try{save()}catch(e){}var b=document.querySelector(".ep-dlg.ep-aw .ep-xban");if(b)b.remove();return}
-  var h=t.closest('.ep-dlg.ep-aw.ep-aw-dev [data-aw="help"]');if(h&&S.xdevHide){ev.preventDefault();ev.stopPropagation();S.xdevHide=0;try{save()}catch(e){}var bd=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev .ep-aw-body");if(bd&&!bd.querySelector(".ep-xban")){bd.insertAdjacentHTML("afterbegin",xdevH());bd.scrollTop=0}}},true);
+var awShell37=awShell;awShell=function(o){var x=awShell37.apply(this,arguments);try{var dl=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev"),bd=dl&&dl.querySelector(".ep-aw-body");if(bd&&!S.xdevHide&&AW.step===0&&dl.querySelector(".ep-awst")&&!dl.querySelector(".ep-xban:not(.ep-xban-gw)"))bd.insertAdjacentHTML("afterbegin",xdevH())}catch(e){}return x};
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest("[data-xdevhide]")){ev.preventDefault();ev.stopPropagation();S.xdevHide=1;try{save()}catch(e){}var b=document.querySelector(".ep-dlg.ep-aw .ep-xban:not(.ep-xban-gw)");if(b)b.remove();return}
+  var h=t.closest('.ep-dlg.ep-aw.ep-aw-dev [data-aw="help"]');if(h&&S.xdevHide){ev.preventDefault();ev.stopPropagation();S.xdevHide=0;try{save()}catch(e){}var bd=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev .ep-aw-body");if(bd&&!bd.querySelector(".ep-xban:not(.ep-xban-gw)")){bd.insertAdjacentHTML("afterbegin",xdevH());bd.scrollTop=0}}},true);
 
 
 /* ===== 22.12 review (38) ===== */
@@ -6081,7 +6081,8 @@ function gMore(){try{var on=S.gmore==="more",want=on?"open":"fold";if(S.gmoreApp
   $$("#egDrawer .ep-body>.eph-dsecs2").forEach(function(box){var btn=box.previousElementSibling;if(btn&&!btn.classList.contains("ep-gmore"))btn=null;
     if(!on){if(btn)btn.remove();if(box.classList.contains("ep-gmhid"))box.classList.remove("ep-gmhid");return}
     if(!btn){box.insertAdjacentHTML("beforebegin",'<button type="button" class="ep-gmore" data-gmore="1" aria-expanded="false"><span class="t"></span>'+mi("expand_more")+'</button>');btn=box.previousElementSibling}
-    var t=btn.querySelector(".t"),lab=GMO?"Show less":"Show more";if(t.textContent!==lab)t.textContent=lab;if(btn.getAttribute("aria-expanded")!==String(!!GMO))btn.setAttribute("aria-expanded",String(!!GMO));
+    var nm=[].map.call(box.querySelectorAll(".eph-dsub"),function(h){return ((h.querySelector("span")||h).textContent||"").trim()}).filter(function(x){return x}),list=nm.length>1?nm.slice(0,-1).join(", ")+" and "+nm[nm.length-1]:nm.join("");
+    var t=btn.querySelector(".t"),lab=(GMO?"Hide ":"Show ")+(list||"more");if(t.textContent!==lab)t.textContent=lab;if(btn.getAttribute("aria-expanded")!==String(!!GMO))btn.setAttribute("aria-expanded",String(!!GMO));
     if(btn.classList.contains("open")!==!!GMO)btn.classList.toggle("open",!!GMO);if(box.classList.contains("ep-gmhid")===!!GMO)box.classList.toggle("ep-gmhid",!GMO)})}catch(e){}}
 epStep(gMore);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gmore]");if(!b)return;ev.preventDefault();ev.stopPropagation();GMO=GMO?0:1;gMore()},true);

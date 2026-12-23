@@ -7360,7 +7360,7 @@ html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-ro
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alackrow:not(:hover):not(.ep-tdchk):not(#_):not(#_):not(#_){background:#f5f6f7!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alackrow:hover:not(.ep-tdchk):not(#_):not(#_):not(#_){background:#eceef0!important}
 /* alarm details: Close sits in the top right corner of the header */
-html body .ep-dlg.ep-dlg-ald>.ep-dlg-head>button:last-of-type:not(#_):not(#_):not(#_){align-self:flex-start!important;margin-top:-8px!important;margin-right:0!important}
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-head>button:last-of-type:not(#_):not(#_):not(#_){align-self:flex-start!important;margin-top:-4px!important;margin-right:0!important}
 
 /* ===== 23.12 review (20): Show more for the field groups ===== */
 html body .tb-root :is(#egDrawer,#epPage) .ep-body>.eph-dsecs2.ep-gmhid:not(#_):not(#_):not(#_){display:none!important}
@@ -7371,3 +7371,13 @@ html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore.open .mat-icon:not(
 html body .tb-root.ep-grptop :is(#egDrawer,#epPage) .ep-body>.ep-gmore:not(#_){order:1}
 /* 23.12 (21): Overview section titles (Alarms, Telemetry, Attributes …) carry no icon either */
 html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovth .eph-subic:not(#_):not(#_):not(#_):not(#_){display:none!important}
+/* expanded groups: less air above each group title */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs2 .eph-dsub:not(.ep-fold):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:0!important;border-top-width:0!important;padding-top:4px!important}
+/* Add new device: the gateway banner stands above the Gateway row */
+html body .ep-dlg.ep-aw .ep-awgw:not(#_):not(#_){padding-top:0!important}
+html body .ep-dlg.ep-aw .ep-awgw .ep-xban.ep-xban-gw:not(#_):not(#_){margin:0 -20px 8px!important;border-bottom:1px solid #eee!important}
+/* table header line: the same single line as the row dividers (the cell border used to double it) */
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:not(.ep-lrows):not(.ep-lrov) .eg-tdtbl thead th:not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom-color:transparent!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:not(.ep-lrows):not(.ep-lrov) .eg-tdtbl thead th:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom:0!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)!important}
+/* Overview section title: 6px under it */
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovt .eph-ovts>.epd-sech.eph-ovth:not(#_):not(#_):not(#_):not(#_):not(#_){padding-bottom:6px!important}
