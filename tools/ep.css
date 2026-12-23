@@ -7553,3 +7553,5 @@ html body .ep-dlg .ep-relpill:not(#_){flex:0 1 auto;min-width:0}
 #epStale~#epNewVer,#epNewVer~#epStale{top:68px}
 /* Check connectivity: the Protocol label sits on the middle line of its switch */
 html body .ep-dlg.ep-dlg-conn label.ep-protol>span:first-child:not(.ep-protow):not(#_):not(#_):not(#_){padding-top:0!important;min-height:36px;display:inline-flex!important;align-items:center}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):not(#_):not(#_):not(#_):not(#_){max-width:240px!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic:not(#_):not(#_):not(#_){padding-right:44px!important}
