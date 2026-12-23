@@ -259,7 +259,7 @@ window.WEEK = {
    "base": "01d04da4bac8d29e",
    "d1": "3a542f79fb624a37",
    "d2": "a64842019d489d76",
-   "d3": "00106acf048e42c4"
+   "d3": "7b8d26b3c354f465"
   },
   "add-hub": {
    "base": "de04ceffbab9dd7d",
@@ -588,9 +588,9 @@ window.WEEK = {
   {
    "key": "d3",
    "date": "2026-12-23",
-   "commit": "3fb8b44",
-   "blob": "0317801e140c",
-   "commits": 48,
+   "commit": "b4d3648",
+   "blob": "484a75e69957",
+   "commits": 50,
    "subjects": [
     "Facts strip: Owner instead of Customer; system events in green",
     "Review 23.12: alarm details (type first, status pill, entity pill link), unread dot, Organization under the tables, credentials dialog from the list, banner graphic, wizard tweaks, profile info",
@@ -639,7 +639,9 @@ window.WEEK = {
     "Change tree: Wed 23.12, evening changes (pin hint plate, illustrations)",
     "Change tree button: a labelled pill in the tools bar that names the report day (Report 23.12), shown in file previews too",
     "Change tree: Wed 23.12, tree button with the report day",
-    "Illustrations: device without the core dot, green pins; soft circles and small light details white instead of beige"
+    "Illustrations: device without the core dot, green pins; soft circles and small light details white instead of beige",
+    "Change tree: nodes changed on earlier days are dim blue and dim green (label, marker, branch); Wed 23.12 illustrations re-shot",
+    "Device illustration: pins in the colour of the chip"
    ]
   },
   {
