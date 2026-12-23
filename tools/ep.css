@@ -7487,3 +7487,23 @@ html body .ep-dlg.ep-aw .ep-awgw .ep-xban.ep-xban-gw:not(#_):not(#_):not(#_):not
 html body .ep-dlg.ep-aw .ep-awlic{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:8px;vertical-align:-3px;font-style:normal;color:rgba(0,0,0,.54)}
 html body .ep-dlg.ep-aw .ep-awlic .mat-icon:not(#_):not(#_){font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:rgba(0,0,0,.54)!important}
 html body .ep-dlg.ep-aw .ep-awlic.ep-awlic-d{border-radius:4px;background:rgba(0,0,0,.38);color:#fff;font:700 10px/16px Roboto,sans-serif}
+/* ===== 23.12 review (36) ===== */
+/* Add new device: no spare room under the "What a device is" banner */
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw):not(#_):not(#_):not(#_){padding-bottom:10px!important;margin-bottom:0!important}
+/* Check connectivity: Protocol / Operating system sit in a quiet box above the instruction, no divider under it */
+html body .ep-dlg.ep-dlg-conn>.ep-dlg-body>.ep-ctop:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:16px 20px 0!important;padding:12px 16px!important;border:0!important;border-radius:10px!important;background:#f5f6f7!important}
+/* ===== 23.12 review (37) ===== */
+html body .ep-dlg.ep-aw .ep-aw-body .l:has(>.ep-awlic):not(#_):not(#_){display:inline-flex!important;align-items:center!important}
+html body .ep-dlg.ep-aw .ep-awlic:not(#_){vertical-align:0;flex:none}
+/* "What a device is": the type of the gateway explainer, no line under the banner */
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw):not(#_):not(#_):not(#_):not(#_){border-bottom:0!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .t:not(#_):not(#_){margin:0 0 4px!important;font:500 15px/22px Roboto,sans-serif!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .d:not(#_):not(#_){font:400 13px/18px Roboto,sans-serif!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .lnk:not(#_):not(#_):not(#_){margin-top:8px!important;font:500 13px/18px Roboto,sans-serif!important}
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .lnk .mat-icon:not(#_):not(#_):not(#_):not(#_){font-size:14px!important;width:14px!important;height:14px!important;line-height:14px!important}
+/* island: icon-only buttons keep the icon in the middle of the plate */
+html body .ep-selisland button:is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important}
+html body .ep-selisland:not(.ep-isl-list) button:is(.mdc-icon-button,.ep-ib) .mdc-button__label:not(#_):not(#_){display:none!important}
+html body .ep-selisland button:is(.mdc-icon-button,.ep-ib) .mat-icon:not(#_):not(#_):not(#_):not(#_){margin:0!important;position:static!important}
+html body .ep-selisland button:is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;min-width:32px!important;height:32px!important;padding:0!important}
+html body .ep-selisland.ep-isl-list:not(.cmp) button[title]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:auto!important;padding:0 10px 0 8px!important;gap:6px!important}

@@ -6148,7 +6148,7 @@ var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria
  '<circle cx="192" cy="80" r="6" fill="'+ILDK+'"/><circle cx="228" cy="80" r="6" fill="'+ILDK+'"/><circle cx="264" cy="80" r="6" fill="'+ILDK+'"/>'+
  '<circle cx="210" cy="116" r="6" fill="'+ILDK+'"/><circle cx="246" cy="116" r="6" fill="'+ILDK+'"/><circle cx="282" cy="116" r="6" fill="'+ILDK+'"/>'+
  /* the device */
- '<path d="M90 52V40M126 52V40M90 156V144M126 156V144M62 80H50M62 116H50" fill="none" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round"/>'+
+ '<path d="M90 52V39M126 52V39M90 157V144M126 157V144M62 80H49M62 116H49" fill="none" stroke="'+ILDK+'" stroke-width="8" stroke-linecap="round"/>'+
  '<rect x="62" y="52" width="92" height="92" rx="26" fill="url(#edd)"/>'+
  '<rect x="86" y="76" width="44" height="44" rx="13" fill="url(#edgs)"/><circle cx="108" cy="98" r="7" fill="'+ILBG+'"/>'+
  /* the platform */
@@ -6157,7 +6157,7 @@ var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria
  '<path d="M326 124l19-18 15 9 20-28 16 12" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="398" cy="98" r="7" fill="'+ILBG+'"/>'+
  '<rect x="386" y="118" width="56" height="46" rx="14" fill="url(#edb)" opacity=".95"/>'+
  '<text x="108" y="180" '+ILCAP+'>Device</text><text x="365" y="180" '+ILCAP+'>ThingsBoard</text></svg>';
-function devTile(y){return '<rect x="22" y="'+y+'" width="42" height="42" rx="13" fill="url(#eggs)"/><rect x="35" y="'+(y+13)+'" width="16" height="16" rx="5" fill="'+ILDK+'"/>'}
+function devTile(y){return '<rect x="22" y="'+y+'" width="42" height="42" rx="13" fill="#a3d9b6"/><rect x="35" y="'+(y+13)+'" width="16" height="16" rx="5" fill="'+ILDK+'"/>'}
 var ILL_GW='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Several devices send data to a gateway; the gateway passes it to ThingsBoard">'+illDefs("eg")+
  '<circle cx="228" cy="88" r="74" fill="url(#egb)"/>'+
  '<rect x="350" y="4" width="92" height="160" rx="26" fill="url(#egg)" opacity=".7"/>'+
