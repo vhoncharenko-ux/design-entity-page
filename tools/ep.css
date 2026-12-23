@@ -7168,3 +7168,11 @@ html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-
 html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>.eg-search input:not(#_):not(#_){display:block!important;width:100%!important;opacity:1!important}
 html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>button:is([title="Search"],[aria-label="Search"],.ep-tdsrch):not(#_):not(#_):not(#_):not(#_){display:none!important}
 html body .tb-root.tb-root.tb-root.tb-root.ep-selisl :is(#egDrawer,#epPage) .eg-tdframe>.eg-tdhead>.tb-toggle-header:not(#_):not(#_):not(#_):not(#_){order:-1!important}
+/* Overview section icons: the same grey as the icons of Processing / Organization / Firmware */
+html body .tb-root.tb-root.tb-root .eph-ovt .eph-ovth .eph-subic:not(#_):not(#_),html body .tb-root.tb-root.tb-root .eph-ovt .eph-ovth .eph-subic :is(.mat-icon,svg,i):not(#_):not(#_):not(#_){color:rgba(0,0,0,.38)!important;fill:currentColor!important;opacity:1!important}
+/* 23.12: server-computed key — a lock in the place of the fx mark (hint on hover) */
+html body .tb-root #egDrawer .eg-tdtbl td>.ep-kfx.ep-klock:not(#_)::before,html body #epPage .eg-tdtbl td>.ep-kfx.ep-klock:not(#_)::before{content:"lock";font:normal 400 16px/20px "Material Icons";font-feature-settings:"liga";-webkit-font-feature-settings:"liga";letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;color:rgba(0,0,0,.38);display:inline-block;width:16px;height:20px;overflow:hidden;vertical-align:middle}
+html body #egDrawer .eg-tdtbl td>.ep-kfx.ep-klock:not(#_),html body #epPage .eg-tdtbl td>.ep-kfx.ep-klock:not(#_){display:inline-block;margin-left:8px;vertical-align:middle;cursor:help;line-height:0}
+/* 23.12: icon buttons of a table header — the icon sits in the middle of its hover plate */
+html body .tb-root .eg-tdhead>button.mat-mdc-icon-button:not(#_):not(#_),html body #epPage .eg-tdhead>button.mat-mdc-icon-button:not(#_):not(#_){display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+html body .tb-root .eg-tdhead>button.mat-mdc-icon-button>.mat-icon:not(#_):not(#_),html body #epPage .eg-tdhead>button.mat-mdc-icon-button>.mat-icon:not(#_):not(#_){margin:0!important;position:static!important;display:block!important}

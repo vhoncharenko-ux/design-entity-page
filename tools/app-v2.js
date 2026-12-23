@@ -5618,8 +5618,12 @@ pdAdd("kchip","Table keys","Key column of Attributes and Latest telemetry: plain
 var KFX={tvoc:"TVOC index",maintenanceDue:"Maintenance due date",comfortIndex:"Comfort index"};
 function keyChips(){try{var on=S.kchip==="chip";$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ix=ths.indexOf("Key");if(ix<0)return;
   [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var td=tr.children[ix];if(!td)return;var c=td.querySelector(":scope>.ep-kc");
-    if(on&&!c){if(td.children.length)return;var k=td.textContent.trim();if(!k)return;td.innerHTML='<span class="ep-kc">'+q(k)+'</span>'+(KFX[k]?'<i class="ep-kfx" role="img" tabindex="0" data-why="Calculated field: '+q(KFX[k])+'" aria-label="Calculated field: '+q(KFX[k])+'"></i>':'')}
-    else if(!on&&c){td.textContent=c.textContent}})})}catch(e){}}
+    /* 23.12: a server-computed key (active) gets a lock where the fx mark stands; the reason is in the hover hint, not in a chip by the value */
+    var sy=tr.querySelector(".eph-sys");if(sy){sy.remove();tr.setAttribute("data-ksys","1")}
+    var lk=td.querySelector(":scope>.ep-klock");
+    if(on&&!c){if(td.children.length>(lk?1:0))return;var k=td.textContent.trim();if(!k)return;td.innerHTML='<span class="ep-kc">'+q(k)+'</span>'+(KFX[k]?'<i class="ep-kfx" role="img" tabindex="0" data-why="Calculated field: '+q(KFX[k])+'" aria-label="Calculated field: '+q(KFX[k])+'"></i>':'');lk=null}
+    else if(!on&&c){td.textContent=c.textContent;lk=null}
+    if(tr.getAttribute("data-ksys")&&!lk)td.insertAdjacentHTML("beforeend",'<i class="ep-kfx ep-klock" role="img" tabindex="0" data-why="Computed by the server" aria-label="Computed by the server"></i>')})})}catch(e){}}
 epStep(keyChips);
 
 
