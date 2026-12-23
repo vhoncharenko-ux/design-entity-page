@@ -7261,7 +7261,6 @@ html body .ep-dlg.ep-dlg-confirm:not(:has(.ep-awst)) .ep-dlg-head:not(#_){border
 html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg:not(#_){row-gap:18px!important}
 html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg>*+*:not(#_){margin-top:6px}
 html body .ep-dlg .ep-pcards [data-osv]:not(#_):not(#_):not(#_){border-radius:6px!important}
-html body .ep-dlg.ep-dlg-conn .ep-cgt-row{display:none!important}
 /* relation line: the device chip carries the device icon */
 html body .tb-root .ep-rline-chip .mat-icon:not(#_):not(#_){font-size:14px!important;width:14px!important;height:14px!important;line-height:14px!important;margin-right:5px;vertical-align:-2px;color:rgba(0,0,0,.54)!important}
 /* New widget: key chips and the Add key list start with the value type icon */
@@ -7349,3 +7348,24 @@ html body .tb-root #epPage .eg-tdtbl td>.ep-kfx:focus-visible{outline:2px solid 
 html body .tb-root.tb-root #epPage .eph-ovt .eph-ovts>.eph-ovth:not(#_):not(#_):not(#_):not(#_){padding-top:12px!important;padding-bottom:8px!important}
 html body .tb-root #epPage .eph-main>.eph-dvw:not(#_):not(#_){margin-bottom:8px!important}
 html body .tb-root #epPage .eph-main>.eph-ov:not(#_):not(#_){margin-top:0!important}
+
+/* ===== 23.12 review (19) ===== */
+/* Overview: less room above the titles of the sections after the first */
+html body .tb-root.tb-root :is(#egDrawer) .eph-ovt .eph-ovts:not(:first-child)>.eph-ovth:not(#_):not(#_):not(#_):not(#_){padding-top:20px!important}
+/* Check connectivity: the latest telemetry table spans the full width of the dialog content */
+html body .ep-dlg.ep-dlg-conn .ep-cstep-tel>.ep-ftbl:not(#_):not(#_):not(#_):not(#_){margin:12px 0 0 0!important}
+/* alarms (23.12, 19): swapped — not acknowledged rows are white (the bold name stays), acknowledged rows are grey */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alunrow:not(:hover):not(.ep-tdchk):not(#_):not(#_):not(#_){background:#fff!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alunrow:hover:not(.ep-tdchk):not(#_):not(#_):not(#_){background:rgba(0,0,0,.03)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alackrow:not(:hover):not(.ep-tdchk):not(#_):not(#_):not(#_){background:#f5f6f7!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr.ep-alackrow:hover:not(.ep-tdchk):not(#_):not(#_):not(#_){background:#eceef0!important}
+/* alarm details: Close sits in the top right corner of the header */
+html body .ep-dlg.ep-dlg-ald>.ep-dlg-head>button:last-of-type:not(#_):not(#_):not(#_){align-self:flex-start!important;margin-top:-8px!important;margin-right:0!important}
+
+/* ===== 23.12 review (20): Show more for the field groups ===== */
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.eph-dsecs2.ep-gmhid:not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore:not(#_):not(#_):not(#_){align-self:flex-start;display:inline-flex!important;align-items:center;gap:4px;height:32px!important;margin:4px 0 8px 12px!important;padding:0 6px 0 8px!important;border:0!important;border-radius:6px!important;background:none!important;color:#00695c!important;font:500 14px/20px Roboto,sans-serif!important;cursor:pointer;flex:none}
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore:hover:not(#_):not(#_):not(#_){background:rgba(0,105,92,.06)!important}
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore .mat-icon:not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:#00695c!important;transition:transform .15s}
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore.open .mat-icon:not(#_):not(#_){transform:rotate(180deg)}
+html body .tb-root.ep-grptop :is(#egDrawer,#epPage) .ep-body>.ep-gmore:not(#_){order:1}

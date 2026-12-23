@@ -5797,7 +5797,7 @@ function factsSide(){try{var pg=document.getElementById("epPage");if(!pg)return;
 epStep(factsSide);
 /* Check connectivity: the groups have names — Settings (protocol, operating system), Instructions (the steps), Latest telemetry */
 function connTitles(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(!d)return;var top=d.querySelector(".ep-dlg-body>.ep-ctop");if(top&&!top.querySelector(":scope>.ep-cgt"))top.insertAdjacentHTML("afterbegin",'<div class="ep-fpanel-x ep-cgt">Settings</div>');
-  var st=d.querySelector(".ep-dlg-body>.ep-cstep:not(.ep-cstep-tel)"),gr=d.querySelector(".ep-dlg-body>.ep-cgt-row");if(gr)gr.remove() /* 23.12: no "Instructions" title — the numbered steps speak for themselves */}catch(e){}}
+  var st=d.querySelector(".ep-dlg-body>.ep-cstep:not(.ep-cstep-tel)"),gr=d.querySelector(".ep-dlg-body>.ep-cgt-row");if(st&&!gr)st.insertAdjacentHTML("beforebegin",'<div class="ep-cgt-row"><div class="ep-fpanel-x ep-cgt">Instructions</div></div>');else if(st&&gr&&gr.nextElementSibling!==st)st.parentNode.insertBefore(gr,st)}catch(e){}}
 epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.apply(this,arguments);connTitles();return r};
 var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
 
@@ -6070,3 +6070,18 @@ function attrWidgetBtn(){try{$$(':is(#egDrawer,#epPage) td.eg-tdact>button[data-
 epStep(attrWidgetBtn);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-kwa]");if(!b)return;ev.preventDefault();ev.stopPropagation();var m=b.parentNode.querySelector("button[data-menu]");if(!m)return;m.click();
   setTimeout(function(){var it=[].filter.call(document.querySelectorAll(".ep2-menu button"),function(x){return /Create widget$/.test(x.textContent.trim())})[0];if(it)it.click();else try{closeMenu()}catch(e){}},0)},true);
+
+
+/* ===== 23.12 review (20): A/B "Groups reveal" — Organization, Processing and Firmware & software sit behind one "Show more";
+   opened, the groups are shown expanded (no second click per group). The other value keeps the collapsed rows with summaries. */
+if(!S.gmoreDef){S.gmore="more";S.gmoreDef=1;try{save()}catch(e){}}
+pdAdd("gmore","Groups reveal","Organization / Processing / Firmware: behind one Show more (opened expanded), or as collapsed rows with a summary",[["more","Show more"],["rows","Collapsed rows"]]);
+var GMO=0;
+function gMore(){try{var on=S.gmore==="more",want=on?"open":"fold";if(S.gmoreApplied!==S.gmore){S.gmoreApplied=S.gmore;if(S.dfold!==want){S.dfold=want;try{save()}catch(e){}try{show()}catch(e){}return}try{save()}catch(e){}}
+  $$("#egDrawer .ep-body>.eph-dsecs2").forEach(function(box){var btn=box.previousElementSibling;if(btn&&!btn.classList.contains("ep-gmore"))btn=null;
+    if(!on){if(btn)btn.remove();if(box.classList.contains("ep-gmhid"))box.classList.remove("ep-gmhid");return}
+    if(!btn){box.insertAdjacentHTML("beforebegin",'<button type="button" class="ep-gmore" data-gmore="1" aria-expanded="false"><span class="t"></span>'+mi("expand_more")+'</button>');btn=box.previousElementSibling}
+    var t=btn.querySelector(".t"),lab=GMO?"Show less":"Show more";if(t.textContent!==lab)t.textContent=lab;if(btn.getAttribute("aria-expanded")!==String(!!GMO))btn.setAttribute("aria-expanded",String(!!GMO));
+    if(btn.classList.contains("open")!==!!GMO)btn.classList.toggle("open",!!GMO);if(box.classList.contains("ep-gmhid")===!!GMO)box.classList.toggle("ep-gmhid",!GMO)})}catch(e){}}
+epStep(gMore);
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gmore]");if(!b)return;ev.preventDefault();ev.stopPropagation();GMO=GMO?0:1;gMore()},true);
