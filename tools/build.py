@@ -212,3 +212,6 @@ _rf = _b64.b64encode(open(os.path.join(HERE, 'kit', 'material-icons-round.woff2'
 html = html.replace('</head>', '<style id="ep-icons-round">@font-face{font-family:"Material Icons Round";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,' + _rf + ') format("woff2")}</style></head>', 1)
 open(OUT, 'w', encoding='utf8').write(html)
 print('wrote', OUT, len(html), 'chars')
+# 23.12: version.json sits next to index.html — an open page asks for it to learn that a newer build is published
+import json as _json
+open(os.path.join(ROOT, 'version.json'), 'w', encoding='utf8').write(_json.dumps({'build': _bid}) + '\n')

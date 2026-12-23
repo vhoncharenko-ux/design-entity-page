@@ -6193,3 +6193,16 @@ function connLines(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(
     var sr=s.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),v=[Math.round(ar.left+ar.width/2-sr.left)-0.5,Math.round(ar.bottom-sr.top)+6,Math.max(0,Math.round(br.top-ar.bottom)-12)].join("|");
     if(s.getAttribute("data-ln")===v)return;s.setAttribute("data-ln",v);var p=v.split("|");s.style.setProperty("--lx",p[0]+"px");s.style.setProperty("--lt",p[1]+"px");s.style.setProperty("--lh",p[2]+"px")})}catch(e){}}
 epStep(connLines);window.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest(".ep-dlg-conn"))setTimeout(connLines,60)},true);
+
+
+/* ===== 23.12 (42): is this the newest build? An open page asks the server for version.json (written by tools/build.py next to
+   index.html) — on load, when the tab comes back, and every few minutes. Only when the published build differs from the one on the
+   screen does the page offer a reload. Works where the prototype is served over http(s); from a file or a preview nothing is asked. ===== */
+(function(){try{if(!/^https?:$/.test(location.protocol))return;var busy=0,shown=0;
+  var bar=function(){if(shown||document.getElementById("epNewVer"))return;shown=1;var b=document.createElement("div");b.id="epNewVer";b.setAttribute("role","status");
+    b.innerHTML=mi("update")+'<span><b>A newer version of the prototype is available.</b> You are looking at an older build.</span><button type="button" data-newver="reload">Reload</button><button type="button" data-newver="later">Later</button>';document.body.appendChild(b)};
+  var check=function(){if(busy||shown||document.hidden)return;busy=1;var u=new URL("version.json",location.href);u.search="t="+Date.now();
+    fetch(u.toString(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(j&&j.build&&j.build!==EP_BUILD)bar()}).catch(function(){busy=0})};
+  window.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epNewVer [data-newver]");if(!t)return;ev.preventDefault();ev.stopPropagation();
+    if(t.getAttribute("data-newver")==="reload"){var u=new URL(location.href);u.searchParams.set("v",Date.now());location.replace(u.toString());return}var b=document.getElementById("epNewVer");if(b)b.remove()},true);
+  setTimeout(check,1500);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("focus",check);setInterval(check,180000)}catch(e){}})();

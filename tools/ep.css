@@ -7544,3 +7544,12 @@ html body .ep-dlg.ep-dlg-reladd .eph-relprev-t:not(#_):not(#_){flex:1 1 auto;min
 html body .ep-dlg.ep-dlg-reladd .eph-relprev-t::before{content:"";flex:1 1 0;height:1.5px;background:rgba(0,0,0,.24);border-radius:1px}
 html body .ep-dlg.ep-dlg-reladd .eph-relprev-t .mat-icon:not(#_):not(#_){flex:1 1 0;display:flex!important;align-items:center;justify-content:flex-end;width:auto!important;height:16px!important;font-size:16px!important;line-height:16px!important;color:rgba(0,0,0,.45)!important;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.24)) left center/calc(100% - 9px) 1.5px no-repeat}
 html body .ep-dlg .ep-relpill:not(#_){flex:0 1 auto;min-width:0}
+/* ===== 23.12 review (42) ===== */
+#epNewVer{position:fixed;z-index:100002;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;max-width:min(920px,calc(100vw - 32px));padding:8px 8px 8px 14px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(3,54,51,.24),0 8px 24px rgba(16,24,40,.16);font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+#epNewVer .mat-icon,#epNewVer .material-icons{flex:none;font-size:20px;width:20px;height:20px;line-height:20px;color:#033633}
+#epNewVer b{font-weight:500;color:rgba(0,0,0,.87)}
+#epNewVer button{flex:none;height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(0,0,0,.14);background:#fff;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);cursor:pointer;white-space:nowrap}
+#epNewVer button[data-newver="reload"]{background:#033633;border-color:#033633;color:#fff}
+#epStale~#epNewVer,#epNewVer~#epStale{top:68px}
+/* Check connectivity: the Protocol label sits on the middle line of its switch */
+html body .ep-dlg.ep-dlg-conn label.ep-protol>span:first-child:not(.ep-protow):not(#_):not(#_):not(#_){padding-top:0!important;min-height:36px;display:inline-flex!important;align-items:center}
