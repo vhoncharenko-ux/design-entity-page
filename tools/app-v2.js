@@ -777,13 +777,13 @@ var tabDemoFav=tabDemo;tabDemo=function(name,r){var h=tabDemoFav(name,r),T=name.
   if(!kind||["device","asset"].indexOf(S.ent)<0||V()!=="h")return h;
   return h.replace(/(<tr><td class="eg-tdcb"><span class="eg-tdbox"><\/span><\/td><td>[^<]*<\/td><td>)([^<]+)(<\/td>)/g,function(_,a,k,b){return a+favStar(kind,k,favHas(r,kind,k))+k+b})};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-fav]");if(!b)return;ev.stopPropagation();ev.preventDefault();var p=b.getAttribute("data-fav").split("|");favToggle(rec(),p[0],p.slice(1).join("|"));show()},true);
-/* 08.12 (platform check): selecting rows in Latest telemetry / Attributes gives "N telemetry units selected" with Show on widget and Generate dashboard with AI;
+/* 08.12 (platform check): selecting rows in Latest telemetry / Attributes gives "N telemetry units selected" with Create widget and Generate dashboard with AI;
    we add "Add to favorites" there, so pinning several keys is one step */
 var tdSelPlat=tdSel;tdSel=function(fr){tdSelPlat(fr);var bar=fr.querySelector(".ep-tdselbar");if(!bar)return;var inp=fr.querySelector(".eg-tdsearch input"),ph=inp?inp.placeholder:"",kind=/telemetry/.test(ph)?"t":/attributes/.test(ph)?"a":"";if(!kind)return;
   var n=fr.querySelectorAll("tbody tr.ep-tdchk").length;bar.querySelector(".ep-selt").textContent=n+(kind==="t"?" telemetry units selected":" attributes selected");
   if(!bar.querySelector(".ep-favsel")){var del=bar.querySelector('[title="Delete selected"]');
     var fav=(V()==="h"&&["device","asset"].indexOf(S.ent)>=0)?'<button class="mdc-button ep-selbtn ep-favsel" data-favsel="'+kind+'">'+mi("star_border")+'<span class="mdc-button__label">Pin to Overview</span></button>':'';
-    (del||bar.lastChild).insertAdjacentHTML("afterend",fav+'<button class="mdc-button ep-selbtn ep-selwid">'+mi("show_chart")+'<span class="mdc-button__label">Show on widget</span></button>'+(kind==="t"?'<button class="mdc-button ep-selbtn ep-selai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>':''))}};
+    (del||bar.lastChild).insertAdjacentHTML("afterend",fav+'<button class="mdc-button ep-selbtn ep-selwid">'+mi("show_chart")+'<span class="mdc-button__label">Create widget</span></button>'+(kind==="t"?'<button class="mdc-button ep-selbtn ep-selai">'+mi("auto_awesome")+'<span class="mdc-button__label">Generate dashboard with AI</span></button>':''))}};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-favsel]");if(!b)return;ev.stopPropagation();ev.preventDefault();var kind=b.getAttribute("data-favsel"),fr=b.closest(".eg-tdframe"),r=rec(),f=favOf(r),c={t:f.t.slice(),a:f.a.slice()};
   fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(s){var k=s.getAttribute("data-fav").split("|").slice(1).join("|");if(c[kind].indexOf(k)<0)c[kind].push(k)});S.fav=S.fav||{};S.fav[favKey(r)]=c;save();show()},true);
 /* favourites: a 24 h sparkline per pinned telemetry key (few keys → charts make sense, unlike 20 mini-charts for every key) */
@@ -885,7 +885,7 @@ var overviewHProf=overviewH;overviewH=function(r){var h=overviewHProf(r);if(S.en
   var row='<div class="epd-row epd-hrow"><span class="epd-k">Rule chain<span class="epd-hint">Set by the device profile</span></span><span class="epd-v eph-fromprof"><a class="ep-link">'+qRC(r)+'</a></span></div>'+'<div class="epd-row epd-hrow"><span class="epd-k">Queue<span class="epd-hint">Rule engine queue for this device’s messages. Set in the device profile; Main is the default.</span></span><span class="epd-v">'+qChip(r)+'</span></div>';
   return h.slice(0,e0)+row+h.slice(e0)};
 /* tech support #3: `active` is computed by the server — editing it by hand is ignored; warn before editing */
-/* #4: a chart icon next to ⋮ in Latest telemetry builds a chart for that key (today: select rows → Show on widget → pick a bundle) */
+/* #4: a chart icon next to ⋮ in Latest telemetry builds a chart for that key (today: select rows → Create widget → pick a bundle) */
 /* #7: Relations — both directions at once and the hierarchy path, instead of the From / To dropdown */
 var tabDemoRel=tabDemo;tabDemo=function(name,r){var T=name.toLowerCase();
   if(T==="relations"&&V()==="h"&&["device","asset"].indexOf(S.ent)>=0)return relTab(r);
@@ -1944,20 +1944,20 @@ var tabDemoRA=tabDemo;tabDemo=function(name,r){var h=tabDemoRA(name,r),T=String(
     var key=(st[0].match(/data-fav="([at])\|([^"]*)"/)||[]);inner=inner.replace(st[0],"");
     inner=inner.replace(/(<td class="eg-tdact"[^>]*>[\s\S]*?)(<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base mat-unthemed" title="More">|<button class="mdc-icon-button mat-mdc-icon-button[^"]*" title="More">)/,function(mm,pre,more){
       return pre+st[0]+more.replace('title="More"','title="More" data-menu="tblRow" data-key="'+q(key[2]||"")+'" data-kind="'+(key[1]||"t")+'"')});
-    return '<tr'+attrs+'>'+inner.replace(/data-kchart="([^"]*)" title="[^"]*"/,'data-kchart="$1" title="Show on widget"')+'</tr>'})};
+    return '<tr'+attrs+'>'+inner.replace(/data-kchart="([^"]*)" title="[^"]*"/,'data-kchart="$1" title="Create widget"')+'</tr>'})};
 ["pointerdown","mousedown","click"].forEach(function(t){document.addEventListener(t,function(ev){var b=ev.target.closest&&ev.target.closest('[data-menu="tblRow"]');if(b)window.__tblRow={k:b.getAttribute("data-key"),kind:b.getAttribute("data-kind"),row:b.closest("tr")}},true)});
 var menuItemsTR=menuItems;menuItems=function(k){if(k==="tblRow"){var t=(window.__tblRow||{}).kind!=="a";
-    return [{t:"Show on widget",ic:"show_chart"}].concat(t?[]:[{t:"Edit value",ic:"edit"}]).concat([{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},"-",{t:t?"Delete time series":"Delete attribute",ic:"delete"}])}
+    return [{t:"Create widget",ic:"show_chart"}].concat(t?[]:[{t:"Edit value",ic:"edit"}]).concat([{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},"-",{t:t?"Delete time series":"Delete attribute",ic:"delete"}])}
   if(k==="wbundle")return WBUNDLES.map(function(b){return {t:b,ic:WBIC[b]}});return menuItemsTR(k)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b).textContent.trim().replace(/^(now_widgets|edit|content_copy|delete|show_chart|dashboard|speed)/,"");
   if(WBUNDLES.indexOf(lab)>=0&&$(".ep-dlg-wid")){ev.stopPropagation();ev.preventDefault();closeMenu();S.wbundle=lab;save();dlgKChart($(".ep-dlg").getAttribute("data-k"),$(".ep-dlg").getAttribute("data-tw"),0);return}
-  var R=window.__tblRow,known=["Show on widget","Edit value","Copy key","Copy value","Delete time series","Delete attribute"];if(!R||known.indexOf(lab)<0)return;ev.stopPropagation();ev.preventDefault();closeMenu();
-  if(lab==="Show on widget"){dlgKChart(R.k);return}
+  var R=window.__tblRow,known=["Create widget","Edit value","Copy key","Copy value","Delete time series","Delete attribute"];if(!R||known.indexOf(lab)<0)return;ev.stopPropagation();ev.preventDefault();closeMenu();
+  if(lab==="Create widget"){dlgKChart(R.k);return}
   if(lab==="Copy key"){dlgToast("Key copied: "+R.k);return}
   if(lab==="Copy value"){var td=R.row&&tdN(R.row,3);dlgToast("Value copied: "+(td?(td.dataset.raw||td.childNodes[0].textContent):""));return}
-  if(/^Delete/.test(lab)){dlgOpen(lab+"?",'<div>Delete <b>'+R.k+'</b>'+(R.kind==="a"?"":" and all its history")+'? This cannot be undone.</div>',dlgBtn("Cancel","close")+dlgBtn("Delete","close",true),"ep-dlg-small");return}
+  if(/^Delete/.test(lab)){dlgOpen(lab+" '"+q(R.k)+"'?",'<div>Delete <b>'+R.k+'</b>'+(R.kind==="a"?"":" and all its history")+'? This cannot be undone.</div>',dlgBtn("Cancel","close")+dlgBtn("Delete","close",true),"ep-dlg-small");return}
   if(lab==="Edit value"){kvEditOpen(R)}},true);
-/* 09.12 review: "Show on widget" works as in the platform (attribute-table "widget mode"): first pick a widgets bundle, then flip through
+/* 09.12 review: "Create widget" works as in the platform (attribute-table "widget mode"): first pick a widgets bundle, then flip through
    its widgets showing this key (prev / next), then Add to dashboard. The bundle is remembered, as the platform remembers the last one. */
 var WBUNDLES=["Charts","Cards","Gauges"],WBIC={Charts:"show_chart",Cards:"dashboard",Gauges:"speed"},
     WLIST={Charts:["Time series chart","Bar chart","State chart"],Cards:["Value card","Simple card"],Gauges:["Radial gauge","Linear gauge"]};
@@ -1983,7 +1983,7 @@ var dlgKChartW=dlgKChart;dlgKChart=function(k,tw,wi){tw=ktwOf(tw);var r=rec(),B=
   var body='<div class="eph-wbar">'+sel+'<span class="flex-1"></span>'+tg+'</div>'+(B?'<div class="eph-wcar"><button class="mdc-icon-button mat-mdc-icon-button eph-wnav" data-wnav="-1" title="Previous widget"'+(i>0?'':' disabled')+'>'+mi("chevron_left")+'</button>'+
       '<div class="eph-wslide"><div class="eph-wtitle">'+w+'<span class="eph-dim"> · '+k+'</span></div><div class="eph-wprev">'+prev+'</div></div><button class="mdc-icon-button mat-mdc-icon-button eph-wnav" data-wnav="1" title="Next widget"'+(i<L.length-1?'':' disabled')+'>'+mi("chevron_right")+'</button></div>'+
       '<div class="eph-wdots">'+L.map(function(x,j){return '<i class="'+(j===i?'on':'')+'"></i>'}).join("")+'</div>':'<div class="eph-wempty">'+mi("show_chart")+'<span>Select widgets bundle</span><small>Choose a bundle to see '+k+' on its widgets</small></div>');
-  dlgOpen("Show on widget",body,'<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close"'+(B?'':' disabled')+'>'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart ep-dlg-wid");
+  dlgOpen("Create widget",body,'<span class="flex-1"></span>'+dlgBtn("Close","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="close"'+(B?'':' disabled')+'>'+mi("dashboard")+'<span class="mdc-button__label">Add to dashboard</span></button>',"ep-dlg-conn ep-dlg-kchart ep-dlg-wid");
   var d=$(".ep-dlg");d.setAttribute("data-k",k);d.setAttribute("data-tw",tw);d.setAttribute("data-wi",i)};
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep-dlg-wid [data-wnav]");if(!b||b.disabled)return;ev.stopPropagation();ev.preventDefault();var d=$(".ep-dlg");dlgKChart(d.getAttribute("data-k"),d.getAttribute("data-tw"),+d.getAttribute("data-wi")+ +b.getAttribute("data-wnav"))},true);
 document.addEventListener("click",function(ev){var s=ev.target.closest&&ev.target.closest(".ep-dlg-wid [data-ktw]");if(!s)return;ev.stopPropagation();ev.preventDefault();var d=$(".ep-dlg");dlgKChart(d.getAttribute("data-k"),s.getAttribute("data-ktw"),+d.getAttribute("data-wi"))},true);
@@ -3402,7 +3402,7 @@ function tlNoDataH(){try{$$(".eph-tl .eph-tl-lane.eph-tl-vleft[data-pts]:not(.ep
 var showNoD=show;show=function(){var r=showNoD.apply(this,arguments);setTimeout(tlNoDataH,20);return r};setTimeout(tlNoDataH,400);
 
 if(!S.lvalDef){S.lval="name";S.lvalDef=1}
-/* 16.12 review: "Show on widget" as on the platform (checked on thingsboard.cloud): not a dialog — the Latest telemetry / Attributes table turns into
+/* 16.12 review: "Create widget" as on the platform (checked on thingsboard.cloud): not a dialog — the Latest telemetry / Attributes table turns into
    widget mode: a toolbar "Current bundle" + widgets bundle select (System bundles), "Add to dashboard" (opens "Add widget to dashboard": Select existing
    dashboard / Create new dashboard, Open dashboard, Cancel / Add) and close; below, a carousel of the bundle's widgets showing all selected keys
    (prev / next arrows, dots). Widget lists are modelled for Charts (the 14 widgets of the live bundle) and Tables (Time series table). */
@@ -3434,7 +3434,7 @@ function wmOpen(keys){S.wm={keys:keys,i:0};var fr=[].filter.call(document.queryS
   if(!fr){S.gtab="Latest telemetry";S.sub="";save();show()}else{save();wmRender()}}
 dlgKChart=function(k){wmOpen([k])};
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
-  var sb=t.closest(".ep-tdselbar .ep-selbtn:not(.ep-favsel):not(.ep-selai)");if(sb&&/Show on widget/.test(sb.textContent)){ev.stopPropagation();ev.preventDefault();var fr=sb.closest(".eg-tdframe"),ks=[];
+  var sb=t.closest(".ep-tdselbar .ep-selbtn:not(.ep-favsel):not(.ep-selai)");if(sb&&/Create widget/.test(sb.textContent)){ev.stopPropagation();ev.preventDefault();var fr=sb.closest(".eg-tdframe"),ks=[];
     fr.querySelectorAll("tbody tr.ep-tdchk [data-fav]").forEach(function(s){ks.push(s.getAttribute("data-fav").split("|").slice(1).join("|"))});if(!ks.length)fr.querySelectorAll("tbody tr.ep-tdchk td:nth-child(3)").forEach(function(td){ks.push(td.textContent.trim())});wmOpen(ks);return}
   var m=t.closest(".ep-wmmenu [data-wb]");if(m){ev.stopPropagation();S.wbundle=m.getAttribute("data-wb");if(S.wm)S.wm.i=0;$$(".ep-wmmenu").forEach(function(x){x.remove()});save();wmRender();return}
   if(!t.closest(".ep-wmmenu"))$$(".ep-wmmenu").forEach(function(x){x.remove()});
@@ -3506,18 +3506,18 @@ function acUpdate(up){var pp2=up.closest(".eph-acpop"),val=pp2.querySelector("[d
     S.attrOv=S.attrOv||{};S.attrOv[r2.n+"|"+k2]=val;pp2.remove();save();show();dlgToast("“"+k2+"” updated")}
 document.addEventListener("keydown",function(ev){var pp=ev.target.closest&&ev.target.closest(".eph-acpop");if(!pp)return;if(ev.key==="Escape"){pp.remove()}else if(ev.key==="Enter"){pp.querySelector("[data-acup]").click()}},true);
 
-/* 16.12 review: attribute actions live in ⋮ — Edit value, Copy key, Copy value, Show on widget, Open in Attributes, Unpin from Overview, Delete attribute
+/* 16.12 review: attribute actions live in ⋮ — Edit value, Copy key, Copy value, Create widget, Open in Attributes, Unpin from Overview, Delete attribute
    (the actions of the platform's Attributes table plus the Overview ones) */
 var menuItemsAT=menuItems;menuItems=function(k){var it=menuItemsAT(k);if(k!=="tlRow"||(window.__tlRow||{}).kind!=="a")return it;
-  return [{t:"Edit value",ic:"edit"},{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},{t:"Show on widget",ic:"show_chart"},{t:"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"},{t:"Delete attribute",ic:"delete"}]};
+  return [{t:"Edit value",ic:"edit"},{t:"Copy key",ic:"content_copy"},{t:"Copy value",ic:"content_copy"},{t:"Create widget",ic:"show_chart"},{t:"Open in Attributes",ic:"open_in_new"},"-",{t:"Unpin from Overview",ic:"star_border"},{t:"Delete attribute",ic:"delete"}]};
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('.eph-acard [data-menu="tlRow"]');if(b)window.__tlCard={card:b.closest(".eph-acard"),btn:b,k:b.getAttribute("data-key")}},true);
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");var R=window.__tlRow,C=window.__tlCard;if(!b||!R||R.kind!=="a"||!C||C.k!==R.k)return;
   var lab=(b.querySelector(".mat-mdc-menu-item-text")||b.querySelector("span")||b).textContent.trim(),k=R.k,v=(C.card.dataset.raw||((C.card.querySelector(".v")||{}).textContent||"")).trim();
   var cp=function(x,msg){try{navigator.clipboard&&navigator.clipboard.writeText(x).catch(function(){})}catch(e){}dlgToast(msg)};
-  var mine={"Edit value":1,"Copy key":1,"Copy value":1,"Show on widget":1,"Delete attribute":1};if(!mine[lab])return;ev.stopPropagation();ev.preventDefault();closeMenu();
+  var mine={"Edit value":1,"Copy key":1,"Copy value":1,"Create widget":1,"Delete attribute":1};if(!mine[lab])return;ev.stopPropagation();ev.preventDefault();closeMenu();
   if(lab==="Edit value"){acEdit(C.btn,k);return}if(lab==="Copy key"){cp(k,"Key copied: "+k);return}if(lab==="Copy value"){cp(v,"Value copied: "+v);return}
-  if(lab==="Show on widget"){S.gtab="Attributes";S.sub="";S.wm={keys:[k],i:0};save();show();return}
-  if(lab==="Delete attribute"){window.__acDel=k;dlgOpen("Are you sure you want to delete 1 attribute?",'<div class="ep-dlg-x2">Be careful, after the confirmation all selected attributes will be removed.</div>',dlgBtn("No","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="acdel"><span class="mdc-button__label">Yes</span></button>',"ep-dlg-small")}},true);
+  if(lab==="Create widget"){S.gtab="Attributes";S.sub="";S.wm={keys:[k],i:0};save();show();return}
+  if(lab==="Delete attribute"){window.__acDel=k;dlgOpen("Are you sure you want to delete the attribute '"+q(k)+"'?",'<div class="ep-dlg-x2">Be careful, after the confirmation all selected attributes will be removed.</div>',dlgBtn("No","close")+'<button class="mdc-button mdc-button--unelevated ep-dlg-pri" data-dlg="acdel"><span class="mdc-button__label">Yes</span></button>',"ep-dlg-small")}},true);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest('[data-dlg="acdel"]');if(!b)return;ev.stopPropagation();var k=window.__acDel,r=rec(),f=favOf(r),n={t:f.t.slice(),a:f.a.filter(function(x){return x!==k})};S.fav=S.fav||{};S.fav[favKey(r)]=n;
   S.attrDel=S.attrDel||{};S.attrDel[r.n+"|"+k]=1;dlgClose();save();show();dlgToast("Attribute “"+k+"” deleted")},true);
 var attrsOfDel=attrsOf;attrsOf=function(r){var a=attrsOfDel(r),D=S.attrDel||{};return a.filter(function(x){return !D[(r&&r.n)+"|"+x[0]]})};
@@ -4341,7 +4341,7 @@ document.addEventListener("mousedown",function(ev){if(ev.button)return;var s=ev.
   var again=NSEL_LAST&&NSEL_LAST.b===s&&Date.now()-NSEL_LAST.t<80;try{s.focus()}catch(e){}if(!again)nselOpen(s)},true);
 document.addEventListener("keydown",function(ev){var s=ev.target;if(MSEL||!nselOk(s))return;if(ev.key===" "||ev.key==="Enter"||ev.key==="ArrowDown"||ev.key==="ArrowUp"){ev.preventDefault();ev.stopPropagation();nselOpen(s)}},true);
 
-/* ===== 21.12 review: widget mode ("Show on widget") belongs to the table it was opened on. Leaving that tab, sub-tab, row, entity,
+/* ===== 21.12 review: widget mode ("Create widget") belongs to the table it was opened on. Leaving that tab, sub-tab, row, entity,
    group or screen closes it; before this it stayed on and covered the first table of any other tab. ===== */
 function wmCtx(){return [S.screen,S.ent,S.row,S.grp||"",S.tab,S.gtab,S.sub||""].join("|")}
 var wmRenderC=wmRender;wmRender=function(){if(S.wm&&!S.wm.ctx)S.wm.ctx=wmCtx();return wmRenderC.apply(this,arguments)};
@@ -4398,7 +4398,7 @@ document.addEventListener("keydown",function(ev){if(ev.key!=="Enter"||!GD.kv||ty
 function kxRowHtml(kind,k,time){var ib='mdc-icon-button mat-mdc-icon-button mat-mdc-button-base ep-ib mat-unthemed',a='<span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span>',z='<span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span>';
   return '<tr data-kx="1"><td class="eg-tdcb"><span class="eg-tdbox"></span></td><td>'+q(time)+'</td><td>'+q(k)+'</td><td></td><td class="eg-tdact">'+
     /* no Pin on keys added in this session: the Overview has no history to draw for them */
-    (kind==="t"?'<button class="'+ib+' eph-ic eph-kchart" data-kchart="'+q(k)+'" title="Show on widget">'+a+mi("show_chart")+z+'</button>':'')+
+    (kind==="t"?'<button class="'+ib+' eph-ic eph-kchart" data-kchart="'+q(k)+'" title="Create widget">'+a+mi("show_chart")+z+'</button>':'')+
     '<button class="'+ib+'" title="More" data-menu="tblRow" data-key="'+q(k)+'" data-kind="'+kind+'">'+a+mi("more_vert")+z+'</button></td></tr>'}
 function kxNowTxt(){var n=new Date(),p=function(x){return (x<10?"0":"")+x};return n.getFullYear()+"-"+p(n.getMonth()+1)+"-"+p(n.getDate())+" "+p(n.getHours())+":"+p(n.getMinutes())+":"+p(n.getSeconds())}
 function kxApply(){try{$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){if(!fr.offsetParent)return;var ba=fr.querySelector('.eg-tdhead button[title="Add attribute"]'),bt=fr.querySelector('.eg-tdhead button[title="Add telemetry"]'),kind=ba?"a":bt?"t":null;if(!kind)return;
@@ -4451,7 +4451,7 @@ epStep(profSelFix);
 document.addEventListener("change",function(ev){var t=ev.target;if(!t||!t.hasAttribute||!t.hasAttribute("data-eprof"))return;var ed=t.closest(".epd-sec.editing");var sv=ed&&ed.querySelector('[data-dmode="save"]');if(sv){sv.disabled=false;sv.classList.remove("mat-mdc-button-disabled")}},true);
 
 /* ===== 21.12 review: selection in Attributes / Latest telemetry.
-   (1) An action button in the table header — Show on widget, Generate dashboard with AI — turns on selection for that action: the bar
+   (1) An action button in the table header — Create widget, Generate dashboard with AI — turns on selection for that action: the bar
        says what to select and has Cancel / Done; Done runs the action with the checked keys.
    (2) Row checkboxes stay and work as before; the bar then offers the actions as icon buttons with tooltips (their text labels
        wrapped on narrow panels). ===== */
@@ -5285,7 +5285,7 @@ function secFold(){try{var on=S.dfold!=="open";S.sfold=S.sfold||{};[].forEach.ca
     if(!h.classList.contains("ep-fold")){h.classList.add("ep-fold");h.setAttribute("role","button");h.setAttribute("tabindex","0")}
     if(h.classList.contains("ep-foldopen")!==open)h.classList.toggle("ep-foldopen",open);if(h.getAttribute("aria-expanded")!==String(open))h.setAttribute("aria-expanded",String(open));
     var sum=h.querySelector(".ep-foldsum");if(!sum){sum=document.createElement("span");sum.className="ep-foldsum";t.insertAdjacentElement("afterend",sum)}
-    var st=open?"":foldSum(rows);if(sum.textContent!==st){sum.textContent=st;sum.title=st}
+    var st=open?"":foldSum(rows);if(sum.getAttribute("data-st")!==st){sum.setAttribute("data-st",st);sum.title=st;sum.innerHTML=st.split(" \u00b7 ").map(function(x){var m=/^([^:]{1,40}): ([\s\S]+)$/.exec(x);return m?'<span class="k">'+q(m[1])+':</span> '+q(m[2]):q(x)}).join('<span class="sep"> \u00b7 </span>')}
     if(!h.querySelector(".ep-foldchev"))h.insertAdjacentHTML("beforeend",'<span class="ep-foldchev">'+mi("expand_more")+'</span>');
     rows.forEach(function(r){var hid=!open;if(r.classList.contains("ep-foldhid")!==hid)r.classList.toggle("ep-foldhid",hid)})})}catch(e){}}
 epStep(secFold);
@@ -5785,3 +5785,12 @@ var dlgCloseCR=dlgClose;dlgClose=function(){CREDROW=null;return dlgCloseCR.apply
 window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector("span")||b).textContent.trim();if(lab!=="Manage credentials")return;
   var row=window.__epMenuFor&&window.__epMenuFor.closest&&window.__epMenuFor.closest("mat-row");if(!row)return;var r=E().rows[+row.getAttribute("data-row")];if(!r)return;ev.stopPropagation();ev.preventDefault();try{closeMenu()}catch(e){}
   CREDROW=r;try{DLG.cred=(typeof credOf==="function"&&credOf(r))||"token"}catch(e){DLG.cred="token"}dlgCredRow(r);var d=document.querySelector(".ep-dlg.ep-dlg-cred");if(d){var h=d.querySelector(".ep-dlg-head h2");if(h&&!d.querySelector(".ep-credfor"))h.insertAdjacentHTML("afterend",'<span class="ep-credfor">'+q(r.n)+'</span>')}},true);
+
+/* 23.12: every collapsed group says what each value is ("Owner: Tenant · Groups: Office, Factories"); the labels are greyer than the values */
+var foldSumL=foldSum;foldSum=function(rows){try{var parts=[],empty=/^(\u2014|-|None assigned|Not set|No)?$/;rows.forEach(function(r){if(!r.matches||!r.matches(".epd-row"))return;var k=r.querySelector(":scope>.epd-k"),kt=k&&k.firstChild?String(k.firstChild.textContent).trim():"",v=foldVal(r);
+  if(r.querySelector(".eph-qpill")&&!r.classList.contains("eph-qrow")){var qp=r.querySelector(".eph-qpill .t"),qv=qp?qp.textContent.replace(/^Queue/,"").trim():"",rc=r.querySelector(".eph-lkp:not(.eph-qpill) .t");parts.push("Rule chain: "+(rc?rc.textContent.trim():v));if(qv)parts.push("Queue: "+qv);return}
+  if(empty.test(v))return;parts.push((kt?kt+": ":"")+v)});if(parts.length)return parts.join(" \u00b7 ")}catch(e){}return foldSumL(rows)};
+/* menus: an item that deletes is red */
+function menuDanger(){try{$$(".ep2-menu button").forEach(function(b){var t=(b.querySelector("span:not(.mat-icon)")||b).textContent.replace(/^(delete_outline|delete)/,"").trim();if(/^(Delete|Remove)\b/.test(t)&&!b.classList.contains("ep-mi-danger"))b.classList.add("ep-mi-danger")})}catch(e){}}
+epStep(menuDanger);try{new MutationObserver(function(){menuDanger()}).observe(document.body,{childList:true,subtree:false})}catch(e){}
+window.addEventListener("click",function(){setTimeout(menuDanger,0);setTimeout(menuDanger,60)},true);

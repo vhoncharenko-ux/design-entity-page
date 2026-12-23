@@ -6837,3 +6837,18 @@ html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe tbody tr td.ep-
 /* steppers (Add device style, also New widget): 4px between the steps; "Optional" is quieter */
 html body .ep-dlg .ep-awst:not(#_):not(#_){gap:4px!important}
 html body .ep-dlg .ep-awst small:not(#_):not(#_){color:rgba(0,0,0,.38)!important}
+/* collapsed group summary: labels greyer than values */
+html body .tb-root #egDrawer .eph-dsub.ep-fold>.ep-foldsum>.k:not(#_),html body .tb-root #egDrawer .eph-dsub.ep-fold>.ep-foldsum>.sep:not(#_){color:rgba(0,0,0,.54)!important}
+html body .tb-root #egDrawer .eph-dsub.ep-fold>.ep-foldsum:not(#_):not(#_){color:rgba(0,0,0,.87)!important}
+/* menus: deleting items are red */
+html body .ep2-menu button.ep-mi-danger:not(#_):not(#_):not(#_),html body .ep2-menu button.ep-mi-danger:not(#_):not(#_):not(#_) *{color:#D12730!important}
+/* GLOBAL (23.12): dialog headers — the title, chips and the close button sit on the middle line of the header */
+html body .ep-dlg>.ep-dlg-head:not(#_):not(#_):not(#_){display:flex!important;align-items:center!important;min-height:56px!important;height:auto!important;padding:8px 12px 8px 24px!important;box-sizing:border-box!important}
+html body .ep-dlg>.ep-dlg-head h2:not(#_):not(#_){margin:0!important;line-height:24px!important;padding:0!important;align-self:center!important}
+html body .ep-dlg>.ep-dlg-head>button:not(#_):not(#_),html body .ep-dlg>.ep-dlg-head .ep-ib:not(#_):not(#_){align-self:center!important;margin-top:0!important;margin-bottom:0!important;flex:none}
+/* GLOBAL (23.12): dialog footers — the cancelling button in the left corner, the action in the right one */
+html body .ep-dlg>.ep-dlg-foot:has(button:not([data-dlg="close"]),button.ep-dlg-pri):not(#_):not(#_){display:flex!important;align-items:center!important;justify-content:flex-end}
+html body .ep-dlg>.ep-dlg-foot:has(button:not([data-dlg="close"]),button.ep-dlg-pri)>button[data-dlg="close"]:not(.ep-dlg-pri):not(#_):not(#_):not(#_){order:-1!important;margin-left:0!important;margin-right:auto!important}
+/* New widget: the preview side on the light grey ground of Activity */
+html body .ep-dlg.ep-dlg-nw .ep-nwg-pv:not(#_),html body .ep-dlg.ep-dlg-nwg .ep-nwg-pv:not(#_){background:#f5f6f7!important}
+html body .ep-dlg .ep-nwgr:not(#_):not(#_):not(#_){background:#f5f6f7!important}
