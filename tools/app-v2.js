@@ -2410,16 +2410,37 @@ function relOpen(type,name){var ent={Device:"device",Asset:"asset"}[type];if(!en
    with the direction already set by where it was opened and a live preview of the relation. Same row form as Add entity group. */
 var RELTYPES=["Contains","Manages","Uses","Supports","Created"],RELET=["Asset","Device","Entity view","Customer"];
 function relEnts(et){var k={Asset:"asset",Device:"device",Customer:"customer","Entity view":"entityView"}[et],e=k&&ENT[k];return e?e.rows.slice(0,40).map(function(x){return x.n}):[]}
-function dlgRelAdd(dir){var r=rec();GD.rel=GD.rel&&GD.rel.open&&GD.rel.dir===dir?GD.rel:{dir:dir,type:"Contains",et:dir==="up"?"Asset":"Device",ent:"",info:"",open:1};var d=GD.rel;
-  var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'},sel=function(lab,opts,cur,attr){return gSelectHtml("",opts,cur,attr).replace('<span class="l"></span>','')};
-  var me='<b>'+q(r.n)+'</b>',other=d.ent?'<b>'+q(d.ent)+'</b>':'<span class="eph-dim">'+d.et.toLowerCase()+'</span>',arrow='<span class="eph-relprev-t">'+q(d.type)+mi("arrow_forward")+'</span>';
-  var prev='<div class="eph-relprev">'+(dir==="up"?other+arrow+me:me+arrow+other)+'</div>';
-  var body='<div class="ep-gform">'+row("Relation",prev,"eph-relprow")+
-    row("Relation type*",sel("",RELTYPES,d.type,'data-rf="type"'))+
-    row(dir==="up"?"Parent type":"Child type",sel("",RELET,d.et,'data-rf="et"'))+
-    row(dir==="up"?"Parent*":"Child*",sel("",["Select…"].concat(relEnts(d.et)),d.ent||"Select…",'data-rf="ent"'))+
-    row("Additional info",'<textarea class="ep-gfin" data-rf="info" rows="2" placeholder="Optional JSON, e.g. {&quot;zone&quot;: &quot;north&quot;}" spellcheck="false">'+q(d.info||"")+'</textarea>')+'</div>';
-  dlgOpen(dir==="up"?"Add parent":"Add child",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","reladdgo",1,!d.ent),"ep-dlg-gadd ep-dlg-gform ep-dlg-reladd")}
+/* 23.12 (15): Add parent / Add child reworked.
+   - Relation type: the platform suggests Contains and Manages (ui-ngx relation.models.ts RelationTypes) and accepts any typed type — shown as
+     Contains · Manages · Custom, so that people learn their own types are possible.
+   - the relation line is a grey row with entity pills; the other side's type is a switch; the entity is picked in a table with a search;
+     Additional info sits under the type to leave the room to the table. */
+var RELIC={Asset:"domain",Device:"memory","Entity view":"view_quilt",Customer:"supervisor_account"};
+function relPill(n,et){return '<span class="ep-ald-ent ep-relpill" data-pal="'+(et==="Asset"?"asset":"device")+'">'+mi(RELIC[et]||"memory")+'<span class="t">'+q(n)+'</span></span>'}
+function relRows(et){var k={Asset:"asset",Device:"device",Customer:"customer","Entity view":"entityView"}[et],e=k&&ENT[k];return e?e.rows.slice(0,120).map(function(x){return {n:x.n,p:x.p||""}}):[]}
+function relEff(d){return d.custom?String(d.ctype||"").trim():d.type}
+function relPrevH(d,r){var myT={device:"Device",asset:"Asset",customer:"Customer"}[S.ent]||"Device",me=relPill(r.n,myT),other=d.ent?relPill(d.ent,d.et):'<span class="ep-relpill-ph">'+mi(RELIC[d.et]||"memory")+'Select '+(d.et==="Asset"||d.et==="Entity view"?"an ":"a ")+d.et.toLowerCase()+'</span>',arrow='<span class="eph-relprev-t">'+q(relEff(d)||"type")+mi("arrow_forward")+'</span>';return d.dir==="up"?other+arrow+me:me+arrow+other}
+function relListH(d){var s=String(d.q||"").trim().toLowerCase(),rows=relRows(d.et).filter(function(x){return !s||x.n.toLowerCase().indexOf(s)>=0});
+  if(!rows.length)return '<div class="ep-relnone">'+(s?"Nothing found":"No "+d.et.toLowerCase()+"s yet")+'</div>';
+  return rows.map(function(x){var on=x.n===d.ent;return '<button type="button" class="ep-relrow'+(on?' sel':'')+'" role="option" aria-selected="'+on+'" data-relpick="'+q(x.n)+'"><span class="n">'+mi(RELIC[d.et]||"memory")+'<span>'+q(x.n)+'</span></span><span class="p">'+q(x.p)+'</span>'+mi("check")+'</button>'}).join("")}
+function relSync(){var d=GD.rel,r=rec();if(!d||!r)return;var pv=$(".ep-dlg-reladd .eph-relprev"),ls=$(".ep-dlg-reladd .ep-rellist"),b=$('.ep-dlg-reladd [data-dlg="reladdgo"]');if(pv)pv.innerHTML=relPrevH(d,r);if(ls)ls.innerHTML=relListH(d);if(b)b.disabled=!(d.ent&&relEff(d))}
+function dlgRelAdd(dir){var r=rec();GD.rel=GD.rel&&GD.rel.open&&GD.rel.dir===dir?GD.rel:{dir:dir,type:"Contains",custom:0,ctype:"",et:dir==="up"?"Asset":"Device",ent:"",info:"",q:"",open:1};var d=GD.rel;
+  var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'};
+  var seg=function(name,opts,cur,lab){return '<div class="ep-rad" role="radiogroup" aria-label="'+lab+'">'+opts.map(function(o){return '<label><input type="radio" name="'+name+'" value="'+q(o)+'"'+(cur===o?' checked':'')+'><span>'+q(o)+'</span></label>'}).join("")+'</div>'};
+  var who=dir==="up"?"Parent":"Child";
+  var body='<div class="ep-gform">'+row("Relation",'<div class="eph-relprev">'+relPrevH(d,r)+'</div>',"eph-relprow")+
+    row("Relation type*",seg("relt",["Contains","Manages","Custom"],d.custom?"Custom":d.type,"Relation type")+(d.custom?'<input class="ep-gfin ep-relct" data-rx="ctype" aria-label="Your relation type" placeholder="Type your own, e.g. Powers" value="'+q(d.ctype||"")+'" autocomplete="off">':'')+'<div class="ep-radnote">Contains and Manages are the suggested types. You can also use your own: pick Custom and type its name.</div>')+
+    row("Additional info",'<textarea class="ep-gfin" data-rf="info" rows="1" placeholder="Optional JSON, e.g. {&quot;zone&quot;: &quot;north&quot;}" spellcheck="false">'+q(d.info||"")+'</textarea>')+
+    row(who+" type",seg("relet",RELET,d.et,who+" type"))+
+    row(who+"*",'<div class="ep-relpick"><label class="ep-relsearch">'+mi("search")+'<input data-rx="q" aria-label="Search" placeholder="Search '+d.et.toLowerCase()+'s" value="'+q(d.q||"")+'" autocomplete="off"></label><div class="ep-relhead"><span>Name</span><span>'+(d.et==="Customer"?"":"Profile")+'</span></div><div class="ep-rellist" role="listbox" aria-label="'+who+'">'+relListH(d)+'</div></div>',"ep-relprow2")+'</div>';
+  dlgOpen(dir==="up"?"Add parent":"Add child",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Add","reladdgo",1,!(d.ent&&relEff(d))),"ep-dlg-gadd ep-dlg-gform ep-dlg-reladd");
+  if(d.focus){var f=$(".ep-dlg-reladd "+d.focus);d.focus="";if(f)try{f.focus()}catch(e){}}}
+document.addEventListener("change",function(ev){var t=ev.target,d=GD.rel;if(!d||!t.closest||!t.closest(".ep-dlg-reladd"))return;var inf=$('.ep-dlg-reladd [data-rf="info"]');
+  if(t.name==="relt"){ev.stopPropagation();if(inf)d.info=inf.value;if(t.value==="Custom"){d.custom=1;d.focus=".ep-relct"}else{d.custom=0;d.type=t.value}dlgRelAdd(d.dir);return}
+  if(t.name==="relet"){ev.stopPropagation();if(inf)d.info=inf.value;d.et=t.value;d.ent="";d.q="";dlgRelAdd(d.dir)}},true);
+document.addEventListener("input",function(ev){var t=ev.target,d=GD.rel;if(!d||!t.getAttribute||!t.closest(".ep-dlg-reladd"))return;var k=t.getAttribute("data-rx");if(!k)return;ev.stopPropagation();d[k]=t.value;relSync()},true);
+window.addEventListener("click",function(ev){var d=GD.rel;if(!d||!ev.target.closest)return;var b=ev.target.closest(".ep-dlg-reladd [data-relpick]");if(b){ev.preventDefault();ev.stopPropagation();var n=b.getAttribute("data-relpick");d.ent=d.ent===n?"":n;relSync();return}
+  if(ev.target.closest('.ep-dlg-reladd [data-dlg="reladdgo"]'))d.type=relEff(d)||d.type},true);
 document.addEventListener("change",function(ev){var f=ev.target.closest&&ev.target.closest(".ep-dlg-reladd [data-rf]");if(!f||!GD.rel)return;ev.stopPropagation();var k=f.getAttribute("data-rf"),d=GD.rel,inf=$('.ep-dlg-reladd [data-rf="info"]');if(inf)d.info=inf.value;
   if(k==="et"){d.et=f.value;d.ent=""}else if(k==="ent")d.ent=f.value==="Select…"?"":f.value;else if(k==="type")d.type=f.value;if(k!=="info")dlgRelAdd(d.dir)},true);
 document.addEventListener("input",function(ev){var f=ev.target.closest&&ev.target.closest('.ep-dlg-reladd [data-rf="info"]');if(f&&GD.rel)GD.rel.info=f.value},true);
@@ -4640,7 +4661,9 @@ function ovTables(){try{if(!S.ovd)S.ovd="tables";var on=S.ovd==="tables",rt=docu
       while(n&&!n.classList.contains("eph-tl-sub")){if(n.classList.contains("eph-tl-lane")){var l=n.querySelector(".l"),b=n.querySelector(".eph-tlnow b"),nm=l?(l.getAttribute("title")||""):"";if(nm)rows.push('<tr data-ovgo="'+q(nm)+'"><td>'+q(nm)+'</td><td>'+ovSt(b?b.textContent.trim():"")+'</td></tr>')}n=n.nextElementSibling}
       if(!rows.length)return;var va=sub.querySelector(".eph-subla");
       rel+='<div class="eph-ovts"><div class="epd-sech eph-ovth"><span class="eph-axttl"><i class="eph-subic">'+tlGroupIcon(g)+'</i>'+q(g)+'</span><span class="flex-1"></span>'+(va?va.outerHTML:"")+'</div><div class="eg-tdframe eph-ovtf"><div class="eg-tdtbl"><table data-strong="1"><thead><tr><th>Name</th><th>State</th></tr></thead><tbody>'+rows.join("")+'</tbody></table></div></div></div>'});
-    var h=sec("Telemetry","Latest telemetry",tk.length?ovtFrame("Latest telemetry",r,tk):"")+sec("Attributes","Attributes",ak.length?ovtFrame("Attributes",r,ak):"")+rel+sec("Alarms","Alarms",ovAlOpen(ovtFrame("Alarms",r,null,0)));if(!h)return;
+    /* 23.12 (15): Alarms come first (above Telemetry); with nothing to show the block is left out */
+    var alH=ovAlOpen(ovtFrame("Alarms",r,null,0));if(alH&&alH.indexOf("ep-ovnone")>=0)alH="";
+    var h=sec("Alarms","Alarms",alH)+sec("Telemetry","Latest telemetry",tk.length?ovtFrame("Latest telemetry",r,tk):"")+sec("Attributes","Attributes",ak.length?ovtFrame("Attributes",r,ak):"")+rel;if(!h)return;
     var box=document.createElement("div");box.className="eph-ovt";box.innerHTML=h;(w.querySelector(".eph-pinsec")||w).appendChild(box)})}catch(e){}}
 epStep(ovTables);
 
@@ -6011,3 +6034,12 @@ function tabClear(){try{$$(":is(#egDrawer,#epPage) .eg-tdframe").forEach(functio
 window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||t.closest("#epSelIsl"))return;var root=document.querySelector(".tb-root");if(!root)return;
   if(t.closest("#egTable mat-checkbox,#egTable .mat-column-select")){if(document.querySelector(":is(#egDrawer,#epPage) .eg-tdtbl tbody tr.ep-tdchk, :is(#egDrawer,#epPage) .eg-tdframe.ep-selm")){tabClear();root.classList.remove("ep-dsel")}return}
   if(document.querySelector("#egTable mat-row.eg-rowchk")&&t.closest(":is(#egDrawer,#epPage) .eg-tdframe :is(.eg-tdcb,.eg-tdhead button)")){lstClear();root.classList.remove("ep-lsel")}},true);
+
+
+/* 23.12 (15): once the New widget dialog is open the rows picked for it are released (the keys live in the dialog from then on) */
+function nwRelease(){try{var d=GD.nw;if(!d||d.__rel||!document.querySelector(".ep-dlg.ep-dlg-nw"))return;d.__rel=1;
+  $$(":is(#egDrawer,#epPage) .eg-tdframe").forEach(function(fr){var rows=fr.querySelectorAll("tbody tr.ep-tdchk");if(!rows.length&&!fr.classList.contains("ep-selm"))return;
+    [].forEach.call(rows,function(r){r.classList.remove("ep-tdchk");var b=r.querySelector(".eg-tdbox");if(b)b.classList.remove("on")});
+    try{if(typeof SELM!=="undefined")SELM=null}catch(e){}fr.classList.remove("ep-selm");var bar=fr.querySelector(".ep-tdselbar");if(bar)bar.classList.remove("ep-selm-act");try{tdSel(fr)}catch(e){}});
+  try{selSync()}catch(e){}selIsland()}catch(e){}}
+epStep(nwRelease);
