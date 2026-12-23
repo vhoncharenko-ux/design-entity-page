@@ -7060,7 +7060,7 @@ html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg>label:not(#_):not(#_):not(#_){min
 /* State row action */
 html body .tb-root .epd-row.eph-cnrow>.epd-v{display:flex;align-items:center}
 html body .tb-root .epd-row.eph-cnrow>.epd-v>.eph-ccbtn{margin-left:auto}
-html body .tb-root .epd-sech:has(~ .epd-row.eph-cnrow .eph-ccbtn)>.eph-rowact[data-act="Check connectivity"]:not(#_):not(#_){display:none!important}
+/* 23.12: Check connectivity stays in the Details header too */
 /* Add new device › Credentials: a divider after the type cards */
 html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards:not(#_):not(#_):not(#_){padding-bottom:16px!important;margin-bottom:8px!important;border-bottom:1px solid rgba(0,0,0,.12)!important;margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important}
 html body .ep-dlg.ep-dlg-conn .ep-cstep:has(+ .ep-cstep-tel)::before{content:"";position:absolute;left:31.5px;top:42px;bottom:-10px;width:1px;background:rgba(0,0,0,.14)}
