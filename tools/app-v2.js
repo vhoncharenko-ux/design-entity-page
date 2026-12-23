@@ -4306,10 +4306,16 @@ epStep(function(){tlSyncAll()});
 /* ===== 18.12 cleanup, stage 1: the settle pass. Steps run in the order they were registered, twice (a later step can prepare what an
    earlier one needs). One observer is left for changes made outside show() (dialogs, menus, a time range switch); it is guarded
    so a step that keeps changing the DOM cannot spin the page. ===== */
+/* dev aid: time of each settle step (console: epProf()) */
+window.epProf=function(){var o=[];EP_BUSY=1;try{EPS.forEach(function(f,i){var t=performance.now();try{f()}catch(e){}o.push([Math.round((performance.now()-t)*10)/10,f.name||("#"+i)])})}finally{EP_BUSY=0}o.sort(function(a,b){return b[0]-a[0]});return o};
 var EP_BUSY=0;
-function epSettle(){if(EP_BUSY)return;EP_BUSY=1;try{for(var p=0;p<2;p++)for(var i=0;i<EPS.length;i++){try{EPS[i]()}catch(e){}}}finally{EP_BUSY=0}}
+/* 23.12: the steps' own DOM changes no longer start another pass right away (that made every click cost 4–5 passes);
+   they are dropped from the observer's queue, and one quiet pass follows shortly after to settle anything left. */
+var EP_MO=null,EP_TR=0;
+function epSettle(tr){if(EP_BUSY)return;EP_BUSY=1;var __t=performance.now();window.__epN=(window.__epN||0)+1;try{for(var p=0;p<(tr==="trail"?1:2);p++)for(var i=0;i<EPS.length;i++){try{EPS[i]()}catch(e){}}}finally{EP_BUSY=0;try{if(EP_MO)EP_MO.takeRecords()}catch(e){}window.__epT=(window.__epT||0)+(performance.now()-__t)}
+  if(tr!=="trail"){clearTimeout(EP_TR);EP_TR=setTimeout(function(){epSettle("trail")},140)}}
 var showSettle=show;show=function(){var r=showSettle.apply(this,arguments);epSettle();return r};
-(function(){var q=0,n=0,t0=0;try{new MutationObserver(function(){if(q||EP_BUSY)return;var now=Date.now();if(now-t0>400){t0=now;n=0}if(++n>12)return;q=1;Promise.resolve().then(function(){q=0;epSettle()})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
+(function(){var q=0,n=0,t0=0;try{(EP_MO=new MutationObserver(function(){if(q||EP_BUSY)return;var now=Date.now();if(now-t0>400){t0=now;n=0}if(++n>12)return;q=1;Promise.resolve().then(function(){q=0;epSettle()})})).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();
 epSettle();addEventListener("load",function(){epSettle()},{once:true});
 
 /* 18.12 cleanup, stage 1: the timeline is rendered in its chart look from the start (the class used to be added after the render,
@@ -4859,7 +4865,7 @@ function nwAcShow(inp){var d=GD.nw;if(!d||!S.wm||!inp||!inp.isConnected){nwAcClo
   var s=inp.value.trim().toLowerCase(),keys=S.wm.keys||[],list=d.all.filter(function(k){return keys.indexOf(k)<0&&k.toLowerCase().indexOf(s)>=0});
   if(!list.length&&!s){nwAcClose();return}
   if(!NWAC){NWAC=document.createElement("div");NWAC.className="ep-mselp ep-kvac ep-nwac";NWAC.setAttribute("role","listbox");NWAC.id="ep-nwac";document.body.appendChild(NWAC)}
-  NWAC.innerHTML=list.length?list.map(function(k,j){return '<button type="button" tabindex="-1" class="ep-mselo'+(s&&j===0?' act':'')+'" role="option" data-nwac="'+q(k)+'">'+q(k)+'</button>'}).join(""):'<div class="ep-msele">No matches</div>';
+  NWAC.innerHTML=list.length?list.map(function(k,j){return '<button type="button" tabindex="-1" class="ep-mselo'+(s&&j===0?' act':'')+'" role="option" data-nwac="'+q(k)+'"'+(typeof KVTC!=="undefined"&&KVTC[k]?' data-vt="'+KVTC[k]+'"':'')+'>'+q(k)+'</button>'}).join(""):'<div class="ep-msele">No matches</div>';
   var box=inp.closest(".ep-nwci")||inp,r=box.getBoundingClientRect();NWAC.style.cssText="position:fixed;left:"+Math.round(r.left)+"px;top:"+Math.round(r.bottom+4)+"px;width:"+Math.round(r.width)+"px;max-height:"+Math.max(120,Math.min(256,innerHeight-r.bottom-12))+"px;overflow:auto";
   inp.setAttribute("aria-expanded","true")}
 function nwAcPick(k){if(!GD.nw||!S.wm)return;if(S.wm.keys.indexOf(k)<0)S.wm.keys.push(k);nwAcClose();save();NWFOC=1;dlgNW()}
@@ -5625,6 +5631,12 @@ pdAdd("kchip","Table keys","Key column of Attributes and Latest telemetry: plain
 var KFX={tvoc:"TVOC index",maintenanceDue:"Maintenance due date",comfortIndex:"Comfort index"};
 /* 23.12: the chip starts with the icon of the key's value type (the icons of the Value type choice); time keys are stored as numbers */
 var KTY={lastActivityTime:"Integer",lastConnectTime:"Integer",lastDisconnectTime:"Integer",inactivityAlarmTime:"Integer"};
+var KVTC={};window.__KVTC=KVTC;
+/* 23.12: the same type icon on the key chips of New widget and in its "Add key" list */
+function nwKeyIc(){try{$$(".ep-dlg .ep-nwchip").forEach(function(ch){var k=ch.childNodes[0]?ch.childNodes[0].textContent.trim():"",ic=KVTC[k]||"";if((ch.getAttribute("data-vt")||"")!==ic){if(ic)ch.setAttribute("data-vt",ic);else ch.removeAttribute("data-vt")}});
+  if(document.querySelector(".ep-dlg .ep-nwkeys"))[].forEach.call(document.querySelectorAll(".ep-mselp .ep-mselo"),function(o){var ic=KVTC[o.textContent.trim()]||"";if(ic&&o.getAttribute("data-vt")!==ic)o.setAttribute("data-vt",ic)})}catch(e){}}
+["click","input","focusin","keyup"].forEach(function(n){window.addEventListener(n,function(ev){if(ev.target.closest&&ev.target.closest(".ep-dlg .ep-nwkeys")){setTimeout(nwKeyIc,0);setTimeout(nwKeyIc,80)}},true)});
+epStep(nwKeyIc);var mselOpenKI=mselOpen;mselOpen=function(){var r=mselOpenKI.apply(this,arguments);nwKeyIc();return r};
 function keyVT(tr,vx,k){try{if(KTY[k])return KTY[k];var td=vx>=0?tr.children[vx]:null;if(!td)return "";var v=td.dataset.raw||(td.childNodes[0]?td.childNodes[0].textContent:"");return kvGuess(v)}catch(e){return ""}}
 function keyChips(){try{var on=S.kchip==="chip";$$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").forEach(function(fr){var ths=[].map.call(fr.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ix=ths.indexOf("Key"),vx=ths.indexOf("Value");if(ix<0)return;
   [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var td=tr.children[ix];if(!td)return;var c=td.querySelector(":scope>.ep-kc");
@@ -5633,7 +5645,7 @@ function keyChips(){try{var on=S.kchip==="chip";$$("#egDrawer .eg-tdframe, #epPa
     var lk=td.querySelector(":scope>.ep-klock");
     if(on&&!c){if(td.children.length>(lk?1:0))return;var k=td.textContent.trim();if(!k)return;td.innerHTML='<span class="ep-kc">'+q(k)+'</span>'+(KFX[k]?'<i class="ep-kfx" role="img" tabindex="0" data-why="Calculated field: '+q(KFX[k])+'" aria-label="Calculated field: '+q(KFX[k])+'"></i>':'');lk=null}
     else if(!on&&c){td.textContent=c.textContent;lk=null}
-    c=td.querySelector(":scope>.ep-kc");if(c){var vt=keyVT(tr,vx,c.textContent.trim()),ic=KVTIC[vt]||"";if((c.getAttribute("data-vt")||"")!==ic){if(ic){c.setAttribute("data-vt",ic);c.setAttribute("title",vt)}else{c.removeAttribute("data-vt");c.removeAttribute("title")}}}
+    c=td.querySelector(":scope>.ep-kc");if(c){var vt=keyVT(tr,vx,c.textContent.trim()),ic=KVTIC[vt]||"";if(ic)KVTC[c.textContent.trim()]=ic;if((c.getAttribute("data-vt")||"")!==ic){if(ic){c.setAttribute("data-vt",ic);c.setAttribute("title",vt)}else{c.removeAttribute("data-vt");c.removeAttribute("title")}}}
     if(tr.getAttribute("data-ksys")&&!lk)td.insertAdjacentHTML("beforeend",'<i class="ep-kfx ep-klock" role="img" tabindex="0" data-why="Computed by the server" aria-label="Computed by the server"></i>')})})}catch(e){}}
 epStep(keyChips);
 
@@ -5762,7 +5774,7 @@ function factsSide(){try{var pg=document.getElementById("epPage");if(!pg)return;
 epStep(factsSide);
 /* Check connectivity: the groups have names — Settings (protocol, operating system), Instructions (the steps), Latest telemetry */
 function connTitles(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if(!d)return;var top=d.querySelector(".ep-dlg-body>.ep-ctop");if(top&&!top.querySelector(":scope>.ep-cgt"))top.insertAdjacentHTML("afterbegin",'<div class="ep-fpanel-x ep-cgt">Settings</div>');
-  var st=d.querySelector(".ep-dlg-body>.ep-cstep:not(.ep-cstep-tel)"),gr=d.querySelector(".ep-dlg-body>.ep-cgt-row");if(st&&!gr)st.insertAdjacentHTML("beforebegin",'<div class="ep-cgt-row"><div class="ep-fpanel-x ep-cgt">Instructions</div></div>');else if(st&&gr&&gr.nextElementSibling!==st)st.parentNode.insertBefore(gr,st)}catch(e){}}
+  var st=d.querySelector(".ep-dlg-body>.ep-cstep:not(.ep-cstep-tel)"),gr=d.querySelector(".ep-dlg-body>.ep-cgt-row");if(gr)gr.remove() /* 23.12: no "Instructions" title — the numbered steps speak for themselves */}catch(e){}}
 epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.apply(this,arguments);connTitles();return r};
 var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
 
@@ -5936,7 +5948,7 @@ var FOLDIC={"Processing":"account_tree","Organization":"corporate_fare","Firmwar
 function foldIcons(){try{$$("#egDrawer .eph-dsub.ep-fold").forEach(function(h){var t=h.firstElementChild;if(!t||t.classList.contains("ep-foldsum"))return;var ic=FOLDIC[t.textContent.trim()]||"";if((t.getAttribute("data-gic")||"")!==ic){if(ic)t.setAttribute("data-gic",ic);else t.removeAttribute("data-gic")}})}catch(e){}}
 epStep(foldIcons);
 /* Relations › Tables: the line between the tables says where this device stands in the hierarchy (as a system line of Activity) */
-function relLine(){try{$$("#egDrawer .eph-rtflow>.eph-rself, #epPage .eph-rtflow>.eph-rself").forEach(function(n){if(n.querySelector(".ep-rline-t"))return;var b=n.querySelector("b"),nm=b?b.textContent.trim():"";n.classList.add("ep-rline");n.insertAdjacentHTML("afterbegin",'<span class="ep-rline-t">Parents above \u00b7 <span class="ep-alc-chip">'+q(nm)+'</span> is here \u00b7 children below</span>')})}catch(e){}}
+function relLine(){try{$$("#egDrawer .eph-rtflow>.eph-rself, #epPage .eph-rtflow>.eph-rself").forEach(function(n){if(n.querySelector(".ep-rline-t"))return;var b=n.querySelector("b"),nm=b?b.textContent.trim():"";n.classList.add("ep-rline");n.insertAdjacentHTML("afterbegin",'<span class="ep-rline-t">Parents above \u00b7 <span class="ep-alc-chip ep-rline-chip">'+mi("devices_other")+q(nm)+'</span> is here \u00b7 children below</span>')})}catch(e){}}
 epStep(relLine);
 
 /* 23.12 (10): selection in tab tables.
@@ -5959,7 +5971,9 @@ function islAll(bar,on){var R=islRows(bar);
   if(!R.tab){/* the list: through its header checkbox (one render instead of one per row) */
     var hd=document.querySelector("#egTable mat-header-row mat-checkbox input")||document.querySelector("#egTable mat-header-row mat-checkbox");if(!hd)return;
     var ok=function(){var n=document.querySelectorAll("#egTable mat-row.eg-rowchk").length;return on?n>=document.querySelectorAll("#egTable mat-row").length:n===0};
-    if(ok())return;hd.click();setTimeout(function(){if(!ok()){var h2=document.querySelector("#egTable mat-header-row mat-checkbox input")||document.querySelector("#egTable mat-header-row mat-checkbox");if(h2)h2.click()}setTimeout(function(){try{selBar()}catch(e){}selIsland()},60)},60);return}[].forEach.call(R.all,function(tr){var is=tr.classList.contains(R.tab?"ep-tdchk":"eg-rowchk");if(is!==on)islTog(tr,R.tab)})}
+    if(ok())return;hd.click();setTimeout(function(){if(!ok()){var h2=document.querySelector("#egTable mat-header-row mat-checkbox input")||document.querySelector("#egTable mat-header-row mat-checkbox");if(h2)h2.click()}setTimeout(function(){try{selBar()}catch(e){}selIsland()},60)},60);return}
+  /* tab tables: through the header checkbox as well — one pass instead of a full re-render per row */
+  var hc=R.fr.querySelector("thead .eg-tdcb");if(hc){var n=R.sel.length,tot=R.all.length;if(on){if(n<tot)hc.click()}else if(n){if(n<tot)hc.click();hc.click()}return}[].forEach.call(R.all,function(tr){var is=tr.classList.contains(R.tab?"ep-tdchk":"eg-rowchk");if(is!==on)islTog(tr,R.tab)})}
 function selIsland(){try{var rt=document.querySelector(".tb-root"),on=S.selbar!=="top";if(rt&&rt.classList.contains("ep-selisl")!==on)rt.classList.toggle("ep-selisl",on);var isl=document.getElementById("epSelIsl");
   var bar=on?islBar():null;
   if(!bar){if(isl)isl.remove();return}
@@ -5985,3 +5999,15 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||t.cl
 /* sticky table toolbar: a shadow while rows are under it */
 function stuckShadow(){try{$$("#egDrawer .eg-tdframe>.eg-tdhead, #epPage .eg-tdframe>.eg-tdhead").forEach(function(h){var t=h.parentNode.querySelector(":scope>.eg-tdtbl");if(!t)return;var on=t.getBoundingClientRect().top<h.getBoundingClientRect().bottom-1;if(h.classList.contains("ep-stuck")!==on)h.classList.toggle("ep-stuck",on)})}catch(e){}}
 document.addEventListener("scroll",function(){stuckShadow()},true);epStep(stuckShadow);
+
+
+/* ===== 23.12 review (14): one table is picked from at a time. Starting to pick in another table (the list, or a tab table) drops the
+   selection of the previous one — before, the click in the other table was simply ignored. ===== */
+function lstClear(){try{var any=0;$$("#egTable mat-row.eg-rowchk, #egTable mat-header-row").forEach(function(r){r.classList.remove("eg-rowchk");[].forEach.call(r.querySelectorAll(".mdc-checkbox"),function(c){c.classList.remove("checked");var i=c.querySelector("input");if(i){i.checked=false;i.indeterminate=false}});any=1});if(any){try{selBar()}catch(e){}try{selSync()}catch(e){}}}catch(e){}}
+function tabClear(){try{$$(":is(#egDrawer,#epPage) .eg-tdframe").forEach(function(fr){var cx=fr.querySelector('.ep-tdselbar [data-selm="cancel"]');if(fr.classList.contains("ep-selm")&&cx){cx.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}));return}
+    var rows=fr.querySelectorAll("tbody tr.ep-tdchk"),tot=fr.querySelectorAll("tbody tr").length,hc=fr.querySelector("thead .eg-tdcb");if(!rows.length)return;
+    if(hc){if(rows.length<tot)hc.click();hc.click()}
+    [].forEach.call(fr.querySelectorAll("tbody tr.ep-tdchk"),function(r){r.classList.remove("ep-tdchk");var b=r.querySelector(".eg-tdbox");if(b)b.classList.remove("on")});try{tdSel(fr)}catch(e){}});try{selSync()}catch(e){}}catch(e){}}
+window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||t.closest("#epSelIsl"))return;var root=document.querySelector(".tb-root");if(!root)return;
+  if(t.closest("#egTable mat-checkbox,#egTable .mat-column-select")){if(document.querySelector(":is(#egDrawer,#epPage) .eg-tdtbl tbody tr.ep-tdchk, :is(#egDrawer,#epPage) .eg-tdframe.ep-selm")){tabClear();root.classList.remove("ep-dsel")}return}
+  if(document.querySelector("#egTable mat-row.eg-rowchk")&&t.closest(":is(#egDrawer,#epPage) .eg-tdframe :is(.eg-tdcb,.eg-tdhead button)")){lstClear();root.classList.remove("ep-lsel")}},true);

@@ -7208,7 +7208,7 @@ html body :is(#egDrawer,#epPage) .eg-tdtbl td>.ep-kc[data-vt]::before{content:at
 .ep-radnote{margin-top:8px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 /* table row dividers: one line per row (drawn on the row), so every cell shows the same shade */
 html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe:not(.ep-lrows):not(.ep-lrov) .eg-tdtbl tbody tr:not(#_):not(#_):not(#_):not(#_)>td{border-bottom:0!important;border-top:0!important;background-clip:border-box!important}
-html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe:not(.ep-lrows):not(.ep-lrov) .eg-tdtbl tbody tr:not(#_):not(#_):not(#_):not(#_){box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe:not(.ep-lrows):not(.ep-lrov) .eg-tdtbl tbody tr:not(#_):not(#_):not(#_):not(#_){box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:not(.ep-lrows):not(.ep-lrov) .eg-tdtbl tbody tr.ep-tdchk>td:not(#_):not(#_){background:transparent!important}
 /* ===== 23.12 review (12): island — [N] selected · Select all | actions | × ===== */
 html body .ep-selisland:not(#_):not(#_){padding:0 8px 0 12px;gap:4px;overflow:hidden}
@@ -7222,7 +7222,7 @@ html body .ep-selisland.cmp.ep-isl-list button[title]::after{content:none}
 html body .ep-selisland.cmp>.t:not(#_):not(#_):not(#_){overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 html body .ep-selisland:not(.cmp) button:not(.ep-isl-x):not(.mdc-icon-button):not(.ep-ib):not(#_):not(#_):not(#_):not(#_){padding:0 8px!important}
 /* 23.12: Overview tables — the last row keeps its divider too */
-html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovtf .eg-tdtbl tbody tr:last-child:not(#_):not(#_):not(#_):not(#_):not(#_){box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-ovtf .eg-tdtbl tbody tr:last-child:not(#_):not(#_):not(#_):not(#_):not(#_){box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)!important}
 /* ===== 23.12 review (13) ===== */
 /* gateway explainer = the banner of Add new device (one style for both explainers) */
 html body .ep-dlg .ep-xban.ep-xban-gw{position:relative;display:flex;align-items:center;gap:20px;margin:0;padding:20px;border-top:1px solid #eee;border-bottom:1px solid #eee;background:linear-gradient(180deg,#e3f1ee 0%,rgba(227,241,238,.55) 55%,rgba(255,255,255,0) 100%);box-sizing:border-box;overflow:hidden;border-radius:0}
@@ -7249,3 +7249,33 @@ html body .ep-dlg.ep-dlg-gwx .ep-xban.ep-xban-gw .tx{flex:0 0 40%}
 html body .ep-dlg.ep-dlg-gwx .ep-xban.ep-xban-gw .pic svg{max-width:440px}
 html body .ep-dlg.ep-dlg-gwoff .ep-dlg-foot [data-dlg="gwyes"]:not([disabled]):not(#_):not(#_):not(#_):not(#_){background:#d32f2f!important;color:#fff!important;border-color:#d32f2f!important}
 html body .ep-dlg.ep-dlg-gwoff .ep-dlg-foot [data-dlg="gwyes"]:not([disabled]):hover:not(#_):not(#_):not(#_):not(#_){background:#b71c1c!important}
+
+/* ===== 23.12 review (14) ===== */
+/* every table divider is the colour of the entity list's (rgba 0,0,0,.06): header line and row lines alike */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdtbl thead th:not(#_):not(#_):not(#_):not(#_){border-bottom:1px solid rgba(0,0,0,.06)!important;box-shadow:none!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdtbl thead tr:not(#_):not(#_):not(#_){box-shadow:none!important;border-bottom:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:is(.ep-lrows,.ep-lrov) .eg-tdtbl tbody tr:not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom:0!important;border-top:0!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)!important}
+/* small (confirmation) dialogs have the divider under the title again; dialogs with a stepper still have none */
+html body .ep-dlg.ep-dlg-confirm:not(:has(.ep-awst)) .ep-dlg-head:not(#_){border-bottom:1px solid rgba(0,0,0,.12)!important;padding-bottom:12px}
+/* Check connectivity: more air between the Settings rows, tighter corners on the protocol cards */
+html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg:not(#_){row-gap:18px!important}
+html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg>*+*:not(#_){margin-top:6px}
+html body .ep-dlg .ep-pcards [data-osv]:not(#_):not(#_):not(#_){border-radius:6px!important}
+html body .ep-dlg.ep-dlg-conn .ep-cgt-row{display:none!important}
+/* sub-tabs (Events / Audit logs / Version control …): a divider under them, as wide as the switch itself */
+html body .tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs:not(#_){align-self:flex-start;width:max-content;max-width:calc(100% - 32px);padding-bottom:10px!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
+/* relation line: the device chip carries the device icon */
+html body .tb-root .ep-rline-chip .mat-icon:not(#_):not(#_){font-size:14px!important;width:14px!important;height:14px!important;line-height:14px!important;margin-right:5px;vertical-align:-2px;color:rgba(0,0,0,.54)!important}
+/* New widget: key chips and the Add key list start with the value type icon */
+html body .ep-dlg .ep-nwchip[data-vt]::before,html body .ep-mselp .ep-mselo[data-vt]::before{content:attr(data-vt);font:normal 400 16px/1 "Material Icons";font-feature-settings:"liga";-webkit-font-feature-settings:"liga";letter-spacing:normal;text-transform:none;white-space:nowrap;display:inline-block;width:16px;height:16px;overflow:hidden;margin-right:8px;vertical-align:-3px;color:rgba(0,0,0,.45)}
+/* full page: the sticky table toolbar sits flush with the top of the scroll area (rows no longer show through a gap above it) */
+html body .tb-root #epPage .eg-tdframe>.eg-tdhead:not(#_):not(#_):not(#_):not(#_){top:-4px!important}
+/* picking in another table is allowed now (it drops the previous selection), so its checkboxes are no longer dimmed or blocked */
+html body .tb-root.tb-root.ep-dsel #egTable :is(mat-checkbox,.mat-column-select,.mdc-checkbox,.mat-mdc-checkbox):not(#_){pointer-events:auto!important;cursor:pointer!important;opacity:1!important}
+html body .tb-root.tb-root.ep-lsel .eg-tdtbl :is(.eg-tdcb,.eg-tdbox):not(#_){pointer-events:auto!important;cursor:pointer!important;opacity:1!important}
+html body .ep-dlg.ep-dlg-conn .ep-ctop .ep-cfg>label+label:not(#_):not(#_):not(#_):not(#_){margin-top:10px!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) nav.ep2-subtabs:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom:1px solid rgba(0,0,0,.08)!important;padding-bottom:10px!important;margin-bottom:8px!important}
+/* list-style tables: one header line across the whole width (the cells no longer draw their own pieces of it) */
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:is(.ep-lrows,.ep-lrov) .eg-tdtbl thead th:not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom:0!important}
+html body .tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eg-tdframe:is(.ep-lrows,.ep-lrov) .eg-tdtbl thead tr:not(#_):not(#_):not(#_):not(#_):not(#_){box-shadow:inset 0 -1px 0 rgba(0,0,0,.06)!important}
+html body .ep-dlg.ep-dlg-gwx .ep-dlg-body>.ep-xban.ep-xban-gw:not(#_):not(#_){margin-top:-20px!important;border-top:0}
