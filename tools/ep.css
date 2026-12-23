@@ -7507,3 +7507,8 @@ html body .ep-selisland:not(.ep-isl-list) button:is(.mdc-icon-button,.ep-ib) .md
 html body .ep-selisland button:is(.mdc-icon-button,.ep-ib) .mat-icon:not(#_):not(#_):not(#_):not(#_){margin:0!important;position:static!important}
 html body .ep-selisland button:is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;min-width:32px!important;height:32px!important;padding:0!important}
 html body .ep-selisland.ep-isl-list:not(.cmp) button[title]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:auto!important;padding:0 10px 0 8px!important;gap:6px!important}
+/* ===== 23.12 review (38) ===== */
+html body .ep-dlg.ep-aw .ep-aw-body>.ep-xban:not(.ep-xban-gw) .pic svg:not(#_):not(#_):not(#_){max-width:320px!important}
+/* alarm details: 20px on the sides of the fields column; 16px above and below the comment field */
+html body .ep-dlg.ep-dlg-ald .ep-ald2>:is(.ep-ald-r,.ep-ald-det,.ep-ald-acts):not(#_):not(#_):not(#_):not(#_):not(#_){padding-left:20px!important;padding-right:20px!important}
+html body .ep-dlg.ep-dlg-ald .ep-alc-add:not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:16px!important;padding-bottom:16px!important}
