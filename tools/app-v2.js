@@ -6151,8 +6151,8 @@ epStep(connStMove);
 
 /* ===== 23.12 review (34): new illustrations for the explainer banners ===== */
 /* Illustrations for the explainer banners (device, gateway): soft gradient fills, round shapes, thick round lines.
-   Palette: dark green #033633, green #86c96f, beige #ece8dd. */
-var ILDK="#033633",ILGR="#4fbf7f",ILBG="#ece8dd",ILCAP='font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="rgba(0,0,0,.6)" text-anchor="middle"';
+   Palette: dark green #033633, green #4fbf7f, white for the soft circles and small light details. */
+var ILDK="#033633",ILGR="#4fbf7f",ILBG="#ffffff" /* 24.12: the soft circles and small light details are white, not beige */,ILCAP='font-family="Roboto,sans-serif" font-size="12" font-weight="500" fill="rgba(0,0,0,.6)" text-anchor="middle"';
 function illDefs(p){return '<defs>'+
  '<linearGradient id="'+p+'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+ILGR+'"/><stop offset="1" stop-color="'+ILGR+'" stop-opacity=".12"/></linearGradient>'+
  '<linearGradient id="'+p+'gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fca8b"/><stop offset="1" stop-color="#198038"/></linearGradient>'+
@@ -6171,9 +6171,9 @@ var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria
  '<circle cx="192" cy="80" r="6" fill="'+ILDK+'"/><circle cx="228" cy="80" r="6" fill="'+ILDK+'"/><circle cx="264" cy="80" r="6" fill="'+ILDK+'"/>'+
  '<circle cx="210" cy="116" r="6" fill="'+ILDK+'"/><circle cx="246" cy="116" r="6" fill="'+ILDK+'"/><circle cx="282" cy="116" r="6" fill="'+ILDK+'"/>'+
  /* the device */
- '<path d="M90 52V39M126 52V39M90 157V144M126 157V144M62 80H49M62 116H49" fill="none" stroke="'+ILDK+'" stroke-width="8" stroke-linecap="round"/>'+
+ '<path d="M90 52V39M126 52V39M90 157V144M126 157V144M62 80H49M62 116H49" fill="none" stroke="'+ILGR+'" stroke-width="8" stroke-linecap="round"/>'+   /* 24.12: the pins are green, as the lines that leave the device */
  '<rect x="62" y="52" width="92" height="92" rx="26" fill="#a3d9b6"/>'+   /* 24.12: as the devices in the gateway picture — pale green tile, dark core */
- '<rect x="86" y="76" width="44" height="44" rx="13" fill="url(#edd)"/><circle cx="108" cy="98" r="7" fill="'+ILBG+'"/>'+
+ '<rect x="86" y="76" width="44" height="44" rx="13" fill="url(#edd)"/>'+   /* 24.12: no dot in the core */
  /* the platform */
  '<rect x="306" y="46" width="118" height="104" rx="24" fill="url(#edd)"/>'+
  '<circle cx="326" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/><circle cx="338" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/><circle cx="350" cy="65" r="3.5" fill="'+ILBG+'" opacity=".55"/>'+
