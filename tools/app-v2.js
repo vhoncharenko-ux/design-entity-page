@@ -3717,7 +3717,7 @@ function awChips(){var f=AW.f,opts=gList(f.owner==="Tenant"?"":f.owner).map(func
   return '<div class="ep-awf"><label class="ep-ofield ep-chips"><span class="l">Groups</span><span class="cs">'+f.groups.map(function(g,i){return '<span class="ep-chip">'+awEsc(g)+'<button type="button" class="ep-awchx" data-awchip="'+i+'" aria-label="Remove '+awEsc(g)+'">'+mi("close")+'</button></span>'}).join("")+
     '<input data-awgrp placeholder="Entity group list" autocomplete="off" aria-label="Groups" role="combobox" aria-haspopup="listbox">'+mi("arrow_drop_down")+'</span></label><datalist id="epAwGrp">'+opts.slice(0,60).map(function(g){return '<option value="'+awEsc(g)+'">'}).join("")+'</datalist><div class="ep-awsub"></div></div>'}
 function awDev(){var f=AW.f,lw=awIsLw(),h="";
-  if(AW.step===0)h=awF("name","Name*")+awF("label","Label")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+
+  if(AW.step===0)h=awF("name","Name*")+awSel("profile","Device profile*",awProfList().map(function(r){return r.n}))+awF("label","Label")+
     '<div class="ep-awtrow"><span class="l" id="awGwL">Is gateway</span>'+'<label class="ep-awcb ep-awcb-in"><input type="checkbox" data-awc="gw" aria-labelledby="awGwL"'+(f.gw?" checked":"")+'></label>'+'</div>'+
     awF("desc","Description",{area:1});
   /* 22.12: Owner and groups is its own step after Device details */
@@ -4492,6 +4492,9 @@ function orgMerge(){try{var dr=document.getElementById("egDrawer");if(!dr)return
   var hd=[].filter.call(dr.querySelectorAll(".epd-sech"),function(h){return /^(General details|Details)/.test(txt(h))})[0],det=hd&&hd.parentElement;if(!det)return;
   [].filter.call(dr.querySelectorAll(".eph-dsub"),function(d){return /^Organization/.test(txt(d))}).forEach(function(d){
     var grp=[d],n=d.nextElementSibling;while(n&&!n.classList.contains("eph-dsub")&&!n.classList.contains("epd-sech")){grp.push(n);n=n.nextElementSibling}
+    /* 23.12: with the facts strip showing Owner and Groups, Organization goes down to the groups under the Overview tables (after Processing) */
+    var d2=dr.querySelector(".epd-body>.eph-dsecs2"),in2=d2&&(d2.querySelector(":scope>.epd-sec")||d2);
+    if(in2){if(d.parentNode!==in2){var fw=[].filter.call(in2.children,function(c){return c.classList.contains("eph-dsub")&&/^Firmware/.test(txt(c))})[0];grp.forEach(function(x){if(fw)in2.insertBefore(x,fw);else in2.appendChild(x)})}return}
     var first=[].filter.call(det.children,function(c){return c.classList.contains("eph-dsub")})[0];
     if(first!==d){grp.forEach(function(x){if(first)det.insertBefore(x,first);else det.appendChild(x)})}
     det.classList.add("eph-detsec")})}catch(e){}}
@@ -5324,7 +5327,7 @@ epStep(ownIcon);
 function alDetailsRow(fr,tr,ths,un,ac){var r=rec()||{},cell=function(n){var i=ths.indexOf(n);return i>=0&&tr.children[i]?tr.children[i]:null},tx=function(n){var c=cell(n);return c?c.textContent.trim():""},hx=function(n){var c=cell(n);return c?c.innerHTML:""};
   ALDK=(r.n||"")+"|"+tx("Type")+"|"+tx("Created time");var d=ALDC[ALDK]=ALDC[ALDK]||{as:/^Unassigned$/.test(tx("Assignee"))?"":"Tenant Admin",cm:aldSeed(ALDK,tx("Type"),tx("Status"),tx("Assignee")),asc:false};
   var row=function(l,v,cls){return '<div class="ep-ald-r'+(cls?" "+cls:"")+'"><span class="k">'+l+'</span><span class="v">'+v+'</span></div>'};
-  var body='<div class="ep-ald2">'+row("Originator",aldEnt(tx("Originator")||r.n||""))+row("Severity",(cell("Severity")&&cell("Severity").firstElementChild)?styClone(cell("Severity").firstElementChild):hx("Severity"))+row("Created time",q(tx("Created time")))+row("Type",q(tx("Type")))+row("Status",q(tx("Status")))+
+  var body='<div class="ep-ald2">'+row("Type",q(tx("Type")))+row("Originator",aldEnt(tx("Originator")||r.n||""))+row("Severity",(cell("Severity")&&cell("Severity").firstElementChild)?styClone(cell("Severity").firstElementChild):hx("Severity"))+row("Created time",q(tx("Created time")))+row("Status",aldSt(tx("Status")))+
     row("Assignee",'<select class="ep-ald-sel" data-aldas aria-label="Assignee">'+ALDUSERS.map(function(u){return '<option value="'+q(u[0])+'"'+(u[0]===d.as?" selected":"")+'>'+q(u[1])+'</option>'}).join("")+'</select>',"ctl")+
     '<details class="ep-ald-det" open><summary>Details</summary><pre>{}</pre></details></div>'+
     '<div class="ep-alc"><div class="ep-alc-h"><span>Activity</span><span class="flex-1"></span><button type="button" class="ep-ib ep-ib-md" data-aldsort>'+mi("sort")+'</button></div>'+
@@ -5688,7 +5691,11 @@ function aldFoot(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)
 epStep(aldFoot);var dlgOpenAF=dlgOpen;dlgOpen=function(){var r=dlgOpenAF.apply(this,arguments);aldFoot();return r};
 
 /* alarm details: the originator is an entity, shown as the entity pill */
-function aldEnt(n){var e={};try{e=E()||{}}catch(x){}var as=/asset/i.test(String(e.id||e.key||e.name||e.t||""));return '<span class="ep-ald-ent" data-pal="'+(as?"asset":"device")+'">'+mi(as?"domain":"memory")+'<span class="t">'+q(n)+'</span></span>'}
+function aldEnt(n){var e={},row=null;try{e=E()||{};row=(e.rows||[]).filter(function(x){return x.n===n})[0]||null}catch(x){}var as=/asset/i.test(String(S.ent||""));
+  return '<a class="ep-ald-ent" role="link" tabindex="0" data-aldgo="'+q(n)+'" data-pal="'+(as?"asset":"device")+'" title="Open '+q(n)+'">'+mi(as?"domain":(row&&row.gw?"lan":"memory"))+'<span class="t">'+q(n)+'</span>'+(!as&&row?'<i class="st '+(row.st?"on":"off")+'" title="'+(row.st?"Active":"Inactive")+'"></i>':'')+'</a>'}
+function aldGo(n){try{var rows=E().rows,ix=-1;rows.forEach(function(x,i){if(ix<0&&x.n===n)ix=i});dlgClose();if(ix>=0&&ix!==S.row){S.row=ix;save();show()}}catch(e){}}
+window.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".ep-dlg [data-aldgo]");if(!a)return;ev.preventDefault();aldGo(a.getAttribute("data-aldgo"))},true);
+window.addEventListener("keydown",function(ev){if(ev.key!=="Enter")return;var a=ev.target&&ev.target.matches&&ev.target.matches(".ep-dlg [data-aldgo]")?ev.target:null;if(a){ev.preventDefault();aldGo(a.getAttribute("data-aldgo"))}},true);
 
 /* Overview › related devices: the state is a status chip, not plain text */
 function ovSt(t){return /^(Active|Inactive)$/.test(t)?'<span class="eph-ovst '+(t==="Active"?"on":"off")+'">'+t+'</span>':q(t)}
@@ -5739,3 +5746,42 @@ function connTitles(){try{var d=document.querySelector(".ep-dlg.ep-dlg-conn");if
   var st=d.querySelector(".ep-dlg-body>.ep-cstep");if(st&&!d.querySelector(".ep-dlg-body>.ep-cgt-row"))st.insertAdjacentHTML("beforebegin",'<div class="ep-cgt-row"><div class="ep-fpanel-x ep-cgt">Instructions</div></div>')}catch(e){}}
 epStep(connTitles);var dlgOpenCT=dlgOpen;dlgOpen=function(){var r=dlgOpenCT.apply(this,arguments);connTitles();return r};
 var osSegCT=osSeg;osSeg=function(){osSegCT();connTitles()};
+
+/* alarm details: the status is a status pill (active = red wash, cleared = grey) */
+function aldSt(t){return '<span class="ep-ald-st '+(/^Active/.test(t)?"act":"clr")+'">'+q(t)+'</span>'}
+/* 23.12: choosing a device profile (inline edit) shows a short line about the picked profile — transport, whether it is the default, its description.
+   Beyond the platform (there the select shows only names). */
+function profInfoTxt(n){try{var p=awProfList().filter(function(r){return r.n===n})[0];if(!p)return "";var a=[];if(p.tt)a.push("Transport: "+(p.tt==="DEFAULT"?"Default (MQTT, HTTP, CoAP)":p.tt));if(p.def)a.push("Default profile");if(p.desc)a.push(p.desc);return a.join(" \u00b7 ")}catch(e){return ""}}
+function profInfo(){try{$$("#egDrawer select[data-eprof], #epPage select[data-eprof]").forEach(function(sel){var v=sel.closest(".epd-v");if(!v)return;var t=profInfoTxt(sel.value),n=v.querySelector(":scope>.eph-profinfo");if(!t){if(n)n.remove();return}
+  if(!n){n=document.createElement("div");n.className="eph-profinfo";v.appendChild(n);v.classList.add("eph-vprofinfo")}if(n.textContent!==t)n.textContent=t})}catch(e){}}
+epStep(profInfo);document.addEventListener("change",function(ev){if(ev.target&&ev.target.matches&&ev.target.matches("select[data-eprof]"))setTimeout(profInfo,0)});
+/* 23.12: an alarm that is not acknowledged has a blue "unread" dot after its type (Alarms tab and Overview) */
+function alUnack(){try{$$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table, .eph-ovtf table").forEach(function(tb){var ths=[].map.call(tb.querySelectorAll("thead th"),function(t){return t.textContent.trim()}),ti=ths.indexOf("Type"),si=ths.indexOf("Status");if(ti<0||si<0||ths.indexOf("Severity")<0)return;
+  [].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var t=tr.children[ti],s=tr.children[si];if(!t||!s)return;var un=/Unacknowledged/.test(s.textContent);if(t.classList.contains("ep-unack")!==un){t.classList.toggle("ep-unack",un);if(un)t.setAttribute("title","Not acknowledged");else t.removeAttribute("title")}})})}catch(e){}}
+epStep(alUnack);
+/* 23.12: Add new device banner — a sharper, more technical picture in the platform's colours (dark teal #033633, teal #00695c, mint #8fe3d3, alarm red #D12730) */
+XDEVSVG=(function(){var D="#033633",T="#00695c",M="#8fe3d3",pins="",i;
+  for(i=0;i<4;i++){var o=36+i*16;pins+='<path d="M'+(14+o)+' 40v-7M'+(14+o)+' 140v7M14 '+(40+o-22)+'h-7M114 '+(40+o-22)+'h7" stroke="'+T+'" stroke-width="2" stroke-linecap="round" opacity=".55"/>'}
+  var lane=function(y,lab,w){return '<path d="M121 '+y+'H296" stroke="'+T+'" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round" opacity=".7"/><circle cx="142" cy="'+y+'" r="3" fill="'+T+'"/><circle cx="268" cy="'+y+'" r="3" fill="'+T+'" opacity=".45"/><path d="M289 '+(y-5)+'l7 5-7 5" fill="none" stroke="'+T+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<rect x="'+(205-w/2)+'" y="'+(y-11)+'" width="'+w+'" height="22" rx="6" fill="#fff" stroke="rgba(0,105,92,.45)"/><text x="205" y="'+(y+4)+'" text-anchor="middle" font-family="Roboto Mono,ui-monospace,Menlo,monospace" font-size="10.5" fill="'+D+'">'+lab+'</text>'};
+  return '<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="A device sends telemetry and attributes to ThingsBoard; ThingsBoard stores the data and raises alarms"><defs><linearGradient id="xdA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+M+'" stop-opacity=".45"/><stop offset="1" stop-color="'+M+'" stop-opacity="0"/></linearGradient></defs>'+
+    /* device: a chip with pins, a reading and a signal */
+    pins+'<rect x="14" y="40" width="100" height="100" rx="14" fill="'+D+'"/><rect x="26" y="52" width="76" height="76" rx="8" fill="none" stroke="'+M+'" stroke-opacity=".35"/>'+
+    '<text x="64" y="88" text-anchor="middle" font-family="Roboto Mono,ui-monospace,Menlo,monospace" font-size="17" font-weight="600" fill="#fff">23.1°</text><text x="64" y="104" text-anchor="middle" font-family="Roboto,sans-serif" font-size="9" fill="'+M+'">temperature</text>'+
+    '<circle cx="36" cy="118" r="3" fill="'+M+'"/><rect x="45" y="116" width="22" height="4" rx="2" fill="#fff" opacity=".25"/><rect x="71" y="116" width="14" height="4" rx="2" fill="#fff" opacity=".25"/>'+
+    '<path d="M98 30a12 12 0 0 1 12 12M98 22a20 20 0 0 1 20 20" fill="none" stroke="'+T+'" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="98" cy="42" r="2.5" fill="'+T+'"/>'+
+    '<text x="64" y="164" text-anchor="middle" font-family="Roboto,sans-serif" font-size="11" font-weight="500" fill="rgba(0,0,0,.6)">Device</text>'+
+    lane(72,"telemetry",76)+lane(110,"attributes",82)+
+    /* platform: a dark panel with a chart, bars and an alarm */
+    '<rect x="300" y="24" width="150" height="132" rx="14" fill="'+D+'"/><path d="M300 50h150" stroke="#fff" stroke-opacity=".1"/><circle cx="314" cy="37" r="3" fill="'+M+'"/><text x="324" y="41" font-family="Roboto,sans-serif" font-size="10.5" font-weight="600" fill="#fff">ThingsBoard</text>'+
+    '<path d="M312 74h126M312 92h126M312 110h126" stroke="#fff" stroke-opacity=".07"/>'+
+    '<path d="M312 106l16-10 14 6 16-20 14 8 16-16 14 6 16-12V118H312Z" fill="url(#xdA)"/><path d="M312 106l16-10 14 6 16-20 14 8 16-16 14 6 16-12" fill="none" stroke="'+M+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="438" cy="68" r="3.5" fill="'+M+'" stroke="'+D+'" stroke-width="2"/>'+
+    '<rect x="312" y="128" width="8" height="16" rx="2" fill="'+M+'" opacity=".5"/><rect x="324" y="134" width="8" height="10" rx="2" fill="'+M+'" opacity=".5"/><rect x="336" y="124" width="8" height="20" rx="2" fill="'+M+'" opacity=".8"/><rect x="348" y="131" width="8" height="13" rx="2" fill="'+M+'" opacity=".5"/>'+
+    '<rect x="374" y="126" width="64" height="20" rx="10" fill="#D12730"/><path d="M386 131.5a3.6 3.6 0 0 1 3.6 3.6v2.4l1.2 1.6h-9.6l1.2-1.6v-2.4a3.6 3.6 0 0 1 3.6-3.6Z" fill="#fff"/><circle cx="386" cy="141" r="1.2" fill="#fff"/><text x="396" y="140" font-family="Roboto,sans-serif" font-size="10.5" font-weight="500" fill="#fff">Alarm</text>'+
+    '<text x="375" y="174" text-anchor="middle" font-family="Roboto,sans-serif" font-size="11" fill="rgba(0,0,0,.6)">stores data · raises alarms</text></svg>'})();
+/* list row menu › Manage credentials opens the Device Credentials dialog for that row (the panel's own button keeps the inline edit) */
+var CREDROW=null,dlgCredRow=dlgCred;dlgCred=function(r){return dlgCredRow(CREDROW||r)};
+var dlgCloseCR=dlgClose;dlgClose=function(){CREDROW=null;return dlgCloseCR.apply(this,arguments)};
+window.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector("span")||b).textContent.trim();if(lab!=="Manage credentials")return;
+  var row=window.__epMenuFor&&window.__epMenuFor.closest&&window.__epMenuFor.closest("mat-row");if(!row)return;var r=E().rows[+row.getAttribute("data-row")];if(!r)return;ev.stopPropagation();ev.preventDefault();try{closeMenu()}catch(e){}
+  CREDROW=r;try{DLG.cred=(typeof credOf==="function"&&credOf(r))||"token"}catch(e){DLG.cred="token"}dlgCredRow(r);var d=document.querySelector(".ep-dlg.ep-dlg-cred");if(d){var h=d.querySelector(".ep-dlg-head h2");if(h&&!d.querySelector(".ep-credfor"))h.insertAdjacentHTML("afterend",'<span class="ep-credfor">'+q(r.n)+'</span>')}},true);

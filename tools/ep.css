@@ -6814,3 +6814,26 @@ html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards>.l:not(#_){padding-top:12px}
 html body .ep-dlg.ep-aw .ep-awtrow.ep-awtrow-cards .ep-ocard.ep-ocard:not(#_){grid-template-columns:24px 108px minmax(0,1fr) 20px!important}
 /* alarm details › Activity: system events in green (teal wash, teal text) */
 html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-t:not(#_):not(#_):not(#_):not(#_){background:#e0f2f1!important;color:#00695c!important}
+/* alarm details (23.12): system events in the dark green of a picked item; status pill */
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-t:not(#_):not(#_):not(#_):not(#_):not(#_){background:rgba(3,54,51,.08)!important;color:#033633!important}
+.ep-dlg .ep-ald-st{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font:500 13px/20px Roboto,sans-serif}
+.ep-dlg .ep-ald-st.act{color:#D12730;background:rgba(209,39,48,.08)}
+.ep-dlg .ep-ald-st.clr{color:rgba(0,0,0,.6);background:rgba(0,0,0,.06)}
+/* alarm details: the originator pill is the prototype's entity pill (28px, radius 8, coloured 18px icon), a link, with the state marker after the name */
+.ep-dlg a.ep-ald-ent:not(#_){display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px 0 4px;border:1px solid rgba(0,0,0,.12);border-radius:8px;background:transparent;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;text-decoration:none}
+.ep-dlg a.ep-ald-ent:hover .t{text-decoration:underline}
+.ep-dlg a.ep-ald-ent:focus-visible{outline:2px solid #00897b;outline-offset:2px}
+.ep-dlg a.ep-ald-ent>.st{flex:none;width:8px;height:8px;border-radius:50%;box-sizing:border-box;margin-left:2px}
+.ep-dlg a.ep-ald-ent>.st.on{background:#2e7d32}
+.ep-dlg a.ep-ald-ent>.st.off{border:2px solid #D12730}
+/* header: the label sits closer to the name */
+html body .tb-root .eph-head .epd-tline:not(#_):not(#_){padding-bottom:0!important}
+html body .tb-root .eph-head .eph-hsub:not(.eph-sediting):not(#_):not(#_){margin-top:-6px!important}
+html body .tb-root .epd-v.eph-vprofinfo:not(#_){flex-wrap:wrap!important}
+html body .tb-root .eph-profinfo{flex:1 1 100%;margin-top:6px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .tb-root td.ep-unack:not(#_)::after{content:""!important;display:inline-block!important;flex:none;width:8px;height:8px;border-radius:50%;background:#1a73e8;margin-left:8px;vertical-align:middle;align-self:center}
+html body .tb-root.tb-root.tb-root.tb-root #egDrawer .eg-tdframe tbody tr td.ep-unack:not(#_):not(#_)::after,html body .tb-root.tb-root.tb-root.tb-root .eph-ovtf tbody tr td.ep-unack:not(#_):not(#_)::after{content:""!important;display:inline-block!important;flex:none;width:8px;height:8px;border-radius:50%;background:#1a73e8;margin-left:8px;vertical-align:middle;align-self:center}
+.ep-dlg .ep-credfor{margin-left:10px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+/* steppers (Add device style, also New widget): 4px between the steps; "Optional" is quieter */
+html body .ep-dlg .ep-awst:not(#_):not(#_){gap:4px!important}
+html body .ep-dlg .ep-awst small:not(#_):not(#_){color:rgba(0,0,0,.38)!important}
