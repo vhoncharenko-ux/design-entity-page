@@ -8048,3 +8048,30 @@ html body .tb-root .status[data-st="ok"]:not(#_):not(#_):not(#_):not(#_):not(#_)
 html body .tb-root .status[data-st="off"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#b3202a!important}
 html body .tb-root .status[data-st="off"]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_)::before{border:2px solid #b3202a!important;box-sizing:border-box!important;width:9px!important;height:9px!important;background:none!important}
 html body .tb-root.tb-root.tb-root.tb-root.tb-root :is(#egDrawer,#epPage) tbody tr td.ep-alun:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-weight:600!important}
+
+/* 24.12 (34): entity card — full-width divider, icons by the fields, state as a dot by the name, alarms line, no Open button */
+html body .ep-ucard.ep-ecard>.f{margin:12px -14px 0;padding:10px 14px 0;gap:6px 14px}
+html body .ep-ucard.ep-ecard>.f>.k{display:inline-flex;align-items:center;gap:6px}
+html body .ep-ucard.ep-ecard>.f>.k .mat-icon{font-size:15px;width:15px;height:15px;line-height:15px;color:rgba(0,0,0,.45)}
+html body .ep-ucard.ep-ecard>.f>.k>b.d{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;margin:0 1px;border-radius:3px;background:rgba(0,0,0,.45);color:#fff;font:700 9px/13px Roboto,sans-serif}
+html body .ep-ucard.ep-ecard>.f>.v.al{color:#b0430a;font-weight:500}
+html body .ep-ucard.ep-ecard .h>.tx>b>.st{display:inline-block;width:9px;height:9px;margin-left:8px;border-radius:50%;background:#146c2e;vertical-align:middle}
+html body .ep-ucard.ep-ecard .h>.tx>b>.st.off{background:none;box-sizing:border-box;border:2px solid #b3202a}
+
+/* 24.12 (35): plain alarm rows — read rows are dimmed whole (name, assignee, date); an unread one is black and bold, cleared or not */
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-alplain :is(#egDrawer,#epPage) tbody tr.ep-alclr>td:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:inherit!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-alplain :is(#egDrawer,#epPage) tbody tr.ep-alackrow>td:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.54)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-alplain :is(#egDrawer,#epPage) tbody tr.ep-alackrow>td .ep-av:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){opacity:.6}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-alplain :is(#egDrawer,#epPage) tbody tr.ep-alunrow>td:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.87)!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-alplain :is(#egDrawer,#epPage) tbody tr.ep-alunrow>td.ep-alun:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.87)!important;font-weight:600!important}
+html body .tb-root.tb-root.tb-root.tb-root.tb-root.ep-alplain :is(#egDrawer,#epPage) tbody tr.ep-alunrow>td.ep-alact:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#962d2d!important}
+/* severity chip: size and weight of the state chips */
+html body .tb-root :is(#egDrawer,#epPage) .eph-sev:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:13px!important;font-weight:500!important}
+/* top bar header: 24px buttons, a lower bar */
+html body .tb-root.ep-hbar #egDrawer header.epd-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background-position:0 40px!important}
+html body .tb-root.ep-hbar #egDrawer header.epd-head .eph-etype:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.ep-hbar #egDrawer header.epd-head>.epd-acts:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:40px!important}
+html body .tb-root.ep-hbar #egDrawer header.epd-head>.epd-acts :is(.mdc-icon-button,.ep-ib):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:24px!important;height:24px!important;min-width:24px!important;max-width:24px!important;min-height:24px!important;max-height:24px!important;border-radius:6px!important}
+html body .tb-root.ep-hbar #egDrawer header.epd-head>.epd-acts>.eph-copyid:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:24px!important;padding:0 6px!important}
+
+/* 24.12 (36): the list — name in medium weight */
+html body .tb-root #egTable mat-row>mat-cell.mat-column-n:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root #egTable mat-row>mat-cell.mat-column-n>.ep-clip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-weight:500!important}

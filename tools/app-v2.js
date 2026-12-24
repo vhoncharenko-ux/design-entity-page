@@ -6831,11 +6831,14 @@ epStep(hbarApply);hbarApply();
 function ecFind(k,n){try{var e=ENT[k];if(!e)return null;E();var rows=e.__base||e.rows||[];return rows.filter(function(r){return r.n===n})[0]||null}catch(x){return null}}
 function ecOpen(pill){var name=(pill.querySelector(".t")||pill).textContent.trim();if(!name)return;if(UCARD&&UCARD.chip===pill){clearTimeout(UCT);return}ucClose();
   var row=pill.closest(".epd-row"),k=row&&row.querySelector(":scope>.epd-k"),lab=k?[].filter.call(k.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.nodeValue}).join("").trim():"",type=pill.classList.contains("ep-ald-ent")?"Device":(lab||"Entity"),facts=[],ic=(pill.querySelector(".mat-icon")||{}).textContent||"memory",r;
-  if(type==="Device profile"){r=ecFind("deviceProfile",name);if(r)facts=[["Profile type",r.pt||"Default"],["Transport type",r.tt||"Default"],["Default",r.def?"Yes":"No"]]}
-  else if(type==="Device"){r=ecFind("device",name);if(r)facts=[["Device profile",r.p||"default"],["Label",r.lbl||"—"],["State",r.st?"Active":"Inactive"],["Owner",r.cust||"Tenant"]]}
+  var st="",alarm="";
+  if(type==="Device profile"){r=ecFind("deviceProfile",name);if(r)facts=[["category","Profile type",r.pt||"Default"],["swap_horiz","Transport type",r.tt||"Default"],["star_outline","Default",r.def?"Yes":"No"]]}
+  else if(type==="Device"){r=ecFind("device",name);if(r){var off=r.st===0,al=[],top=null;try{var ord=["critical","major","minor","warning","indeterminate"];off=off||!!(SCN[scnOf(r)]||{}).off;al=alarmsOf24(r).filter(function(a){return a.b==null}).sort(function(a,b){return ord.indexOf(a.sev)-ord.indexOf(b.sev)});top=al[0]}catch(x){}
+      st='<i class="st'+(off?" off":"")+'" title="'+(off?"Inactive":"Active")+'" role="img" aria-label="'+(off?"Inactive":"Active")+'"></i>';
+      facts=[["mdi-d","Device profile",r.p||"default"],["label","Label",r.lbl||"—"],["domain","Owner",r.cust||"Tenant"],["notifications",'Alarms',top?al.length+" active · "+top.sev.charAt(0).toUpperCase()+top.sev.slice(1):"No active alarms",top?"al":""]]}}
   var el=document.createElement("div");el.className="ep-ucard ep-ecard";el.setAttribute("role","dialog");el.setAttribute("aria-label",name);
-  el.innerHTML='<div class="h"><span class="ep-ecard-ic" data-mdi="'+(type==="Device profile"?"d":"")+'">'+(type==="Device profile"?'<b>D</b>':mi(ic))+'</span><span class="tx"><b>'+q(name)+'</b><small>'+q(type)+'</small></span></div>'+
-    (facts.length?'<div class="f">'+facts.map(function(f){return '<span class="k">'+q(f[0])+'</span><span class="v">'+q(f[1])+'</span>'}).join("")+'</div>':'')+'<button type="button" class="ep-ucard-b" data-ecgo>Open '+q(type.toLowerCase())+'</button>';
+  el.innerHTML='<div class="h"><span class="ep-ecard-ic">'+(type==="Device profile"?'<b>D</b>':mi(ic))+'</span><span class="tx"><b>'+q(name)+st+'</b><small>'+q(type)+'</small></span></div>'+
+    (facts.length?'<div class="f">'+facts.map(function(f){return '<span class="k">'+(f[0]==="mdi-d"?'<b class="d">D</b>':mi(f[0]))+q(f[1])+'</span><span class="v'+(f[3]?" "+f[3]:"")+'">'+q(f[2])+'</span>'}).join("")+'</div>':'');
   document.body.appendChild(el);var b=pill.getBoundingClientRect(),W=el.offsetWidth,H=el.offsetHeight,left=Math.max(8,Math.min(b.left,innerWidth-W-8)),top=b.bottom+6;if(top+H>innerHeight-8)top=b.top-6-H;el.style.left=Math.round(left)+"px";el.style.top=Math.round(top)+"px";UCARD={el:el,chip:pill,ent:1}}
 var ECSEL="#egDrawer .epd-row a.eph-lkp, #epPage .epd-row a.eph-lkp, .ep-dlg .ep-ald-ent[data-aldgo]";
 document.addEventListener("mouseover",function(ev){var t=ev.target;if(!t.closest)return;var c=t.closest(ECSEL);if(c){clearTimeout(UCT);UCT=setTimeout(function(){ecOpen(c)},UCARD?0:350)}},true);
@@ -6859,11 +6862,11 @@ epStep(alrowApply);alrowApply();
 /* the explainer pictures move: data dots travel along the links (no motion when the system asks for reduced motion) */
 function illAnim(svg,paths,col){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return svg}catch(e){}
   var dots=paths.map(function(p,i){return [0,1].map(function(k){return '<circle r="'+(p[2]||4)+'" fill="'+(p[3]||col)+'" opacity="0"><animateMotion dur="'+p[1]+'s" begin="'+(i*0.35+k*p[1]/2).toFixed(2)+'s" repeatCount="indefinite" path="'+p[0]+'"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.85;1" dur="'+p[1]+'s" begin="'+(i*0.35+k*p[1]/2).toFixed(2)+'s" repeatCount="indefinite"/></circle>'}).join("")}).join("");
-  return svg.replace(/<text /,dots+'<text ')}
+  return svg.replace(/<\/svg>\s*$/,dots+'</svg>')}
 (function(){try{
   /* device: the six dots on the two lines march to the platform; the chart's end point pulses */
-  ILL_DEV=ILL_DEV.replace(/<circle cx="(\d+)" cy="(80|116)" r="6" fill="([^"]*)"\/>/g,function(m,x,y,f){return (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?m:'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+f+'"><animate attributeName="cx" from="'+x+'" to="'+(+x+36)+'" dur="1.3s" repeatCount="indefinite"/></circle>'})
-    .replace('<circle cx="398" cy="98" r="7" fill="'+ILBG+'"/>','<circle cx="398" cy="98" r="7" fill="'+ILBG+'"><animate attributeName="r" values="7;9;7" dur="1.3s" repeatCount="indefinite"/></circle>');
+  var noCap=function(v){return v.replace(/<text [^>]*>[^<]*<\/text>/g,"")};
+  ILL_DEV=illAnim(noCap(ILL_DEV).replace(/<circle cx="\d+" cy="(80|116)" r="6" fill="[^"]*"\/>/g,""),[["M158 80H300",1.6,5.5],["M158 116H300",1.6,5.5]],ILDK);ILL_GW=noCap(ILL_GW);ILL_GRP=noCap(ILL_GRP);
   ILL_GW=illAnim(ILL_GW,[["M64 35C128 35 124 88 182 88",1.8],["M64 88H182",1.8],["M64 141C128 141 124 88 182 88",1.8],["M274 88H326",1.2,4,ILGR]],ILDK);
   ILL_GRP=illAnim(ILL_GRP,[["M64 35C116 35 112 88 160 88",1.8],["M64 88H160",1.8],["M64 141C116 141 112 88 160 88",1.8],["M284 88H328",1.2,4,ILGR]],ILDK);
 }catch(e){}})();
@@ -6872,4 +6875,3 @@ function hbarAi(){try{var on=S.hbar==="bar",acts=document.querySelector("#egDraw
     if(!b)acts.insertAdjacentHTML("afterbegin",'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib ep-hb-ai" title="Generate dashboard with AI" aria-label="Generate dashboard with AI">'+mi("auto_awesome")+'</button>')}catch(e){}}
 epStep(hbarAi);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#egDrawer .ep-hb-ai");if(!b)return;ev.preventDefault();ev.stopPropagation();try{var r=rec();if(r)dlgAi(r)}catch(e){}},true);
-
