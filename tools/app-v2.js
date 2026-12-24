@@ -6936,7 +6936,7 @@ function banOne(){try{var ord=["critical","major","minor","warning","indetermina
 epStep(banOne);
 /* quick create, rows: the same rows as in the wizard form (name on the left, outlined field on the right), with icons */
 function qcRowsApply(){try{var d=document.querySelector(".ep-dlg.ep-dlg-qc.ep-qc-exp");if(!d)return;[].forEach.call(d.querySelectorAll(".ep-qc-chips:not(.lst) .ep-qc-chip"),function(c){
-  if(c.classList.contains("ep-qc-gwc")){if(!c.querySelector(":scope>.mat-icon.gi")){c.insertAdjacentHTML("afterbegin",mi("router"));c.firstElementChild.classList.add("gi")}return}
+  if(c.classList.contains("ep-qc-gwc")){if(!c.querySelector(":scope>.mat-icon.gi")){c.insertAdjacentHTML("afterbegin",mi("router"));c.firstElementChild.classList.add("gi")}var gt=c.querySelector(":scope>.t");if(gt&&gt.textContent!=="This device is a gateway")gt.textContent="This device is a gateway";return}
   var t=c.querySelector(":scope>.t");if(!t||t.querySelector(":scope>.v"))return;var v=document.createElement("span");v.className="v";[].slice.call(t.childNodes).forEach(function(n){if(!(n.nodeType===1&&n.tagName==="SMALL"))v.appendChild(n)});t.appendChild(v)})}catch(e){}}
 epStep(qcRowsApply);
 /* dialogs: 20px side paddings everywhere instead of 24 */
@@ -6944,3 +6944,11 @@ function dlgPad(){try{[].forEach.call(document.querySelectorAll(".ep-dlg>*, .ep-
   if(c.paddingLeft==="24px")e.style.setProperty("padding-left","20px","important");if(c.paddingRight==="24px")e.style.setProperty("padding-right","20px","important");
   if(c.marginLeft==="-24px")e.style.setProperty("margin-left","-20px","important");if(c.marginRight==="-24px")e.style.setProperty("margin-right","-20px","important")})}catch(e){}}
 epStep(dlgPad);
+
+/* 24.12 (43) context menus never leave the screen: a menu that does not fit under its button moves up (and scrolls if taller than the window) */
+function menuFit(){try{[].forEach.call(document.querySelectorAll("body>.ep2-menu, body>.tb-hmenu, body>.ep-fly, body>.ep-fly-sub"),function(m){if(!m.offsetParent&&getComputedStyle(m).position!=="fixed")return;var H=innerHeight,W=innerWidth;if(m.offsetHeight>H-16){m.style.maxHeight=(H-16)+"px";m.style.overflowY="auto"}
+  var r=m.getBoundingClientRect();if(r.bottom>H-8){var t=parseFloat(getComputedStyle(m).top)||0;m.style.top=Math.round(t-(r.bottom-(H-8)))+"px";m.style.bottom="auto"}
+  r=m.getBoundingClientRect();if(r.top<8){var t2=parseFloat(getComputedStyle(m).top)||0;m.style.top=Math.round(t2+(8-r.top))+"px"}
+  if(r.right>W-8){var l=parseFloat(getComputedStyle(m).left);if(!isNaN(l)){m.style.left=Math.round(l-(r.right-(W-8)))+"px";m.style.right="auto"}}})}catch(e){}}
+epStep(menuFit);
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)if(ms[i].addedNodes.length){menuFit();requestAnimationFrame(menuFit);return}}).observe(document.body,{childList:true})}catch(e){}
