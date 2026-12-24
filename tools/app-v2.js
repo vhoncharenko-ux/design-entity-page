@@ -6631,7 +6631,7 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!QC||!t.closes
   if((x=t.closest("[data-qcm]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var k2=x.getAttribute("data-qcm");QC.menu=QC.menu===k2?null:k2;qcRender('[data-qcm="'+k2+'"]');return}
   if(t.closest("[data-qcpub]")){ev.preventDefault();ev.stopPropagation();qcKeep();QC.f.pub=!QC.f.pub;QC.menu=null;qcRender("[data-qcpub]");return}
   if(t.matches&&t.matches("input[data-qcgw]")){QC.f.gw=!!t.checked;t.parentNode.classList.toggle("set",QC.f.gw);return}if(t.closest(".ep-qc-gwc"))return;
-  if(t.closest("[data-qcexp]")){ev.preventDefault();ev.stopPropagation();qcKeep();S.qcexp=S.qcexp?0:1;save();QC.menu=null;qcRender("[data-qcexp]");return}
+  if(t.closest("[data-qcexp]")){ev.preventDefault();ev.stopPropagation();qcKeep();S.qcexp=S.qcexp?0:1;S.qcf=S.qcexp?"rows":"chips";save();try{[].forEach.call(document.querySelectorAll('#pd [data-pd="qcf"]'),function(b){b.classList.toggle("on",b.getAttribute("data-val")===S.qcf)})}catch(e){}QC.menu=null;qcRender("[data-qcexp]");return}
   if(t.closest("[data-qcmore]")){QC.more=!!document.querySelector(".ep-dlg-qc [data-qcmore]").checked;return}
   if(t.closest('[data-dlg="qcgo"]')){ev.preventDefault();ev.stopPropagation();qcKeep();qcCreate();return}
   if(t.closest('[data-dlg="close"]')){QC=null;return}
@@ -6818,4 +6818,32 @@ function ucOpen(chip){var name=avName(chip);if(!name)return;if(UCARD&&UCARD.chip
   document.body.appendChild(el);var r=chip.getBoundingClientRect(),W=el.offsetWidth,H=el.offsetHeight,left=Math.max(8,Math.min(r.left,innerWidth-W-8)),top=r.bottom+6;if(top+H>innerHeight-8)top=r.top-6-H;el.style.left=Math.round(left)+"px";el.style.top=Math.round(top)+"px";UCARD={el:el,chip:chip}}
 document.addEventListener("mouseover",function(ev){var t=ev.target;if(!t.closest)return;var c=t.closest(".ep-dlg .ep-alc-chip.ep-avchip");if(c){clearTimeout(UCT);UCT=setTimeout(function(){ucOpen(c)},UCARD?0:250);return}if(t.closest(".ep-ucard")){clearTimeout(UCT);return}if(UCARD){clearTimeout(UCT);UCT=setTimeout(ucClose,220)}},true);
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var c=t.closest(".ep-dlg .ep-alc-chip.ep-avchip");if(c){ev.preventDefault();ucOpen(c);return}if(t.closest("[data-ucgo]")){ev.preventDefault();ucClose();dlgToast("Prototype: opens the user’s profile");return}if(UCARD&&!t.closest(".ep-ucard"))ucClose()},true);
+
+/* ===== 24.12 (28) ===== */
+/* A/B "Create fields": chips (default) or rows — a small caption, then icon and value, one field per line */
+pdAdd("qcf","Create fields","Quick create dialog: the extra fields as chips in a line, or as rows (caption above, icon and value under it)",[["chips","Chips"],["rows","Rows"]]);
+var qcRenderF=qcRender;qcRender=function(){if(S.qcf)S.qcexp=S.qcf==="rows"?1:0;return qcRenderF.apply(this,arguments)};
+/* A/B "Entity header": the current one, or a top bar — entity type on the left, actions on the right, a divider, the name under it */
+pdAdd("hbar","Entity header","Entity panel header: name with the actions beside it, or a top bar (type on the left, actions on the right, divider) and the name under it",[["cur","Current"],["bar","Top bar"]]);
+function hbarApply(){try{var rt=document.querySelector(".tb-root"),on=S.hbar==="bar";if(rt&&rt.classList.contains("ep-hbar")!==on)rt.classList.toggle("ep-hbar",on)}catch(e){}}
+epStep(hbarApply);hbarApply();
+/* a card about the entity on hover over an entity pill (profile pill in Details, alarm originator) — as the user card */
+function ecFind(k,n){try{var e=ENT[k];if(!e)return null;E();var rows=e.__base||e.rows||[];return rows.filter(function(r){return r.n===n})[0]||null}catch(x){return null}}
+function ecOpen(pill){var name=(pill.querySelector(".t")||pill).textContent.trim();if(!name)return;if(UCARD&&UCARD.chip===pill){clearTimeout(UCT);return}ucClose();
+  var row=pill.closest(".epd-row"),k=row&&row.querySelector(":scope>.epd-k"),lab=k?[].filter.call(k.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.nodeValue}).join("").trim():"",type=pill.classList.contains("ep-ald-ent")?"Device":(lab||"Entity"),facts=[],ic=(pill.querySelector(".mat-icon")||{}).textContent||"memory",r;
+  if(type==="Device profile"){r=ecFind("deviceProfile",name);if(r)facts=[["Profile type",r.pt||"Default"],["Transport type",r.tt||"Default"],["Default",r.def?"Yes":"No"]]}
+  else if(type==="Device"){r=ecFind("device",name);if(r)facts=[["Device profile",r.p||"default"],["Label",r.lbl||"—"],["State",r.st?"Active":"Inactive"],["Owner",r.cust||"Tenant"]]}
+  var el=document.createElement("div");el.className="ep-ucard ep-ecard";el.setAttribute("role","dialog");el.setAttribute("aria-label",name);
+  el.innerHTML='<div class="h"><span class="ep-ecard-ic" data-mdi="'+(type==="Device profile"?"d":"")+'">'+(type==="Device profile"?'<b>D</b>':mi(ic))+'</span><span class="tx"><b>'+q(name)+'</b><small>'+q(type)+'</small></span></div>'+
+    (facts.length?'<div class="f">'+facts.map(function(f){return '<span class="k">'+q(f[0])+'</span><span class="v">'+q(f[1])+'</span>'}).join("")+'</div>':'')+'<button type="button" class="ep-ucard-b" data-ecgo>Open '+q(type.toLowerCase())+'</button>';
+  document.body.appendChild(el);var b=pill.getBoundingClientRect(),W=el.offsetWidth,H=el.offsetHeight,left=Math.max(8,Math.min(b.left,innerWidth-W-8)),top=b.bottom+6;if(top+H>innerHeight-8)top=b.top-6-H;el.style.left=Math.round(left)+"px";el.style.top=Math.round(top)+"px";UCARD={el:el,chip:pill,ent:1}}
+var ECSEL="#egDrawer .epd-row a.eph-lkp, #epPage .epd-row a.eph-lkp, .ep-dlg .ep-ald-ent[data-aldgo]";
+document.addEventListener("mouseover",function(ev){var t=ev.target;if(!t.closest)return;var c=t.closest(ECSEL);if(c){clearTimeout(UCT);UCT=setTimeout(function(){ecOpen(c)},UCARD?0:350)}},true);
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;if(t.closest("[data-ecgo]")){ev.preventDefault();ev.stopPropagation();var c=UCARD&&UCARD.chip;ucClose();if(c)try{c.click()}catch(e){}return}if(t.closest(ECSEL))ucClose()},true);
+
+/* ===== 24.12 (29): a delete confirmation keeps a short title and names the item under it ("applies to …"), the header grows with
+   the text; the Active status in Alarm details has the outlined burgundy style */
+var dctxApplyD=dctxApply;dctxApply=function(){dctxApplyD();try{if(S.dctx==="cur")return;var d=document.querySelector(".ep-dlg.ep-dlg-danger");if(!d)return;var h2=d.querySelector(":scope>.ep-dlg-head h2");if(!h2||h2.querySelector(":scope>.ep-dctx"))return;
+    var m=/^(Are you sure you want to delete (?:the )?)(.+?) ['‘“"](.+)['’”"]\?$/.exec(h2.textContent.trim());if(!m)return;var kind=m[2].toLowerCase(),ic=/alarm/.test(kind)?"notification_important":/group/.test(kind)?"folder":/profile/.test(kind)?"":/attribute|telemetry|key/.test(kind)?"label":((E()&&E().icon)||"memory");
+    h2.textContent=m[1]+m[2]+"?";h2.insertAdjacentHTML("beforeend",'<span class="ep-dctx"><small>applies to</small><span class="ep-ald-ent" data-pal="device">'+(ic?mi(ic):"")+'<span class="t">'+q(m[3])+'</span></span></span>');d.classList.add("ep-dlg-ctx")}catch(x){}};
 
