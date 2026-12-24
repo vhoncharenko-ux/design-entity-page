@@ -6507,3 +6507,23 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)ret
   if((x=t.closest('[data-dlg="kfgo"]'))){ev.preventDefault();ev.stopPropagation();keep();var f=kfState(d.kind);f.types=d.types.slice();f.ko=d.ko;f.kv=d.kv.trim();f.vo=d.vo;f.vv=d.vv.trim();save();GD.kf=null;dlgClose();kfApply()}},true);
 window.addEventListener("mousedown",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ep-dlg-bd-pop")&&GD.kf){ev.preventDefault();ev.stopPropagation();GD.kf=null;dlgClose()}},true);
 
+/* ===== 24.12 (6): New widget — second layout for the keys ("Layers": one key per row, drag to reorder, like the layer list in
+   Figma), the layout switch under the preview; shadow under the widget kind filter once the gallery is scrolled. */
+function nwLayApply(){try{var d=document.querySelector(".ep-dlg.ep-dlg-nwg");if(!d||!GD.nw||!S.wm)return;var lay=S.nwlay==="layers"?"layers":"chips";
+    if(d.getAttribute("data-nwlay")!==lay)d.setAttribute("data-nwlay",lay);
+    var r=d.querySelector(".ep-nwgr");if(r&&!r.querySelector(":scope>.ep-nwlay")){var w=document.createElement("div");w.className="ep-nwlay";
+      w.innerHTML='<span class="k" id="nwLayL">Keys layout</span><span class="tb-toggle-header ep-credtg ep-cbtg" role="radiogroup" aria-labelledby="nwLayL">'+[["chips","Chips"],["layers","Layers"]].map(function(o){var on=lay===o[0];return '<span class="tb-toggle'+(on?" checked":"")+'" role="radio" tabindex="0" aria-checked="'+on+'" data-nwlay="'+o[0]+'">'+o[1]+'</span>'}).join("")+'</span>';r.appendChild(w)}
+    var ci=d.querySelector(".ep-nwgsec .ep-nwci"),old=d.querySelector(".ep-nwgsec .ep-nwlys");
+    if(lay!=="layers"){if(old)old.remove()}
+    else if(ci){var keys=S.wm.keys||[],sig=keys.join("\u0001");if(!old||old.getAttribute("data-sig")!==sig){if(old)old.remove();var l=document.createElement("div");l.className="ep-nwlys";l.setAttribute("data-sig",sig);l.setAttribute("role","list");
+        l.innerHTML=keys.map(function(k,i){var ic=KVTC[k]||"";return '<div class="ep-nwly" role="listitem" draggable="true" data-nwly="'+i+'"><span class="h" aria-hidden="true">'+mi("drag_indicator")+'</span><span class="n ep-nwchip"'+(ic?' data-vt="'+q(ic)+'"':'')+'>'+q(k)+'</span><button type="button" class="x" data-nwrm="'+q(k)+'" title="Remove '+q(k)+'" aria-label="Remove '+q(k)+'">'+mi("close")+'</button></div>'}).join("");
+        ci.parentNode.insertBefore(l,ci)}}
+    var sc=d.querySelector(".ep-nwgsc"),tb=d.querySelector(".ep-nwgtabs");if(sc&&tb){var f=function(){var on=sc.scrollTop>2;if(tb.classList.contains("ep-scrd")!==on)tb.classList.toggle("ep-scrd",on)};if(!sc.__nwsh){sc.__nwsh=1;sc.addEventListener("scroll",f,{passive:true})}f()}}catch(e){}}
+var dlgNW38=dlgNW;dlgNW=function(){var r=dlgNW38.apply(this,arguments);nwLayApply();return r};
+(function(){var drag=null;
+  document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".ep-dlg-nwg [data-nwlay]");if(!t||t.classList.contains("ep-dlg"))return;ev.preventDefault();ev.stopPropagation();S.nwlay=t.getAttribute("data-nwlay");save();var w=t.closest(".ep-nwlay");if(w)w.remove();nwLayApply()},true);
+  document.addEventListener("dragstart",function(ev){var r=ev.target.closest&&ev.target.closest(".ep-nwly");if(!r)return;drag=+r.getAttribute("data-nwly");r.classList.add("drag");try{ev.dataTransfer.effectAllowed="move";ev.dataTransfer.setData("text/plain",String(drag))}catch(e){}},true);
+  document.addEventListener("dragover",function(ev){if(drag==null)return;var r=ev.target.closest&&ev.target.closest(".ep-nwly");if(!r)return;ev.preventDefault();[].forEach.call(document.querySelectorAll(".ep-nwly.over"),function(x){if(x!==r)x.classList.remove("over")});r.classList.add("over")},true);
+  document.addEventListener("drop",function(ev){if(drag==null)return;var r=ev.target.closest&&ev.target.closest(".ep-nwly");if(!r)return;ev.preventDefault();var to=+r.getAttribute("data-nwly"),k=S.wm.keys;if(to!==drag&&k[drag]!=null){var x=k.splice(drag,1)[0];k.splice(to,0,x);save();drag=null;dlgNW()}},true);
+  document.addEventListener("dragend",function(){drag=null;[].forEach.call(document.querySelectorAll(".ep-nwly.drag,.ep-nwly.over"),function(x){x.classList.remove("drag","over")})},true)})();
+

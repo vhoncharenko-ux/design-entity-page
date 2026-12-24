@@ -7627,3 +7627,33 @@ html body .tb-root :is(#egDrawer,#epPage) .eg-tdframe tbody tr.ep-kfhide:not(#_)
 html body .ep-dlg.ep-dlg-kf .ep-kfpair{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;width:100%}
 html body .ep-dlg.ep-dlg-kf .ep-kfpair>.epd-in:not(#_):not(#_):not(#_):not(#_){height:36px;box-sizing:border-box;width:100%;min-width:0;padding:0 10px;border:1px solid rgba(0,0,0,.24);border-radius:4px;background-color:#fff;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 html body .tb-root #epGrpNav .ep-gtccur>.ep-gmk{writing-mode:horizontal-tb;margin:6px 0 0;flex-direction:column;gap:4px}
+/* 24.12 (6): New widget — layers layout, layout switch under the preview, shadow under the kind filter */
+html body .ep-dlg-nwg .ep-nwgr>.ep-nwlay{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding-top:14px}
+html body .ep-dlg-nwg .ep-nwgr>.ep-nwlay>.k{font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .ep-dlg-nwg .ep-nwgr>.ep-nwlay>.tb-toggle-header{margin:0;align-self:center}
+html body .ep-dlg-nwg[data-nwlay="layers"] .ep-nwgsec .ep-nwci>.ep-nwchip{display:none}
+html body .ep-dlg-nwg[data-nwlay="layers"] .ep-nwgsec{padding-left:0;padding-right:0}
+html body .ep-dlg-nwg[data-nwlay="layers"] .ep-nwgsec>.ep-nwgk{padding:0 20px}
+html body .ep-dlg-nwg[data-nwlay="layers"] .ep-nwgsec>.ep-nwci{width:auto;margin:8px 20px 0}
+html body .ep-dlg-nwg .ep-nwlys{max-height:176px;overflow-y:auto;margin-top:6px;border-top:1px solid rgba(0,0,0,.08)}
+html body .ep-dlg-nwg .ep-nwly{display:grid;grid-template-columns:20px minmax(0,1fr) 28px;align-items:center;gap:6px;height:34px;padding:0 16px 0 12px;border-bottom:1px solid rgba(0,0,0,.08);background:#fff;cursor:grab}
+html body .ep-dlg-nwg .ep-nwly:hover{background:rgba(0,0,0,.03)}
+html body .ep-dlg-nwg .ep-nwly.drag{opacity:.4}
+html body .ep-dlg-nwg .ep-nwly.over{box-shadow:inset 0 2px 0 #00695c}
+html body .ep-dlg-nwg .ep-nwly>.h{display:inline-flex;color:rgba(0,0,0,.38)}
+html body .ep-dlg-nwg .ep-nwly>.h .mat-icon{font-size:18px;width:18px;height:18px;line-height:18px}
+html body .ep-dlg-nwg .ep-nwly>.n.ep-nwchip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;gap:6px;min-width:0;height:auto;padding:0;border:0;border-radius:0;background:none!important;font:400 13px/20px "Roboto Mono",ui-monospace,monospace;color:rgba(0,0,0,.87);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .ep-dlg-nwg .ep-nwly>button.x:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;border:0!important;border-radius:8px!important;background:none!important;color:rgba(0,0,0,.54)!important;display:inline-flex!important;align-items:center;justify-content:center;cursor:pointer;opacity:0}
+html body .ep-dlg-nwg .ep-nwly:is(:hover,:focus-within)>button.x:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){opacity:1}
+html body .ep-dlg-nwg .ep-nwly>button.x:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):hover{background:rgba(0,0,0,.06)!important;color:rgba(0,0,0,.87)!important}
+html body .ep-dlg-nwg .ep-nwly>button.x .mat-icon{font-size:16px;width:16px;height:16px;line-height:16px}
+html body .ep-dlg-nwg .ep-nwgtabs{position:relative;z-index:1;transition:box-shadow .15s}
+html body .ep-dlg-nwg .ep-nwgtabs.ep-scrd{box-shadow:0 6px 8px -6px rgba(0,0,0,.22)}
+/* 24.12 (6): main toolbar — the buttons keep one vertical position whatever the height of the title block (they used to
+   jump by 9px between the list and an entity page) */
+html body .tb-root .tb-main-toolbar>.mat-toolbar-tools:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-items:flex-start!important}
+html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>.tb-breadcrumb:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:center!important}
+html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>button.ep-aibtn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:flex-start!important;margin-top:4px!important;margin-bottom:0!important}
+html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>button.mdc-icon-button:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:flex-start!important;margin-top:6px!important;margin-bottom:0!important}
+html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>button.mdc-icon-button:first-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:12px!important}
+html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>div:not(.tb-breadcrumb):not(:empty):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:flex-start!important;margin-top:6px!important}
