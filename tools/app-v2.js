@@ -6556,7 +6556,7 @@ var dlgGAdd40=dlgGAdd;dlgGAdd=function(){var d=GD.add;if(!d||d.mode!=="share")re
   var ok=!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role));
   var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'};
   var acc=gAccRow(d).replace('<div class="ep-dlg-sub">General access</div>','');
-  var body='<div class="ep-gform">'+row("Entity group",'<span class="ep-gfro">'+q(d.g||"All")+'</span>')+row("General access",acc,"acc")+
+  var body='<div class="ep-gform">'+row("Entity group",'<span class="ep-ald-ent">'+mi(d.g?"folder":"account_tree")+'<span class="t">'+q(d.g||"All")+'</span></span>',"entr")+row("General access",acc,"acc")+
     (d.share&&d.perm==="Other"?row("Role*",gSelectHtml("",["Select a role…"].concat(GROLES),d.role||"Select a role…",'data-gf="role"').replace('<span class="l"></span>','')):'')+
     row("Public link",epSwitch(!!d.pubv,'data-gshpub="1"',d.pubv?"Anyone with the link, without signing in":"Off"),"pubr")+'</div>';
   dlgOpen("Share entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Save","gshsave",1,!ok),"ep-dlg-gadd ep-dlg-gform ep-dlg-gshr")};
