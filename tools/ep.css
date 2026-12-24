@@ -7719,3 +7719,41 @@ html body .ep-dlg.ep-dlg-qc>.ep-dlg-foot{border-top:1px solid rgba(0,0,0,.12);al
 html body .ep-dlg.ep-dlg-qc .ep-qc-more{display:inline-flex;align-items:center;gap:8px;margin-right:16px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);cursor:pointer}
 html body .ep-dlg.ep-dlg-qc .ep-qc-more>input{width:16px;height:16px;margin:0;accent-color:#033633}
 html body .ep-dlg.ep-dlg-qc>.ep-dlg-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute!important;top:8px!important;right:8px!important;left:auto!important;width:auto!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+/* 24.12 (10): review */
+/* "Show …" under Details: grey text; on hover dark text on a grey plate */
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.6)!important;background:none!important;border-radius:6px!important}
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) .mat-icon{color:rgba(0,0,0,.54)!important}
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){color:rgba(0,0,0,.87)!important;background:rgba(0,0,0,.06)!important}
+html body .tb-root :is(#egDrawer,#epPage) .ep-body>.ep-gmore:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible) .mat-icon{color:rgba(0,0,0,.87)!important}
+/* Change owner: input with suggestions */
+html body .ep-dlg.ep-dlg-gtg .ep-gpick-own>.ep-gown{position:relative;padding:0 24px 20px}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-in{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;box-sizing:border-box;border:1px solid rgba(0,0,0,.24);border-radius:8px;background:#fff;cursor:text}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-in:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-in .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-in>input:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:1;min-width:0;height:36px!important;padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;background:none!important;font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-menu{left:24px;right:24px;top:44px;min-width:0;max-height:220px;overflow-y:auto;z-index:20}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-menu[hidden]{display:none}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-menu .ep-accit{height:36px;padding:0 12px;gap:10px;font-size:14px;line-height:20px}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-menu :is(.ep-accit,.ep-gown-none)[hidden]:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-menu .ep-accit>.mat-icon{font-size:18px;width:18px;height:18px;line-height:18px}
+html body .ep-dlg.ep-dlg-gtg .ep-gown-menu .ep-accit .v{font-size:12px}
+html body .ep-dlg.ep-dlg-gtg,html body .ep-dlg.ep-dlg-gtg>.ep-dlg-body{overflow:visible}
+/* quick create: the group explainer as a card (as the gateway one in Add device); the expand toggle; the expanded view */
+html body .ep-dlg.ep-dlg-qc .ep-xban.ep-xban-gw.ep-qc-ban:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:16px 0 0!important;padding:16px!important;border:1px solid rgba(0,0,0,.08)!important;border-radius:12px!important;background:#f5f7f7!important;gap:16px}
+html body .ep-dlg.ep-dlg-qc .ep-qc-ban .t{font:500 16px/22px Roboto,sans-serif!important;margin-bottom:6px!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-ban .tx{flex:0 0 50%!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-ban .pic svg{max-width:260px!important}
+html body .ep-dlg.ep-dlg-qc>.ep-dlg-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;gap:2px}
+html body .ep-dlg.ep-dlg-qc .ep-qc-expb .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp{width:460px}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-chips{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:14px -8px 0}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-cw{display:flex;width:100%}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-chip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%;height:auto!important;min-height:44px;padding:4px 8px!important;gap:12px;border-color:transparent!important;background:none!important;justify-content:flex-start;font-size:14px!important}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-chip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,.on,:focus-within){background:rgba(0,0,0,.05)!important;box-shadow:none}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-chip .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-chip>.t{flex-direction:column;align-items:flex-start;gap:0;line-height:18px}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-chip>.t>small{line-height:16px}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-lbl>input:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:1;width:100%;font-size:14px!important}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-menu{left:8px;right:8px}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-ban{flex-direction:column;align-items:stretch}
+html body .ep-dlg.ep-dlg-qc.ep-qc-exp .ep-qc-ban .pic{justify-content:center}

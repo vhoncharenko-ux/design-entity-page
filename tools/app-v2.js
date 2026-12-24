@@ -6529,17 +6529,16 @@ var dlgNW38=dlgNW;dlgNW=function(){var r=dlgNW38.apply(this,arguments);nwLayAppl
 
 /* ===== 24.12 (7): review — explainer with a picture in Add entity group; A/B switch for the facts strip under the header ===== */
 var ILL_GRP='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Devices of your choice are gathered into a group; the group is shared with a customer">'+illDefs("er")+
- '<rect x="356" y="4" width="92" height="160" rx="26" fill="url(#erg)" opacity=".7"/>'+
  '<path d="M64 35C116 35 112 88 160 88M64 88H160M64 141C116 141 112 88 160 88" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
  devTile(14)+devTile(67)+devTile(120)+
  /* the group: a dark folder-like tile holding small device tiles */
  '<path d="M160 56a16 16 0 0 1 16-16h34l12 12h46a16 16 0 0 1 16 16v52a16 16 0 0 1-16 16H176a16 16 0 0 1-16-16z" fill="url(#erd)"/>'+
- [[178,70],[210,70],[242,70],[178,102],[210,102]].map(function(c){return '<rect x="'+c[0]+'" y="'+c[1]+'" width="24" height="24" rx="8" fill="#a3d9b6"/><rect x="'+(c[0]+8)+'" y="'+(c[1]+8)+'" width="8" height="8" rx="2.5" fill="'+ILDK+'"/>'}).join("")+
- '<rect x="242" y="102" width="24" height="24" rx="8" fill="none" stroke="'+ILBG+'" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>'+
+ [[178,70],[210,70],[242,70],[178,102],[210,102]].map(function(c){return '<rect x="'+(c[0]+2)+'" y="'+(c[1]+2)+'" width="20" height="20" rx="7" fill="#a3d9b6"/><rect x="'+(c[0]+9)+'" y="'+(c[1]+9)+'" width="6" height="6" rx="2" fill="'+ILDK+'"/>'}).join("")+
+ '<rect x="244" y="104" width="20" height="20" rx="7" fill="none" stroke="'+ILBG+'" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>'+
  /* group → customer */
  '<path d="M284 88H332" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round"/><path d="M324 78l10 10-10 10" fill="none" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
- '<rect x="344" y="42" width="100" height="92" rx="24" fill="url(#erd)"/>'+
- '<circle cx="394" cy="76" r="13" fill="'+ILGR+'"/><path d="M368 116a26 22 0 0 1 52 0" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
+ '<rect x="344" y="42" width="100" height="92" rx="24" fill="#a3d9b6"/>'+
+ '<circle cx="394" cy="74" r="13" fill="url(#erd)"/><path d="M366 134v-8a28 24 0 0 1 56 0v8z" fill="url(#erd)"/>'+
  '<text x="43" y="182" '+ILCAP+'>Devices</text><text x="222" y="158" '+ILCAP+'>Group</text><text x="394" y="158" '+ILCAP+'>Customer</text></svg>';
 function grpBanApply(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gadd");if(!d)return;var t=d.querySelector(".ep-dlg-title,.ep-dlg-head");if(!t||!/^Add entity group/.test(t.textContent.trim()))return;var bd=d.querySelector(".ep-dlg-body");if(!bd||bd.querySelector(":scope>.ep-xban"))return;
     var e=E(),one=String((e&&(e.name||e.title))||"Device").toLowerCase();
@@ -6589,9 +6588,11 @@ function qcRender(focus){if(!QC)return;var f=QC.f,dev=QC.kind==="dev",e=E(),one=
   var body='<div class="ep-qc"><div class="ep-qc-type">'+mi(dev?(e&&e.icon)||"memory":"folder")+'<span>'+q(dev?one:one+" group")+'</span></div>'+
     '<input class="ep-qc-name" data-ph="2" data-qc="name" value="'+q(f.name)+'" placeholder="'+(dev?one+" name":"Group name")+'" aria-label="Name" autocomplete="off" spellcheck="false">'+
     '<textarea class="ep-qc-desc" data-ph="2" data-qc="desc" rows="2" placeholder="Add a description" aria-label="Description" spellcheck="false">'+q(f.desc)+'</textarea>'+
-    '<div class="ep-qc-chips">'+chips+'</div></div>';
+    '<div class="ep-qc-chips">'+chips+'</div>'+
+    (dev?'':'<div class="ep-xban ep-xban-gw ep-qc-ban"><div class="tx"><h3 class="t">What an entity group is</h3><p class="d">A <b>group</b> gathers the '+q(one.toLowerCase())+'s you choose. Share it with a <b>customer</b>, make it <b>public</b>, or act on all its '+q(one.toLowerCase())+'s at once.</p><a class="lnk" href="https://thingsboard.io/docs/pe/user-guide/groups/" target="_blank" rel="noopener">Learn more in the documentation'+mi("open_in_new")+'</a></div><div class="pic">'+ILL_GRP+'</div></div>')+'</div>';
   var foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span><label class="ep-qc-more"><input type="checkbox" data-qcmore'+(QC.more?" checked":"")+'><span>Create another</span></label>'+dlgBtn("Create","qcgo",1,!f.name.trim());
-  dlgOpen(dev?"Add "+one.toLowerCase():"Add entity group",body,foot,"ep-dlg-qc");
+  dlgOpen(dev?"Add "+one.toLowerCase():"Add entity group",body,foot,"ep-dlg-qc"+(S.qcexp?" ep-qc-exp":""));
+  try{var hd=document.querySelector(".ep-dlg-qc>.ep-dlg-head .ep-dlg-x");if(hd)hd.insertAdjacentHTML("beforebegin",'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-dlg-x ep-qc-expb" data-qcexp title="'+(S.qcexp?"Compact view: fields as chips":"Expanded view: fields as a list")+'" aria-pressed="'+!!S.qcexp+'">'+mi(S.qcexp?"close_fullscreen":"open_in_full")+'</button>')}catch(x){}
   var el=focus&&document.querySelector(".ep-dlg-qc "+focus);if(el)try{el.focus();if(el.setSelectionRange){var n=el.value.length;el.setSelectionRange(n,n)}}catch(x){}}
 function qcCreate(){var f=QC.f,n=f.name.trim();if(!n)return;var more=QC.more,kind=QC.kind;
   if(kind==="dev"){var row={n:n,p:f.profile,c:awNow(),st:0,gr:f.groups.slice(),gw:f.gw?1:0};if(f.label.trim())row.lbl=f.label.trim();if(f.desc.trim())row.desc=f.desc.trim();if(f.owner!=="Tenant")row.cust=f.owner;
@@ -6613,8 +6614,31 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!QC||!t.closes
   if((x=t.closest("[data-qcgrp]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var g=x.getAttribute("data-qcgrp"),i=QC.f.groups.indexOf(g);if(i>=0)QC.f.groups.splice(i,1);else QC.f.groups.push(g);qcRender('[data-qcm="groups"]');return}
   if((x=t.closest("[data-qcm]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var k2=x.getAttribute("data-qcm");QC.menu=QC.menu===k2?null:k2;qcRender('[data-qcm="'+k2+'"]');return}
   if(t.closest("[data-qcgw]")){ev.preventDefault();ev.stopPropagation();qcKeep();QC.f.gw=!QC.f.gw;QC.menu=null;qcRender("[data-qcgw]");return}
+  if(t.closest("[data-qcexp]")){ev.preventDefault();ev.stopPropagation();qcKeep();S.qcexp=S.qcexp?0:1;save();QC.menu=null;qcRender("[data-qcexp]");return}
   if(t.closest("[data-qcmore]")){QC.more=!!document.querySelector(".ep-dlg-qc [data-qcmore]").checked;return}
   if(t.closest('[data-dlg="qcgo"]')){ev.preventDefault();ev.stopPropagation();qcKeep();qcCreate();return}
   if(t.closest('[data-dlg="close"]')){QC=null;return}
   if(QC.menu&&!t.closest(".ep-qc-menu")){qcKeep();QC.menu=null;qcRender()}},true);
+
+/* ===== 24.12 (10): review — refresh next to the list filter; Change owner: an input with suggestions instead of the table ===== */
+function tbRefMove(){try{var r=document.querySelector("#epTbRight>button"),l=document.querySelector("#epTbLeft");if(!r||!l)return;var ic=r.querySelector(".mat-icon");if(!ic||ic.textContent.trim()!=="refresh")return;
+    var f=[].filter.call(l.querySelectorAll(":scope>button"),function(b){var i=b.querySelector(".mat-icon");return i&&i.textContent.trim()==="filter_list"})[0];if(f)f.insertAdjacentElement("afterend",r)}catch(e){}}
+epStep(tbRefMove);
+function gownApply(){try{var w=document.querySelector(".ep-dlg.ep-dlg-gtg .ep-gpick:not(.ep-gpick-own)");if(!w)return;var t=w.querySelector(".ep-gpick-t");if(!t||!/owner/i.test(t.textContent))return;var sel=w.querySelector("select");if(!sel)return;
+    w.classList.add("ep-gpick-own");[].forEach.call(w.querySelectorAll(".ep-gpick-qrow,.ep-relhead,.ep-rellist"),function(x){x.remove()});
+    var opts=[].map.call(sel.options,function(o){return o.textContent}),bx=document.createElement("div");bx.className="ep-gown";
+    bx.innerHTML='<label class="ep-gown-in">'+mi("search")+'<input data-gownq data-ph="2" role="combobox" aria-labelledby="gpickL" aria-expanded="false" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type Tenant or a customer name" value="'+q(sel.value||"")+'"></label>'+
+      '<div class="ep-accmenu ep-gown-menu" role="listbox" hidden>'+opts.map(function(o){return '<button type="button" class="ep-accit" role="option" data-gownv="'+q(o)+'">'+mi(o==="Tenant"?"domain":"supervisor_account")+'<span class="t">'+q(o)+'</span><span class="v">'+(o==="Tenant"?"Tenant":"Customer")+'</span></button>'}).join("")+'<div class="ep-qc-none ep-gown-none" hidden>No owner with this name</div></div>';
+    w.insertBefore(bx,sel);var i=bx.querySelector("input");try{i.focus();i.select()}catch(e){}}catch(e){}}
+epStep(gownApply);var dlgOpenGO=dlgOpen;dlgOpen=function(){var r=dlgOpenGO.apply(this,arguments);gownApply();return r};
+(function(){var flt=function(i,all){var bx=i.closest(".ep-gown"),m=bx.querySelector(".ep-gown-menu"),v=all?"":i.value.trim().toLowerCase(),n=0;[].forEach.call(m.querySelectorAll("[data-gownv]"),function(b){var ok=!v||b.getAttribute("data-gownv").toLowerCase().indexOf(v)>=0;b.hidden=!ok;if(ok)n++});m.querySelector(".ep-gown-none").hidden=!!n;m.hidden=false;i.setAttribute("aria-expanded","true")};
+  var shut=function(bx){var m=bx.querySelector(".ep-gown-menu");if(m)m.hidden=true;var i=bx.querySelector("input");if(i)i.setAttribute("aria-expanded","false")};
+  var setv=function(bx,v){var sel=bx.parentNode.querySelector("select");if(sel&&[].some.call(sel.options,function(o){return o.textContent===v})){sel.value=v;return true}return false};
+  document.addEventListener("focusin",function(ev){var i=ev.target.closest&&ev.target.closest("[data-gownq]");if(i)flt(i,1)},true);
+  document.addEventListener("input",function(ev){var i=ev.target.closest&&ev.target.closest("[data-gownq]");if(!i)return;flt(i);var bx=i.closest(".ep-gown"),ex=[].filter.call(bx.querySelectorAll("[data-gownv]"),function(b){return b.getAttribute("data-gownv").toLowerCase()===i.value.trim().toLowerCase()})[0];if(ex)setv(bx,ex.getAttribute("data-gownv"))},true);
+  document.addEventListener("mousedown",function(ev){var b=ev.target.closest&&ev.target.closest("[data-gownv]");if(b){ev.preventDefault();var bx=b.closest(".ep-gown"),v=b.getAttribute("data-gownv");bx.querySelector("input").value=v;setv(bx,v);shut(bx);return}
+    var o=document.querySelector(".ep-gown");if(o&&!(ev.target.closest&&ev.target.closest(".ep-gown")))shut(o)},true);
+  document.addEventListener("keydown",function(ev){var i=ev.target.closest&&ev.target.closest("[data-gownq]");if(!i)return;var bx=i.closest(".ep-gown"),m=bx.querySelector(".ep-gown-menu");
+    if(ev.key==="Escape"&&!m.hidden){ev.preventDefault();ev.stopPropagation();shut(bx)}
+    if(ev.key==="Enter"){var f=[].filter.call(m.querySelectorAll("[data-gownv]"),function(b){return !b.hidden})[0];if(f&&!m.hidden){ev.preventDefault();ev.stopPropagation();i.value=f.getAttribute("data-gownv");setv(bx,i.value);shut(bx)}}},true)})();
 
