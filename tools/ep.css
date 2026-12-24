@@ -7803,3 +7803,41 @@ html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-chip>.t{flex-direction:colum
 html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-chip>.t>small{line-height:16px}
 html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-lbl>input:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:1;width:100%;font-size:14px!important}
 html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-menu{left:8px;right:8px}
+/* 24.12 (15) */
+html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.cb{flex:none;box-sizing:border-box;width:16px;height:16px;border:2px solid rgba(0,0,0,.54);border-radius:3px;position:relative}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.cb.on{background:#033633;border-color:#033633}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.cb.on::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* Manage access: plain rows, no thick divider, the group pill on the label's line */
+html body .ep-dlg.ep-dlg-gshr .ep-gfr.entr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:none!important;align-items:center!important}
+html body .ep-dlg.ep-dlg-gshr .ep-gfr.entr>.v:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex;align-items:center;min-height:36px}
+html body .ep-dlg.ep-dlg-gshr .ep-gfr.acc:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-top:1px solid rgba(0,0,0,.08)!important}
+html body .ep-dlg.ep-dlg-gshr .ep-gfr.pubr .v:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex-direction:column;align-items:flex-start;gap:2px}
+html body .ep-dlg.ep-dlg-gshr .ep-gfr.pubr .v>small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* dropdown for Change owner / Add to group / Move to group */
+html body .ep-dlg-bd.ep-bd-fly{visibility:hidden!important;pointer-events:none!important}
+html body .ep-accmenu.ep-fly{position:fixed;z-index:100000;min-width:0;box-sizing:border-box;padding:8px 0 6px;border-radius:10px;max-height:min(420px,calc(100vh - 16px));display:flex;flex-direction:column}
+html body .ep-fly>.ep-fly-h{padding:2px 12px 8px;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .ep-fly>.ep-fly-q{display:flex;align-items:center;gap:8px;height:36px;margin:0 8px 6px;padding:0 10px;box-sizing:border-box;border:1px solid rgba(0,0,0,.24);border-radius:8px;background:#fff;cursor:text}
+html body .ep-fly>.ep-fly-q:focus-within{border-color:#00695c;box-shadow:0 0 0 1px #00695c}
+html body .ep-fly>.ep-fly-q .mat-icon{font-size:18px;width:18px;height:18px;line-height:18px;color:rgba(0,0,0,.54)}
+html body .ep-fly>.ep-fly-q>input{flex:1;min-width:0;height:32px;padding:0;border:0;outline:0;background:none;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .ep-fly>.ep-fly-list{flex:1 1 auto;min-height:0;overflow-y:auto}
+html body .ep-fly .ep-accit{height:36px;padding:0 12px;gap:10px;font-size:14px;line-height:20px}
+html body .ep-fly .ep-accit[hidden],html body .ep-fly .ep-fly-none[hidden]{display:none!important}
+html body .ep-fly .ep-accit>.mat-icon{font-size:18px;width:18px;height:18px;line-height:18px}
+html body .ep-fly .ep-accit .t{overflow:hidden;text-overflow:ellipsis}
+html body .ep-fly .ep-accit .v{font-size:12px}
+html body .ep-fly>.ep-fly-new{flex:none;margin-top:6px;border-top:1px solid rgba(0,0,0,.1);height:40px;padding-top:2px}
+/* 24.12 (16): the current wizard opened from the quick dialog — same width and type label, no dividers */
+html body .ep-dlg.ep-aw.ep-aw-qc:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:640px!important;max-width:calc(100vw - 32px)!important}
+html body .ep-dlg.ep-aw.ep-aw-qc .ep-awst:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-bottom:0!important}
+html body .ep-dlg.ep-aw.ep-aw-qc .ep-aw-body:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.ep-awf,.ep-awtrow,.ep-awfs,fieldset){border-top-color:transparent!important;border-bottom-color:transparent!important}
+html body .ep-dlg.ep-aw.ep-aw-qc .ep-dlg-head .ep-qc-type{display:flex;align-items:center;gap:6px;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+html body .ep-dlg.ep-aw.ep-aw-qc .ep-dlg-head .ep-qc-type .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:#535eb8!important}
+html body .ep-dlg.ep-aw.ep-aw-qc .ep-dlg-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){min-height:44px!important;padding-top:10px!important;padding-bottom:0!important}
+html body .ep-dlg.ep-aw.ep-aw-qc .ep-awst .ic:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:22px!important;height:22px!important;font:500 12px/20px Roboto,sans-serif!important}
+html body .ep-dlg.ep-aw.ep-aw-qc .ep-awst .ic .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px!important;width:14px!important;height:14px!important;line-height:14px!important}
+/* 24.12 (17): the type label over the entity name as in the create dialog */
+html body .tb-root .eph-etype:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:6px!important;height:20px!important;font:500 13px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.6)!important;letter-spacing:0!important}
+html body .tb-root .eph-etype>.i:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:16px!important;height:16px!important}
+html body .tb-root .eph-etype>.i .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;color:#535eb8!important}

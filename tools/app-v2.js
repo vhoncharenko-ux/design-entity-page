@@ -4213,7 +4213,7 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
     "dev-list":{b:LIST},"grp-col":{b:GRP},"grp-add":{b:GRP,s:["#epGrpNav .ep-tgadd"]},"grp-menu":{b:GRP,s:[grpMenu]},"grp-details":{b:GRP,s:[grpMenu,function(){return byText("Entity group details")}]},
     "dev-filter":{b:LIST,s:[function(){return byText("filter_list","#epTbLeft")}]},
     "add-menu":{b:LIST,s:[".ep-addbtn"]},"add-dev":{b:LIST,s:add("Add new device")},
-    "add-created":{b:LIST,s:add("Add new device").concat([function(){if(!Q('[data-awf="name"]'))return false;type('[data-awf="name"]',"Thermostat T-204")},'.ep-dlg [data-aw="add"]',900])},
+    "add-created":{b:LIST,s:add("Add new device").concat([function(){if(Q('[data-qc="name"]')){type('[data-qc="name"]',"Thermostat T-204");return}if(!Q('[data-awf="name"]'))return false;type('[data-awf="name"]',"Thermostat T-204")},function(){var b=Q('.ep-dlg [data-dlg="qcgo"]')||Q('.ep-dlg [data-aw="add"]');if(!b)return false;b.disabled=false;b.click()},900])},
     "add-import":{b:LIST,s:add("Import device")},"add-hub":{b:LIST,s:add("Add from IoT Hub")},
     "dev-panel":{},"overview":{},"health":{},"details":{},"sections":{s:[groupsOpen,into(".eph-dsecs2")]},"telemetry":{s:[into(".eph-pinwrap")]},"alarms-lanes":{s:[into(".eph-tlx")]},
     "alarm-details":{s:[tab("Alarms"),"#egDrawer .ep-lr-al tbody tr"]},
@@ -6545,7 +6545,7 @@ function grpBanApply(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gadd");i
     bd.insertAdjacentHTML("afterbegin",'<div class="ep-xban ep-xban-gw ep-xban-grp"><div class="tx"><h3 class="t">What an entity group is</h3><p class="d">A <b>group</b> gathers the '+q(one)+'s you choose. Share it with a <b>customer</b>, make it <b>public</b>, or act on all its '+q(one)+'s at once.</p><a class="lnk" href="https://thingsboard.io/docs/pe/user-guide/groups/" target="_blank" rel="noopener">Learn more in the documentation'+mi("open_in_new")+'</a></div><div class="pic">'+ILL_GRP+'</div></div>')}catch(e){}}
 var dlgOpenGB=dlgOpen;dlgOpen=function(){var r=dlgOpenGB.apply(this,arguments);grpBanApply();return r};
 pdAdd("fstr","Facts strip","The strip under the entity header (Last telemetry, Alarms, Owner, Groups): shown or hidden",[["on","Shown"],["off","Hidden"]]);
-function fstrApply(){try{var rt=document.querySelector(".tb-root"),off=S.fstr==="off";if(rt&&rt.classList.contains("ep-nofstr")!==off)rt.classList.toggle("ep-nofstr",off)}catch(e){}}
+function fstrApply(){try{var rt=document.querySelector(".tb-root"),off=S.fstr!=="on";if(rt&&rt.classList.contains("ep-nofstr")!==off)rt.classList.toggle("ep-nofstr",off)}catch(e){}}
 epStep(fstrApply);fstrApply();
 
 /* ===== 24.12 (8): review — Share entity group goes back to the control of Add entity group (one "General access" dropdown:
@@ -6558,8 +6558,8 @@ var dlgGAdd40=dlgGAdd;dlgGAdd=function(){var d=GD.add;if(!d||d.mode!=="share")re
   var acc=gAccRow(d).replace('<div class="ep-dlg-sub">General access</div>','');
   var body='<div class="ep-gform">'+row("Entity group",'<span class="ep-ald-ent">'+mi(d.g?"folder":"account_tree")+'<span class="t">'+q(d.g||"All")+'</span></span>',"entr")+row("General access",acc,"acc")+
     (d.share&&d.perm==="Other"?row("Role*",gSelectHtml("",["Select a role…"].concat(GROLES),d.role||"Select a role…",'data-gf="role"').replace('<span class="l"></span>','')):'')+
-    row("Public link",epSwitch(!!d.pubv,'data-gshpub="1"',d.pubv?"Anyone with the link, without signing in":"Off"),"pubr")+'</div>';
-  dlgOpen("Share entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Save","gshsave",1,!ok),"ep-dlg-gadd ep-dlg-gform ep-dlg-gshr")};
+    row("Public",epSwitch(!!d.pubv,'data-gshpub="1"',d.pubv?"Anyone can view, without signing in":"Off")+'<small class="ep-accsub2">Independent of sharing: customers keep the permissions set above</small>',"pubr")+'</div>';
+  dlgOpen("Manage access",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Save","gshsave",1,!ok),"ep-dlg-gadd ep-dlg-gform ep-dlg-gshr")};
 document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!GD.add||GD.add.mode!=="share"||!t.closest(".ep-dlg-gshr"))return;var d=GD.add;
   if(t.closest("[data-gshpub]")){ev.preventDefault();ev.stopPropagation();d.pubv=!d.pubv;d.menu=null;dlgGAdd();return}
   if(t.closest('[data-dlg="gshsave"]')){ev.preventDefault();ev.stopPropagation();var k=gKey(d.o,d.g);S.gshl=S.gshl||{};S.gshl[k]=d.share&&d.cust?[{c:d.cust,u:d.allUsers!==false?"All users":d.ugroup,p:d.perm==="Other"?d.role:(d.perm||"Read")}]:[];gShlSave(d.o,d.g);
@@ -6573,7 +6573,7 @@ var QC=null;
 function qcOwners(){return ["Tenant"].concat(gCustList())}
 function qcKeep(){if(!QC)return;[].forEach.call(document.querySelectorAll(".ep-dlg-qc [data-qc]"),function(x){QC.f[x.getAttribute("data-qc")]=x.value})}
 function qcOpen(kind,init){var def=awProfList().filter(function(r){return r.def})[0],own=(typeof OWN==="function"&&OWN())||"";
-  QC={kind:kind,menu:null,more:(QC&&QC.more)||false,f:{name:"",desc:"",label:"",profile:def?def.n:"default",owner:(init&&init.owner)||own||"Tenant",groups:kind==="dev"&&S.grp?[S.grp]:[],gw:false,cred:"token",token:awRand(20),pem:"",cid:"",user:"",pass:""}};QC.step=0;QC.seen={};if(init)for(var k in init)QC.f[k]=init[k];qcRender('[data-qc="name"]')}
+  QC={kind:kind,menu:null,more:false,f:{name:"",desc:"",label:"",profile:def?def.n:"default",owner:(init&&init.owner)||own||"Tenant",groups:kind==="dev"&&S.grp?[S.grp]:[],gw:false,cred:"token",token:awRand(20),pem:"",cid:"",user:"",pass:""}};QC.step=0;QC.seen={};if(init)for(var k in init)QC.f[k]=init[k];qcRender('[data-qc="name"]')}
 function qcRender(focus){if(!QC)return;var f=QC.f,dev=QC.kind==="dev",st=QC.step||0,e=E(),one=String((e&&(e.name||e.title))||"Device"),m=QC.menu;
   var chk=function(on){return on?mi("check","ep-acccheck"):""};
   var chip=function(k,ic,label,set,menu){return '<span class="ep-qc-cw"><button type="button" class="ep-qc-chip'+(set?" set":"")+(m===k?" on":"")+'" data-qcm="'+k+'" aria-haspopup="'+(menu!=null?"menu":"false")+'" aria-expanded="'+(m===k)+'">'+(ic.charAt(0)==="<"?ic:mi(ic))+'<span class="t">'+label+'</span></button>'+(m===k&&menu?menu:"")+'</span>'};
@@ -6581,6 +6581,7 @@ function qcRender(focus){if(!QC)return;var f=QC.f,dev=QC.kind==="dev",st=QC.step
   if(dev&&st===0){
     chips+=chip("profile",'<svg class="ep-qc-svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 4v10h4a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H9zm2 2h2v6h-2V9z"/></svg>','<small>Profile</small>'+q(f.profile),1,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">Device profile</div>'+awProfList().map(function(r){return '<button type="button" class="ep-accit" role="menuitemradio" data-qcset="profile|'+q(r.n)+'"><span class="t">'+q(r.n)+'</span>'+chk(r.n===f.profile)+'</button>'}).join("")+'</div>');
     chips+='<span class="ep-qc-cw"><label class="ep-qc-chip ep-qc-lbl'+(f.label?" set":"")+'">'+mi("label")+'<input data-ph="2" data-qc="label" value="'+q(f.label)+'" placeholder="Label" aria-label="Label" autocomplete="off" spellcheck="false" size="'+Math.max(5,Math.min(28,(f.label||"").length+1))+'"></label></span>'}
+  if(dev&&st===0)chips+='<span class="ep-qc-cw"><button type="button" class="ep-qc-chip ep-qc-gwc'+(f.gw?" set":"")+'" data-qcgw role="checkbox" aria-checked="'+!!f.gw+'" title="This device is a gateway: it connects other devices to ThingsBoard"><i class="cb'+(f.gw?" on":"")+'" aria-hidden="true"></i><span class="t">Gateway</span></button></span>';
   if(st===1)chips+=chip("owner",f.owner==="Tenant"?"domain":"supervisor_account",'<small>Owner</small>'+q(f.owner),1,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">Owner</div>'+qcOwners().map(function(o){return '<button type="button" class="ep-accit" role="menuitemradio" data-qcset="owner|'+q(o)+'">'+mi(o==="Tenant"?"domain":"supervisor_account")+'<span class="t">'+q(o)+'</span>'+chk(o===f.owner)+'</button>'}).join("")+'</div>');
   if(!dev&&st===1){var cl=gCustList();
     chips+=chip("acc",f.acc?"supervisor_account":"lock",'<small>Access</small>'+(f.acc?"Shared with "+q(f.acc):"Private"),1,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">General access</div><button type="button" class="ep-accit" role="menuitemradio" data-qcset="acc|">'+mi("lock")+'<span class="t">Private</span>'+chk(!f.acc)+'</button><div class="ep-acch">Share with customer</div>'+
@@ -6602,8 +6603,8 @@ function qcRender(focus){if(!QC)return;var f=QC.f,dev=QC.kind==="dev",st=QC.step
     '<input class="ep-qc-name" data-ph="2" data-qc="name" value="'+q(f.name)+'" placeholder="'+(dev?one+" name":"Group name")+'" aria-label="Name" autocomplete="off" spellcheck="false">'+
     (st===0?'<textarea class="ep-qc-desc" data-ph="2" data-qc="desc" rows="2" placeholder="Add a description" aria-label="Description" spellcheck="false">'+q(f.desc)+'</textarea>':'')+
     cred+(chips?'<div class="ep-qc-chips'+(dev?'':' lst')+'">'+chips+'</div>':'')+
-    (dev&&st===0?'<label class="ep-qc-gw">'+mi("router")+'<span class="k" id="qcGwL">Gateway</span><input type="checkbox" data-qcgw aria-labelledby="qcGwL"'+(f.gw?" checked":"")+'><span class="v">This device is a gateway</span></label>':'')+ban+'</div>';
-  var foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span><label class="ep-qc-more"><input type="checkbox" data-qcmore'+(QC.more?" checked":"")+'><span>Create another</span></label>'+(st<L.length-1?dlgBtn("Next: "+L[st+1],"qcnext"):"")+dlgBtn("Create","qcgo",1,!f.name.trim());
+ban+'</div>';
+  var foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+(st<L.length-1?dlgBtn("Next: "+L[st+1],"qcnext"):"")+dlgBtn("Create","qcgo",1,!f.name.trim());
   dlgOpen(dev?"Add "+one.toLowerCase():"Add entity group",body,foot,"ep-dlg-qc"+(S.qcexp?" ep-qc-exp":""));
   try{var hd=document.querySelector(".ep-dlg-qc>.ep-dlg-head .ep-dlg-x");if(hd)hd.insertAdjacentHTML("beforebegin",'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-dlg-x ep-qc-expb" data-qcexp title="'+(S.qcexp?"Compact view: fields as chips":"Expanded view: fields as a list")+'" aria-pressed="'+!!S.qcexp+'">'+mi(S.qcexp?"close_fullscreen":"open_in_full")+'</button>')}catch(x){}
   var el=focus&&document.querySelector(".ep-dlg-qc "+focus);if(el)try{el.focus();if(el.setSelectionRange){var n=el.value.length;el.setSelectionRange(n,n)}}catch(x){}}
@@ -6613,8 +6614,8 @@ function qcCreate(){var f=QC.f,n=f.name.trim();if(!n)return;var more=QC.more,kin
     if(more){qcOpen("dev",{profile:f.profile,owner:f.owner,groups:f.groups.slice(),gw:f.gw});dlgToast("Device “"+n+"” created")}else if(S.addres!=="quiet"){AWNEW=row;dlgConn(row)}else dlgToast("Device “"+n+"” created")}
   else{var own=f.owner==="Tenant"?"":f.owner;S.ugroups=(S.ugroups||[]).concat([{ent:S.ent,own:own,n:n,desc:f.desc.trim()}]);if(S.gdel)delete S.gdel[gKey(own,n)];S.gexp=S.gexp||{};S.gexp[own?"c:"+own:"tg"]=1;if(f.acc)gSet("gshare",own,n,f.acc+" · "+(f.ug||"All users")+" · "+(f.perm||"Read"));if(f.pub)gSet("gpub",own,n,1);QC=more?QC:null;dlgClose();
     if(more){save();show();qcOpen("grp",{owner:f.owner})}else gSelect(own,n);dlgToast("Entity group “"+n+"” created")}}
-var awDevOpenQ=awDevOpen;awDevOpen=function(){if(S.crt==="quick")return qcOpen("dev");return awDevOpenQ.apply(this,arguments)};
-var dlgGAddQ=dlgGAdd;dlgGAdd=function(){var d=GD.add;if(S.crt==="quick"&&d&&d.mode!=="share"){var o=d.own||"";GD.add=null;return qcOpen("grp",{owner:o||"Tenant"})}return dlgGAddQ.apply(this,arguments)};
+var awDevOpenQ=awDevOpen;awDevOpen=function(){if(S.crt!=="wizard")return qcOpen("dev");return awDevOpenQ.apply(this,arguments)};
+var dlgGAddQ=dlgGAdd;dlgGAdd=function(){var d=GD.add;if(S.crt!=="wizard"&&d&&d.mode!=="share"){var o=d.own||"";GD.add=null;return qcOpen("grp",{owner:o||"Tenant"})}return dlgGAddQ.apply(this,arguments)};
 document.addEventListener("input",function(ev){var t=ev.target;if(!QC||!t.closest||!t.closest(".ep-dlg-qc [data-qc]"))return;QC.f[t.getAttribute("data-qc")]=t.value;
   if(t.getAttribute("data-qc")==="name"){var b=document.querySelector('.ep-dlg-qc [data-dlg="qcgo"]');if(b)b.disabled=!t.value.trim()}
   if(t.getAttribute("data-qc")==="label"){t.size=Math.max(5,Math.min(28,t.value.length+1));t.parentNode.classList.toggle("set",!!t.value)}
@@ -6623,12 +6624,12 @@ document.addEventListener("keydown",function(ev){if(!QC||!ev.target.closest||!ev
   if(ev.key==="Enter"&&(ev.target.matches('[data-qc="name"]')||ev.metaKey||ev.ctrlKey)){ev.preventDefault();qcKeep();if(QC.f.name.trim())qcCreate()}
   if(ev.key==="Escape"&&QC.menu){ev.preventDefault();ev.stopPropagation();qcKeep();var k=QC.menu;QC.menu=null;qcRender('[data-qcm="'+k+'"]')}},true);
 document.addEventListener("click",function(ev){var t=ev.target;if(!QC||!t.closest)return;if(!t.closest(".ep-dlg-qc")){return}var x;
-  if((x=t.closest("[data-qcstep]"))||(x=t.closest('[data-dlg="qcnext"]'))){ev.preventDefault();ev.stopPropagation();qcKeep();QC.seen[QC.step||0]=1;QC.step=x.hasAttribute("data-qcstep")?+x.getAttribute("data-qcstep"):Math.min((QC.nst||1)-1,(QC.step||0)+1);QC.seen[QC.step]=1;QC.menu=null;qcRender('[data-qc="name"]');return}
+  if((x=t.closest("[data-qcstep]"))||(x=t.closest('[data-dlg="qcnext"]'))){ev.preventDefault();ev.stopPropagation();qcKeep();if(QC.kind==="dev"){qcToWizard(x.hasAttribute("data-qcstep")?+x.getAttribute("data-qcstep"):1);return}QC.seen[QC.step||0]=1;QC.step=x.hasAttribute("data-qcstep")?+x.getAttribute("data-qcstep"):Math.min((QC.nst||1)-1,(QC.step||0)+1);QC.seen[QC.step]=1;QC.menu=null;qcRender('[data-qc="name"]');return}
   if((x=t.closest("[data-qcset]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var p=x.getAttribute("data-qcset").split("|"),k=p.shift(),v=p.join("|");QC.f[k]=v;if(k==="owner")QC.f.groups=[];if(k==="acc"&&!v){QC.f.perm="";QC.f.ug=""}QC.menu=null;qcRender('[data-qcm="'+k+'"]');return}
   if((x=t.closest("[data-qcgrp]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var g=x.getAttribute("data-qcgrp"),i=QC.f.groups.indexOf(g);if(i>=0)QC.f.groups.splice(i,1);else QC.f.groups.push(g);qcRender('[data-qcm="groups"]');return}
   if((x=t.closest("[data-qcm]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var k2=x.getAttribute("data-qcm");QC.menu=QC.menu===k2?null:k2;qcRender('[data-qcm="'+k2+'"]');return}
   if(t.closest("[data-qcpub]")){ev.preventDefault();ev.stopPropagation();qcKeep();QC.f.pub=!QC.f.pub;QC.menu=null;qcRender("[data-qcpub]");return}
-  if(t.closest("[data-qcgw]")){QC.f.gw=!!document.querySelector(".ep-dlg-qc input[data-qcgw]").checked;return}
+  if(t.closest("[data-qcgw]")){ev.preventDefault();ev.stopPropagation();qcKeep();QC.f.gw=!QC.f.gw;QC.menu=null;qcRender("[data-qcgw]");return}
   if(t.closest("[data-qcexp]")){ev.preventDefault();ev.stopPropagation();qcKeep();S.qcexp=S.qcexp?0:1;save();QC.menu=null;qcRender("[data-qcexp]");return}
   if(t.closest("[data-qcmore]")){QC.more=!!document.querySelector(".ep-dlg-qc [data-qcmore]").checked;return}
   if(t.closest('[data-dlg="qcgo"]')){ev.preventDefault();ev.stopPropagation();qcKeep();qcCreate();return}
@@ -6660,6 +6661,61 @@ epStep(gownApply);var dlgOpenGO=dlgOpen;dlgOpen=function(){var r=dlgOpenGO.apply
 /* ===== 24.12 (13): A/B "Section buttons" — the buttons in section titles (Check connectivity, Manage credentials, View all…)
    outlined as now, or without a border in the green accent ===== */
 pdAdd("sbtn","Section buttons","Buttons in section titles (Check connectivity, Manage credentials, View all): outlined, or green text without a border",[["out","Outlined"],["txt","Green text"]]);
-function sbtnApply(){try{var rt=document.querySelector(".tb-root"),on=S.sbtn==="txt";if(rt&&rt.classList.contains("ep-sbtxt")!==on)rt.classList.toggle("ep-sbtxt",on)}catch(e){}}
+function sbtnApply(){try{var rt=document.querySelector(".tb-root"),on=S.sbtn!=="out";if(rt&&rt.classList.contains("ep-sbtxt")!==on)rt.classList.toggle("ep-sbtxt",on)}catch(e){}}
 epStep(sbtnApply);sbtnApply();
+
+/* ===== 24.12 (15): new defaults (Section buttons → Green text, Create dialog → Quick, Facts strip → Hidden); one "Manage access"
+   entry instead of Share + Make public / private; Change owner / Add to group / Move to group as a dropdown with a search ===== */
+if(!S.def2412){S.sbtn="txt";S.crt="quick";S.fstr="off";S.gact="fly";S.def2412=1;try{save()}catch(e){}}
+function accMerge(){try{[].forEach.call(document.querySelectorAll("button,[role=menuitem]"),function(b){if(b.closest(".ep-dlg-foot,#pd"))return;var tx=b.textContent.replace(/^(share|reply|assignment_ind)/,"").trim();
+    if(/^Make entity group (public|private)$/.test(tx)){b.remove();return}
+    if(tx==="Share entity group"){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode()))if(n.nodeValue.trim()==="Share entity group")n.nodeValue=n.nodeValue.replace("Share entity group","Manage access")}})}catch(e){}}
+epStep(accMerge);document.addEventListener("click",function(){setTimeout(accMerge,0)},false);document.addEventListener("contextmenu",function(){setTimeout(accMerge,0)},false);
+var gMenuOpenA=gMenuOpen;gMenuOpen=function(){var r=gMenuOpenA.apply(this,arguments);accMerge();return r};
+pdAdd("gact","Owner / group actions","Change owner, Add to group, Move to group: a dropdown with a search next to the action, or a dialog",[["fly","Dropdown"],["dlg","Dialog"]]);
+var FLY=null,FLYPT=null;
+document.addEventListener("pointerdown",function(ev){try{var a=ev.target.closest&&ev.target.closest("button,[role=menuitem],a")||ev.target;FLYPT=a.getBoundingClientRect()}catch(e){}
+  if(FLY&&!(ev.target.closest&&ev.target.closest(".ep-fly")))flyClose(1)},true);
+function flyClose(cancel){if(!FLY)return;var f=FLY;FLY=null;try{f.el.remove()}catch(e){}if(cancel){try{var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(d&&d.parentElement.classList.contains("ep-bd-fly"))dlgClose()}catch(e){}}}
+function flyOpen(mode){var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(!d)return;var sel=d.querySelector("select");if(!sel)return;d.parentElement.classList.add("ep-bd-fly");
+  var owner=mode==="owner",opts=[].map.call(sel.options,function(o){return o.textContent}).filter(function(o){return o!=="No groups"}),cnt={};try{if(!owner)gList(OWN()).forEach(function(g){cnt[g[0]]=g[1]})}catch(e){}
+  var title={add:"Add to group",move:"Move to group",owner:"Change owner"}[mode],el=document.createElement("div");el.className="ep-accmenu ep-fly";el.setAttribute("role","dialog");el.setAttribute("aria-label",title);
+  el.innerHTML='<div class="ep-fly-h">'+title+'</div><label class="ep-fly-q">'+mi("search")+'<input data-flyq data-ph="2" placeholder="Search '+(owner?"owners":"groups")+'" aria-label="Search" autocomplete="off" spellcheck="false"></label>'+
+    '<div class="ep-fly-list" role="listbox">'+opts.map(function(o){return '<button type="button" class="ep-accit" role="option" data-flyv="'+q(o)+'">'+mi(owner?(o==="Tenant"?"domain":"supervisor_account"):"folder")+'<span class="t">'+q(o)+'</span><span class="v">'+(owner?(o==="Tenant"?"Tenant":"Customer"):(cnt[o]==null?"":cnt[o]))+'</span></button>'}).join("")+'<div class="ep-qc-none ep-fly-none"'+(opts.length?" hidden":"")+'>'+(owner?"No owner with this name":"No groups")+'</div></div>'+
+    (owner?'':'<button type="button" class="ep-accit ep-fly-new" data-flynew>'+mi("add")+'<span class="t">New group</span></button>');
+  document.body.appendChild(el);var r=FLYPT||{left:innerWidth/2-150,right:innerWidth/2+150,top:120,bottom:120},W=300,H=el.offsetHeight,left=Math.max(8,Math.min(r.left,innerWidth-W-8)),top=r.bottom+4;if(top+H>innerHeight-8)top=Math.max(8,r.top-4-H);
+  el.style.cssText="left:"+Math.round(left)+"px;top:"+Math.round(top)+"px;width:"+W+"px";FLY={el:el,mode:mode};var i=el.querySelector("input");try{i.focus()}catch(e){}}
+var dlgGTargetF=dlgGTarget;dlgGTarget=function(mode){var pt=FLYPT;flyClose(0);var r=dlgGTargetF.apply(this,arguments);if(S.gact!=="dlg"){FLYPT=pt;try{flyOpen(mode)}catch(e){}}return r};
+document.addEventListener("input",function(ev){var i=ev.target.closest&&ev.target.closest("[data-flyq]");if(!i||!FLY)return;var v=i.value.trim().toLowerCase(),n=0;[].forEach.call(FLY.el.querySelectorAll("[data-flyv]"),function(b){var ok=!v||b.getAttribute("data-flyv").toLowerCase().indexOf(v)>=0;b.hidden=!ok;if(ok)n++});FLY.el.querySelector(".ep-fly-none").hidden=!!n},true);
+function flyPick(v){var d=document.querySelector(".ep-dlg.ep-dlg-gtg"),sel=d&&d.querySelector("select");flyClose(0);if(!sel)return;sel.value=v;var go=d.querySelector('[data-dlg="gtgo"]');if(go)go.click()}
+document.addEventListener("click",function(ev){if(!FLY)return;var t=ev.target;if(!t.closest||!t.closest(".ep-fly"))return;var b=t.closest("[data-flyv]");if(b){ev.preventDefault();ev.stopPropagation();flyPick(b.getAttribute("data-flyv"));return}
+  if(t.closest("[data-flynew]")){ev.preventDefault();ev.stopPropagation();flyClose(0);var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(d){d.parentElement.classList.remove("ep-bd-fly");var n=d.querySelector('[data-gpickmode="New group"]');if(n)n.click()}}},true);
+document.addEventListener("keydown",function(ev){if(!FLY)return;if(ev.key==="Escape"){ev.preventDefault();ev.stopPropagation();flyClose(1);return}
+  if(ev.key==="Enter"&&ev.target.matches&&ev.target.matches("[data-flyq]")){var f=[].filter.call(FLY.el.querySelectorAll("[data-flyv]"),function(b){return !b.hidden})[0];if(f){ev.preventDefault();ev.stopPropagation();flyPick(f.getAttribute("data-flyv"))}}},true);
+
+/* ===== 24.12 (16): quick create, device — steps 2 and 3 are the ones of the current dialog (Owner and groups, Credentials),
+   only without the dividers; step 1 stays the compact one. The wizard opened this way hands step 1 back to the compact dialog. */
+function qcToWizard(step){if(!QC||QC.kind!=="dev")return;if(!step){return}var f=QC.f,keep=QC;awDevOpenQ();if(!AW)return;QC=keep;
+  AW.f.name=f.name;AW.f.desc=f.desc;AW.f.label=f.label;AW.f.profile=f.profile;AW.f.gw=!!f.gw;AW.f.owner=f.owner;AW.f.groups=f.groups.slice();AW.fromQC=1;AW.seen[0]=1;AW.step=step;if(step===2)AW.seen[1]=1;awRender()}
+function qcFromWizard(){var a=AW;if(!a||!QC)return;var f=QC.f;f.name=a.f.name;f.desc=a.f.desc;f.label=a.f.label;f.profile=a.f.profile;f.gw=!!a.f.gw;f.owner=a.f.owner;f.groups=a.f.groups.slice();var keep=QC;AW=null;QC=keep;QC.step=0;QC.menu=null;qcRender('[data-qc="name"]')}
+var awRenderQ=awRender;awRender=function(){if(AW&&AW.fromQC&&AW.kind==="dev"&&AW.step===0&&!AW.loading){qcFromWizard();return}var r=awRenderQ.apply(this,arguments);try{if(AW&&AW.fromQC){var d=document.querySelector(".ep-dlg.ep-aw.ep-aw-dev");if(d){d.classList.add("ep-aw-qc");var h=d.querySelector(".ep-dlg-head h2");if(h&&!h.querySelector(".ep-qc-type"))h.innerHTML='<span class="ep-qc-type">'+mi("memory")+'<span>Device</span></span>'}}}catch(e){}return r};
+
+/* ===== 24.12 (17): the entity page swaps label and description — the line under the name is the description, the row under
+   State is the label. Both keep their inline edit. ===== */
+function swapLD(){try{if(["device","asset"].indexOf(S.ent)<0)return;var r=rec();if(!r)return;var ds=entDesc(r)||"",lb=r.lbl||"";
+  subHosts().forEach(function(h){if(h.classList.contains("eph-sediting"))return;var l=h.querySelector(":scope>.lb");if(l){var tx=ds||"No description";if(l.textContent!==tx)l.textContent=tx;if(l.classList.contains("eph-hadd")!==!ds)l.classList.toggle("eph-hadd",!ds);if(l.title!=="Description")l.title="Description"}
+    var pn=h.querySelector(":scope>.eph-spen");if(pn&&pn.title!=="Edit description"){pn.title="Edit description";pn.setAttribute("aria-label","Edit description")}});
+  [].forEach.call(document.querySelectorAll("#egDrawer .eph-descrow"),function(row){var k=row.querySelector(".epd-k"),v=row.querySelector(".eph-descv"),pn=row.querySelector(".eph-dpen");
+    if(k){var kt=[].filter.call(k.childNodes,function(n){return n.nodeType===3})[0];if(kt&&kt.nodeValue!=="Label")kt.nodeValue="Label";if(k.getAttribute("data-ki")!=="label")k.setAttribute("data-ki","label")}
+    if(v){var tx=lb||"No label";if(v.textContent!==tx)v.textContent=tx;if(v.classList.contains("eph-hadd")!==!lb)v.classList.toggle("eph-hadd",!lb)}
+    if(pn&&pn.title!=="Edit label"){pn.title="Edit label";pn.setAttribute("aria-label","Edit label")}});
+  [].forEach.call(document.querySelectorAll("#egDrawer .eph-descedit"),function(b){if(b.__lb)return;b.__lb=1;var k=b.querySelector(".epd-k"),ta=b.querySelector("[data-desc]");if(k){var kt=[].filter.call(k.childNodes,function(n){return n.nodeType===3})[0];if(kt)kt.nodeValue="Label";k.setAttribute("data-ki","label")}
+    if(ta){ta.value=DDRAFT!=null?DDRAFT:lb;ta.rows=1;ta.placeholder="Short tag shown in lists and widgets";ta.setAttribute("aria-label","Label");try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}}})}catch(e){}}
+epStep(swapLD);
+descEnd=function(ok){var ta=document.querySelector("#egDrawer [data-desc]"),v=(ta?ta.value:(DDRAFT||"")).replace(/\s+/g," ").trim(),r=rec();DEDIT=false;DDRAFT=null;if(ok&&r&&v!==(r.lbl||"")){r.lbl=v;try{save()}catch(e){}dlgToast("Label updated")}show()};
+subEditStart=function(h){var r=rec();if(!r||!h||h.classList.contains("eph-sediting"))return;if(SEDIT)subEditEnd(0);if(TEDIT)titleEditEnd(0);h=subHosts().filter(function(x){return x===h})[0]||subHosts()[0];if(!h)return;SEDIT={h:h};h.classList.add("eph-sediting");
+  h.insertAdjacentHTML("afterbegin",'<span class="eph-sin"><input class="eph-sinput lb" data-sl data-ph="2" value="'+q(entDesc(r)||"")+'" placeholder="Description" aria-label="Description" spellcheck="false" autocomplete="off"><button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib eph-tok1" data-ssave title="Save" aria-label="Save">'+mi("check")+'</button><button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib eph-tok1" data-scancel title="Cancel" aria-label="Cancel">'+mi("close")+'</button></span>');
+  var l=h.querySelector("[data-sl]");subFit(l);l.focus();l.select()};
+subEditEnd=function(ok){var t=SEDIT;if(!t)return;SEDIT=null;var w=t.h.querySelector(".eph-sin"),l=w&&w.querySelector("[data-sl]"),lv=l?l.value.trim():null;if(w)w.remove();t.h.classList.remove("eph-sediting");
+  if(ok&&lv!=null){var r=rec();if(r&&lv!==(entDesc(r)||"")){r.desc=lv;r.descSet=1;try{save()}catch(e){}dlgToast("Description updated")}}show()};
 
