@@ -6351,11 +6351,15 @@ function gtgBlk(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(!d)r
   var h=b.querySelector(":scope>.ep-dlg-hint");if(h&&!h.classList.contains("ep-selband")){h.classList.add("ep-selband");var many=!h.querySelector(".ep-entcard");
     h.insertAdjacentHTML("afterbegin",'<span class="ep-selband-t">'+(many?"Selected entities":"Selected entity")+'</span>');
     if(many){var tx=[].filter.call(h.childNodes,function(n){return n.nodeType===3&&/\S/.test(n.nodeValue)})[0];if(tx){var c=document.createElement("div");c.className="ep-entcard ep-entcard-n";c.innerHTML='<span class="ic">'+mi("checklist")+'</span><span class="tx"><b></b></span>';c.querySelector("b").textContent=tx.nodeValue.trim();h.replaceChild(c,tx)}}}
+  /* 24.12 (2): no Existing / New switch. "New group" is an action in the table's title row; the name field has a way back */
+  var neu=!!(GD.tg&&GD.tg.neu),nf=b.querySelector(":scope>label.ep-ofield:not(.ep-gsel)");
+  if(neu&&nf&&!b.querySelector(":scope>.ep-gpick-back"))nf.insertAdjacentHTML("afterend",'<button type="button" class="ep-gpick-back" data-gpickmode="Existing group">'+mi("arrow_back")+'Choose an existing group</button>');
+  if(!neu){var bk=b.querySelector(":scope>.ep-gpick-back");if(bk)bk.remove()}
   var f=b.querySelector(":scope>label.ep-ofield.ep-gsel");if(!f)return;var sel=f.querySelector("select");if(!sel)return;
   var lab=(f.querySelector(".l")||{}).textContent||"",owner=/owner/i.test(lab),cnt={};try{if(!owner)gList(OWN()).forEach(function(g){cnt[g[0]]=g[1]})}catch(e){}
   var one=E().name?String(E().name).toLowerCase():"",many2=E().title.toLowerCase(),opts=[].map.call(sel.options,function(o){return o.textContent}),cur=sel.value,none=opts.length===1&&opts[0]==="No groups";
   var w=document.createElement("div");w.className="ep-gsel ep-gpick";
-  w.innerHTML='<div class="ep-gpick-t" id="gpickL">'+q(lab.replace(/\s*\*$/,""))+(/\*$/.test(lab)?'<b class="eph-req" aria-hidden="true">*</b>':'')+'</div>'+
+  w.innerHTML='<div class="ep-gpick-t" id="gpickL">'+q(lab.replace(/\s*\*$/,""))+(/\*$/.test(lab)?'<b class="eph-req" aria-hidden="true">*</b>':'')+(owner?'':'<span class="flex-1"></span><button type="button" class="ep-gpick-new" data-gpickmode="New group">'+mi("add")+'New group</button>')+'</div>'+
     (opts.length>6?'<label class="ep-relsearch">'+mi("search")+'<input data-gpickq aria-label="Search" placeholder="Search '+(owner?"owners":"groups")+'" autocomplete="off"></label>':'')+
     '<div class="ep-relhead"><span></span><span>Name</span><span>'+(owner?"Type":"Entities")+'</span></div>'+
     '<div class="ep-rellist" role="radiogroup" aria-labelledby="gpickL">'+(none?'<div class="ep-gpick-none">No groups yet. Switch to New group to create one.</div>':opts.map(function(o){var on=o===cur,c=cnt[o];
@@ -6370,4 +6374,11 @@ document.addEventListener("input",function(ev){var i=ev.target.closest&&ev.targe
 document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest('.ep-dlg-gtg [data-dlgset^="gtgn|"]');if(!t)return;setTimeout(function(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(!d||!GD.tg)return;
     if(!GD.tg.neu&&!d.querySelector(".ep-gsel")){var f=d.querySelector(".ep-dlg-body>label.ep-ofield");if(f)f.outerHTML=gSelectHtml("Target "+gEntName()+" group*",(function(g){return g.length?g:["No groups"]})(gList(OWN()).map(function(g){return g[0]}).filter(function(g){return g!==S.grp})),"")}
     gtgBlk()}catch(e){}},0)},true);
+document.addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest(".ep-dlg-gtg [data-gpickmode]");if(!x)return;ev.preventDefault();var t=document.querySelector('.ep-dlg-gtg [data-dlgset="gtgn|'+x.getAttribute("data-gpickmode")+'"]');if(t)t.click();setTimeout(function(){var i=document.querySelector(".ep-dlg-gtg .ep-dlg-body>label.ep-ofield:not(.ep-gsel) input");if(i)i.focus()},30)},true);
+
+/* ===== 24.12 (2): A/B "Label icons" — Details with or without the icon in front of every field label */
+if(!S.kic)S.kic="on";
+pdAdd("kic","Label icons","Details: an icon in front of every field label, or plain labels",[["on","Icons"],["off","No icons"]]);
+function kicApply(){try{var rt=document.querySelector(".tb-root"),off=S.kic==="off";if(rt&&rt.classList.contains("ep-noki")!==off)rt.classList.toggle("ep-noki",off)}catch(e){}}
+epStep(kicApply);kicApply();
 

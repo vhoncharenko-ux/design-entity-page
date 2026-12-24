@@ -7502,3 +7502,32 @@ html body .ep-dlg.ep-dlg-gtg .ep-gpick .ep-relrow .rb{box-sizing:border-box;widt
 html body .ep-dlg.ep-dlg-gtg .ep-gpick .ep-relrow.sel .rb{border-color:#033633}
 html body .ep-dlg.ep-dlg-gtg .ep-gpick .ep-relrow.sel .rb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#033633}
 html body .ep-dlg.ep-dlg-gtg .ep-gpick .ep-gpick-none{padding:16px 24px;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+/* 24.12 (2): Selected entity band is one row (label, then the card); the Existing / New switch is hidden — "New group" sits in the table's title row */
+html body .ep-dlg.ep-dlg-gtg>.ep-dlg-body>.ep-dlg-hint.ep-selband:not(#_):not(#_):not(#_):not(#_){flex-direction:row;align-items:center;gap:16px;padding:12px 24px!important}
+html body .ep-dlg.ep-dlg-gtg .ep-selband>.ep-selband-t{flex:0 0 200px;font:500 13px/20px Roboto,sans-serif}
+html body .ep-dlg.ep-dlg-gtg .ep-selband>.ep-entcard{flex:1 1 0;min-width:0}
+html body .ep-dlg.ep-dlg-gtg>.ep-dlg-body>:is(.ep-tgl,.tb-toggle-header):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .ep-dlg.ep-dlg-gtg .ep-gpick>.ep-gpick-t{display:flex;align-items:center;min-height:32px}
+html body .ep-dlg.ep-dlg-gtg :is(.ep-gpick-new,.ep-gpick-back):not(#_):not(#_):not(#_):not(#_){display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border:1px solid rgba(0,0,0,.1)!important;border-radius:6px!important;background:#fff;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);cursor:pointer}
+html body .ep-dlg.ep-dlg-gtg :is(.ep-gpick-new,.ep-gpick-back):hover:not(#_):not(#_):not(#_):not(#_){background:rgba(0,0,0,.04)}
+html body .ep-dlg.ep-dlg-gtg :is(.ep-gpick-new,.ep-gpick-back) .mat-icon:not(#_):not(#_):not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.6)!important}
+html body .ep-dlg.ep-dlg-gtg .ep-gpick-back:not(#_):not(#_):not(#_):not(#_){align-self:flex-start;border:0!important;padding:0 8px 0 4px;background:none}
+@media (max-width:600px){html body .ep-dlg.ep-dlg-gtg>.ep-dlg-body>.ep-dlg-hint.ep-selband:not(#_):not(#_):not(#_):not(#_){flex-direction:column;align-items:stretch;gap:8px}html body .ep-dlg.ep-dlg-gtg .ep-selband>.ep-selband-t{flex:none}}
+/* 24.12 (2): panel header — the actions (Copy ID, expand, more, close) always stay in the top right corner; the name gives way
+   (one line, cut with an ellipsis). In the narrowest panel the entity icon is not shown. */
+@container epdr (max-width:760px){
+html body .tb-root.tb-root.tb-root #egDrawer header.epd-head:not(#_):not(#_):not(#_):not(#_){flex-wrap:nowrap!important;align-items:flex-start!important;row-gap:0!important}
+html body .tb-root.tb-root.tb-root #egDrawer header.epd-head>.epd-titles:not(#_):not(#_):not(#_):not(#_){order:1!important;flex:1 1 0!important;min-width:0!important;max-width:none!important}
+html body .tb-root.tb-root.tb-root #egDrawer header.epd-head>.flex-1:not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root.tb-root.tb-root #egDrawer header.epd-head>.epd-acts:not(#_):not(#_):not(#_):not(#_){display:flex!important;order:5!important;flex:none!important;margin-left:auto!important}
+html body .tb-root.tb-root.tb-root #egDrawer header.epd-head>.eph-entic:not(#_):not(#_):not(#_):not(#_){order:0!important}
+html body .tb-root.tb-root.tb-root #egDrawer header.epd-head .epd-tline>.epd-title:not(#_):not(#_):not(#_):not(#_){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
+}
+@container epdr (max-width:520px){
+html body .tb-root.tb-root.tb-root #egDrawer header.epd-head>.eph-entic:not(#_):not(#_):not(#_):not(#_){display:none!important}
+}
+/* 24.12 (2): Details rows closer to each other (30px instead of 36px); rows in edit keep their height */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs .epd-sec:not(.editing)>.epd-row:not(#_):not(#_):not(#_):not(#_){min-height:30px!important;padding-top:2px!important;padding-bottom:2px!important}
+/* A/B Label icons = No icons */
+html body .tb-root.ep-noki :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]:not(#_):not(#_):not(#_):not(#_)::before{display:none!important;content:none!important}
+html body .tb-root.ep-noki :is(#egDrawer,#epPage) .epd-row>.epd-k:not(#_):not(#_):not(#_):not(#_){padding-left:0!important}
