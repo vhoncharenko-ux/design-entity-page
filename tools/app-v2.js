@@ -2232,8 +2232,8 @@ function dlgGDet(o,g,tab){GD.det={o:o,g:g,tab:tab||GD.det&&GD.det.g===g&&GD.det.
     (S.ent==="device"?cb("Enable credentials management",1):'')+'</div>'}
   else if(d.tab==="Actions")body=tbl(["Action source","Name","Icon","Type"],[],"No actions found");
   else if(d.tab==="Permissions")body=tbl(["Role name","User group name","User group owner"],sh?[[q(sh.split(" · ")[1]||"Read"),"All",q(sh.split(" · ")[0])]]:[],"No group permissions found");
-  else if(d.tab==="Attributes")body=tbl(["Last update time","Key","Value"],[],"No attributes found");
-  else if(d.tab==="Latest telemetry")body=tbl(["Last update time","Key","Value"],[],"No telemetry found");
+  else if(d.tab==="Attributes")body=tbl(["Last update","Key","Value"],[],"No attributes found");
+  else if(d.tab==="Latest telemetry")body=tbl(["Last update","Key","Value"],[],"No telemetry found");
   else if(d.tab==="Audit logs")body=tbl(["Timestamp","User","Type","Status"],[["2026-12-10 13:02:28","tenant@thingsboard.org","Added","Success"]],"No audit logs found");
   else body='<div class="ep-dlg-x">Version control is not configured. Set up a repository in Settings › Repository to export this entity group.</div>';
   dlgOpen(q(gTitle(o,g))+'<small class="ep-gdsub">Entity group details'+(o?' · '+q(o):'')+'</small>',tabs+'<div class="ep-gdbody">'+body+'</div>',dlgBtn("Close","close"),"ep-dlg-gdet")}
@@ -2753,8 +2753,8 @@ dlgGDet=function(o,g,tab){var keep=GD.det&&GD.det.g===g&&GD.det.o===o;GD.det={o:
     sl("Open entity details on",["On row click","On details button click","Disabled"],"On row click")+ck("Display pagination",1)+tx("Page step increment*","10")+tx("Number of steps*","3")+sl("Default page size",["10","20","30"],"10")+(S.ent==="device"?ck("Enable credentials management",1):''));
   else if(d.tab==="Actions")body=card("Actions",[["more_vert","More"],["add","Add action"],["search","Search"]],["Action source ↑","Name","Icon","Type"],"No actions found");
   else if(d.tab==="Permissions")body=card("Entity group permissions",[["add","Add"],["search","Search"],["refresh","Refresh"]],["Role name ↑","User group name","User group owner"],"No group permissions found");
-  else if(d.tab==="Attributes")body=card("Server attributes",[["add","Add attribute"],["refresh","Refresh"],["search","Search"]],["Last update time","Key ↑","Value"],"No attributes found");
-  else if(d.tab==="Latest telemetry")body=card("Latest telemetry",[["add","Add telemetry"],["refresh","Refresh"],["search","Search"]],["Last update time","Key ↑","Value"],"No telemetry found");
+  else if(d.tab==="Attributes")body=card("Server attributes",[["add","Add attribute"],["refresh","Refresh"],["search","Search"]],["Last update","Key ↑","Value"],"No attributes found");
+  else if(d.tab==="Latest telemetry")body=card("Latest telemetry",[["add","Add telemetry"],["refresh","Refresh"],["search","Search"]],["Last update","Key ↑","Value"],"No telemetry found");
   else if(d.tab==="Audit logs")body=card("",[["refresh","Refresh"],["search","Search"]],["Timestamp ↓","User","Type","Status","Details"],"No logs found",'<button class="mdc-button mdc-button--outlined ep-gdtb">'+mi("filter_list")+'<span class="mdc-button__label">Audit log filter</span></button><button class="mdc-button mdc-button--outlined ep-gdtb">'+mi("history")+'<span class="mdc-button__label">last 1 day</span></button>');
   else body='<div class="ep-gdnote">'+mi("info")+'<span>No repository is connected yet, so there are no versions of this group. Connect a Git repository to export and restore it.</span></div>'+
     '<div class="ep-gdframe"><div class="ep-gdfh"><b>Repository settings</b><span class="flex-1"></span><button class="mdc-icon-button mat-mdc-icon-button eph-ic" title="Help">'+mi("help_outline")+'</button></div>'+
@@ -4502,7 +4502,7 @@ function kxNowTxt(){var n=new Date(),p=function(x){return (x<10?"0":"")+x};retur
 function kxApply(){try{$$("#egDrawer .eg-tdframe,#epPage .eg-tdframe").forEach(function(fr){if(!fr.offsetParent)return;var ba=fr.querySelector('.eg-tdhead button[title="Add attribute"]'),bt=fr.querySelector('.eg-tdhead button[title="Add telemetry"]'),kind=ba?"a":bt?"t":null;if(!kind)return;
     var sc=kind==="a"?(S.ascope||"Server"):"";if(ba){var hide=sc==="Client";if((ba.style.display==="none")!==hide)ba.style.display=hide?"none":""}
     var list=((S.kx||{})[kvCtxKey()]||[]).filter(function(e){return e.kind===kind&&(e.scope||"")===sc});if(!list.length)return;
-    var tb=fr.querySelector("tbody");if(!tb){var em=fr.querySelector(".eg-tdempty");if(!em)return;em.outerHTML='<div class="eg-tdtbl"><table><thead><tr><th class="eg-tdcb"><span class="eg-tdbox"></span></th><th>Last update time</th><th>Key</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>';tb=fr.querySelector("tbody");if(!tb)return}
+    var tb=fr.querySelector("tbody");if(!tb){var em=fr.querySelector(".eg-tdempty");if(!em)return;em.outerHTML='<div class="eg-tdtbl"><table><thead><tr><th class="eg-tdcb"><span class="eg-tdbox"></span></th><th>Last update</th><th>Key</th><th>Value</th><th></th></tr></thead><tbody></tbody></table></div>';tb=fr.querySelector("tbody");if(!tb)return}
     var first=tb.querySelector("tr:not([data-kx])"),time=first&&tdN(first,1)?tdN(first,1).textContent.trim():(window.__kxNow=window.__kxNow||kxNowTxt()),added=0;
     list.forEach(function(e){var btn=[].filter.call(tb.querySelectorAll('[data-menu="tblRow"]'),function(b){return b.getAttribute("data-key")===e.k})[0],tr=btn&&btn.closest("tr");
       if(!tr){tb.insertAdjacentHTML("afterbegin",kxRowHtml(kind,e.k,time));tr=tb.firstElementChild;added++}
@@ -5051,7 +5051,7 @@ function keyIcons(){try{$$("#egDrawer .epd-row>.epd-k,#epPage .epd-row>.epd-k").
     var r=k.parentNode;if(r&&r.classList.contains("eph-lanrow")!==(ic==="lan"))r.classList.toggle("eph-lanrow",ic==="lan")})}catch(e){}}
 epStep(keyIcons);
 /* Time column: one width in every table of the page (as in Attributes) */
-function timeCols(){try{$$("#egDrawer table thead th,#epPage table thead th").forEach(function(th){if(/^(Last update time|Created time|Event time|Timestamp|Time|Start time|Updated time)$/.test(th.textContent.trim())&&!th.classList.contains("eph-tcol"))th.classList.add("eph-tcol")})}catch(e){}}
+function timeCols(){try{$$("#egDrawer table thead th,#epPage table thead th").forEach(function(th){if(/^(Last update|Created time|Event time|Timestamp|Time|Start time|Updated time)$/.test(th.textContent.trim())&&!th.classList.contains("eph-tcol"))th.classList.add("eph-tcol")})}catch(e){}}
 epStep(timeCols);
 
 /* New widget, step 2: existing dashboards are a table with radio buttons; "Create new dashboard" is the first choice, above it */
@@ -5756,11 +5756,11 @@ function awGrpOpen(){try{var i=document.querySelector(".ep-dlg.ep-aw [data-awgrp
 window.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".ep-dlg.ep-aw .ep-chips .cs");if(!c||ev.target.closest("[data-awchip]"))return;setTimeout(awGrpOpen,0)},true);
 window.addEventListener("input",function(ev){if(ev.target.hasAttribute&&ev.target.hasAttribute("data-awgrp"))setTimeout(awGrpOpen,0)},true);
 
-/* Attributes / Latest telemetry (tables with a Key column): Last update time is the last data column. Cells are moved in the DOM;
+/* Attributes / Latest telemetry (tables with a Key column): Last update is the last data column. Cells are moved in the DOM;
    code that reads a cell by its original position goes through tdN(). */
 function tdN(tr,n){if(!tr)return undefined;try{if(tr.dataset&&tr.dataset.cm){var hr=tr.closest("table").querySelector("thead tr"),p=(hr.dataset.cm||"").split(">"),i=+p[0],l=+p[1];if(n===i)n=l;else if(n>i&&n<=l)n=n-1}}catch(e){}return tr.children[n]}
 function colTimeLast(){try{$$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i,l;
-  if(!hr.dataset.cm){var ths=[].slice.call(hr.children),tx=ths.map(function(t){return t.textContent.trim()});if(tx.indexOf("Key")<0)return;i=tx.indexOf("Last update time");if(i<0)return;l=-1;tx.forEach(function(t,j){if(t)l=j});if(l<=i)return;
+  if(!hr.dataset.cm){var ths=[].slice.call(hr.children),tx=ths.map(function(t){return t.textContent.trim()});if(tx.indexOf("Key")<0)return;i=tx.indexOf("Last update");if(i<0)return;l=-1;tx.forEach(function(t,j){if(t)l=j});if(l<=i)return;
     hr.insertBefore(ths[i],ths[l].nextSibling);hr.dataset.cm=i+">"+l;var ds=+tb.getAttribute("data-strong");if(ds>i+1&&ds<=l+1)tb.setAttribute("data-strong",ds-1)}
   var p=hr.dataset.cm.split(">");i=+p[0];l=+p[1];[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){if(tr.dataset.cm||tr.children.length<=l)return;var c=tr.children;tr.insertBefore(c[i],c[l].nextSibling);tr.dataset.cm="1"})})}catch(e){}}
 epStep(colTimeLast);
@@ -5802,8 +5802,8 @@ function logicRows(){try{var on=S.lrow!=="table";$$("#egDrawer .eg-tdframe, #epP
     if(cf){var n=tr.children[ths.indexOf("Name")],ty=tr.children[ths.indexOf("Type")],nm=n.textContent.trim().replace(/_\d+$/,""),t=ty.textContent.trim();ty.innerHTML=(CFDESC[nm]&&/^(Simple|Script)$/.test(t)?'<code class="ep-lr-cond" title="Expression">'+q(CFDESC[nm])+'</code>':'')+'<span class="ep-lr-ty">'+q(t)+'</span>'}
     else{var a=tr.children[ths.indexOf("Alarm type")],sv=tr.children[ths.indexOf("Severities")],cl=tr.children[ths.indexOf("Clear condition")],c=rules[a.textContent.trim()];if(c)sv.insertAdjacentHTML("afterbegin",'<code class="ep-lr-cond">'+q(c)+'</code>');var ct=cl.textContent.trim();if(ct&&!cl.querySelector(".ep-lr-cl"))cl.innerHTML='<span class="ep-lr-cl">Clears when: '+q(ct)+'</span>'}})})}catch(e){}}
 epStep(logicRows);
-/* Last update time in the key tables: the same quiet style as the created time in the Logic lists */
-function timeQuiet(){try{$$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table, .ep-ovt table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i=-1;[].forEach.call(hr.children,function(t,j){if(t.textContent.trim()==="Last update time")i=j});if(i<0)return;[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var c=tr.children[i];if(c&&!c.classList.contains("ep-tq"))c.classList.add("ep-tq")})})}catch(e){}}
+/* Last update in the key tables: the same quiet style as the created time in the Logic lists */
+function timeQuiet(){try{$$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table, .ep-ovt table").forEach(function(tb){var hr=tb.querySelector("thead tr");if(!hr)return;var i=-1;[].forEach.call(hr.children,function(t,j){if(t.textContent.trim()==="Last update")i=j});if(i<0)return;[].forEach.call(tb.querySelectorAll("tbody tr"),function(tr){var c=tr.children[i];if(c&&!c.classList.contains("ep-tq"))c.classList.add("ep-tq")})})}catch(e){}}
 epStep(timeQuiet);
 
 /* 22.12: Processing — Rule chain and Queue are two rows (the queue pill used to follow the rule chain pill in one row) */
@@ -5937,7 +5937,7 @@ function aldHead(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d|
 epStep(aldHead);var dlgOpenAH=dlgOpen;dlgOpen=function(){var r=dlgOpenAH.apply(this,arguments);aldHead();return r};
 
 /* Check connectivity: a step's description is a description (it shared the class of the group titles); "instructions" reads as the link it is on the platform */
-function connDesc(){try{$$(".ep-dlg.ep-dlg-conn .ep-ftbl .h>span:first-child").forEach(function(x){if(x.textContent.trim()==="Time")x.textContent="Last update time"});$$(".ep-dlg.ep-dlg-conn .ep-cstep>.ep-fpanel-x").forEach(function(x){if(x.classList.contains("ep-cdesc"))return;x.classList.add("ep-cdesc");x.classList.remove("ep-fpanel-x");x.innerHTML=x.innerHTML.replace(/\binstructions\b/,'<a class="ep-cdesc-a" role="link" tabindex="0" title="Opens the installation guide of the tool">instructions</a>')})}catch(e){}}
+function connDesc(){try{$$(".ep-dlg.ep-dlg-conn .ep-ftbl .h>span:first-child").forEach(function(x){if(x.textContent.trim()==="Time")x.textContent="Last update"});$$(".ep-dlg.ep-dlg-conn .ep-cstep>.ep-fpanel-x").forEach(function(x){if(x.classList.contains("ep-cdesc"))return;x.classList.add("ep-cdesc");x.classList.remove("ep-fpanel-x");x.innerHTML=x.innerHTML.replace(/\binstructions\b/,'<a class="ep-cdesc-a" role="link" tabindex="0" title="Opens the installation guide of the tool">instructions</a>')})}catch(e){}}
 epStep(connDesc);var connTitlesD=connTitles;connTitles=function(){connTitlesD();connDesc()};var dlgOpenCD=dlgOpen;dlgOpen=function(){var r=dlgOpenCD.apply(this,arguments);connDesc();return r};var osSegCD=osSeg;osSeg=function(){osSegCD();connDesc()};
 /* 23.12: the row reads "Gateway: Enabled / Disabled" (was "Is gateway: Yes / No"). The texts in the DOM stay (other code finds the row by them); the visible words come from data-l. */
 function gwWords(){try{$$("#egDrawer .epd-row>.epd-k, #epPage .epd-row>.epd-k").forEach(function(k){var f=k.firstChild;if(!f)return;if(f.nodeType===3){if(f.textContent.trim()!=="Is gateway")return;var s=document.createElement("span");s.className="ep-relbl";s.setAttribute("data-l","Gateway");s.textContent=f.textContent;k.replaceChild(s,f)}
@@ -6952,3 +6952,14 @@ function menuFit(){try{[].forEach.call(document.querySelectorAll("body>.ep2-menu
   if(r.right>W-8){var l=parseFloat(getComputedStyle(m).left);if(!isNaN(l)){m.style.left=Math.round(l-(r.right-(W-8)))+"px";m.style.right="auto"}}})}catch(e){}}
 epStep(menuFit);
 try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)if(ms[i].addedNodes.length){menuFit();requestAnimationFrame(menuFit);return}}).observe(document.body,{childList:true})}catch(e){}
+
+/* 24.12 (48) */
+/* with an active alarm the Alarms tab goes second, right after Overview */
+function tabAl(){try{[].forEach.call(document.querySelectorAll("#egDrawer nav, #epPage nav"),function(n){var ov=null,al=null;[].forEach.call(n.children,function(a){var t=a.textContent.trim();if(/^Overview/.test(t))ov=a;else if(/^Alarms/.test(t))al=a});if(!al)return;var on=/\d/.test(al.textContent)&&!!ov;
+  var o1=on?"-2":"",o2=on?"-1":"";if(ov&&ov.style.order!==o1)ov.style.order=o1;if(al.style.order!==o2)al.style.order=o2})}catch(e){}}
+epStep(tabAl);
+/* one look for boxed inputs and dropdowns (the General access dropdown): 1px border, 6px radius */
+function ctlUnify(){try{[].forEach.call(document.querySelectorAll(".ep-dlg input, .ep-dlg select, .ep-dlg textarea, .ep-fltp input, .ep-fltp select, .tb-root input, .tb-root select, .tb-root textarea"),function(e){if(e.__ctl)return;if(!e.offsetParent)return;e.__ctl=1;if(/checkbox|radio|range|file|hidden/.test(e.type||""))return;
+  var c=getComputedStyle(e),t=e;if(!(parseFloat(c.borderTopWidth)>=1&&c.borderTopStyle==="solid"&&parseFloat(c.borderLeftWidth)>=1)){var p=e.parentElement,k=0;t=null;while(p&&k<3){var pc=getComputedStyle(p),h=p.offsetHeight;if(parseFloat(pc.borderTopWidth)>=1&&parseFloat(pc.borderLeftWidth)>=1&&pc.borderTopStyle==="solid"&&h>=30&&h<=120&&!p.classList.contains("ep-dlg")){t=p;break}p=p.parentElement;k++}}
+  if(t&&!t.classList.contains("ep-ctl"))t.classList.add("ep-ctl")})}catch(e){}}
+epStep(ctlUnify);
