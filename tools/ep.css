@@ -7846,3 +7846,25 @@ html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>input:not(#_):not(#_):not(#_):not(#_):not
 html body .ep-dlg.ep-dlg-gshr .ep-gfr.entr>.k:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:0!important;padding-bottom:0!important;height:auto!important;align-self:center!important;line-height:20px!important}
 html body .ep-dlg.ep-dlg-gshr .ep-gfr.entr>.v:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:center!important;min-height:0!important}
 html body .ep-dlg.ep-dlg-qc .ep-xban.ep-xban-gw.ep-qc-ban:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){background:rgba(3,54,51,.06)!important}
+/* 24.12 (19): credentials type — radio buttons with an explanation under each title */
+html body .ep-aw .ep-awtrow.ep-awcred:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-items:flex-start!important}
+html body .ep-aw .ep-awtrow.ep-awcred>.l:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){padding-top:8px}
+html body .ep-aw .ep-awcred>.ep-credrs{display:flex;flex-direction:column;gap:2px;min-width:0;margin:0 -8px}
+html body .ep-aw .ep-credr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;align-items:flex-start;gap:10px;width:100%;height:auto!important;min-height:0!important;padding:8px!important;border:0!important;border-radius:8px!important;background:none!important;text-align:left;cursor:pointer;box-shadow:none!important}
+html body .ep-aw .ep-credr:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,0,0,.04)!important}
+html body .ep-aw .ep-credr>.rb{flex:none;box-sizing:border-box;width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid rgba(0,0,0,.54);position:relative}
+html body .ep-aw .ep-credr.on>.rb{border-color:#033633}
+html body .ep-aw .ep-credr.on>.rb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#033633}
+html body .ep-aw .ep-credr>.tx{display:flex;flex-direction:column;min-width:0}
+html body .ep-aw .ep-credr>.tx>b{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .ep-aw .ep-credr>.tx>small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);white-space:normal}
+/* 24.12 (20): Manage access — the group pill under the title; planet icon by Public */
+html body .ep-dlg.ep-dlg-gshr>.ep-dlg-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-items:flex-start!important;height:auto!important;min-height:0!important;padding-top:16px!important;padding-bottom:14px!important}
+html body .ep-dlg.ep-dlg-gshr>.ep-dlg-head h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;height:auto!important;line-height:28px!important}
+html body .ep-dlg.ep-dlg-gshr .ep-gshr-ent{display:flex;max-width:100%}
+html body .ep-dlg.ep-dlg-gshr .ep-gshr-ent .ep-ald-ent{font:500 13px/18px Roboto,sans-serif;padding:3px 8px 3px 5px;letter-spacing:0}
+html body .ep-dlg.ep-dlg-gshr .ep-gshr-pk{display:inline-flex;align-items:center;gap:8px}
+html body .ep-dlg.ep-dlg-gshr .ep-gshr-pk .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.eph-help{margin-left:-2px}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.eph-help .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.38)!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.eph-help::after{white-space:normal;text-align:left}
