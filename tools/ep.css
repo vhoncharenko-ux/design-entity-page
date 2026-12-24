@@ -7779,3 +7779,27 @@ html body .ep-dlg.ep-dlg-qc .ep-qc-fld>small{font:400 12px/16px Roboto,sans-seri
 html body .ep-dlg.ep-dlg-qc .ep-qc-fld>:is(input,textarea):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%;box-sizing:border-box;height:36px;padding:0 10px!important;border:1px solid rgba(0,0,0,.24)!important;border-radius:8px!important;background:#fff!important;font:400 13px/20px "Roboto Mono",ui-monospace,monospace!important;color:rgba(0,0,0,.87);outline:0!important;box-shadow:none}
 html body .ep-dlg.ep-dlg-qc .ep-qc-fld>textarea:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){height:auto;padding:8px 10px!important;resize:vertical}
 html body .ep-dlg.ep-dlg-qc .ep-qc-fld>:is(input,textarea):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):focus{border-color:#00695c!important;box-shadow:0 0 0 1px #00695c}
+/* 24.12 (13) */
+html body .ep-dlg.ep-dlg-qc .ep-xban.ep-xban-gw.ep-qc-ban:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin:16px 0 0!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-stw .ep-awst .ic:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:22px!important;height:22px!important;font:500 12px/20px Roboto,sans-serif!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-stw .ep-awst .ic .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px!important;width:14px!important;height:14px!important;line-height:14px!important}
+html body .tb-root .eph-etype:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-weight:500!important}
+html body .tb-root.ep-sbtxt :is(#egDrawer,#epPage) .epd-sech :is(.eph-rowact,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border-color:transparent!important;background:none!important;box-shadow:none!important;color:#00695c!important;padding-left:8px!important;padding-right:8px!important}
+html body .tb-root.ep-sbtxt :is(#egDrawer,#epPage) .epd-sech :is(.eph-rowact,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) :is(.mat-icon,.mdc-button__label,span){color:#00695c!important}
+html body .tb-root.ep-sbtxt :is(#egDrawer,#epPage) .epd-sech :is(.eph-rowact,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,:focus-visible){background:rgba(0,105,92,.08)!important}
+html body .tb-root.ep-sbtxt :is(#egDrawer,#epPage) .epd-sech>:is(.eph-rowact,.epd-edit,.eg-tdbtn)+:is(.eph-rowact,.epd-edit,.eg-tdbtn):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-left:12px!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chip>.ep-qc-svg{flex:none;color:rgba(0,0,0,.54)}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gw{display:flex;align-items:center;gap:8px;margin:14px -24px 0;padding:12px 24px;border-top:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gw>.mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gw>.k{flex:0 0 120px;font-size:13px;color:rgba(0,0,0,.6)}
+html body .ep-dlg.ep-dlg-qc .ep-qc-gw>input{width:16px;height:16px;margin:0;accent-color:#033633}
+/* 24.12 (14): the group's "Owner and access" step shows its fields as a list */
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:14px -8px 0}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-cw{display:flex;width:100%}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-chip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%;height:auto!important;min-height:44px;padding:4px 8px!important;gap:12px;border-color:transparent!important;background:none!important;justify-content:flex-start;font-size:14px!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-chip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):is(:hover,.on,:focus-within){background:rgba(0,0,0,.05)!important;box-shadow:none}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-chip .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-chip>.t{flex-direction:column;align-items:flex-start;gap:0;line-height:18px}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-chip>.t>small{line-height:16px}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-lbl>input:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){flex:1;width:100%;font-size:14px!important}
+html body .ep-dlg.ep-dlg-qc .ep-qc-chips.lst .ep-qc-menu{left:8px;right:8px}
