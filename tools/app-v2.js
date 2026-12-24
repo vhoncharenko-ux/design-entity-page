@@ -6581,8 +6581,8 @@ function qcRender(focus){if(!QC)return;var f=QC.f,dev=QC.kind==="dev",st=QC.step
   var chips="";
   if(dev&&st===0){
     chips+=chip("profile",'<svg class="ep-qc-svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 4v10h4a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H9zm2 2h2v6h-2V9z"/></svg>','<small>Profile</small>'+q(f.profile),1,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">Device profile</div>'+awProfList().map(function(r){return '<button type="button" class="ep-accit" role="menuitemradio" data-qcset="profile|'+q(r.n)+'"><span class="t">'+q(r.n)+'</span>'+chk(r.n===f.profile)+'</button>'}).join("")+'</div>');
-    chips+='<span class="ep-qc-cw"><label class="ep-qc-chip ep-qc-lbl'+(f.label?" set":"")+'">'+mi("label")+'<input data-ph="2" data-qc="label" value="'+q(f.label)+'" placeholder="Label" aria-label="Label" autocomplete="off" spellcheck="false" size="'+Math.max(5,Math.min(28,(f.label||"").length+1))+'"></label></span>'}
-  if(dev&&st===0)chips+='<span class="ep-qc-cw"><label class="ep-qc-chip ep-qc-gwc'+(f.gw?" set":"")+'"><input type="checkbox" data-qcgw'+(f.gw?" checked":"")+'><span class="t">Is gateway</span><span class="eph-help" tabindex="0" role="img" aria-label="A gateway is a device that connects other devices to ThingsBoard and passes their data on" data-tip="A gateway is a device that connects other devices to ThingsBoard and passes their data on">'+mi("help_outline")+'</span></label></span>';
+    chips+='<span class="ep-qc-cw"><label class="ep-qc-chip ep-qc-lbl'+(f.label?" set":"")+'">'+'<small class="rk">Label</small>'+mi("label")+'<input data-ph="2" data-qc="label" value="'+q(f.label)+'" placeholder="Label" aria-label="Label" autocomplete="off" spellcheck="false" size="'+Math.max(5,Math.min(28,(f.label||"").length+1))+'"></label></span>'}
+  if(dev&&st===0)chips+='<span class="ep-qc-cw"><label class="ep-qc-chip ep-qc-gwc'+(f.gw?" set":"")+'"><small class="rk">Gateway</small><input type="checkbox" data-qcgw'+(f.gw?" checked":"")+'><span class="t">Is gateway</span><span class="eph-help" tabindex="0" role="img" aria-label="A gateway is a device that connects other devices to ThingsBoard and passes their data on" data-tip="A gateway is a device that connects other devices to ThingsBoard and passes their data on">'+mi("help_outline")+'</span></label></span>';
   if(st===1)chips+=chip("owner",f.owner==="Tenant"?"domain":"supervisor_account",'<small>Owner</small>'+q(f.owner),1,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">Owner</div>'+qcOwners().map(function(o){return '<button type="button" class="ep-accit" role="menuitemradio" data-qcset="owner|'+q(o)+'">'+mi(o==="Tenant"?"domain":"supervisor_account")+'<span class="t">'+q(o)+'</span>'+chk(o===f.owner)+'</button>'}).join("")+'</div>');
   if(!dev&&st===1){var cl=gCustList();
     chips+=chip("acc",f.acc?"supervisor_account":"lock",'<small>Access</small>'+(f.acc?"Shared with "+q(f.acc):"Private"),1,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">General access</div><button type="button" class="ep-accit" role="menuitemradio" data-qcset="acc|">'+mi("lock")+'<span class="t">Private</span>'+chk(!f.acc)+'</button><div class="ep-acch">Share with customer</div>'+
@@ -6868,7 +6868,7 @@ function illAnim(svg,paths,col){try{if(window.matchMedia&&matchMedia("(prefers-r
   var noCap=function(v){return v.replace(/<text [^>]*>[^<]*<\/text>/g,"")};
   ILL_DEV=illAnim(noCap(ILL_DEV).replace(/<circle cx="\d+" cy="(80|116)" r="6" fill="[^"]*"\/>/g,""),[["M158 80H300",1.6,5.5],["M158 116H300",1.6,5.5]],ILDK);ILL_GW=noCap(ILL_GW);ILL_GRP=noCap(ILL_GRP);
   ILL_GW=illAnim(ILL_GW,[["M64 35C128 35 124 88 182 88",1.8],["M64 88H182",1.8],["M64 141C128 141 124 88 182 88",1.8],["M274 88H326",1.2,4,ILGR]],ILDK);
-  ILL_GRP=illAnim(ILL_GRP,[["M64 35C116 35 112 88 160 88",1.8],["M64 88H160",1.8],["M64 141C116 141 112 88 160 88",1.8],["M284 88H328",1.2,4,ILGR]],ILDK);
+
 }catch(e){}})();
 /* entity header as a top bar: "Generate dashboard with AI" sits with the header actions */
 function hbarAi(){try{var on=S.hbar==="bar",acts=document.querySelector("#egDrawer header.epd-head>.epd-acts"),b=acts&&acts.querySelector(":scope>.ep-hb-ai");if(!acts)return;if(!on||S.ent!=="device"){if(b)b.remove();return}
@@ -6880,4 +6880,25 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 pdAdd("klbl","Row labels","Details: field names in grey 13px, or black 14px medium",[["cur","Grey"],["strong","Black 500"]]);
 function klblApply(){try{var rt=document.querySelector(".tb-root"),on=S.klbl==="strong";if(rt&&rt.classList.contains("ep-kstrong")!==on)rt.classList.toggle("ep-kstrong",on)}catch(e){}}
 epStep(klblApply);klblApply();
+
+/* ===== 24.12 (38) ===== */
+/* the group picture: nothing is "sent" into a group — the entities simply are in it. A folder with device tiles that settle in
+   one by one, and the arrow to the customer it is shared with. */
+ILL_GRP=(function(){var red=false;try{red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  var tile=function(x,y,i){var an=red?"":'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;'+(0.06+i*0.07).toFixed(2)+';'+(0.14+i*0.07).toFixed(2)+';0.94;1" dur="6s" repeatCount="indefinite"/>';
+    return '<g>'+an+'<rect x="'+x+'" y="'+y+'" width="34" height="34" rx="11" fill="#a3d9b6"/><rect x="'+(x+11)+'" y="'+(y+11)+'" width="12" height="12" rx="4" fill="'+ILDK+'"/></g>'};
+  return '<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Devices are in a group; the group is shared with a customer">'+illDefs("er")+
+   '<path d="M60 44a20 20 0 0 1 20-20h58l16 16h86a20 20 0 0 1 20 20v86a20 20 0 0 1-20 20H80a20 20 0 0 1-20-20z" fill="url(#erd)"/>'+
+   tile(84,62,0)+tile(126,62,1)+tile(168,62,2)+tile(210,62,3)+tile(84,104,4)+tile(126,104,5)+
+   '<rect x="168" y="104" width="34" height="34" rx="11" fill="none" stroke="'+ILBG+'" stroke-opacity=".4" stroke-width="2" stroke-dasharray="5 5"/>'+
+   '<path d="M276 95H330" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round"/><path d="M322 85l10 10-10 10" fill="none" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+   '<rect x="344" y="49" width="100" height="92" rx="24" fill="#a3d9b6"/><circle cx="394" cy="83" r="13" fill="url(#erd)"/><path d="M368 123a26 22 0 0 1 52 0" fill="none" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round"/></svg>'})();
+if(!S.def2412d){S.qcf="rows";S.def2412d=1;try{save()}catch(e){}}
+/* a choice between a few named options is a radio list with a line of explanation under each name — everywhere credentials or a
+   protocol are chosen (Device Credentials, the credentials row in Details, Check connectivity) */
+var TGR_DESC={"Access token":"A unique key the device sends with every message. The simplest way to connect.","X.509":"The device proves who it is with a certificate. Works over a TLS connection.","MQTT Basic":"Client ID, user name and password. For devices that connect over MQTT.","MQTT":"Plain connection, port 1883.","MQTTs":"Encrypted with TLS, port 8883."};
+function tgrApply(){try{$$(".ep-dlg .tb-toggle-header.ep-credtg, #egDrawer .tb-toggle-header.ep-credtg, #epPage .tb-toggle-header.ep-credtg").forEach(function(h){if(h.closest(".ep-nwlay,.ep-qc-cred"))return;var ts=[].filter.call(h.children,function(c){return c.classList.contains("tb-toggle")});if(!ts.length||!ts.every(function(c){return TGR_DESC[(c.__lab||c.textContent).trim()]!=null}))return;
+    if(!h.classList.contains("ep-tgr"))h.classList.add("ep-tgr");ts.forEach(function(c){if(c.querySelector(":scope>.rb"))return;var lab=c.textContent.trim();c.__lab=lab;c.innerHTML='<i class="rb" aria-hidden="true"></i><span class="tx"><b>'+q(lab)+'</b><small>'+q(TGR_DESC[lab])+'</small></span>';c.setAttribute("role","radio")})})}catch(e){}}
+epStep(tgrApply);var dlgOpenTG=dlgOpen;dlgOpen=function(){var r=dlgOpenTG.apply(this,arguments);tgrApply();return r};
+window.addEventListener("click",function(){setTimeout(tgrApply,0);setTimeout(tgrApply,60)},true);
 
