@@ -7531,3 +7531,20 @@ html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs .epd-sec:no
 /* A/B Label icons = No icons */
 html body .tb-root.ep-noki :is(#egDrawer,#epPage) .epd-row>.epd-k[data-ki]:not(#_):not(#_):not(#_):not(#_)::before{display:none!important;content:none!important}
 html body .tb-root.ep-noki :is(#egDrawer,#epPage) .epd-row>.epd-k:not(#_):not(#_):not(#_):not(#_){padding-left:0!important}
+/* 24.12 (3): group dialogs — small entity pill in the band; the common search field above the table */
+html body .ep-dlg.ep-dlg-gtg .ep-selband>.ep-selband-e{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px}
+html body .ep-dlg.ep-dlg-gtg .ep-selband>.ep-selband-e>.ep-ald-ent{flex:0 1 auto;min-width:0;height:28px;padding:0 10px 0 6px;font:500 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .ep-dlg.ep-dlg-gtg .ep-selband>.ep-selband-e>small{flex:none;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.56);white-space:nowrap}
+html body .ep-dlg.ep-dlg-gtg .ep-gpick>.ep-gpick-qrow{padding:0 24px 12px}
+html body .ep-dlg.ep-dlg-gtg .ep-gpick>.ep-gpick-qrow>.eg-search:not(#_):not(#_):not(#_):not(#_){display:flex;align-items:center;gap:8px;width:100%;height:32px;margin:0;padding:0 10px;box-sizing:border-box;border:1px solid rgba(0,0,0,.16);border-radius:8px;background:#fff}
+html body .ep-dlg.ep-dlg-gtg .ep-gpick>.ep-gpick-qrow>.eg-search:focus-within:not(#_):not(#_):not(#_):not(#_){border-color:#00695c;box-shadow:0 0 0 1px #00695c}
+html body .ep-dlg.ep-dlg-gtg .ep-gpick>.ep-gpick-qrow>.eg-search .mat-icon:not(#_):not(#_):not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.54)!important}
+html body .ep-dlg.ep-dlg-gtg .ep-gpick>.ep-gpick-qrow>.eg-search input:not(#_):not(#_):not(#_):not(#_){flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+html body .ep-dlg.ep-dlg-gtg .ep-gpick>.ep-gpick-qrow+.ep-relhead{border-top:1px solid rgba(0,0,0,.08)}
+/* experiment: Shell = Logo in header */
+html body .tb-root.ep-shtop mat-toolbar.tb-main-toolbar:not(#_):not(#_):not(#_):not(#_){position:fixed!important;top:0;left:0;right:0;width:auto!important;z-index:60;background:#fff;box-sizing:border-box}
+html body .tb-root.ep-shtop .tb-main.tb-site-content:not(#_):not(#_):not(#_):not(#_){padding-top:65px!important;box-sizing:border-box}
+html body .tb-root.ep-shtop mat-toolbar.tb-main-toolbar>.ep-hlogo{flex:none;display:block;width:30px;height:30px;overflow:hidden;margin:0 16px 0 10px}
+html body .tb-root.ep-shtop mat-toolbar.tb-main-toolbar>.ep-hlogo>svg{display:block;height:30px;width:auto;max-width:none}
+html body .tb-root.ep-shtop mat-sidenav.tb-site-sidenav:not(#_):not(#_):not(#_):not(#_){top:65px!important;height:calc(100% - 65px)!important}
+html body .tb-root.ep-shtop mat-sidenav.tb-site-sidenav header.tb-nav-header>mat-toolbar.tb-nav-header-toolbar:not(#_):not(#_):not(#_):not(#_){display:none!important}

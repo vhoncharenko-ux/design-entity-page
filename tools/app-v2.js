@@ -6350,6 +6350,9 @@ epStep(tdHeadFit);
 function gtgBlk(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(!d)return;var b=d.querySelector(":scope>.ep-dlg-body");if(!b)return;
   var h=b.querySelector(":scope>.ep-dlg-hint");if(h&&!h.classList.contains("ep-selband")){h.classList.add("ep-selband");var many=!h.querySelector(".ep-entcard");
     h.insertAdjacentHTML("afterbegin",'<span class="ep-selband-t">'+(many?"Selected entities":"Selected entity")+'</span>');
+    /* 24.12 (3): the entity is the small pill used in the other dialogs (icon + name), its type and label next to it in grey */
+    if(!many){var ec=h.querySelector(".ep-entcard"),nm=ec&&ec.querySelector(".tx b"),cp=ec&&ec.querySelector(".tx small"),ic=ec&&ec.querySelector(".ic");if(ec&&nm){var pill=document.createElement("span");pill.className="ep-selband-e";
+      pill.innerHTML='<span class="ep-ald-ent" data-pal="'+(S.ent==="asset"?"asset":"device")+'">'+(ic&&ic.querySelector(".mat-icon")?ic.innerHTML:mi("memory"))+'<span class="t"></span></span>'+(cp?'<small></small>':'');pill.querySelector(".t").textContent=nm.textContent;if(cp)pill.querySelector("small").textContent=cp.textContent;h.replaceChild(pill,ec)}}
     if(many){var tx=[].filter.call(h.childNodes,function(n){return n.nodeType===3&&/\S/.test(n.nodeValue)})[0];if(tx){var c=document.createElement("div");c.className="ep-entcard ep-entcard-n";c.innerHTML='<span class="ic">'+mi("checklist")+'</span><span class="tx"><b></b></span>';c.querySelector("b").textContent=tx.nodeValue.trim();h.replaceChild(c,tx)}}}
   /* 24.12 (2): no Existing / New switch. "New group" is an action in the table's title row; the name field has a way back */
   var neu=!!(GD.tg&&GD.tg.neu),nf=b.querySelector(":scope>label.ep-ofield:not(.ep-gsel)");
@@ -6360,7 +6363,7 @@ function gtgBlk(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(!d)r
   var one=E().name?String(E().name).toLowerCase():"",many2=E().title.toLowerCase(),opts=[].map.call(sel.options,function(o){return o.textContent}),cur=sel.value,none=opts.length===1&&opts[0]==="No groups";
   var w=document.createElement("div");w.className="ep-gsel ep-gpick";
   w.innerHTML='<div class="ep-gpick-t" id="gpickL">'+q(lab.replace(/\s*\*$/,""))+(/\*$/.test(lab)?'<b class="eph-req" aria-hidden="true">*</b>':'')+(owner?'':'<span class="flex-1"></span><button type="button" class="ep-gpick-new" data-gpickmode="New group">'+mi("add")+'New group</button>')+'</div>'+
-    (opts.length>6?'<label class="ep-relsearch">'+mi("search")+'<input data-gpickq aria-label="Search" placeholder="Search '+(owner?"owners":"groups")+'" autocomplete="off"></label>':'')+
+    (opts.length>6?'<div class="ep-gpick-qrow"><label class="eg-search ep-gpick-q">'+mi("search")+'<input data-gpickq aria-label="Search" placeholder="Search '+(owner?"owners":"groups")+'" autocomplete="off"></label></div>':'')+
     '<div class="ep-relhead"><span></span><span>Name</span><span>'+(owner?"Type":"Entities")+'</span></div>'+
     '<div class="ep-rellist" role="radiogroup" aria-labelledby="gpickL">'+(none?'<div class="ep-gpick-none">No groups yet. Switch to New group to create one.</div>':opts.map(function(o){var on=o===cur,c=cnt[o];
       return '<button type="button" class="ep-relrow'+(on?" sel":"")+'" role="radio" aria-checked="'+on+'" data-gpickv="'+q(o)+'"><i class="rb" aria-hidden="true"></i><span class="n"><span>'+q(o)+'</span></span><span class="p">'+(owner?(o==="Tenant"?"Tenant":"Customer"):(c==null?"":c+" "+(c===1?(one||many2):many2)))+'</span></button>'}).join(""))+'</div>';
@@ -6381,4 +6384,14 @@ if(!S.kic)S.kic="on";
 pdAdd("kic","Label icons","Details: an icon in front of every field label, or plain labels",[["on","Icons"],["off","No icons"]]);
 function kicApply(){try{var rt=document.querySelector(".tb-root"),off=S.kic==="off";if(rt&&rt.classList.contains("ep-noki")!==off)rt.classList.toggle("ep-noki",off)}catch(e){}}
 epStep(kicApply);kicApply();
+
+/* ===== 24.12 (3): experiment — A/B "Shell": one logo, in the top bar. The bar runs across the whole window with the logo mark
+   at its left; the side menu starts under it and has no logo block of its own. */
+if(!S.shell)S.shell="side";
+pdAdd("shell","Shell","Where the logo lives: in the side menu (as on the platform) or once in a top bar that runs across the window",[["side","Logo in menu"],["top","Logo in header"]]);
+function shellApply(){try{var rt=document.querySelector(".tb-root"),on=S.shell==="top";if(!rt)return;if(rt.classList.contains("ep-shtop")!==on)rt.classList.toggle("ep-shtop",on);
+  var tb=document.querySelector("mat-toolbar.tb-main-toolbar"),has=tb&&tb.querySelector(":scope>.ep-hlogo");
+  if(on&&tb&&!has){var src=document.querySelector("mat-sidenav.tb-site-sidenav tb-logo svg");if(src){var w=document.createElement("span");w.className="ep-hlogo";w.setAttribute("aria-label","ThingsBoard");w.appendChild(src.cloneNode(true));tb.insertBefore(w,tb.firstChild)}}
+  if(!on&&has)has.remove()}catch(e){}}
+epStep(shellApply);shellApply();
 
