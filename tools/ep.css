@@ -7895,3 +7895,10 @@ html body .ep-dlg.ep-dlg-ctx .ep-dctx-more::after{left:0;transform:none;white-sp
 html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent) .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){transform:translateY(-1px)}
 html body .ep-dlg.ep-dlg-ctx .ep-dctx-more>.t{border-bottom:0;line-height:18px;text-decoration:underline dashed rgba(0,0,0,.4);text-decoration-thickness:1px;text-underline-offset:4px}
 html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent)>small{line-height:18px;position:relative;top:0}
+
+/* 24.12 (22): submenus in the row menu */
+html body .ep2-menu button.ep-hassub{position:relative;padding-right:36px!important}
+html body .ep2-menu button.ep-hassub>.ep-subchev:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute;right:8px;top:50%;margin:-9px 0 0!important;font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:rgba(0,0,0,.54)!important}
+html body .ep2-menu button.ep-hassub.ep-subopen{background:rgba(0,0,0,.06)!important}
+html body .ep-accmenu.ep-fly.ep-fly-sub{padding-top:8px}
+html body .tb-root :is(#egDrawer,#epPage) table td>code:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:12px!important;line-height:16px!important}
