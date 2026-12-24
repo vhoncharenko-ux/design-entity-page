@@ -280,7 +280,7 @@ window.WEEK = {
    "d3": "f299d80ee80077e1"
   },
   "ai-dash": {
-   "d3": "bbab8186e2ab36d4"
+   "d3": "2e13b4f399a65bb3"
   },
   "alarm-details": {
    "base": "25d310578fef1d32",
@@ -292,19 +292,19 @@ window.WEEK = {
    "base": "f6812e0df4e4ff08",
    "d1": "4891aee79ef31903",
    "d2": "27ac5c693faf5061",
-   "d3": "b37bf86a74106d6a"
+   "d3": "f55bc123b32421b1"
   },
   "attrs-card": {
    "base": "050891912cce3a62",
    "d1": "a1f9cbfe86938fd6",
    "d2": "6ebe6b3823383b4a",
-   "d3": "640cd19eaf1e55b8"
+   "d3": "53138b7496a8c521"
   },
   "check-conn": {
    "base": "52289cf4ca188815",
    "d1": "e24e5d423cc01bcf",
    "d2": "f7800f72655ea080",
-   "d3": "ad9c9b5e3dd96482"
+   "d3": "41a357220d8e2d78"
   },
   "cred-dlg": {
    "d3": "0172b2b19f3af6e1"
@@ -313,7 +313,7 @@ window.WEEK = {
    "base": "4e26dbc2f15000b8",
    "d1": "e1ee4a666651a33f",
    "d2": "8d08990e56723c25",
-   "d3": "b37bf86a74106d6a"
+   "d3": "a701e0be91b2d784"
   },
   "dev-filter": {
    "base": "f3d6ebd7ecd648ae",
@@ -331,13 +331,13 @@ window.WEEK = {
    "base": "3ebfc06771422b22",
    "d1": "a57fde03b9810e55",
    "d2": "4ff8cf9f37b55156",
-   "d3": "116fa01acb1cbdf5"
+   "d3": "2cd73e57a8d6f000"
   },
   "dev-panel": {
    "base": "5aba185faae4a5a1",
    "d1": "940da9a30eb18d61",
    "d2": "ea99c1328cd3cebd",
-   "d3": "824c2acb5dcdc0a5"
+   "d3": "a701e0be91b2d784"
   },
   "grp-add": {
    "base": "1ec40f6b33f2e1d6",
@@ -349,34 +349,34 @@ window.WEEK = {
    "base": "27ec45e4cdbb551f",
    "d1": "8133b5b35d8f4259",
    "d2": "312f2b52363a273c",
-   "d3": "e6947f97c0fb4c01"
+   "d3": "146feb3d1fb05981"
   },
   "grp-details": {
    "base": "3903c580397d8658",
    "d1": "883ffe34a24a45f2",
    "d2": "1c13dc637e763bff",
-   "d3": "927ebdfb7f34e143"
+   "d3": "81f12cf22ee9655d"
   },
   "grp-menu": {
    "base": "a31874e12e2d3a88",
    "d1": "8da596a3d31584d8",
    "d2": "b1efa1e5d7def73c",
-   "d3": "57d775b8a17c8483"
+   "d3": "4a8a5c2ed42697fb"
   },
   "gw-dlg": {
-   "d3": "c39e669c6d42ea1d"
+   "d3": "64a23eb13624e1cc"
   },
   "header-menu": {
    "base": "6f83875a61cc5202",
    "d1": "af0973a55828385f",
    "d2": "816e6b75a19eb2df",
-   "d3": "79479a2572e77e70"
+   "d3": "f9f8acfed64132ba"
   },
   "health": {
    "base": "04246c5ccb6d03e9",
    "d1": "ef8b792f2f82f3b2",
    "d2": "7d180a8d59af7cdd",
-   "d3": "b0eae39b95bc53dc"
+   "d3": "c70b1814bd2116bd"
   },
   "kv-add": {
    "d3": "24d642acd8756833"
@@ -385,13 +385,13 @@ window.WEEK = {
    "base": "2a5281d92ad0b6fb",
    "d1": "90dd709454b7bfaf",
    "d2": "ecdf275bc48bbe92",
-   "d3": "ecf37f1217d5191c"
+   "d3": "a701e0be91b2d784"
   },
   "pin-empty": {
    "base": "02a5d71e5a2f9b8e",
    "d1": "7d4fd7ac8606f198",
    "d2": "d5b8a57f3f8a2f86",
-   "d3": "07be11d2c7f7bf3d"
+   "d3": "3895b50824db6f42"
   },
   "prof-add": {
    "base": "c4327e8fe99e7465",
@@ -438,61 +438,61 @@ window.WEEK = {
    "base": "779ed43d01758bb7",
    "d1": "122bac9cd90344d2",
    "d2": "4720d51ee2884a43",
-   "d3": "4adc580e6e55dcca"
+   "d3": "a8d993eb34c956bb"
   },
   "sel-island": {
-   "d3": "c1767707c9a39488"
+   "d3": "f73e350fb3a59068"
   },
   "skeleton": {
-   "d3": "a71569bbc308beda"
+   "d3": "a9c604c2a1c18d24"
   },
   "tab-activity": {
    "base": "a621af8495b34117",
    "d1": "6fddfbddc2f192e8",
    "d2": "623157414f7f6b0d",
-   "d3": "7ee18661750eba55"
+   "d3": "16f7c3bcdcb7b31c"
   },
   "tab-alarms": {
    "base": "7b40163e6918e788",
    "d1": "36023a602cfd6e20",
    "d2": "71a3b1bffb7a0a7f",
-   "d3": "37f8fba7402efdef"
+   "d3": "22ebac5e61042ecf"
   },
   "tab-attributes": {
    "base": "1597fa1be5ceaea6",
    "d1": "74ef03cf825bfae9",
    "d2": "b4eb185b37a50061",
-   "d3": "7cfd56a2f8fca064"
+   "d3": "4730ff0914f32f54"
   },
   "tab-logic": {
    "base": "afa45043f6f04835",
    "d1": "d04053a4ecf923f3",
    "d2": "fa0e375cdfb1fdc8",
-   "d3": "9ae3c64c3baae132"
+   "d3": "48624b4c0e2be257"
   },
   "tab-relations": {
    "base": "5a99c3b931de44dc",
    "d1": "3fc00c8aff1429b7",
    "d2": "8b0fd495138fcafe",
-   "d3": "6cfb100d6460d411"
+   "d3": "5aca1e02b7a3d091"
   },
   "tab-telemetry": {
    "base": "809d5461cd817157",
    "d1": "f08c9672e0c0e490",
    "d2": "06dc4062ac75e070",
-   "d3": "93867263f5a7de06"
+   "d3": "ee05b4966e8d3838"
   },
   "telemetry": {
    "base": "f5b22285d660016e",
    "d1": "be70119920d8aa54",
    "d2": "1619e81d1f4bdf07",
-   "d3": "1c0f05b12143fa27"
+   "d3": "135712288359cccd"
   },
   "widget-add": {
    "base": "dade04ca4d3fb83e",
    "d1": "8c9b890b89f9dfc7",
    "d2": "48132672aff51f00",
-   "d3": "da61e816964fd483"
+   "d3": "dc9eeaa50ea576a9"
   },
   "widget-mode": {
    "base": "65e978fef19daf65",
@@ -588,9 +588,9 @@ window.WEEK = {
   {
    "key": "d3",
    "date": "2026-12-23",
-   "commit": "b4d3648",
-   "blob": "484a75e69957",
-   "commits": 50,
+   "commit": "5c587b2",
+   "blob": "fe9ca6688f82",
+   "commits": 54,
    "subjects": [
     "Facts strip: Owner instead of Customer; system events in green",
     "Review 23.12: alarm details (type first, status pill, entity pill link), unread dot, Organization under the tables, credentials dialog from the list, banner graphic, wizard tweaks, profile info",
@@ -641,7 +641,11 @@ window.WEEK = {
     "Change tree: Wed 23.12, tree button with the report day",
     "Illustrations: device without the core dot, green pins; soft circles and small light details white instead of beige",
     "Change tree: nodes changed on earlier days are dim blue and dim green (label, marker, branch); Wed 23.12 illustrations re-shot",
-    "Device illustration: pins in the colour of the chip"
+    "Device illustration: pins in the colour of the chip",
+    "Change tree: earlier days much duller (label, marker, branch, counts); Wed 23.12 Add new device re-shot",
+    "Change tree: only earlier days are dimmed (grey with 10% of the colour); the selected day keeps its bright labels",
+    "Change tree: everything except the selected day is drawn at 10% (earlier days in their colour, unchanged and planned too); hover or focus brings a node back",
+    "Speed: clicks no longer restyle and rebuild the whole page (tab switch about 5x faster, same look)"
    ]
   },
   {
