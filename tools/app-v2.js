@@ -3745,11 +3745,12 @@ function awDev(){var f=AW.f,lw=awIsLw(),h="";
   /* 22.12: Owner and groups is its own step after Device details */
   else if(AW.step===1)h=awSel("owner","Owner*",["Tenant"].concat(gCustList()))+awChips();
   else if(lw)h='<div class="ep-awgt">Client Security Config</div>'+awF("ep","Endpoint Client Name*")+awSel("lwmode","Security config mode",["No Security"]);
-  else{h='<div class="ep-awtrow ep-awtrow-cards"><span class="l" id="awCredL">Credentials type</span>'+awCards("cred",[["token","Access token","key","One secret string. Works with MQTT, HTTP and CoAP"],["x509","X.509","verified_user","A certificate in PEM format. MQTT and CoAP, not HTTP"],["mqtt","MQTT Basic","password","Client ID, user name and password. MQTT only"]],"awCredL")+'</div>';
-    if(f.cred==="token")h+=awF("token","Access token*",{suffix:awGenCopy("token","Generate","Copy access token")});
+  else{/* 24.12 review: the credentials step is the same block as credentials in edit mode — the type switch instead of three cards, Generate at the end of each field */
+    h='<div class="ep-awtrow ep-awcred"><span class="l" id="awCredL"><i class="ep-awlic" aria-hidden="true">'+mi("security")+'</i>Credentials type</span><span class="tb-toggle-header ep-credtg ep-cbtg" role="radiogroup" aria-labelledby="awCredL">'+[["token","Access token"],["x509","X.509"],["mqtt","MQTT Basic"]].map(function(o){var on=f.cred===o[0];return '<span class="tb-toggle'+(on?" checked":"")+'" role="radio" tabindex="0" aria-checked="'+on+'" data-awset="cred|'+o[0]+'">'+o[1]+'</span>'}).join("")+'</span></div>';
+    if(f.cred==="token")h+=awF("token","Access token*",{suffix:awIc("gen","token","autorenew","Generate Access token")});
     if(f.cred==="x509")h+=awF("pem","Certificate in PEM format*",{area:1,rows:15});
-    if(f.cred==="mqtt")h+=awF("cid","Client ID",{suffix:awGenCopy("cid","Generate Client ID","Copy Client ID")})+awF("user","User Name",{suffix:awGenCopy("user","Generate User name","Copy User Name")})+
-      awF("pass","Password",{type:AW.showPass?"text":"password",suffix:awIc("showpass","pass",AW.showPass?"visibility_off":"visibility",AW.showPass?"Hide password":"Show password")+awIc("gen","pass","autorenew","Generate Password","if-empty")})+
+    if(f.cred==="mqtt")h+=awF("cid","Client ID",{suffix:awIc("gen","cid","autorenew","Generate Client ID")})+awF("user","User Name",{suffix:awIc("gen","user","autorenew","Generate User Name")})+
+      awF("pass","Password",{type:AW.showPass?"text":"password",suffix:awIc("showpass","pass",AW.showPass?"visibility_off":"visibility",AW.showPass?"Hide password":"Show password")+awIc("gen","pass","autorenew","Generate Password")})+
       '<div class="ep-awnote'+(AW.err.mqtt?" err":"")+'"'+(AW.err.mqtt?' role="alert"':'')+'>Client ID and/or User Name are necessary</div>'}
   var L=["Device details","Owner and groups","Credentials"];
   awShell({title:"Add new device",cls:"ep-aw-dev",help:1,loading:AW.loading,top:awSteps([[L[0]],[L[1],1],[L[2],!lw]],AW.step),body:h,foot:awFoot2(L)})}
@@ -4233,7 +4234,7 @@ devTransport=function(r){var p=null;try{p=awProfOf((r&&r.p)||"default")}catch(e)
   var busy=0;
   function run(name){var r=GO[name];if(!r||busy)return;busy=1;var b=r.b||{};
     QA(".ep-dlg-bd,.ep-menu,.tb-hmenu").forEach(function(x){x.remove()});try{AW=null}catch(e){}
-    S.ent=b.ent||"device";S.screen=b.screen||"panel";S.row=b.row==null?(S.ent==="device"?3:0):b.row;S.gtab="";S.sub="";S.gtc=b.gtc==null?1:b.gtc;S.racth="rows";S.tab=0;S.edit="0";
+    S.ent=b.ent||"device";S.screen=b.screen||"panel";S.row=b.row==null?(S.ent==="device"?3:0):b.row;S.gtab="";S.sub="";S.gtc=b.gtc==null?1:b.gtc;/* 24.12: a deep link no longer sets S.racth="rows" — it switched the prototype to By sections editing (Edit in every section header) and saved it, so after any "Open in prototype" link the default inline editing was gone */S.tab=0;S.edit="0";
     if(S.ent==="device"){S.fav=S.fav||{};if(b.fav){S.fav[DEV]=b.fav;S.pinHintOff=0}else if(S.fav[DEV]&&!S.fav[DEV].t.length&&!S.fav[DEV].a.length)delete S.fav[DEV]}
     save();show();
     var tidy=function(){QA(".ep-entwin.open").forEach(function(w){w.classList.remove("open")})};tidy();   /* a deep link shows the screen itself: the floating Entity window is folded (not saved, it is back on the next plain load) */
@@ -6208,10 +6209,8 @@ function illDefs(p){return '<defs>'+
  '</defs>'}
 var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="A device sends telemetry and attributes to ThingsBoard">'+illDefs("ed")+
  /* soft shapes behind */
- '<circle cx="108" cy="98" r="76" fill="url(#edb)"/>'+
+ /* 24.12 review: the circle behind the device and the two small tilted squares are gone */
  '<rect x="338" y="8" width="96" height="168" rx="26" fill="url(#edg)" opacity=".7"/>'+
- '<rect x="20" y="20" width="34" height="34" rx="11" fill="url(#edg)" transform="rotate(-14 37 37)"/>'+
- '<rect x="246" y="140" width="26" height="26" rx="9" fill="url(#edt)" transform="rotate(12 259 153)"/>'+
  /* the flows */
  '<path d="M150 80H306M150 116H306" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
  '<circle cx="192" cy="80" r="6" fill="'+ILDK+'"/><circle cx="228" cy="80" r="6" fill="'+ILDK+'"/><circle cx="264" cy="80" r="6" fill="'+ILDK+'"/>'+
@@ -6229,8 +6228,7 @@ var ILL_DEV='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria
 function devTile(y){return '<rect x="22" y="'+y+'" width="42" height="42" rx="13" fill="#a3d9b6"/><rect x="35" y="'+(y+13)+'" width="16" height="16" rx="5" fill="'+ILDK+'"/>'}
 var ILL_GW='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Several devices send data to a gateway; the gateway passes it to ThingsBoard">'+illDefs("eg")+
  '<circle cx="228" cy="88" r="74" fill="url(#egb)"/>'+
- '<rect x="350" y="4" width="92" height="160" rx="26" fill="url(#egg)" opacity=".7"/>'+
- '<rect x="96" y="6" width="26" height="26" rx="9" fill="url(#egt)" transform="rotate(14 109 19)"/>'+
+ '<rect x="350" y="4" width="92" height="160" rx="26" fill="url(#egg)" opacity=".7"/>'+   /* 24.12 review: the small tilted square is gone */
  /* devices → gateway */
  '<path d="M64 35C128 35 124 88 182 88M64 88H182M64 141C128 141 124 88 182 88" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
  devTile(14)+devTile(67)+devTile(120)+
@@ -6303,3 +6301,73 @@ epStep(connLines);window.addEventListener("click",function(ev){if(ev.target.clos
   window.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#epNewVer [data-newver]");if(!t)return;ev.preventDefault();ev.stopPropagation();
     if(t.getAttribute("data-newver")==="reload"){var u=new URL(location.href);u.searchParams.set("v",Date.now());location.replace(u.toString());return}var b=document.getElementById("epNewVer");if(b)b.remove()},true);
   setTimeout(check,1500);document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});window.addEventListener("focus",check);setInterval(check,180000)}catch(e){}})();
+
+/* ===== 24.12 review: Device Credentials (the dialog from the list and from Manage credentials) shows the same block as credentials
+   in edit mode: the type switch next to its label, a label column and a field column, Generate at the end of every field, the note
+   about disconnecting. The dialog's own controls are moved into the new layout, so their behaviour (type switch, Save) stays. */
+function credBlk(){try{var d=document.querySelector(".ep-dlg.ep-dlg-cred");if(!d)return;var b=d.querySelector(":scope>.ep-dlg-body");if(!b||b.querySelector(":scope>.ep-cblk"))return;
+  var tg=b.querySelector(":scope>.tb-toggle-header");if(!tg)return;
+  try{if(typeof phApply==="function")phApply()}catch(e){}   /* placeholders are set from the old labels, so before those go */
+  var g=document.createElement("div");g.className="ep-cblk";
+  var l1=document.createElement("span");l1.className="ep-cblk-l ep-cblk-l1";l1.id="credBlkL";l1.innerHTML=mi("security")+"Credentials type";tg.setAttribute("role","radiogroup");tg.setAttribute("aria-labelledby","credBlkL");g.appendChild(l1);g.appendChild(tg);
+  [].forEach.call(b.querySelectorAll(":scope>label.ep-ofield"),function(f,i){var sp=f.querySelector(":scope>.l"),inp=f.querySelector("input,textarea");if(!inp)return;
+    var t=(sp?sp.textContent:"").trim(),req=/\*$/.test(t);t=t.replace(/\s*\*$/,"");var area=inp.tagName==="TEXTAREA",key=/^Access token/.test(t)?"tok":/^Client/.test(t)?"c":/^User/.test(t)?"u":/^Password/.test(t)?"p":"";
+    inp.id="credblk-"+i;if(key==="p")inp.type="password";if(req)inp.setAttribute("aria-required","true");
+    var lab=document.createElement("label");lab.className="ep-cblk-l";lab.htmlFor=inp.id;lab.textContent=t+(req?" *":"");
+    var r=document.createElement("span");r.className="ep-cblk-r"+(area?" area":"");r.appendChild(inp);
+    if(key){var x=document.createElement("button");x.type="button";x.className="ep-cblk-gen";x.setAttribute("data-cgen",key);x.title="Generate "+t;x.setAttribute("aria-label",x.title);x.innerHTML=mi("autorenew");r.appendChild(x)}
+    g.appendChild(lab);g.appendChild(r)});
+  var note=b.querySelector(":scope>.ep-dlg-hint");if(note){var n=document.createElement("span");n.className="ep-cblk-note";n.textContent=note.textContent;g.appendChild(n)}
+  var h=document.createElement("span");h.className="ep-cblk-hint";h.innerHTML=mi("info_outline")+"Changing credentials disconnects the device until it uses the new ones.";g.appendChild(h);
+  b.textContent="";b.appendChild(g)}catch(e){}}
+epStep(credBlk);
+(function(){
+  /* Generate: a new value in the field; the dialog's own input listener enables Save */
+  document.addEventListener("click",function(ev){var x=ev.target.closest&&ev.target.closest(".ep-cblk [data-cgen]");if(!x)return;ev.preventDefault();ev.stopPropagation();var i=x.parentNode.querySelector("input");if(!i)return;var k=x.getAttribute("data-cgen");
+    i.value=k==="tok"?rnd(20):k==="c"?"c-"+rnd(8).toLowerCase():k==="u"?"u-"+rnd(6).toLowerCase():rnd(12);i.dispatchEvent(new Event("input",{bubbles:true}));i.focus()},true)})();
+/* the block is built in the same breath as the dialog opens or its type is switched (no frame with the old layout) */
+var dlgOpenCB=dlgOpen;dlgOpen=function(){var r=dlgOpenCB.apply(this,arguments);credBlk();return r};
+var dlgCredCB=dlgCred;dlgCred=function(){var r=dlgCredCB.apply(this,arguments);credBlk();return r};DLGMAP["manage credentials"]=DLGMAP.credentials=dlgCred;
+
+/* ===== 24.12 review: table toolbars in a narrow panel. Buttons with text (New widget, New AI dashboard, Alarm filter, time window)
+   become icon buttons when the row does not fit; their text stays as the tooltip. If icons alone still do not fit, the search gives
+   way. Measured once per toolbar content and width (and when the panel is resized). */
+function tdHeadFit(){try{$$("#egDrawer .eg-tdframe>.eg-tdhead, #epPage .eg-tdframe>.eg-tdhead").forEach(function(h){if(!h.offsetParent||h.querySelector(":scope>.ep-tdselbar"))return;
+    var w=h.clientWidth,k=w+"|"+h.children.length+"|"+h.textContent.length;if(h.__fitK===k)return;
+    h.classList.remove("ep-tdh-ico","ep-tdh-tight");
+    var bs=[].filter.call(h.querySelectorAll(":scope>button:not(.ep-ib):not(.mdc-icon-button),:scope>a.mdc-button"),function(b){var ok=!!b.querySelector(":scope>.mat-icon");if(ok&&!b.classList.contains("ep-tdhb"))b.classList.add("ep-tdhb");return ok});
+    if(h.scrollWidth>h.clientWidth+1){h.classList.add("ep-tdh-ico");
+      bs.forEach(function(b){var t=b.textContent.replace(b.querySelector(".mat-icon").textContent,"").trim();if(t&&!b.title){b.title=t;b.setAttribute("aria-label",t);b.setAttribute("data-tdht","1")}});
+      if(h.scrollWidth>h.clientWidth+1)h.classList.add("ep-tdh-tight")}
+    else [].forEach.call(h.querySelectorAll(":scope>[data-tdht]"),function(b){b.removeAttribute("title");b.removeAttribute("aria-label");b.removeAttribute("data-tdht")});
+    h.__fitK=h.clientWidth+"|"+h.children.length+"|"+h.textContent.length})}catch(e){}}
+epStep(tdHeadFit);
+(function(){try{var t=0,ro=new ResizeObserver(function(){clearTimeout(t);t=setTimeout(tdHeadFit,60)});["egDrawer","epPage"].forEach(function(id){var e=document.getElementById(id);if(e)ro.observe(e)})}catch(e){}})();
+
+/* ===== 24.12 review: Add to group / Move to group / Change owner. The entity stands in a grey band under the title, named
+   "Selected entity" (a white card on grey, closed by a divider); the target is picked in a full-width table with radio buttons
+   instead of a dropdown — the same rows as in Add parent. The hidden select keeps the value. */
+function gtgBlk(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(!d)return;var b=d.querySelector(":scope>.ep-dlg-body");if(!b)return;
+  var h=b.querySelector(":scope>.ep-dlg-hint");if(h&&!h.classList.contains("ep-selband")){h.classList.add("ep-selband");var many=!h.querySelector(".ep-entcard");
+    h.insertAdjacentHTML("afterbegin",'<span class="ep-selband-t">'+(many?"Selected entities":"Selected entity")+'</span>');
+    if(many){var tx=[].filter.call(h.childNodes,function(n){return n.nodeType===3&&/\S/.test(n.nodeValue)})[0];if(tx){var c=document.createElement("div");c.className="ep-entcard ep-entcard-n";c.innerHTML='<span class="ic">'+mi("checklist")+'</span><span class="tx"><b></b></span>';c.querySelector("b").textContent=tx.nodeValue.trim();h.replaceChild(c,tx)}}}
+  var f=b.querySelector(":scope>label.ep-ofield.ep-gsel");if(!f)return;var sel=f.querySelector("select");if(!sel)return;
+  var lab=(f.querySelector(".l")||{}).textContent||"",owner=/owner/i.test(lab),cnt={};try{if(!owner)gList(OWN()).forEach(function(g){cnt[g[0]]=g[1]})}catch(e){}
+  var one=E().name?String(E().name).toLowerCase():"",many2=E().title.toLowerCase(),opts=[].map.call(sel.options,function(o){return o.textContent}),cur=sel.value,none=opts.length===1&&opts[0]==="No groups";
+  var w=document.createElement("div");w.className="ep-gsel ep-gpick";
+  w.innerHTML='<div class="ep-gpick-t" id="gpickL">'+q(lab.replace(/\s*\*$/,""))+(/\*$/.test(lab)?'<b class="eph-req" aria-hidden="true">*</b>':'')+'</div>'+
+    (opts.length>6?'<label class="ep-relsearch">'+mi("search")+'<input data-gpickq aria-label="Search" placeholder="Search '+(owner?"owners":"groups")+'" autocomplete="off"></label>':'')+
+    '<div class="ep-relhead"><span></span><span>Name</span><span>'+(owner?"Type":"Entities")+'</span></div>'+
+    '<div class="ep-rellist" role="radiogroup" aria-labelledby="gpickL">'+(none?'<div class="ep-gpick-none">No groups yet. Switch to New group to create one.</div>':opts.map(function(o){var on=o===cur,c=cnt[o];
+      return '<button type="button" class="ep-relrow'+(on?" sel":"")+'" role="radio" aria-checked="'+on+'" data-gpickv="'+q(o)+'"><i class="rb" aria-hidden="true"></i><span class="n"><span>'+q(o)+'</span></span><span class="p">'+(owner?(o==="Tenant"?"Tenant":"Customer"):(c==null?"":c+" "+(c===1?(one||many2):many2)))+'</span></button>'}).join(""))+'</div>';
+  sel.hidden=true;sel.setAttribute("aria-hidden","true");w.appendChild(sel);f.parentNode.replaceChild(w,f)}catch(e){}}
+epStep(gtgBlk);
+var dlgOpenGT=dlgOpen;dlgOpen=function(){var r=dlgOpenGT.apply(this,arguments);gtgBlk();return r};
+document.addEventListener("click",function(ev){var r=ev.target.closest&&ev.target.closest(".ep-gpick [data-gpickv]");if(!r)return;ev.preventDefault();var w=r.closest(".ep-gpick"),sel=w.querySelector("select");
+  [].forEach.call(w.querySelectorAll(".ep-relrow"),function(x){var on=x===r;x.classList.toggle("sel",on);x.setAttribute("aria-checked",on)});if(sel)sel.value=r.getAttribute("data-gpickv")},true);
+document.addEventListener("input",function(ev){var i=ev.target.closest&&ev.target.closest("[data-gpickq]");if(!i)return;var v=i.value.trim().toLowerCase();[].forEach.call(i.closest(".ep-gpick").querySelectorAll(".ep-relrow"),function(x){x.hidden=!!v&&x.getAttribute("data-gpickv").toLowerCase().indexOf(v)<0})},true);
+/* Existing group / New group: going back to Existing brings the table back (the switch used to leave the "New group name" field) */
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest('.ep-dlg-gtg [data-dlgset^="gtgn|"]');if(!t)return;setTimeout(function(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gtg");if(!d||!GD.tg)return;
+    if(!GD.tg.neu&&!d.querySelector(".ep-gsel")){var f=d.querySelector(".ep-dlg-body>label.ep-ofield");if(f)f.outerHTML=gSelectHtml("Target "+gEntName()+" group*",(function(g){return g.length?g:["No groups"]})(gList(OWN()).map(function(g){return g[0]}).filter(function(g){return g!==S.grp})),"")}
+    gtgBlk()}catch(e){}},0)},true);
+
