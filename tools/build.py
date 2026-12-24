@@ -208,12 +208,30 @@ EPCSS = open(os.path.join(HERE, 'ep.css'), encoding='utf8').read()
 # AI assistant panel styles, shared with the Edge management prototype (the platform side panel ported from ui-ngx)
 EPCSS = open(os.path.join(HERE, 'aip.css'), encoding='utf8').read() + '\n' + EPCSS
 
-html = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>Entity page prototype (baseline)</title>' + ''.join(head_links) + '\n' + '\n'.join(styles) +
-        '\n<style id="ep-app">\n' + EPCSS + '</style>\n</head>\n<body>\n' + root_open + '\n' + shell_open + '\n' + SIDENAV + '\n' + MAIN +
+# 24.12: while the page is being built it used to show its half-built states for a second or two (the empty "Devices" shell while
+# the script downloads, then the list without the side menu, then the rest). Now the page stays covered until everything is built
+# and settled, and shows the platform's own loading mark meanwhile: three bouncing dots, as in ui-ngx/src/index.html
+# (#tb-loading-spinner: 136x30, dots 30px, rgb(43,160,199), 1.4s). The cover is lifted by the last script; if that script
+# never arrives, a timer lifts it after 15 s so the page is never stuck behind the dots.
+BOOT_HEAD = ('<style id="ep-boot">html.ep-boot body>*:not(#epBoot){opacity:0!important;pointer-events:none!important}'
+             '#epBoot{position:fixed;top:0;right:0;bottom:0;left:0;margin:auto;width:136px;height:30px;text-align:center;z-index:2147483000}'
+             'html:not(.ep-boot) #epBoot{display:none}'
+             '#epBoot>div{display:inline-block;width:30px;height:30px;margin-right:10px;border-radius:100%;background-color:rgb(43,160,199);animation:epBootB 1.4s infinite ease-in-out both}'
+             '#epBoot>div:nth-child(1){animation-delay:-.32s}#epBoot>div:nth-child(2){animation-delay:-.16s}'
+             '@keyframes epBootB{0%,80%,100%{transform:scale(0)}40%{transform:scale(1)}}</style>'
+             '<script>window.__epBootT=setTimeout(function(){document.documentElement.classList.remove("ep-boot")},15000)</script>')
+BOOT_BODY = '<div id="epBoot" aria-label="Loading"><div></div><div></div><div></div></div>'
+BOOT_END = ('<script id="ep-boot-end">(function(){var d=document.documentElement,n=-1,same=0,t0=Date.now();'
+            'function lift(){clearTimeout(window.__epBootT);d.classList.remove("ep-boot");window.__epBootAt=Date.now()}'
+            '/* lifted when no settle pass has run for two frames in a row (or after 2 s at most) */'
+            'function tick(){var c=window.__epN||0;if(c===n)same++;else{same=0;n=c}if(same>=2||Date.now()-t0>2000)lift();else requestAnimationFrame(tick)}'
+            'requestAnimationFrame(tick)})();</script>')
+html = ('<!DOCTYPE html>\n<html lang="en" class="ep-boot"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Entity page prototype (baseline)</title>' + BOOT_HEAD + ''.join(head_links) + '\n' + '\n'.join(styles) +
+        '\n<style id="ep-app">\n' + EPCSS + '</style>\n</head>\n<body>\n' + BOOT_BODY + '\n' + root_open + '\n' + shell_open + '\n' + SIDENAV + '\n' + MAIN +
         '\n</div>\n</div>\n' + DOCK + '\n' + OVERLAYS +
         '\n<script>\n' + APP + '\n</script>\n<script>\n' + V5 + '\n</script>\n<script>\n' + NAV + '\n</script>\n<script id="pd-fx30-js">' + CHECKBOXES +
-        '</script>\n<script>\n' + STICKY + '\n</script>\n</body></html>\n')
+        '</script>\n<script>\n' + STICKY + '\n</script>\n' + BOOT_END + '\n</body></html>\n')
 # 21.12: the AI section of the platform uses Material Icons Round (fontSet="material-icons-round"); the prototype follows it.
 # The font is embedded (tools/kit/material-icons-round.woff2, Apache 2.0), so the icons do not depend on a network request.
 import base64 as _b64
