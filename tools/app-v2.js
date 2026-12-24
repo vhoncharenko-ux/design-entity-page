@@ -6872,6 +6872,12 @@ function illAnim(svg,paths,col){try{if(window.matchMedia&&matchMedia("(prefers-r
 }catch(e){}})();
 /* entity header as a top bar: "Generate dashboard with AI" sits with the header actions */
 function hbarAi(){try{var on=S.hbar==="bar",acts=document.querySelector("#egDrawer header.epd-head>.epd-acts"),b=acts&&acts.querySelector(":scope>.ep-hb-ai");if(!acts)return;if(!on||S.ent!=="device"){if(b)b.remove();return}
-    if(!b)acts.insertAdjacentHTML("afterbegin",'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib ep-hb-ai" title="Generate dashboard with AI" aria-label="Generate dashboard with AI">'+mi("auto_awesome")+'</button>')}catch(e){}}
+    if(!b)acts.insertAdjacentHTML("afterbegin",'<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib ep-hb-ai" title="Generate dashboard with AI" aria-label="Generate dashboard with AI">'+mi("auto_awesome")+'<span class="t">AI dashboard</span></button>')}catch(e){}}
 epStep(hbarAi);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#egDrawer .ep-hb-ai");if(!b)return;ev.preventDefault();ev.stopPropagation();try{var r=rec();if(r)dlgAi(r)}catch(e){}},true);
+
+/* ===== 24.12 (37): A/B "Row labels" — field names in Details grey (current) or black, 14px medium */
+pdAdd("klbl","Row labels","Details: field names in grey 13px, or black 14px medium",[["cur","Grey"],["strong","Black 500"]]);
+function klblApply(){try{var rt=document.querySelector(".tb-root"),on=S.klbl==="strong";if(rt&&rt.classList.contains("ep-kstrong")!==on)rt.classList.toggle("ep-kstrong",on)}catch(e){}}
+epStep(klblApply);klblApply();
+
