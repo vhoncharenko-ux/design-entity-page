@@ -6419,3 +6419,91 @@ function alfIcon(){try{$$("#egDrawer .eg-tdframe>.eg-tdhead, #epPage .eg-tdframe
     var s=h.querySelector(":scope>.eg-tdsearch");if(s&&s.nextElementSibling!==b)s.insertAdjacentElement("afterend",b)})}catch(e){}}
 (function(){var i=EPS.indexOf(tdHeadFit);if(i>=0)EPS.splice(i,0,alfIcon);else epStep(alfIcon)})();
 
+/* ===== 24.12 (5): a mini avatar wherever an assignee is shown — a circle with initials, as in the platform's user lists
+   (alarm tables, Alarm details: the Assignee field and the activity chips, Alarm filter). No assignee: a grey person mark. */
+var AV_PAL=["#7b6fc4","#b8727a","#5c8fbf","#4f9c7a","#c08a4a","#8a7fb0","#5aa0a8","#b06f9c"];
+function avH(name){var n=String(name||"").trim(),none=!n||/^(Unassigned|All|Assigned to me)$/i.test(n);if(none)return '<span class="ep-av none" aria-hidden="true">'+mi("person")+'</span>';
+  var w=n.split(/\s+/),ini=(w[0].charAt(0)+(w.length>1?w[w.length-1].charAt(0):"")).toUpperCase(),h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%9973;
+  return '<span class="ep-av" aria-hidden="true" style="background:'+AV_PAL[h%AV_PAL.length]+'">'+q(ini)+'</span>'}
+function avSet(host,name,before){var cur=host.querySelector(":scope>.ep-av"),k=String(name||"");if(cur&&host.getAttribute("data-avk")===k)return;if(cur)cur.remove();host.setAttribute("data-avk",k);
+  var t=document.createElement("template");t.innerHTML=avH(name);host.insertBefore(t.content.firstChild,before||host.firstChild)}
+function avName(h){var t="";[].forEach.call(h.childNodes,function(n){if(n.nodeType===1&&n.classList.contains("ep-av"))return;t+=n.textContent});return t.trim()}
+function asgAvatars(){try{
+  $$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table").forEach(function(t){var ths=t.querySelectorAll("thead th"),ix=-1;for(var i=0;i<ths.length;i++)if(ths[i].textContent.trim()==="Assignee"){ix=i;break}if(ix<0)return;
+    [].forEach.call(t.querySelectorAll("tbody tr"),function(tr){var td=tr.children[ix];if(!td)return;var name=avName(td);if(!td.classList.contains("ep-avtd"))td.classList.add("ep-avtd");avSet(td,name)})});
+  $$(".ep-dlg .ep-ald-sel, .ep-dlg select[data-almas]").forEach(function(sel){var w=sel.parentNode;if(!w.classList.contains("ep-avsel"))w.classList.add("ep-avsel");avSet(w,sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].textContent:"",sel)});
+  $$(".ep-dlg .ep-alc-chip").forEach(function(c){var n=avName(c);if(!n||/^(Active|Cleared|Acknowledged|Unacknowledged|Critical|Major|Minor|Warning|Indeterminate)$/.test(n))return;if(!c.classList.contains("ep-avchip"))c.classList.add("ep-avchip");avSet(c,n)})}catch(e){}}
+epStep(asgAvatars);
+document.addEventListener("change",function(ev){if(ev.target.matches&&ev.target.matches(".ep-dlg .ep-ald-sel, .ep-dlg select[data-almas]"))setTimeout(asgAvatars,0)},true);
+
+/* ===== 24.12 (5): key tables in a narrow panel — row actions fold into the row's menu; the menu gets Pin / Unpin */
+var menuItemsPin=menuItems;menuItems=function(k){var r=menuItemsPin(k);try{if(k==="tblRow"&&window.__tblRow&&window.__tblRow.row){var st=window.__tblRow.row.querySelector(".eph-star");if(st)r=[{t:st.classList.contains("on")?"Unpin from Overview":"Pin to Overview",ic:"push_pin"}].concat(r)}}catch(e){}return r};
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".ep2-menu button[data-mi]");if(!b)return;var lab=(b.querySelector(".mat-mdc-menu-item-text")||b).textContent.trim();if(!/(Pin to|Unpin from) Overview$/.test(lab))return;
+  var row=window.__tblRow&&window.__tblRow.row,st=row&&row.querySelector(".eph-star");if(!st)return;ev.stopPropagation();ev.preventDefault();try{closeMenu()}catch(e){}st.click()},true);
+
+/* ===== 24.12 (5): group access. On the platform a group can be public AND shared at once (checked on thingsboard.cloud): access is
+   a list of entries, the public one among them. So Share is one dialog: General access (Private / Public) and "Shared with" —
+   customers with their users and permission. The list toolbar has two icon buttons instead of the ⋮ menu: Share and Settings.
+   Groups carry marks for public and shared, also on the collapsed rail. */
+function gShl(o,g){S.gshl=S.gshl||{};var k=gKey(o,g);if(!S.gshl[k]){var old=(S.gshare||{})[k],l=[];if(old){var p=String(old).split(" · ");l.push({c:p[0],u:p.length>2?p[1]:"All users",p:p[p.length-1]||"Read"})}S.gshl[k]=l}return S.gshl[k]}
+function gShlSave(o,g){var l=gShl(o,g);S.gshare=S.gshare||{};var k=gKey(o,g);if(l.length)S.gshare[k]=l.map(function(x){return x.c}).join(", ")+" · "+l[0].p;else delete S.gshare[k];save()}
+function gAccDlg(){var d=GD.acc;if(!d)return;var o=d.o,g=d.g,pub=!!gPub(o,g),l=gShl(o,g),cl=gCustList().filter(function(c){return !l.some(function(x){return x.c===c})}),cnt=0;try{gList(o).forEach(function(x){if(x[0]===g)cnt=x[1]})}catch(e){}
+  var opt=function(k,ic,t,sub,on){return '<button type="button" class="ep-relrow'+(on?" sel":"")+'" role="radio" aria-checked="'+on+'" data-gacc="'+k+'"><i class="rb" aria-hidden="true"></i><span class="n">'+mi(ic)+'<span>'+t+'</span></span><span class="p">'+sub+'</span></button>'};
+  var sel=function(attr,opts,cur){return '<select class="epd-in" '+attr+'>'+opts.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+q(x)+'</option>'}).join("")+'</select>'};
+  var rows=l.length?l.map(function(x,i){return '<div class="ep-gacc-row"><span class="ic">'+mi("supervisor_account")+'</span><span class="tx"><b>'+q(x.c)+'</b><small>'+q(x.u||"All users")+'</small></span>'+sel('data-gaccp="'+i+'" aria-label="Permission"',["Read","Write"],x.p)+'<button type="button" class="ep-gacc-del ep-ib" data-gaccdel="'+i+'" title="Stop sharing with '+q(x.c)+'" aria-label="Stop sharing with '+q(x.c)+'">'+mi("close")+'</button></div>'}).join(""):'<div class="ep-gacc-none">Not shared with any customer.</div>';
+  var add=d.add?'<div class="ep-gacc-add"><label><span>Customer</span>'+sel('data-gaccf="c"',cl.length?cl:["No customers left"],d.c||cl[0])+'</label><label><span>Users</span>'+sel('data-gaccf="u"',["All users"].concat(GUG),d.u||"All users")+'</label><label><span>Permission</span>'+sel('data-gaccf="p"',["Read","Write"],d.p||"Read")+'</label><span class="acts"><button type="button" class="mdc-button ep-dlg-txt" data-gacc="addno"><span class="mdc-button__label">Cancel</span></button><button type="button" class="mdc-button mdc-button--unelevated ep-dlg-pri" data-gacc="addgo"'+(cl.length?'':' disabled')+'><span class="mdc-button__label">Share</span></button></span></div>':'';
+  var body='<div class="ep-gacc-band"><span class="t">Entity group</span><span class="e"><span class="ep-ald-ent">'+mi(g?"folder_open":"account_tree")+'<span class="t">'+q(gTitle(o,g))+'</span></span><small>'+(o?q(o)+' · ':'')+(g?cnt:E().rows.length)+' '+E().title.toLowerCase()+'</small></span></div>'+
+    '<div class="ep-gacc-h">General access</div><div class="ep-gacc-opts" role="radiogroup" aria-label="General access">'+opt("prv","lock","Private","Only the tenant and the customers below",!pub)+opt("pub","public","Public","Anyone with a public link, without signing in",pub)+'</div>'+
+    '<div class="ep-gacc-h">Shared with'+(d.add?'':'<span class="flex-1"></span><button type="button" class="ep-gpick-new" data-gacc="add">'+mi("add")+'Add customer</button>')+'</div>'+add+'<div class="ep-gacc-list">'+rows+'</div>';
+  dlgOpen("Share entity group",body,'<span class="flex-1"></span>'+dlgBtn("Done","close",1),"ep-dlg-gacc")}
+dlgGShare=function(o,g){GD.acc={o:o,g:g};gAccDlg()};
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".ep-dlg-gacc [data-gacc],.ep-dlg-gacc [data-gaccdel]");if(!t||!GD.acc)return;ev.preventDefault();ev.stopPropagation();var d=GD.acc,o=d.o,g=d.g,l=gShl(o,g);
+  if(t.hasAttribute("data-gaccdel")){l.splice(+t.getAttribute("data-gaccdel"),1);gShlSave(o,g);gAccDlg();show();return}
+  var k=t.getAttribute("data-gacc");if(k==="pub"||k==="prv"){var mk=k==="pub";if(!!gPub(o,g)!==mk){gSet("gpub",o,g,mk?1:0);dlgToast(mk?"Entity group is public":"Entity group is private")}gAccDlg();show();return}
+  if(k==="add"){d.add=1;gAccDlg();return}if(k==="addno"){d.add=0;gAccDlg();return}
+  if(k==="addgo"){var f=function(n){var e=document.querySelector('.ep-dlg-gacc [data-gaccf="'+n+'"]');return e?e.value:""};var c=f("c");if(!c||/^No customers/.test(c))return;l.push({c:c,u:f("u")||"All users",p:f("p")||"Read"});d.add=0;gShlSave(o,g);gAccDlg();show();dlgToast("Shared with "+c)}},true);
+document.addEventListener("change",function(ev){var t=ev.target;if(!t.matches||!GD.acc)return;if(t.matches(".ep-dlg-gacc [data-gaccp]")){var l=gShl(GD.acc.o,GD.acc.g),x=l[+t.getAttribute("data-gaccp")];if(x){x.p=t.value;gShlSave(GD.acc.o,GD.acc.g)}}
+  if(t.matches(".ep-dlg-gacc [data-gaccf]"))GD.acc[t.getAttribute("data-gaccf")]=t.value},true);
+/* list toolbar: Share and Settings icon buttons instead of the ⋮ menu */
+function gtbSplit(){try{$$('[data-gtb="more"]').forEach(function(b){if(b.closest(".ep-gtbm"))return;var mk=function(ic,t,k){var x=b.cloneNode(true);x.setAttribute("data-gtb",k);x.title=t;x.setAttribute("aria-label",t);var m=x.querySelector(".mat-icon");if(m)m.textContent=ic;return x};
+    b.parentNode.insertBefore(mk("share","Share entity group","share"),b);b.parentNode.insertBefore(mk("settings","Entity group settings","det"),b);b.remove()})}catch(e){}}
+epStep(gtbSplit);
+/* marks: public and shared, on the tree and on the collapsed rail */
+function gMarks(){try{var mkH=function(o,g){var pub=!!gPub(o,g),sh=(S.gshare||{})[gKey(o,g)];return (pub?'<i class="pub" title="Public: anyone with a public link">'+mi("public")+'</i>':'')+(sh?'<i class="shr" title="Shared with '+q(String(sh).split(" · ")[0])+'">'+mi("supervisor_account")+'</i>':'')};
+  var put=function(host,after,o,g){var h=mkH(o,g),cur=host.querySelector(":scope>.ep-gmk");if(!h){if(cur)cur.remove();return}if(cur&&cur.__h===h)return;if(!cur){cur=document.createElement("span");cur.className="ep-gmk";if(after&&after.nextSibling)host.insertBefore(cur,after.nextSibling);else host.appendChild(cur)}cur.__h=h;cur.innerHTML=h};
+  $$("#epGrpNav .ep-gitem").forEach(function(a){put(a,a.querySelector(":scope>.t"),a.getAttribute("data-own")||"",a.getAttribute("data-grp")||"")});
+  var cur=document.querySelector("#epGrpNav .ep-gtccur");if(cur)put(cur,cur.querySelector(":scope>span:not(.ep-gmk)"),OWN(),S.grp||"")}catch(e){}}
+epStep(gMarks);
+
+/* ===== 24.12 (5): filter for the key tables (Latest telemetry, Attributes) — an icon button after the search. Filters by value
+   type, by the key (contains / does not contain / starts with / ends with / equals) and by the value's content. Not on the
+   platform today (it has only the search) — a proposal. */
+var KF_OPS=["contains","does not contain","starts with","ends with","equals"];
+function kfState(kind){S.kflt=S.kflt||{};return S.kflt[kind]=S.kflt[kind]||{types:[],ko:"contains",kv:"",vo:"contains",vv:""}}
+function kfActive(f){return !!(f.types.length||f.kv||f.vv)}
+function kfMatch(op,text,q){text=String(text).toLowerCase();q=String(q).toLowerCase();if(!q)return true;return op==="contains"?text.indexOf(q)>=0:op==="does not contain"?text.indexOf(q)<0:op==="starts with"?text.indexOf(q)===0:op==="ends with"?text.slice(-q.length)===q:text===q}
+function kfFrames(){return $$("#egDrawer .eg-tdframe, #epPage .eg-tdframe").filter(function(fr){return !fr.classList.contains("eph-ovtf")&&!!fr.querySelector('tbody [data-menu="tblRow"]')})}
+function kfKind(fr){var b=fr.querySelector('tbody [data-menu="tblRow"]');return b&&b.getAttribute("data-kind")==="a"?"a":"t"}
+function kfApply(){try{kfFrames().forEach(function(fr){var kind=kfKind(fr),f=kfState(kind),act=kfActive(f),h=fr.querySelector(":scope>.eg-tdhead");
+    if(h&&!h.querySelector(":scope>.ep-tdselbar")){var b=h.querySelector(":scope>.ep-kfbtn");if(!b){b=document.createElement("button");b.type="button";b.className="ep-kfbtn ep-alfi ep-ib ep-ib-md";b.innerHTML=mi("filter_list");var s=h.querySelector(":scope>.eg-tdsearch");if(s)s.insertAdjacentElement("afterend",b);else h.insertBefore(b,h.firstChild)}
+      var tt=act?"Filter: "+[f.types.join(", "),f.kv?"key "+f.ko+" “"+f.kv+"”":"",f.vv?"value "+f.vo+" “"+f.vv+"”":""].filter(Boolean).join("; "):"Filter";if(b.title!==tt){b.title=tt;b.setAttribute("aria-label",tt)}if(b.classList.contains("on")!==act)b.classList.toggle("on",act);b.setAttribute("data-kf",kind)}
+    [].forEach.call(fr.querySelectorAll("tbody tr"),function(tr){var kc=tr.querySelector(".ep-kc")||tr.cells[1],key=kc?kc.textContent.trim():"",ty=kc&&kc.getAttribute?(kc.getAttribute("title")||""):"",val=tr.cells[2]?tr.cells[2].textContent.trim():"";
+      var ok=!act||((!f.types.length||f.types.indexOf(ty)>=0)&&kfMatch(f.ko,key,f.kv)&&kfMatch(f.vo,val,f.vv));if(tr.classList.contains("ep-kfhide")===ok)tr.classList.toggle("ep-kfhide",!ok)})})}catch(e){}}
+(function(){var i=EPS.indexOf(tdHeadFit);if(i>=0)EPS.splice(i,0,kfApply);else epStep(kfApply)})();
+function kfDlg(kind,btn){var f=kfState(kind),d=GD.kf=GD.kf||{kind:kind,types:f.types.slice(),ko:f.ko,kv:f.kv,vo:f.vo,vv:f.vv};
+  var types=[];kfFrames().forEach(function(fr){if(kfKind(fr)!==kind)return;[].forEach.call(fr.querySelectorAll("tbody .ep-kc[title]"),function(k){var t=k.getAttribute("title");if(t&&types.indexOf(t)<0)types.push(t)})});if(!types.length)types=["String","Integer","Double","Boolean","JSON"];
+  var sel=function(a,cur){return '<select class="epd-in" data-kff="'+a+'">'+KF_OPS.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+o+'</option>'}).join("")+'</select>'};
+  var row=function(k,v){return '<div class="ep-gfr ep-alfr"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'};
+  var body='<div class="ep-gform ep-almf ep-kff">'+row("Value type",'<div class="ep-alfl" role="group" aria-label="Value type">'+types.map(function(t){var on=d.types.indexOf(t)>=0;return '<button type="button" class="ep-alfc'+(on?" on":"")+'" aria-pressed="'+on+'" data-kft="'+q(t)+'">'+q(t)+'</button>'}).join("")+'</div><div class="ep-alfh">'+(d.types.length?"":"Any type")+'</div>')+
+    row("Key",'<div class="ep-kfpair">'+sel("ko",d.ko)+'<input class="epd-in" data-kff="kv" value="'+q(d.kv)+'" placeholder="e.g. temp" autocomplete="off"></div>')+
+    row("Value",'<div class="ep-kfpair">'+sel("vo",d.vo)+'<input class="epd-in" data-kff="vv" value="'+q(d.vv)+'" placeholder="e.g. 23" autocomplete="off"></div>')+'</div>';
+  dlgOpen(kind==="a"?"Attributes filter":"Telemetry filter",body,dlgBtn("Reset","kfreset")+'<span class="flex-1"></span>'+dlgBtn("Cancel","close")+dlgBtn("Update","kfgo",1),"ep-dlg-gadd ep-dlg-gform ep-dlg-alf ep-dlg-kf");
+  try{var dl=document.querySelector(".ep-dlg.ep-dlg-kf");dl.parentElement.classList.add("ep-dlg-bd-pop");var b=btn||document.querySelector('.ep-kfbtn[data-kf="'+kind+'"]'),r=b?b.getBoundingClientRect():{bottom:120,left:innerWidth-500},W=Math.min(460,innerWidth-32),top=Math.round(r.bottom+6),left=Math.round(Math.max(16,Math.min(r.left,innerWidth-W-16)));
+    dl.style.cssText+=";position:fixed!important;margin:0!important;width:"+W+"px!important;left:"+left+"px!important;top:"+top+"px!important;max-height:"+Math.max(240,innerHeight-top-16)+"px!important"}catch(e){}}
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;var b=t.closest(".ep-kfbtn");if(b){ev.preventDefault();ev.stopPropagation();GD.kf=null;kfDlg(b.getAttribute("data-kf")||"t",b);return}
+  if(!GD.kf||!t.closest(".ep-dlg-kf"))return;var d=GD.kf,keep=function(){[].forEach.call(document.querySelectorAll(".ep-dlg-kf [data-kff]"),function(x){d[x.getAttribute("data-kff")]=x.value})},x;
+  if((x=t.closest("[data-kft]"))){ev.preventDefault();ev.stopPropagation();keep();var ty=x.getAttribute("data-kft"),i=d.types.indexOf(ty);if(i>=0)d.types.splice(i,1);else d.types.push(ty);kfDlg(d.kind);return}
+  if((x=t.closest('[data-dlg="kfreset"]'))){ev.preventDefault();ev.stopPropagation();d.types=[];d.kv="";d.vv="";d.ko="contains";d.vo="contains";kfDlg(d.kind);return}
+  if((x=t.closest('[data-dlg="kfgo"]'))){ev.preventDefault();ev.stopPropagation();keep();var f=kfState(d.kind);f.types=d.types.slice();f.ko=d.ko;f.kv=d.kv.trim();f.vo=d.vo;f.vv=d.vv.trim();save();GD.kf=null;dlgClose();kfApply()}},true);
+window.addEventListener("mousedown",function(ev){var t=ev.target;if(t&&t.classList&&t.classList.contains("ep-dlg-bd-pop")&&GD.kf){ev.preventDefault();ev.stopPropagation();GD.kf=null;dlgClose()}},true);
+
