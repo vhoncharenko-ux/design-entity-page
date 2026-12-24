@@ -6884,7 +6884,7 @@ epStep(klblApply);klblApply();
 /* ===== 24.12 (38) ===== */
 /* the group picture: nothing is "sent" into a group — the entities simply are in it. A folder with device tiles that settle in
    one by one, and the arrow to the customer it is shared with. */
-ILL_GRP=(function(){var red=false;try{red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+var ILL_GRP38=(function(){var red=false;try{red=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
   var tile=function(x,y,i){var an=red?"":'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;'+(0.06+i*0.07).toFixed(2)+';'+(0.14+i*0.07).toFixed(2)+';0.94;1" dur="6s" repeatCount="indefinite"/>';
     return '<g>'+an+'<rect x="'+x+'" y="'+y+'" width="34" height="34" rx="11" fill="#a3d9b6"/><rect x="'+(x+11)+'" y="'+(y+11)+'" width="12" height="12" rx="4" fill="'+ILDK+'"/></g>'};
   return '<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Devices are in a group; the group is shared with a customer">'+illDefs("er")+
@@ -6897,7 +6897,7 @@ if(!S.def2412d){S.qcf="rows";S.def2412d=1;try{save()}catch(e){}}
 /* a choice between a few named options is a radio list with a line of explanation under each name — everywhere credentials or a
    protocol are chosen (Device Credentials, the credentials row in Details, Check connectivity) */
 var TGR_DESC={"Access token":"A unique key the device sends with every message. The simplest way to connect.","X.509":"The device proves who it is with a certificate. Works over a TLS connection.","MQTT Basic":"Client ID, user name and password. For devices that connect over MQTT.","MQTT":"Plain connection, port 1883.","MQTTs":"Encrypted with TLS, port 8883."};
-function tgrApply(){try{$$(".ep-dlg .tb-toggle-header.ep-credtg, #egDrawer .tb-toggle-header.ep-credtg, #epPage .tb-toggle-header.ep-credtg").forEach(function(h){if(h.closest(".ep-nwlay,.ep-qc-cred"))return;var ts=[].filter.call(h.children,function(c){return c.classList.contains("tb-toggle")});if(!ts.length||!ts.every(function(c){return TGR_DESC[(c.__lab||c.textContent).trim()]!=null}))return;
+function tgrApply(){try{$$(".ep-dlg .tb-toggle-header.ep-credtg, #egDrawer .tb-toggle-header.ep-credtg, #epPage .tb-toggle-header.ep-credtg").forEach(function(h){if(h.closest(".ep-nwlay,.ep-qc-cred,.ep-dlg-conn"))return;var ts=[].filter.call(h.children,function(c){return c.classList.contains("tb-toggle")});if(!ts.length||!ts.every(function(c){return TGR_DESC[(c.__lab||c.textContent).trim()]!=null}))return;
     if(!h.classList.contains("ep-tgr"))h.classList.add("ep-tgr");ts.forEach(function(c){if(c.querySelector(":scope>.rb"))return;var lab=c.textContent.trim();c.__lab=lab;c.innerHTML='<i class="rb" aria-hidden="true"></i><span class="tx"><b>'+q(lab)+'</b><small>'+q(TGR_DESC[lab])+'</small></span>';c.setAttribute("role","radio")})})}catch(e){}}
 epStep(tgrApply);var dlgOpenTG=dlgOpen;dlgOpen=function(){var r=dlgOpenTG.apply(this,arguments);tgrApply();return r};
 window.addEventListener("click",function(){setTimeout(tgrApply,0);setTimeout(tgrApply,60)},true);
@@ -6922,3 +6922,25 @@ epStep(gmoreEye);
    Dialog context Applies to, Owner / group actions Dropdown, Section buttons Green text, Create dialog Quick */
 if(!S.def2412e){S.klbl="strong";S.alrow="plain";S.hbar="bar";S.qcf="rows";S.dctx="pill";S.gact="fly";S.sbtn="txt";S.crt="quick";S.def2412e=1;try{save()}catch(e){}try{klblApply();alrowApply();hbarApply()}catch(e){}}
 var klblApply40=klblApply;klblApply=function(){klblApply40();try{var on=S.klbl==="strong",d=document.documentElement;if(d.classList.contains("ep-kstrong")!==on)d.classList.toggle("ep-kstrong",on)}catch(e){}};epStep(klblApply);klblApply();
+
+/* 24.12 (42) */
+/* the group picture is the original drawing again; only motion is added: the devices inside the folder settle in one by one (no data flow) */
+ILL_GRP=(function(){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return ILL_GRP}catch(e){}var i=0;
+  return ILL_GRP.replace(/<rect x="\d+" y="\d+" width="20" height="20" rx="7" fill="#a3d9b6"\/><rect [^>]*\/>/g,function(m){var k=i++;return '<g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;'+(0.06+k*0.08).toFixed(2)+';'+(0.14+k*0.08).toFixed(2)+';0.94;1" dur="6s" repeatCount="indefinite"/>'+m+'</g>'})})();
+/* header inline edit: check and cross in the row with the input */
+hedBtns=function(x,s){return '<button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib eph-tok1" '+s+' title="Save" aria-label="Save">'+mi("check")+'</button><button type="button" class="mdc-icon-button mat-mdc-icon-button ep-ib eph-tok1" '+x+' title="Cancel" aria-label="Cancel">'+mi("close")+'</button>'};
+/* one notification on top of the panel: the alarm wins, the most severe one */
+function banOne(){try{var ord=["critical","major","minor","warning","indeterminate"];[].forEach.call(document.querySelectorAll(":is(#egDrawer,#epPage) .eph-bantop"),function(t){var bs=[].filter.call(t.children,function(c){return c.classList.contains("eph-cban")});if(bs.length<2){if(bs[0]&&bs[0].classList.contains("ep-banhid"))bs[0].classList.remove("ep-banhid");return}
+  var rank=function(b){if(!b.classList.contains("eph-cban-al"))return 99;var sv=b.querySelector("[class*=eph-sev-]"),m=sv&&String(sv.className).match(/eph-sev-([a-z]+)/),k=m?ord.indexOf(m[1]):-1;return k<0?50:k};
+  var best=bs[0],br=rank(best);bs.forEach(function(b){var r=rank(b);if(r<br){best=b;br=r}});bs.forEach(function(b){var h=b!==best;if(b.classList.contains("ep-banhid")!==h)b.classList.toggle("ep-banhid",h)})})}catch(e){}}
+epStep(banOne);
+/* quick create, rows: the same rows as in the wizard form (name on the left, outlined field on the right), with icons */
+function qcRowsApply(){try{var d=document.querySelector(".ep-dlg.ep-dlg-qc.ep-qc-exp");if(!d)return;[].forEach.call(d.querySelectorAll(".ep-qc-chips:not(.lst) .ep-qc-chip"),function(c){
+  if(c.classList.contains("ep-qc-gwc")){if(!c.querySelector(":scope>.mat-icon.gi")){c.insertAdjacentHTML("afterbegin",mi("router"));c.firstElementChild.classList.add("gi")}return}
+  var t=c.querySelector(":scope>.t");if(!t||t.querySelector(":scope>.v"))return;var v=document.createElement("span");v.className="v";[].slice.call(t.childNodes).forEach(function(n){if(!(n.nodeType===1&&n.tagName==="SMALL"))v.appendChild(n)});t.appendChild(v)})}catch(e){}}
+epStep(qcRowsApply);
+/* dialogs: 20px side paddings everywhere instead of 24 */
+function dlgPad(){try{[].forEach.call(document.querySelectorAll(".ep-dlg>*, .ep-dlg>*>*, .ep-dlg>*>*>*"),function(e){if(e.__p20===e.className)return;e.__p20=e.className;var c=getComputedStyle(e);
+  if(c.paddingLeft==="24px")e.style.setProperty("padding-left","20px","important");if(c.paddingRight==="24px")e.style.setProperty("padding-right","20px","important");
+  if(c.marginLeft==="-24px")e.style.setProperty("margin-left","-20px","important");if(c.marginRight==="-24px")e.style.setProperty("margin-right","-20px","important")})}catch(e){}}
+epStep(dlgPad);
