@@ -6395,3 +6395,27 @@ function shellApply(){try{var rt=document.querySelector(".tb-root"),on=S.shell==
   if(!on&&has)has.remove()}catch(e){}}
 epStep(shellApply);shellApply();
 
+/* ===== 24.12 (4): entity header says what the entity is — a small line above the name with the type's icon and name
+   ("Device"), instead of the big icon tile. A/B "Header type": Label (default) / Icon tile. Panel and full page alike. */
+if(!S.hdt)S.hdt="label";
+pdAdd("hdt","Header type","How the entity header shows the entity type: a small label with an icon above the name, or the big icon tile",[["label","Label"],["tile","Icon tile"]]);
+var HDT_NM={device:"Device",asset:"Asset",deviceProfile:"Device profile",assetProfile:"Asset profile",entityView:"Entity view",customer:"Customer",user:"User",edge:"Edge",dashboard:"Dashboard"};
+function hdtApply(){try{var rt=document.querySelector(".tb-root"),on=S.hdt!=="tile";if(rt&&rt.classList.contains("ep-hdtl")!==on)rt.classList.toggle("ep-hdtl",on);
+  var hosts=[["#egDrawer header.epd-head",":scope>.epd-titles",":scope>.eph-entic"],["mat-toolbar.tb-main-toolbar .mat-toolbar-tools",":scope>.tb-breadcrumb",":scope>.eph-pentic"]];
+  hosts.forEach(function(h){var root=document.querySelector(h[0]);if(!root)return;var box=root.querySelector(h[1]),ic=root.querySelector(h[2]),cur=box&&box.querySelector(":scope>.eph-etype");
+    if(!on||!box||!ic){if(cur)cur.remove();return}
+    var nm=HDT_NM[S.ent]||(E().name||""),inner=ic.innerHTML,key=nm+"|"+inner;
+    if(!cur){cur=document.createElement("span");cur.className="eph-etype";box.insertBefore(cur,box.firstChild)}
+    if(cur.__k!==key){cur.__k=key;cur.innerHTML='<span class="i">'+inner+'</span><span class="t"></span>';cur.querySelector(".t").textContent=nm}})}catch(e){}}
+epStep(hdtApply);
+
+/* ===== 24.12 (4): Alarms toolbar — the filter is an icon button right after the search (no "Alarm filter" text button).
+   With a filter set the button is marked and its tooltip says what is filtered. */
+function alfIcon(){try{$$("#egDrawer .eg-tdframe>.eg-tdhead, #epPage .eg-tdframe>.eg-tdhead").forEach(function(h){var b=[].filter.call(h.querySelectorAll(":scope>button"),function(x){var m=x.querySelector(":scope>.mat-icon");return m&&m.textContent.trim()==="filter_list"})[0];if(!b)return;
+    var t=b.textContent.replace("filter_list","").trim()||b.getAttribute("data-alft")||"Alarm filter",act=/^Filter:/.test(t);
+    if(!b.classList.contains("ep-alfi")){b.classList.add("ep-alfi","ep-ib","ep-ib-md");b.classList.remove("ep-tdhb")}
+    if(b.getAttribute("data-alft")!==t){b.setAttribute("data-alft",t);b.title=t;b.setAttribute("aria-label",t)}
+    if(b.classList.contains("on")!==act)b.classList.toggle("on",act);
+    var s=h.querySelector(":scope>.eg-tdsearch");if(s&&s.nextElementSibling!==b)s.insertAdjacentElement("afterend",b)})}catch(e){}}
+(function(){var i=EPS.indexOf(tdHeadFit);if(i>=0)EPS.splice(i,0,alfIcon);else epStep(alfIcon)})();
+

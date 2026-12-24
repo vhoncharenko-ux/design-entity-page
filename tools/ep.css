@@ -7548,3 +7548,21 @@ html body .tb-root.ep-shtop mat-toolbar.tb-main-toolbar>.ep-hlogo{flex:none;disp
 html body .tb-root.ep-shtop mat-toolbar.tb-main-toolbar>.ep-hlogo>svg{display:block;height:30px;width:auto;max-width:none}
 html body .tb-root.ep-shtop mat-sidenav.tb-site-sidenav:not(#_):not(#_):not(#_):not(#_){top:65px!important;height:calc(100% - 65px)!important}
 html body .tb-root.ep-shtop mat-sidenav.tb-site-sidenav header.tb-nav-header>mat-toolbar.tb-nav-header-toolbar:not(#_):not(#_):not(#_):not(#_){display:none!important}
+/* 24.12 (4): Header type = Label — small type line above the name, no icon tile */
+html body .tb-root.ep-hdtl #egDrawer header.epd-head>.eph-entic:not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root.ep-hdtl mat-toolbar.tb-main-toolbar .eph-pentic:not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root .eph-etype{display:flex;align-items:center;gap:4px;height:16px;margin:0 0 2px;font:400 12px/16px Roboto,sans-serif;letter-spacing:.1px;color:rgba(0,0,0,.54);white-space:nowrap}
+html body .tb-root .eph-etype>.i{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;font:700 10px/14px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+html body .tb-root .eph-etype>.i .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_){font-size:14px!important;width:14px!important;height:14px!important;line-height:14px!important;color:rgba(0,0,0,.54)!important}
+/* Alarms toolbar: the filter as an icon button after the search */
+html body .tb-root .eg-tdframe>.eg-tdhead>button.ep-alfi:not(#_):not(#_):not(#_):not(#_):not(#_){width:32px!important;min-width:32px!important;height:32px!important;padding:0!important;border:0!important;background:none!important;justify-content:center!important;font-size:0!important;gap:0!important;flex:none!important;position:relative;margin-left:4px!important}
+html body .tb-root .eg-tdframe>.eg-tdhead>button.ep-alfi:hover:not(#_):not(#_):not(#_):not(#_):not(#_){background:rgba(0,0,0,.05)!important}
+html body .tb-root .eg-tdframe>.eg-tdhead>button.ep-alfi .mdc-button__label:not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .tb-root .eg-tdframe>.eg-tdhead>button.ep-alfi>.mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_){margin:0!important;font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;color:rgba(0,0,0,.54)!important}
+html body .tb-root .eg-tdframe>.eg-tdhead>button.ep-alfi.on>.mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_){color:#00695c!important}
+html body .tb-root .eg-tdframe>.eg-tdhead>button.ep-alfi.on::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#00695c;box-shadow:0 0 0 2px #fff}
+/* 24.12 (4): Details rows — the edit pencil stays on the value's line at the right (it used to drop under a long value in a
+   narrow panel); rows get 6px above and below (34px for one line) */
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs .epd-sec:not(.editing)>.epd-row:not(#_):not(#_):not(#_):not(#_):not(#_){min-height:34px!important;padding-top:6px!important;padding-bottom:6px!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs .epd-sec:not(.editing)>.epd-row>.epd-v:not(#_):not(#_):not(#_):not(#_):not(#_){flex-wrap:nowrap!important;align-items:center!important;min-width:0!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs .epd-sec:not(.editing)>.epd-row>.epd-v>:not(button):not(#_):not(#_):not(#_):not(#_):not(#_){min-width:0!important;flex-shrink:1!important}
+html body .tb-root.tb-root.tb-root :is(#egDrawer,#epPage) .eph-dsecs .epd-sec:not(.editing)>.epd-row>.epd-v>:is(.eph-fpen,.eph-dpen,.eph-fopen):not(#_):not(#_):not(#_):not(#_):not(#_){flex:none!important;margin-left:auto!important;align-self:center!important}
