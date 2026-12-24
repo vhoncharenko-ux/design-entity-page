@@ -6902,3 +6902,23 @@ function tgrApply(){try{$$(".ep-dlg .tb-toggle-header.ep-credtg, #egDrawer .tb-t
 epStep(tgrApply);var dlgOpenTG=dlgOpen;dlgOpen=function(){var r=dlgOpenTG.apply(this,arguments);tgrApply();return r};
 window.addEventListener("click",function(){setTimeout(tgrApply,0);setTimeout(tgrApply,60)},true);
 
+
+/* 24.12 (39) header inline edit: the common outlined input, full width, Cancel / Save buttons; the name keeps its own font while edited */
+function hedBtns(x,s){return '<span class="eph-hedb"><button type="button" class="mdc-button mdc-button--outlined mat-mdc-button-base mat-mdc-outlined-button mat-primary" '+x+'><span class="mdc-button__label">Cancel</span></button><button type="button" class="mdc-button mdc-button--unelevated epd-save mat-mdc-button-base mat-mdc-unelevated-button mat-primary" '+s+'><span class="mdc-button__label">Save</span></button></span>'}
+titleEditStart=function(h){var r=rec();if(!r||!h||h.classList.contains("eph-tediting"))return;if(TEDIT)titleEditEnd(0);if(typeof SEDIT!=="undefined"&&SEDIT)subEditEnd(0);var nm=h.querySelector(":scope>h2.epd-title,:scope>.eph-tname");if(!nm)return;
+  var cs=getComputedStyle(nm);TEDIT={h:h,old:r.n};h.classList.add("eph-tediting");
+  h.insertAdjacentHTML("afterbegin",'<span class="eph-tin eph-hed"><input class="eph-tinput epd-in" value="'+q(r.n)+'" aria-label="Name" spellcheck="false" autocomplete="off" style="font-family:'+cs.fontFamily.replace(/"/g,"'")+';font-size:'+cs.fontSize+';font-weight:'+cs.fontWeight+';line-height:'+cs.lineHeight+';letter-spacing:'+cs.letterSpacing+'">'+hedBtns("data-tcancel","data-tsave")+'</span>');
+  var i=h.querySelector(".eph-tinput");if(i){i.focus();i.select()}};
+subEditStart=function(h){var r=rec();if(!r||!h||h.classList.contains("eph-sediting"))return;if(SEDIT)subEditEnd(0);if(TEDIT)titleEditEnd(0);h=subHosts().filter(function(x){return x===h})[0]||subHosts()[0];if(!h)return;SEDIT={h:h};h.classList.add("eph-sediting");
+  h.insertAdjacentHTML("afterbegin",'<span class="eph-sin eph-hed"><input class="eph-sinput lb epd-in" data-sl data-ph="2" value="'+q(entDesc(r)||"")+'" placeholder="Description" aria-label="Description" spellcheck="false" autocomplete="off">'+hedBtns("data-scancel","data-ssave")+'</span>');
+  var l=h.querySelector("[data-sl]");l.focus();l.select()};
+/* hover card only for devices and device profiles */
+var ecOpen39=ecOpen;ecOpen=function(pill){ecOpen39(pill);try{if(UCARD&&UCARD.ent&&UCARD.chip===pill){var t=((UCARD.el.querySelector(".h small")||{}).textContent||"").trim();if(t!=="Device"&&t!=="Device profile")ucClose()}}catch(e){}};
+/* the "Show …" sections button carries an eye */
+function gmoreEye(){try{[].forEach.call(document.querySelectorAll(".ep-gmore"),function(b){var e=b.querySelector(":scope>.mat-icon.eye"),n=b.classList.contains("open")?"visibility_off":"visibility";if(!e){b.insertAdjacentHTML("afterbegin",mi(n));e=b.firstElementChild;e.classList.add("eye")}if(e.textContent!==n)e.textContent=n})}catch(e){}}
+epStep(gmoreEye);
+
+/* 24.12 (40) defaults recorded from the review: Row labels Black 500, Alarm rows Plain, Entity header Top bar, Create fields Rows,
+   Dialog context Applies to, Owner / group actions Dropdown, Section buttons Green text, Create dialog Quick */
+if(!S.def2412e){S.klbl="strong";S.alrow="plain";S.hbar="bar";S.qcf="rows";S.dctx="pill";S.gact="fly";S.sbtn="txt";S.crt="quick";S.def2412e=1;try{save()}catch(e){}try{klblApply();alrowApply();hbarApply()}catch(e){}}
+var klblApply40=klblApply;klblApply=function(){klblApply40();try{var on=S.klbl==="strong",d=document.documentElement;if(d.classList.contains("ep-kstrong")!==on)d.classList.toggle("ep-kstrong",on)}catch(e){}};epStep(klblApply);klblApply();
