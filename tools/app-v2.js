@@ -6847,3 +6847,11 @@ var dctxApplyD=dctxApply;dctxApply=function(){dctxApplyD();try{if(S.dctx==="cur"
     var m=/^(Are you sure you want to delete (?:the )?)(.+?) ['‘“"](.+)['’”"]\?$/.exec(h2.textContent.trim());if(!m)return;var kind=m[2].toLowerCase(),ic=/alarm/.test(kind)?"notification_important":/group/.test(kind)?"folder":/profile/.test(kind)?"":/attribute|telemetry|key/.test(kind)?"label":((E()&&E().icon)||"memory");
     h2.textContent=m[1]+m[2]+"?";h2.insertAdjacentHTML("beforeend",'<span class="ep-dctx"><small>applies to</small><span class="ep-ald-ent" data-pal="device">'+(ic?mi(ic):"")+'<span class="t">'+q(m[3])+'</span></span></span>');d.classList.add("ep-dlg-ctx")}catch(x){}};
 
+/* ===== 24.12 (30): A/B "Alarm rows" — current (acknowledged rows tinted, a double check by the name), or plain: no tint and no
+   mark, an unread alarm is bold, a read one is regular, a cleared one is grey. "No icons" is the default for label icons. */
+if(!S.def2412c){S.kic="off";S.def2412c=1;try{save()}catch(e){}}
+pdAdd("alrow","Alarm rows","Alarm tables: acknowledged rows tinted with a double check, or plain rows — unread bold, read regular, cleared grey",[["cur","Current"],["plain","Plain"]]);
+function alrowApply(){try{var rt=document.querySelector(".tb-root"),on=S.alrow==="plain";if(rt&&rt.classList.contains("ep-alplain")!==on)rt.classList.toggle("ep-alplain",on);
+    $$("#egDrawer tbody tr.ep-alackrow, #egDrawer tbody tr.ep-alunrow, #epPage tbody tr.ep-alackrow, #epPage tbody tr.ep-alunrow").forEach(function(tr){var st=tr.querySelector("td.ep-stl"),clr=!tr.querySelector("td.ep-alact")&&(!st||/^Cleared/.test(st.textContent.trim()));if(tr.classList.contains("ep-alclr")!==clr)tr.classList.toggle("ep-alclr",clr)})}catch(e){}}
+epStep(alrowApply);alrowApply();
+
