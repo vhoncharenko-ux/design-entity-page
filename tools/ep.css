@@ -7657,3 +7657,29 @@ html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>button.ep-aibtn:not(#_):n
 html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>button.mdc-icon-button:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:flex-start!important;margin-top:6px!important;margin-bottom:0!important}
 html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>button.mdc-icon-button:first-child:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:12px!important}
 html body .tb-root .tb-main-toolbar>.mat-toolbar-tools>div:not(.tb-breadcrumb):not(:empty):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-self:flex-start!important;margin-top:6px!important}
+/* 24.12 (7): review */
+html body .ep-dlg.ep-dlg-gadd .ep-dlg-body>.ep-xban.ep-xban-grp{border-top:0;padding:16px 20px}
+html body .ep-dlg.ep-dlg-gadd .ep-xban.ep-xban-grp .tx{flex:0 0 46%}
+html body .ep-dlg.ep-dlg-gadd .ep-xban.ep-xban-grp .pic{flex:1 1 auto;min-width:0;display:flex;justify-content:flex-end}
+html body .ep-dlg.ep-dlg-gadd .ep-xban.ep-xban-grp .pic svg{display:block;width:100%;max-width:300px;height:auto}
+html body .tb-root.ep-nofstr :is(#egDrawer,#epPage) .eph-facts.eph-fstrip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+/* the list: the name is the only dark cell and is not bold; time and the other text cells are grey, as in the other tables */
+html body .tb-root #egTable mat-row>mat-cell:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root #egTable mat-row>mat-cell>.ep-clip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.54)!important;font-weight:400!important}
+html body .tb-root #egTable mat-row>mat-cell.mat-column-n:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root #egTable mat-row>mat-cell.mat-column-n>.ep-clip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.87)!important;font-weight:400!important}
+/* the type label over the name: the icon carries the entity colour */
+html body .tb-root .eph-etype>.i:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_),html body .tb-root .eph-etype>.i .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:#535eb8!important}
+/* 24.12 (8): review */
+/* assignee: the avatar sits inside the dropdown */
+html body .ep-dlg .ep-avsel:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:relative;display:block}
+html body .ep-dlg .ep-avsel>.ep-av:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){position:absolute;left:10px;top:50%;transform:translateY(-50%);margin:0;pointer-events:none;z-index:1}
+html body .ep-dlg .ep-avsel>select:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){width:100%;padding-left:42px!important}
+/* filter button of the key tables: icon centred */
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead>.ep-kfbtn:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;padding:0!important;border:0!important;background:none;cursor:pointer;line-height:0!important}
+html body .tb-root :is(#egDrawer,#epPage) .eg-tdhead>.ep-kfbtn>.mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block!important;margin:0!important}
+/* alarm activity: a system event is a plate, no lines at the sides; text wraps as a sentence */
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys::before,html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys::after{display:none!important}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;align-items:flex-start!important;gap:12px!important;margin-left:38px!important;padding:8px 12px!important;border-radius:8px!important;background:rgba(3,54,51,.06)!important}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-t:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:block!important;flex:1 1 auto!important;min-width:0;text-align:left;line-height:26px!important}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-t .ep-alc-chip:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){vertical-align:middle;margin:0 2px}
+html body .ep-dlg.ep-dlg-ald .ep-alc-i.ep-alc-sys .ep-alc-ago:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-left:auto!important;line-height:26px!important}
+html body .ep-dlg.ep-dlg-gshr .ep-gfr.pubr .v{display:flex;align-items:center;min-height:36px}

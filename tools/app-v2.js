@@ -6422,17 +6422,17 @@ function alfIcon(){try{$$("#egDrawer .eg-tdframe>.eg-tdhead, #epPage .eg-tdframe
 /* ===== 24.12 (5): a mini avatar wherever an assignee is shown — a circle with initials, as in the platform's user lists
    (alarm tables, Alarm details: the Assignee field and the activity chips, Alarm filter). No assignee: a grey person mark. */
 var AV_PAL=["#7b6fc4","#b8727a","#5c8fbf","#4f9c7a","#c08a4a","#8a7fb0","#5aa0a8","#b06f9c"];
-function avH(name){var n=String(name||"").trim(),none=!n||/^(Unassigned|All|Assigned to me)$/i.test(n);if(none)return '<span class="ep-av none" aria-hidden="true">'+mi("person")+'</span>';
+function avH(name){var n=String(name||"").trim(),none=!n||/^(Unassigned|All|Assigned to me)$/i.test(n);if(none)return '<span class="ep-av none" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>';
   var w=n.split(/\s+/),ini=(w[0].charAt(0)+(w.length>1?w[w.length-1].charAt(0):"")).toUpperCase(),h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%9973;
   return '<span class="ep-av" aria-hidden="true" style="background:'+AV_PAL[h%AV_PAL.length]+'">'+q(ini)+'</span>'}
 function avSet(host,name,before){var cur=host.querySelector(":scope>.ep-av"),k=String(name||"");if(cur&&host.getAttribute("data-avk")===k)return;if(cur)cur.remove();host.setAttribute("data-avk",k);
   var t=document.createElement("template");t.innerHTML=avH(name);host.insertBefore(t.content.firstChild,before||host.firstChild)}
-function avName(h){var t="";[].forEach.call(h.childNodes,function(n){if(n.nodeType===1&&n.classList.contains("ep-av"))return;t+=n.textContent});return t.trim()}
+function avName(h){var t="";[].forEach.call(h.childNodes,function(n){if(n.nodeType===1&&(n.classList.contains("ep-av")||n.classList.contains("mat-icon")))return;t+=n.textContent});return t.trim()}
 function asgAvatars(){try{
   $$("#egDrawer .eg-tdframe table, #epPage .eg-tdframe table").forEach(function(t){var ths=t.querySelectorAll("thead th"),ix=-1;for(var i=0;i<ths.length;i++)if(ths[i].textContent.trim()==="Assignee"){ix=i;break}if(ix<0)return;
     [].forEach.call(t.querySelectorAll("tbody tr"),function(tr){var td=tr.children[ix];if(!td)return;var name=avName(td);if(!td.classList.contains("ep-avtd"))td.classList.add("ep-avtd");avSet(td,name)})});
   $$(".ep-dlg .ep-ald-sel, .ep-dlg select[data-almas]").forEach(function(sel){var w=sel.parentNode;if(!w.classList.contains("ep-avsel"))w.classList.add("ep-avsel");avSet(w,sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].textContent:"",sel)});
-  $$(".ep-dlg .ep-alc-chip").forEach(function(c){var n=avName(c);if(!n||/^(Active|Cleared|Acknowledged|Unacknowledged|Critical|Major|Minor|Warning|Indeterminate)$/.test(n))return;if(!c.classList.contains("ep-avchip"))c.classList.add("ep-avchip");avSet(c,n)})}catch(e){}}
+  $$(".ep-dlg .ep-alc-chip").forEach(function(c){var n=avName(c);if(c.querySelector(".mat-icon")){var o=c.querySelector(":scope>.ep-av");if(o){o.remove();c.classList.remove("ep-avchip");c.removeAttribute("data-avk")}return}if(!n||/^(Active|Cleared|Acknowledged|Unacknowledged|Critical|Major|Minor|Warning|Indeterminate)$/.test(n))return;if(!c.classList.contains("ep-avchip"))c.classList.add("ep-avchip");avSet(c,n)})}catch(e){}}
 epStep(asgAvatars);
 document.addEventListener("change",function(ev){if(ev.target.matches&&ev.target.matches(".ep-dlg .ep-ald-sel, .ep-dlg select[data-almas]"))setTimeout(asgAvatars,0)},true);
 
@@ -6469,8 +6469,8 @@ function gtbSplit(){try{$$('[data-gtb="more"]').forEach(function(b){if(b.closest
     b.parentNode.insertBefore(mk("share","Share entity group","share"),b);b.parentNode.insertBefore(mk("settings","Entity group settings","det"),b);b.remove()})}catch(e){}}
 epStep(gtbSplit);
 /* marks: public and shared, on the tree and on the collapsed rail */
-function gMarks(){try{var mkH=function(o,g){var pub=!!gPub(o,g),sh=(S.gshare||{})[gKey(o,g)];return (pub?'<i class="pub" title="Public: anyone with a public link">'+mi("public")+'</i>':'')+(sh?'<i class="shr" title="Shared with '+q(String(sh).split(" · ")[0])+'">'+mi("supervisor_account")+'</i>':'')};
-  var put=function(host,after,o,g){var h=mkH(o,g),cur=host.querySelector(":scope>.ep-gmk");if(!h){if(cur)cur.remove();return}if(cur&&cur.__h===h)return;if(!cur){cur=document.createElement("span");cur.className="ep-gmk";if(after&&after.nextSibling)host.insertBefore(cur,after.nextSibling);else host.appendChild(cur)}cur.__h=h;cur.innerHTML=h};
+function gMarks(){try{var mkH=function(o,g,host){var pub=!!gPub(o,g)&&!(host&&[].some.call(host.querySelectorAll(".mat-icon"),function(m){return !m.closest(".ep-gmk")&&m.textContent.trim()==="public"})),sh=(S.gshare||{})[gKey(o,g)];return (pub?'<i class="pub" title="Public: anyone with a public link">'+mi("public")+'</i>':'')+(sh?'<i class="shr" title="Shared with '+q(String(sh).split(" · ")[0])+'">'+mi("supervisor_account")+'</i>':'')};
+  var put=function(host,after,o,g){var h=mkH(o,g,host),cur=host.querySelector(":scope>.ep-gmk");if(!h){if(cur)cur.remove();return}if(cur&&cur.__h===h)return;if(!cur){cur=document.createElement("span");cur.className="ep-gmk";if(after&&after.nextSibling)host.insertBefore(cur,after.nextSibling);else host.appendChild(cur)}cur.__h=h;cur.innerHTML=h};
   $$("#epGrpNav .ep-gitem").forEach(function(a){put(a,a.querySelector(":scope>.t"),a.getAttribute("data-own")||"",a.getAttribute("data-grp")||"")});
   var cur=document.querySelector("#epGrpNav .ep-gtccur");if(cur)put(cur,cur.querySelector(":scope>span:not(.ep-gmk)"),OWN(),S.grp||"")}catch(e){}}
 epStep(gMarks);
@@ -6526,4 +6526,43 @@ var dlgNW38=dlgNW;dlgNW=function(){var r=dlgNW38.apply(this,arguments);nwLayAppl
   document.addEventListener("dragover",function(ev){if(drag==null)return;var r=ev.target.closest&&ev.target.closest(".ep-nwly");if(!r)return;ev.preventDefault();[].forEach.call(document.querySelectorAll(".ep-nwly.over"),function(x){if(x!==r)x.classList.remove("over")});r.classList.add("over")},true);
   document.addEventListener("drop",function(ev){if(drag==null)return;var r=ev.target.closest&&ev.target.closest(".ep-nwly");if(!r)return;ev.preventDefault();var to=+r.getAttribute("data-nwly"),k=S.wm.keys;if(to!==drag&&k[drag]!=null){var x=k.splice(drag,1)[0];k.splice(to,0,x);save();drag=null;dlgNW()}},true);
   document.addEventListener("dragend",function(){drag=null;[].forEach.call(document.querySelectorAll(".ep-nwly.drag,.ep-nwly.over"),function(x){x.classList.remove("drag","over")})},true)})();
+
+/* ===== 24.12 (7): review — explainer with a picture in Add entity group; A/B switch for the facts strip under the header ===== */
+var ILL_GRP='<svg viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="Devices of your choice are gathered into a group; the group is shared with a customer">'+illDefs("er")+
+ '<rect x="356" y="4" width="92" height="160" rx="26" fill="url(#erg)" opacity=".7"/>'+
+ '<path d="M64 35C116 35 112 88 160 88M64 88H160M64 141C116 141 112 88 160 88" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
+ devTile(14)+devTile(67)+devTile(120)+
+ /* the group: a dark folder-like tile holding small device tiles */
+ '<path d="M160 56a16 16 0 0 1 16-16h34l12 12h46a16 16 0 0 1 16 16v52a16 16 0 0 1-16 16H176a16 16 0 0 1-16-16z" fill="url(#erd)"/>'+
+ [[178,70],[210,70],[242,70],[178,102],[210,102]].map(function(c){return '<rect x="'+c[0]+'" y="'+c[1]+'" width="24" height="24" rx="8" fill="#a3d9b6"/><rect x="'+(c[0]+8)+'" y="'+(c[1]+8)+'" width="8" height="8" rx="2.5" fill="'+ILDK+'"/>'}).join("")+
+ '<rect x="242" y="102" width="24" height="24" rx="8" fill="none" stroke="'+ILBG+'" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 4"/>'+
+ /* group → customer */
+ '<path d="M284 88H332" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round"/><path d="M324 78l10 10-10 10" fill="none" stroke="'+ILDK+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+ '<rect x="344" y="42" width="100" height="92" rx="24" fill="url(#erd)"/>'+
+ '<circle cx="394" cy="76" r="13" fill="'+ILGR+'"/><path d="M368 116a26 22 0 0 1 52 0" fill="none" stroke="'+ILGR+'" stroke-width="5" stroke-linecap="round"/>'+
+ '<text x="43" y="182" '+ILCAP+'>Devices</text><text x="222" y="158" '+ILCAP+'>Group</text><text x="394" y="158" '+ILCAP+'>Customer</text></svg>';
+function grpBanApply(){try{var d=document.querySelector(".ep-dlg.ep-dlg-gadd");if(!d)return;var t=d.querySelector(".ep-dlg-title,.ep-dlg-head");if(!t||!/^Add entity group/.test(t.textContent.trim()))return;var bd=d.querySelector(".ep-dlg-body");if(!bd||bd.querySelector(":scope>.ep-xban"))return;
+    var e=E(),one=String((e&&(e.name||e.title))||"Device").toLowerCase();
+    bd.insertAdjacentHTML("afterbegin",'<div class="ep-xban ep-xban-gw ep-xban-grp"><div class="tx"><h3 class="t">What an entity group is</h3><p class="d">A <b>group</b> gathers the '+q(one)+'s you choose. Share it with a <b>customer</b>, make it <b>public</b>, or act on all its '+q(one)+'s at once.</p><a class="lnk" href="https://thingsboard.io/docs/pe/user-guide/groups/" target="_blank" rel="noopener">Learn more in the documentation'+mi("open_in_new")+'</a></div><div class="pic">'+ILL_GRP+'</div></div>')}catch(e){}}
+var dlgOpenGB=dlgOpen;dlgOpen=function(){var r=dlgOpenGB.apply(this,arguments);grpBanApply();return r};
+pdAdd("fstr","Facts strip","The strip under the entity header (Last telemetry, Alarms, Owner, Groups): shown or hidden",[["on","Shown"],["off","Hidden"]]);
+function fstrApply(){try{var rt=document.querySelector(".tb-root"),off=S.fstr==="off";if(rt&&rt.classList.contains("ep-nofstr")!==off)rt.classList.toggle("ep-nofstr",off)}catch(e){}}
+epStep(fstrApply);fstrApply();
+
+/* ===== 24.12 (8): review — Share entity group goes back to the control of Add entity group (one "General access" dropdown:
+   Private or a customer, then users and permission) plus a "Public link" switch; the dialog of 24.12 (5) is dropped. */
+dlgGShare=function(o,g){var l=gShl(o,g)[0],std=l&&(l.p==="Read"||l.p==="Write");
+  GD.add={mode:"share",o:o,g:g,own:o,share:!!l,cust:l?l.c:"",allUsers:l?l.u==="All users":true,ugroup:l&&l.u!=="All users"?l.u:"",perm:l?(std?l.p:"Other"):"Read",role:l&&!std?l.p:"",pubv:!!gPub(o,g)};dlgGAdd()};
+var dlgGAdd40=dlgGAdd;dlgGAdd=function(){var d=GD.add;if(!d||d.mode!=="share")return dlgGAdd40.apply(this,arguments);gAccSync(d);
+  var ok=!d.share||(d.cust&&(d.allUsers!==false||d.ugroup)&&(d.perm!=="Other"||d.role));
+  var row=function(k,v,cls){return '<div class="ep-gfr'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><div class="v">'+v+'</div></div>'};
+  var acc=gAccRow(d).replace('<div class="ep-dlg-sub">General access</div>','');
+  var body='<div class="ep-gform">'+row("Entity group",'<span class="ep-gfro">'+q(d.g||"All")+'</span>')+row("General access",acc,"acc")+
+    (d.share&&d.perm==="Other"?row("Role*",gSelectHtml("",["Select a role…"].concat(GROLES),d.role||"Select a role…",'data-gf="role"').replace('<span class="l"></span>','')):'')+
+    row("Public link",epSwitch(!!d.pubv,'data-gshpub="1"',d.pubv?"Anyone with the link, without signing in":"Off"),"pubr")+'</div>';
+  dlgOpen("Share entity group",body,dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+dlgBtn("Save","gshsave",1,!ok),"ep-dlg-gadd ep-dlg-gform ep-dlg-gshr")};
+document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!GD.add||GD.add.mode!=="share"||!t.closest(".ep-dlg-gshr"))return;var d=GD.add;
+  if(t.closest("[data-gshpub]")){ev.preventDefault();ev.stopPropagation();d.pubv=!d.pubv;d.menu=null;dlgGAdd();return}
+  if(t.closest('[data-dlg="gshsave"]')){ev.preventDefault();ev.stopPropagation();var k=gKey(d.o,d.g);S.gshl=S.gshl||{};S.gshl[k]=d.share&&d.cust?[{c:d.cust,u:d.allUsers!==false?"All users":d.ugroup,p:d.perm==="Other"?d.role:(d.perm||"Read")}]:[];gShlSave(d.o,d.g);
+    if(!!gPub(d.o,d.g)!==!!d.pubv)gSet("gpub",d.o,d.g,d.pubv?1:0);GD.add=null;dlgClose();show();dlgToast("Access updated")}},true);
 
