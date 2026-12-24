@@ -6720,3 +6720,22 @@ subEditStart=function(h){var r=rec();if(!r||!h||h.classList.contains("eph-sediti
 subEditEnd=function(ok){var t=SEDIT;if(!t)return;SEDIT=null;var w=t.h.querySelector(".eph-sin"),l=w&&w.querySelector("[data-sl]"),lv=l?l.value.trim():null;if(w)w.remove();t.h.classList.remove("eph-sediting");
   if(ok&&lv!=null){var r=rec();if(r&&lv!==(entDesc(r)||"")){r.desc=lv;r.descSet=1;try{save()}catch(e){}dlgToast("Description updated")}}show()};
 
+/* ===== 24.12 (21): A/B "Dialog context" — one pattern for "what this dialog acts on": a small "For" caption and the entity pill
+   under the title (one entity: icon + name; several: their count, names in the tooltip). Replaces the grey name next to the
+   title (Device Credentials) and the "Selected entities" band (Change owner / Add to group / Move to group); adds the context to
+   Check connectivity, Add attribute / telemetry and Make gateway. Entities shown as data (alarm Originator, relation scheme) stay. */
+pdAdd("dctx","Dialog context","What a dialog acts on: each dialog its own way (current), or one pattern — “For” and the entity pill under the title",[["pill","Applies to"],["cur","Current"]]);
+function dctxApply(){try{var d=document.querySelector(".ep-dlg");if(!d)return;var on=S.dctx!=="cur",h2=d.querySelector(":scope>.ep-dlg-head h2");if(!h2)return;
+    if(!on){var o=h2.querySelector(":scope>.ep-dctx");if(o)o.remove();d.classList.remove("ep-dlg-ctx");var gs=h2.querySelector(".ep-gshr-ent>small");if(gs)gs.remove();return}
+    var pill=function(ic,name,pal,tip){return '<span class="ep-ald-ent" data-pal="'+pal+'"'+(tip?' title="'+q(tip)+'"':'')+'>'+mi(ic)+'<span class="t">'+q(name)+'</span></span>'};
+    var c=d.classList,e=E(),pal=S.ent==="asset"?"asset":"device",ic=(e&&e.icon)||"memory",html="";
+    if(c.contains("ep-dlg-gshr")){var ge=h2.querySelector(".ep-gshr-ent");if(ge&&!ge.querySelector(":scope>small"))ge.insertAdjacentHTML("afterbegin","<small>applies to</small>");if(!c.contains("ep-dlg-ctx"))c.add("ep-dlg-ctx");return}
+    if(h2.querySelector(":scope>.ep-dctx"))return;
+    if(c.contains("ep-dlg-cred")){var cf=d.querySelector(".ep-dlg-head .ep-credfor");if(cf&&cf.textContent.trim())html=pill(ic,cf.textContent.trim(),pal)}
+    else if(c.contains("ep-dlg-gtg")){var one=d.querySelector(".ep-selband .ep-selband-e .t"),many=d.querySelector(".ep-selband .ep-entcard b");
+      if(one)html=pill(ic,one.textContent.trim(),pal);
+      else if(many){var names=[].map.call(document.querySelectorAll("#egTable mat-row.eg-rowchk mat-cell.mat-column-n"),function(x){var k=x.cloneNode(true);[].forEach.call(k.querySelectorAll(".mat-icon,.material-icons"),function(m){m.remove()});return k.textContent.trim()});var cntT=many.textContent.replace(/\s*selected\s*$/,"").trim();html=names.length===1?pill(ic,names[0],pal):'<span class="ep-dctx-more" tabindex="0" data-tip="'+q(names.slice(0,20).join("\n")+(names.length>20?"\n+"+(names.length-20)+" more":""))+'" aria-label="'+q(cntT+": "+names.join(", "))+'">'+mi(ic)+'<span class="t">'+q(cntT)+'</span></span>'}}
+    else if(c.contains("ep-dlg-conn")||c.contains("ep-dlg-kv")||c.contains("ep-dlg-gwx")){var r=null;try{r=(c.contains("ep-dlg-conn")&&typeof AWNEW!=="undefined"&&AWNEW)||rec()}catch(x){}if(r&&r.n)html=pill(ic,r.n,pal)}
+    if(!html)return;h2.insertAdjacentHTML("beforeend",'<span class="ep-dctx"><small>applies to</small>'+html+'</span>');c.add("ep-dlg-ctx")}catch(e){}}
+epStep(dctxApply);var dlgOpenCX=dlgOpen;dlgOpen=function(){var r=dlgOpenCX.apply(this,arguments);dctxApply();return r};
+

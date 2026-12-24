@@ -7868,3 +7868,30 @@ html body .ep-dlg.ep-dlg-gshr .ep-gshr-pk .mat-icon:not(#_):not(#_):not(#_):not(
 html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.eph-help{margin-left:-2px}
 html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.eph-help .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){color:rgba(0,0,0,.38)!important}
 html body .ep-dlg.ep-dlg-qc .ep-qc-gwc>.eph-help::after{white-space:normal;text-align:left}
+/* 24.12 (21): dialog context — "For" + entity pill under the title */
+html body .ep-dlg.ep-dlg-ctx>.ep-dlg-head:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){align-items:flex-start!important;height:auto!important;min-height:0!important;padding-top:16px!important;padding-bottom:14px!important}
+html body .ep-dlg.ep-dlg-ctx>.ep-dlg-head h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:flex!important;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;height:auto!important;line-height:28px!important}
+html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent){display:flex;align-items:center;gap:8px;max-width:100%;min-width:0}
+html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent)>small{font:400 12px/18px Roboto,sans-serif;letter-spacing:0;color:rgba(0,0,0,.54)}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx .ep-ald-ent{font:500 13px/18px Roboto,sans-serif;padding:3px 8px 3px 5px;letter-spacing:0;min-width:0}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx .ep-ald-ent .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .ep-dlg.ep-dlg-ctx>.ep-dlg-head>.ep-credfor:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .ep-dlg.ep-dlg-ctx.ep-dlg-gtg>.ep-dlg-body>.ep-selband:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){display:none!important}
+html body .ep-dlg.ep-dlg-ctx>.ep-dlg-head>:is(.ep-cstate,.ep-dlg-x):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){margin-top:0!important;align-self:flex-start!important}
+html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent) .ep-ald-ent:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent){gap:6px}
+html body .ep-dlg.ep-dlg-ctx>.ep-dlg-head h2:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){gap:2px!important}
+html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent){flex-wrap:wrap;gap:2px 12px}
+html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent)>small{margin-right:-6px}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more{position:relative;font:500 13px/18px Roboto,sans-serif;letter-spacing:0;color:rgba(0,0,0,.6);cursor:default;border-bottom:1px dashed rgba(0,0,0,.3);outline:0}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:max-content;max-width:320px;padding:6px 8px;border-radius:4px;background:rgba(33,33,33,.94);color:#fff;font:400 12px/16px Roboto,sans-serif;white-space:normal;opacity:0;visibility:hidden;pointer-events:none}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more:is(:hover,:focus-visible)::after{opacity:1;visibility:visible}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more::after{left:50%;transform:translateX(-50%);max-width:240px}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more{display:inline-flex;align-items:center;gap:6px;border-bottom:0;color:rgba(0,0,0,.87)}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more>.t{border-bottom:1px dashed rgba(0,0,0,.35)}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more>.mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;color:#535eb8!important}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more::after{left:0;transform:none;white-space:pre-line;max-width:320px}
+/* context line: the icon sits on the optical centre of the text; the count is underlined without shifting it */
+html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent) .mat-icon:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_){transform:translateY(-1px)}
+html body .ep-dlg.ep-dlg-ctx .ep-dctx-more>.t{border-bottom:0;line-height:18px;text-decoration:underline dashed rgba(0,0,0,.4);text-decoration-thickness:1px;text-underline-offset:4px}
+html body .ep-dlg.ep-dlg-ctx :is(.ep-dctx,.ep-gshr-ent)>small{line-height:18px;position:relative;top:0}
