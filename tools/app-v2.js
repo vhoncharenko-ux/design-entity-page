@@ -6566,3 +6566,55 @@ document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest||!G
   if(t.closest('[data-dlg="gshsave"]')){ev.preventDefault();ev.stopPropagation();var k=gKey(d.o,d.g);S.gshl=S.gshl||{};S.gshl[k]=d.share&&d.cust?[{c:d.cust,u:d.allUsers!==false?"All users":d.ugroup,p:d.perm==="Other"?d.role:(d.perm||"Read")}]:[];gShlSave(d.o,d.g);
     if(!!gPub(d.o,d.g)!==!!d.pubv)gSet("gpub",d.o,d.g,d.pubv?1:0);GD.add=null;dlgClose();show();dlgToast("Access updated")}},true);
 
+/* ===== 24.12 (9): EXPERIMENT (A/B "Create dialog" → Quick) — a compact create dialog for a device and an entity group:
+   a big name line, a description under it, the rest as chips at the bottom (device profile, label, owner, groups, gateway).
+   Nothing else at this stage: credentials and the other settings stay on the entity page. Default is the current wizard. */
+pdAdd("crt","Create dialog","Add device / Add entity group: the current dialog, or the compact one — name, description and chips (experiment)",[["wizard","Current"],["quick","Quick"]]);
+var QC=null;
+function qcOwners(){return ["Tenant"].concat(gCustList())}
+function qcKeep(){if(!QC)return;[].forEach.call(document.querySelectorAll(".ep-dlg-qc [data-qc]"),function(x){QC.f[x.getAttribute("data-qc")]=x.value})}
+function qcOpen(kind,init){var def=awProfList().filter(function(r){return r.def})[0],own=(typeof OWN==="function"&&OWN())||"";
+  QC={kind:kind,menu:null,more:(QC&&QC.more)||false,f:{name:"",desc:"",label:"",profile:def?def.n:"default",owner:(init&&init.owner)||own||"Tenant",groups:kind==="dev"&&S.grp?[S.grp]:[],gw:false}};if(init)for(var k in init)QC.f[k]=init[k];qcRender('[data-qc="name"]')}
+function qcRender(focus){if(!QC)return;var f=QC.f,dev=QC.kind==="dev",e=E(),one=String((e&&(e.name||e.title))||"Device"),m=QC.menu;
+  var chk=function(on){return on?mi("check","ep-acccheck"):""};
+  var chip=function(k,ic,label,set,menu){return '<span class="ep-qc-cw"><button type="button" class="ep-qc-chip'+(set?" set":"")+(m===k?" on":"")+'" data-qcm="'+k+'" aria-haspopup="'+(menu!=null?"menu":"false")+'" aria-expanded="'+(m===k)+'">'+mi(ic)+'<span class="t">'+label+'</span></button>'+(m===k&&menu?menu:"")+'</span>'};
+  var chips="";
+  if(dev){
+    chips+=chip("profile","memory",'<small>Profile</small>'+q(f.profile),1,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">Device profile</div>'+awProfList().map(function(r){return '<button type="button" class="ep-accit" role="menuitemradio" data-qcset="profile|'+q(r.n)+'"><span class="t">'+q(r.n)+'</span>'+chk(r.n===f.profile)+'</button>'}).join("")+'</div>');
+    chips+='<span class="ep-qc-cw"><label class="ep-qc-chip ep-qc-lbl'+(f.label?" set":"")+'">'+mi("label")+'<input data-ph="2" data-qc="label" value="'+q(f.label)+'" placeholder="Label" aria-label="Label" autocomplete="off" spellcheck="false" size="'+Math.max(5,Math.min(28,(f.label||"").length+1))+'"></label></span>'}
+  chips+=chip("owner",f.owner==="Tenant"?"domain":"supervisor_account",'<small>Owner</small>'+q(f.owner),1,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">Owner</div>'+qcOwners().map(function(o){return '<button type="button" class="ep-accit" role="menuitemradio" data-qcset="owner|'+q(o)+'">'+mi(o==="Tenant"?"domain":"supervisor_account")+'<span class="t">'+q(o)+'</span>'+chk(o===f.owner)+'</button>'}).join("")+'</div>');
+  if(dev){var gl=gList(f.owner==="Tenant"?"":f.owner).map(function(g){return g[0]});
+    chips+=chip("groups","folder",f.groups.length?'<small>Groups</small>'+q(f.groups.length>2?f.groups.length+" groups":f.groups.join(", ")):"Groups",f.groups.length,'<div class="ep-accmenu ep-qc-menu" role="menu"><div class="ep-acch">Groups</div>'+(gl.length?gl.map(function(g){return '<button type="button" class="ep-accit" role="menuitemcheckbox" data-qcgrp="'+q(g)+'">'+mi("folder")+'<span class="t">'+q(g)+'</span>'+chk(f.groups.indexOf(g)>=0)+'</button>'}).join(""):'<div class="ep-qc-none">No groups for this owner</div>')+'</div>');
+    chips+='<span class="ep-qc-cw"><button type="button" class="ep-qc-chip'+(f.gw?" set tg":"")+'" data-qcgw aria-pressed="'+!!f.gw+'">'+mi("router")+'<span class="t">Gateway</span>'+(f.gw?mi("check","ep-qc-ck"):"")+'</button></span>'}
+  var body='<div class="ep-qc"><div class="ep-qc-type">'+mi(dev?(e&&e.icon)||"memory":"folder")+'<span>'+q(dev?one:one+" group")+'</span></div>'+
+    '<input class="ep-qc-name" data-ph="2" data-qc="name" value="'+q(f.name)+'" placeholder="'+(dev?one+" name":"Group name")+'" aria-label="Name" autocomplete="off" spellcheck="false">'+
+    '<textarea class="ep-qc-desc" data-ph="2" data-qc="desc" rows="2" placeholder="Add a description" aria-label="Description" spellcheck="false">'+q(f.desc)+'</textarea>'+
+    '<div class="ep-qc-chips">'+chips+'</div></div>';
+  var foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span><label class="ep-qc-more"><input type="checkbox" data-qcmore'+(QC.more?" checked":"")+'><span>Create another</span></label>'+dlgBtn("Create","qcgo",1,!f.name.trim());
+  dlgOpen(dev?"Add "+one.toLowerCase():"Add entity group",body,foot,"ep-dlg-qc");
+  var el=focus&&document.querySelector(".ep-dlg-qc "+focus);if(el)try{el.focus();if(el.setSelectionRange){var n=el.value.length;el.setSelectionRange(n,n)}}catch(x){}}
+function qcCreate(){var f=QC.f,n=f.name.trim();if(!n)return;var more=QC.more,kind=QC.kind;
+  if(kind==="dev"){var row={n:n,p:f.profile,c:awNow(),st:0,gr:f.groups.slice(),gw:f.gw?1:0};if(f.label.trim())row.lbl=f.label.trim();if(f.desc.trim())row.desc=f.desc.trim();if(f.owner!=="Tenant")row.cust=f.owner;
+    awAddRow("device",row);QC=more?QC:null;dlgClose();save();show();
+    if(more){qcOpen("dev",{profile:f.profile,owner:f.owner,groups:f.groups.slice(),gw:f.gw});dlgToast("Device “"+n+"” created")}else if(S.addres!=="quiet"){AWNEW=row;dlgConn(row)}else dlgToast("Device “"+n+"” created")}
+  else{var own=f.owner==="Tenant"?"":f.owner;S.ugroups=(S.ugroups||[]).concat([{ent:S.ent,own:own,n:n,desc:f.desc.trim()}]);if(S.gdel)delete S.gdel[gKey(own,n)];S.gexp=S.gexp||{};S.gexp[own?"c:"+own:"tg"]=1;QC=more?QC:null;dlgClose();
+    if(more){save();show();qcOpen("grp",{owner:f.owner})}else gSelect(own,n);dlgToast("Entity group “"+n+"” created")}}
+var awDevOpenQ=awDevOpen;awDevOpen=function(){if(S.crt==="quick")return qcOpen("dev");return awDevOpenQ.apply(this,arguments)};
+var dlgGAddQ=dlgGAdd;dlgGAdd=function(){var d=GD.add;if(S.crt==="quick"&&d&&d.mode!=="share"){var o=d.own||"";GD.add=null;return qcOpen("grp",{owner:o||"Tenant"})}return dlgGAddQ.apply(this,arguments)};
+document.addEventListener("input",function(ev){var t=ev.target;if(!QC||!t.closest||!t.closest(".ep-dlg-qc [data-qc]"))return;QC.f[t.getAttribute("data-qc")]=t.value;
+  if(t.getAttribute("data-qc")==="name"){var b=document.querySelector('.ep-dlg-qc [data-dlg="qcgo"]');if(b)b.disabled=!t.value.trim()}
+  if(t.getAttribute("data-qc")==="label"){t.size=Math.max(5,Math.min(28,t.value.length+1));t.parentNode.classList.toggle("set",!!t.value)}
+  if(t.tagName==="TEXTAREA"){t.style.height="auto";t.style.height=Math.min(200,t.scrollHeight)+"px"}},true);
+document.addEventListener("keydown",function(ev){if(!QC||!ev.target.closest||!ev.target.closest(".ep-dlg-qc"))return;
+  if(ev.key==="Enter"&&(ev.target.matches('[data-qc="name"]')||ev.metaKey||ev.ctrlKey)){ev.preventDefault();qcKeep();if(QC.f.name.trim())qcCreate()}
+  if(ev.key==="Escape"&&QC.menu){ev.preventDefault();ev.stopPropagation();qcKeep();var k=QC.menu;QC.menu=null;qcRender('[data-qcm="'+k+'"]')}},true);
+document.addEventListener("click",function(ev){var t=ev.target;if(!QC||!t.closest)return;if(!t.closest(".ep-dlg-qc")){return}var x;
+  if((x=t.closest("[data-qcset]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var p=x.getAttribute("data-qcset").split("|"),k=p.shift(),v=p.join("|");QC.f[k]=v;if(k==="owner")QC.f.groups=[];QC.menu=null;qcRender('[data-qcm="'+k+'"]');return}
+  if((x=t.closest("[data-qcgrp]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var g=x.getAttribute("data-qcgrp"),i=QC.f.groups.indexOf(g);if(i>=0)QC.f.groups.splice(i,1);else QC.f.groups.push(g);qcRender('[data-qcm="groups"]');return}
+  if((x=t.closest("[data-qcm]"))){ev.preventDefault();ev.stopPropagation();qcKeep();var k2=x.getAttribute("data-qcm");QC.menu=QC.menu===k2?null:k2;qcRender('[data-qcm="'+k2+'"]');return}
+  if(t.closest("[data-qcgw]")){ev.preventDefault();ev.stopPropagation();qcKeep();QC.f.gw=!QC.f.gw;QC.menu=null;qcRender("[data-qcgw]");return}
+  if(t.closest("[data-qcmore]")){QC.more=!!document.querySelector(".ep-dlg-qc [data-qcmore]").checked;return}
+  if(t.closest('[data-dlg="qcgo"]')){ev.preventDefault();ev.stopPropagation();qcKeep();qcCreate();return}
+  if(t.closest('[data-dlg="close"]')){QC=null;return}
+  if(QC.menu&&!t.closest(".ep-qc-menu")){qcKeep();QC.menu=null;qcRender()}},true);
+
