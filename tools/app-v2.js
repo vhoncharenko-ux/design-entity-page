@@ -4342,13 +4342,57 @@ epStep(function(){tlSyncAll()});
 /* ===== 18.12 cleanup, stage 1: the settle pass. Steps run in the order they were registered, twice (a later step can prepare what an
    earlier one needs). One observer is left for changes made outside show() (dialogs, menus, a time range switch); it is guarded
    so a step that keeps changing the DOM cannot spin the page. ===== */
+/* ===== 24.12 speed: facts that CSS used to ask with :has() on the page root, the list table and other big containers are now plain
+   classes kept up to date here. A :has() that is not the last part of a selector, sitting on a container, makes the browser restyle
+   everything inside that container after any change in it — on the root that was the whole page, 300 list rows included, dozens of
+   times per click. The classes say the same thing and cost nothing:
+     .tb-root.ep-h-fhealth / .ep-h-pintl   the health strip / the pinned timeline is on the page
+     html.ep-m-edlk-*                      the edit-look variant of .tb-root, for panels that live outside it
+     .eg-tbl.ep-h-sttxt / .ep-h-net        the list has state texts / network cells
+     #epPage.ep-h-fside                    the page has the facts side column
+     .epd-row.eph-lanrow                   the Gateway row (its key has data-ki="lan")
+     .eg-tdhead.ep-h-selbar                a table toolbar that holds the selection bar
+   First step of every settle pass, so the steps after it see the final styles. tools/csslint.py stops the build if such a rule comes back. */
+function hasMirror(){try{var tg=function(e,c,on){if(e&&e.classList.contains(c)!==on)e.classList.toggle(c,on)},rt=document.querySelector(".tb-root"),de=document.documentElement;
+  if(rt){tg(rt,"ep-h-fhealth",!!rt.querySelector(".eph-fhealth"));tg(rt,"ep-h-pintl",!!rt.querySelector(".eph-pin-timeline"))}
+  ["outline","solid","dim"].forEach(function(v){tg(de,"ep-m-edlk-"+v,!!(rt&&rt.classList.contains("ep-edlk-"+v)))});
+  [].forEach.call(document.querySelectorAll("#egTable .eg-tbl"),function(t){tg(t,"ep-h-sttxt",!!t.querySelector(".eg-sttxt"));tg(t,"ep-h-net",!!t.querySelector(".eg-net"))});
+  var pg=document.getElementById("epPage");if(pg)tg(pg,"ep-h-fside",!!pg.querySelector("aside.eph-side>.ep-fside"));
+  [].forEach.call(document.querySelectorAll('.epd-row.eph-lanrow'),function(r){tg(r,"eph-lanrow",!!r.querySelector(':scope>.epd-k[data-ki="lan"]'))});
+  [].forEach.call(document.querySelectorAll('.epd-row>.epd-k[data-ki="lan"]'),function(k){tg(k.parentNode,"eph-lanrow",true)});
+  [].forEach.call(document.querySelectorAll(".eg-tdframe .eg-tdhead"),function(h){tg(h,"ep-h-selbar",!!h.querySelector(":scope>.ep-tdselbar"))})}catch(e){}}
+EPS.unshift(hasMirror);
+/* 24.12 speed: most steps look for things "in the panel or on the page" (#egDrawer X, #epPage X). Asked of the whole document, each
+   such query walks all 17 000 elements (14 000 of them are list rows), about 330 times per click. The same question is now asked
+   of the panel / page element itself: the same elements in the same order, but only that part of the page is walked. A query that
+   is not exactly of that shape, or that finds something in both the panel and the page, goes to the browser untouched.
+   window.__epNoQScope=1 turns this off (used by the comparison test). */
+(function(){try{var orig=document.querySelectorAll,plans=Object.create(null),none=document.createDocumentFragment().querySelectorAll("*"),
+    RX=/^\s*(#egDrawer|#epPage|:is\(\s*#egDrawer\s*,\s*#epPage\s*\))(?=[\s>+~])([\s\S]+)$/;
+  function split(s){var out=[],d=0,cur="",q="";for(var i=0;i<s.length;i++){var ch=s[i];if(q){cur+=ch;if(ch==="\\")cur+=s[++i]||"";else if(ch===q)q="";continue}if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}
+      if(ch==="("||ch==="[")d++;else if(ch===")"||ch==="]")d--;if(ch===","&&d===0){out.push(cur);cur=""}else cur+=ch}out.push(cur);return out}
+  function plan(s){if(s.indexOf("#egDrawer")<0&&s.indexOf("#epPage")<0)return null;var parts=split(s),d=[],p=[];
+    for(var i=0;i<parts.length;i++){var m=RX.exec(parts[i]);if(!m||m[2].indexOf(":scope")>=0||!/\S/.test(m[2]))return null;var rest=":scope"+m[2];if(m[1]!=="#epPage")d.push(rest);if(m[1]!=="#egDrawer")p.push(rest)}
+    return {d:d.join(","),p:p.join(",")}}
+  document.querySelectorAll=function(s){if(typeof s!=="string"||window.__epNoQScope)return orig.apply(document,arguments);var pl=plans[s];if(pl===undefined)pl=plans[s]=plan(s);if(!pl)return orig.call(document,s);
+    try{var D=pl.d?document.getElementById("egDrawer"):null,P=pl.p?document.getElementById("epPage"):null,a=D?D.querySelectorAll(pl.d):none,b=P?P.querySelectorAll(pl.p):none;
+      if(!b.length)return a;if(!a.length)return b}catch(e){}
+    return orig.call(document,s)}}catch(e){}})();
 /* dev aid: time of each settle step (console: epProf()) */
 window.epProf=function(){var o=[];EP_BUSY=1;try{EPS.forEach(function(f,i){var t=performance.now();try{f()}catch(e){}o.push([Math.round((performance.now()-t)*10)/10,f.name||("#"+i)])})}finally{EP_BUSY=0}o.sort(function(a,b){return b[0]-a[0]});return o};
 var EP_BUSY=0;
 /* 23.12: the steps' own DOM changes no longer start another pass right away (that made every click cost 4–5 passes);
    they are dropped from the observer's queue, and one quiet pass follows shortly after to settle anything left. */
 var EP_MO=null,EP_TR=0;
-function epSettle(tr){if(EP_BUSY)return;EP_BUSY=1;var __t=performance.now();window.__epN=(window.__epN||0)+1;try{for(var p=0;p<(tr==="trail"?1:2);p++)for(var i=0;i<EPS.length;i++){try{EPS[i]()}catch(e){}}}finally{EP_BUSY=0;try{if(EP_MO)EP_MO.takeRecords()}catch(e){}window.__epT=(window.__epT||0)+(performance.now()-__t)}
+/* 24.12 speed: the second pass exists for steps that depend on what later steps did in the first one. When the first pass changed
+   nothing at all (the page was already settled and something unrelated woke the settle), the second would change nothing either,
+   so it is skipped. "Changed" = a node added or removed, or an attribute or text that ends up different from what it was. */
+function epPassChanged(recs){try{for(var i=0;i<recs.length;i++){var r=recs[i];if(r.type==="childList")return true;
+    if(r.type==="attributes"){if(r.oldValue!==r.target.getAttribute(r.attributeName))return true}else if(r.oldValue!==r.target.nodeValue)return true}}catch(e){return true}return false}
+function epSettle(tr){if(EP_BUSY)return;EP_BUSY=1;var __t=performance.now();window.__epN=(window.__epN||0)+1;try{for(var p=0,np=(tr==="trail"?1:2);p<np;p++){var w=null;
+    if(p===0&&np>1){try{w=new MutationObserver(function(){});w.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeOldValue:true,characterData:true,characterDataOldValue:true})}catch(e){w=null}}
+    for(var i=0;i<EPS.length;i++){try{EPS[i]()}catch(e){}}window.__epP=(window.__epP||0)+1;
+    if(w){var ch=true;try{ch=epPassChanged(w.takeRecords());w.disconnect()}catch(e){}if(!ch)break}}}finally{EP_BUSY=0;try{if(EP_MO)EP_MO.takeRecords()}catch(e){}window.__epT=(window.__epT||0)+(performance.now()-__t)}
   if(tr!=="trail"){clearTimeout(EP_TR);EP_TR=setTimeout(function(){epSettle("trail")},140)}}
 var showSettle=show;show=function(){var r=showSettle.apply(this,arguments);epSettle();return r};
 /* 23.12: changes that cannot need a settle are skipped — the parser adding the next <script> or text to <body> while the page loads
@@ -5000,8 +5044,10 @@ epStep(entIcon);
 var KICON={"State":"sensors","Device profile":"mdi:alpha-d-box","Asset profile":"mdi:alpha-a-box","Credentials type":"security","Access token":"vpn_key","Certificate":"verified_user","Client ID":"fingerprint","User name":"person","Password":"password",
   "Is gateway":"lan","Overwrite activity time for connected device":"update","Owner":"domain","Groups":"folder","Customer":"supervisor_account","Rule chain":"settings_ethernet","Queue":"low_priority","Label":"label","Description":"notes","Created":"schedule",
   "Assigned firmware":"system_update_alt","Assigned software":"apps","Reported firmware":"memory","Reported software":"apps","Edge":"router","Name":"badge","Type":"category","Profile type":"category","Transport type":"swap_horiz","Devices":"memory","Credentials":"security","Edge rule chain":"settings_ethernet","Mobile dashboard":"smartphone","Default dashboard":"dashboard"};
-function keyIcons(){try{$$("#egDrawer .epd-row>.epd-k,#epPage .epd-row>.epd-k").forEach(function(k){var n=k.firstChild,t=n&&n.nodeType===3?n.textContent.trim():(k.textContent||"").trim().replace(/\s*\*$/,""),ic=kiInDetails(k.parentElement)?(KICON[t]||KICON[t.replace(/\s*\*$/,"")]||""):"";
-    if((k.getAttribute("data-ki")||"")!==ic){if(ic)k.setAttribute("data-ki",ic);else k.removeAttribute("data-ki")}})}catch(e){}}
+function keyIcons(){try{$$("#egDrawer .epd-row>.epd-k,#epPage .epd-row>.epd-k").forEach(function(k){var n=k.firstChild,t=n&&n.nodeType===3?n.textContent.trim():n&&n.nodeType===1&&n.classList.contains("ep-relbl")?n.textContent.trim() /* 24.12: a relabelled key (Gateway) keeps its icon — this step used to take it off and gwWords put it back, on every pass */:(k.textContent||"").trim().replace(/\s*\*$/,""),ic=kiInDetails(k.parentElement)?(KICON[t]||KICON[t.replace(/\s*\*$/,"")]||""):"";
+    if((k.getAttribute("data-ki")||"")!==ic){if(ic)k.setAttribute("data-ki",ic);else k.removeAttribute("data-ki")}
+    /* 24.12 speed: the Gateway row is marked with a class in the same breath (CSS used to find it with :has()) */
+    var r=k.parentNode;if(r&&r.classList.contains("eph-lanrow")!==(ic==="lan"))r.classList.toggle("eph-lanrow",ic==="lan")})}catch(e){}}
 epStep(keyIcons);
 /* Time column: one width in every table of the page (as in Attributes) */
 function timeCols(){try{$$("#egDrawer table thead th,#epPage table thead th").forEach(function(th){if(/^(Last update time|Created time|Event time|Timestamp|Time|Start time|Updated time)$/.test(th.textContent.trim())&&!th.classList.contains("eph-tcol"))th.classList.add("eph-tcol")})}catch(e){}}
@@ -5634,7 +5680,7 @@ subEditEnd=function(ok){var t=SEDIT;if(!t)return;SEDIT=null;var w=t.h.querySelec
 /* side panel is at most 800px wide */
 try{var listDW37=listDW;listDW=function(){var d=listDW37.apply(this,arguments);return d?Math.min(d,800):d}}catch(e){}
 /* split list (an entity is open): the state is a marker in front of the name, the State column is not shown */
-var fitCols37=fitCols;fitCols=function(){fitCols37.apply(this,arguments);try{var t=$("#egTable .ep-tbl");if(!t)return;/* only when the list is so narrow that the name would get less than 220px next to the State chip */var r0=t.querySelector("mat-row"),on=NEW()&&S.screen==="panel"&&!!(r0&&r0.querySelector(".mat-column-st"))&&(r0.getBoundingClientRect().width-52-108-40)<220;if(t.classList.contains("ep-stdot")!==on)t.classList.toggle("ep-stdot",on);if(!on)return;
+var fitCols37=fitCols;fitCols=function(){fitCols37.apply(this,arguments);try{var t=$("#egTable .ep-tbl");if(!t)return;/* only when the list is so narrow that the name would get less than 220px next to the State chip */var r0=t.querySelector("mat-row"),on=NEW()&&S.screen==="panel"&&!!(r0&&r0.querySelector(".mat-column-st"))&&(r0.getBoundingClientRect().width-52-108-40)<220;if(t.classList.contains("ep-stdot")!==on)t.classList.toggle("ep-stdot",on);if(!on){/* 24.12: the list rows are kept between clicks now, so the dot marks are taken off when the list is wide again */$$("#egTable mat-row .mat-column-n[data-st]").forEach(function(n){n.removeAttribute("data-st");n.removeAttribute("title")});return}
   $$("#egTable mat-row").forEach(function(r){var st=r.querySelector(".mat-column-st"),n=r.querySelector(".mat-column-n");if(!st||!n)return;var v=/Inactive/i.test(st.textContent)?"off":/Active/i.test(st.textContent)?"on":"";if(n.getAttribute("data-st")!==v){n.setAttribute("data-st",v);n.title=v==="on"?"Active":v==="off"?"Inactive":""}})}catch(e){}};
 /* Alarm filter opens as a popover under its button (as on the platform), not as a modal */
 var dlgALM37=dlgALM;dlgALM=function(){dlgALM37.apply(this,arguments);try{var d=document.querySelector(".ep-dlg.ep-dlg-almf");if(!d)return;var bd=d.parentElement;bd.classList.add("ep-dlg-bd-pop");
@@ -5894,7 +5940,7 @@ function connDesc(){try{$$(".ep-dlg.ep-dlg-conn .ep-ftbl .h>span:first-child").f
 epStep(connDesc);var connTitlesD=connTitles;connTitles=function(){connTitlesD();connDesc()};var dlgOpenCD=dlgOpen;dlgOpen=function(){var r=dlgOpenCD.apply(this,arguments);connDesc();return r};var osSegCD=osSeg;osSeg=function(){osSegCD();connDesc()};
 /* 23.12: the row reads "Gateway: Enabled / Disabled" (was "Is gateway: Yes / No"). The texts in the DOM stay (other code finds the row by them); the visible words come from data-l. */
 function gwWords(){try{$$("#egDrawer .epd-row>.epd-k, #epPage .epd-row>.epd-k").forEach(function(k){var f=k.firstChild;if(!f)return;if(f.nodeType===3){if(f.textContent.trim()!=="Is gateway")return;var s=document.createElement("span");s.className="ep-relbl";s.setAttribute("data-l","Gateway");s.textContent=f.textContent;k.replaceChild(s,f)}
-  else if(!(f.classList&&f.classList.contains("ep-relbl")))return;try{var ic=kiInDetails(k.parentElement)?(KICON["Is gateway"]||""):"";if(ic&&k.getAttribute("data-ki")!==ic)k.setAttribute("data-ki",ic)}catch(e){}var v=k.parentNode.querySelector(":scope>.epd-v");if(!v)return;[].forEach.call(v.childNodes,function(n){if(n.nodeType!==3)return;var t=n.textContent.trim();if(t!=="No"&&t!=="Yes")return;var x=document.createElement("span");x.className="ep-relbl";x.setAttribute("data-l",t==="Yes"?"Enabled":"Disabled");x.textContent=n.textContent;v.replaceChild(x,n)})})}catch(e){}}
+  else if(!(f.classList&&f.classList.contains("ep-relbl")))return;try{var ic=kiInDetails(k.parentElement)?(KICON["Is gateway"]||""):"";if(ic&&k.getAttribute("data-ki")!==ic)k.setAttribute("data-ki",ic);if(ic==="lan"&&!k.parentNode.classList.contains("eph-lanrow"))k.parentNode.classList.add("eph-lanrow")}catch(e){}var v=k.parentNode.querySelector(":scope>.epd-v");if(!v)return;[].forEach.call(v.childNodes,function(n){if(n.nodeType!==3)return;var t=n.textContent.trim();if(t!=="No"&&t!=="Yes")return;var x=document.createElement("span");x.className="ep-relbl";x.setAttribute("data-l",t==="Yes"?"Enabled":"Disabled");x.textContent=n.textContent;v.replaceChild(x,n)})})}catch(e){}}
 epStep(gwWords);
 
 /* 23.12 (4): a click on an alarm row opens its details (the checkbox, the menu button and links keep their own action) */

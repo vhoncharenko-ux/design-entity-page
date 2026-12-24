@@ -219,6 +219,13 @@ html = ('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name
 import base64 as _b64
 _rf = _b64.b64encode(open(os.path.join(HERE, 'kit', 'material-icons-round.woff2'), 'rb').read()).decode('ascii')
 html = html.replace('</head>', '<style id="ep-icons-round">@font-face{font-family:"Material Icons Round";font-style:normal;font-weight:400;font-display:block;src:url(data:font/woff2;base64,' + _rf + ') format("woff2")}</style></head>', 1)
+# 24.12: speed guard — a `:has()` on a page-size container, or one followed by "any element", makes every click restyle the whole
+# page (the prototype lagged for this reason on 18.12 and again on 24.12). See tools/csslint.py.
+import csslint as _lint
+_slow = [(r, x) for c in re.findall(r'<style[^>]*>(.*?)</style>', html, flags=re.S) for r, x in _lint.find(c)]
+if _slow:
+    for r, x in _slow: print('SLOW CSS', r, x[:240])
+    raise SystemExit('build stopped: %d selector(s) above would make the prototype lag — see tools/csslint.py' % len(_slow))
 open(OUT, 'w', encoding='utf8').write(html)
 print('wrote', OUT, len(html), 'chars')
 # 23.12: version.json sits next to index.html — an open page asks for it to learn that a newer build is published

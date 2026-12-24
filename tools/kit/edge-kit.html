@@ -7486,7 +7486,7 @@ html.eg-wS,html.eg-wS *{--tb-caution:var(--tb-accent-500,#ff5722);--tb-caution-t
 .eg-sttxt.ok i{background:#198038}
 .eg-sttxt.off{color:rgba(0,0,0,.54)}
 .eg-sttxt.off i{border:2px solid rgba(0,0,0,.54);background:transparent}
-#egTable .eg-tbl:has(.eg-sttxt) mat-header-cell.mat-column-status{width:124px!important}
+#egTable .eg-tbl.ep-h-sttxt mat-header-cell.mat-column-status{width:124px!important}
 /* chart sections: title + note above, the frame holds only the legend and the chart, with tighter padding */
 .eg-chsec{display:flex;flex-direction:column;min-width:0}
 .eg-chsec-h{display:flex;flex-direction:column;gap:2px;margin:0 0 8px}
@@ -7515,13 +7515,13 @@ html.eg-wS,html.eg-wS *{--tb-caution:var(--tb-accent-500,#ff5722);--tb-caution-t
 .eg-sttxt.off{background:rgba(0,0,0,.08)}
 .eg-sttxt i{width:7px!important;height:7px!important}
 .eg-sttxt.off i{border-width:1.5px!important}
-#egTable .eg-tbl:has(.eg-sttxt) mat-header-cell.mat-column-status{width:140px!important}
+#egTable .eg-tbl.ep-h-sttxt mat-header-cell.mat-column-status{width:140px!important}
 .eg-sttxt{padding:0 10px!important}
-#egTable .eg-tbl:has(.eg-sttxt) .mat-column-status{padding-right:8px!important;overflow:visible!important}
+#egTable .eg-tbl.ep-h-sttxt .mat-column-status{padding-right:8px!important;overflow:visible!important}
 /* the generic "auto width" rule for list columns wins over plain widths: give the status pill room with min-width */
-#egTable#egTable .eg-tbl:has(.eg-sttxt) mat-header-cell.mat-column-status{width:104px!important}
+#egTable#egTable .eg-tbl.ep-h-sttxt mat-header-cell.mat-column-status{width:104px!important}
 /* lists with the Network column: Managed by gives up some width so Edge type and Version are not cut at ~1280px */
-#egTable#egTable .eg-tbl:has(.eg-net) mat-header-cell.mat-column-managed{width:19%!important}
+#egTable#egTable .eg-tbl.ep-h-net mat-header-cell.mat-column-managed{width:19%!important}
 /* page tabs: the 1px divider was a border, which the tab bar's overflow clipped the 2px active indicator against (only 1px showed).
    The divider is now an inset shadow under the indicator, so the indicator shows its full 2px */
 .eg-pagecard.eg-sidev .tb-page-tabs{border-bottom:0!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)!important}
