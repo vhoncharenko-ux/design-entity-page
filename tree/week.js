@@ -299,296 +299,341 @@ window.WEEK = {
    "d1": "42c785cde7e0e342",
    "d2": "13574a366e06a5e5",
    "d3": "4c21113fb375e3f9",
-   "d4": "39808559ebd3964a"
+   "d4": "39808559ebd3964a",
+   "d5": "39808559ebd3964a"
   },
   "add-dev": {
    "base": "01d04da4bac8d29e",
    "d1": "3a542f79fb624a37",
    "d2": "a64842019d489d76",
    "d3": "7b8d26b3c354f465",
-   "d4": "e0118f4d4049125f"
+   "d4": "e0118f4d4049125f",
+   "d5": "e0118f4d4049125f"
   },
   "add-hub": {
    "base": "de04ceffbab9dd7d",
    "d1": "07cbe64de66b5b2b",
    "d2": "64a7082813a6f49b",
    "d3": "c0b5c7f65f67b0e2",
-   "d4": "4c729336fa6592a5"
+   "d4": "4c729336fa6592a5",
+   "d5": "4c729336fa6592a5"
   },
   "add-import": {
    "base": "c4f8934b861ff8f3",
    "d1": "b9558fba6388e223",
    "d2": "dad480f3702949c0",
    "d3": "9d7bf7f191ff36b8",
-   "d4": "7289ec27a7c74d4c"
+   "d4": "7289ec27a7c74d4c",
+   "d5": "7289ec27a7c74d4c"
   },
   "add-menu": {
    "base": "07d758f4b85eff2b",
    "d1": "3ef1c29a27a59888",
    "d2": "f299d80ee80077e1",
    "d3": "f299d80ee80077e1",
-   "d4": "f97830c02fa47862"
+   "d4": "f97830c02fa47862",
+   "d5": "f97830c02fa47862"
   },
   "ai-dash": {
    "d3": "2e13b4f399a65bb3",
-   "d4": "456d8e52bc1d8435"
+   "d4": "456d8e52bc1d8435",
+   "d5": "456d8e52bc1d8435"
   },
   "alarm-details": {
    "base": "25d310578fef1d32",
    "d1": "af60c10a33986a18",
    "d2": "e9b3844ecc57207c",
    "d3": "09f96809d63c3b3a",
-   "d4": "01272f03e79c1799"
+   "d4": "01272f03e79c1799",
+   "d5": "01272f03e79c1799"
   },
   "alarms-lanes": {
    "base": "f6812e0df4e4ff08",
    "d1": "4891aee79ef31903",
    "d2": "27ac5c693faf5061",
    "d3": "f55bc123b32421b1",
-   "d4": "76ceb5b1a5a1cb4c"
+   "d4": "76ceb5b1a5a1cb4c",
+   "d5": "76ceb5b1a5a1cb4c"
   },
   "attrs-card": {
    "base": "050891912cce3a62",
    "d1": "a1f9cbfe86938fd6",
    "d2": "6ebe6b3823383b4a",
    "d3": "53138b7496a8c521",
-   "d4": "5a017826de7b4730"
+   "d4": "5a017826de7b4730",
+   "d5": "5a017826de7b4730"
   },
   "check-conn": {
    "base": "52289cf4ca188815",
    "d1": "e24e5d423cc01bcf",
    "d2": "f7800f72655ea080",
    "d3": "41a357220d8e2d78",
-   "d4": "e3619fabe6fb94b0"
+   "d4": "e3619fabe6fb94b0",
+   "d5": "e3619fabe6fb94b0"
   },
   "cred-dlg": {
    "d3": "0172b2b19f3af6e1",
-   "d4": "65058c1f4cddefef"
+   "d4": "65058c1f4cddefef",
+   "d5": "65058c1f4cddefef"
   },
   "details": {
    "base": "4e26dbc2f15000b8",
    "d1": "e1ee4a666651a33f",
    "d2": "8d08990e56723c25",
    "d3": "a701e0be91b2d784",
-   "d4": "722f23f2825664b2"
+   "d4": "722f23f2825664b2",
+   "d5": "722f23f2825664b2"
   },
   "dev-filter": {
    "base": "f3d6ebd7ecd648ae",
    "d1": "123b5a5cb2630cfa",
    "d2": "730b8374fdd648b9",
    "d3": "730b8374fdd648b9",
-   "d4": "8cbf9f90d80844a3"
+   "d4": "8cbf9f90d80844a3",
+   "d5": "8cbf9f90d80844a3"
   },
   "dev-list": {
    "base": "a099b000081cbf67",
    "d1": "ab58dec2d26b0fe9",
    "d2": "3b1dd10db8b326c4",
    "d3": "3b1dd10db8b326c4",
-   "d4": "94f1606c9844cfb6"
+   "d4": "94f1606c9844cfb6",
+   "d5": "94f1606c9844cfb6"
   },
   "dev-page": {
    "base": "3ebfc06771422b22",
    "d1": "a57fde03b9810e55",
    "d2": "4ff8cf9f37b55156",
    "d3": "2cd73e57a8d6f000",
-   "d4": "3521e09f53b309a1"
+   "d4": "3521e09f53b309a1",
+   "d5": "3521e09f53b309a1"
   },
   "dev-panel": {
    "base": "5aba185faae4a5a1",
    "d1": "940da9a30eb18d61",
    "d2": "ea99c1328cd3cebd",
    "d3": "a701e0be91b2d784",
-   "d4": "361d8e06f046630b"
+   "d4": "361d8e06f046630b",
+   "d5": "361d8e06f046630b"
   },
   "grp-add": {
    "base": "1ec40f6b33f2e1d6",
    "d1": "cf2b885db42e7323",
    "d2": "cd9bf15ec68031e4",
    "d3": "d3bb6d2a44dacb3c",
-   "d4": "f71b9ff70b6784e2"
+   "d4": "f71b9ff70b6784e2",
+   "d5": "f71b9ff70b6784e2"
   },
   "grp-col": {
    "base": "27ec45e4cdbb551f",
    "d1": "8133b5b35d8f4259",
    "d2": "312f2b52363a273c",
    "d3": "146feb3d1fb05981",
-   "d4": "9eb3f70091b74009"
+   "d4": "9eb3f70091b74009",
+   "d5": "9eb3f70091b74009"
   },
   "grp-details": {
    "base": "3903c580397d8658",
    "d1": "883ffe34a24a45f2",
    "d2": "1c13dc637e763bff",
    "d3": "81f12cf22ee9655d",
-   "d4": "7a159229eec2261c"
+   "d4": "7a159229eec2261c",
+   "d5": "7a159229eec2261c"
   },
   "grp-menu": {
    "base": "a31874e12e2d3a88",
    "d1": "8da596a3d31584d8",
    "d2": "b1efa1e5d7def73c",
    "d3": "4a8a5c2ed42697fb",
-   "d4": "a1f14e2ffdb7255c"
+   "d4": "a1f14e2ffdb7255c",
+   "d5": "a1f14e2ffdb7255c"
   },
   "gw-dlg": {
    "d3": "64a23eb13624e1cc",
-   "d4": "6fcacc0fbc21c36a"
+   "d4": "6fcacc0fbc21c36a",
+   "d5": "6fcacc0fbc21c36a"
   },
   "header-menu": {
    "base": "6f83875a61cc5202",
    "d1": "af0973a55828385f",
    "d2": "816e6b75a19eb2df",
    "d3": "f9f8acfed64132ba",
-   "d4": "d5cd29adb1169739"
+   "d4": "d5cd29adb1169739",
+   "d5": "d5cd29adb1169739"
   },
   "health": {
    "base": "04246c5ccb6d03e9",
    "d1": "ef8b792f2f82f3b2",
    "d2": "7d180a8d59af7cdd",
    "d3": "c70b1814bd2116bd",
-   "d4": "ce44ae447082034d"
+   "d4": "ce44ae447082034d",
+   "d5": "ce44ae447082034d"
   },
   "kv-add": {
    "d3": "24d642acd8756833",
-   "d4": "68b28b971f7c5fc8"
+   "d4": "68b28b971f7c5fc8",
+   "d5": "68b28b971f7c5fc8"
   },
   "overview": {
    "base": "2a5281d92ad0b6fb",
    "d1": "90dd709454b7bfaf",
    "d2": "ecdf275bc48bbe92",
    "d3": "a701e0be91b2d784",
-   "d4": "b5cb62249541e75c"
+   "d4": "b5cb62249541e75c",
+   "d5": "b5cb62249541e75c"
   },
   "pin-empty": {
    "base": "02a5d71e5a2f9b8e",
    "d1": "7d4fd7ac8606f198",
    "d2": "d5b8a57f3f8a2f86",
    "d3": "3895b50824db6f42",
-   "d4": "cf7592d695d8d8f0"
+   "d4": "cf7592d695d8d8f0",
+   "d5": "cf7592d695d8d8f0"
   },
   "prof-add": {
    "base": "c4327e8fe99e7465",
    "d1": "45559dffa36a270a",
    "d2": "ec1e81c1ad934cef",
    "d3": "9b2cbc27ffcdce8b",
-   "d4": "0671e97a0a7e980a"
+   "d4": "0671e97a0a7e980a",
+   "d5": "0671e97a0a7e980a"
   },
   "prof-addmenu": {
    "base": "fedee3d4a98050f4",
    "d1": "9e6540657968aa0e",
    "d2": "6fdeb5a1a71dc2bc",
    "d3": "6fdeb5a1a71dc2bc",
-   "d4": "a1471c543e5184e0"
+   "d4": "a1471c543e5184e0",
+   "d5": "a1471c543e5184e0"
   },
   "prof-list": {
    "base": "c63fedeac137a634",
    "d1": "5dd48fa5baa9e7c6",
    "d2": "94e56a6fb4cd663e",
    "d3": "94e56a6fb4cd663e",
-   "d4": "2d67efa7e19a9fa1"
+   "d4": "2d67efa7e19a9fa1",
+   "d5": "2d67efa7e19a9fa1"
   },
   "prof-panel": {
    "base": "1d5d1ae4b918e362",
    "d1": "bb477d7d7a32614e",
    "d2": "3011ff232c8f5781",
    "d3": "cdfe18e4e79a7f9e",
-   "d4": "7088a8247790716b"
+   "d4": "7088a8247790716b",
+   "d5": "7088a8247790716b"
   },
   "prof-proc": {
    "base": "1d5d1ae4b918e362",
    "d1": "fc8eda1e3dc58602",
    "d2": "40353eda56b48cec",
    "d3": "cdfe18e4e79a7f9e",
-   "d4": "220ba545b9f2dfec"
+   "d4": "220ba545b9f2dfec",
+   "d5": "220ba545b9f2dfec"
   },
   "rel-add": {
    "base": "789e5c47372076be",
    "d1": "cbfb3abc46de8822",
    "d2": "ee817beef4d98abf",
    "d3": "bfa6b7b26b89c1da",
-   "d4": "1bbbb7d69add2ca1"
+   "d4": "1bbbb7d69add2ca1",
+   "d5": "1bbbb7d69add2ca1"
   },
   "rule-chain": {
    "d1": "01952e11cd5b9288",
    "d2": "01952e11cd5b9288",
    "d3": "01952e11cd5b9288",
-   "d4": "bca61f639717edb6"
+   "d4": "bca61f639717edb6",
+   "d5": "bca61f639717edb6"
   },
   "sections": {
    "base": "779ed43d01758bb7",
    "d1": "122bac9cd90344d2",
    "d2": "4720d51ee2884a43",
    "d3": "a8d993eb34c956bb",
-   "d4": "e20287c5bdd365ce"
+   "d4": "e20287c5bdd365ce",
+   "d5": "e20287c5bdd365ce"
   },
   "sel-island": {
    "d3": "f73e350fb3a59068",
-   "d4": "4d533d88369ed51e"
+   "d4": "4d533d88369ed51e",
+   "d5": "4d533d88369ed51e"
   },
   "skeleton": {
    "d3": "a9c604c2a1c18d24",
-   "d4": "a1e250e8a0fc1d25"
+   "d4": "a1e250e8a0fc1d25",
+   "d5": "a1e250e8a0fc1d25"
   },
   "tab-activity": {
    "base": "a621af8495b34117",
    "d1": "6fddfbddc2f192e8",
    "d2": "623157414f7f6b0d",
    "d3": "16f7c3bcdcb7b31c",
-   "d4": "59004b1c036d963c"
+   "d4": "59004b1c036d963c",
+   "d5": "59004b1c036d963c"
   },
   "tab-alarms": {
    "base": "7b40163e6918e788",
    "d1": "36023a602cfd6e20",
    "d2": "71a3b1bffb7a0a7f",
    "d3": "22ebac5e61042ecf",
-   "d4": "3b5c8efb4e5a5377"
+   "d4": "3b5c8efb4e5a5377",
+   "d5": "3b5c8efb4e5a5377"
   },
   "tab-attributes": {
    "base": "1597fa1be5ceaea6",
    "d1": "74ef03cf825bfae9",
    "d2": "b4eb185b37a50061",
    "d3": "4730ff0914f32f54",
-   "d4": "c06280f9c4f83804"
+   "d4": "c06280f9c4f83804",
+   "d5": "c06280f9c4f83804"
   },
   "tab-logic": {
    "base": "afa45043f6f04835",
    "d1": "d04053a4ecf923f3",
    "d2": "fa0e375cdfb1fdc8",
    "d3": "48624b4c0e2be257",
-   "d4": "8d5d4f8614a55255"
+   "d4": "8d5d4f8614a55255",
+   "d5": "8d5d4f8614a55255"
   },
   "tab-relations": {
    "base": "5a99c3b931de44dc",
    "d1": "3fc00c8aff1429b7",
    "d2": "8b0fd495138fcafe",
    "d3": "5aca1e02b7a3d091",
-   "d4": "d64850a687f949e9"
+   "d4": "d64850a687f949e9",
+   "d5": "d64850a687f949e9"
   },
   "tab-telemetry": {
    "base": "809d5461cd817157",
    "d1": "f08c9672e0c0e490",
    "d2": "06dc4062ac75e070",
    "d3": "ee05b4966e8d3838",
-   "d4": "dbcad0d548f102ae"
+   "d4": "dbcad0d548f102ae",
+   "d5": "dbcad0d548f102ae"
   },
   "telemetry": {
    "base": "f5b22285d660016e",
    "d1": "be70119920d8aa54",
    "d2": "1619e81d1f4bdf07",
    "d3": "135712288359cccd",
-   "d4": "1131b764f2f11edb"
+   "d4": "1131b764f2f11edb",
+   "d5": "1131b764f2f11edb"
   },
   "widget-add": {
    "base": "dade04ca4d3fb83e",
    "d1": "8c9b890b89f9dfc7",
    "d2": "48132672aff51f00",
    "d3": "dc9eeaa50ea576a9",
-   "d4": "58e725770ca06e0a"
+   "d4": "58e725770ca06e0a",
+   "d5": "58e725770ca06e0a"
   },
   "widget-mode": {
    "base": "65e978fef19daf65",
    "d1": "48870337d586da54",
    "d2": "dab00480648e0f17",
    "d3": "d110215854da568b",
-   "d4": "a0fe7cbedac5ecf2"
+   "d4": "a0fe7cbedac5ecf2",
+   "d5": "a0fe7cbedac5ecf2"
   }
  },
  "clock": "2026-12-21T10:00:00Z",
@@ -742,9 +787,9 @@ window.WEEK = {
   {
    "key": "d4",
    "date": "2026-12-24",
-   "commit": "f3a22d4",
+   "commit": "1f1d3d5",
    "blob": "90e08893a400",
-   "commits": 32,
+   "commits": 33,
    "subjects": [
     "Loading: the page stays covered by the platform's loading dots until it is built",
     "Review 24.12: one credentials block, group picker table, narrow panel tables, deep links keep inline editing",
@@ -777,14 +822,15 @@ window.WEEK = {
     "Review 24.12 (41-42): quick create rows as form fields, 20px dialog paddings, one top notification",
     "Review 24.12 (43-44): menus stay on screen, create dialog spacing, light code block, row hover",
     "Review 24.12 (45-47): stepper gap, framed code block, hover and selection on read alarm rows",
-    "Review 24.12 (48): Alarms tab second with an active alarm, unified inputs, skeleton glare, top strip"
+    "Review 24.12 (48): Alarms tab second with an active alarm, unified inputs, skeleton glare, top strip",
+    "Change tree: Thu 24.12"
    ]
   },
   {
    "key": "d5",
    "date": "2026-12-25",
-   "commit": null,
-   "blob": null,
+   "commit": "1f1d3d5",
+   "blob": "90e08893a400",
    "commits": 0,
    "subjects": []
   }
