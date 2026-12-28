@@ -451,7 +451,7 @@ pd.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b
   if(a==="spacing"||a==="styles"){S.insp=S.insp===a?"":a;if(!S.insp)hideInsp();save();renderControls();return}
   if(a==="entmenu"){S.entOpen=S.entOpen?0:1;save();entWin();renderControls();return}
   if(a==="task"){var tp=$("#pdTaskPop");if(tp.classList.contains("open"))closePops();else openPop(tp,b);return}
-  if(a==="reset"){var ent=S.ent;S=clone(DEF);S.ent=ent;save();hideInsp();closePops();show();return}
+  if(a==="reset"){/* 28.12: Reset gives the agreed defaults — the saved state is dropped and the page starts again, so every one-time default is applied (a bare clone of DEF left the A/B switches empty) */try{localStorage.removeItem(KEY)}catch(e){}try{location.hash=""}catch(e){}location.reload();return}
   if(a==="fold"){S.fold=S.fold?0:1;save();closePops();hideInsp();renderControls();return}});
 document.addEventListener("click",function(ev){if(!ev.target.closest(".pd-pop,.pd"))closePops()});
 
