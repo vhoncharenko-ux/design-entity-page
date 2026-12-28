@@ -6971,7 +6971,7 @@ epStep(aldNameFix);
 
 /* 28.12 A/B "Page header": the list title in two lines (section above, group below), or one breadcrumb line — Devices / All */
 pdAdd("pgh","Page header","Title of the list page: section above and the group below, or one breadcrumb line (Devices / All)",[["cur","Current"],["crumb","Breadcrumb"]]);
-function pghApply(){try{var rt=document.querySelector(".tb-root"),on=S.pgh==="crumb";if(rt&&rt.classList.contains("ep-pgcrumb")!==on)rt.classList.toggle("ep-pgcrumb",on)}catch(e){}}
+function pghApply(){try{var rt=document.querySelector(".tb-root"),on=S.pgh==="crumb";if(!rt)return;if(rt.classList.contains("ep-pgcrumb")!==on)rt.classList.toggle("ep-pgcrumb",on);var ent=on&&!!document.querySelector("#egTitle .eph-tname");if(rt.classList.contains("ep-pgent")!==ent)rt.classList.toggle("ep-pgent",ent)}catch(e){}}
 epStep(pghApply);pghApply();
 
 /* 28.12 alarm details: an active alarm carries the active diamond in the header tile; the state is also a Status row in the fields */
@@ -6996,3 +6996,10 @@ function pgLabel(){try{var pg=document.querySelector("#epPage");if(!pg||["device
   var row=prof.parentNode.querySelector(":scope>.ep-pglbl"),lb=String(r.lbl||"");if(!row){prof.insertAdjacentHTML("beforebegin",'<div class="epd-row ep-pglbl"><span class="epd-k" data-ki="label">Label</span><span class="epd-v"><span class="eph-descv"></span></span></div>');row=prof.previousElementSibling}
   var v=row.querySelector(".eph-descv"),tx=lb||"No label";if(v.textContent!==tx)v.textContent=tx;if(v.classList.contains("eph-hadd")!==!lb)v.classList.toggle("eph-hadd",!lb)}catch(e){}}
 epStep(pgLabel);
+
+/* 28.12 quick create: under Profile, what the device inherits from it (transport, rule chain, queue) */
+function qcInherit(){try{var d=document.querySelector(".ep-dlg.ep-dlg-qc.ep-qc-exp");if(!d||!QC||QC.kind!=="dev")return;var c=d.querySelector('.ep-qc-chip[data-qcm="profile"]');if(!c)return;var cw=c.parentElement,n=String((QC.f&&QC.f.profile)||""),r=awProfList().filter(function(x){return x.n===n})[0]||{};
+  var tt=String(r.tt||"Default"),rc="Root Rule Chain",qu="Main";try{rc=profRC(n)||rc}catch(e){}try{qu=profQ(n)||qu}catch(e){}
+  var key=n+"|"+tt+"|"+rc+"|"+qu,h=cw.querySelector(":scope>.ep-qc-inh");if(h&&h.getAttribute("data-k")===key)return;if(h)h.remove();
+  c.insertAdjacentHTML("afterend",'<div class="ep-qc-inh" data-k="'+q(key)+'"><span class="l">Inherited from the profile</span><span class="i">Transport type <b>'+q(tt)+'</b></span><span class="i">Rule chain <b>'+q(rc)+'</b></span><span class="i">Queue <b>'+q(qu)+'</b></span></div>')}catch(e){}}
+epStep(qcInherit);
