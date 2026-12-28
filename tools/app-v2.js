@@ -6977,3 +6977,11 @@ function crumbApply(){try{var on=S.hnav==="crumb"&&S.hbar==="bar",c=document.que
   t.innerHTML='<button type="button" class="ep-crumb-l" data-crumb="list" title="Back to the list">'+q(list)+'</button>'+(own?'<i class="ep-crumb-s">/</i><span class="ep-crumb-c">'+q(own)+'</span>':'')+'<i class="ep-crumb-s">/</i><span class="ep-crumb-c">'+q(grp)+'</span>'}catch(x){}}
 epStep(crumbApply);
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-crumb=list]");if(!b)return;ev.preventDefault();ev.stopPropagation();var x=document.querySelector('#egDrawer header.epd-head>.epd-acts [data-ep="close"]');if(x)x.click()},true);
+
+/* 28.12 alarm details: an active alarm carries the active diamond in the header tile; the state is also a Status row in the fields */
+function aldAct(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)return;var st=d.querySelector(".ep-dlg-head .ep-ald-st"),ic=d.querySelector(".ep-dlg-head .ep-aldh-ic"),b=d.querySelector(".ep-ald2");if(!st||!b)return;var act=st.classList.contains("act"),tx=st.textContent.trim();
+  if(ic&&ic.classList.contains("act")!==act)ic.classList.toggle("act",act);
+  var row=b.querySelector(":scope>.ep-ald-strow"),key=(act?"1":"0")+"|"+tx;if(row&&row.getAttribute("data-k")===key)return;if(row)row.remove();
+  var sev=[].filter.call(b.querySelectorAll(":scope>.ep-ald-r"),function(r){return /^Severity/.test(r.textContent.trim())})[0];if(!sev)return;
+  sev.insertAdjacentHTML("afterend",'<div class="ep-ald-r ep-ald-strow" data-k="'+q(key)+'"><span class="k">Status</span><span class="v"><span class="ep-ald-stv'+(act?" act":"")+'">'+(act?'<i class="dm"></i>':'')+q(tx)+'</span></span></div>')}catch(e){}}
+epStep(aldAct);
