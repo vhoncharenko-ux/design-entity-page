@@ -6975,7 +6975,7 @@ function pghApply(){try{var rt=document.querySelector(".tb-root"),on=S.pgh==="cr
 epStep(pghApply);pghApply();
 
 /* 28.12 alarm details: an active alarm carries the active diamond in the header tile; the state is also a Status row in the fields */
-function aldAct(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)return;var st=d.querySelector(".ep-dlg-head .ep-ald-st"),ic=d.querySelector(".ep-dlg-head .ep-aldh-ic"),b=d.querySelector(".ep-ald2");if(!st||!b)return;var act=st.classList.contains("act"),stc=st.cloneNode(true);[].forEach.call(stc.querySelectorAll(".mat-icon"),function(x){x.remove()});var tx=stc.textContent.trim();
+function aldAct(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)return;var st=d.querySelector(".ep-ald-st"),ic=d.querySelector(".ep-dlg-head .ep-aldh-ic"),b=d.querySelector(".ep-ald2");if(!st||!b)return;var act=st.classList.contains("act"),stc=st.cloneNode(true);[].forEach.call(stc.querySelectorAll(".mat-icon"),function(x){x.remove()});var tx=stc.textContent.trim();
   if(ic&&ic.classList.contains("act")!==act)ic.classList.toggle("act",act);
   var row=b.querySelector(":scope>.ep-ald-strow"),key=(act?"1":"0")+"|"+tx;if(row&&row.getAttribute("data-k")===key)return;if(row)row.remove();
   var sev=[].filter.call(b.querySelectorAll(":scope>.ep-ald-r"),function(r){return /^Severity/.test(r.textContent.trim())})[0];if(!sev)return;
@@ -7035,7 +7035,9 @@ if(!S.def2812){S.stp="tabs";S.def2812=1;try{save()}catch(e){}try{stpApply()}catc
 /* 28.12 alarm details header like the entity panel: a strip with the entity type (Alarm) and Close, the alarm name with its state under it, then a line of facts */
 function aldHeadSub(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)return;var h=d.querySelector(".ep-dlg-head"),t=h&&h.querySelector(".ep-aldh-t"),b=d.querySelector(".ep-ald2");if(!t||!b)return;
   var val=function(k){var r=[].filter.call(b.querySelectorAll(":scope>.ep-ald-r"),function(x){return ((x.querySelector(".k")||{}).textContent||"").trim()===k})[0],v=r&&r.querySelector(".v");return v?v.textContent.replace(/^(memory|device_hub|router)\s*/,"").trim():""};
-  var org=val("Originator"),ct=val("Created time"),tx=(org?"On "+org:"")+(org&&ct?" · ":"")+(ct?"created "+ct:"");var s=t.querySelector(":scope>.ep-aldh-sub");if(!s){s=document.createElement("span");s.className="ep-aldh-sub";t.appendChild(s)}if(s.textContent!==tx)s.textContent=tx}catch(e){}}
+  var org=val("Originator"),ct=val("Created time"),tx=(org?"On "+org:"")+(org&&ct?" · ":"")+(ct?"created "+ct:"");var s=d.querySelector(".ep-aldh-sub");if(!s){s=document.createElement("span");s.className="ep-aldh-sub";t.appendChild(s)}if(s.textContent!==tx)s.textContent=tx;
+  /* the name with its state and facts lives at the top of the info column; the head is only the strip */
+  if(S.hcmp!=="on"){var blk=b.querySelector(":scope>.ep-ald-tblk"),h2=t.querySelector(":scope>h2");if(!blk){blk=document.createElement("div");blk.className="ep-ald-tblk";b.insertBefore(blk,b.firstChild)}if(h2)blk.appendChild(h2);if(s.parentNode!==blk)blk.appendChild(s)}}catch(e){}}
 epStep(aldHeadSub);
 
 /* 28.12 dialogs that render without a page pass (the wizard steps) still get the common field look */
