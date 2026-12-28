@@ -6969,14 +6969,10 @@ epStep(ctlUnify);
 function aldNameFix(){try{[].forEach.call(document.querySelectorAll(".ep-dlg.ep-dlg-ald .ep-alc-chip"),function(c){[].forEach.call(c.childNodes,function(n){if(n.nodeType===3){var v=n.nodeValue.replace(/^\s*[A-Z]{2}(?=[A-Z][a-z])/,"");if(v!==n.nodeValue)n.nodeValue=v}})})}catch(e){}}
 epStep(aldNameFix);
 
-/* 28.12 A/B "Top strip": the entity type, or a breadcrumb — the list and its group as a path back (Devices / All) */
-pdAdd("hnav","Top strip","Strip above the entity name: the entity type, or a breadcrumb back to the list and its group",[["type","Type"],["crumb","Breadcrumb"]]);
-function crumbApply(){try{var on=S.hnav==="crumb"&&S.hbar==="bar",c=document.querySelector("#egDrawer header.epd-head .eph-etype");if(!c)return;var t=c.querySelector(":scope>.t");if(!t)return;
-  if(!on){if(c.__ck){c.__ck="";c.__k="";hdtApply()}return}
-  var e=E()||{},list=String(e.title||((e.name||"Entity")+"s")),grp=String(S.grp||"All"),own=String(S.own||""),key=list+"|"+own+"|"+grp;if(c.__ck===key&&t.querySelector(".ep-crumb-l"))return;c.__ck=key;
-  t.innerHTML='<button type="button" class="ep-crumb-l" data-crumb="list" title="Back to the list">'+q(list)+'</button>'+(own?'<i class="ep-crumb-s">/</i><span class="ep-crumb-c">'+q(own)+'</span>':'')+'<i class="ep-crumb-s">/</i><span class="ep-crumb-c">'+q(grp)+'</span>'}catch(x){}}
-epStep(crumbApply);
-document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-crumb=list]");if(!b)return;ev.preventDefault();ev.stopPropagation();var x=document.querySelector('#egDrawer header.epd-head>.epd-acts [data-ep="close"]');if(x)x.click()},true);
+/* 28.12 A/B "Page header": the list title in two lines (section above, group below), or one breadcrumb line — Devices / All */
+pdAdd("pgh","Page header","Title of the list page: section above and the group below, or one breadcrumb line (Devices / All)",[["cur","Current"],["crumb","Breadcrumb"]]);
+function pghApply(){try{var rt=document.querySelector(".tb-root"),on=S.pgh==="crumb";if(rt&&rt.classList.contains("ep-pgcrumb")!==on)rt.classList.toggle("ep-pgcrumb",on)}catch(e){}}
+epStep(pghApply);pghApply();
 
 /* 28.12 alarm details: an active alarm carries the active diamond in the header tile; the state is also a Status row in the fields */
 function aldAct(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)return;var st=d.querySelector(".ep-dlg-head .ep-ald-st"),ic=d.querySelector(".ep-dlg-head .ep-aldh-ic"),b=d.querySelector(".ep-ald2");if(!st||!b)return;var act=st.classList.contains("act"),tx=st.textContent.trim();
@@ -6985,3 +6981,18 @@ function aldAct(){try{var d=document.querySelector(".ep-dlg.ep-dlg-ald");if(!d)r
   var sev=[].filter.call(b.querySelectorAll(":scope>.ep-ald-r"),function(r){return /^Severity/.test(r.textContent.trim())})[0];if(!sev)return;
   sev.insertAdjacentHTML("afterend",'<div class="ep-ald-r ep-ald-strow" data-k="'+q(key)+'"><span class="k">Status</span><span class="v"><span class="ep-ald-stv'+(act?" act":"")+'">'+(act?'<i class="dm"></i>':'')+q(tx)+'</span></span></div>')}catch(e){}}
 epStep(aldAct);
+
+/* 28.12 alarm tables: active and unread alarms come first (the order inside each group is kept) */
+function alSort(){try{[].forEach.call(document.querySelectorAll("#egDrawer .eg-tdframe tbody, #epPage .eg-tdframe tbody, #egDrawer .eph-ovtf tbody, #epPage .eph-ovtf tbody"),function(tb){var rows=[].slice.call(tb.children);if(rows.length<2||!tb.querySelector("td.ep-alun,td.ep-alack,td.ep-alact"))return;
+  var rank=function(r){return r.querySelector("td.ep-alact")?0:r.classList.contains("ep-alunrow")?1:2},w=rows.map(function(r,i){return {r:r,k:rank(r),i:i}}),s=w.slice().sort(function(a,b){return a.k-b.k||a.i-b.i});
+  if(s.every(function(x,i){return x.r===rows[i]}))return;s.forEach(function(x){tb.appendChild(x.r)})})}catch(e){}}
+epStep(alSort);
+/* 28.12 A/B "Stepper": the current circles, or pills like the page tabs — a number or a check instead of an icon */
+pdAdd("stp","Stepper","Steps of a create dialog: circles with a number, or pills like the page tabs (number or check instead of an icon)",[["cur","Circles"],["tabs","Pills"]]);
+function stpApply(){try{var d=document.documentElement,on=S.stp==="tabs";if(d.classList.contains("ep-stp-tabs")!==on)d.classList.toggle("ep-stp-tabs",on)}catch(e){}}
+epStep(stpApply);stpApply();
+/* 28.12 full page: the Label row in Details (it lives in the header line of the panel only) */
+function pgLabel(){try{var pg=document.querySelector("#epPage");if(!pg||["device","asset"].indexOf(S.ent)<0)return;var r=rec();if(!r)return;var prof=[].filter.call(pg.querySelectorAll(".epd-row"),function(x){return /^(Device|Asset) profile/.test(((x.querySelector(".epd-k")||{}).textContent||"").trim())})[0];if(!prof)return;
+  var row=prof.parentNode.querySelector(":scope>.ep-pglbl"),lb=String(r.lbl||"");if(!row){prof.insertAdjacentHTML("beforebegin",'<div class="epd-row ep-pglbl"><span class="epd-k" data-ki="label">Label</span><span class="epd-v"><span class="eph-descv"></span></span></div>');row=prof.previousElementSibling}
+  var v=row.querySelector(".eph-descv"),tx=lb||"No label";if(v.textContent!==tx)v.textContent=tx;if(v.classList.contains("eph-hadd")!==!lb)v.classList.toggle("eph-hadd",!lb)}catch(e){}}
+epStep(pgLabel);
