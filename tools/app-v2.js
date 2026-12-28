@@ -6601,9 +6601,9 @@ function qcRender(focus){if(!QC)return;var f=QC.f,dev=QC.kind==="dev",st=QC.step
   var cred=dev&&st===2?'<div class="ep-qc-cred"><span class="tb-toggle-header ep-credtg ep-cbtg" role="radiogroup" aria-label="Credentials type">'+[["token","Access token"],["x509","X.509"],["mqtt","MQTT Basic"]].map(function(o){var on=f.cred===o[0];return '<span class="tb-toggle'+(on?" checked":"")+'" role="radio" tabindex="0" aria-checked="'+on+'" data-qcset="cred|'+o[0]+'">'+o[1]+'</span>'}).join("")+'</span>'+
     (f.cred==="token"?fld("token","Access token","Generated when empty"):f.cred==="x509"?'<label class="ep-qc-fld"><small>Certificate in PEM format</small><textarea data-ph="2" data-qc="pem" rows="3" placeholder="-----BEGIN CERTIFICATE-----" spellcheck="false">'+q(f.pem||"")+'</textarea></label>':fld("cid","Client ID")+fld("user","User Name")+fld("pass","Password","","password"))+'</div>':'';
   var body='<div class="ep-qc"><div class="ep-qc-type">'+mi(dev?(e&&e.icon)||"memory":"folder")+'<span>'+q(dev?one:one+" group")+'</span></div>'+steps+
-    '<input class="ep-qc-name" data-ph="2" data-qc="name" value="'+q(f.name)+'" placeholder="'+(dev?one+" name":"Group name")+'" aria-label="Name" autocomplete="off" spellcheck="false">'+
+    (st===0?'<input class="ep-qc-name" data-ph="2" data-qc="name" value="'+q(f.name)+'" placeholder="'+(dev?one+" name":"Group name")+'" aria-label="Name" autocomplete="off" spellcheck="false">':'')+
     (st===0?'<textarea class="ep-qc-desc" data-ph="2" data-qc="desc" rows="2" placeholder="Add a description" aria-label="Description" spellcheck="false">'+q(f.desc)+'</textarea>':'')+
-    cred+(chips?'<div class="ep-qc-chips'+(dev?'':' lst')+'">'+chips+'</div>':'')+
+    cred+(chips?'<div class="ep-qc-chips'+((dev||S.qcexp)?'':' lst')+'">'+chips+'</div>':'')+
 ban+'</div>';
   var foot=dlgBtn("Cancel","close")+'<span class="flex-1"></span>'+(st<L.length-1?dlgBtn("Next: "+L[st+1],"qcnext"):"")+dlgBtn("Create","qcgo",1,!f.name.trim());
   dlgOpen(dev?"Add "+one.toLowerCase():"Add entity group",body,foot,"ep-dlg-qc"+(S.qcexp?" ep-qc-exp":""));
@@ -6936,7 +6936,8 @@ function banOne(){try{var ord=["critical","major","minor","warning","indetermina
 epStep(banOne);
 /* quick create, rows: the same rows as in the wizard form (name on the left, outlined field on the right), with icons */
 function qcRowsApply(){try{var d=document.querySelector(".ep-dlg.ep-dlg-qc.ep-qc-exp");if(!d)return;[].forEach.call(d.querySelectorAll(".ep-qc-chips:not(.lst) .ep-qc-chip"),function(c){
-  if(c.classList.contains("ep-qc-gwc")){if(!c.querySelector(":scope>.mat-icon.gi")){c.insertAdjacentHTML("afterbegin",mi("router"));c.firstElementChild.classList.add("gi")}var gt=c.querySelector(":scope>.t");if(gt&&gt.textContent!=="This device is a gateway")gt.textContent="This device is a gateway";return}
+  if(c.classList.contains("ep-qc-gwc")&&!c.hasAttribute("data-qcpub")){if(!c.querySelector(":scope>.mat-icon.gi")){c.insertAdjacentHTML("afterbegin",mi("router"));c.firstElementChild.classList.add("gi")}var gt=c.querySelector(":scope>.t");if(gt&&gt.textContent!=="This device is a gateway")gt.textContent="This device is a gateway";return}
+  if(c.hasAttribute("data-qcpub")){if(!c.querySelector(":scope>small.rk")){var on=c.classList.contains("set");c.classList.add("ep-qc-gwc");var ck=c.querySelector(".ep-qc-ck");if(ck)ck.remove();var pt=c.querySelector(":scope>.t");if(pt){pt.insertAdjacentHTML("beforebegin",'<small class="rk">Public</small><input type="checkbox" tabindex="-1" data-ph="1" aria-hidden="true"'+(on?" checked":"")+' style="pointer-events:none">');pt.textContent="Anyone with the public link can view"}}return}
   var t=c.querySelector(":scope>.t");if(!t||t.querySelector(":scope>.v"))return;var v=document.createElement("span");v.className="v";[].slice.call(t.childNodes).forEach(function(n){if(!(n.nodeType===1&&n.tagName==="SMALL"))v.appendChild(n)});t.appendChild(v)})}catch(e){}}
 epStep(qcRowsApply);
 /* dialogs: 20px side paddings everywhere instead of 24 */
@@ -6963,3 +6964,7 @@ function ctlUnify(){try{[].forEach.call(document.querySelectorAll(".ep-dlg input
   var c=getComputedStyle(e),t=e;if(!(parseFloat(c.borderTopWidth)>=1&&c.borderTopStyle==="solid"&&parseFloat(c.borderLeftWidth)>=1)){var p=e.parentElement,k=0;t=null;while(p&&k<3){var pc=getComputedStyle(p),h=p.offsetHeight;if(parseFloat(pc.borderTopWidth)>=1&&parseFloat(pc.borderLeftWidth)>=1&&pc.borderTopStyle==="solid"&&h>=30&&h<=120&&!p.classList.contains("ep-dlg")){t=p;break}p=p.parentElement;k++}}
   if(t&&!t.classList.contains("ep-ctl"))t.classList.add("ep-ctl")})}catch(e){}}
 epStep(ctlUnify);
+
+/* 28.12 alarm activity: the user's name is plain medium text, not a pill; the avatar initials no longer leak into the name ("TATenant admin") */
+function aldNameFix(){try{[].forEach.call(document.querySelectorAll(".ep-dlg.ep-dlg-ald .ep-alc-chip"),function(c){[].forEach.call(c.childNodes,function(n){if(n.nodeType===3){var v=n.nodeValue.replace(/^\s*[A-Z]{2}(?=[A-Z][a-z])/,"");if(v!==n.nodeValue)n.nodeValue=v}})})}catch(e){}}
+epStep(aldNameFix);
