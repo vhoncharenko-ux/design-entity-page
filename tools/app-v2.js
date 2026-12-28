@@ -7018,3 +7018,16 @@ function hcmpApply(){try{var on=S.hcmp==="on",rt=document.querySelector(".tb-roo
     var v=row.querySelector(".eph-descv"),tx=ds||"No description";if(v.textContent!==tx)v.textContent=tx;if(v.classList.contains("eph-hadd")!==!ds)v.classList.toggle("eph-hadd",!ds)})}catch(e){}}
 epStep(hcmpApply);hcmpApply();
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-cdesc]");if(!b)return;ev.preventDefault();ev.stopPropagation();try{var rt=document.querySelector(".tb-root");rt.classList.add("ep-cdesc-edit");var hs=subHosts(),pg=b.closest("#epPage"),h=hs.filter(function(x){return pg?!x.closest("#egDrawer"):!!x.closest("#egDrawer")})[0]||hs[0];if(h)subEditStart(h)}catch(e){}},true);
+
+/* 28.12 compact header: the name is edited in a small dialog (pen or double click) */
+function cmpRename(){var r=rec();if(!r)return;var e=E()||{},one=String(e.name||"Entity").toLowerCase();
+  dlgOpen("Rename "+one,'<label class="ep-ofield ep-cmprn"><span class="l">Name</span><input class="epd-in" data-cmprn value="'+q(r.n)+'" spellcheck="false" autocomplete="off" aria-label="Name"></label>',dlgBtn("Cancel","close")+dlgBtn("Save","cmprn",1),"ep-dlg-cmprn");
+  var i=document.querySelector(".ep-dlg-cmprn [data-cmprn]");if(i){i.focus();i.select()}}
+function cmpRenameGo(){var i=document.querySelector(".ep-dlg-cmprn [data-cmprn]"),r=rec();if(!i||!r)return;var v=i.value.trim(),old=r.n;if(!v){i.focus();return}
+  if(v!==old){["prof","ota","owat","mqc","credt","tok"].forEach(function(k){if(S[k]&&S[k][old]!=null){S[k][v]=S[k][old];delete S[k][old]}});r.n=v;try{save()}catch(x){}}dlgClose();show();if(v!==old)dlgToast("Name changed")}
+window.addEventListener("click",function(ev){if(S.hcmp!=="on")return;var t=ev.target;if(!t.closest)return;if(t.closest('[data-dlg="cmprn"]')){ev.preventDefault();ev.stopPropagation();cmpRenameGo();return}
+  if(t.closest(".eph-tpen")){ev.preventDefault();ev.stopImmediatePropagation();cmpRename()}},true);
+window.addEventListener("dblclick",function(ev){if(S.hcmp!=="on")return;var h=ev.target.closest&&ev.target.closest("#egDrawer header .epd-tline>h2.epd-title,#egTitle .cur>.eph-tname");if(h){ev.preventDefault();ev.stopImmediatePropagation();cmpRename()}},true);
+window.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&ev.target&&ev.target.hasAttribute&&ev.target.hasAttribute("data-cmprn")){ev.preventDefault();cmpRenameGo()}},true);
+/* 28.12 default: Stepper = Pills */
+if(!S.def2812){S.stp="tabs";S.def2812=1;try{save()}catch(e){}try{stpApply()}catch(e){}}
