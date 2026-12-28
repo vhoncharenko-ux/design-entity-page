@@ -7003,3 +7003,18 @@ function qcInherit(){try{var d=document.querySelector(".ep-dlg.ep-dlg-qc.ep-qc-e
   var key=n+"|"+tt+"|"+rc+"|"+qu,h=cw.querySelector(":scope>.ep-qc-inh");if(h&&h.getAttribute("data-k")===key)return;if(h)h.remove();
   c.insertAdjacentHTML("afterend",'<div class="ep-qc-inh" data-k="'+q(key)+'"><span class="l">Inherited from the profile</span><span class="i">Transport type <b>'+q(tt)+'</b></span><span class="i">Rule chain <b>'+q(rc)+'</b></span><span class="i">Queue <b>'+q(qu)+'</b></span></div>')}catch(e){}}
 epStep(qcInherit);
+
+/* 28.12 A/B "Compact header": the entity name with its icons sits in the top strip instead of the word "Device"; the description becomes a Details row. Panel, full page and the alarm dialog. */
+pdAdd("hcmp","Compact header","Entity header: type line with the name under it, or the name itself in the top strip (description moves to Details)",[["off","Current"],["on","Name in strip"]]);
+function hcmpApply(){try{var on=S.hcmp==="on",rt=document.querySelector(".tb-root"),d=document.documentElement;if(rt&&rt.classList.contains("ep-hcmp")!==on)rt.classList.toggle("ep-hcmp",on);if(d.classList.contains("ep-hcmp")!==on)d.classList.toggle("ep-hcmp",on);
+  if(rt&&rt.classList.contains("ep-cdesc-edit")&&!document.querySelector(".eph-sediting"))rt.classList.remove("ep-cdesc-edit");
+  /* full page: the type icon goes before the name */
+  var cur=document.querySelector("#egTitle>.cur"),ic=cur&&cur.querySelector(":scope>.ep-cmpic"),src=document.querySelector("mat-toolbar.tb-main-toolbar .eph-etype>.i");
+  if(on&&cur&&cur.querySelector(".eph-tname")&&src){if(!ic){ic=document.createElement("span");ic.className="ep-cmpic";cur.insertBefore(ic,cur.firstChild)}if(ic.__h!==src.innerHTML){ic.__h=src.innerHTML;ic.innerHTML=src.innerHTML}}else if(ic)ic.remove();
+  /* Description row in Details */
+  var r=rec(),rows=[].slice.call(document.querySelectorAll("#egDrawer .eph-descrow, #epPage .ep-pglbl"));
+  [].forEach.call(document.querySelectorAll(".ep-cdesc"),function(x){if(!on||!r)x.remove()});if(!on||!r||["device","asset"].indexOf(S.ent)<0)return;var ds=entDesc(r)||"";
+  rows.forEach(function(lb){var par=lb.parentNode,row=par.querySelector(":scope>.ep-cdesc");if(!row){var all=par.querySelectorAll(":scope>.epd-row"),last=all[all.length-1];last.insertAdjacentHTML("afterend",'<div class="epd-row ep-cdesc"><span class="epd-k" data-ki="notes">Description</span><span class="epd-v"><span class="eph-descv"></span><button type="button" class="mdc-icon-button mat-mdc-icon-button ep-cdpen ep-ib" data-cdesc title="Edit description" aria-label="Edit description">'+mi("edit")+'</button></span></div>');row=par.querySelector(":scope>.ep-cdesc")}
+    var v=row.querySelector(".eph-descv"),tx=ds||"No description";if(v.textContent!==tx)v.textContent=tx;if(v.classList.contains("eph-hadd")!==!ds)v.classList.toggle("eph-hadd",!ds)})}catch(e){}}
+epStep(hcmpApply);hcmpApply();
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-cdesc]");if(!b)return;ev.preventDefault();ev.stopPropagation();try{var rt=document.querySelector(".tb-root");rt.classList.add("ep-cdesc-edit");var hs=subHosts(),pg=b.closest("#epPage"),h=hs.filter(function(x){return pg?!x.closest("#egDrawer"):!!x.closest("#egDrawer")})[0]||hs[0];if(h)subEditStart(h)}catch(e){}},true);
