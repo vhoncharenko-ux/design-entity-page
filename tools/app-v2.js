@@ -6968,3 +6968,12 @@ epStep(ctlUnify);
 /* 28.12 alarm activity: the user's name is plain medium text, not a pill; the avatar initials no longer leak into the name ("TATenant admin") */
 function aldNameFix(){try{[].forEach.call(document.querySelectorAll(".ep-dlg.ep-dlg-ald .ep-alc-chip"),function(c){[].forEach.call(c.childNodes,function(n){if(n.nodeType===3){var v=n.nodeValue.replace(/^\s*[A-Z]{2}(?=[A-Z][a-z])/,"");if(v!==n.nodeValue)n.nodeValue=v}})})}catch(e){}}
 epStep(aldNameFix);
+
+/* 28.12 A/B "Top strip": the entity type, or a breadcrumb — the list and its group as a path back (Devices / All) */
+pdAdd("hnav","Top strip","Strip above the entity name: the entity type, or a breadcrumb back to the list and its group",[["type","Type"],["crumb","Breadcrumb"]]);
+function crumbApply(){try{var on=S.hnav==="crumb"&&S.hbar==="bar",c=document.querySelector("#egDrawer header.epd-head .eph-etype");if(!c)return;var t=c.querySelector(":scope>.t");if(!t)return;
+  if(!on){if(c.__ck){c.__ck="";c.__k="";hdtApply()}return}
+  var e=E()||{},list=String(e.title||((e.name||"Entity")+"s")),grp=String(S.grp||"All"),own=String(S.own||""),key=list+"|"+own+"|"+grp;if(c.__ck===key&&t.querySelector(".ep-crumb-l"))return;c.__ck=key;
+  t.innerHTML='<button type="button" class="ep-crumb-l" data-crumb="list" title="Back to the list">'+q(list)+'</button>'+(own?'<i class="ep-crumb-s">/</i><span class="ep-crumb-c">'+q(own)+'</span>':'')+'<i class="ep-crumb-s">/</i><span class="ep-crumb-c">'+q(grp)+'</span>'}catch(x){}}
+epStep(crumbApply);
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-crumb=list]");if(!b)return;ev.preventDefault();ev.stopPropagation();var x=document.querySelector('#egDrawer header.epd-head>.epd-acts [data-ep="close"]');if(x)x.click()},true);
